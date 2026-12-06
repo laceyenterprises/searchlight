@@ -15,6 +15,15 @@ professional records, fixed drop reasons, vendor cost and latency. An undated
 observation carries a null date. Answer citations without returned page text
 lose credit, which can reduce coverage. Raw responses remain transient.
 
+The executor applies creator name and account opt-outs before making a vendor
+request. It filters returned URLs and text for opted-out identities, including
+handles in hostname labels and Bluesky profiles. It matches citations and
+passages on public URLs after removing recognized tracking keys and fragments.
+Unknown query keys are refused because their values can carry private data or
+change which page a URL identifies. Failed enrichment requests fail the arm.
+The cost estimate includes transport errors and server errors as potentially
+billable calls.
+
 Synthetic offline tests exercise every arm against all five task families,
 along with citation-only answers, mismatched fetch URLs, unsupported values,
 name-alikes, year-like counts, opt-outs and contact fields.

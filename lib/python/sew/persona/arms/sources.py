@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, replace
 from itertools import islice
 from typing import Any
@@ -106,17 +106,21 @@ def _perplexity(
     return "\n".join(answer), citations, pages
 
 
-def material(profile: Profile, body: Any) -> tuple[str, dict[str, Page]]:
+def material(
+    profile: Profile,
+    body: Any,
+    project_url: Callable[[object], str | None] = public_url,
+) -> tuple[str, dict[str, Page]]:
     if not isinstance(body, Mapping):
         return "", {}
     if profile.arm_id == "exa.research":
         answer, urls = _exa(body)
         # Grounding is a citation map. Only the Contents call can supply page text.
-        return answer, _cited_pages(urls, profile.top_k)
+        return answer, _cited_pages(urls, profile.top_k, project_url)
     if profile.arm_id == "perplexity.sonar":
         answer, urls, results = _perplexity(body)
-        pages = _cited_pages(urls, profile.top_k)
-        merge_pages(profile, pages, pages, {"results": results})
+        pages = _cited_pages(urls, profile.top_k, project_url)
+        merge_pages(profile, pages, pages, {"results": results}, project_url)
         return answer, pages
     if profile.arm_id == "brave.search":
         body = {"results": list(_brave(body))}
@@ -133,32 +137,48 @@ def material(profile: Profile, body: Any) -> tuple[str, dict[str, Page]]:
         }
     # Only explicit result rows can carry evidence. Do not walk debug metadata
     # and errors looking for URL-shaped objects.
-    results = {"results": list(_objects(body.get("results")))}
+    passages: dict[str, str] = {}
+    for item in _result_rows(profile, body):
+        url = project_url(item.get("url") or item.get("link"))
+        if url:
+            text = insight._text(item)
+            if url not in passages or len(text) > len(passages[url]):
+                passages[url] = text
     return "", {
-        item["url"]: Page(item["url"], item["text"])
-        for item in insight.items_from(profile, results)
-        if public_url(item["url"])
+        url: Page(url, text[: insight.ITEM_CHARS])
+        for url, text in islice(passages.items(), profile.top_k)
     }
 
 
-def _cited_pages(urls: Iterable[object], limit: int) -> dict[str, Page]:
-    unique = dict.fromkeys(
-        url for url in urls if isinstance(url, str) and public_url(url)
+def _result_rows(
+    profile: Profile, body: Mapping[str, Any]
+) -> Iterable[Mapping[str, Any]]:
+    return insight._normalized(
+        profile, {"results": list(_objects(body.get("results")))}
     )
+
+
+def _cited_pages(
+    urls: Iterable[object], limit: int, project_url: Callable[[object], str | None]
+) -> dict[str, Page]:
+    unique = dict.fromkeys(url for raw in urls if (url := project_url(raw)))
     return {url: Page(url, "") for url in islice(unique, limit)}
 
 
 def merge_pages(
-    profile: Profile, pages: dict[str, Page], targets: Iterable[str], body: Any
+    profile: Profile,
+    pages: dict[str, Page],
+    targets: Iterable[str],
+    body: Any,
+    project_url: Callable[[object], str | None] = public_url,
 ) -> None:
-    """Add only text carried by a response item with the exact requested URL."""
+    """Add only text carried by a response item with a requested public URL."""
     if not isinstance(body, Mapping):
         return
     requested = set(targets)
-    results = {"results": list(_objects(body.get("results")))}
-    for item in insight._normalized(profile, results):
-        url = item.get("url")
-        if not isinstance(url, str) or url not in requested:
+    for item in _result_rows(profile, body):
+        url = project_url(item.get("url"))
+        if url is None or url not in requested:
             continue
         text = insight._text(item, insight._PAGE_KEYS)[: insight.PAGE_CHARS]
         if text:

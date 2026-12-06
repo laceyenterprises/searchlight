@@ -57,6 +57,12 @@ _CONTACT = re.compile(
     re.IGNORECASE,
 )
 _URL_IN_VALUE = re.compile(r"(?:https?://|www\.)", re.IGNORECASE)
+_URL_IN_TEXT = re.compile(r"""(?:https?://|www\.)[^\s<>"']+""", re.I)
+_CREATOR_SUBDOMAINS = {
+    "github": "github.io",
+    "medium": "medium.com",
+    "substack": "substack.com",
+}
 
 
 @dataclass(frozen=True)
@@ -120,12 +126,61 @@ def _mentions(text: str, handle: str, *, prefix: str = "") -> bool:
     )
 
 
+def _url_identity(url: str) -> tuple[str, set[str]]:
+    if url.lower().startswith("www."):
+        url = f"https://{url}"
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return "", set()
+    host = unquote(parts.hostname or "").casefold().rstrip(".")
+    path = unquote(parts.path).strip("/").casefold().split("/")
+    handles = {part.removeprefix("@") for part in path if part}
+    if host == "bsky.app" and len(path) >= 2 and path[0] == "profile":
+        if path[1].endswith(".bsky.social"):
+            handles.add(path[1].removesuffix(".bsky.social"))
+    return host, handles
+
+
+def opted_out_name(text: str, optouts: OptOuts) -> bool:
+    normalized = " ".join(text.casefold().split())
+    return any(_mentions(normalized, name) for name in optouts.names)
+
+
 def _opted_out(text: str, optouts: OptOuts) -> bool:
-    return (
-        any(_mentions(text, handle) for handle in optouts.handles)
-        or any(_mentions(text, handle) for _, handle in optouts.accounts)
-        or any(_mentions(" ".join(text.split()), name) for name in optouts.names)
+    if opted_out_name(text, optouts):
+        return True
+    handles = optouts.handles | {handle for _, handle in optouts.accounts}
+    if any(_mentions(text, handle) for handle in handles):
+        return True
+    if handles:
+        for match in _URL_IN_TEXT.finditer(text):
+            host, path_handles = _url_identity(match[0].rstrip(".,;!?)"))
+            if handles & path_handles or any(
+                f".{handle}." in f".{host}." for handle in handles
+            ):
+                return True
+    return False
+
+
+def _matches_account(page: Page, accounts: Sequence[tuple[str, str]]) -> bool:
+    host, path_handles = _url_identity(page.url)
+    return any(
+        handle in path_handles
+        or (
+            platform in _CREATOR_SUBDOMAINS
+            and host == f"{handle}.{_CREATOR_SUBDOMAINS[platform]}"
+        )
+        or _mentions(page.text, handle, prefix="@")
+        for platform, handle in accounts
     )
+
+
+def _stated_count(field: str, value: int, text: str) -> bool:
+    number = rf"(?:{value}|{value:,})"
+    unit = "followers?" if field == "followers" else "members?"
+    pattern = rf"(?<![\w.,]){number}\s+{unit}\b|\b{unit}\s*:\s*{number}(?!\w|[.,]\d)"
+    return re.search(pattern, text, re.I) is not None
 
 
 def _safe_text(text: str, optouts: OptOuts, secret: str) -> str:
@@ -138,12 +193,14 @@ def _safe_text(text: str, optouts: OptOuts, secret: str) -> str:
     ).strip()
 
 
-def evidence_url(raw_url: str, optouts: OptOuts, secret: str) -> str | None:
+def evidence_url(raw_url: object, optouts: OptOuts, secret: str) -> str | None:
+    if not isinstance(raw_url, str):
+        return None
     url = public_url(raw_url)
     decoded = unquote(raw_url)
     if not url or _CONTACT.search(decoded) or (secret and secret in decoded):
         return None
-    if _opted_out(unquote(url), optouts):
+    if _opted_out(url, optouts) or _opted_out(unquote(url), optouts):
         return None
     return url
 
@@ -172,8 +229,6 @@ def _candidate(
         return None, "invalid_field_or_value"
     if as_of is not None and not _iso_date(as_of, today):
         return None, "invalid_observation_date"
-    if field in _COUNTS and 1900 <= value <= 2099:
-        return None, "year_like_count"
     if type(source) is not int or not 1 <= source <= len(pages):
         return None, "missing_source"
     page = pages[source - 1]
@@ -187,14 +242,14 @@ def _candidate(
         return None, "disallowed_value"
     if not page.text:
         return None, "source_text_unavailable"
-    if task.accounts:
-        path = unquote(urlsplit(page.url).path).strip("/").split("/")
-        if not any(
-            handle in {part.removeprefix("@").casefold() for part in path}
-            or _mentions(page.text, handle, prefix="@")
-            for _, handle in task.accounts
-        ):
-            return None, "identity_mismatch"
+    if (
+        field in _COUNTS
+        and 1900 <= value <= 2099
+        and not _stated_count(field, value, page.text)
+    ):
+        return None, "year_like_count"
+    if task.accounts and not _matches_account(page, task.accounts):
+        return None, "identity_mismatch"
     return PersonaRecord(
         task.task, task.subject, field, value, as_of, page.url, arm
     ), None

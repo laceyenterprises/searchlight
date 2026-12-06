@@ -93,6 +93,10 @@ class RecordedTransport(Transport):
         self.calls.append((method, url, dict(headers), json_body))
         expected_url, body = next(self.responses)
         assert url.split("?", 1)[0] == expected_url
+        if isinstance(body, Exception):
+            raise body
+        if isinstance(body, HttpResponse):
+            return body
         return HttpResponse(200, body)
 
 
@@ -253,7 +257,9 @@ def _run(arm, task, model, responses, *, queries=None, optouts=OptOuts()):
 def test_search_arm_recorded_responses(
     arm, family, subject, field, value, url, passage
 ):
-    task = search.search_task(family, PERSONA, creator=CREATOR, org=ORG)
+    task = search.search_task(
+        family, PERSONA, creator=CREATOR, org=ORG, freshness_days=30
+    )
     arm_profiles = search.load_search_profiles()
     writer_calls = []
 
@@ -289,13 +295,29 @@ def test_search_arm_recorded_responses(
     assert len(writer_calls) == 1
     assert task.query in writer_calls[0]["instructions"]
     assert len(model.payloads) == 2
+    request = calls[0][3]
     if arm == "parallel.search":
+        assert (
+            request["advanced_settings"]["source_policy"]["after_date"] == "2026-11-06"
+        )
         assert calls[0][3]["client_model"] == model.model_id
         assert calls[0][3]["session_id"] == calls[1][3]["session_id"]
         assert calls[0][3]["search_queries"] == queries["keyword_queries"]
     if arm == "exa.search":
+        assert request["startPublishedDate"] == "2026-11-06T00:00:00.000Z"
         assert calls[0][2]["Exa-Beta"] == "dynamic-highlights-2026-08-28"
+    if arm == "exa.research":
+        assert "Only use sources published on or after 2026-11-06." in request["query"]
+    if arm == "brave.search":
+        assert request["freshness"] == "2026-11-06to2026-12-06"
+    if arm == "firecrawl.search":
+        assert request["tbs"] == "cdr:1,cd_min:11/06/2026,cd_max:12/06/2026"
+    if arm == "tavily.search":
+        assert request["start_date"] == "2026-11-06"
     if arm == "perplexity.sonar":
+        assert (
+            request["tools"][0]["filters"]["search_after_date_filter"] == "11/06/2026"
+        )
         assert calls[0][3]["effort"] == "high"
         assert "search_context_size" not in calls[0][3]
         assert result.cost["usd"] == pytest.approx(0.021)
@@ -342,6 +364,77 @@ def test_perplexity_url_annotation_without_passage_does_not_earn_credit():
     assert result.evidence.dropped == (
         evidence.DroppedClaim(1, "source_text_unavailable"),
     )
+
+
+def test_perplexity_citation_matches_canonical_snippet_url():
+    arm = "perplexity.sonar"
+    url = "https://x.example/example-voice"
+    task = search.search_task("metrics", PERSONA, creator=CREATOR)
+    model = Extractor([{"field": "followers", "value": 12345, "source": 1}])
+    responses = recorded(arm, url, "@example-voice has 12345 followers.")
+    annotations = responses[-1][1]["output"][1]["content"][0]["annotations"]
+    annotations[0]["url"] += "?utm_source=perplexity#about"
+    result, _ = _run(arm, task, model, responses)
+    assert [record.source_url for record in result.evidence.records] == [url]
+
+
+def test_exa_fetch_deduplicates_citations_before_selecting_targets():
+    arm = "exa.research"
+    url = "https://x.example/example-voice"
+    task = search.search_task("metrics", PERSONA, creator=CREATOR)
+    model = Extractor([{"field": "followers", "value": 12345, "source": 1}])
+    responses = recorded(arm, url, "@example-voice has 12345 followers.")
+    citations = responses[1][1]["output"]["grounding"][0]["citations"]
+    citations[:] = [
+        {"url": f"{url}#about"},
+        {"url": f"{url}?utm_source=extra"},
+        {"url": f"{url}?ref=extra"},
+        {"url": "https://x.example/other"},
+        {"url": "https://x.example/private?utm_source=fixture-key"},
+    ]
+    result, calls = _run(arm, task, model, responses)
+    assert calls[-1][3]["urls"] == [url, "https://x.example/other"]
+    assert [record.source_url for record in result.evidence.records] == [url]
+
+
+def test_exa_search_deduplicates_result_urls_and_matches_returned_variant():
+    arm = "exa.search"
+    url = "https://x.example/example-voice"
+    task = search.search_task("metrics", PERSONA, creator=CREATOR)
+    model = Extractor([{"field": "followers", "value": 12345, "source": 1}])
+    responses = recorded(arm, url, "@example-voice has 12345 followers.")
+    responses[0][1]["results"] = [
+        {"url": f"{url}#about"},
+        {"url": f"{url}?utm_source=extra"},
+        {"url": "https://x.example/other"},
+    ]
+    responses[1][1]["results"][0]["url"] += "?utm_source=contents"
+    result, calls = _run(arm, task, model, responses)
+    assert calls[-1][3]["urls"] == [url, "https://x.example/other"]
+    assert [record.source_url for record in result.evidence.records] == [url]
+
+
+@pytest.mark.parametrize(
+    ("response", "status", "error", "basis"),
+    [
+        (HttpResponse(429, {}), "rate_limited", "post_step_http_429", "measured"),
+        (HttpResponse(503, {}), "failed", "post_step_http_503", "estimate"),
+        (TimeoutError(), "timeout", "post_step_timeout", "estimate"),
+    ],
+)
+def test_failed_exa_fetch_is_not_successful_evidence(response, status, error, basis):
+    arm = "exa.research"
+    task = search.search_task("metrics", PERSONA, creator=CREATOR)
+    model = Extractor([])
+    responses = recorded(arm, "https://x.example/example-voice", "12345 followers.")
+    responses[1][1]["costDollars"] = {"total": 0.5}
+    responses[-1] = ("https://api.exa.ai/contents", response)
+    result, _ = _run(arm, task, model, responses)
+    assert (result.status, result.error) == (status, error)
+    assert result.cost["basis"] == basis
+    assert result.cost["usd"] == pytest.approx(0.5 if basis == "measured" else 0.503)
+    assert result.evidence == evidence.Evidence((), ())
+    assert not model.payloads
 
 
 def test_unsupported_claims_use_only_the_selected_source():
@@ -417,6 +510,62 @@ def test_opted_out_creator_is_not_queried():
             creator=CREATOR,
             optouts=OptOuts(handles=frozenset({"example-voice"})),
         )
+
+
+@pytest.mark.parametrize("family", ["metrics", "content"])
+def test_name_optout_rejects_prebuilt_creator_task(family):
+    task = search.search_task(family, PERSONA, creator=CREATOR)
+    model = Extractor([])
+    with pytest.raises(PersonaError, match="opted-out"):
+        _run(
+            "brave.search",
+            task,
+            model,
+            [],
+            optouts=OptOuts(names=frozenset({"creator a"})),
+        )
+
+
+@pytest.mark.parametrize(
+    ("platform", "url"),
+    [
+        ("substack", "https://example-voice.substack.com/p/post"),
+        ("medium", "https://example-voice.medium.com/post"),
+        ("github", "https://example-voice.github.io/post"),
+        ("bluesky", "https://bsky.app/profile/example-voice.bsky.social"),
+    ],
+)
+def test_opted_out_url_is_neither_fetched_nor_sent_as_text(platform, url):
+    arm = "exa.research"
+    task = search.search_task("discovery", PERSONA)
+    model = Extractor([])
+    responses = recorded(arm, url, f"Public reference: <{url}>\nOther material.")
+    result, _ = _run(
+        arm,
+        task,
+        model,
+        responses[:-1],
+        optouts=OptOuts(accounts=frozenset({(platform, "example-voice")})),
+    )
+    assert result.status == "ok"
+    assert (
+        evidence.evidence_url(url, OptOuts(handles=frozenset({"example-voice"})), "")
+        is None
+    )
+    assert model.payloads[0]["sources"] == []
+    assert model.payloads[0]["answer"] == "Other material."
+
+
+def test_subdomain_creator_with_stated_count_can_earn_credit():
+    creator = Creator(
+        "creator-a", "Creator A", True, (PublicAccount("substack", "example-voice"),)
+    )
+    task = search.search_task("metrics", PERSONA, creator=creator)
+    url = "https://example-voice.substack.com/p/weekly-notes"
+    model = Extractor([{"field": "followers", "value": 2000, "source": 1}])
+    responses = recorded("brave.search", url, "This newsletter has 2000 followers.")
+    result, _ = _run("brave.search", task, model, responses)
+    assert [record.value for record in result.evidence.records] == [2000]
 
 
 def test_firecrawl_description_alone_is_not_page_evidence():

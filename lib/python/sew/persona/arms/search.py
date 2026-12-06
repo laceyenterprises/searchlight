@@ -21,7 +21,7 @@ from ...providers import (
 from ..catalog import PersonaSpec, TargetOrg
 from ..policy import Creator, OptOuts, PersonaError
 from . import sources
-from .evidence import Evidence, evidence_url, extract_records
+from .evidence import Evidence, evidence_url, extract_records, opted_out_name
 
 PROFILE_DIR = Path("config/persona/profiles")
 
@@ -174,10 +174,10 @@ def run_search_arm(
         or getattr(extractor, "model_id", extractor_model) != extractor_model
     ):
         raise PersonaError("persona extractor must match the run's pinned model")
-    if any(
+    if opted_out_name(task.query, optouts) or any(
         optouts.matches_handle(platform, handle) for platform, handle in task.accounts
     ):
-        raise PersonaError("persona search task targets an opted-out account")
+        raise PersonaError("persona search task targets an opted-out creator")
     if not profile.runnable or not _fits(task.query) or task.task not in FIELDS:
         raise PersonaError("invalid persona search arm or task")
     shared = profiles.load_shared(module_root() / PROFILE_DIR)
@@ -234,17 +234,21 @@ def run_search_arm(
     bodies = [response.body]
     billed = 1
     evidence = empty
-    if not error:
-        answer, pages = sources.material(profile, response.body)
+    if error:
+        status = "failed"
+    else:
+
+        def project_url(raw_url: object) -> str | None:
+            return evidence_url(raw_url, optouts, secret)
+
+        answer, pages = sources.material(profile, response.body, project_url)
         for step in profile.post_steps:
-            targets = [url for url in pages if evidence_url(url, optouts, secret)][
-                : step.get("top_k", 3)
-            ]
+            targets = list(pages)[: step.get("top_k", 3)]
             if not targets:
                 continue
             method, endpoint = step["endpoint"].split(maxsplit=1)
             body = profiles.render(step["params"], {**values, "TOP_K_URLS": targets})
-            fetched, _ = insight._send(
+            fetched, fetch_error = insight._send(
                 transport,
                 method,
                 endpoint,
@@ -254,23 +258,33 @@ def run_search_arm(
                 sleep=sleep,
                 retries=0,
             )
+            if fetched is None:
+                billed += 1
+                status = fetch_error or "failed"
+                error = f"post_step_{status}"
+                break
+            status = classify_http_status(fetched.status_code)
+            if status != "ok":
+                billed += fetched.status_code >= 500
+                error = f"post_step_http_{fetched.status_code}"
+                break
             billed += 1
-            if fetched and fetched.status_code < 300:
-                bodies.append(fetched.body)
-                sources.merge_pages(profile, pages, targets, fetched.body)
-        evidence = extract_records(
-            extractor,
-            task,
-            FIELDS[task.task].split(),
-            profile.arm_id,
-            run_date,
-            answer,
-            pages,
-            optouts=optouts,
-            secret=secret,
-        )
+            bodies.append(fetched.body)
+            sources.merge_pages(profile, pages, targets, fetched.body, project_url)
+        if not error:
+            evidence = extract_records(
+                extractor,
+                task,
+                FIELDS[task.task].split(),
+                profile.arm_id,
+                run_date,
+                answer,
+                pages,
+                optouts=optouts,
+                secret=secret,
+            )
     return SearchResult(
-        "failed" if error else "ok",
+        status,
         error,
         evidence,
         insight._cost(profile, bodies, billed),
