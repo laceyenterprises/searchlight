@@ -1,6 +1,7 @@
 import csv
 import json
 import shutil
+import unicodedata
 from copy import deepcopy
 from datetime import date
 from pathlib import Path
@@ -186,6 +187,76 @@ def test_discovery_normalizes_platforms_for_optouts_and_aliases(tmp_path):
     assert visible == ()
     assert expanded.matches_handle("bluesky", "example-alias")
     assert public_discovery_rows(creators, policy) == []
+
+
+@pytest.mark.parametrize(
+    ("entry", "name", "handle"),
+    [
+        ("name:José Example", unicodedata.normalize("NFD", "José Example"), "example"),
+        ("name:José Example", "Jose\u200b\u0301 Example", "example"),
+        ("youtube:example", "Example Voice", "＠ｅｘａｍｐｌｅ"),
+        ("example", "Example Voice", "exam\u200bple"),
+        ("youtube:Ｉ", "Example Voice", "i"),
+        ("youtube:İ", "Example Voice", "İ"),
+        ("youtube:¼", "Example Voice", "¼"),
+    ],
+)
+def test_discovery_normalizes_unicode_optouts(tmp_path, entry, name, handle):
+    path = tmp_path / "optout.txt"
+    path.write_text(f"{entry}\n", encoding="utf-8")
+    creator = Creator(
+        "creator-unicode",
+        name,
+        True,
+        (PublicAccount("youtube", handle, 15_000),),
+    )
+
+    assert public_discovery_rows((creator,), load_optouts(path)) == []
+
+
+def test_name_optouts_keep_hashes_and_handle_comments(tmp_path):
+    path = tmp_path / "optout.txt"
+    path.write_text(
+        "  # comment\n"
+        "name:C# Weekly\n"
+        "name:#100DaysOfCode Host\n"
+        "exclude-all # comment: all platforms\n"
+        "youtube:exclude-youtube # comment\n",
+        encoding="utf-8",
+    )
+    creators = tuple(
+        Creator(
+            f"creator-{index}", name, True, (PublicAccount(platform, handle, 15_000),)
+        )
+        for index, (name, platform, handle) in enumerate(
+            (
+                ("C# Weekly", "youtube", "cweekly"),
+                ("#100DaysOfCode Host", "youtube", "codehost"),
+                ("C", "youtube", "c"),
+                ("Excluded Everywhere", "bluesky", "exclude-all"),
+                ("Excluded on YouTube", "youtube", "exclude-youtube"),
+                ("Kept on Bluesky", "bluesky", "exclude-youtube"),
+            )
+        )
+    )
+
+    assert public_discovery_rows(creators, load_optouts(path)) == [
+        {"voice": "C", "followers": 15_000},
+        {"voice": "Kept on Bluesky", "followers": 15_000},
+    ]
+
+
+def test_malformed_discovery_name_is_refused(study_files):
+    policy = load_study_set(study_files).optouts
+    creator = Creator(
+        "creator-invalid",
+        None,
+        True,
+        (PublicAccount("youtube", "example-handle", 15_000),),
+    )
+
+    with pytest.raises(PersonaError, match="^creator name must be text$"):
+        public_discovery_rows((creator,), policy)
 
 
 @pytest.mark.parametrize("platform", [None, "   ", "like a platform"])

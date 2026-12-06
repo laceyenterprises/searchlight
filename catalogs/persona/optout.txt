@@ -1,2 +1,4 @@
 # One public handle per line to exclude it on every platform (optional @).
-# Use platform:@handle to limit the match, or name:Display Name for an exact name.
+# Use platform:@handle to limit the match, or name:Display Name to match the full name.
+# A leading # starts a comment. Inline # starts a comment in handle entries.
+# In name: entries, # is part of the display name.
