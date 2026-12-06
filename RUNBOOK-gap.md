@@ -356,7 +356,8 @@ Gap admission requires floor ≤ 20% and ceiling ≥ 80%; controls require floor
 Brief tasks are graded by two judges: claude-code (primary, decides the verdict)
 and codex (second, measures agreement). Pin both so a CLI update cannot change
 the grader between batteries. The baseline pins are `claude-opus-5-5` on the
-claude-code harness and `gpt-6.1-sol` on the codex harness:
+claude-code harness and `gpt-6.1-sol` on the codex harness. Before the first
+pinned battery, confirm that the target Codex harness accepts `gpt-6.1-sol`.
 
 ```bash
 bin/hq-sew gap calibrate --harness codex --model MODEL_ID --reps 5 --wheelhouse /tmp/gap-wheelhouse --judge-model claude-opus-5-5 --second-judge-model gpt-6.1-sol
@@ -371,11 +372,14 @@ include a brief; code tasks are graded by their verifier and record no judges.
 The calibration record and the battery's `runner-state.json` both carry a
 `judges` list with each judge's `model_id` and `model_origin`, plus
 `judge_warnings`. A battery whose judge models differ from its calibration's is
-refused before any state is written, and so is a resume whose judges changed:
-calibration and battery must share judges. Pass the same flags to both, or
-recalibrate. A calibration written before judge recording has no list to
-compare; the battery runs and its manifest warns. Judge entries inside each
-stored grade also carry the `model_id`, or `unrecorded`.
+refused before any state is written. Pass the same flags to both, or
+recalibrate. A brief battery can resume only with the same judges, model IDs
+and model origins it recorded. Reuse the original pin flags and harness config
+even if the default resolves to the same model ID. Start a new run if the
+saved brief battery predates judge recording. A calibration written before
+judge recording can still be used, and the new battery manifest warns that
+its judge models cannot be compared. Judge entries inside each stored grade
+also carry the `model_id`, or `unrecorded`.
 
 With no flag a judge runs on its harness default, as before. The manifest then
 records the model the harness reports (codex: the model its config selects), or

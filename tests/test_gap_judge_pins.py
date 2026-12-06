@@ -171,6 +171,63 @@ def test_resume_with_different_judges_is_refused(battery):
         run(**run_kwargs, **pins, run_root=destination, resume=True)
 
 
+@pytest.fixture
+def interrupted_battery(battery):
+    calibration_kwargs, run_kwargs, tmp_path = battery
+    pins = dict(judge_model="claude-opus-5-5", second_judge_model="gpt-6.1-sol")
+    _, calibration_path = calibrate(**calibration_kwargs, **pins)
+    run_kwargs["run_root"] = tmp_path / "battery"
+
+    def interrupt(config, output):
+        if config.provider_id == "ceiling":
+            raise KeyboardInterrupt
+        return _execute(config, output)
+
+    with pytest.raises(KeyboardInterrupt):
+        run(**(run_kwargs | {"execute": interrupt}), **pins)
+    runner_state = run_kwargs["run_root"] / "runner-state.json"
+    assert len(json.loads(runner_state.read_text())["entries"]) == 1
+    return run_kwargs, pins, calibration_path, runner_state
+
+
+@pytest.mark.parametrize("legacy_judges", [None, []])
+def test_resume_without_recorded_brief_judges_is_refused(interrupted_battery, legacy_judges):
+    run_kwargs, pins, calibration_path, runner_state = interrupted_battery
+    calibration = json.loads(calibration_path.read_text())
+    del calibration["judges"], calibration["judge_warnings"]
+    _write(calibration_path, calibration)
+    state = json.loads(runner_state.read_text())
+    state["calibration"] = calibration
+    del state["judges"], state["judge_warnings"]
+    if legacy_judges is not None:
+        state["judges"] = legacy_judges
+    _write(runner_state, state)
+
+    with pytest.raises(RunnerError, match="without recorded judges"):
+        run(**run_kwargs, **pins, resume=True)
+    assert json.loads(runner_state.read_text()) == state
+
+
+def test_resume_requires_the_same_pin_origin(interrupted_battery, tmp_path, monkeypatch):
+    run_kwargs, pins, _, runner_state = interrupted_battery
+    home = tmp_path / "codex-config"
+    home.mkdir()
+    (home / "config.toml").write_text(f'model = "{pins["second_judge_model"]}"\n')
+    monkeypatch.setenv("CODEX_HOME", str(home))
+    before = json.loads(runner_state.read_text())
+    unpinned = dict(judge_model=pins["judge_model"])
+
+    with pytest.raises(RunnerError, match="judge model origins differ"):
+        run(**run_kwargs, **unpinned, resume=True)
+    assert json.loads(runner_state.read_text()) == before
+
+    run(**run_kwargs, **pins, resume=True)
+    after = json.loads(runner_state.read_text())
+    assert len(after["entries"]) == 2
+    assert after["judges"] == before["judges"]
+    assert after["judge_warnings"] == before["judge_warnings"] == []
+
+
 def test_no_flag_keeps_the_harness_default_and_records_the_warning(battery):
     calibration_kwargs, run_kwargs, _ = battery
     record, _ = calibrate(**calibration_kwargs)

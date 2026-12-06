@@ -258,11 +258,26 @@ def _run_locked(
         if state["matrix"] != matrix or state["calibration"] != calibration:
             raise RunnerError("GAP resume matrix or calibration changed")
         recorded = state.get("judges")
-        if recorded and manifest["judges"] and recorded != manifest["judges"]:
+        current = manifest["judges"]
+        if any(catalog[task]["task_type"] == "brief" for task in selected):
+            if not recorded:
+                raise RunnerError(
+                    "GAP cannot resume a brief battery without recorded judges; start a new run"
+                )
+            if not current:
+                raise RunnerError("GAP resume requires the original brief judges")
+        if recorded and current and recorded != current:
             try:
                 refuse_judge_mismatch({"judges": recorded}, manifest, against="run")
             except ValueError as exc:
                 raise RunnerError(str(exc)) from exc
+            if [judge.get("model_origin") for judge in recorded] != [
+                judge.get("model_origin") for judge in current
+            ]:
+                raise RunnerError(
+                    "GAP resume judge model origins differ from the saved run; "
+                    "use the original judge pin flags and harness config, or start a new run"
+                )
     else:
         state = dict(
             schema_version="gap-run-v1",
