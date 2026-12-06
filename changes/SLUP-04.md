@@ -47,6 +47,6 @@ MCP config. They render on the methodology page as "<Vendor> (baseline)" cards. 
 `tests/test_vendor_pricing.py` (pins, baselines, Firecrawl data tools absent, baseline rendering).
 
 `enabled_tools` is a pricing-parity manifest. Searchlight's stdio relay applies the Firecrawl list to discovery and
-calls for `firecrawl-mcp@3.42.0` and refuses to launch that pin when the relay is unavailable. The other arms and
-Firecrawl baseline keep their server-defined tool exposure. The stdio regression test verifies that excluded calls
-never reach Firecrawl and that ordinary search and scrape still pass through.
+calls for versioned `firecrawl-mcp` packages and refuses to launch them when the relay is unavailable. The historical
+`firecrawl-mcp@3.26.0` baseline and the other arms keep their server-defined tool exposure. The stdio regression test
+verifies that excluded calls never reach Firecrawl and that ordinary search and scrape still pass through.
