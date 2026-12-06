@@ -66,9 +66,10 @@ def test_isolated_surface(fake_pi, tmp_path, arm):
 
 def test_version_and_model_refused(fake_pi, tmp_path):
     assert version_status(str(fake_pi), environment(fake_pi)).startswith('ok')
-    fake_pi.write_text('#!/bin/sh\necho 1.7.0\n')
-    with pytest.raises(SchemaError, match='version'):
+    fake_pi.write_text('#!/bin/sh\necho 1.7.99\n')
+    with pytest.raises(SchemaError, match=r'Pi requires version >= 1\.8\.0'):
         prepare_arm_spawn(config(), tmp_path, environment(fake_pi), harness_auth='litellm')
+    assert not (tmp_path / 'pi-agent').exists()
     with pytest.raises(SchemaError, match='explicit'):
         prepare_arm_spawn(replace(config(), model_id=None), tmp_path, {}, harness_auth='account')
 

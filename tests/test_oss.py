@@ -274,17 +274,36 @@ def test_earlier_catalog_pins_are_unchanged():
 def test_harness_floors_match_their_stubs_and_docs():
     from sew.harnesses import hermes, opencode, pi
     assert hermes.MIN_VERSION == (0, 23, 6) and opencode.MIN_VERSION == '1.19.6' and pi.MIN_VERSION == '1.8.0'
+    hermes_floor = '.'.join(map(str, hermes.MIN_VERSION))
+    opencode_floor = opencode.MIN_VERSION
+    pi_floor = pi.MIN_VERSION
     root = Path(__file__).resolve().parents[1]
-    table = (root / 'WORKBENCH.md').read_text()
-    for row in ('| Hermes Agent | 0.23.6 (pending re-qualification) |',
-                '| Opencode | 1.19.6 (pending re-qualification) |',
-                '| Pi (npm `@earendil-works/pi-coding-agent`) | 1.8.0 (pending re-qualification) |'):
-        assert row in table
-    readme = (root / 'README.md').read_text()
-    for text in ('`hermes` 0.23.6 or newer, pending re-qualification', '`opencode` 1.19.6 or newer, pending re-qualification',
-                 '`pi` 1.8.0 or newer, pending re-qualification, from npm `@earendil-works/pi-coding-agent`'):
-        assert text in readme
-    assert 'mariozechner' not in readme + table
+    references = {
+        'WORKBENCH.md': (
+            f'| Hermes Agent | {hermes_floor} (pending re-qualification) |',
+            f'| Opencode | {opencode_floor} (pending re-qualification) |',
+            f'| Pi (npm `@earendil-works/pi-coding-agent`) | {pi_floor} (pending re-qualification) |',
+        ),
+        'README.md': (
+            f'| native (OSS) | harness built-in | Opencode >= {opencode_floor} (pending re-qualification) |',
+            f'`hermes` {hermes_floor} or newer, pending re-qualification',
+            f'`opencode` {opencode_floor} or newer, pending re-qualification',
+            f'`pi` {pi_floor} or newer, pending re-qualification, from npm `@earendil-works/pi-coding-agent`',
+            f'Hermes Agent search cells require Hermes >= {hermes_floor} (pending re-qualification)',
+            f'the {hermes_floor} floor has not been re-qualified',
+            f'Opencode >= {opencode_floor} (pending re-qualification) with OSS models',
+            f'Pi requires version {pi_floor} or newer (pending re-qualification',
+        ),
+        'docs/opencode.md': (
+            f'Searchlight supports Opencode **{opencode_floor} or newer** (pending re-qualification',
+            f'The {opencode_floor} floor is pending re-qualification',
+        ),
+    }
+    for filename, expected_references in references.items():
+        document = (root / filename).read_text()
+        for reference in expected_references:
+            assert reference in document, f'{filename} is missing {reference!r}'
+        assert 'mariozechner' not in document
 
 
 def test_proxy_host_reads_only_its_named_key(tmp_path):
