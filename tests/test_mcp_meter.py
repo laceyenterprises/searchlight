@@ -1139,6 +1139,8 @@ def test_v2_meter_sums_a_per_sku_usage_list(tmp_path: Path) -> None:
         {"cost_usd": -1},
         {"cost_usd": True},
         {"cost_usd": float("inf")},
+        {"cost_usd": 10**400},
+        [{"cost_usd": 1e308}, {"cost_usd": 1e308}],
         [{"cost_usd": 0.001}, {"count": 2}],
     ],
 )

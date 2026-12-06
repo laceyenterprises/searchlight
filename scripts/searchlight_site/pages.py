@@ -598,7 +598,9 @@ def methodology_page(configs: list[dict], target: str = 'pages', body_only: bool
             'Provider cards list pricing coverage. For Brave 2.2.0, Firecrawl 3.42.0 and Perplexity 1.5.0, '
             "Searchlight's relay limits discovery and calls to the listed tools. "
             'It also blocks Alexandria requests through <code>firecrawl_scrape</code> on Firecrawl 3.42.0. '
-            "A baseline card keeps a vendor's previous pin for one battery.</p>" + provider_cards(configs)),
+            "A baseline card keeps a vendor's previous pin for one battery. "
+            "Parallel MCP 2.0 selects its two tools at the server through the endpoint's "
+            "<code>tools</code> parameter.</p>" + provider_cards(configs)),
             'providers'),
         more('Reproduce, correct, contribute', (
             "<p>Install Searchlight, run <code>sew doctor</code>, then follow each study's <code>reproduce.md</code>. Raw "

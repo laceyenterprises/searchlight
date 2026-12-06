@@ -107,8 +107,8 @@ def parallel_usage_cost(result: Any) -> dict[str, Any]:
     """Spend Parallel MCP 2.0 reports on a tool result, else ``{}``.
 
     ``_meta["parallel/usage"]`` carries ``cost_usd``: one object, or one entry
-    per SKU (a list, or an object keyed by SKU) that is summed. Any entry
-    without a usable number leaves the call to the tariff, never half-measured.
+    per SKU (a list, or an object keyed by SKU) that is summed. The tariff
+    applies if any entry is unusable or the total is non-finite.
     """
 
     meta = result.get("_meta") if isinstance(result, Mapping) else None
@@ -123,7 +123,12 @@ def parallel_usage_cost(result: Any) -> dict[str, Any]:
         cost = entry.get("cost_usd") if isinstance(entry, Mapping) else None
         if isinstance(cost, bool) or not isinstance(cost, int | float) or not 0 <= cost < math.inf:
             return {}
-        total += cost
+        try:
+            total += cost
+        except OverflowError:
+            return {}
+    if not math.isfinite(total):
+        return {}
     return {"provider_cost": {"currency": "USD", "total": total}}
 
 

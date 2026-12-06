@@ -655,8 +655,8 @@ Two Parallel arms exist so one battery can run both and compare them.
 
 | Arm | Server | Transport | Credential |
 |---|---|---|---|
-| `parallel-web` (baseline) | `search.parallel.ai/mcp-oauth` | stdio, through `mcp-remote@0.14.3` | `header_from_env` file, as above |
-| `parallel-web-v2` | `mcp.parallel.ai/mcp` | native HTTP, no `mcp-remote` | `Authorization: Bearer ${SEW_PARALLEL_WEB_API_KEY}` header reference |
+| `parallel-web` (baseline) | `search.parallel.ai/mcp-oauth` | stdio, through `mcp-remote@0.17.4` | `header_from_env` file, as above |
+| `parallel-web-v2` | `mcp.parallel.ai/mcp?tools=web_fetch,web_search` | native HTTP, no `mcp-remote` | `Authorization: Bearer ${SEW_PARALLEL_WEB_API_KEY}` header reference |
 
 The baseline's configuration, rendered spawn files and metering are unchanged;
 historical bundles keep measuring what they measured. Do not edit it to chase
@@ -664,7 +664,7 @@ the new server. Compare the arms in one battery, one axis at a time.
 
 ```yaml
 parallel-web-v2:
-  url: https://mcp.parallel.ai/mcp
+  url: https://mcp.parallel.ai/mcp?tools=web_fetch,web_search
   headers:
     Authorization: "Bearer ${SEW_PARALLEL_WEB_API_KEY}"
   enabled_tools: [web_fetch, web_search]
@@ -672,16 +672,16 @@ parallel-web-v2:
 
 - **The key is a reference, never a value.** Config load refuses an unset
   variable but keeps `${SEW_PARALLEL_WEB_API_KEY}` in the config. Claude Code
-  receives `{"type": "http", "url": ..., "headers": {...}}` and expands the
-  reference itself. Codex receives `bearer_token_env_var = "SEW_PARALLEL_WEB_API_KEY"`;
+  receives `{"type": "http", "url": ..., "headers": {...}}` with the reference
+  intact. Expansion in a `--mcp-config` header remains unverified. Codex
+  receives `bearer_token_env_var = "SEW_PARALLEL_WEB_API_KEY"`;
   a Codex header reference of any other shape is refused. The harness child
   inherits only that variable, and its value is scrubbed from captured output
   like any other credential. No key file is written.
-- **`enabled_tools` is enforced.** Without a `tools` query parameter the server
-  also lists `web_decisions`, `image_search`, `find_verticals`, `search_vertical`
-  and, with a key, `web_research`. The allow-list keeps the arm at the
-  baseline's two tools: Codex gets `enabled_tools`, and Claude Code pre-approves
-  only the named tools (headless mode refuses the rest).
+- **Tool selection.** The endpoint's `tools` query parameter selects
+  `web_fetch` and `web_search` at the server. Keep `enabled_tools` in sync.
+  Codex uses it to filter tools, and Claude Code uses it to pre-approve them.
+  Headless Claude Code behavior still needs a live cell check.
 - **Mode.** The v2 `web_search` has no `mode` argument; the server default is
   `fast`. The arm sets no override, so the tariff is fixed at fast mode.
 - **Metering.** `sew.mcp_meter` reads each call's spend from
@@ -696,10 +696,10 @@ parallel-web-v2:
   stdio bridge sits in front of the v2 server, a live v2 cell reports its vendor
   cost as unknown; the receipt reader and tariff apply to any record that does
   pass through `CallMeter`.
-- **Not verified live.** The exact JSON shape of `_meta["parallel/usage"]`, and
-  Claude Code's `${...}` expansion in a `--mcp-config` file, come from Parallel's
-  and Anthropic's public documentation; no paid call or live probe was made.
-  Check one metered v2 call before relying on the numbers.
+- **Receipt verification.** Parallel documents the fields in
+  `_meta["parallel/usage"]`. The exact JSON shape has synthetic test coverage
+  and remains unverified against a live authenticated receipt. Check one
+  metered v2 call before relying on the numbers.
 
 **When to retire the baseline.** Keep `parallel-web` until a battery that ran
 both arms on the same suite has published with both rows. After that, retire it

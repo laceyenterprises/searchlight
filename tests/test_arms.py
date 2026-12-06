@@ -700,13 +700,13 @@ def _v2_config(tmp_path: Path, harness_id: str) -> HarnessRunConfig:
     )
 
 
-def test_v2_arm_entry_is_native_http_with_an_environment_reference() -> None:
+def test_v2_arm_entry_uses_the_baseline_tools_at_the_http_endpoint() -> None:
     import yaml
 
     entry = yaml.safe_load((MODULE_ROOT / "config/provider-arm-tools.yaml").read_text())[
         "providers"
     ]["parallel-web-v2"]
-    assert entry["url"] == "https://mcp.parallel.ai/mcp"
+    assert entry["url"] == "https://mcp.parallel.ai/mcp?tools=" + ",".join(entry["enabled_tools"])
     assert entry["headers"] == {"Authorization": "Bearer ${" + KEY_VAR + "}"}
     assert "command" not in entry and "args" not in entry  # no mcp-remote
     assert entry["enabled_tools"] == ["web_fetch", "web_search"]
@@ -733,7 +733,7 @@ def test_v2_claude_code_shape_renders_an_http_server_with_the_key_as_a_reference
         "mcpServers": {
             "parallel-v2": {
                 "type": "http",
-                "url": "https://mcp.parallel.ai/mcp",
+                "url": "https://mcp.parallel.ai/mcp?tools=web_fetch,web_search",
                 "headers": {"Authorization": "Bearer ${" + KEY_VAR + "}"},
             }
         }
@@ -760,7 +760,7 @@ def test_v2_codex_shape_renders_an_http_server_with_the_key_as_a_reference(
     text = surface.mcp_config_path.read_text(encoding="utf-8")
     assert SYNTHETIC_KEY not in text
     server = tomllib.loads(text)["mcp_servers"]["parallel-v2"]
-    assert server["url"] == "https://mcp.parallel.ai/mcp"
+    assert server["url"] == "https://mcp.parallel.ai/mcp?tools=web_fetch,web_search"
     assert server["bearer_token_env_var"] == KEY_VAR
     assert server["enabled_tools"] == ["web_fetch", "web_search"]
     assert server["required"] is True

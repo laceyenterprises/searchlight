@@ -276,7 +276,7 @@ def claude_code_arm_spawn(
     enabled_tools = _enabled_tools(server_config) if contract.kind == "provider" else None
     header_env = _header_env(server_config, source_env) if contract.kind == "provider" else {}
     if contract.kind == "provider" and server_config.get("url") and not server_config.get("command"):
-        # A native HTTP server: Claude Code expands ${NAME} in headers itself.
+        # Pass header references through for the HTTP client to resolve.
         server_config = {
             "type": "http",
             **{k: v for k, v in server_config.items() if k != "enabled_tools"},
@@ -321,8 +321,7 @@ def claude_code_arm_spawn(
         else ""
     )
     if enabled_tools is not None:
-        # An allow-list pre-approves only the named tools; in headless mode
-        # an unapproved tool is refused, so the server's other tools stay out.
+        # Pre-approve the configured tools. The endpoint controls what it exposes.
         allowed = ",".join(f"mcp__{contract.mcp_server_name}__{tool}" for tool in enabled_tools)
     extra_args = ()
     if workspace:
