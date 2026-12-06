@@ -1079,3 +1079,113 @@ def test_host_meter_receives_call_and_failure_keeps_local_record(tmp_path, monke
     assert len(seen) == 1
     assert seen[0]["provider_id"] == "brave"
     assert list(meter.call_dir.glob("brave-*.json"))
+
+
+# ── Parallel MCP 2.0: measured spend from `_meta`, tariff as the fallback ─────
+
+
+def _with_meta(body: Any, usage: Any) -> dict[str, Any]:
+    return {**_text(body), "_meta": {"parallel/usage": usage}}
+
+
+def _v2_price(record: dict[str, Any]) -> dict[str, Any]:
+    response = record["response"]
+    return vendor_call_cost(
+        vendor_call(
+            provider_id=record["provider_id"],
+            status=record["status"],
+            ended_at=record["ended_at"],
+            provider_cost=response.get("provider_cost"),
+            provider_units=response.get("provider_units"),
+            pricing_tier=response.get("pricing_tier"),
+        ),
+        load_price_table(),
+    )
+
+
+def test_v2_meter_prefers_the_meta_cost_over_the_tariff(tmp_path: Path) -> None:
+    record = _call(
+        _meter(tmp_path, "parallel-web-v2"),
+        "web_search",
+        {"objective": "synthetic", "search_queries": ["synthetic"]},
+        _with_meta({"results": []}, {"cost_usd": 0.00123}),
+    )
+    meter = record["response"]["meter"]
+    assert meter["basis"] == "response"
+    assert record["response"]["provider_cost"] == {"currency": "USD", "total": 0.00123}
+    assert "pricing_tier" not in record["response"]
+    price = _v2_price(record)
+    assert price["basis"] == "measured"
+    assert price["amount_usd"] == pytest.approx(0.00123)
+
+
+def test_v2_meter_sums_a_per_sku_usage_list(tmp_path: Path) -> None:
+    usage = [
+        {"name": "search_fast", "count": 1, "cost_usd": 0.001},
+        {"name": "extra_results", "count": 3, "cost_usd": 0.003},
+    ]
+    record = _call(
+        _meter(tmp_path, "parallel-web-v2"), "web_search", {}, _with_meta({"results": []}, usage)
+    )
+    assert record["response"]["provider_cost"]["total"] == pytest.approx(0.004)
+
+
+@pytest.mark.parametrize(
+    "usage",
+    [
+        None,
+        {},
+        {"cost_usd": "0.001"},
+        {"cost_usd": -1},
+        {"cost_usd": True},
+        {"cost_usd": float("inf")},
+        [{"cost_usd": 0.001}, {"count": 2}],
+    ],
+)
+def test_v2_meter_falls_back_when_meta_cost_is_missing_or_unusable(
+    tmp_path: Path, usage: Any
+) -> None:
+    body = _with_meta({"results": []}, usage)
+    record = _call(_meter(tmp_path, "parallel-web-v2"), "web_search", {}, body)
+    assert record["response"]["meter"]["basis"] == "tariff"
+    assert "provider_cost" not in record["response"]
+    assert record["response"]["pricing_tier"] == "search:fast"
+    price = _v2_price(record)
+    assert price["basis"] != "measured"
+    assert price["amount_usd"] == pytest.approx(0.001)  # fast mode: $1 per 1,000 requests
+
+
+def test_v2_meter_falls_back_to_the_tariff_when_meta_is_absent(tmp_path: Path) -> None:
+    meter = _meter(tmp_path, "parallel-web-v2")
+    search = _call(meter, "web_search", {"objective": "synthetic"}, _text({"results": []}))
+    assert search["response"]["meter"]["basis"] == "tariff"
+    assert _v2_price(search)["amount_usd"] == pytest.approx(0.001)
+    fetch = _call(
+        meter,
+        "web_fetch",
+        {"urls": ["https://example.test/a", "https://example.test/b"]},
+        _text({}),
+    )
+    assert fetch["response"]["meter"]["basis"] == "estimated_from_request"
+    assert fetch["response"]["pricing_tier"] == "extract:page"
+    assert _v2_price(fetch)["amount_usd"] == pytest.approx(0.002)  # $1 per 1,000 URLs
+
+
+def test_v2_meta_cost_is_not_read_from_a_failed_call_or_the_baseline_arm(tmp_path: Path) -> None:
+    failed = _call(
+        _meter(tmp_path, "parallel-web-v2"),
+        "web_search",
+        {},
+        {**_with_meta({}, {"cost_usd": 0.5}), "isError": True},
+    )
+    assert "provider_cost" not in failed["response"]
+    assert failed["response"]["meter"]["basis"] == "unpriced"
+    # The baseline arm never reported `_meta` spend; its metering is unchanged.
+    baseline = _call(
+        _meter(tmp_path, "parallel-web"),
+        "web_search",
+        {"mode": "fast"},
+        _with_meta({"results": []}, {"cost_usd": 0.5}),
+    )
+    assert baseline["response"]["meter"]["basis"] == "tariff"
+    assert "provider_cost" not in baseline["response"]

@@ -533,9 +533,10 @@ def provider_cards(configs: list[dict]) -> str:
     cards = []
     for cfg in configs:
         tools = ''.join(f'<code>{esc(t)}</code>' for t in cfg['tools'])
-        version = esc(cfg['package']) + (f' → {esc(cfg["remote"])}' if cfg['remote'] else '')
+        version = (esc(cfg['remote']) if cfg['native_http']
+                   else esc(cfg['package']) + (f' → {esc(cfg["remote"])}' if cfg['remote'] else ''))
         cards.append(f'<div class="pcard"><h3>{esc(cfg["label"])}</h3>'
-                     f'<p>{"Hosted connector via mcp-remote" if cfg["remote"] else "Local connector (npx)"}</p>'
+                     f'<p>{"Hosted connector, native HTTP" if cfg["native_http"] else "Hosted connector via mcp-remote" if cfg["remote"] else "Local connector (npx)"}</p>'
                      f'<p class="ver"><code>{version}</code></p>'
                      f'<details class="more-info"><summary>{len(cfg["tools"])} tools in the pricing manifest</summary>'
                      f'<p class="tools">{tools}</p>'

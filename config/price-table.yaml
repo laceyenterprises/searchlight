@@ -95,6 +95,18 @@ vendors:
       task:ultra2x: 0.600
       task:ultra4x: 1.200
       task:ultra8x: 2.400
+  parallel-web-v2:
+    # Parallel MCP 2.0 reports each call's spend itself
+    # (`_meta["parallel/usage"].cost_usd`); this published rate prices a call
+    # that does not. Fast mode is the server default and Extract bills per URL.
+    meter: requests
+    rate_basis: published_list_price
+    source: https://docs.parallel.ai/getting-started/pricing
+    as_of: "2026-12-06"
+    usd_per_additional_result: 0.001
+    usd_per_request:
+      extract:page: 0.001
+      search:fast: 0.001
 
   brave:
     # Search plan: every search endpoint (web, news, images, videos, local,

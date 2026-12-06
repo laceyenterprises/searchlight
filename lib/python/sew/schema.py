@@ -24,6 +24,7 @@ PROVIDERS = frozenset(
         "ceiling",
         "exa",
         "parallel-web",
+        "parallel-web-v2",
         "firecrawl",
         "brave",
         "tavily",

@@ -1,0 +1,53 @@
+{
+  "claude-code": {
+    "config_file": "claude-mcp.json",
+    "config_text": "{\"mcpServers\": {\"parallel\": {\"args\": [\"-y\", \"mcp-remote@0.14.3\", \"https://search.parallel.ai/mcp-oauth\", \"--header-file\", \"<scratch>/.secrets/provider-header.txt\"], \"command\": \"npx\"}}}\n",
+    "env": {},
+    "harness_args": [
+      "--mcp-config",
+      "<scratch>/claude-mcp.json",
+      "--strict-mcp-config",
+      "--tools",
+      "ToolSearch,Read",
+      "--allowedTools",
+      "mcp__parallel__*"
+    ],
+    "header_file_text": "Authorization: Bearer synthetic-key\n"
+  },
+  "codex": {
+    "config_file": "config.toml",
+    "config_text": "web_search = \"disabled\"\n[mcp_servers.parallel]\nstartup_timeout_sec = 120\nrequired = true\ncommand = \"npx\"\nargs = [\"-y\", \"mcp-remote@0.14.3\", \"https://search.parallel.ai/mcp-oauth\", \"--header-file\", \"<scratch>/.secrets/provider-header.txt\"]\ndefault_tools_approval_mode = \"approve\"\n",
+    "env": {
+      "CODEX_HOME": "<scratch>/codex-home"
+    },
+    "harness_args": [
+      "--disable",
+      "shell_tool",
+      "--disable",
+      "unified_exec",
+      "--disable",
+      "browser_use",
+      "--disable",
+      "browser_use_external",
+      "--disable",
+      "browser_use_full_cdp_access",
+      "--disable",
+      "computer_use",
+      "--disable",
+      "in_app_browser",
+      "--disable",
+      "in_app_local_automation",
+      "--disable",
+      "apps",
+      "--disable",
+      "plugins",
+      "--disable",
+      "remote_plugin",
+      "--disable",
+      "skill_mcp_dependency_install",
+      "--disable",
+      "tool_suggest"
+    ],
+    "header_file_text": "Authorization: Bearer synthetic-key\n"
+  }
+}

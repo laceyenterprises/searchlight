@@ -30,7 +30,7 @@ RERUN_NOTE = 'Rerun 2026-10-06 with page opening fixed'
 
 ARM_LABEL = {
     'no-search': 'No search', 'native': 'Built-in', 'brave': 'Brave', 'tavily': 'Tavily', 'exa': 'Exa',
-    'parallel-web': 'Parallel', 'firecrawl': 'Firecrawl', 'perplexity': 'Perplexity',
+    'parallel-web': 'Parallel', 'parallel-web-v2': 'Parallel (MCP 2.0)', 'firecrawl': 'Firecrawl', 'perplexity': 'Perplexity',
 }
 
 
@@ -264,11 +264,11 @@ def arm_configs(root: Path = ROOT) -> list[dict]:
     for arm, cfg, suffix in arms:
         args = cfg.get('args', [])
         package = next((a for a in args if a not in ('-y',) and not a.startswith('-')), '')
-        remote = next((a for a in args if a.startswith('https://')), '')
+        remote = cfg.get('url') or next((a for a in args if a.startswith('https://')), '')
         tools = cfg.get('enabled_tools', [])
         out.append({
             'arm': arm, 'label': ARM_LABEL.get(arm.split('@')[0], arm) + suffix, 'package': package, 'remote': remote,
-            'tools': tools,
+            'native_http': bool(cfg.get('url')), 'tools': tools,
         })
     return out
 

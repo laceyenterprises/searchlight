@@ -35,6 +35,9 @@ ArmKind = Literal["provider", "native", "no-search", "floor", "ceiling"]
 PROVIDER_SERVER_NAMES = {
     "exa": "exa",
     "parallel-web": "parallel",
+    # Parallel MCP 2.0 (native HTTP). A distinct server name keeps its tools
+    # from reading as the baseline arm's `parallel` server in a mixed battery.
+    "parallel-web-v2": "parallel-v2",
     "firecrawl": "firecrawl",
     "brave": "brave",
     "tavily": "tavily",
@@ -213,6 +216,50 @@ def prepare_arm_spawn(
     )
 
 
+_HEADER_REF_RE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
+_BEARER_REF_RE = re.compile(r"Bearer \$\{([A-Za-z_][A-Za-z0-9_]*)\}")
+
+
+def header_env_refs(server_config: Mapping[str, Any]) -> tuple[str, ...]:
+    """Environment variables a native HTTP server's ``headers`` refer to.
+
+    Only a ``url`` server keeps ``${NAME}`` in its headers; the arm renders the
+    reference, never the key, and the child inherits the variable instead.
+    """
+
+    headers = server_config.get("headers") if server_config.get("url") else None
+    if not isinstance(headers, Mapping):
+        return ()
+    return tuple(
+        dict.fromkeys(
+            name
+            for value in headers.values()
+            if isinstance(value, str)
+            for name in _HEADER_REF_RE.findall(value)
+        )
+    )
+
+
+def _header_env(server_config: Mapping[str, Any], source_env: Mapping[str, str]) -> dict[str, str]:
+    """The referenced variables the harness child needs, refusing an unset one."""
+
+    env = {}
+    for name in header_env_refs(server_config):
+        if not source_env.get(name):
+            raise SchemaError(f"MCP header references ${{{name}}}, which is unset")
+        env[name] = source_env[name]
+    return env
+
+
+def _enabled_tools(server_config: Mapping[str, Any]) -> list[str] | None:
+    tools = server_config.get("enabled_tools")
+    if tools is None:
+        return None
+    if not isinstance(tools, list) or not all(isinstance(t, str) and t for t in tools):
+        raise SchemaError("MCP enabled_tools must be a list of tool names")
+    return tools
+
+
 def claude_code_arm_spawn(
     config: Any,
     contract: ArmContract,
@@ -226,6 +273,14 @@ def claude_code_arm_spawn(
 
     workspace = contract.workspace_profile
     path = scratch / "claude-mcp.json"
+    enabled_tools = _enabled_tools(server_config) if contract.kind == "provider" else None
+    header_env = _header_env(server_config, source_env) if contract.kind == "provider" else {}
+    if contract.kind == "provider" and server_config.get("url") and not server_config.get("command"):
+        # A native HTTP server: Claude Code expands ${NAME} in headers itself.
+        server_config = {
+            "type": "http",
+            **{k: v for k, v in server_config.items() if k != "enabled_tools"},
+        }
     servers = {contract.mcp_server_name: server_config} if contract.kind == "provider" else {}
     path.write_text(
         json.dumps({"mcpServers": servers}, sort_keys=True) + "\n", encoding="utf-8"
@@ -265,6 +320,10 @@ def claude_code_arm_spawn(
         if contract.kind == "provider"
         else ""
     )
+    if enabled_tools is not None:
+        # An allow-list pre-approves only the named tools; in headless mode
+        # an unapproved tool is refused, so the server's other tools stay out.
+        allowed = ",".join(f"mcp__{contract.mcp_server_name}__{tool}" for tool in enabled_tools)
     extra_args = ()
     if workspace:
         tools = "Read,Edit,Write,Bash" + (
@@ -316,7 +375,7 @@ def claude_code_arm_spawn(
             "--permission-mode",
             "acceptEdits",
         )
-    isolated_env = {}
+    isolated_env = dict(header_env)
     if harness_auth == "litellm":
         config_dir = scratch / "claude-config"
         config_dir.mkdir(mode=0o700)
@@ -373,6 +432,7 @@ def codex_arm_spawn(
     # no-search, brave and tavily codex arms all ran web_search and never used
     # their MCP servers. The mode is therefore set explicitly for every arm.
     # A top-level key must precede any [table], so it is written first.
+    header_env: dict[str, str] = {}
     lines: list[str] = [
         'web_search = "live"' if contract.kind == "native" else 'web_search = "disabled"'
     ]
@@ -403,6 +463,7 @@ def codex_arm_spawn(
         lines.extend(provider_lines)
     if contract.kind == "provider":
         lines.extend(_toml_mcp_server(contract.mcp_server_name or "", server_config))
+        header_env = _header_env(server_config, source_env)
     path.write_text("\n".join(lines), encoding="utf-8")
     path.chmod(0o600)
     isolation_args = tuple(
@@ -411,7 +472,9 @@ def codex_arm_spawn(
         if not (workspace and feature in {"shell_tool", "unified_exec"})
         for arg in ("--disable", feature)
     )
-    return SpawnSurface(contract, isolation_args, {"CODEX_HOME": str(codex_home)}, path)
+    return SpawnSurface(
+        contract, isolation_args, {**header_env, "CODEX_HOME": str(codex_home)}, path
+    )
 
 
 def audit_transcript(
@@ -554,7 +617,9 @@ def _provider_server_of(name: str) -> str | None:
     provider's arm and never as a harness-native web tool.
     """
 
-    for provider_id, provider_server in PROVIDER_SERVER_NAMES.items():
+    for provider_id, provider_server in sorted(
+        PROVIDER_SERVER_NAMES.items(), key=lambda item: len(item[0]), reverse=True
+    ):
         fixture_prefix = f"sew_{provider_id.replace('-', '_')}_"
         if name.startswith((f"{provider_server}.", f"{provider_server}_")) or name.startswith(fixture_prefix):
             return provider_server
@@ -706,7 +771,7 @@ def _flag_names(arg: str) -> set[str]:
 def _toml_mcp_server(name: str, config: Mapping[str, Any]) -> list[str]:
     if not name or not re.fullmatch(r"[A-Za-z0-9_-]+", name):
         raise SchemaError(f"invalid MCP server name: {name!r}")
-    allowed = {"command", "args", "url", "env", "headers", "startup_timeout_sec"}
+    allowed = {"command", "args", "url", "env", "headers", "startup_timeout_sec", "enabled_tools"}
     unknown = set(config) - allowed
     if unknown:
         raise SchemaError(f"unsupported MCP server config keys: {sorted(unknown)}")
@@ -731,6 +796,28 @@ def _toml_mcp_server(name: str, config: Mapping[str, Any]) -> list[str]:
     # policy is never") before it reaches the server: in the 2026-09-27 trial
     # the codex brave and tavily arms never searched and were never metered.
     lines.append('default_tools_approval_mode = "approve"')
+    enabled = _enabled_tools(config)
+    if enabled is not None:
+        lines.append(f"enabled_tools = {json.dumps(enabled)}")
+    headers = config.get("headers")
+    if config.get("url") and isinstance(headers, Mapping):
+        # Codex reads a bearer key from the named environment variable, so the
+        # config carries the variable's name and never the key.
+        literal = {}
+        for key, value in headers.items():
+            match = _BEARER_REF_RE.fullmatch(str(value))
+            if match and str(key).lower() == "authorization":
+                lines.append(f"bearer_token_env_var = {json.dumps(match.group(1))}")
+            elif _HEADER_REF_RE.search(str(value)):
+                raise SchemaError(
+                    "a Codex HTTP MCP header may reference the environment only as "
+                    "'Authorization: Bearer ${NAME}'"
+                )
+            else:
+                literal[key] = value
+        config = {**config, "headers": literal} if literal else {
+            k: v for k, v in config.items() if k != "headers"
+        }
     for table in ("env", "headers"):
         if table not in config:
             continue
