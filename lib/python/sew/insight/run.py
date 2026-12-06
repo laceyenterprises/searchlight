@@ -173,6 +173,10 @@ def send_http_request(
     return response, error
 
 
+# Persona search on main still uses the original name.
+_send = send_http_request
+
+
 def _field(body: Any, dotted: str) -> Any:
     for part in dotted.split("."):
         body = body.get(part) if isinstance(body, Mapping) else None
