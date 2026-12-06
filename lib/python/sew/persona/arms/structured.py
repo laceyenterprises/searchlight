@@ -16,7 +16,13 @@ from ...domain_surfaces import resolve_domain_surface
 from ...insight.catalog import CREDIT_USD, KEY_SLOTS
 from ...insight.run import Ledger, _send
 from ...meter_pricing import measured_spend
-from ...providers import CredentialResolver, ExaProvider, HttpTransport, ProviderRequest
+from ...providers import (
+    CredentialResolver,
+    ExaProvider,
+    HttpResponse,
+    HttpTransport,
+    ProviderRequest,
+)
 from ..catalog import TASK_FAMILIES, TargetOrg
 from ..policy import OptOuts, PersonaError, PublicAccount, normalize_handle
 from .records import (
@@ -45,6 +51,9 @@ _PARALLEL_USD = (
 )
 _FIRECRAWL_URL = "https://api.firecrawl.dev/v2/scrape"
 _PARALLEL_URL = "https://api.parallel.ai/v1/tasks/runs"
+# A POST rejected before processing can release its reservation when no receipt
+# was reported. Timeouts and other ambiguous failures retain the estimate.
+_REJECTED_POST = frozenset({400, 401, 403, 404, 405, 422, 429})
 _PUBLIC_ONLY = "Use only public professional evidence. Omit unknown fields, contact information and personal details."
 _PROFILE_FIELDS = {
     "source_url": "string",
@@ -61,6 +70,8 @@ _POST_FIELDS = {
     "published_on": "string",
     "is_repost": "boolean",
     "is_quote": "boolean",
+    "is_reply": "boolean",
+    "in_reply_to": "string",
     "reactions": "integer",
     "comments": "integer",
     "views": "integer",
@@ -89,7 +100,8 @@ class AlexandriaTool:
 
     `fields` maps persona field names to dotted paths in a provider row. A blank
     `rows_path` means the tool payload itself contains the row or row array.
-    Map `repost_of` alone only when the provider omits that marker on originals.
+    Post tools must map `is_quote`. Map `repost_of` alone only when the provider
+    omits that marker on originals.
     `max_credits` bounds the selected inputs, including any per-record charges.
     """
 
@@ -211,7 +223,9 @@ def _groups(task: str) -> dict[str, Mapping[str, str]]:
                 "experience_years_min": "integer",
             }
         }
-    return {"communities": {"source_url": "string", "members": "integer"}}
+    if task == "communities":
+        return {"communities": {"source_url": "string", "members": "integer"}}
+    raise ArmError("no structured schema for this persona task")
 
 
 def _brief(cell: ArmCell) -> str:
@@ -227,7 +241,8 @@ def _brief(cell: ArmCell) -> str:
         f"Task: {cell.task}. Observation date: {cell.observed_on.isoformat()}. {_PUBLIC_ONLY} "
         "Cite each profile, original post, community or open job at its own URL. "
         "Report the exact profile and author handles. For a feed, return up to 50 recent posts with their "
-        "dates, public engagement counts and media format. Set is_repost to false only for an original post. "
+        "dates, public engagement counts and media format. Mark reposts, quotes and replies explicitly. "
+        "Set is_repost to false only for an original post. "
         f"{subject}"
     )
 
@@ -260,7 +275,9 @@ def _cited(
 ) -> list[Mapping]:
     citations: dict[int, set[str]] = {}
     for basis in rows(output.get("basis")):
-        match = re.fullmatch(rf"{group}\.([0-9]{{1,6}})", str(basis.get("field")))
+        match = re.fullmatch(
+            rf"{group}\.([0-9]{{1,6}})(?:\.[\w-]+)*", str(basis.get("field"))
+        )
         if match:
             urls = citations.setdefault(int(match[1]), set())
             urls.update(
@@ -345,25 +362,27 @@ class StructuredArms:
             return self._parallel(cell, evidence)
         raise ArmError("structured persona arm does not support this task")
 
-    def _request(
+    def _get(
         self,
-        method: str,
         url: str,
         headers: Mapping,
-        body: Mapping | None = None,
         *,
         timeout: float = 30,
     ) -> Mapping:
         response, error = _send(
             self.transport,
-            method,
+            "GET",
             url,
             headers,
-            body,
+            None,
             timeout=timeout,
             sleep=self.sleep,
             retries=0,
         )
+        return self._response_body(response, error)
+
+    @staticmethod
+    def _response_body(response: HttpResponse | None, error: str | None) -> Mapping:
         if response is None:
             raise ArmError(f"structured provider {error}")
         if not 200 <= response.status_code < 300:
@@ -372,12 +391,48 @@ class StructuredArms:
             raise ArmError("structured provider returned invalid JSON")
         return response.body
 
-    def _reserve(self, arm: str, bound: float) -> None:
+    def _paid_request(
+        self,
+        arm: str,
+        bound: float,
+        url: str,
+        headers: Mapping,
+        body: Mapping,
+        *,
+        finish: Callable[[Mapping], Mapping] | None = None,
+    ) -> tuple[Mapping, Cost]:
+        firecrawl = body if arm == FIRECRAWL_STRUCTURED else None
+        cost = Cost(bound, None, "estimate")
         if not self.ledger.reserve(arm, bound):
             raise ArmError("structured call exceeds the spend budget")
+        try:
+            response, error = _send(
+                self.transport,
+                "POST",
+                url,
+                headers,
+                body,
+                timeout=30,
+                sleep=self.sleep,
+                retries=0,
+            )
+            if response is not None:
+                if response.status_code in _REJECTED_POST:
+                    cost = Cost(0.0, None, "estimate")
+                cost = self._cost(obj(response.body), cost, firecrawl=firecrawl)
+            reply = self._response_body(response, error)
+            if finish is not None:
+                reply = finish(reply)
+                if cost.basis == "estimate":
+                    cost = replace(cost, basis="tariff")
+                cost = self._cost(reply, cost)
+            return reply, cost
+        finally:
+            self.ledger.settle(arm, bound, cost.usd, credits=cost.credits)
 
-    def _settle(
-        self, arm: str, bound: float, body: Mapping, *, firecrawl: Mapping | None = None
+    @staticmethod
+    def _cost(
+        body: Mapping, fallback: Cost, *, firecrawl: Mapping | None = None
     ) -> Cost:
         spend = measured_spend(
             [body], server="firecrawl" if firecrawl else None, arguments=firecrawl
@@ -392,17 +447,12 @@ class StructuredArms:
             or not math.isfinite(credits)
             or credits < 0
         ):
-            credits = None
-        basis = "measured"
-        if usd is None and firecrawl:
-            if credits is None:
-                raise ArmError("Alexandria credit receipt missing")
+            credits = fallback.credits
+        if usd is None and firecrawl and credits is not None:
             usd = credits * CREDIT_USD["firecrawl"]
         if usd is None or not math.isfinite(usd):
-            usd = bound
-            basis = "tariff" if arm == PARALLEL_TASK else "estimate"
-        self.ledger.settle(arm, bound, usd, credits=credits)
-        return Cost(usd, credits, basis)
+            return replace(fallback, credits=credits)
+        return Cost(usd, credits, "measured")
 
     @staticmethod
     def _without_secret(result: ArmResult, key: str) -> ArmResult:
@@ -432,14 +482,18 @@ class StructuredArms:
         request = ProviderRequest(
             "search",
             "persona",
-            query=_brief(cell),
+            query=(
+                account_url(cell.account.platform, cell.account.handle)
+                if cell.account
+                else cell.subject
+            ),
             options=surface.apply(
                 {
                     "num_results": 10,
                     "contents": {
                         "summary": {
-                            "query": _PUBLIC_ONLY
-                            + " Extract fields supported by this result. Mark reposts and quotes explicitly.",
+                            "query": _brief(cell)
+                            + " Extract only fields supported by this result.",
                             "schema": schema,
                         }
                     },
@@ -447,14 +501,14 @@ class StructuredArms:
             ),
         )
         key, _ = self.resolver.resolve(KEY_SLOTS["EXA_API_KEY"])
-        self._reserve(EXA_PEOPLE, _EXA_MAX_USD)
-        response = self._request(
-            "POST",
+        response, cost = self._paid_request(
+            EXA_PEOPLE,
+            _EXA_MAX_USD,
             adapter._base_url + surface.endpoint,
             adapter._headers(key),
             adapter._request_body(request),
         )
-        result = ArmResult(cost=self._settle(EXA_PEOPLE, _EXA_MAX_USD, response))
+        result = ArmResult(cost=cost)
         posts = []
         for item in rows(response.get("results")):
             summary = item.get("summary")
@@ -482,6 +536,9 @@ class StructuredArms:
         tools = [self.firecrawl_tools.get((platform, kind)) for kind in kinds]
         if any(tool is None for tool in tools):
             raise ArmError("missing approved Alexandria profile or posts contract")
+        post_tool = self.firecrawl_tools[platform, "posts"]
+        if not post_tool.fields.get("is_quote"):
+            raise ArmError("Alexandria posts contract must map is_quote")
         selected = [
             (kind, tool, tool.call(platform, account_handle))
             for kind, tool in zip(kinds, tools)
@@ -492,14 +549,13 @@ class StructuredArms:
             sum(tool.max_credits for _, tool, _ in selected) * CREDIT_USD["firecrawl"]
         )
         key, _ = self.resolver.resolve(KEY_SLOTS["FIRECRAWL_API_KEY"])
-        self._reserve(FIRECRAWL_STRUCTURED, bound)
-        response = self._request(
-            "POST",
+        response, cost = self._paid_request(
+            FIRECRAWL_STRUCTURED,
+            bound,
             _FIRECRAWL_URL,
             {"Authorization": f"Bearer {key}", "x-request-id": str(uuid4())},
             options,
         )
-        cost = self._settle(FIRECRAWL_STRUCTURED, bound, response, firecrawl=options)
         replies = obj(response.get("data")).get("alexandria")
         if (
             response.get("success") is not True
@@ -527,6 +583,7 @@ class StructuredArms:
     def _parallel(self, cell: ArmCell, evidence: Evidence) -> ArmResult:
         if cell.task == "org_signals" and cell.organization is None:
             raise ArmError("an org signals cell requires a target organization")
+        groups = _groups(cell.task)
         key, _ = self.resolver.resolve(KEY_SLOTS["PARALLEL_API_KEY"])
         headers = {"x-api-key": key}
         params = {
@@ -535,37 +592,24 @@ class StructuredArms:
             "task_spec": {
                 "output_schema": {
                     "type": "json",
-                    "json_schema": _schema(_groups(cell.task)),
+                    "json_schema": _schema(groups),
                 }
             },
         }
-        self._reserve(PARALLEL_TASK, _PARALLEL_USD)
-        state = self._request("POST", _PARALLEL_URL, headers, params)
-        run_id = state.get("run_id")
-        if not isinstance(run_id, str) or not _ASYNC_RUN_HANDLE_RE.fullmatch(run_id):
-            raise ArmError("invalid Parallel task run ID")
-        url = f"{_PARALLEL_URL}/{run_id}"
-        deadline = self.clock() + 300
-        while state.get("status") in ("queued", "running", "cancelling"):
-            remaining = deadline - self.clock()
-            if remaining <= 0:
-                raise ArmError("Parallel task timed out")
-            self.sleep(min(5, remaining))
-            remaining = deadline - self.clock()
-            if remaining <= 0:
-                raise ArmError("Parallel task timed out")
-            state = self._request("GET", url, headers, timeout=min(30, remaining))
-        if state.get("status") != "completed":
-            raise ArmError("Parallel task did not complete")
-        reply = self._request("GET", f"{url}/result", headers)
-        cost = self._settle(PARALLEL_TASK, _PARALLEL_USD, reply)
+        reply, cost = self._paid_request(
+            PARALLEL_TASK,
+            _PARALLEL_USD,
+            _PARALLEL_URL,
+            headers,
+            params,
+            finish=lambda state: self._parallel_result(state, headers),
+        )
         output = obj(reply.get("output"))
         if output.get("type") != "json" or not isinstance(
             output.get("content"), Mapping
         ):
             raise ArmError("Parallel task returned no structured output")
         result = ArmResult(cost=cost)
-        groups = _groups(cell.task)
         if "profiles" in groups:
             result.extend(
                 evidence.profiles(_cited(output, "profiles", _canonical_social))
@@ -585,6 +629,25 @@ class StructuredArms:
                 self._signals(evidence, output, "communities", _community_url)
             )
         return self._without_secret(result, key)
+
+    def _parallel_result(self, state: Mapping, headers: Mapping) -> Mapping:
+        run_id = state.get("run_id")
+        if not isinstance(run_id, str) or not _ASYNC_RUN_HANDLE_RE.fullmatch(run_id):
+            raise ArmError("invalid Parallel task run ID")
+        url = f"{_PARALLEL_URL}/{run_id}"
+        deadline = self.clock() + 300
+        while state.get("status") in ("queued", "running", "cancelling"):
+            remaining = deadline - self.clock()
+            if remaining <= 0:
+                raise ArmError("Parallel task timed out")
+            self.sleep(min(5, remaining))
+            remaining = deadline - self.clock()
+            if remaining <= 0:
+                raise ArmError("Parallel task timed out")
+            state = self._get(url, headers, timeout=min(30, remaining))
+        if state.get("status") != "completed":
+            raise ArmError("Parallel task did not complete")
+        return self._get(f"{url}/result", headers)
 
     def _signals(
         self,

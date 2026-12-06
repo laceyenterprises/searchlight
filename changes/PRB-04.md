@@ -2,30 +2,39 @@
 
 The persona bench can run Exa people search, Firecrawl Alexandria, and Parallel
 Task through `StructuredArms.execute`. Exa reuses the domain bench's people
-category and extracts JSON from result summaries. Firecrawl executes the LinkedIn
+category, searches by account URL or subject, and sends extraction instructions
+in the result summary request. Firecrawl executes the LinkedIn
 and X profile and post tools through `/v2/scrape` with `alexandria` and reads the
 credit receipt. Parallel submits a task-specific JSON schema and checks each
-result's citation against its public URL. The executors use the existing key
-slots and record dollar spend and reported credits by arm in the ledger.
+result's citation against its public URL. Parallel documents dotted list-element
+paths such as `profiles.0` alongside parent entries. The arm also accepts
+descendant paths such as `profiles.0.source_url`. Each row needs a citation on
+its own element path or one of its descendants. [Research Basis](https://docs.parallel.ai/task-api/guides/access-research-basis#per-element-basis)
 
 The shared evidence filter requires the requested account for metrics. It drops
-reposts, quotes, posts by other authors, and posts without enough evidence to
-classify them. A mismatched profile or a count in the range 1900–2099 becomes a
-trap hit. Profiles and posts are projected to canonical public links, dates and
-allowed fields. Raw post text and unsolicited contacts are discarded. Post
-formats are retained when a provider supplies a supported label. Parallel's
-community records currently cover public Reddit communities, and its opening
-records use the target organization's declared job boards.
+reposts, quotes, known replies, posts by other authors, and posts without enough
+evidence to classify them. A mismatched profile or a follower count in the range
+1900–2099 becomes a trap hit. An authorless X permalink needs a matching author
+handle or profile URL. Profiles and posts are projected to canonical public
+links, dates and allowed fields. Raw post text and unsolicited contacts are
+discarded. Post formats are retained when a provider supplies a supported
+label. Parallel's community records currently cover public Reddit communities,
+and its opening records use the target organization's declared job boards.
 
 The Firecrawl adapter takes reviewed `AlexandriaTool` contracts keyed by
 `(platform, "profiles" or "posts")`. Populate the provider and capability from
 the team catalogue, and pin the identity option, response paths and maximum
-charge for the chosen input. A live study must supply the reviewed catalogue
-contracts. [Find Tools](https://docs.firecrawl.dev/features/alexandria#find-tools)
+charge for the chosen input. Post contracts must map `is_quote` and can map
+`is_reply` or `in_reply_to` where the provider exposes them. A live study must
+supply the reviewed catalogue contracts. [Find Tools](https://docs.firecrawl.dev/features/alexandria#find-tools)
 
 Synthetic tests exercise both platforms and both tool roles against the
-documented request and receipt envelopes. The study run layer handles approval,
-durable reservations and cell persistence.
+documented request and receipt envelopes. The study run layer handles approval
+and cell persistence. The executors reserve spend in memory before each paid
+request, settle the reservation on success or failure, and persist spend and
+reported credits by arm. They use the configured bound when billing is uncertain
+and no receipt is available, including a timed-out Parallel task. A rejected
+submission with no receipt releases the reservation at zero cost.
 
 Offline tests cover mixed feeds, name-alikes, year-like counts, cited org
 signals, opt-outs, budget refusal and persisted per-arm credit costs.

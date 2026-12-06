@@ -90,6 +90,30 @@ _PROFILE = {
     "github": ("github.com", r"/([\w-]+)"),
     "bluesky": ("bsky.app", r"/profile/([\w.-]+)"),
 }
+_X_RESERVED = frozenset(
+    {
+        "about",
+        "account",
+        "compose",
+        "download",
+        "explore",
+        "hashtag",
+        "home",
+        "i",
+        "intent",
+        "jobs",
+        "login",
+        "logout",
+        "messages",
+        "notifications",
+        "privacy",
+        "search",
+        "settings",
+        "share",
+        "signup",
+        "tos",
+    }
+)
 
 
 def web_parts(value: object) -> tuple[str, str]:
@@ -111,6 +135,8 @@ def profile(value: object) -> tuple[str, str, str] | None:
         canonical_host, pattern = _PROFILE[platform]
         match = re.fullmatch(pattern, path, re.ASCII | re.IGNORECASE)
         if match and (account_handle := handle(match[1])):
+            if platform == "x" and account_handle in _X_RESERVED:
+                return None
             canonical_path = path[: match.start(1)] + account_handle
             return platform, account_handle, f"https://{canonical_host}{canonical_path}"
     return None
@@ -132,14 +158,15 @@ def account_url(platform: str, account_handle: str) -> str | None:
 def post_link(value: object) -> tuple[str, str | None, str] | None:
     host, path = web_parts(value)
     platform = _HOSTS.get(host)
-    if platform == "x" and (
-        match := re.fullmatch(r"/([\w-]+)/status/(\d+)", path, re.ASCII)
-    ):
-        return (
-            platform,
-            match[1].lower(),
-            f"https://x.com/{match[1].lower()}/status/{match[2]}",
-        )
+    if platform == "x":
+        if match := re.fullmatch(
+            r"/i/(?:web/)?status/(\d+)", path, re.ASCII | re.IGNORECASE
+        ):
+            return platform, None, f"https://x.com/i/status/{match[1]}"
+        if match := re.fullmatch(r"/([\w-]+)/status/(\d+)", path, re.ASCII):
+            author = match[1].lower()
+            if author not in _X_RESERVED:
+                return platform, author, f"https://x.com/{author}/status/{match[2]}"
     if platform == "linkedin" and (
         match := re.fullmatch(
             r"/(?:feed/update/urn:li:(activity|ugcPost|share):|posts/[\w%-]+-activity-)(\d+)(?:-[\w]+)?",
@@ -175,7 +202,7 @@ def count(value: object, field_name: str, result: ArmResult) -> int | None:
         value = int(value.replace(",", ""))
     if type(value) is not int or value < 0:
         return None
-    if 1900 <= value <= 2099:
+    if field_name == "followers" and 1900 <= value <= 2099:
         result.traps.append(TrapHit("year_like_count", field_name))
         return None
     return value
@@ -248,6 +275,8 @@ class Evidence:
             ):
                 result.traps.append(TrapHit("repost", "post"))
                 continue
+            if row.get("is_reply") is True or row.get("in_reply_to"):
+                continue
             linked = post_link(row.get("source_url"))
             author = handle(row.get("author_handle"))
             author_profile = profile(row.get("author_url"))
@@ -266,16 +295,17 @@ class Evidence:
                 continue
             if row.get("author_handle") is not None and author is None:
                 continue
+            post_id = url.rsplit("/", 1)[-1] if platform == "x" else url
             if (
                 not (author or url_author or author_profile)
                 or row.get("is_repost") is not False
-                or url in seen
+                or post_id in seen
             ):
                 continue
             as_of = evidence_date(row.get("published_on"), self.observed_on)
             if as_of is None:
                 continue
-            seen.add(url)
+            seen.add(post_id)
             result.records.append(self.record("post", True, as_of, url))
             for key in ("reactions", "comments", "views"):
                 value = count(row.get(key), key, result)

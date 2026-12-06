@@ -16,7 +16,7 @@ from sew.persona.arms.structured import (
     ArmError,
     StructuredArms,
 )
-from sew.persona.arms.records import TrapHit
+from sew.persona.arms.records import Evidence, TrapHit
 from sew.persona.catalog import JobBoard, TargetOrg
 from sew.persona.policy import OptOuts, PublicAccount
 from sew.providers import CredentialResolver, HttpResponse
@@ -75,6 +75,7 @@ def _executor(tmp_path, transport, cap=1.0):
                 "published_on": "createdAt",
                 "is_repost": "retweeted",
                 "is_quote": "quoted",
+                "is_reply": "reply",
                 "reactions": "likeCount",
                 "comments": "replyCount",
             },
@@ -152,7 +153,9 @@ def test_structured_feeds_drop_reposts_other_authors_and_unproven_originals(
     if arm == EXA_PEOPLE:
         body = transport.calls[0][3]
         assert body["category"] == "people"
+        assert body["query"] == "https://x.com/example_voice"
         assert set(body["contents"]) == {"summary"}
+        assert "Task: metrics." in body["contents"]["summary"]["query"]
     if arm == FIRECRAWL_STRUCTURED:
         _, url, headers, body = transport.calls[0]
         assert url.endswith("/v2/scrape") and "x-request-id" in headers
@@ -180,6 +183,10 @@ def test_structured_feeds_drop_reposts_other_authors_and_unproven_originals(
         schema = transport.calls[0][3]["task_spec"]["output_schema"]
         assert schema["type"] == "json"
         assert set(schema["json_schema"]["properties"]) == {"profiles", "posts"}
+        assert (
+            "is_reply"
+            in schema["json_schema"]["properties"]["posts"]["items"]["properties"]
+        )
 
 
 @pytest.mark.parametrize("arm", [EXA_PEOPLE, FIRECRAWL_STRUCTURED, PARALLEL_TASK])
@@ -240,6 +247,194 @@ def test_budget_and_optout_refusals_do_not_call_transport(tmp_path):
     assert not transport.calls
 
 
+@pytest.mark.parametrize(
+    "arm,responses,message,spent",
+    [
+        (EXA_PEOPLE, [TimeoutError()], "timeout", 0.027),
+        (FIRECRAWL_STRUCTURED, [HttpResponse(400, {})], "HTTP 400", 0.0),
+        (FIRECRAWL_STRUCTURED, [HttpResponse(503, {})], "HTTP 503", 0.075),
+        (
+            FIRECRAWL_STRUCTURED,
+            [HttpResponse(503, {"data": {"creditsCost": 2}})],
+            "HTTP 503",
+            0.01,
+        ),
+        (
+            FIRECRAWL_STRUCTURED,
+            [HttpResponse(200, {"success": False})],
+            "envelope",
+            0.075,
+        ),
+        (
+            PARALLEL_TASK,
+            [HttpResponse(202, {"run_id": "run_1", "status": "running"})],
+            "timed out",
+            0.025,
+        ),
+        (
+            PARALLEL_TASK,
+            [HttpResponse(202, {"run_id": "run_1", "status": "failed"})],
+            "did not complete",
+            0.025,
+        ),
+        (
+            PARALLEL_TASK,
+            [
+                HttpResponse(202, {"run_id": "run_1", "status": "completed"}),
+                HttpResponse(404, {}),
+            ],
+            "HTTP 404",
+            0.025,
+        ),
+    ],
+)
+def test_provider_failures_settle_reservation(
+    tmp_path, monkeypatch, arm, responses, message, spent
+):
+    transport = PersonaTransport()
+    pending = iter(responses)
+
+    def request(*args, **kwargs):
+        response = next(pending)
+        if isinstance(response, Exception):
+            raise response
+        return response
+
+    monkeypatch.setattr(transport, "request", request)
+    executor = _executor(tmp_path, transport)
+    times = iter((0, 0, 300))
+    executor.clock = lambda: next(times)
+    with pytest.raises(ArmError, match=message):
+        executor.execute(
+            arm,
+            ArmCell(
+                "content",
+                "creator-a",
+                OBSERVED,
+                account=PublicAccount("x", "example_voice"),
+            ),
+        )
+    assert executor.ledger.reserved[arm] == 0
+    reopened = Ledger(tmp_path / "ledger.json", max_usd=spent, arm_caps={})
+    assert reopened.spent == pytest.approx({arm: spent})
+    assert not reopened.reserve(arm, 0.001)
+
+
+def test_alexandria_without_receipt_uses_estimate(tmp_path):
+    transport = PersonaTransport()
+    del transport.fixtures["firecrawl"]["x"]["data"]["creditsCost"]
+    executor = _executor(tmp_path, transport)
+    result = executor.execute(
+        FIRECRAWL_STRUCTURED,
+        ArmCell(
+            "metrics",
+            "creator-a",
+            OBSERVED,
+            account=PublicAccount("x", "example_voice"),
+        ),
+    )
+    assert result.records
+    assert result.cost.basis == "estimate"
+    assert result.cost.credits is None
+    assert executor.ledger.reserved[FIRECRAWL_STRUCTURED] == 0
+    assert json.loads(executor.ledger.path.read_text())["spent"] == pytest.approx(
+        {FIRECRAWL_STRUCTURED: 0.105}
+    )
+
+
+def test_alexandria_requires_quote_mapping_before_submission(tmp_path):
+    transport = PersonaTransport()
+    executor = _executor(tmp_path, transport)
+    tool = executor.firecrawl_tools["x", "posts"]
+    executor.firecrawl_tools["x", "posts"] = replace(
+        tool,
+        fields={key: path for key, path in tool.fields.items() if key != "is_quote"},
+    )
+    with pytest.raises(ArmError, match="must map is_quote"):
+        executor.execute(
+            FIRECRAWL_STRUCTURED,
+            ArmCell(
+                "content",
+                "creator-a",
+                OBSERVED,
+                account=PublicAccount("x", "example_voice"),
+            ),
+        )
+    assert not transport.calls
+    assert not executor.ledger.reserved
+
+
+def test_x_authorless_post_requires_author_and_preserves_engagement(tmp_path):
+    transport = PersonaTransport()
+    posts = transport.fixtures["firecrawl"]["x"]["data"]["alexandria"][1]["data"][
+        "items"
+    ]
+    post = posts[0]
+    posts[:] = [
+        {**post, "url": "https://twitter.com/i/status/101", "likeCount": 2000},
+        {**post, "url": "https://x.com/example_voice/status/101"},
+        {**post, "url": "https://x.com/i/status/102", "reply": True},
+        {**post, "url": "https://x.com/i/status/103", "author": {}},
+    ]
+    result = _executor(tmp_path, transport).execute(
+        FIRECRAWL_STRUCTURED,
+        ArmCell(
+            "content",
+            "creator-a",
+            OBSERVED,
+            account=PublicAccount("x", "example_voice"),
+        ),
+    )
+    assert [(record.field, record.value) for record in result.records] == [
+        ("post", True),
+        ("reactions", 2000),
+        ("comments", 4),
+    ]
+    assert {record.source_url for record in result.records} == {
+        "https://x.com/i/status/101"
+    }
+    assert not result.traps
+
+
+def test_discovery_skips_x_routes():
+    evidence = Evidence("discovery", "Example Voice", OBSERVED, EXA_PEOPLE, OptOuts())
+    result = evidence.profiles(
+        [
+            {"source_url": f"https://x.com/{path}", "public_professional": True}
+            for path in ("home", "search", "Explore", "i", "example_voice")
+        ]
+    )
+    assert [record.value for record in result.records] == ["example_voice"]
+
+
+def test_parallel_rejects_catalog_task_without_schema(tmp_path, monkeypatch):
+    monkeypatch.setattr("sew.persona.arms.structured.TASK_FAMILIES", ("future_task",))
+    transport = PersonaTransport()
+    with pytest.raises(ArmError, match="no structured schema"):
+        _executor(tmp_path, transport).execute(
+            PARALLEL_TASK, ArmCell("future_task", "example", OBSERVED)
+        )
+    assert not transport.calls
+
+
+def test_parallel_preserves_community_member_count(tmp_path):
+    transport = PersonaTransport()
+    url = "https://www.reddit.com/r/example"
+    transport.fixtures["parallel"]["output"] = {
+        "type": "json",
+        "content": {"communities": [{"source_url": url, "members": "2,050"}]},
+        "basis": [{"field": "communities.0", "citations": [{"url": url}]}],
+    }
+    result = _executor(tmp_path, transport).execute(
+        PARALLEL_TASK, ArmCell("communities", "example", OBSERVED)
+    )
+    assert [(record.field, record.value) for record in result.records] == [
+        ("community", True),
+        ("members", 2050),
+    ]
+    assert not result.traps
+
+
 def test_parallel_task_checks_job_board_and_row_citation(tmp_path):
     transport = PersonaTransport()
     valid = "https://boards.greenhouse.io/example-org/jobs/1234"
@@ -258,8 +453,12 @@ def test_parallel_task_checks_job_board_and_row_citation(tmp_path):
             ]
         },
         "basis": [
-            {"field": "openings.1", "citations": [{"url": valid}]},
+            {"field": "openings.1.source_url", "citations": [{"url": valid}]},
             {"field": "openings.2", "citations": [{"url": wrong}]},
+            {
+                "field": "openings",
+                "citations": [{"url": valid.replace("1234", "1235")}],
+            },
         ],
     }
     org = TargetOrg(
