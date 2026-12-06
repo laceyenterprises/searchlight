@@ -284,33 +284,78 @@ def test_name_optouts_keep_hashes_and_handle_comments(tmp_path):
     ]
 
 
-def test_name_optouts_match_inline_comment_prefix_and_full_name(tmp_path):
+@pytest.mark.parametrize(
+    ("name", "marker"),
+    [
+        ("Jane Doe", " #"),
+        ("DJ #1 Fan", " #"),
+        ("Jane Doe", " ＃"),
+        ("Jane Doe", " ﹟"),
+        ("Jane Doe", "\u3164#"),
+        ("Jane Doe", " \u200b#"),
+    ],
+)
+def test_name_optouts_match_inline_comment_prefix_and_full_name(
+    tmp_path, name, marker
+):
     path = tmp_path / "optout.txt"
-    path.write_text("name:Jane Doe # requested removal\n", encoding="utf-8")
+    full_name = f"{name}{marker} requested removal"
+    path.write_text(f"name:{full_name}\n", encoding="utf-8")
     creators = (
         Creator(
             "creator-prefix",
-            "Jane Doe",
+            name,
             True,
             (PublicAccount("youtube", "jane", 15_000),),
         ),
         Creator(
             "creator-full",
-            "Jane Doe # requested removal",
+            full_name,
             True,
             (PublicAccount("youtube", "jane-full", 15_000),),
         ),
         Creator(
             "creator-other",
-            "Jane Doe Jr.",
+            f"{name} Jr.",
             True,
             (PublicAccount("youtube", "jane-jr", 15_000),),
         ),
     )
 
     assert public_discovery_rows(creators, load_optouts(path)) == [
-        {"voice": "Jane Doe Jr.", "followers": 15_000},
+        {"voice": f"{name} Jr.", "followers": 15_000},
     ]
+
+
+def test_exact_name_optout_avoids_legacy_prefixes(tmp_path, caplog):
+    path = tmp_path / "optout.txt"
+    path.write_text("# comment\nname:Example Team #1\n", encoding="utf-8")
+
+    assert load_optouts(path).matches_name("Example Team")
+    assert "optout.txt line 2" in caplog.text
+    assert "name=" in caplog.text
+    assert "Example Team" not in caplog.text
+    caplog.clear()
+
+    path.write_text("name=Example Team #1\n", encoding="utf-8")
+    policy = load_optouts(path)
+    assert policy.matches_name("Example Team #1")
+    assert not policy.matches_name("Example Team")
+    assert not caplog.records
+
+
+@pytest.mark.parametrize("handle", ["\u115f", "\u1160", "\u3164", "@\uffa0"])
+def test_discovery_refuses_batch_with_filler_only_account_handle(study_files, handle):
+    study = load_study_set(study_files)
+    creator = Creator(
+        "creator-invalid",
+        "Example Invalid Voice",
+        True,
+        (PublicAccount("youtube", handle, 15_000),),
+    )
+
+    with pytest.raises(PersonaError, match="^account handle must be a handle"):
+        public_discovery_rows((*study.panel, creator), study.optouts)
 
 
 def test_malformed_discovery_name_is_refused(study_files):
