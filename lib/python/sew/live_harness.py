@@ -1746,10 +1746,9 @@ def _fit_text(text: str) -> str:
 def _metered(config: HarnessRunConfig, *, run_id: str, call_dir: Path) -> HarnessRunConfig:
     """Put a provider arm's stdio MCP server behind ``sew.mcp_meter``.
 
-    The vendor server, its tools and its environment are unchanged; the meter
-    only relays and records each tool call under ``call_dir``, so the run's
-    vendor spend can be priced instead of reported as unknown. A remote (URL)
-    server cannot be wrapped and stays unmetered.
+    The relay records tool calls under ``call_dir`` so vendor spend can be priced.
+    For pins with tool restrictions it also filters discovery and calls. A remote
+    (URL) server stays unmetered.
     """
 
     exposure = config.external_provider

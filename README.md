@@ -315,9 +315,10 @@ measured the previous pins (Brave 2.1.4, Exa 3.4.1, Firecrawl 3.26.0, `mcp-remot
 in the config as `<vendor>@baseline` entries under `baseline_providers` for one battery, so a pin change is its own axis.
 To run one, give its server config to the base provider id in a provider MCP config.
 
-For Firecrawl 3.42.0, Searchlight's stdio relay filters tool discovery and rejects calls outside the manifest,
-including the new Alexandria library, people/company and jobs tools. It also rejects `firecrawl_scrape` requests
-with an `alexandria` argument, which can bill by capability. The baseline keeps its historical launch behavior.
+For Brave 2.2.0, Firecrawl 3.42.0 and Perplexity 1.5.0, Searchlight's stdio relay filters tool discovery and
+rejects calls outside the manifest, including `brave_answers`, Firecrawl's new structured-data tools and
+`perplexity_context`. It also rejects `firecrawl_scrape` requests with an `alexandria` argument, which can bill
+by capability. Baseline pins keep their historical launch behavior.
 
 ## Quickstart
 
