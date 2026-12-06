@@ -271,17 +271,17 @@ def test_earlier_catalog_pins_are_unchanged():
     assert catalog['together/deepseek-v4.1-flash']['upstream'] == 'deepseek-ai/DeepSeek-V4.1-Flash'
 
 
-def test_harness_floors_match_their_stubs_and_docs():
+def test_harness_versions_match_their_stubs_and_docs():
     from sew.harnesses import hermes, opencode, pi
-    assert hermes.MIN_VERSION == (0, 23, 6) and opencode.MIN_VERSION == '1.19.6' and pi.MIN_VERSION == '1.8.0'
+    assert hermes.QUALIFIED_VERSION == '0.16.0' and opencode.MIN_VERSION == '1.19.6' and pi.MIN_VERSION == '1.8.0'
     root = Path(__file__).resolve().parents[1]
     table = (root / 'WORKBENCH.md').read_text()
-    for row in ('| Hermes Agent | 0.23.6 (pending re-qualification) |',
+    for row in ('| Hermes Agent | 0.16.0 (required) |',
                 '| Opencode | 1.19.6 (pending re-qualification) |',
                 '| Pi (npm `@earendil-works/pi-coding-agent`) | 1.8.0 (pending re-qualification) |'):
         assert row in table
     readme = (root / 'README.md').read_text()
-    for text in ('`hermes` 0.23.6 or newer, pending re-qualification', '`opencode` 1.19.6 or newer, pending re-qualification',
+    for text in ('`hermes` 0.16.0, `SEW_HERMES_BIN`', '`opencode` 1.19.6 or newer, pending re-qualification',
                  '`pi` 1.8.0 or newer, pending re-qualification, from npm `@earendil-works/pi-coding-agent`'):
         assert text in readme
     assert 'mariozechner' not in readme + table

@@ -32,6 +32,7 @@ import os
 import queue
 import re
 import select
+import shutil
 import signal
 import subprocess
 import tempfile
@@ -844,6 +845,19 @@ def run_live_harness(
                             if isinstance(value := tokens.get(key), str) and value
                         )
                 child_env = child_environment(spawn_config, source_env)
+                if config.harness_id == "hermes":
+                    from .harnesses.hermes import version_refusal
+
+                    # A gateway-backed release can move the turn outside the
+                    # cell's sandbox and process group. Check the same executable
+                    # that will run the canary and task, before either can start.
+                    executable = shutil.which(binary, path=child_env.get("PATH", os.defpath))
+                    if executable is None:
+                        raise LiveHarnessRefused("Hermes executable unavailable; set SEW_HERMES_BIN")
+                    binary = os.path.abspath(executable)
+                    if refusal := version_refusal(binary, child_env):
+                        raise LiveHarnessRefused(f"Hermes launch refused: {refusal}")
+                    argv[0] = binary
                 # Isolated adapters may carry server credentials as a JSON env
                 # value to keep them off disk. Scrub both the envelope and its
                 # credential-named string values if the child echoes either.

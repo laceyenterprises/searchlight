@@ -827,8 +827,48 @@ def gap_config(tmp_path):
     )
 
 
+@pytest.fixture
+def fake_hermes(tmp_path):
+    binary = tmp_path / "hermes"
+    binary.write_text('#!/bin/sh\n[ "$1" = --version ] || exit 1\necho "Hermes Agent v0.16.0"\n')
+    binary.chmod(0o755)
+    return binary
+
+
+@pytest.mark.parametrize(("version_output", "exit_code"), [
+    ("Hermes Agent v0.23.6", 0),
+    ("unknown", 0),
+    ("Hermes Agent v0.16.0", 1),
+])
+def test_live_hermes_refuses_unqualified_binary_before_canary(
+    gap_config, tmp_path, monkeypatch, fake_hermes, version_output, exit_code
+):
+    fake_hermes.write_text(
+        f'#!/bin/sh\n[ "$1" = --version ] || exit 2\necho "{version_output}"\nexit {exit_code}\n'
+    )
+    monkeypatch.setattr(
+        gap_workspace, "bench_network_boundary",
+        lambda *a, **kw: pytest.fail("refuse the binary before sandbox setup"),
+    )
+    monkeypatch.setattr(
+        live_harness, "spawn_and_capture",
+        lambda *a, **kw: pytest.fail("unqualified Hermes must never receive a prompt"),
+    )
+    environ = {
+        "SEW_HARNESS_LIVE": "1",
+        "SEW_OSS_ENABLED": "1",
+        "SEW_LITELLM_API_KEY": "offline-placeholder",
+        "SEW_HERMES_BIN": str(fake_hermes),
+        "PATH": os.defpath,
+    }
+    with pytest.raises(live_harness.LiveHarnessRefused, match="Hermes Agent 0.16.0 required"):
+        run_live_harness(gap_config, tmp_path / "runs", environ=environ)
+
+
 @pytest.mark.parametrize("harness", OSS)
-def test_live_code_cell_runs_canary_then_task(gap_config, tmp_path, monkeypatch, fake_pi, harness):
+def test_live_code_cell_runs_canary_then_task(
+    gap_config, tmp_path, monkeypatch, fake_pi, fake_hermes, harness
+):
     """The canary precedes the task, carries its own prompt, and leaves no trace."""
     from contextlib import nullcontext
 
@@ -846,6 +886,8 @@ def test_live_code_cell_runs_canary_then_task(gap_config, tmp_path, monkeypatch,
     def spawn(argv, *, prompt, cwd, env, **kwargs):
         spawned.append((argv, prompt))
         assert argv[0] == "portable-prefix"
+        if harness == "hermes":
+            assert argv[1] == str(fake_hermes)
         assert env["PIP_NO_INDEX"] == "1" and env["SEW_LITELLM_API_KEY"] == "offline-placeholder"
         if len(spawned) == 1:
             command = prompt.split("\n", 1)[1]
@@ -870,6 +912,7 @@ def test_live_code_cell_runs_canary_then_task(gap_config, tmp_path, monkeypatch,
         "SEW_OSS_ENABLED": "1",
         "SEW_LITELLM_API_KEY": "offline-placeholder",
         "SEW_PI_BIN": str(fake_pi),
+        "SEW_HERMES_BIN": str(fake_hermes),
         "PATH": os.defpath,
     }
     result = run_live_harness(replace(gap_config, harness_id=harness), tmp_path / "runs",
@@ -884,7 +927,9 @@ def test_live_code_cell_runs_canary_then_task(gap_config, tmp_path, monkeypatch,
 
 
 @pytest.mark.parametrize("harness", OSS)
-def test_live_code_cell_refuses_task_after_failed_canary(gap_config, tmp_path, monkeypatch, fake_pi, harness):
+def test_live_code_cell_refuses_task_after_failed_canary(
+    gap_config, tmp_path, monkeypatch, fake_pi, fake_hermes, harness
+):
     from contextlib import nullcontext
 
     monkeypatch.setattr(
@@ -904,6 +949,7 @@ def test_live_code_cell_refuses_task_after_failed_canary(gap_config, tmp_path, m
     monkeypatch.setattr(live_harness, "spawn_and_capture", spawn)
     environ = {"SEW_HARNESS_LIVE": "1", "SEW_OSS_ENABLED": "1",
                "SEW_LITELLM_API_KEY": "offline-placeholder", "SEW_PI_BIN": str(fake_pi),
+               "SEW_HERMES_BIN": str(fake_hermes),
                "PATH": os.defpath}
     with pytest.raises(EgressCanaryRefused):
         run_live_harness(replace(gap_config, harness_id=harness), tmp_path / "runs", environ=environ)
