@@ -201,11 +201,9 @@ def _account(platform: object, value: object, where: str) -> PublicAccount:
     followers = raw.get("followers")
     if followers is not None and (type(followers) is not int or followers < 0):
         raise PersonaError(f"{where}.followers must be a non-negative integer")
-    posted = (
-        _date(raw["last_public_post"], f"{where}.last_public_post")
-        if "last_public_post" in raw
-        else None
-    )
+    posted = raw.get("last_public_post")
+    if posted is not None:
+        posted = _date(posted, f"{where}.last_public_post")
     return PublicAccount(
         identifier(platform, f"{where} platform"), handle, followers, posted
     )
@@ -231,7 +229,6 @@ def _creator(value: object, where: str) -> Creator:
 
 
 def _validate_panel(panel: tuple[Creator, ...], frozen_on: date) -> None:
-    _unique((creator.id for creator in panel), "panel creator ids")
     handles: set[tuple[str, str]] = set()
     for index, creator in enumerate(panel, 1):
         where = f"retained panel row {index}"
@@ -289,6 +286,7 @@ def load_study_set(path: Path) -> StudySet:
             f"task_families must list each family once ({', '.join(TASK_FAMILIES)})"
         )
     creators = _items(raw.get("panel"), "panel", _creator)
+    _unique((creator.id for creator in creators), "panel creator ids")
     panel, optouts = optouts.exclude(creators)
     _validate_panel(panel, frozen_on)
     return StudySet(

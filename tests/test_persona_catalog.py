@@ -17,6 +17,7 @@ from sew.persona.policy import (
     Creator,
     PersonaError,
     PublicAccount,
+    load_optouts,
     public_discovery_rows,
 )
 
@@ -125,6 +126,82 @@ def test_optout_removes_ineligible_creator_and_carries_aliases(study_files):
     study_files.with_name("optout.txt").write_text("")
     with pytest.raises(PersonaError, match="10,000 followers"):
         load_study_set(study_files)
+
+
+def test_optional_account_fields_accept_null(study_files):
+    document = yaml.safe_load(study_files.read_text())
+    accounts = document["panel"][0]["accounts"]
+    accounts["youtube"]["last_public_post"] = None
+    accounts["bluesky"]["followers"] = None
+    study_files.write_text(yaml.safe_dump(document))
+
+    study = load_study_set(study_files)
+    loaded = {account.platform: account for account in study.panel[0].accounts}
+    assert loaded["youtube"].last_public_post is None
+    assert loaded["bluesky"].followers is None
+
+
+def test_duplicate_creator_id_is_refused_before_optouts(study_files):
+    document = yaml.safe_load(study_files.read_text())
+    document["panel"][1]["id"] = document["panel"][0]["id"]
+    study_files.write_text(yaml.safe_dump(document))
+
+    with pytest.raises(PersonaError, match="^panel creator ids must be unique$"):
+        load_study_set(study_files)
+
+
+def test_optouts_can_empty_the_panel(study_files):
+    with study_files.with_name("optout.txt").open("a") as handle:
+        handle.write("\nyoutube:example-voice\n")
+    study = load_study_set(study_files)
+    assert study.panel == ()
+    assert study.opted_out_count == 2
+
+
+def test_discovery_normalizes_platforms_for_optouts_and_aliases(tmp_path):
+    path = tmp_path / "optout.txt"
+    path.write_text("youtube:example-withdrawn\n")
+    policy = load_optouts(path)
+    assert policy.matches_handle(" YouTube ", "@Example-Withdrawn")
+    assert not policy.matches_handle(" Bluesky ", "@Example-Withdrawn")
+
+    creators = (
+        Creator(
+            "creator-alias",
+            "Example Alias Voice",
+            True,
+            (PublicAccount("bluesky", "example-alias", 12_000),),
+        ),
+        Creator(
+            "creator-withdrawn",
+            "Example Withdrawn Voice",
+            True,
+            (
+                PublicAccount(" YouTube ", "@Example-Withdrawn", 15_000),
+                PublicAccount(" BlueSky ", "@Example-Alias"),
+            ),
+        ),
+    )
+    visible, expanded = policy.exclude(creators)
+    assert visible == ()
+    assert expanded.matches_handle("bluesky", "example-alias")
+    assert public_discovery_rows(creators, policy) == []
+
+
+@pytest.mark.parametrize("platform", [None, "   ", "like a platform"])
+def test_malformed_platform_is_refused(study_files, platform):
+    policy = load_study_set(study_files).optouts
+    creator = Creator(
+        "creator-invalid",
+        "Example Invalid Voice",
+        True,
+        (PublicAccount(platform, "example-handle", 15_000),),
+    )
+
+    with pytest.raises(PersonaError, match="account platform"):
+        policy.matches_handle(platform, "example-handle")
+    with pytest.raises(PersonaError, match="account platform"):
+        public_discovery_rows((creator,), policy)
 
 
 def test_missing_optout_file_is_refused(study_files):

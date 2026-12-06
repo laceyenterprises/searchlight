@@ -27,6 +27,12 @@ def identifier(value: object, where: str) -> str:
     return value
 
 
+def _normalize_platform(value: object) -> str:
+    if isinstance(value, str):
+        value = value.strip().casefold()
+    return identifier(value, "account platform")
+
+
 def normalize_handle(value: object, where: str) -> str:
     if not isinstance(value, str) or not _HANDLE.fullmatch(value.strip()):
         raise PersonaError(f"{where} must be a handle, optionally starting with @")
@@ -62,7 +68,10 @@ class Creator:
     @property
     def handles(self) -> frozenset[tuple[str, str]]:
         return frozenset(
-            (account.platform, normalize_handle(account.handle, "account handle"))
+            (
+                _normalize_platform(account.platform),
+                normalize_handle(account.handle, "account handle"),
+            )
             for account in self.accounts
         )
 
@@ -74,6 +83,7 @@ class OptOuts:
     names: frozenset[str] = frozenset()
 
     def matches_handle(self, platform: str, handle: str) -> bool:
+        platform = _normalize_platform(platform)
         key = normalize_handle(handle, "account handle")
         return key in self.handles or (platform, key) in self.accounts
 
