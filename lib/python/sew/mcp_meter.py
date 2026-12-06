@@ -1,16 +1,15 @@
 """Metering proxy for a live arm's provider MCP server.
 
-A live bakeoff arm reaches its provider through the vendor's own MCP server, so
-the agent sees exactly the tools that vendor ships. Those servers report no
-spend, which left every provider arm's cost `unknown`. This proxy sits between
-the harness and the vendor server on the stdio transport:
+A live bakeoff arm reaches its provider through the vendor's own MCP server.
+This proxy sits between the harness and the server on the stdio transport:
 
     harness  <-- stdio -->  sew.mcp_meter  <-- stdio -->  vendor MCP server
 
-It relays every line unchanged in both directions. On the side it matches each
-``tools/call`` request to its response and writes one provider-call record per
-call into the run's ``provider-calls/`` directory. Spend is filled in from the
-most direct evidence available:
+The relay passes traffic through by default. The refreshed Firecrawl pin uses
+the pricing manifest to scope discovery and calls. The meter pairs forwarded
+``tools/call`` requests with responses and writes one provider-call record per
+call into the run's ``provider-calls/`` directory. It uses the most direct
+spend evidence available:
 
 1. **measured**: the vendor response itself reports it (Exa ``costDollars``,
    Perplexity ``usage.cost``, Tavily ``usage.credits``, Firecrawl
@@ -19,9 +18,8 @@ most direct evidence available:
    list-price tier or a published credit rule, and the price table prices it;
 3. otherwise nothing, and the call stays unpriced, never guessed.
 
-Fail-open: metering is best effort and must never change what the harness
-and the vendor server say to each other. The relay is the product; a record
-is a by-product.
+Writing metering evidence is best effort. The Firecrawl tool restriction
+requires the relay and is enforced even when evidence cannot be written.
 
 The transparent relay and pricing helpers are vendored locally for standalone
 runs. The selected host receives best-effort metering calls in addition to the
@@ -58,6 +56,7 @@ OBSERVATION_FAILED = "mcp_meter_snapshot_write_failed"
 OBSERVATION_FAILURE_REF = "artifacts/meter-observation-failed.txt"
 RATE_LIMIT_MARKERS = ("429", "rate limit", "rate-limit", "too many requests")
 BRAVE_WEB_EMPTY_RESULT = "No web results found"
+RESTRICTED_FIRECRAWL_PIN = "firecrawl-mcp@3.42.0"
 # Names of ordinary tool inputs that are safe to describe in a published record.
 # Pricing selectors are added from the checked-in tariff for the called tool.
 KNOWN_ARGUMENT_KEYS = frozenset({"query", "url", "messages"})
@@ -252,11 +251,11 @@ class CallMeter:
         # Frames that were not JSON; the relay still forwarded them unchanged.
         self.bad_frames = 0
 
-    # The shared relay reads these hooks. SEW applies no MCP policy and needs
-    # no run admission, so every call is registered and forwarded as-is.
+    # The shared relay reads these hooks. Most servers use transparent metering.
     policy = None
     policy_loader = None
     admission_verifier = None
+    filter_server_line = None
 
     def client_line(self, raw: bytes) -> None:
         message = self._decode(raw)
@@ -413,8 +412,8 @@ class CallMeter:
         is_error = error is not None or (
             isinstance(result, Mapping) and bool(result.get("isError"))
         )
-        # @brave/brave-search-mcp-server@2.1.4: BraveAPI/index.js:105-115
-        # throws on non-2xx; tools/web/index.js:25-38 emits this exact text
+        # @brave/brave-search-mcp-server@2.2.0: BraveAPI/index.js:93-96
+        # throws on non-2xx; tools/web/index.js:36-43 emits this exact text
         # only after issueRequest returns. The summarizer uses the same text
         # for both empty summaries and caught failures, so it is excluded.
         billed_empty_result = (
@@ -806,6 +805,82 @@ def _vendor_environment(core: SimpleNamespace | None) -> dict[str, str]:
     return env
 
 
+class FirecrawlCallMeter(CallMeter):
+    """Scope the refreshed Firecrawl server to the arm's priced tool names."""
+
+    policy = True
+
+    def __init__(self, **kwargs: Any) -> None:
+        from .pricing_coverage import configured_pricing_tools
+
+        self.allowed_tools = frozenset(configured_pricing_tools("firecrawl", {}))
+        super().__init__(**kwargs)
+
+    def admit_line(self, raw: bytes) -> tuple[bytes | None, list[bytes]]:
+        message = self._decode(raw)
+        if message is None:
+            return None, []
+        batch = isinstance(message, list)
+        forwarded, replies = [], []
+        for item in message if batch else [message]:
+            if isinstance(item, Mapping) and item.get("method") == "tools/call":
+                params = item.get("params")
+                name = params.get("name") if isinstance(params, Mapping) else None
+                arguments = params.get("arguments") if isinstance(params, Mapping) else None
+                alexandria_scrape = (
+                    name == "firecrawl_scrape"
+                    and isinstance(arguments, Mapping)
+                    and "alexandria" in arguments
+                )
+                if not isinstance(name, str) or name not in self.allowed_tools or alexandria_scrape:
+                    if "id" in item:
+                        replies.append(_json_line({
+                            "jsonrpc": "2.0",
+                            "id": item["id"],
+                            "error": {
+                                "code": -32602,
+                                "message": "Tool or arguments outside the Firecrawl arm scope",
+                            },
+                        }))
+                    continue
+            forwarded.append(item)
+        if not forwarded:
+            return None, replies
+        kept = forwarded if batch else forwarded[0]
+        self.client_message(kept)
+        return (raw if kept == message else _json_line(kept)), replies
+
+    def filter_server_line(self, raw: bytes) -> bytes | None:
+        message = self._decode(raw)
+        if message is None:
+            return None
+        batch = isinstance(message, list)
+        replies = []
+        with self._lock:
+            for item in message if batch else [message]:
+                if (
+                    isinstance(item, Mapping)
+                    and "method" not in item
+                    and self._handshakes.get(_key(item.get("id"))) == "tools/list"
+                ):
+                    result = item.get("result")
+                    if isinstance(result, Mapping) and isinstance(result.get("tools"), list):
+                        tools = [
+                            tool for tool in result["tools"]
+                            if isinstance(tool, Mapping)
+                            and isinstance(tool.get("name"), str)
+                            and tool["name"] in self.allowed_tools
+                        ]
+                        item = {**item, "result": {**result, "tools": tools}}
+                replies.append(item)
+        kept = replies if batch else replies[0]
+        return raw if kept == message else _json_line(kept)
+
+
+def _json_line(message: Any) -> bytes:
+    return json.dumps(message).encode("utf-8") + b"\n"
+
+
 def serve(
     command: Sequence[str],
     meter: CallMeter,
@@ -822,6 +897,8 @@ def serve(
 
     core = _core()
     if core is None:
+        if meter.policy:
+            raise RuntimeError("The Firecrawl tool restriction requires the MCP relay")
         return subprocess.call(
             list(command), stdin=stdin, stdout=stdout, env=_vendor_environment(core)
         )
@@ -844,14 +921,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
     if not command:
         parser.error("the vendor MCP server command follows --")
+    restricted = args.provider == "firecrawl" and RESTRICTED_FIRECRAWL_PIN in command[1:]
     if _core() is None:
+        if restricted:
+            parser.error("the Firecrawl tool restriction requires the MCP relay")
         record = availability_record(args.provider, args.run_id)
         record["observation_reason"] = CORE_UNAVAILABLE
         if not write_availability(args.call_dir, record):
             _note_observation_failure(args.call_dir)
         # The relay is the product: without the core, become the vendor server.
         os.execvpe(command[0], command, _vendor_environment(None))
-    meter = CallMeter(
+    meter_type = FirecrawlCallMeter if restricted else CallMeter
+    meter = meter_type(
         provider_id=args.provider,
         run_id=args.run_id,
         call_dir=args.call_dir,
@@ -959,21 +1040,28 @@ def metered_server_config(
 ) -> dict[str, Any] | None:
     """The MCP server config that runs ``server_config`` behind the meter.
 
-    Only stdio servers (a ``command``) can be wrapped; a remote (``url``)
-    server is returned as ``None`` and stays unmetered, as does every server
-    when the shared metering core is unavailable.
+    Only stdio servers (a ``command``) can be wrapped. Other servers and
+    optional metering fall back to the original config. The restricted
+    Firecrawl pin requires the relay.
     """
 
     record = availability_record(provider_id, run_id)
     command = server_config.get("command")
+    args = server_config.get("args") or []
+    restricted = (
+        provider_id == "firecrawl" and isinstance(args, list) and RESTRICTED_FIRECRAWL_PIN in args
+    )
+    if restricted and (not isinstance(command, str) or not command or server_config.get("url")):
+        raise ValueError("The restricted Firecrawl pin requires a stdio command")
     if not isinstance(command, str) or not command or server_config.get("url"):
         record["observation_reason"] = (
             "url_transport" if server_config.get("url") else "wrapper_not_engaged"
         )
         write_availability(call_dir, record)
         return None
-    args = server_config.get("args") or []
     core = _core()
+    if restricted and core is None:
+        raise RuntimeError("The Firecrawl tool restriction requires the MCP relay")
     if not isinstance(args, list) or core is None:
         record["observation_reason"] = CORE_UNAVAILABLE if core is None else "wrapper_not_engaged"
         write_availability(call_dir, record)

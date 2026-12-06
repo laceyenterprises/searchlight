@@ -152,6 +152,7 @@ def serve(
             stdout if stdout is not None else sys.stdout.buffer,
             meter.server_line,
             before=False,
+            admit=meter.filter_server_line and (lambda line: (meter.filter_server_line(line), [])),
             sink_lock=output_lock,
         )
         code = child.wait()

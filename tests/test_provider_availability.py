@@ -167,14 +167,45 @@ def test_prewarm_resolves_pins_without_launching_server_or_passing_credentials(m
         tool_name="search",
         mcp_server_config={
             "command": "npx",
-            "args": ["-y", "@brave/brave-search-mcp-server@2.1.4"],
+            "args": ["-y", "@brave/brave-search-mcp-server@2.2.0"],
             "env": {"BRAVE_API_KEY": "fixture-never-passed"},
         },
     )
-    assert prewarm({"brave": exposure}) == ["@brave/brave-search-mcp-server@2.1.4"]
+    assert prewarm({"brave": exposure}) == ["@brave/brave-search-mcp-server@2.2.0"]
     assert calls[0][0][-4:] == ["--", "node", "-e", ""]
     assert "fixture-never-passed" not in str(calls)
     assert "--ignore-scripts" in calls[0][0]
+
+
+def test_prewarm_resolves_every_manifest_pin_and_its_baseline(monkeypatch):
+    """SLUP-04: each arm and each @baseline arm is an exact pin that pre-warm can resolve."""
+    import yaml
+
+    from conftest import MODULE_ROOT
+
+    manifest = yaml.safe_load((MODULE_ROOT / "config/provider-arm-tools.yaml").read_text())
+    calls = []
+    monkeypatch.setattr(subprocess, "run", lambda cmd, **kw: calls.append(cmd))
+    arms = {**manifest["providers"], **manifest["baseline_providers"]}
+    exposures = {
+        arm: ProviderExposure(
+            provider_id=arm.split("@")[0], tool_name="search", mcp_server_config=cfg
+        )
+        for arm, cfg in arms.items()
+    }
+    assert set(prewarm(exposures)) == {
+        "@brave/brave-search-mcp-server@2.2.0",
+        "@brave/brave-search-mcp-server@2.1.4",
+        "exa-mcp-server@3.5.1",
+        "exa-mcp-server@3.4.1",
+        "firecrawl-mcp@3.42.0",
+        "firecrawl-mcp@3.26.0",
+        "mcp-remote@0.17.4",
+        "mcp-remote@0.14.3",
+        "@perplexity-ai/mcp-server@1.5.0",
+        "@perplexity-ai/mcp-server@1.3.0",
+        "tavily-mcp@0.2.22",
+    }
 
 
 def test_prewarm_refuses_unpinned_packages(monkeypatch):

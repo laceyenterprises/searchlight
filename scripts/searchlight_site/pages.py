@@ -519,7 +519,8 @@ def provider_cards(configs: list[dict]) -> str:
         cards.append(f'<div class="pcard"><h3>{esc(cfg["label"])}</h3>'
                      f'<p>{"Hosted connector via mcp-remote" if cfg["remote"] else "Local connector (npx)"}</p>'
                      f'<p class="ver"><code>{version}</code></p>'
-                     f'<details class="more-info"><summary>{len(cfg["tools"])} tools</summary><p class="tools">{tools}</p>'
+                     f'<details class="more-info"><summary>{len(cfg["tools"])} tools in the pricing manifest</summary>'
+                     f'<p class="tools">{tools}</p>'
                      '</details></div>')
     cards.append('<div class="pcard"><h3>Built-in (Claude Code)</h3><p>The agent\'s own search</p>'
                  '<p class="ver"><code>Claude Code 2.1.282</code></p><details class="more-info"><summary>3 tools</summary>'
@@ -575,7 +576,10 @@ def methodology_page(configs: list[dict], target: str = 'pages', body_only: bool
     rest = ''.join([
         more('Search provider configurations', (
             f'<p>Pinned in <a href="{REPO_URL}/blob/main/config/provider-arm-tools.yaml">config/provider-arm-tools.yaml</a>. '
-            "Every tool a provider's server advertised was available to the agent.</p>" + provider_cards(configs)),
+            'Provider cards list pricing coverage. The MCP servers determine which tools the agent sees, subject to '
+            "Searchlight's relay restriction for Firecrawl 3.42.0. The relay filters discovery and calls to the "
+            'listed tools and blocks Alexandria requests through <code>firecrawl_scrape</code>. '
+            "A baseline card keeps a vendor's previous pin for one battery.</p>" + provider_cards(configs)),
             'providers'),
         more('Reproduce, correct, contribute', (
             "<p>Install Searchlight, run <code>sew doctor</code>, then follow each study's <code>reproduce.md</code>. Raw "

@@ -106,7 +106,7 @@ grader never learns the setup.
 </picture>
 
 Inside a run, the runner writes the setup's contract and starts the agent with only that setup's tools. Each search
-or fetch passes through the metering proxy unchanged, and is recorded with its latency and size. When the agent
+or fetch allowed by the setup passes through the metering proxy and is recorded with its latency and size. When the agent
 answers, an audit checks every tool call against the contract, and the grader gets the answer without the setup's
 name. OSS models reach the agent through an opt-in LiteLLM proxy; see [OSS models](#oss-models).
 
@@ -266,8 +266,9 @@ Engineers from every tested service will read this. These are the limits to keep
   - Adjacent positions are not rankings.
   - No WSB setup differs from answering without search at 95% confidence.
 - **One interface per vendor.** Each vendor ran through its own MCP server at the version pinned in
-  [`config/provider-arm-tools.yaml`](config/provider-arm-tools.yaml), with default settings. Every tool the server
-  advertised was available. In the agent benchmarks, direct APIs, other modes, and vendor features the MCP server does
+  [`config/provider-arm-tools.yaml`](config/provider-arm-tools.yaml), with default settings. The `enabled_tools`
+  lists record pricing coverage. Vendors' MCP servers determine actual tool exposure, with a relay restriction
+  for the refreshed Firecrawl pin described below. In the agent benchmarks, direct APIs, other modes, and vendor features the MCP server does
   not expose were not tested. For example, Exa's advanced search tool was not enabled, and Parallel's hosted server ran
   without a pinned mode. The [search API head-to-head](reports/2026-09-26-search-api-head-to-head/REPORT.md) tested the
   APIs directly, with no agent, ran each question once, and was run for a knowledge base about Exa, one of the four;
@@ -298,16 +299,25 @@ Engineers from every tested service will read this. These are the limits to keep
 
 ### Provider configurations used
 
-| Arm | Interface | Pinned version | Tools exposed |
+| Arm | Interface | Pinned version | Pricing coverage (MCP) or built-in tools |
 |---|---|---|---|
-| Brave | stdio MCP server | `@brave/brave-search-mcp-server@2.1.4` | 8 (`brave_web_search`, `brave_llm_context`, news, local, place, image, video, summarizer) |
+| Brave | stdio MCP server | `@brave/brave-search-mcp-server@2.2.0` | 8 (`brave_web_search`, `brave_llm_context`, news, local, place, image, video, summarizer) |
 | Tavily | stdio MCP server | `tavily-mcp@0.2.22` | 5 (search, extract, crawl, map, research) |
-| Exa | stdio MCP server | `exa-mcp-server@3.4.1` | 2 (`web_search_exa`, `web_fetch_exa`) at defaults: `auto`, 10 results, highlights |
-| Parallel | hosted MCP via `mcp-remote@0.14.3` | `search.parallel.ai/mcp-oauth` | 2 (`web_search`, `web_fetch`), no mode override |
-| Firecrawl | stdio MCP server | `firecrawl-mcp@3.26.0` | 29 (search, scrape, crawl, map, extract, agent, research, monitor, …) |
-| Perplexity | stdio MCP server | `@perplexity-ai/mcp-server@1.3.0` | 4 (search, ask, research, reason) |
+| Exa | stdio MCP server | `exa-mcp-server@3.5.1` | 2 (`web_search_exa`, `web_fetch_exa`) at defaults: `auto`, 10 results, highlights |
+| Parallel | hosted MCP via `mcp-remote@0.17.4` | `search.parallel.ai/mcp-oauth` | 2 (`web_search`, `web_fetch`), no mode override |
+| Firecrawl | stdio MCP server | `firecrawl-mcp@3.42.0` | 29 (search, scrape, crawl, map, extract, agent, research, monitor, …) |
+| Perplexity | stdio MCP server | `@perplexity-ai/mcp-server@1.5.0` | 4 (search, ask, research, reason) |
 | native | harness built-in | Claude Code 2.1.282 / codex `--search` | WebSearch + WebFetch (Claude Code); built-in search and page views (codex) |
 | native (OSS) | harness built-in | Opencode >= 1.19.6 (pending re-qualification) | `websearch` + `webfetch` (Opencode); not applicable on Hermes Agent and Pi |
+
+The MCP pins above were refreshed on 2026-12-06 with every `enabled_tools` list unchanged. The published reports
+measured the previous pins (Brave 2.1.4, Exa 3.4.1, Firecrawl 3.26.0, `mcp-remote` 0.14.3, Perplexity 1.3.0), which stay
+in the config as `<vendor>@baseline` entries under `baseline_providers` for one battery, so a pin change is its own axis.
+To run one, give its server config to the base provider id in a provider MCP config.
+
+For Firecrawl 3.42.0, Searchlight's stdio relay filters tool discovery and rejects calls outside the manifest,
+including the new Alexandria library, people/company and jobs tools. It also rejects `firecrawl_scrape` requests
+with an `alexandria` argument, which can bill by capability. The baseline keeps its historical launch behavior.
 
 ## Quickstart
 
