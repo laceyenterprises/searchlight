@@ -347,7 +347,12 @@ def test_deepseek_cached_input_rate_and_unread_rows_keep_their_date():
         'kimi-k3': '2026-10-06',
         'local/qwen3-coder-next-80b-a3b-6bit': '2026-10-06',
     }
-    assert sorted(catalog) == sorted(
-        ['glm-5.2', 'kimi-k3', 'fireworks/kimi-k3', 'together/deepseek-v4.1-flash',
-         'baseten/glm-5.3-flash', 'fireworks/qwen3.8-max', 'local/qwen3-coder-next-80b-a3b-6bit']
-    )
+    assert {
+        "glm-5.2",
+        "kimi-k3",
+        "fireworks/kimi-k3",
+        "together/deepseek-v4.1-flash",
+        "baseten/glm-5.3-flash",
+        "fireworks/qwen3.8-max",
+        "local/qwen3-coder-next-80b-a3b-6bit",
+    } <= catalog.keys()

@@ -101,9 +101,8 @@ vendors:
   brave-answers:
     # Answers plan: $4.00 per 1,000 queries plus $5.00 per million input
     # tokens and $5.00 per million output tokens. Only the query fee is a
-    # request rate. The token fees are recorded for reference and are not
-    # applied by the vendor-call path, so an Answers call priced from this row
-    # alone is a lower bound until its tokens are counted.
+    # request rate. The vendor-call path labels the request fee as a lower
+    # bound. The agent report includes both token fees when usage is reported.
     meter: requests
     rate_basis: published_list_price
     plan: answers

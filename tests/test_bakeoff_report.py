@@ -195,6 +195,37 @@ def test_codex_native_search_is_priced_at_the_brave_proxy_rate(tmp_path: Path) -
     )
 
 
+def test_brave_answers_request_fee_is_labeled_in_bakeoff_report(tmp_path: Path) -> None:
+    root = _run_root(tmp_path)
+    entries = _arm(
+        root,
+        "codex",
+        "brave-answers",
+        ["pass"],
+        usage=_usage(1000, 0, 500, 0),
+        model_id="gpt-6-sol",
+        search_calls=1,
+        vendor_usd=0.004,
+    )
+    call_path = Path(entries[0]["run_dir"]) / "provider-calls/search-1.json"
+    call = json.loads(call_path.read_text(encoding="utf-8"))
+    call["response"] = {"pricing_tier": "answers:request"}
+    _write(call_path, call)
+    _state(root, entries)
+
+    report = build_bakeoff_report(
+        root, module_base=MODULE_ROOT, generated_at=GENERATED_AT
+    )
+
+    assert report["runs"][0]["cost_usd"] == pytest.approx(0.011)
+    assert report["runs"][0]["cost_pricing_notes"] == [
+        "brave_answers_request_fee_lower_bound"
+    ]
+    assert "Brave Answers request fees are a lower bound" in render_bakeoff_markdown(
+        report
+    )
+
+
 def test_codex_native_search_above_provider_meter_is_unpriced(tmp_path: Path) -> None:
     root = _run_root(tmp_path)
     entries = _arm(

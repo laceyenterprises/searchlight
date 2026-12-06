@@ -623,6 +623,19 @@ def test_new_vendor_call_prices_through_the_cost_model():
         assert priced["price_as_of"] == REFRESH_DATE
 
 
+def test_brave_answers_request_fee_is_a_lower_bound():
+    call = vendor_call(
+        provider_id="brave-answers",
+        status="ok",
+        ended_at="2026-12-06T00:00:00Z",
+        pricing_tier="answers:request",
+    )
+    priced = vendor_call_cost(call, load_price_table())
+    assert priced["amount_usd"] == pytest.approx(0.004)
+    assert priced["basis"] == "estimated"
+    assert priced["pricing_note"] == "brave_answers_request_fee_lower_bound"
+
+
 @pytest.mark.parametrize(
     ("usage", "expected_cost", "display_cost"),
     [

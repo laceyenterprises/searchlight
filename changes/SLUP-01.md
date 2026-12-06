@@ -36,9 +36,10 @@ fixed efforts `minimal` $0.012, `low` $0.025, `medium` $0.10, `high` $0.50,
 not listed. Parallel `task:ultra2x` $0.60, `ultra4x` $1.20, `ultra8x` $2.40.
 Perplexity `agent:fetch_url` $0.0005 and `context:url` $0.001 (the Context API's
 per-URL fee). A new `brave-answers` row holds Answers at $4 per 1,000 queries,
-plus $5 per million input and output tokens; the token fees are recorded but the
-vendor-call path does not apply them, so a call priced from the row alone is a
-lower bound. xAI `web_search` is $0.005 and Google Search grounding $0.014 a
+plus $5 per million input and output tokens. The vendor-call path labels the
+request fee as a lower bound. The agent report includes both token charges when
+usage is available and reports cost as unknown otherwise. xAI `web_search` is
+$0.005 and Google Search grounding $0.014 a
 query (after 5,000 free a month). Parallel's source is now its pricing docs,
 which list the per-processor table; the marketing page prints only a starting
 price.

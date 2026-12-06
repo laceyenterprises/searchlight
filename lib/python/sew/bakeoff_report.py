@@ -1546,12 +1546,18 @@ def _cost_notes(report: Mapping[str, Any]) -> list[str]:
         for warning in report.get("warnings", [])
         if warning["kind"] in {"not_in_cost_table", "cost_partial", UNKNOWN_TOKENS, UNKNOWN_COST}
     ]
-    if any(
-        "cache_write_ttl_unknown_priced_at_30m_rate" in run.get("cost_pricing_notes", [])
+    pricing_notes = {
+        note
         for run in report.get("runs", [])
-    ):
+        for note in run.get("cost_pricing_notes", [])
+    }
+    if "cache_write_ttl_unknown_priced_at_30m_rate" in pricing_notes:
         notes.append(
             "- OpenAI cache writes with unknown retention use the 30-minute rate as a lower bound."
+        )
+    if "brave_answers_request_fee_lower_bound" in pricing_notes:
+        notes.append(
+            "- Brave Answers request fees are a lower bound when token charges are missing."
         )
     if not notes:
         notes = ["- every attempted run has a known cost"]
@@ -1563,12 +1569,7 @@ def _cost_notes(report: Mapping[str, Any]) -> list[str]:
             *(f"- {item['price_source']} (as of {item['price_as_of']})" for item in sources),
         ]
     proxy_notes = sorted(
-        {
-            note
-            for run in report.get("runs", [])
-            for note in run.get("cost_pricing_notes", [])
-            if note.startswith("proxy_rate:")
-        }
+        note for note in pricing_notes if note.startswith("proxy_rate:")
     )
     if proxy_notes:
         notes += ["", "Operator proxy rates:", *(f"- {note}" for note in proxy_notes)]

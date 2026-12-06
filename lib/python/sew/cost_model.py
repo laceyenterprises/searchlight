@@ -286,16 +286,21 @@ def vendor_call_cost(call: Mapping[str, Any], table: PriceTable) -> dict[str, An
     extra_rate = entry.get("usd_per_additional_result")
     if additional and extra_rate is None:
         return _unknown("vendor", provider_id, "no_additional_result_rate")
+    request_fee_only = provider_id == "brave-answers" and requests > 0
     component = _component(
         "vendor",
         provider_id,
         amount=rate * requests + additional * float(extra_rate or 0),
         basis="estimated"
-        if units.get("requests_source") == "estimated_from_request"
+        if request_fee_only or units.get("requests_source") == "estimated_from_request"
         else "inferred",
         price_source=entry["source"],
         price_as_of=entry["as_of"],
-        quantity={"requests": requests, "pricing_tier": tier, "additional_results": additional},
+        quantity={
+            "requests": requests,
+            "pricing_tier": tier,
+            "additional_results": additional,
+        },
         assumed_rate={
             "usd_per_request": rate,
             **({"usd_per_additional_result": extra_rate} if additional else {}),
@@ -309,6 +314,8 @@ def vendor_call_cost(call: Mapping[str, Any], table: PriceTable) -> dict[str, An
     )
     if entry.get("rate_basis") == "operator_proxy_rate":
         component["pricing_note"] = f"proxy_rate:{provider_id}->{entry['proxy_for']}"
+    if request_fee_only:
+        component["pricing_note"] = "brave_answers_request_fee_lower_bound"
     return component
 
 
