@@ -382,7 +382,37 @@ def test_openai_cache_write_retention_reaches_bakeoff_report(tmp_path: Path, kno
         assert run["cost_pricing_notes"] == (
             [] if known_retention else ["cache_write_ttl_unknown_priced_at_30m_rate"]
         )
-    assert ("30-minute rate as a lower bound" in render_bakeoff_markdown(report)) != known_retention
+    markdown = render_bakeoff_markdown(report)
+    assert ("30-minute rate as a lower bound" in markdown) != known_retention
+    assert ("every attempted run has a known cost" in markdown) == known_retention
+    assert "cache-write counts are missing" not in markdown
+
+
+def test_codex_bakeoff_without_cache_write_counts_discloses_base_input_lower_bound(
+    tmp_path: Path,
+) -> None:
+    root = _run_root(tmp_path)
+    usage = _usage(1000, 0, 500, 0)
+    del usage["cache_write"]
+    entries = _arm(
+        root, "codex", "no-search", ["pass"], usage=usage, model_id="gpt-5.6-sol"
+    )
+    _state(root, entries)
+
+    report = build_bakeoff_report(
+        root, module_base=MODULE_ROOT, generated_at=GENERATED_AT
+    )
+    run = report["runs"][0]
+    assert run["cost_usd"] == pytest.approx(0.020)
+    assert run["cost_basis"] == "estimated"
+    assert run["cost_pricing_notes"] == ["cache_writes_priced_at_base_input"]
+    markdown = render_bakeoff_markdown(report)
+    assert (
+        "When cache-write counts are missing, pricing all uncached tokens at the base "
+        "input rate gives a lower bound."
+    ) in markdown
+    assert "30-minute rate as a lower bound" not in markdown
+    assert "every attempted run has a known cost" not in markdown
 
 
 @pytest.mark.parametrize(

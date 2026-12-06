@@ -11,8 +11,9 @@ output per million tokens. OpenAI prices cache writes by retention at $6.25 for
 30 minutes (1.25x input) and $12.50 for 12 hours (2.5x input). Measured usage can
 carry `cache_write_30m` and `cache_write_12h` as subsets of `cache_write`.
 Reports price each known bucket at its listed rate and mark writes with unknown
-retention as a lower-bound estimate at the 30-minute rate. The 272K long-context
-rule still requires per-request usage above the threshold.
+retention as a lower-bound estimate at the 30-minute rate. When usage omits the
+write count, reports identify the base input rate estimate as a lower bound.
+The 272K long-context rule still requires per-request usage above the threshold.
 
 **New model rows.** `gpt-6.2-sol` ($2 / $0.10 / $10, writes $2.50 and $5),
 `gpt-6.2-astra` ($8 / $0.40 / $40, writes $10 and $20), `gpt-6.1-terra` ($1 / $0.05 /
@@ -38,8 +39,8 @@ Perplexity `agent:fetch_url` $0.0005 and `context:url` $0.001 (the Context API's
 per-URL fee). A new `brave-answers` row holds Answers at $4 per 1,000 queries,
 plus $5 per million input and output tokens. The vendor-call path labels the
 request fee as a lower bound. The agent report includes both token charges when
-usage is available and reports cost as unknown otherwise. xAI `web_search` is
-$0.005 and Google Search grounding $0.014 a
+usage is available, shows priced calls out of successful calls, and labels
+partial totals. xAI `web_search` is $0.005 and Google Search grounding $0.014 a
 query (after 5,000 free a month). Parallel's source is now its pricing docs,
 which list the per-processor table; the marketing page prints only a starting
 price.

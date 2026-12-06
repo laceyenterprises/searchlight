@@ -637,19 +637,16 @@ def test_brave_answers_request_fee_is_a_lower_bound():
 
 
 @pytest.mark.parametrize(
-    ("usage", "expected_cost", "display_cost"),
+    ("priced_calls", "expected_cost", "display_cost"),
     [
-        (
-            {"prompt_tokens": 1000, "completion_tokens": 1000, "total_tokens": 2000},
-            0.014,
-            "$0.0140",
-        ),
-        ({}, None, "unreported"),
+        ((True,), 0.014, "$0.0140 | $0.0140 | 1/1"),
+        ((False,), None, "unreported | unreported | 0/1"),
+        ((True, False), 0.014, "$0.0140 | $0.0140 (partial) | 1/2"),
     ],
-    ids=["includes-query-and-token-fees", "no-token-usage"],
+    ids=["includes-query-and-token-fees", "no-token-usage", "partial-coverage"],
 )
 def test_brave_answers_report_prices_both_query_and_tokens(
-    tmp_path, monkeypatch, usage, expected_cost, display_cost
+    tmp_path, monkeypatch, priced_calls, expected_cost, display_cost
 ):
     catalog = tmp_path / "tasks.yaml"
     catalog.write_text(
@@ -668,14 +665,25 @@ def test_brave_answers_report_prices_both_query_and_tokens(
         ),
         encoding="utf-8",
     )
-    response = {"choices": [{"message": {"content": '{"value": 1}'}}], "usage": usage}
+    calls = iter(priced_calls)
+
+    def post(*args):
+        response = {"choices": [{"message": {"content": '{"value": 1}'}}]}
+        if next(calls):
+            response["usage"] = {
+                "prompt_tokens": 1000,
+                "completion_tokens": 1000,
+                "total_tokens": 2000,
+            }
+        return 200, response
+
     monkeypatch.setattr(agent_lane, "_credential", lambda arm: "fixture-key")
-    monkeypatch.setattr(agent_lane, "_post", lambda *args: (200, response))
+    monkeypatch.setattr(agent_lane, "_post", post)
 
     report = agent_lane.run_lane(
         tmp_path,
         arms=("brave-answers",),
-        repetitions=1,
+        repetitions=len(priced_calls),
         catalog_path=catalog,
         progress=False,
     )
@@ -683,8 +691,13 @@ def test_brave_answers_report_prices_both_query_and_tokens(
     run_dir = Path(report["run_dir"])
     saved = json.loads((run_dir / "report.json").read_text(encoding="utf-8"))
     answers = saved["by_arm"]["brave-answers"]
-    assert answers["ok"] == 1
+    assert answers["ok"] == len(priced_calls)
+    assert answers["vendor_cost_priced_n"] == sum(priced_calls)
+    assert answers["vendor_cost_mean_usd"] == expected_cost
     assert answers["vendor_cost_total_usd"] == expected_cost
+    assert answers["vendor_cost_total_partial"] is (
+        0 < sum(priced_calls) < len(priced_calls)
+    )
     markdown = (run_dir / "report.md").read_text(encoding="utf-8")
     row = next(line for line in markdown.splitlines() if line.startswith("| brave-answers |"))
     assert row.endswith(f"| {display_cost} |")

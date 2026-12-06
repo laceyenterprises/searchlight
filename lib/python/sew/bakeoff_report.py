@@ -1551,10 +1551,26 @@ def _cost_notes(report: Mapping[str, Any]) -> list[str]:
         for run in report.get("runs", [])
         for note in run.get("cost_pricing_notes", [])
     }
-    if "cache_write_ttl_unknown_priced_at_30m_rate" in pricing_notes:
+    if "cache_writes_priced_at_base_input" in pricing_notes:
         notes.append(
-            "- OpenAI cache writes with unknown retention use the 30-minute rate as a lower bound."
+            "- When cache-write counts are missing, pricing all uncached tokens at the base "
+            "input rate gives a lower bound."
         )
+    if "cache_write_rate_missing_priced_at_base_input" in pricing_notes:
+        notes.append(
+            "- When the cache-write rate is unavailable, pricing writes at the base input rate "
+            "gives a lower bound."
+        )
+    for ttl, label in (
+        ("5m", "5-minute"),
+        ("1h", "1-hour"),
+        ("30m", "30-minute"),
+        ("12h", "12-hour"),
+    ):
+        if f"cache_write_ttl_unknown_priced_at_{ttl}_rate" in pricing_notes:
+            notes.append(
+                f"- Cache writes with unknown retention use the {label} rate as a lower bound."
+            )
     if "brave_answers_request_fee_lower_bound" in pricing_notes:
         notes.append(
             "- Brave Answers request fees are a lower bound when token charges are missing."
@@ -1574,7 +1590,7 @@ def _cost_notes(report: Mapping[str, Any]) -> list[str]:
     if proxy_notes:
         notes += ["", "Operator proxy rates:", *(f"- {note}" for note in proxy_notes)]
     notes += _oss_rate_notes(report.get("headline", []))
-    return notes or ["- every attempted run has a known cost"]
+    return notes
 
 
 def _marked_table(rows: Sequence[Mapping[str, Any]]) -> str:
