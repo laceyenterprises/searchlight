@@ -43,8 +43,9 @@ V4.1-Flash-1017), also read 2026-12-06.
 - **Pending re-qualification.** The README, WORKBENCH and `docs/opencode.md` tables mark all three floors "pending
   re-qualification" rather than asserting them. The adapters' documented claims (Hermes `--help` and session ledger,
   Opencode run events, Pi flags and `message_end` usage) were verified on the old versions, and the repository ties
-  harness qualification to live runs. No live cell was run for this change, so the new floors are enforced by
-  `sew doctor` but not yet shown to work. The replay fixtures stay the recorded 0.16.0 and 1.17.3 shapes.
+  harness qualification to live runs. No live cell was run for this change. `sew doctor` reports binaries below
+  the new floors, and Pi live setup refuses to spawn binaries below 1.8.0. The replay fixtures still use the event
+  formats from Hermes Agent 0.16.0, Opencode 1.17.3 and Pi 0.79.8.
 - Pi: the package name `@earendil-works/pi-coding-agent` is now written beside the floor. The old
   `@mariozechner/pi-coding-agent` stopped at 0.73.1 and is deprecated on npm. The new scope also carries releases
   from 0.74.2, so the scope move predates 1.8.0; the 1.8.0 floor is the major-version jump. 1.8.0 needs Node 22.19
