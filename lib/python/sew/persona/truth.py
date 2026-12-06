@@ -69,15 +69,23 @@ def _agreeing_group(votes: list[tuple[Decimal, str]]) -> list[tuple[Decimal, str
     """Find the largest cluster within 3% of its median, refusing ambiguous ties."""
     votes.sort()
     for size in range(len(votes), 2, -1):
-        groups = {}
+        winner = []
         for start in range(len(votes) - size + 1):
-            group = votes[start : start + size]
+            end = start + size
+            group = votes[start:end]
             center = median([value for value, _ in group])
             tolerance = abs(center) * Decimal("0.03")
             if center - group[0][0] <= tolerance and group[-1][0] - center <= tolerance:
-                groups[center] = group
-        if groups:
-            return next(iter(groups.values())) if len(groups) == 1 else []
+                # Swapping equal boundary votes preserves the median but changes its provenance.
+                if (
+                    winner
+                    or (start > 0 and votes[start - 1][0] == group[0][0])
+                    or (end < len(votes) and votes[end][0] == group[-1][0])
+                ):
+                    return []
+                winner = group
+        if winner:
+            return winner
     return []
 
 

@@ -54,7 +54,7 @@ def _robots_allows(text: str, path: str) -> bool:
             sections.setdefault(value.lower(), [])
         elif name in {"allow", "disallow"} and agents:
             saw_rule = True
-            if value.startswith("/"):
+            if value.startswith(("/", "*")):
                 for agent in agents:
                     sections[agent].append((name, value))
 
@@ -163,7 +163,11 @@ def capture_page_direct(url: str) -> PageSnapshot | None:
         robots = ""
     if not _robots_allows(robots, parts.path or "/"):
         return None
-    raw = _read_page(url)
+    try:
+        raw = _read_page(url)
+    except HTTPError as exc:
+        exc.close()
+        return None
     metrics = _Metrics()
     metrics.read(raw.decode("utf-8", errors="replace"))
     return PageSnapshot(

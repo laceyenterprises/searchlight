@@ -17,7 +17,7 @@ from .catalog import StudySet
 from .first_party import ReferenceClient
 from .policy import PersonaError
 from .public_page import PageSnapshot, capture_page, eligible_page
-from .spend import USD, StudyLedger
+from .spend import USD, StudyLedger, _reservation_units
 from .truth import TruthValue
 
 
@@ -90,11 +90,11 @@ def _public_values(
                 pages[url] = asdict(snapshot)
                 atomic_write_json(manifest, state)
         if page := pages[url]:
-            count = (
-                page["followers"]
-                if page["followers"] is not None
-                else page["subscribers"]
-            )
+            if platform in {"youtube", "newsletter"}:
+                primary, fallback = "subscribers", "followers"
+            else:
+                primary, fallback = "followers", "subscribers"
+            count = page[primary] if page[primary] is not None else page[fallback]
             if count is not None:
                 rows.append(
                     TruthValue(
@@ -120,6 +120,8 @@ def capture_truth(
     resolver: CredentialResolver | None = None,
     read_page: Callable[[str], PageSnapshot | None] = capture_page,
 ) -> CaptureResult:
+    if x_request_max_usd is not None:
+        _reservation_units(x_request_max_usd)
     ledger = StudyLedger(run_dir, max_usd=max_usd)
     client = ReferenceClient(
         transport if transport is not None else UrllibTransport(follow_redirects=False),

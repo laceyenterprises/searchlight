@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 import re
+import time
 from collections.abc import Mapping
+from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
+from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 
@@ -29,6 +33,30 @@ _JOB_HOSTS = {
 }
 _JOB_ID = re.compile(r"[A-Za-z0-9_-]{1,128}")
 _COUNT = re.compile(r"[0-9]{1,18}")
+_RETRY_BACKOFF_SECONDS = 1
+_MAX_RETRY_DELAY_SECONDS = 5
+
+
+def _retry_delay(headers: Mapping[str, str]) -> float:
+    value = next(
+        (
+            value.strip()
+            for name, value in headers.items()
+            if name.lower() == "retry-after"
+        ),
+        "",
+    )
+    if re.fullmatch(r"[0-9]+", value):
+        delay = float(value)
+    else:
+        try:
+            retry_at = parsedate_to_datetime(value)
+        except (ValueError, OverflowError):
+            return _RETRY_BACKOFF_SECONDS
+        if retry_at.tzinfo is None:
+            retry_at = retry_at.replace(tzinfo=UTC)
+        delay = (retry_at - datetime.now(UTC)).total_seconds()
+    return max(_RETRY_BACKOFF_SECONDS, delay)
 
 
 def _object(value: object) -> dict:
@@ -59,7 +87,7 @@ class ReferenceClient:
     def _get(
         self, url: str, *, headers: Mapping[str, str], billable: bool = False
     ) -> object:
-        for _ in range(2):
+        for attempt in range(2):
             if billable:
                 if (
                     self.x_request_max_usd is None
@@ -79,8 +107,9 @@ class ReferenceClient:
                 )
             except HTTPError as exc:
                 status = exc.code
+                response_headers = exc.headers if exc.headers is not None else {}
                 exc.close()
-            except OSError:
+            except (OSError, HTTPException):
                 continue
             except ValueError:
                 return None
@@ -88,8 +117,13 @@ class ReferenceClient:
                 status = response.status_code
                 if status == 200:
                     return response.body
-            if status != 429 and not 500 <= status < 600:
+                response_headers = response.headers
+            if attempt or (status != 429 and not 500 <= status < 600):
                 break
+            delay = _retry_delay(response_headers)
+            if delay > _MAX_RETRY_DELAY_SECONDS:
+                break
+            time.sleep(delay)
         return None
 
     def _key(self, provider: str) -> str | None:

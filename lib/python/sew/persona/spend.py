@@ -26,6 +26,13 @@ def _units(usd: USD) -> int:
     raise PersonaError("invalid USD amount (use up to nine decimal places)")
 
 
+def _reservation_units(maximum_usd: USD) -> int:
+    amount = _units(maximum_usd)
+    if amount == 0:
+        raise PersonaError("billable attempts require a positive cost bound")
+    return amount
+
+
 class StudyLedger:
     """One ledger per study directory, shared across dates, stages and processes.
 
@@ -73,9 +80,7 @@ class StudyLedger:
 
     def reserve(self, operation: str, maximum_usd: USD) -> int | None:
         """Return the durable attempt ID, or None if the bound does not fit."""
-        amount = _units(maximum_usd)
-        if amount == 0:
-            raise PersonaError("billable attempts require a positive cost bound")
+        amount = _reservation_units(maximum_usd)
         with self._transaction() as db:
             if self._committed(db) + amount > self._cap:
                 return None

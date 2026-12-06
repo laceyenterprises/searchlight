@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from http.client import BadStatusLine, IncompleteRead
 from pathlib import Path
 from urllib.error import HTTPError
 
@@ -14,7 +15,7 @@ import pytest
 from conftest import Transport
 
 from sew import cli
-from sew.persona import capture, public_page
+from sew.persona import capture, first_party, public_page
 from sew.persona.catalog import JobBoard, load_study_set
 from sew.persona.first_party import ReferenceClient, parse_job_board
 from sew.persona.policy import PersonaError, PublicAccount
@@ -27,6 +28,7 @@ DAY = date(2026, 12, 6)
 ABOUT = "https://example-voice.example/about"
 X_URL = "https://api.x.com/2/users/by/username/example_voice?user.fields=public_metrics"
 X_ACCOUNT = PublicAccount("x", "example_voice")
+BLUESKY_URL = "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=example-voice.example"
 
 
 class ReferenceTransport(Transport):
@@ -36,7 +38,10 @@ class ReferenceTransport(Transport):
 
     def request(self, method, url, *, headers, json_body, timeout_seconds):
         self.calls.append((method, url, dict(headers), json_body))
-        return next(self.responses[url])
+        response = next(self.responses[url])
+        if isinstance(response, Exception):
+            raise response
+        return response
 
 
 def test_cli_capture_writes_separate_tiers_and_caches_page(tmp_path, monkeypatch):
@@ -46,7 +51,7 @@ def test_cli_capture_writes_separate_tiers_and_caches_page(tmp_path, monkeypatch
         replace(
             profile,
             accounts=(
-                profile.accounts[0],
+                replace(profile.accounts[0], public_url=ABOUT),
                 replace(profile.accounts[1], public_url=ABOUT),
                 PublicAccount("github", "creator-a"),
                 X_ACCOUNT,
@@ -68,7 +73,7 @@ def test_cli_capture_writes_separate_tiers_and_caches_page(tmp_path, monkeypatch
                 }
             ]
         },
-        "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=example-voice.example": {
+        BLUESKY_URL: {
             "handle": "example-voice.example",
             "followersCount": 42,
             "description": "sample-contact@example.test",
@@ -100,7 +105,7 @@ def test_cli_capture_writes_separate_tiers_and_caches_page(tmp_path, monkeypatch
 
     def read_page(url):
         pages.append(url)
-        return public_page.PageSnapshot("a" * 64, None, 43)
+        return public_page.PageSnapshot("a" * 64, 44, 43)
 
     run_capture = capture.capture_truth
     monkeypatch.setattr("sew.persona.catalog.load_set", lambda set_id: study)
@@ -140,11 +145,12 @@ def test_cli_capture_writes_separate_tiers_and_caches_page(tmp_path, monkeypatch
         if isinstance(row["value"], int)
     } == {
         ("bluesky.followers", "first_party"): 42,
-        ("bluesky.followers", "public_page"): 43,
+        ("bluesky.followers", "public_page"): 44,
         ("github.followers", "first_party"): 1234,
         ("newsletter.followers", "public_page"): 43,
         ("x.followers", "first_party"): 23100,
         ("youtube.followers", "first_party"): 12000,
+        ("youtube.followers", "public_page"): 43,
     }
     assert (
         next(row for row in rows if row["field"] == "lever.jobs")["subject"]
@@ -165,6 +171,87 @@ def test_cli_capture_writes_separate_tiers_and_caches_page(tmp_path, monkeypatch
             b"sample-contact",
         ):
             assert marker not in data
+
+
+def test_capture_writes_other_observations_after_http_protocol_errors(
+    tmp_path, monkeypatch
+):
+    study = load_study_set(FIXTURES / "synthetic-study.yaml")
+    creator = study.panel[0]
+    github_url = "https://api.github.com/users/creator-a"
+    study = replace(
+        study,
+        target_orgs=(),
+        panel=(
+            replace(
+                creator,
+                accounts=(
+                    X_ACCOUNT,
+                    PublicAccount("github", "creator-a", public_url=ABOUT),
+                    creator.accounts[1],
+                ),
+            ),
+        ),
+    )
+    http = ReferenceTransport(
+        {
+            X_URL: [
+                HttpResponse(
+                    200,
+                    {
+                        "data": {
+                            "username": "example_voice",
+                            "public_metrics": {"followers_count": 23},
+                        }
+                    },
+                )
+            ],
+            github_url: [IncompleteRead(b"partial"), BadStatusLine("invalid status")],
+            BLUESKY_URL: [
+                HttpResponse(
+                    200, {"handle": "example-voice.example", "followersCount": 42}
+                )
+            ],
+        }
+    )
+    monkeypatch.setattr(capture, "_utc_day", DAY.isoformat)
+    result = capture.capture_truth(
+        study,
+        tmp_path,
+        max_usd=1,
+        x_request_max_usd="0.1",
+        transport=http,
+        resolver=CredentialResolver(
+            environ={"SEW_GITHUB_API_KEY": "test-github", "SEW_X_API_KEY": "test-x"}
+        ),
+        read_page=lambda _: public_page.PageSnapshot("a" * 64, 12, None),
+    )
+    assert [call[1] for call in http.calls] == [
+        X_URL,
+        github_url,
+        github_url,
+        BLUESKY_URL,
+    ]
+    rows = [json.loads(line) for line in result.path.read_text().splitlines()]
+    assert {(row["field"], row["tier"]) for row in rows} == {
+        ("x.followers", "first_party"),
+        ("bluesky.followers", "first_party"),
+        ("github.followers", "public_page"),
+    }
+    assert StudyLedger(tmp_path, max_usd=1).total() == Decimal("0.1")
+
+
+@pytest.mark.parametrize("bound", ["0", "abc", "0.0000000001"])
+def test_invalid_x_bound_rejected_before_capture_side_effects(tmp_path, bound):
+    study = load_study_set(FIXTURES / "synthetic-study.yaml")
+    http = ReferenceTransport({})
+    run_dir = tmp_path / "run"
+    with pytest.raises(PersonaError, match="invalid USD amount|positive cost bound"):
+        capture.capture_truth(
+            study, run_dir, max_usd=1, x_request_max_usd=bound, transport=http
+        )
+    assert not run_dir.exists()
+    assert not http.calls
 
 
 @pytest.mark.parametrize(
@@ -215,7 +302,10 @@ def test_billable_reference_skipped_at_shared_cap(tmp_path):
         StudyLedger(tmp_path, max_usd=151)
 
 
-def test_retry_requires_fresh_reservation_and_unknown_charge_survives_restart(tmp_path):
+def test_retry_requires_fresh_reservation_and_unknown_charge_survives_restart(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(first_party.time, "sleep", lambda _: None)
     http = ReferenceTransport({X_URL: [HttpResponse(503, {})]})
     ledger = StudyLedger(tmp_path, max_usd=3)
     resolver = CredentialResolver(environ={"SEW_X_API_KEY": "test-reference-key"})
@@ -229,6 +319,31 @@ def test_retry_requires_fresh_reservation_and_unknown_charge_survives_restart(tm
     reopened.settle(1, 1)
     assert reopened.reserve("grade:example", 2) is not None
     assert ledger.total() == 3
+
+
+@pytest.mark.parametrize(
+    ("retry_after", "expected_sleep"),
+    [("2", [2]), ("0", [1]), ("30", []), ("Wed, 01 Jan 2098 00:00:00 GMT", [])],
+)
+def test_rate_limit_waits_before_reserving_retry(
+    tmp_path, monkeypatch, retry_after, expected_sleep
+):
+    error = HTTPError(X_URL, 429, "rate limited", {"Retry-After": retry_after}, None)
+    http = ReferenceTransport({X_URL: [error, HttpResponse(429, {})]})
+    ledger = StudyLedger(tmp_path, max_usd=3)
+    resolver = CredentialResolver(environ={"SEW_X_API_KEY": "test-reference-key"})
+    delays = []
+
+    def sleep(delay):
+        assert len(http.calls) == 1
+        assert ledger.total() == 1
+        delays.append(delay)
+
+    monkeypatch.setattr(first_party.time, "sleep", sleep)
+    client = ReferenceClient(http, resolver, ledger, x_request_max_usd=1)
+    assert client.followers(X_ACCOUNT) is None
+    assert delays == expected_sleep
+    assert len(http.calls) == ledger.total() == 1 + len(expected_sleep)
 
 
 def test_first_party_credential_and_x_cost_bound_are_required(tmp_path):
@@ -336,15 +451,27 @@ def test_disagreement_or_duplicate_voters_leave_field_coverage_only():
     assert consensus_truth(answer, conflicting, as_of=DAY) is None
 
 
-def test_robots_refusal_never_reads_creator_page(monkeypatch):
+@pytest.mark.parametrize("values", [(97, 97, 100, 103), (97, 100, 103, 103)])
+def test_consensus_refuses_tied_boundary_provenance(values):
+    votes = [_answer(f"arm-{index}", value) for index, value in enumerate(values)]
+    assert consensus_truth(_answer("scored", 100), votes, as_of=DAY) is None
+
+
+@pytest.mark.parametrize(
+    ("path", "pattern"),
+    [("/about", "/about*"), ("/about", "*"), ("/about.html", "*.html")],
+)
+def test_robots_refusal_never_reads_creator_page(monkeypatch, path, pattern):
     calls = []
 
     def request(url):
         calls.append(url)
-        return b"User-agent: *\nDisallow: /about*\nAllow: /public/\n"
+        return f"User-agent: *\nDisallow: {pattern}\nAllow: /public/\n".encode()
 
     monkeypatch.setattr(public_page, "_read_page", request)
-    assert public_page.capture_page_direct(ABOUT) is None
+    assert (
+        public_page.capture_page_direct(f"https://example-voice.example{path}") is None
+    )
     assert calls == ["https://example-voice.example/robots.txt"]
 
 
@@ -408,3 +535,17 @@ def test_robots_redirect_is_refused_without_fetching_target(monkeypatch):
     monkeypatch.setattr(public_page, "_read_page", redirect)
     assert public_page.capture_page_direct(ABOUT) is None
     assert calls == ["https://example-voice.example/robots.txt"]
+
+
+@pytest.mark.parametrize("status", [302, 404])
+def test_direct_target_http_error_is_unavailable(monkeypatch, status):
+    body = io.BytesIO()
+
+    def read(url):
+        if url.endswith("/robots.txt"):
+            return b""
+        raise HTTPError(url, status, "", {}, body)
+
+    monkeypatch.setattr(public_page, "_read_page", read)
+    assert public_page.capture_page_direct(ABOUT) is None
+    assert body.closed
