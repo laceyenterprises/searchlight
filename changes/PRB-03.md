@@ -15,14 +15,17 @@ professional records, fixed drop reasons, vendor cost and latency. An undated
 observation carries a null date. Answer citations without returned page text
 lose credit, which can reduce coverage. Raw responses remain transient.
 
-The executor applies creator name and account opt-outs before making a vendor
-request. It filters returned URLs and text for opted-out identities, including
-handles in hostname labels and Bluesky profiles. It matches citations and
-passages on public URLs after removing recognized tracking keys and fragments.
+The executor screens the task and vendor query rewrites for opted-out creators
+before making a vendor request. It filters returned URLs, text and claims for
+opted-out identities, including bare creator subdomains and Bluesky handles.
+It matches citations and passages on public URLs after normalizing host case
+and removing recognized tracking keys and fragments. It skips duplicate
+passages and caps merged text at 20,000 characters per page.
 Unknown query keys are refused because their values can carry private data or
 change which page a URL identifies. Failed enrichment requests fail the arm.
 If polling returns without a response, the arm reports failure and uses the
-accepted request's response for cost accounting.
+accepted request's response for cost accounting. An invalid extractor claim
+list fails the arm and preserves recorded vendor cost and elapsed latency.
 The cost estimate includes transport errors and server errors as potentially
 billable calls.
 

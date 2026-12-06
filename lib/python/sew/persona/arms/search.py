@@ -21,7 +21,13 @@ from ...providers import (
 from ..catalog import PersonaSpec, TargetOrg
 from ..policy import Creator, OptOuts, PersonaError
 from . import sources
-from .evidence import Evidence, evidence_url, extract_records, opted_out_name
+from .evidence import (
+    Evidence,
+    InvalidExtractorClaims,
+    evidence_url,
+    extract_records,
+    opted_out,
+)
 
 PROFILE_DIR = Path("config/persona/profiles")
 
@@ -174,7 +180,7 @@ def run_search_arm(
         or getattr(extractor, "model_id", extractor_model) != extractor_model
     ):
         raise PersonaError("persona extractor must match the run's pinned model")
-    if opted_out_name(task.query, optouts) or any(
+    if opted_out(task.query, optouts) or any(
         optouts.matches_handle(platform, handle) for platform, handle in task.accounts
     ):
         raise PersonaError("persona search task targets an opted-out creator")
@@ -190,6 +196,11 @@ def run_search_arm(
         extractor_model=extractor_model,
     )
     request = profiles.request_body(profile, task.question, values)
+    if profile.needs_writer and any(
+        opted_out(str(text), optouts)
+        for text in (values["OBJECTIVE"], *values["KEYWORD_QUERIES"])
+    ):
+        raise PersonaError("persona written queries target an opted-out creator")
     no_cost = {"usd": 0.0, "basis": "none", "credits": 0.0}
     empty = Evidence((), ())
     started = clock()
@@ -276,17 +287,21 @@ def run_search_arm(
             bodies.append(fetched.body)
             sources.merge_pages(profile, pages, targets, fetched.body, project_url)
         if not error:
-            evidence = extract_records(
-                extractor,
-                task,
-                FIELDS[task.task].split(),
-                profile.arm_id,
-                run_date,
-                answer,
-                pages,
-                optouts=optouts,
-                secret=secret,
-            )
+            try:
+                evidence = extract_records(
+                    extractor,
+                    task,
+                    FIELDS[task.task].split(),
+                    profile.arm_id,
+                    run_date,
+                    answer,
+                    pages,
+                    optouts=optouts,
+                    secret=secret,
+                )
+            except InvalidExtractorClaims:
+                status = "failed"
+                error = "extractor_invalid_claims"
     return SearchResult(
         status,
         error,

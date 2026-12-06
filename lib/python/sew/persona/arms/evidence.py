@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any
 from urllib.parse import unquote, urlsplit
 
 from ...insight.grade import MAX_CLAIMS, Model
-from ..policy import OptOuts, PersonaError
+from ..policy import OptOuts, PersonaError, _identity_text
 from .sources import Page, public_url
 
 if TYPE_CHECKING:
@@ -63,6 +63,16 @@ _CREATOR_SUBDOMAINS = {
     "medium": "medium.com",
     "substack": "substack.com",
 }
+_CREATOR_DOMAINS = "|".join(
+    re.escape(domain) for domain in (*_CREATOR_SUBDOMAINS.values(), "bsky.social")
+)
+_CREATOR_DOMAIN = re.compile(
+    rf"(?<![\w.-])@?([\w-]+(?:\.[\w-]+)*)\.(?:{_CREATOR_DOMAINS})(?![\w-]|\.[\w-])"
+)
+
+
+class InvalidExtractorClaims(PersonaError):
+    """The extractor reply did not contain a claim list."""
 
 
 @dataclass(frozen=True)
@@ -142,24 +152,26 @@ def _url_identity(url: str) -> tuple[str, set[str]]:
     return host, handles
 
 
-def opted_out_name(text: str, optouts: OptOuts) -> bool:
-    normalized = " ".join(text.casefold().split())
-    return any(_mentions(normalized, name) for name in optouts.names)
-
-
-def _opted_out(text: str, optouts: OptOuts) -> bool:
-    if opted_out_name(text, optouts):
+def opted_out(text: str, optouts: OptOuts) -> bool:
+    if not (optouts.names or optouts.handles or optouts.accounts):
+        return False
+    text = _identity_text(text).casefold()
+    name_text = " ".join(text.split())
+    if any(_mentions(name_text, name) for name in optouts.names):
         return True
     handles = optouts.handles | {handle for _, handle in optouts.accounts}
+    if not handles:
+        return False
     if any(_mentions(text, handle) for handle in handles):
         return True
-    if handles:
-        for match in _URL_IN_TEXT.finditer(text):
-            host, path_handles = _url_identity(match[0].rstrip(".,;!?)"))
-            if handles & path_handles or any(
-                f".{handle}." in f".{host}." for handle in handles
-            ):
-                return True
+    if any(match[1] in handles for match in _CREATOR_DOMAIN.finditer(text)):
+        return True
+    for match in _URL_IN_TEXT.finditer(text):
+        host, path_handles = _url_identity(match[0].rstrip(".,;!?)]>"))
+        if handles & path_handles or any(
+            f".{handle}." in f".{host}." for handle in handles
+        ):
+            return True
     return False
 
 
@@ -189,7 +201,7 @@ def _safe_text(text: str, optouts: OptOuts, secret: str) -> str:
         for line in text.splitlines()
         if not _CONTACT.search(line)
         and not (secret and secret in line)
-        and not _opted_out(line, optouts)
+        and not opted_out(line, optouts)
     ).strip()
 
 
@@ -200,7 +212,7 @@ def evidence_url(raw_url: object, optouts: OptOuts, secret: str) -> str | None:
     decoded = unquote(raw_url)
     if not url or _CONTACT.search(decoded) or (secret and secret in decoded):
         return None
-    if _opted_out(url, optouts) or _opted_out(unquote(url), optouts):
+    if opted_out(url, optouts) or opted_out(unquote(url), optouts):
         return None
     return url
 
@@ -232,7 +244,7 @@ def _candidate(
     if type(source) is not int or not 1 <= source <= len(pages):
         return None, "missing_source"
     page = pages[source - 1]
-    if _opted_out(f"{unquote(page.url)} {value}", optouts):
+    if opted_out(f"{unquote(page.url)} {value}", optouts):
         return None, "opted_out"
     if isinstance(value, str) and (
         _CONTACT.search(value)
@@ -300,7 +312,7 @@ def extract_records(
     )
     claims = reply.get("claims") if isinstance(reply, Mapping) else None
     if not isinstance(claims, list):
-        raise PersonaError("persona extractor returned an invalid claim list")
+        raise InvalidExtractorClaims("persona extractor returned an invalid claim list")
     by_source: dict[int, list[tuple[int, PersonaRecord]]] = defaultdict(list)
     dropped = []
     for index, claim in enumerate(claims[:MAX_CLAIMS], 1):

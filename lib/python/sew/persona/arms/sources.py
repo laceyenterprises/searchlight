@@ -24,12 +24,13 @@ def public_url(value: object) -> str | None:
         return None
     try:
         parts = urlsplit(value)
+        host, port = parts.hostname, parts.port
         query = parse_qsl(parts.query, keep_blank_values=True)
     except ValueError:
         return None
     if (
         parts.scheme not in {"http", "https"}
-        or not parts.hostname
+        or not host
         or parts.username is not None
         or parts.password is not None
         or any(char.isspace() for char in unquote(parts.netloc + parts.path))
@@ -53,7 +54,10 @@ def public_url(value: object) -> str | None:
         for key, _ in query
     ):
         return None
-    return urlunsplit(parts._replace(query=urlencode(kept), fragment=""))
+    netloc = f"[{host}]" if parts.netloc.startswith("[") else host
+    if port is not None:
+        netloc = f"{netloc}:{port}"
+    return urlunsplit(parts._replace(netloc=netloc, query=urlencode(kept), fragment=""))
 
 
 def _objects(value: Any) -> Iterable[Mapping[str, Any]]:
@@ -180,8 +184,12 @@ def merge_pages(
         url = project_url(item.get("url"))
         if url is None or url not in requested:
             continue
+        original = pages[url]
+        if len(original.text) >= insight.PAGE_CHARS:
+            continue
         text = insight._text(item, insight._PAGE_KEYS)[: insight.PAGE_CHARS]
-        if text:
-            original = pages[url]
-            snippets = [part for part in (original.text, text) if part]
-            pages[url] = replace(original, text="\n\n".join(snippets))
+        if text in original.text:
+            continue
+        if original.text not in text:
+            text = f"{original.text}\n\n{text}"
+        pages[url] = replace(original, text=text[: insight.PAGE_CHARS])

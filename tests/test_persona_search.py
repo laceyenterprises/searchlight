@@ -1,13 +1,13 @@
 """Offline contracts for all seven search arms and five task families."""
 
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import date
 
 import pytest
 from conftest import FakeModel, Transport
 
 from sew.insight import grade
-from sew.persona.arms import evidence, search
+from sew.persona.arms import evidence, search, sources
 from sew.persona.catalog import JobBoard, PersonaSpec, TargetOrg
 from sew.persona.policy import Creator, OptOuts, PersonaError, PublicAccount
 from sew.providers import CredentialResolver, HttpResponse
@@ -232,7 +232,7 @@ class Extractor(FakeModel):
         }
 
 
-def _run(arm, task, model, responses, *, queries=None, optouts=OptOuts()):
+def _run(arm, task, model, responses, *, queries=None, optouts=OptOuts(), **kwargs):
     transport = RecordedTransport(responses)
     result = search.run_search_arm(
         search.load_search_profiles([arm])[arm],
@@ -245,6 +245,7 @@ def _run(arm, task, model, responses, *, queries=None, optouts=OptOuts()):
         written_queries=queries,
         optouts=optouts,
         sleep=lambda _: None,
+        **kwargs,
     )
     assert len(transport.calls) == len(responses)
     return result, transport.calls
@@ -373,7 +374,9 @@ def test_perplexity_citation_matches_canonical_snippet_url():
     model = Extractor([{"field": "followers", "value": 12345, "source": 1}])
     responses = recorded(arm, url, "@example-voice has 12345 followers.")
     annotations = responses[-1][1]["output"][1]["content"][0]["annotations"]
-    annotations[0]["url"] += "?utm_source=perplexity#about"
+    annotations[0]["url"] = (
+        "https://X.Example/example-voice?utm_source=perplexity#about"
+    )
     result, _ = _run(arm, task, model, responses)
     assert [record.source_url for record in result.evidence.records] == [url]
 
@@ -386,7 +389,7 @@ def test_exa_fetch_deduplicates_citations_before_selecting_targets():
     responses = recorded(arm, url, "@example-voice has 12345 followers.")
     citations = responses[1][1]["output"]["grounding"][0]["citations"]
     citations[:] = [
-        {"url": f"{url}#about"},
+        {"url": "https://X.Example/example-voice#about"},
         {"url": f"{url}?utm_source=extra"},
         {"url": f"{url}?ref=extra"},
         {"url": "https://x.example/other"},
@@ -395,6 +398,62 @@ def test_exa_fetch_deduplicates_citations_before_selecting_targets():
     result, calls = _run(arm, task, model, responses)
     assert calls[-1][3]["urls"] == [url, "https://x.example/other"]
     assert [record.source_url for record in result.evidence.records] == [url]
+
+
+def test_public_url_preserves_port_and_path_case():
+    assert sources.public_url("HTTPS://X.Example:8443/Profile") == (
+        "https://x.example:8443/Profile"
+    )
+    assert sources.public_url("https://[2001:DB8::1]:8443/Profile") == (
+        "https://[2001:db8::1]:8443/Profile"
+    )
+
+
+def test_perplexity_repeated_passages_fit_the_page_budget():
+    arm = "perplexity.sonar"
+    url = "https://x.example/example-voice"
+    snippet = "@example-voice has 12345 followers."
+    task = search.search_task("metrics", PERSONA, creator=CREATOR)
+    model = Extractor([{"field": "followers", "value": 12345, "source": 1}])
+    responses = recorded(arm, url, snippet)
+    output = responses[-1][1]["output"]
+    output.append(
+        {
+            "type": "fetch_url_results",
+            "results": [
+                {"url": url, "snippet": snippet},
+                {"url": url, "snippet": "More context." * search.insight.PAGE_CHARS},
+                {"url": url, "snippet": "Beyond the page limit."},
+            ],
+        }
+    )
+    result, _ = _run(arm, task, model, responses)
+    page = model.payloads[0]["sources"][0]["text"]
+    assert len(page) == search.insight.PAGE_CHARS
+    assert page.count(snippet) == 1
+    assert page.startswith(f"{snippet}\n\nMore context.")
+    assert model.payloads[1]["page"] == page
+    assert [record.value for record in result.evidence.records] == [12345]
+
+
+@pytest.mark.parametrize("reply", [None, {"claims": "invalid"}])
+def test_invalid_extractor_reply_preserves_billed_cost_and_latency(reply):
+    arm = "perplexity.sonar"
+    task = search.search_task("discovery", PERSONA)
+    responses = recorded(arm, "https://x.example/example-voice", "Public profile.")
+    ticks = iter([10.0, 10.05, 10.125])
+
+    def model(payload):
+        assert payload["instructions"] == evidence.EXTRACT
+        return reply
+
+    model.model_id = "test-extractor"
+    result, _ = _run(arm, task, model, responses, clock=lambda: next(ticks))
+    assert (result.status, result.error) == ("failed", "extractor_invalid_claims")
+    assert result.evidence == evidence.Evidence((), ())
+    assert result.cost["basis"] == "measured"
+    assert result.cost["usd"] == pytest.approx(0.021)
+    assert result.latency_ms == 125.0
 
 
 def test_exa_search_deduplicates_result_urls_and_matches_returned_variant():
@@ -543,6 +602,85 @@ def test_name_optout_rejects_prebuilt_creator_task(family):
         )
 
 
+@pytest.mark.parametrize("family", ["discovery", "communities", "org_signals"])
+def test_query_handle_optout_rejects_tasks_without_accounts(family):
+    task = search.search_task(family, PERSONA, org=ORG)
+    task = replace(task, query=f"{task.query} @example-voice.bsky.social")
+    with pytest.raises(PersonaError, match="search task targets an opted-out creator"):
+        _run(
+            "brave.search",
+            task,
+            Extractor([]),
+            [],
+            optouts=OptOuts(accounts=frozenset({("bluesky", "example-voice")})),
+        )
+
+
+@pytest.mark.parametrize(
+    "queries",
+    [
+        {"objective": "Find Excluded Creator", "keyword_queries": ["agent testers"]},
+        {"objective": "Find agent testers", "keyword_queries": ["＠Ｅxample-Voice"]},
+    ],
+)
+def test_parallel_rejects_optouts_in_written_queries(queries):
+    with pytest.raises(
+        PersonaError, match="written queries target an opted-out creator"
+    ):
+        _run(
+            "parallel.search",
+            search.search_task("discovery", PERSONA),
+            Extractor([]),
+            [],
+            queries=queries,
+            optouts=OptOuts(
+                handles=frozenset({"example-voice"}),
+                names=frozenset({"excluded creator"}),
+            ),
+        )
+
+
+@pytest.mark.parametrize(
+    ("platform", "domain"),
+    [
+        ("bluesky", "example-voice.bsky.social"),
+        ("substack", "example-voice.substack.com"),
+        ("medium", "example-voice.medium.com"),
+        ("github", "example-voice.github.io"),
+    ],
+)
+def test_bare_opted_out_domains_are_removed_from_sources_and_claims(platform, domain):
+    url = "https://x.example/public-profile"
+    model = Extractor(
+        [
+            {"field": "handle", "value": domain, "source": 1},
+            {"field": "handle", "value": f"other-{domain}", "source": 1},
+        ]
+    )
+    responses = recorded(
+        "brave.search",
+        url,
+        f"See @{domain}.\nBare profile: {domain}\nOther profile: other-{domain}",
+    )
+    result, _ = _run(
+        "brave.search",
+        search.search_task("discovery", PERSONA),
+        model,
+        responses,
+        optouts=OptOuts(accounts=frozenset({(platform, "example-voice")})),
+    )
+    assert model.payloads[0]["sources"][0]["text"] == f"Other profile: other-{domain}"
+    assert result.evidence.dropped == (evidence.DroppedClaim(1, "opted_out"),)
+    assert [record.value for record in result.evidence.records] == [f"other-{domain}"]
+
+
+def test_bracketed_url_decodes_opted_out_bluesky_handle():
+    optouts = OptOuts(handles=frozenset({"example-voice"}))
+    assert evidence.opted_out(
+        "[https://bsky.app/profile/%65xample-voice.bsky.social]", optouts
+    )
+
+
 @pytest.mark.parametrize(
     ("platform", "url"),
     [
@@ -556,7 +694,7 @@ def test_opted_out_url_is_neither_fetched_nor_sent_as_text(platform, url):
     arm = "exa.research"
     task = search.search_task("discovery", PERSONA)
     model = Extractor([])
-    responses = recorded(arm, url, f"Public reference: <{url}>\nOther material.")
+    responses = recorded(arm, url, f"Public links: <{url}>\n[{url}]\nOther material.")
     result, _ = _run(
         arm,
         task,
