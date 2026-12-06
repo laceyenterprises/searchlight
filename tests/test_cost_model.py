@@ -552,7 +552,8 @@ def test_gpt_56_sol_prices_at_the_post_promotion_rates(table):
     rates = table.models["gpt-5.6-sol"]
     assert rates["input_usd_per_mtok"] == 5.00
     assert rates["cached_input_usd_per_mtok"] == 0.50
-    assert rates["cache_write_usd_per_mtok"] == 6.25
+    assert rates["cache_write_30m_usd_per_mtok"] == 6.25
+    assert rates["cache_write_12h_usd_per_mtok"] == 12.50
     assert rates["output_usd_per_mtok"] == 30.00
     assert rates["max_short_context_input_tokens"] == 272_000
     assert rates["as_of"] == "2026-12-06"
@@ -560,30 +561,49 @@ def test_gpt_56_sol_prices_at_the_post_promotion_rates(table):
     assert plain["amount_usd"] == pytest.approx((1000 * 5 + 500 * 30) / 1e6)
     cached = model_cost("gpt-5.6-sol", measured_tokens(cached=2000), table)
     assert cached["amount_usd"] == pytest.approx((1000 * 5 + 2000 * 0.5 + 500 * 30) / 1e6)
-    written = model_cost("gpt-5.6-sol", {**measured_tokens(), "cache_write": 100}, table)
-    assert written["amount_usd"] == pytest.approx((900 * 5 + 100 * 6.25 + 500 * 30) / 1e6)
-    assert "pricing_note" not in written
     assert model_cost("gpt-5.6-sol", measured_tokens(300_000), table)["reason"].endswith(
         "long_context_rate_requires_per_request_usage"
     )
 
 
 @pytest.mark.parametrize(
-    ("model_id", "input_rate", "cached_rate", "output_rate", "write"),
+    ("model_id", "input_rate", "cached_rate", "output_rate", "write_30m", "write_12h"),
     [
-        ("gpt-6.2-sol", 2.0, 0.10, 10.0, 2.50),
-        ("gpt-6.2-astra", 8.0, 0.40, 40.0, 10.0),
-        ("gpt-6.1-terra", 1.0, 0.05, 5.0, 1.25),
+        ("gpt-5.6-sol", 5.0, 0.50, 30.0, 6.25, 12.50),
+        ("gpt-6.2-sol", 2.0, 0.10, 10.0, 2.50, 5.0),
+        ("gpt-6.2-astra", 8.0, 0.40, 40.0, 10.0, 20.0),
+        ("gpt-6.1-terra", 1.0, 0.05, 5.0, 1.25, 2.50),
     ],
 )
-def test_openai_62_rows_price_with_the_30_minute_write_rate(
-    table, model_id, input_rate, cached_rate, output_rate, write
+@pytest.mark.parametrize(
+    ("retention_counts", "long_writes", "note"),
+    [
+        ({"cache_write_30m": 100}, 0, None),
+        ({"cache_write_12h": 100}, 100, None),
+        ({}, 0, "cache_write_ttl_unknown_priced_at_30m_rate"),
+        ({"cache_write_30m": 10, "cache_write_12h": 60}, 60, "cache_write_ttl_unknown_priced_at_30m_rate"),
+    ],
+    ids=["30m", "12h", "unknown", "partially-known"],
+)
+def test_refreshed_openai_rows_price_cache_writes_by_retention(
+    table, model_id, input_rate, cached_rate, output_rate, write_30m, write_12h,
+    retention_counts, long_writes, note,
 ):
     usage = {**measured_tokens(1000, cached=400, output=500), "cache_write": 100}
-    priced = model_cost(model_id, usage, table)
-    expected = (900 * input_rate + 100 * write + 400 * cached_rate + 500 * output_rate) / 1e6
-    assert priced["amount_usd"] == pytest.approx(expected)
+    priced = model_cost(model_id, {**usage, **retention_counts}, table)
+    expected = (
+        900 * input_rate + (100 - long_writes) * write_30m + long_writes * write_12h
+        + 400 * cached_rate + 500 * output_rate
+    )
+    assert priced["amount_usd"] == pytest.approx(expected / 1e6)
+    assert priced["basis"] == ("estimated" if note else "inferred")
+    assert priced.get("pricing_note") == note
     assert table.models[model_id]["max_short_context_input_tokens"] == 272_000
+
+
+def test_openai_cache_write_breakdown_cannot_exceed_total_writes(table):
+    usage = {**measured_tokens(), "cache_write": 100, "cache_write_30m": 50, "cache_write_12h": 60}
+    assert model_cost("gpt-5.6-sol", usage, table)["reason"].endswith("invalid_cache_write_usage")
 
 
 @pytest.mark.parametrize(

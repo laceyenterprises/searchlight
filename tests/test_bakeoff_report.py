@@ -21,6 +21,7 @@ from sew.bakeoff_report import (
 )
 from sew.cli import main as cli_main
 from sew.cost_model import parse_price_table
+from sew.metrics import normalize_token_usage
 from sew.runner import SuiteRunner
 
 FACT = "current-fact-lookup-v1"  # task_class fact_lookup
@@ -328,6 +329,29 @@ def test_legacy_opus_bundle_exposes_cache_write_lower_bound(tmp_path: Path) -> N
     for run in report["runs"]:
         assert run["cost_basis"] == "estimated"
         assert run["cost_pricing_notes"] == ["cache_writes_priced_at_base_input"]
+
+
+@pytest.mark.parametrize("known_retention", [True, False])
+def test_openai_cache_write_retention_reaches_bakeoff_report(tmp_path: Path, known_retention: bool):
+    root = _run_root(tmp_path)
+    short = {**_usage(500, 500, 50, 0), "cache_write": 40}
+    long = {**_usage(500, 500, 50, 0), "cache_write": 60}
+    if known_retention:
+        short["cache_write_30m"] = 40
+        long["cache_write_12h"] = 60
+    usage = normalize_token_usage(harness_usage_rows=[short, long])
+    entries = _arm(
+        root, "codex", "no-search", ["pass"] * 3, usage=usage, model_id="gpt-5.6-sol"
+    )
+    _state(root, entries)
+    report = build_bakeoff_report(root, module_base=MODULE_ROOT, generated_at=GENERATED_AT)
+    priced = _headline(report, "codex+no-search")["cost"]
+    assert priced["basis"] == ("inferred" if known_retention else "estimated")
+    for run in report["runs"]:
+        assert run["cost_pricing_notes"] == (
+            [] if known_retention else ["cache_write_ttl_unknown_priced_at_30m_rate"]
+        )
+    assert ("30-minute rate as a lower bound" in render_bakeoff_markdown(report)) != known_retention
 
 
 @pytest.mark.parametrize(

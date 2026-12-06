@@ -7,15 +7,16 @@ value. Published bundles keep the price snapshots they were built with; the
 report pipeline and the published rankings are untouched.
 
 **Re-priced.** `gpt-5.6-sol` is now $5.00 input, $0.50 cached input and $30.00
-output per million tokens, with a $6.25 cache write. OpenAI prices cache writes
-by retention: $6.25 is the 30-minute write (1.25x input), and the page gives
-2.5x input for 12 hours. The schema holds one write rate per model, so the row
-records the 30-minute rate and a comment says so. The 272K long-context rule is
-unchanged.
+output per million tokens. OpenAI prices cache writes by retention at $6.25 for
+30 minutes (1.25x input) and $12.50 for 12 hours (2.5x input). Measured usage can
+carry `cache_write_30m` and `cache_write_12h` as subsets of `cache_write`.
+Reports price each known bucket at its listed rate and mark writes with unknown
+retention as a lower-bound estimate at the 30-minute rate. The 272K long-context
+rule still requires per-request usage above the threshold.
 
-**New model rows.** `gpt-6.2-sol` ($2 / $0.10 / $10, write $2.50),
-`gpt-6.2-astra` ($8 / $0.40 / $40, write $10), `gpt-6.1-terra` ($1 / $0.05 /
-$5, write $1.25), `claude-sonnet-5-5` ($2 / $10, cache hit $0.10, writes $2.50
+**New model rows.** `gpt-6.2-sol` ($2 / $0.10 / $10, writes $2.50 and $5),
+`gpt-6.2-astra` ($8 / $0.40 / $40, writes $10 and $20), `gpt-6.1-terra` ($1 / $0.05 /
+$5, writes $1.25 and $2.50), `claude-sonnet-5-5` ($2 / $10, cache hit $0.10, writes $2.50
 5m and $4 1h), `claude-fable-5-1` ($10 / $50, hit $0.25, writes $12.50 and
 $20), `claude-fable-5-2` ($8 / $40, hit $0.20, writes $10 and $16) and
 `claude-haiku-5-5`. Haiku 5.5 is priced in two bands on prompt length, counting

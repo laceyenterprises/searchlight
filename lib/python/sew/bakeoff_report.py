@@ -76,6 +76,7 @@ from .cost_model import (
 )
 from .production_catalog import load_production_catalog
 from .pricing_coverage import pricing_coverage, render_pricing_coverage
+from .schema import CACHE_WRITE_TTL_FIELDS
 from .report import (
     ReportArtifacts,
     ReportError,
@@ -650,22 +651,15 @@ def _priceable_usage(usage: Mapping[str, Any]) -> tuple[dict[str, Any] | None, s
         "cached_input": cached,
         "output": output_tokens + reasoning,
     }
-    for key in ("cache_write", "cache_write_5m", "cache_write_1h"):
+    for key in ("cache_write", *CACHE_WRITE_TTL_FIELDS):
         if key in usage:
             value = _int(usage.get(key))
             if value is None or value < 0:
                 return None, "invalid_cache_write"
             priced_usage[key] = value
     writes = priced_usage.get("cache_write")
-    if writes is None and (
-        priced_usage.get("cache_write_5m", 0) or priced_usage.get("cache_write_1h", 0)
-    ):
-        return None, "invalid_cache_write"
-    if writes is not None and writes > input_tokens:
-        return None, "invalid_cache_write"
-    if writes is not None and (
-        priced_usage.get("cache_write_5m", 0) + priced_usage.get("cache_write_1h", 0) > writes
-    ):
+    known_writes = sum(priced_usage.get(field, 0) for field in CACHE_WRITE_TTL_FIELDS)
+    if not known_writes <= (writes or 0) <= input_tokens:
         return None, "invalid_cache_write"
     return priced_usage, None
 
@@ -1552,6 +1546,13 @@ def _cost_notes(report: Mapping[str, Any]) -> list[str]:
         for warning in report.get("warnings", [])
         if warning["kind"] in {"not_in_cost_table", "cost_partial", UNKNOWN_TOKENS, UNKNOWN_COST}
     ]
+    if any(
+        "cache_write_ttl_unknown_priced_at_30m_rate" in run.get("cost_pricing_notes", [])
+        for run in report.get("runs", [])
+    ):
+        notes.append(
+            "- OpenAI cache writes with unknown retention use the 30-minute rate as a lower bound."
+        )
     if not notes:
         notes = ["- every attempted run has a known cost"]
     sources = report.get("price_sources", [])
