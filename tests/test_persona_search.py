@@ -570,8 +570,11 @@ def test_filters_contact_and_optout_entries_before_extraction(source_name):
         responses,
         optouts=OptOuts(names=frozenset({"excluded creator"})),
     )
-    assert "contact@contact.example" not in repr(model.payloads)
-    assert "endorses this post" not in repr(model.payloads)
+    payloads = repr(model.payloads).casefold()
+    assert "contact@contact.example" not in payloads
+    assert "endorses this post" not in payloads
+    assert source_name.casefold() not in payloads
+    assert "excluded creator" not in payloads
     assert [drop.reason for drop in result.evidence.dropped] == [
         "disallowed_value",
         "opted_out",
