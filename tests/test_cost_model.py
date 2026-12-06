@@ -546,3 +546,85 @@ def test_price_entry_with_single_and_ttl_write_rates_is_refused() -> None:
     }
     with pytest.raises(PriceTableError, match="both cache_write_usd_per_mtok and TTL"):
         parse_price_table(base)
+
+
+def test_gpt_56_sol_prices_at_the_post_promotion_rates(table):
+    rates = table.models["gpt-5.6-sol"]
+    assert rates["input_usd_per_mtok"] == 5.00
+    assert rates["cached_input_usd_per_mtok"] == 0.50
+    assert rates["cache_write_usd_per_mtok"] == 6.25
+    assert rates["output_usd_per_mtok"] == 30.00
+    assert rates["max_short_context_input_tokens"] == 272_000
+    assert rates["as_of"] == "2026-12-06"
+    plain = model_cost("gpt-5.6-sol", measured_tokens(), table)
+    assert plain["amount_usd"] == pytest.approx((1000 * 5 + 500 * 30) / 1e6)
+    cached = model_cost("gpt-5.6-sol", measured_tokens(cached=2000), table)
+    assert cached["amount_usd"] == pytest.approx((1000 * 5 + 2000 * 0.5 + 500 * 30) / 1e6)
+    written = model_cost("gpt-5.6-sol", {**measured_tokens(), "cache_write": 100}, table)
+    assert written["amount_usd"] == pytest.approx((900 * 5 + 100 * 6.25 + 500 * 30) / 1e6)
+    assert "pricing_note" not in written
+    assert model_cost("gpt-5.6-sol", measured_tokens(300_000), table)["reason"].endswith(
+        "long_context_rate_requires_per_request_usage"
+    )
+
+
+@pytest.mark.parametrize(
+    ("model_id", "input_rate", "cached_rate", "output_rate", "write"),
+    [
+        ("gpt-6.2-sol", 2.0, 0.10, 10.0, 2.50),
+        ("gpt-6.2-astra", 8.0, 0.40, 40.0, 10.0),
+        ("gpt-6.1-terra", 1.0, 0.05, 5.0, 1.25),
+    ],
+)
+def test_openai_62_rows_price_with_the_30_minute_write_rate(
+    table, model_id, input_rate, cached_rate, output_rate, write
+):
+    usage = {**measured_tokens(1000, cached=400, output=500), "cache_write": 100}
+    priced = model_cost(model_id, usage, table)
+    expected = (900 * input_rate + 100 * write + 400 * cached_rate + 500 * output_rate) / 1e6
+    assert priced["amount_usd"] == pytest.approx(expected)
+    assert table.models[model_id]["max_short_context_input_tokens"] == 272_000
+
+
+@pytest.mark.parametrize(
+    ("model_id", "input_rate", "write_5m", "write_1h", "cached_rate", "output_rate"),
+    [
+        ("claude-sonnet-5-5", 2.0, 2.5, 4.0, 0.10, 10.0),
+        ("claude-fable-5-1", 10.0, 12.5, 20.0, 0.25, 50.0),
+        ("claude-fable-5-2", 8.0, 10.0, 16.0, 0.20, 40.0),
+        ("claude-haiku-5-5", 0.10, 0.125, 0.20, 0.01, 0.50),
+    ],
+)
+def test_new_claude_rows_price_with_ttl_write_rates(
+    table, model_id, input_rate, write_5m, write_1h, cached_rate, output_rate
+):
+    usage = {**measured_tokens(1000, cached=400, output=500), "cache_write": 300}
+    usage.update(cache_write_5m=200, cache_write_1h=100)
+    priced = model_cost(model_id, usage, table)
+    expected = (
+        700 * input_rate + 200 * write_5m + 100 * write_1h + 400 * cached_rate + 500 * output_rate
+    ) / 1e6
+    assert priced["amount_usd"] == pytest.approx(expected)
+    assert priced["basis"] == "inferred"
+
+
+def test_haiku_55_records_both_prompt_bands_and_prices_only_the_short_one(table):
+    entry = table.models["claude-haiku-5-5"]
+    assert entry["max_short_context_input_tokens"] == 100_000
+    assert entry["over_100k_prompt_band"] == {
+        "input_usd_per_mtok": 0.50,
+        "cache_write_5m_usd_per_mtok": 0.625,
+        "cache_write_1h_usd_per_mtok": 1.00,
+        "cached_input_usd_per_mtok": 0.05,
+        "output_usd_per_mtok": 2.50,
+    }
+    assert model_cost("claude-haiku-5-5", measured_tokens(100_000), table)["amount_usd"] is not None
+    over = model_cost("claude-haiku-5-5", measured_tokens(60_000, cached=40_001), table)
+    assert over["amount_usd"] is None
+    assert over["reason"].endswith("long_context_rate_requires_per_request_usage")
+
+
+def test_grok_47_prices_below_its_200k_prompt_band(table):
+    priced = model_cost("grok-4.7", measured_tokens(1000, cached=1000, output=500), table)
+    assert priced["amount_usd"] == pytest.approx((1000 * 2 + 1000 * 0.5 + 500 * 6) / 1e6)
+    assert model_cost("grok-4.7", measured_tokens(200_000), table)["amount_usd"] is None

@@ -717,8 +717,8 @@ def test_oss_models_are_priced_and_labelled_from_the_catalog(tmp_path: Path) -> 
     assert glm["model_rate"] == {
         "model_id": "litellm/glm-5.2",
         "rate_basis": "list",
-        "price_source": "https://docs.z.ai/guides/llm/glm-5.2",
-        "price_as_of": "2026-10-06",
+        "price_source": "https://docs.z.ai/guides/overview/pricing",
+        "price_as_of": "2026-12-06",
     }
     local = _headline(report, "claude-code+brave [litellm/local/qwen3-coder-next-80b-a3b-6bit]")
     assert local["model_rate"]["rate_basis"] == "self-hosted"
@@ -732,14 +732,14 @@ def test_oss_models_are_priced_and_labelled_from_the_catalog(tmp_path: Path) -> 
     cost = _section(markdown, "## Cost per successful task")
     assert "| harness | model | arm | costed / attempted |" in cost
     assert (
-        "| opencode | litellm/glm-5.2 | exa | 3/3 | 2 | $1.8400 (catalog 2026-10-06) "
-        "| $2.7600 (catalog 2026-10-06) | inferred |"
+        "| opencode | litellm/glm-5.2 | exa | 3/3 | 2 | $1.8400 (catalog 2026-12-06) "
+        "| $2.7600 (catalog 2026-12-06) | inferred |"
     ) in cost
     # A self-hosted zero is shown, but never without its basis.
     assert "| brave | 3/3 | 3 | $0.0000 (self-hosted) | $0.0000 (self-hosted) |" in cost
     assert "| codex | harness default | no-search | 3/3 | 3 | $0.0070 | $0.0070 | inferred |" in cost
     assert "OSS model rates (config/oss-models.yaml):" in cost
-    assert "- litellm/glm-5.2: catalog list rate as of 2026-10-06 (https://docs.z.ai/guides/llm/glm-5.2)" in cost
+    assert "- litellm/glm-5.2: catalog list rate as of 2026-12-06 (https://docs.z.ai/guides/overview/pricing)" in cost
     assert "- litellm/local/qwen3-coder-next-80b-a3b-6bit: self-hosted, priced at $0 per token" in cost
 
 
