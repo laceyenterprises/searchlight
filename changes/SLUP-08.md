@@ -41,11 +41,13 @@ V4.1-Flash-1017), also read 2026-12-06.
   harness version follows them. `tests/test_oss.py::test_harness_floors_match_their_stubs_and_docs` pins the code
   floors against the README and WORKBENCH tables.
 - **Pending re-qualification.** The README, WORKBENCH and `docs/opencode.md` tables mark all three floors "pending
-  re-qualification" rather than asserting them. The adapters' documented claims (Hermes `--help` and session ledger,
-  Opencode run events, Pi flags and `message_end` usage) were verified on the old versions, and the repository ties
-  harness qualification to live runs. No live cell was run for this change. `sew doctor` reports binaries below
-  the new floors, and Pi live setup refuses to spawn binaries below 1.8.0. The replay fixtures still use the event
-  formats from Hermes Agent 0.16.0, Opencode 1.17.3 and Pi 0.79.8.
+  re-qualification". No live cell was run for this change, so compatibility at the new floors still needs live
+  verification. `sew doctor` reports binaries below all three floors. Hermes and Opencode live setup can launch
+  binaries below their floors. Pi's [`arm_spawn`](../lib/python/sew/pi_live.py) rejects versions below 1.8.0 before
+  launching a cell, as covered by [`test_version_and_model_refused`](../tests/test_pi_live.py).
+  Offline replay still exercises the Hermes Agent 0.16.0 session ledger and Opencode 1.17.3 run events. The
+  [Pi replay fixture](../tests/fixtures/pi-session.jsonl) models the fields Searchlight reads from Pi 0.79.8
+  `message_end` events.
 - Pi: the package name `@earendil-works/pi-coding-agent` is now written beside the floor. The old
   `@mariozechner/pi-coding-agent` stopped at 0.73.1 and is deprecated on npm. The new scope also carries releases
   from 0.74.2, so the scope move predates 1.8.0; the 1.8.0 floor is the major-version jump. 1.8.0 needs Node 22.19
