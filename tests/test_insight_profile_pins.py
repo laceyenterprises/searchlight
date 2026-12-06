@@ -1,0 +1,59 @@
+"""Dated profile sets: ``profiles@2026-11`` is frozen, ``profiles`` is the 2026-12 head."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+from sew.insight.catalog import (
+    PROFILE_DIR, load_profiles, load_shared,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+HEAD = ROOT / PROFILE_DIR
+FROZEN = ROOT / "config/insight/profiles@2026-11"
+REPORT = ROOT / "reports/2026-11-11-software-factory-insight-bakeoff"
+
+# sha256 of each file as it stood before the 2026-12 update. Editing the frozen
+# set would change the comparable key of the 2026-11-11 report.
+FROZEN_SHA256 = {
+    "_shared.json": "85f80f865417c6a6752a168d4dfaf4c18c53f95b22f4d36e9050678e1fd72cf2",
+    "brave.research.json": "5985bc8440d91aaee69b2060a08f6707dfa83f54cd8007d6b08ba8f3e55bc233",
+    "brave.search.json": "cac9cc4f17516affb4c7f8d487fadb47a575ce1bdec0f0558eea6eb64dee82c0",
+    "claude-native.research.json": "ad46154c78d474c05d06b8fa9c5ae05f3788e009ed9fc379ac1d4563cf3e5a27",
+    "claude-native.search.json": "32c920e41adf2eca710da53cde6a3929a79f4ea4d9176aeb4dd80a5cbed75278",
+    "codex-native.search.json": "4bc534afbe9d20fa0c8fd32dcea12854d924e26192706a9f8bc2d7506bee4f25",
+    "exa.research.json": "c696ca3d331f144dacd6b434e3c0b3f621674b85f6dbb22084d7c3e2e6afcaaa",
+    "exa.research.xhigh.json": "fa6ad31f3cce65b1115853c25cbc6df060f3374e17418ec790603c2780e782c4",
+    "exa.search.json": "9717d22c3ef3dbf625f58e9ec7090f53c116733069c474b35cfb11ad4f1163bb",
+    "exa.search.std.json": "38e20758a3289032b80b0595d6a708fdf26ec523d585f4d7c9f18264ed3d6d96",
+    "firecrawl.research.json": "76cd789aeaad8228015db05236ff7507b8a7af0b514ea48d76e67adb31294eb4",
+    "firecrawl.search.json": "93e5ee7157e55c8949611ca821026b20e1046536637195e16800d825f20f6e8e",
+    "gemini-grounding.research.json": "5ea05c51cbe17fe45831ff17266d9335e470f76e5f3495b547b7d3dd906c09c1",
+    "parallel.research.json": "3a71ad7e0d426f1928acb1a034e4e0c47b0917ef17f9bb137a851dc0380f6a89",
+    "parallel.research.pro.json": "b322cf9570c945ca83792179f5d27c68c3db98ee155f5034532ba14476d4d037",
+    "parallel.search.json": "2df81d9c19c1be3960ab40b1cae69cd5774d5df49271c564ac2232e0558c0292",
+    "perplexity.research.json": "d1db03d0acd4c8f4e4892bfd3ac9ea43d3956220ab1584a100799a60bf0816f2",
+    "perplexity.search.json": "82c8adcbf81c5a1beea58c8baf776f67d696550b095408c0f9734ddbf8187a19",
+    "tavily.research.json": "062617ba6d6a816ce846b97bc275204a8fabd1913fa461a841d494fb34c90612",
+    "tavily.research.mini.json": "901c7eadc5002a08d32506d5911b4fa6b8ecbb56b394d0ac227182042bdab2dd",
+    "tavily.search.json": "7a56bc22d7307d23d4d7d4cc68f33da84bad13aa7d9246bda5f552a9f9f15609",
+    "xai-grok.research.json": "c3f1893320500e08e233e142bb62910a18eec1c7db912c29cd898cd0ce0b3055",
+}
+
+
+def test_2026_11_profiles_are_byte_identical_to_the_frozen_originals():
+    on_disk = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in FROZEN.glob("*.json")}
+    assert on_disk == FROZEN_SHA256
+
+
+def test_frozen_profiles_still_resolve_the_2026_11_11_comparable_key():
+    manifest = json.loads((REPORT / "data/manifest.json").read_text(encoding="utf-8"))
+    # claude-native.agent was imported, so it has no profile file in the config.
+    arms = [a for a in manifest["profiles"] if (FROZEN / f"{a}.json").exists()]
+    frozen = load_profiles(arms, directory=FROZEN)
+    assert frozen
+    for arm_id, profile in frozen.items():
+        assert profile.sha256 == manifest["profiles"][arm_id]["sha256"], arm_id
+    assert load_shared(FROZEN).sha256 == manifest["shared_sha256"]
