@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+from datetime import date
 from pathlib import Path
 
-from sew.insight.catalog import (
-    PROFILE_DIR, load_profiles, load_shared,
-)
+from sew.insight.catalog import PROFILE_DIR, load_profiles, load_set, load_shared, placeholders
+from sew.insight.run import request_body
 
 ROOT = Path(__file__).resolve().parents[1]
 HEAD = ROOT / PROFILE_DIR
@@ -57,3 +57,67 @@ def test_frozen_profiles_still_resolve_the_2026_11_11_comparable_key():
     for arm_id, profile in frozen.items():
         assert profile.sha256 == manifest["profiles"][arm_id]["sha256"], arm_id
     assert load_shared(FROZEN).sha256 == manifest["shared_sha256"]
+
+
+NEW = ("exa.search.lite", "brave.answers", "parallel.research.responses")
+
+
+def _head_profiles():
+    return load_profiles(sorted(p.stem for p in HEAD.glob("*.json") if not p.name.startswith("_")),
+                         directory=HEAD)
+
+
+def test_2026_12_profiles_validate_and_render_every_request():
+    iset, shared = load_set("software-factories-2026-11"), load_shared(HEAD)
+    profiles = _head_profiles()
+    assert set(NEW) <= set(profiles)
+    for profile in (p for p in profiles.values() if p.runnable):  # harness and SDK arms have no body
+        for question in (iset.questions[0], iset.questions[-1]):
+            values = placeholders(question, profile, shared, date(2026, 12, 6),
+                                  writer={"objective": "o", "keyword_queries": ["a", "b"]},
+                                  extractor_model="m")
+            request_body(profile, question, values)  # raises on any unresolved slot
+
+
+def test_new_profiles_are_opt_in_so_default_runs_keep_their_arm_set():
+    assert not set(NEW) & set(load_profiles(directory=HEAD))
+    assert set(load_profiles(directory=HEAD)) == set(load_profiles(directory=FROZEN)) - {
+        "claude-native.agent"}
+
+
+def test_exa_lite_differs_from_the_std_variant_only_in_the_search_type():
+    profiles = _head_profiles()
+    lite, std = profiles["exa.search.lite"], profiles["exa.search.std"]
+    assert lite.params["type"] == "lite" and std.params["type"] == "auto"
+    assert {**lite.params, "type": "auto"} == std.params
+    assert "maxAgeHours" not in json.dumps(lite.params) and lite.raw["variant_of"] == "exa.search"
+
+
+def test_brave_answers_is_a_single_search_with_citations_and_research_is_documented_as_a_zero():
+    profiles = _head_profiles()
+    answers, research = profiles["brave.answers"].params, profiles["brave.research"].params
+    assert answers["enable_citations"] is True and answers["stream"] is True
+    assert answers["enable_research"] is False
+    assert research["enable_research"] is True and "enable_citations" not in research
+    assert profiles["brave.answers"].credential == profiles["brave.research"].credential
+    assert "citations are not available in research mode" in profiles["brave.research"].raw["structural_zero"]
+
+
+def test_parallel_responses_arm_sits_beside_the_task_api_arm():
+    profiles = _head_profiles()
+    task, resp = profiles["parallel.research"], profiles["parallel.research.responses"]
+    assert (task.method, task.endpoint) == ("POST", "https://api.parallel.ai/v1/tasks/runs")
+    assert (resp.method, resp.endpoint) == ("POST", "https://api.parallel.ai/v1/responses")
+    assert resp.params["model"] == "parallel" and resp.poll is None  # synchronous only
+    assert task.sha256 == load_profiles(["parallel.research"], directory=FROZEN)["parallel.research"].sha256
+
+
+def test_gemini_grounding_records_the_argon_price_and_perplexity_keeps_high():
+    profiles = _head_profiles()
+    gemini = profiles["gemini-grounding.research"]
+    assert gemini.raw["params"]["model"] == "gemini-4-argon"
+    assert gemini.raw["model_price_usd_per_1m_tokens"]["input"] == 4.0
+    assert gemini.raw["model_price_usd_per_1m_tokens"]["output"] == 20.0
+    perplexity = profiles["perplexity.research"]
+    assert perplexity.params["effort"] == "high" and "gpt-6.1-terra" in perplexity.raw["cost_model"]
+    assert "gpt-6.2-sol" in perplexity.raw["rationale"]["effort"]

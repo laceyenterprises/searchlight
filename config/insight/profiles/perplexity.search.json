@@ -64,7 +64,7 @@
   ],
   "rationale": {
     "search_type": "'web' (standard) over 'fast' for research quality.",
-    "max_tokens_per_page": "Gives the extractor page text; search_context_size is not in the current Search API schema (sew/providers.py still references it)."
+    "max_tokens_per_page": "Gives the extractor page text; search_context_size is not in the current Search API schema (re-read 2026-12-06), and sew/providers.py no longer checks for it."
   },
   "unverified": true
 }
