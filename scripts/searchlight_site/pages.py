@@ -575,7 +575,7 @@ def methodology_page(configs: list[dict], target: str = 'pages', body_only: bool
     rest = ''.join([
         more('Search provider configurations', (
             f'<p>Pinned in <a href="{REPO_URL}/blob/main/config/provider-arm-tools.yaml">config/provider-arm-tools.yaml</a>. '
-            "Every tool a provider's server advertised was available to the agent.</p>" + provider_cards(configs)),
+            "Each arm exposes the tools on its card. A baseline card keeps a vendor's previous pin for one battery.</p>" + provider_cards(configs)),
             'providers'),
         more('Reproduce, correct, contribute', (
             "<p>Install Searchlight, run <code>sew doctor</code>, then follow each study's <code>reproduce.md</code>. Raw "
