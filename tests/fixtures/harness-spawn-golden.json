@@ -591,7 +591,7 @@
         },
         "claude-workspace-settings.json": {
           "mode": "0o644",
-          "text": "{\"sandbox\": {\"enabled\": true, \"failIfUnavailable\": true, \"autoAllowBashIfSandboxed\": true, \"allowUnsandboxedCommands\": false, \"excludedCommands\": [], \"network\": {\"allowedDomains\": [], \"deniedDomains\": [\"*\"], \"strictAllowlist\": true, \"allowLocalBinding\": false, \"allowAllUnixSockets\": false}}, \"disableAllHooks\": true}\n"
+          "text": "{\"sandbox\": {\"enabled\": true, \"failIfUnavailable\": true, \"autoAllowBashIfSandboxed\": true, \"allowUnsandboxedCommands\": false, \"excludedCommands\": [], \"credentials\": {\"envVars\": [{\"name\": \"SEW_PARALLEL_WEB_API_KEY\", \"mode\": \"deny\"}]}, \"network\": {\"allowedDomains\": [], \"deniedDomains\": [\"*\"], \"strictAllowlist\": true, \"allowLocalBinding\": false, \"allowAllUnixSockets\": false}}, \"disableAllHooks\": true, \"permissions\": {\"deny\": [\"Read(//proc/**)\", \"Edit(//proc/**)\"]}}\n"
         }
       },
       "mcp_config_path": "<SCRATCH>/claude-mcp.json",
@@ -1876,7 +1876,7 @@
         },
         "codex-home/config.toml": {
           "mode": "0o600",
-          "text": "web_search = \"disabled\"\napproval_policy = \"never\"\n[sandbox_workspace_write]\nnetwork_access = false\n[shell_environment_policy.set]\nPATH = \"/opt/golden/venv/bin:/usr/bin\"\nVIRTUAL_ENV = \"/opt/golden/venv\"\nPIP_NO_INDEX = \"1\"\n[mcp_servers.parallel-v2]\nstartup_timeout_sec = 120\nrequired = true\nurl = \"https://mcp.parallel.ai/mcp?tools=web_fetch,web_search\"\ndefault_tools_approval_mode = \"approve\"\nenabled_tools = [\"web_fetch\", \"web_search\"]\nbearer_token_env_var = \"SEW_PARALLEL_WEB_API_KEY\"\n"
+          "text": "web_search = \"disabled\"\napproval_policy = \"never\"\n[sandbox_workspace_write]\nnetwork_access = false\n[shell_environment_policy]\nexclude = [\"SEW_PARALLEL_WEB_API_KEY\"]\n[shell_environment_policy.set]\nPATH = \"/opt/golden/venv/bin:/usr/bin\"\nVIRTUAL_ENV = \"/opt/golden/venv\"\nPIP_NO_INDEX = \"1\"\n[mcp_servers.parallel-v2]\nstartup_timeout_sec = 120\nrequired = true\nurl = \"https://mcp.parallel.ai/mcp?tools=web_fetch,web_search\"\ndefault_tools_approval_mode = \"approve\"\nenabled_tools = [\"web_fetch\", \"web_search\"]\nbearer_token_env_var = \"SEW_PARALLEL_WEB_API_KEY\"\n"
         }
       },
       "mcp_config_path": "<SCRATCH>/codex-home/config.toml",

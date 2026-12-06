@@ -670,18 +670,31 @@ parallel-web-v2:
   enabled_tools: [web_fetch, web_search]
 ```
 
-- **The key is a reference, never a value.** Config load refuses an unset
+- **Credential handling.** Config load refuses an unset
   variable but keeps `${SEW_PARALLEL_WEB_API_KEY}` in the config. Claude Code
   receives `{"type": "http", "url": ..., "headers": {...}}` with the reference
-  intact. Expansion in a `--mcp-config` header remains unverified. Codex
-  receives `bearer_token_env_var = "SEW_PARALLEL_WEB_API_KEY"`;
-  a Codex header reference of any other shape is refused. The harness child
-  inherits only that variable, and its value is scrubbed from captured output
-  like any other credential. No key file is written.
+  intact. Codex receives `bearer_token_env_var = "SEW_PARALLEL_WEB_API_KEY"`.
+  The native MCP client expands the reference from its harness environment.
+  Workspace cells drop the referenced variables from shell commands using
+  Claude Code's `sandbox.credentials.envVars` deny rules or Codex's
+  `shell_environment_policy.exclude`. Output capture scrubs the key value.
 - **Tool selection.** The endpoint's `tools` query parameter selects
   `web_fetch` and `web_search` at the server. Keep `enabled_tools` in sync.
   Codex uses it to filter tools, and Claude Code uses it to pre-approve them.
-  Headless Claude Code behavior still needs a live cell check.
+- **Headless verification.** Claude Code 2.1.282 authenticated to a controlled
+  MCP endpoint with a synthetic bearer key, discovered both configured tools,
+  and returned an authenticated `web_search` result. The workspace variant
+  also checks that Bash reports the key variable absent. Run both variants
+  on a macOS host that can start Seatbelt, with `srt` 0.0.78 on `PATH`.
+  The remediation worker passed the search variant and Seatbelt refused
+  workspace qualification before the harness launch.
+
+  ```sh
+  SEW_TEST_CLAUDE_CODE_BIN=/path/to/claude \
+    python3 -m pytest -q tests/test_harness_spawn_golden.py \
+    -k claude_parallel_v2_authentication
+  ```
+
 - **Mode.** The v2 `web_search` has no `mode` argument; the server default is
   `fast`. The arm sets no override, so the tariff is fixed at fast mode.
 - **Metering.** `sew.mcp_meter` reads each call's spend from

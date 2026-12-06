@@ -10,10 +10,11 @@ both arms.
   matches the `tools` query parameter, which selects the baseline's two tools
   at the server.
 - `lib/python/sew/arms.py`: a `url` server renders as an HTTP server in both
-  harness shapes. Claude Code gets `type: http` and the header reference; Codex
-  gets `bearer_token_env_var`. Neither config file holds the key; the child
-  inherits the one variable, and an unset variable refuses the cell. Codex
-  filters tools using `enabled_tools`. Claude Code pre-approves the named tools.
+  harness shapes. Claude Code gets `type: http` and the header reference.
+  Codex gets `bearer_token_env_var`. Workspace shell policy removes referenced
+  variables from commands while the native MCP client retains access.
+  An unset variable refuses the cell. Codex filters tools using `enabled_tools`.
+  Claude Code pre-approves the named tools.
   `sew_parallel_web_v2_*` fixture tool names are no longer read as the baseline's.
   `lib/python/sew/runner.py` keeps header references on a `url` server instead of
   resolving them; `lib/python/sew/live_harness.py` scrubs the variable's value.
@@ -44,7 +45,8 @@ Vendor facts, read 2026-12-06 (no paid call was made):
   API rates): https://docs.parallel.ai/getting-started/pricing
 - API key sent as a Bearer token: https://docs.parallel.ai/integrations/mcp/programmatic-use.md
 
-Not verifiable from a public source, so not asserted: the exact JSON shape of
-`_meta["parallel/usage"]` (the docs name the fields, give no example payload),
-and whether Claude Code expands `${NAME}` in a `--mcp-config` file's headers.
-Tests are offline and synthetic.
+Claude Code 2.1.282 expanded a synthetic bearer key, discovered both tools and
+called `web_search` in the headless search check. Its companion workspace check
+requires a host that can start Seatbelt and verifies that Bash has no key in its
+environment. The exact JSON shape of a live Parallel usage receipt remains
+unverified.

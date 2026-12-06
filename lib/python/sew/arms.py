@@ -339,6 +339,11 @@ def claude_code_arm_spawn(
             from .oss import configuration
 
             litellm_host = urlsplit(configuration(source_env).base_url).hostname
+        # The native MCP client needs the environment references, but the
+        # sandbox must start Bash without those credentials.
+        credentials = {
+            "envVars": [{"name": name, "mode": "deny"} for name in header_env]
+        }
         settings = scratch / "claude-workspace-settings.json"
         settings.write_text(
             json.dumps(
@@ -349,10 +354,10 @@ def claude_code_arm_spawn(
                         "autoAllowBashIfSandboxed": True,
                         "allowUnsandboxedCommands": False,
                         "excludedCommands": [],
+                        **({"credentials": credentials} if header_env else {}),
                         "network": {
                             "allowedDomains": (
-                                [litellm_host]
-                                if harness_auth == "litellm" else []
+                                [litellm_host] if harness_auth == "litellm" else []
                             ),
                             "deniedDomains": [] if harness_auth == "litellm" else ["*"],
                             "strictAllowlist": True,
@@ -361,6 +366,15 @@ def claude_code_arm_spawn(
                         },
                     },
                     "disableAllHooks": True,
+                    **(
+                        {
+                            "permissions": {
+                                "deny": ["Read(//proc/**)", "Edit(//proc/**)"]
+                            }
+                        }
+                        if header_env
+                        else {}
+                    ),
                 }
             )
             + "\n",
@@ -431,7 +445,7 @@ def codex_arm_spawn(
     # no-search, brave and tavily codex arms all ran web_search and never used
     # their MCP servers. The mode is therefore set explicitly for every arm.
     # A top-level key must precede any [table], so it is written first.
-    header_env: dict[str, str] = {}
+    header_env = _header_env(server_config, source_env)
     lines: list[str] = [
         'web_search = "live"' if contract.kind == "native" else 'web_search = "disabled"'
     ]
@@ -452,17 +466,23 @@ def codex_arm_spawn(
         lines.extend(
             ['approval_policy = "never"', "[sandbox_workspace_write]", "network_access = false"]
         )
+        if header_env:
+            lines.extend(
+                [
+                    "[shell_environment_policy]",
+                    f"exclude = {json.dumps(list(header_env))}",
+                ]
+            )
         lines.append("[shell_environment_policy.set]")
         lines.extend(
             f"{key} = {json.dumps(value)}"
             for key, value in config.env.items()
-            if key.startswith("PIP_") or key in {"PATH", "VIRTUAL_ENV"}
+            if key not in header_env and (key.startswith("PIP_") or key in {"PATH", "VIRTUAL_ENV"})
         )
     if harness_auth == "litellm":
         lines.extend(provider_lines)
     if contract.kind == "provider":
         lines.extend(_toml_mcp_server(contract.mcp_server_name or "", server_config))
-        header_env = _header_env(server_config, source_env)
     path.write_text("\n".join(lines), encoding="utf-8")
     path.chmod(0o600)
     isolation_args = tuple(
