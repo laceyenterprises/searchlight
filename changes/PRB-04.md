@@ -11,7 +11,11 @@ paths such as `profiles.0` alongside parent entries. The arm also accepts
 descendant paths such as `profiles.0.source_url`. Each row needs a citation on
 its own element path or one of its descendants. [Research Basis](https://docs.parallel.ai/task-api/guides/access-research-basis#per-element-basis)
 
-The shared evidence filter requires the requested account for metrics. It drops
+The arms skip a name-opted-out subject before requesting credentials or making a
+provider call. Exa traps an extracted profile URL that conflicts with the search
+result's profile URL. Parallel canonicalizes supported profile and job-board
+paths before matching citations. The shared evidence filter requires the
+requested account for metrics. It drops
 reposts, quotes, known replies, posts by other authors, and posts without enough
 evidence to classify them. A mismatched profile or a follower count in the range
 1900–2099 becomes a trap hit. An authorless X permalink needs a matching author
@@ -37,8 +41,12 @@ and no receipt is available, including a timed-out Parallel task. A rejected
 submission with no receipt releases the reservation at zero cost.
 
 Parallel keeps polling while a task is queued, running or cancelling, and
-fetches results only after completion. The state-machine source inventory
-tracks these polling checks and the HTTP rejection check used for settlement.
+fetches results only after completion. Free status and result GETs retry
+transient HTTP and transport failures within the same five-minute deadline.
+Every paid POST is attempted once. The arms use the public provider request
+builder, HTTP request sender and async run handle validator. The state-machine
+source inventory tracks the polling checks and the HTTP rejection check used
+for settlement.
 
 Offline tests cover mixed feeds, name-alikes, year-like counts, cited org
 signals, opt-outs, budget refusal and persisted per-arm credit costs.

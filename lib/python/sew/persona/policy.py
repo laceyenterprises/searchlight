@@ -123,10 +123,9 @@ class OptOuts:
             kept = []
             aliases = set(policy.accounts)
             for creator in remaining:
+                name = _name_key(creator.name)
                 accounts = creator.handles
-                if policy.matches_name(creator.name) or any(
-                    map(policy._matches_account, accounts)
-                ):
+                if name in policy.names or any(map(policy._matches_account, accounts)):
                     aliases.update(accounts)
                 else:
                     kept.append(creator)

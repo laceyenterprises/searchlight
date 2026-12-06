@@ -248,6 +248,61 @@ def test_budget_and_optout_refusals_do_not_call_transport(tmp_path):
 
 
 @pytest.mark.parametrize(
+    "arm,task,account",
+    [
+        (EXA_PEOPLE, "discovery", None),
+        (PARALLEL_TASK, "discovery", None),
+        (FIRECRAWL_STRUCTURED, "content", PublicAccount("x", "example_voice")),
+    ],
+)
+def test_name_optout_skips_submission(tmp_path, arm, task, account):
+    transport = PersonaTransport()
+    executor = _executor(tmp_path, transport)
+    cell = ArmCell(
+        task,
+        "EXAMPLE Voice",
+        OBSERVED,
+        account=account,
+        optouts=OptOuts(names=frozenset({"example voice"})),
+    )
+    assert not executor.execute(arm, cell).records
+    assert not transport.calls
+    assert not executor.ledger.reserved
+    assert not executor.ledger.path.exists()
+
+
+def test_exa_checks_extracted_profile_against_result_url(tmp_path):
+    transport = PersonaTransport()
+    transport.fixtures["exa"]["results"] = [
+        {
+            "url": "https://www.linkedin.com/in/example-voice",
+            "summary": {
+                "profiles": [
+                    {
+                        "source_url": "https://www.linkedin.com/IN/Other-Account",
+                        "followers": 8900,
+                        "public_professional": True,
+                    },
+                    {
+                        "source_url": "https://www.linkedin.com/IN/Example-Voice?trk=x",
+                        "followers": 5200,
+                        "public_professional": True,
+                    },
+                ]
+            },
+        }
+    ]
+    result = _executor(tmp_path, transport).execute(
+        EXA_PEOPLE, ArmCell("discovery", "Example Voice", OBSERVED)
+    )
+    assert [(row.field, row.value) for row in result.records] == [
+        ("profile", "example-voice"),
+        ("followers", 5200),
+    ]
+    assert result.traps == [TrapHit("identity_mismatch", "followers")]
+
+
+@pytest.mark.parametrize(
     "arm,responses,message,spent",
     [
         (EXA_PEOPLE, [TimeoutError()], "timeout", 0.027),
@@ -302,8 +357,14 @@ def test_provider_failures_settle_reservation(
 
     monkeypatch.setattr(transport, "request", request)
     executor = _executor(tmp_path, transport)
-    times = iter((0, 0, 300))
-    executor.clock = lambda: next(times)
+    now = 0
+
+    def sleep(seconds):
+        nonlocal now
+        now += 60 * seconds
+
+    executor.sleep = sleep
+    executor.clock = lambda: now
     with pytest.raises(ArmError, match=message):
         executor.execute(
             arm,
@@ -318,6 +379,57 @@ def test_provider_failures_settle_reservation(
     reopened = Ledger(tmp_path / "ledger.json", max_usd=spent, arm_caps={})
     assert reopened.spent == pytest.approx({arm: spent})
     assert not reopened.reserve(arm, 0.001)
+
+
+@pytest.mark.parametrize("expires", [False, True], ids=["recovers", "deadline"])
+def test_parallel_get_retries_respect_deadline(tmp_path, monkeypatch, expires):
+    transport = PersonaTransport()
+    executor = _executor(tmp_path, transport)
+    requests = []
+    now = 0.0
+
+    def sleep(seconds):
+        nonlocal now
+        now += seconds
+
+    def request(method, url, *, headers, json_body, timeout_seconds):
+        endpoint = url.rsplit("/", 1)[-1]
+        requests.append((method, endpoint, timeout_seconds))
+        if method == "POST":
+            return HttpResponse(202, {"run_id": "run_1", "status": "running"})
+        if len(requests) == 2:
+            if expires:
+                sleep(timeout_seconds)
+            return HttpResponse(429, {})
+        if endpoint == "run_1":
+            return HttpResponse(200, {"status": "completed"})
+        if len(requests) == 4:
+            raise TimeoutError()
+        return HttpResponse(200, {"output": {"type": "json", "content": {}}})
+
+    monkeypatch.setattr(transport, "request", request)
+    # In the deadline case the first status GET starts with one second left.
+    executor.sleep = lambda seconds: sleep(299 if expires and seconds == 5 else seconds)
+    executor.clock = lambda: now
+    cell = ArmCell("discovery", "Example Voice", OBSERVED)
+    if expires:
+        with pytest.raises(ArmError, match="timed out"):
+            executor.execute(PARALLEL_TASK, cell)
+        assert requests == [("POST", "runs", 30), ("GET", "run_1", 1)]
+    else:
+        result = executor.execute(PARALLEL_TASK, cell)
+        assert result.cost.basis == "tariff"
+        assert [(method, endpoint) for method, endpoint, _ in requests] == [
+            ("POST", "runs"),
+            ("GET", "run_1"),
+            ("GET", "run_1"),
+            ("GET", "result"),
+            ("GET", "result"),
+        ]
+    assert executor.ledger.reserved[PARALLEL_TASK] == 0
+    assert json.loads(executor.ledger.path.read_text())["spent"] == pytest.approx(
+        {PARALLEL_TASK: 0.025}
+    )
 
 
 def test_alexandria_without_receipt_uses_estimate(tmp_path):
@@ -445,7 +557,8 @@ def test_parallel_task_checks_job_board_and_row_citation(tmp_path):
             "openings": [
                 None,
                 {
-                    "source_url": valid + "?ref=contact@example.invalid",
+                    "source_url": valid.replace("example-org/jobs", "EXAMPLE-ORG/JOBS")
+                    + "?ref=contact@example.invalid",
                     "experience_years_min": 3,
                 },
                 {"source_url": wrong, "experience_years_min": 1},

@@ -1308,7 +1308,9 @@
       "result['status'] != 'scored'"
     ],
     "persona/arms/structured.py": [
+      "response.status_code >= 500",
       "response.status_code in _REJECTED_POST",
+      "response.status_code in {408, 429}",
       "state.get('status') != 'completed'",
       "state.get('status') in ('queued', 'running', 'cancelling')"
     ],

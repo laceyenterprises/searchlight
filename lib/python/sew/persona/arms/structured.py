@@ -11,10 +11,10 @@ from dataclasses import dataclass, field, replace
 from datetime import date
 from uuid import uuid4
 
-from ...async_poll import _ASYNC_RUN_HANDLE_RE
+from ...async_poll import is_valid_async_run_handle
 from ...domain_surfaces import resolve_domain_surface
 from ...insight.catalog import CREDIT_USD, KEY_SLOTS
-from ...insight.run import Ledger, _send
+from ...insight.run import Ledger, send_http_request
 from ...meter_pricing import measured_spend
 from ...providers import (
     CredentialResolver,
@@ -29,6 +29,7 @@ from .records import (
     ArmResult,
     Cost,
     Evidence,
+    TrapHit,
     account_url,
     count,
     handle,
@@ -266,7 +267,7 @@ def _job_url(value: object, organization: TargetOrg) -> str | None:
         else:
             continue
         if re.fullmatch(pattern, path, re.IGNORECASE):
-            return f"https://{host}{path}"
+            return f"https://{host}{path.lower()}"
     return None
 
 
@@ -337,6 +338,8 @@ class StructuredArms:
     def execute(self, arm: str, cell: ArmCell) -> ArmResult:
         if arm not in STRUCTURED_ARMS or cell.task not in TASK_FAMILIES:
             raise ArmError("unknown structured persona arm or task")
+        if cell.optouts.matches_name(cell.subject):
+            return ArmResult()
         if cell.task in {"metrics", "content"}:
             if not cell.account:
                 raise ArmError("a metrics or content cell requires a public account")
@@ -367,18 +370,28 @@ class StructuredArms:
         url: str,
         headers: Mapping,
         *,
-        timeout: float = 30,
+        deadline: float,
     ) -> Mapping:
-        response, error = _send(
-            self.transport,
-            "GET",
-            url,
-            headers,
-            None,
-            timeout=timeout,
-            sleep=self.sleep,
-            retries=0,
-        )
+        for attempt in range(3):
+            remaining = deadline - self.clock()
+            if remaining <= 0:
+                raise ArmError("Parallel task timed out")
+            response, error = send_http_request(
+                self.transport,
+                "GET",
+                url,
+                headers,
+                None,
+                timeout=min(30, remaining),
+                sleep=self.sleep,
+                retries=0,
+            )
+            if response is not None and not (
+                response.status_code in {408, 429} or response.status_code >= 500
+            ):
+                break
+            if attempt < 2:
+                self.sleep(min(2**attempt, max(0, deadline - self.clock())))
         return self._response_body(response, error)
 
     @staticmethod
@@ -406,7 +419,7 @@ class StructuredArms:
         if not self.ledger.reserve(arm, bound):
             raise ArmError("structured call exceeds the spend budget")
         try:
-            response, error = _send(
+            response, error = send_http_request(
                 self.transport,
                 "POST",
                 url,
@@ -501,12 +514,11 @@ class StructuredArms:
             ),
         )
         key, _ = self.resolver.resolve(KEY_SLOTS["EXA_API_KEY"])
+        url, headers, body = adapter.build_http_request(
+            request, key, endpoint=surface.endpoint
+        )
         response, cost = self._paid_request(
-            EXA_PEOPLE,
-            _EXA_MAX_USD,
-            adapter._base_url + surface.endpoint,
-            adapter._headers(key),
-            adapter._request_body(request),
+            EXA_PEOPLE, _EXA_MAX_USD, url, headers, body
         )
         result = ArmResult(cost=cost)
         posts = []
@@ -518,9 +530,17 @@ class StructuredArms:
                 except (ValueError, RecursionError):
                     continue
             if "profiles" in groups:
+                result_url = item.get("url")
+                result_profile = profile(result_url)
                 for row in rows(obj(summary).get("profiles")):
+                    if row.get("source_url") is not None and (
+                        result_profile is None
+                        or profile(row["source_url"]) != result_profile
+                    ):
+                        result.traps.append(TrapHit("identity_mismatch", "followers"))
+                        continue
                     result.extend(
-                        evidence.profiles([{**row, "source_url": item.get("url")}])
+                        evidence.profiles([{**row, "source_url": result_url}])
                     )
             if "posts" in groups:
                 posts.extend(rows(obj(summary).get("posts")))
@@ -632,7 +652,7 @@ class StructuredArms:
 
     def _parallel_result(self, state: Mapping, headers: Mapping) -> Mapping:
         run_id = state.get("run_id")
-        if not isinstance(run_id, str) or not _ASYNC_RUN_HANDLE_RE.fullmatch(run_id):
+        if not is_valid_async_run_handle(run_id):
             raise ArmError("invalid Parallel task run ID")
         url = f"{_PARALLEL_URL}/{run_id}"
         deadline = self.clock() + 300
@@ -641,13 +661,10 @@ class StructuredArms:
             if remaining <= 0:
                 raise ArmError("Parallel task timed out")
             self.sleep(min(5, remaining))
-            remaining = deadline - self.clock()
-            if remaining <= 0:
-                raise ArmError("Parallel task timed out")
-            state = self._get(url, headers, timeout=min(30, remaining))
+            state = self._get(url, headers, deadline=deadline)
         if state.get("status") != "completed":
             raise ArmError("Parallel task did not complete")
-        return self._get(f"{url}/result", headers)
+        return self._get(f"{url}/result", headers, deadline=deadline)
 
     def _signals(
         self,

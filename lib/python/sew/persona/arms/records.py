@@ -137,7 +137,7 @@ def profile(value: object) -> tuple[str, str, str] | None:
         if match and (account_handle := handle(match[1])):
             if platform == "x" and account_handle in _X_RESERVED:
                 return None
-            canonical_path = path[: match.start(1)] + account_handle
+            canonical_path = path[: match.start(1)].lower() + account_handle
             return platform, account_handle, f"https://{canonical_host}{canonical_path}"
     return None
 
