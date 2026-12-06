@@ -24,6 +24,7 @@ from ..schema import SchemaError, load_document
 from ..state import default_state_root
 from .calibrate import _grade, _outside_tree, load_calibration
 from .catalog import load_gap_tasks
+from .judges import compare_judge_models, judge_manifest, require_resume_judges
 
 
 ARMS = frozenset({"floor", "ceiling", "native", *PROVIDER_SERVER_NAMES})
@@ -134,6 +135,9 @@ def run(
     execute=None,
     grader=None,
     judges=None,
+    judge_model=None,
+    second_judge_model=None,
+    allow_unverified_judges=False,
     price_table=None,
 ):
     state_root = Path(state_root or default_state_root())
@@ -174,6 +178,29 @@ def run(
     projection = project(selected, calibration, arms, reps, price_table or load_price_table())
     if dry_run:
         return projection, None
+    if judges is None and any(catalog[t]["task_type"] == "brief" for t in selected):
+        from .judges import default_brief_judges
+
+        judges = default_brief_judges(harness_auth, judge_model, second_judge_model)
+    manifest = judge_manifest(judges or [])
+    if not resume and manifest["judges"]:
+        try:
+            unverified = compare_judge_models(
+                calibration.get("judges"), manifest["judges"], "calibration"
+            )
+        except ValueError as exc:
+            raise RunnerError(
+                f"{exc}; calibration and battery must share judges: use the same judge pins or recalibrate"
+            ) from exc
+        if unverified:
+            warning = (
+                f"judge compatibility with calibration is unverified: {unverified}"
+            )
+            if not allow_unverified_judges:
+                raise RunnerError(
+                    f"{warning}; recalibrate with known judge models or use --allow-unverified-judges"
+                )
+            manifest["judge_warnings"].append(f"{warning} (--allow-unverified-judges)")
     exposures = provider_exposures or {}
     if (set(arms) & PROVIDER_SERVER_NAMES.keys()) - exposures.keys():
         raise RunnerError("GAP provider arms require --provider-mcp-config exposures")
@@ -206,6 +233,7 @@ def run(
             judges,
             rerun_unavailable,
             prewarm_providers,
+            manifest,
         )
 
 
@@ -229,7 +257,9 @@ def _run_locked(
     judges,
     rerun_unavailable=False,
     prewarm_providers=False,
+    manifest=None,
 ):
+    manifest = manifest or {"judges": [], "judge_warnings": []}
     path = destination / "runner-state.json"
     matrix = dict(harness=harness, model=model, arms=arms, reps=reps, tasks=selected)
     if path.exists():
@@ -238,12 +268,24 @@ def _run_locked(
         state = _read(path)
         if state["matrix"] != matrix or state["calibration"] != calibration:
             raise RunnerError("GAP resume matrix or calibration changed")
+        recorded = state.get("judges")
+        current = manifest["judges"]
+        if any(catalog[task]["task_type"] == "brief" for task in selected) or (
+            recorded and current
+        ):
+            try:
+                require_resume_judges(recorded, current, "run")
+            except ValueError as exc:
+                raise RunnerError(
+                    f"GAP {exc}; start a new run if original judge provenance cannot be restored"
+                ) from exc
     else:
         state = dict(
             schema_version="gap-run-v1",
             matrix=matrix,
             calibration=calibration,
             projection=projection,
+            **manifest,
             entries={},
             attempts={},
             stopped_reason=None,
@@ -278,10 +320,6 @@ def _run_locked(
         # A new repair pass gets a fresh streak budget; previous attempts and
         # bundles remain on disk. Restrict this invocation to unavailable cells.
         state["unavailable_streak"] = []
-    if judges is None and any(catalog[t]["task_type"] == "brief" for t in selected):
-        from .judges import default_brief_judges
-
-        judges = default_brief_judges(harness_auth)
     state["stopped_reason"] = None
     for task_id in selected:
         task = catalog[task_id]
