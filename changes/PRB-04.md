@@ -36,5 +36,9 @@ reported credits by arm. They use the configured bound when billing is uncertain
 and no receipt is available, including a timed-out Parallel task. A rejected
 submission with no receipt releases the reservation at zero cost.
 
+Parallel keeps polling while a task is queued, running or cancelling, and
+fetches results only after completion. The state-machine source inventory
+tracks these polling checks and the HTTP rejection check used for settlement.
+
 Offline tests cover mixed feeds, name-alikes, year-like counts, cited org
 signals, opt-outs, budget refusal and persisted per-arm credit costs.

@@ -1307,6 +1307,11 @@
     "gap/brief_validate.py": [
       "result['status'] != 'scored'"
     ],
+    "persona/arms/structured.py": [
+      "response.status_code in _REJECTED_POST",
+      "state.get('status') != 'completed'",
+      "state.get('status') in ('queued', 'running', 'cancelling')"
+    ],
     "gap/report.py": [
       "c['run'].row.status == 'budget_exhausted'",
       "outcome = evaluation.get('outcome') if not evaluation.get('errors') else None",
