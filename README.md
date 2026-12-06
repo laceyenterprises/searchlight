@@ -371,7 +371,8 @@ Engineers from every tested service will read this. These are the limits to keep
 | Brave | stdio MCP server | `@brave/brave-search-mcp-server@2.2.0` | 8 (`brave_web_search`, `brave_llm_context`, news, local, place, image, video, summarizer) |
 | Tavily | stdio MCP server | `tavily-mcp@0.2.22` | 5 (search, extract, crawl, map, research) |
 | Exa | stdio MCP server | `exa-mcp-server@3.5.1` | 2 (`web_search_exa`, `web_fetch_exa`) at defaults: `auto`, 10 results, highlights |
-| Parallel | hosted MCP via `mcp-remote@0.17.4` | `search.parallel.ai/mcp-oauth` | 2 (`web_search`, `web_fetch`), no mode override |
+| Parallel (comparison baseline, `parallel-web`) | hosted MCP via `mcp-remote@0.17.4` | `search.parallel.ai/mcp-oauth` | 2 (`web_search`, `web_fetch`), no mode override |
+| Parallel (MCP 2.0, `parallel-web-v2`) | hosted MCP, native HTTP (no `mcp-remote`) | `mcp.parallel.ai/mcp` | 2 (`web_search`, `web_fetch`) by allow-list, server default `fast` mode; not yet in a published report |
 | Firecrawl | stdio MCP server | `firecrawl-mcp@3.42.0` | 29 pricing entries, 26 tools exposed by the relay (search, scrape, crawl, map, agent, research, monitor, …) |
 | Perplexity | stdio MCP server | `@perplexity-ai/mcp-server@1.5.0` | 4 (search, ask, research, reason) |
 | native | harness built-in | Claude Code 2.1.282 / codex `--search` | WebSearch + WebFetch (Claude Code); built-in search and page views (codex) |

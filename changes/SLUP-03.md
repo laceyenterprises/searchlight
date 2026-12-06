@@ -1,0 +1,48 @@
+Adds `parallel-web-v2`, a second Parallel arm on Parallel's MCP 2.0 server
+(`https://mcp.parallel.ai/mcp`, native HTTP, no `mcp-remote`). The `parallel-web`
+arm is the baseline and is unchanged: its rendered Claude Code and Codex
+configuration is compared byte-for-byte against output captured before this
+change, and its metering and tariff rules are untouched. One battery can now run
+both arms.
+
+- `config/provider-arm-tools.yaml`: the v2 entry. Its `Authorization` header is
+  `Bearer ${SEW_PARALLEL_WEB_API_KEY}`, an environment reference. `enabled_tools`
+  is `web_fetch` and `web_search`, the baseline's two tools.
+- `lib/python/sew/arms.py`: a `url` server renders as an HTTP server in both
+  harness shapes. Claude Code gets `type: http` and the header reference; Codex
+  gets `bearer_token_env_var`. Neither config file holds the key; the child
+  inherits the one variable, and an unset variable refuses the cell. `enabled_tools`
+  is enforced (Codex `enabled_tools`; Claude Code pre-approves only those tools).
+  `sew_parallel_web_v2_*` fixture tool names are no longer read as the baseline's.
+  `lib/python/sew/runner.py` keeps header references on a `url` server instead of
+  resolving them; `lib/python/sew/live_harness.py` scrubs the variable's value.
+  `parallel-web-v2` is added to the closed provider list in `schema.py`.
+- `lib/python/sew/mcp_meter.py`: for `parallel-web-v2`, a successful call's
+  `_meta["parallel/usage"].cost_usd` is recorded as measured spend (a per-SKU list
+  or object is summed; any unusable entry falls back). Otherwise the tariff in
+  `config/mcp-meter-tariffs.yaml` applies: fast mode `$1 per 1,000` searches and
+  `$1 per 1,000` fetched URLs, priced from a new `parallel-web-v2` row in
+  `config/price-table.yaml`. The baseline never reads `_meta`.
+- The site's methodology page gains a provider card for the new arm
+  (`scripts/searchlight_site/`; `site/methodology.html` regenerated).
+- `RUNBOOK-gap.md` and the README provider table explain both arms and when to
+  retire the baseline.
+
+Known limit: the meter wraps stdio servers only, so a live native-HTTP cell is
+reported as `url_transport` and its vendor spend stays unknown; the `_meta` reader
+and tariff apply to records that pass through `CallMeter`.
+
+Vendor facts, read 2026-12-06 (no paid call was made):
+- Server URL, tool names (`web_search`, `web_fetch` keep their names), the
+  `Authorization: Bearer` API-key header on the plain `/mcp` URL, the
+  `_meta["parallel/usage"]` field names (`name`, `count`, `cost_usd`), and the
+  `fast` default mode: https://docs.parallel.ai/integrations/mcp/quickstart.md
+- Fast/turbo search $1 per 1,000 requests, 10 results included, extra results
+  $1 per 1,000, Extract $1 per 1,000 URLs (authenticated MCP calls bill at the
+  API rates): https://docs.parallel.ai/getting-started/pricing
+- API key sent as a Bearer token: https://docs.parallel.ai/integrations/mcp/programmatic-use.md
+
+Not verifiable from a public source, so not asserted: the exact JSON shape of
+`_meta["parallel/usage"]` (the docs name the fields, give no example payload),
+and whether Claude Code expands `${NAME}` in a `--mcp-config` file's headers.
+Tests are offline and synthetic.
