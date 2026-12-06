@@ -24,10 +24,9 @@ providers:
     enabled_tools:
     - web_fetch_exa
     - web_search_exa
-  # firecrawl-mcp@3.42.0 also advertises Alexandria library, people/company and
-  # jobs tools. They are not in enabled_tools: they measure structured-data
-  # lookups, not web search, and are billed per capability. Enabling them would
-  # break comparability and add unpriced spend.
+  # Searchlight's stdio relay enforces this pin's enabled_tools list for
+  # discovery and calls. It also blocks billed Alexandria requests made
+  # through firecrawl_scrape.
   firecrawl:
     command: npx
     args:

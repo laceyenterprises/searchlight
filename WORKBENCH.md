@@ -462,19 +462,19 @@ SEW_HARNESS_LIVE=1 modules/search-evaluation-workbench/bin/hq-sew run \
   writes the header to a temporary 0600 file and passes only its path; see the
   [header-file pattern and cleanup contract](RUNBOOK-gap.md#environment-and-egress-canary).
 - **Cost metering.** Each stdio provider server runs behind `sew.mcp_meter`,
-  which relays the MCP stream unchanged (the agent still sees the vendor's own
-  tools) and writes one provider-call record per tools/call request into the run's
-  `provider-calls/`. Spend comes from the vendor's response when it reports
+  which writes one provider-call record per forwarded `tools/call` request
+  into the run's `provider-calls/`. The relay passes messages through by default.
+  The refreshed Firecrawl pin has the restriction described below.
+  Spend comes from the vendor's response when it reports
   one (Exa `costDollars`, Perplexity `usage.cost`, Tavily and Firecrawl
   credits, including Firecrawl Alexandria's inline `data.creditsCost`). Otherwise
   `config/mcp-meter-tariffs.yaml` maps the tool to a
   published price-table tier or credit rule, and otherwise the call is recorded
   unpriced with a reason. A call the server never answered is recorded
-  `failed` (`no_response`). A frame that is not JSON is still relayed; the
-  meter counts and skips it. The relay and pricing come from the shared
-  Agent OS core (`cwp_dispatch.mcp_metering`); a checkout that cannot import it
-  runs every arm unmetered, logs `mcp_metering_core_unavailable` once, and
-  never fails the run. A record never keeps free-text arguments (queries,
+  `failed` (`no_response`). The default relay forwards non-JSON frames and
+  the meter counts them. The relay and pricing are vendored in Searchlight.
+  When the core cannot be imported, optional metering falls back to the vendor
+  server and logs `mcp_metering_core_unavailable`. A record never keeps free-text arguments (queries,
   URLs, prompts) or unexpected argument names: it keeps recognized argument
   names, a count of unexpected names, and the enum values the tariff prices by
   (such as `search_depth` or `search_type`). It keeps no digest of tool inputs
@@ -483,13 +483,13 @@ SEW_HARNESS_LIVE=1 modules/search-evaluation-workbench/bin/hq-sew run \
   Tool identifiers in `operation`, `request.tool`, and `response.meter.tool` are
   kept only when they exactly match a tool in the provider's configured tariff;
   unknown or malformed names become `unknown` before record IDs are derived,
-  including for failed calls. The proxy still forwards the original MCP request.
+  including for failed calls.
   Tavily search calls are unpriced when its MCP server's `DEFAULT_PARAMETERS`
   overrides `search_depth`, unless the response reports actual credit usage;
   that server setting replaces even an explicit depth in the tool call.
   Remote (`url`) servers cannot be wrapped and stay unmetered.
 - **Pricing parity (VENDORPRICE-01).** `config/provider-arm-tools.yaml` captures
-  the six battery arms' pinned MCP configurations and advertised tool names.
+  the six battery arms' pinned MCP configurations and pricing coverage.
   Loading provider exposures checks each enabled tool against the tariffs;
   explicit selections (`enabled_tools`, Exa `ENABLED_TOOLS`/`TOOLS`, or the
   hosted Exa `tools` query parameter) replace the captured default list.
@@ -503,6 +503,9 @@ SEW_HARNESS_LIVE=1 modules/search-evaluation-workbench/bin/hq-sew run \
   missing tool rules, unobserved cells, and unpriced reasons independently of
   model-token accounting. Explicit unpriced rules document gaps rather than
   claiming parity of known dollar amounts.
+  For `firecrawl-mcp@3.42.0`, the stdio relay restricts discovery and calls
+  to the Firecrawl manifest. It rejects `firecrawl_scrape` with an `alexandria`
+  argument before forwarding. A missing relay prevents this pin from launching.
   Exa's text-only MCP responses fall back to the published search/contents
   rates; `costDollars` still wins when present. Its stdio search default is
   `auto`, with `DEFAULT_SEARCH_TYPE` respected. Parallel search prices only an

@@ -31,7 +31,7 @@ off unless set.
   `people_company_enrich`, `jobs_search`, plus `firecrawl_gov_search`, `firecrawl_research_lookup_protein` and
   `firecrawl_save_skill`. None is added to `enabled_tools`. The first five measure structured-data lookups, not web
   search, and are billed per capability, so enabling them would break comparability and add unpriced spend. The
-  config carries a comment and the README a note.
+  stdio relay enforces the manifest for this pin and rejects `firecrawl_scrape` requests with an `alexandria` argument.
 - Exa: the web search tool now reports API notices in its output; defaults are as before.
 - `mcp-remote`: `--header-file` and `readHeaderFile` are identical to 0.14.3, so the header-file pattern in the
   runbook holds. The runbook example and the workbench cite 0.17.4.
@@ -46,6 +46,7 @@ MCP config. They render on the methodology page as "<Vendor> (baseline)" cards. 
 `python3 scripts/build_site.py`. Tests: `tests/test_provider_availability.py` (every arm and baseline is an exact pin),
 `tests/test_vendor_pricing.py` (pins, baselines, Firecrawl data tools absent, baseline rendering).
 
-`enabled_tools` is a pricing-parity manifest; nothing here restricts the tools a server advertises to the agent. A
-battery that uses the new pins as written therefore also exposes the tools above that are not in the list. Making the
-list enforce is a separate decision and is not done here.
+`enabled_tools` is a pricing-parity manifest. Searchlight's stdio relay applies the Firecrawl list to discovery and
+calls for `firecrawl-mcp@3.42.0` and refuses to launch that pin when the relay is unavailable. The other arms and
+Firecrawl baseline keep their server-defined tool exposure. The stdio regression test verifies that excluded calls
+never reach Firecrawl and that ordinary search and scrape still pass through.

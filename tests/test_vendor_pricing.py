@@ -2,6 +2,9 @@
 
 import importlib.util
 import json
+import os
+import subprocess
+import sys
 from types import SimpleNamespace
 
 import pytest
@@ -200,6 +203,87 @@ def test_firecrawl_data_tools_stay_out_of_the_allow_list():
         tools = (manifest["providers"] | manifest["baseline_providers"])[arm]["enabled_tools"]
         assert not data_tools & set(tools)
         assert not [t for t in tools if t.startswith(("alexandria", "people_company", "jobs_"))]
+
+
+def test_refreshed_firecrawl_stdio_filters_discovery_and_calls(tmp_path):
+    arm = _manifest()["providers"]["firecrawl"]
+    allowed = arm["enabled_tools"]
+    vendor = tmp_path / "vendor.py"
+    vendor.write_text(
+        """import json
+import sys
+
+allowed = json.loads(sys.argv[-1])
+for line in sys.stdin:
+    request = json.loads(line)
+    if request["method"] == "tools/list":
+        result = {
+            "tools": [{"name": name} for name in [*allowed, "people_company_enrich"]],
+            "nextCursor": "page-2",
+        }
+    else:
+        params = request["params"]
+        assert params["name"] in allowed
+        assert "alexandria" not in params.get("arguments", {})
+        result = {"content": [{"type": "text", "text": params["name"]}]}
+    print(json.dumps({"jsonrpc": "2.0", "id": request["id"], "result": result}), flush=True)
+""",
+        encoding="utf-8",
+    )
+    call_dir = tmp_path / "provider-calls"
+    config = metered_server_config(
+        {**arm, "command": sys.executable, "args": [str(vendor), *arm["args"], json.dumps(allowed)]},
+        provider_id="firecrawl",
+        run_id="run-1",
+        call_dir=call_dir,
+    )
+    requests = [
+        {"id": 1, "method": "tools/list"},
+        {"id": 2, "method": "tools/call", "params": {"name": "people_company_enrich"}},
+        {"id": 3, "method": "tools/call", "params": {"name": "firecrawl_search"}},
+        {
+            "id": 4,
+            "method": "tools/call",
+            "params": {"name": "firecrawl_scrape", "arguments": {"alexandria": {}}},
+        },
+        {
+            "id": 5,
+            "method": "tools/call",
+            "params": {"name": "firecrawl_scrape", "arguments": {"url": "https://example.test"}},
+        },
+    ]
+    result = subprocess.run(
+        [config["command"], *config["args"]],
+        env={**os.environ, **config["env"]},
+        input="".join(json.dumps({"jsonrpc": "2.0", **req}) + "\n" for req in requests),
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    assert result.returncode == 0, result.stderr
+    responses = {reply["id"]: reply for reply in map(json.loads, result.stdout.splitlines())}
+    assert responses[1]["result"] == {
+        "tools": [{"name": name} for name in allowed],
+        "nextCursor": "page-2",
+    }
+    assert responses[2]["error"]["code"] == responses[4]["error"]["code"] == -32602
+    assert responses[3]["result"]["content"][0]["text"] == "firecrawl_search"
+    assert responses[5]["result"]["content"][0]["text"] == "firecrawl_scrape"
+    records = [json.loads(path.read_text()) for path in call_dir.glob("*-*.json")]
+    assert {record["operation"] for record in records} == {"firecrawl_search", "firecrawl_scrape"}
+
+
+def test_refreshed_firecrawl_cannot_launch_without_the_relay(tmp_path, monkeypatch):
+    from sew import mcp_meter
+
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    with pytest.raises(RuntimeError, match="Firecrawl tool restriction requires the MCP relay"):
+        metered_server_config(
+            _manifest()["providers"]["firecrawl"],
+            provider_id="firecrawl",
+            run_id="run-1",
+            call_dir=tmp_path,
+        )
 
 
 def test_pins_are_refreshed_and_baselines_keep_the_previous_pins_and_allow_lists():
