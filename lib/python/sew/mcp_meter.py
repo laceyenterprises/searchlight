@@ -413,8 +413,8 @@ class CallMeter:
         is_error = error is not None or (
             isinstance(result, Mapping) and bool(result.get("isError"))
         )
-        # @brave/brave-search-mcp-server@2.1.4: BraveAPI/index.js:105-115
-        # throws on non-2xx; tools/web/index.js:25-38 emits this exact text
+        # @brave/brave-search-mcp-server@2.2.0: BraveAPI/index.js:93-96
+        # throws on non-2xx; tools/web/index.js:36-43 emits this exact text
         # only after issueRequest returns. The summarizer uses the same text
         # for both empty summaries and caught failures, so it is excluded.
         billed_empty_result = (

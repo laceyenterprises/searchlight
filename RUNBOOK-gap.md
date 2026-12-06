@@ -38,7 +38,7 @@ that accept credentials through their environment, or this header-file pattern:
 ```yaml
 parallel-web:
   command: npx
-  args: ["-y", "mcp-remote@0.14.3", "https://search.parallel.ai/mcp-oauth"]
+  args: ["-y", "mcp-remote@0.17.4", "https://search.parallel.ai/mcp-oauth"]
   header_from_env:
     name: Authorization
     value: "Bearer ${SEW_PARALLEL_WEB_API_KEY}"
@@ -50,8 +50,8 @@ success and error. These permissions exclude other OS users, but do not isolate
 the file from an agent running as the same user; treat provider results as
 untrusted and avoid giving the agent instructions to read credentials.
 The resolved header stays out of arguments and evidence bundles.
-The published `mcp-remote@0.14.3` distribution's `parseCommandLine` handles
-`--header-file` through `readHeaderFile`; keep that exact pin. Its `--header`
+The published `mcp-remote@0.17.4` distribution's `parseCommandLineArgs` handles
+`--header-file` through `readHeaderFile` (unchanged from 0.14.3); keep that exact pin. Its `--header`
 also expands environment references, as described in the
 [upstream README](https://github.com/punkpeye/mcp-remote#custom-headers).
 SEW resolves references before spawning, so use `header_from_env` for credentials.

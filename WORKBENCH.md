@@ -458,7 +458,7 @@ SEW_HARNESS_LIVE=1 modules/search-evaluation-workbench/bin/hq-sew run \
   non-secret `URL`/`ENDPOINT`/`HOST`/`PATH`/`DIR` names or suffixes are allowed,
   and credential-shaped values are refused after resolution. Keep credentials
   in `env`, or use `header_from_env: {name: Authorization, value: "Bearer ${KEY}"}`
-  with a bridge supporting `--header-file` (verified in `mcp-remote@0.14.3`). SEW
+  with a bridge supporting `--header-file` (verified in `mcp-remote@0.14.3` and `mcp-remote@0.17.4`). SEW
   writes the header to a temporary 0600 file and passes only its path; see the
   [header-file pattern and cleanup contract](RUNBOOK-gap.md#environment-and-egress-canary).
 - **Cost metering.** Each stdio provider server runs behind `sew.mcp_meter`,
@@ -968,9 +968,9 @@ judges, whose resolved model is recorded in the judge record. Codex
 `tavily_crawl` calls are recognized by name but stay unpriced without a credit
 receipt because crawl cost varies with pages traversed. Codex Brave calls
 marked failed returned `No web results found`. The pinned Brave MCP server
-@brave/brave-search-mcp-server@2.1.4 throws on non-2xx
-(BraveAPI/index.js:105-115) and emits that exact web result only after the
-request succeeds (tools/web/index.js:25-38). Brave [bills successful API responses only](https://api-dashboard.search.brave.com/documentation/guides/rate-limiting)
+@brave/brave-search-mcp-server@2.2.0 throws on non-2xx
+(BraveAPI/index.js:93-96) and emits that exact web result only after the
+request succeeds (tools/web/index.js:36-43). Brave [bills successful API responses only](https://api-dashboard.search.brave.com/documentation/guides/rate-limiting)
 (read 2026-09-27). New web call records with the exact result carry
 `error_kind: empty_result` and `meter.basis: billed_empty_result`, so reports
 price their `search:request` tier. Historical records have neither marker and
