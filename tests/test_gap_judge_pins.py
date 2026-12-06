@@ -280,17 +280,39 @@ def test_no_flag_keeps_the_harness_default_and_records_the_warning(battery):
     assert [j.transport.model_id for j in default_brief_judges(None)] == [None, None]
 
 
-def test_no_flag_records_the_model_the_harness_reports(tmp_path):
+def test_config_model_is_enforced_after_battery_compatibility_check(battery, monkeypatch):
+    calibration_kwargs, run_kwargs, tmp_path = battery
     home = tmp_path / "codex-home"
     home.mkdir()
-    (home / "config.toml").write_text('model = "gpt-6.1-sol"\n')
-    manifest = judge_manifest(default_brief_judges(None), {"CODEX_HOME": str(home)})
-    assert [(j["judge_id"], j["model_id"]) for j in manifest["judges"]] == [
-        ("claude-code", "unrecorded"),
-        ("codex", "gpt-6.1-sol"),
-    ]
-    assert manifest["judges"][1]["model_origin"] == "codex_config:top_level"
-    assert len(manifest["judge_warnings"]) == 2
+    config = home / "config.toml"
+    config.write_text('model = "gpt-6.1-sol"\n')
+    monkeypatch.setenv("CODEX_HOME", str(home))
+    monkeypatch.setattr("sew.judge_transport.resolve_binary", lambda *_: "codex")
+    spawned_models = []
+
+    def spawn(argv, *, cwd, **kwargs):
+        spawned_models.append(argv[argv.index("--model") + 1])
+        (cwd / "last.txt").write_text('{"dimensions": {}}')
+        return SimpleNamespace(events=[], budget_killed=False, timed_out=False, exit_code=0)
+
+    def grade(task, directory, root, wheelhouse, judges):
+        config.write_text('model = "gpt-6.1-terra"\n')
+        response = judges[1].transport({})
+        assert response == {"dimensions": {}}
+        return _grader(task, directory, root, wheelhouse, judges)
+
+    pins = dict(judge_model="claude-opus-5-5", harness_auth="account")
+    calibration, _ = calibrate(**calibration_kwargs, **pins, reps=1)
+    monkeypatch.setattr("sew.judge_transport.spawn_and_capture", spawn)
+    state, _ = run(**(run_kwargs | {"grader": grade}), **pins)
+
+    assert spawned_models == ["gpt-6.1-sol", "gpt-6.1-sol"]
+    assert state["judges"] == calibration["judges"]
+    assert state["judges"][1] == dict(
+        judge_id="codex", model_id="gpt-6.1-sol", model_origin="codex_config:top_level"
+    )
+    assert len(state["judge_warnings"]) == 1
+    assert "pinned from codex_config:top_level" in state["judge_warnings"][0]
 
 
 def test_calibration_without_a_judge_record_is_compared_with_a_warning(battery):

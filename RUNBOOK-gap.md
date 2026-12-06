@@ -389,11 +389,12 @@ saved battery lacks known judge model IDs, including when it was started with
 the override. Judge entries inside each stored grade also carry the
 `model_id`, or `unrecorded`.
 
-With no flag a judge runs on its harness default, as before. The manifest then
-records the model the harness reports (codex: the model its config selects), or
-`unrecorded`, and a warning that the judge is not pinned. Treat a battery with
-an `unrecorded` judge as not reproducible. `gap recalibrate` and `gap agree`
-take no judge flags yet, so they run unpinned.
+Without `--second-judge-model`, GAP resolves the Codex config model before
+checking judge compatibility and passes that model to every Codex judge call
+in the invocation. The manifest records its config origin and warns that a
+later invocation can resolve a different model. A judge whose model is unknown
+runs on its harness default and is recorded as `unrecorded`, with a warning.
+`gap recalibrate` and `gap agree` take no judge flags yet.
 
 ## Project cost, run and resume
 

@@ -8,9 +8,9 @@ stored grades without changing pass/fail.
 
 ``--judge-model`` and ``--second-judge-model`` pin each judge's model. The
 resolved ids are recorded in the calibration and battery manifests, and a
-battery must use the judges its calibration used. Without a flag a judge runs on
-its harness default and the manifest records the model the harness reports, or
-``unrecorded``, with a warning.
+battery must use the judges its calibration used. Without a flag, a known Codex
+config model is fixed for the invocation. Unknown model identities are recorded
+as ``unrecorded`` with a warning.
 """
 from __future__ import annotations
 
@@ -34,6 +34,7 @@ def brief_judge_harnesses(environ=None) -> tuple[str, ...]:
 def default_brief_judges(harness_auth, judge_model=None, second_judge_model=None):
     from ..judge import Judge
     from ..judge_transport import HarnessJudgeTransport
+    from ..live_harness import codex_profile_model
     from ..oss import valid_model_id
 
     harnesses = brief_judge_harnesses()
@@ -43,33 +44,32 @@ def default_brief_judges(harness_auth, judge_model=None, second_judge_model=None
             raise ValueError(f"{flag} must be an explicit, safe model identifier")
     if second_judge_model is not None and len(harnesses) < 2:
         raise ValueError(f"--second-judge-model needs the second judge; {ENV} selects the primary only")
-    return [
-        Judge(h, HarnessJudgeTransport(h, model_id=pin, harness_auth=harness_auth))
-        for h, pin in zip(harnesses, pins, strict=False)
-    ]
+    judges = []
+    for harness, pin in zip(harnesses, pins, strict=False):
+        transport = HarnessJudgeTransport(harness, model_id=pin, harness_auth=harness_auth)
+        if harness == "codex" and pin is None:
+            transport.model_id, transport.model_id_origin = codex_profile_model(os.environ, "default")
+        judges.append(Judge(harness, transport))
+    return judges
 
 
-def judge_manifest(judges, environ=None):
-    """The judges' resolved model ids, as recorded in a manifest.
-
-    Each entry names the judge, its model id and where that id came from:
-    ``explicit`` (a flag), the harness's own config, or ``unrecorded`` when the
-    harness reports none. An unpinned judge also adds a warning, because a CLI
-    update can change the model it runs on between batteries.
-    """
-    from ..live_harness import codex_profile_model
+def judge_manifest(judges):
+    """Record the transports' model IDs and origins without rereading config."""
 
     entries, warnings = [], []
     for judge in judges:
         transport = judge.transport
         model = getattr(transport, "model_id", None)
         origin = getattr(transport, "model_id_origin", None) if model else None
-        if not model and judge.judge_id == "codex":
-            model, origin = codex_profile_model(os.environ if environ is None else environ, "default")
-        if origin != "explicit":
+        if not model:
             warnings.append(
                 f"judge {judge.judge_id} model not pinned (--judge-model/--second-judge-model): "
-                f"the harness default applies and is recorded as {model or UNRECORDED}"
+                f"the harness default is {UNRECORDED}"
+            )
+        elif origin and origin.startswith("codex_config:"):
+            warnings.append(
+                f"judge {judge.judge_id} model {model} was pinned from {origin} for this invocation; "
+                "use --second-judge-model to pin it across config changes"
             )
         entries.append(
             {

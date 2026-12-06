@@ -19,9 +19,11 @@ model IDs and model origins. Start a fresh run if the saved evidence lacks
 verifiable judges. Each graded judge entry in `brief_grade.py` records the
 model id, or `unrecorded`.
 
-With no flag the harness default still applies. The manifest records the model
-the harness reports (codex: its config's model) or `unrecorded`, with a warning
-per unpinned judge. `RUNBOOK-gap.md` documents the baseline pins,
+Without a second judge flag, GAP resolves the Codex config model before
+checking compatibility and passes it explicitly to each Codex judge call. The
+manifest records the config origin. Judges with unknown model IDs use the
+harness default and are recorded as `unrecorded`, with a warning.
+`RUNBOOK-gap.md` documents the baseline pins,
 `claude-opus-5-5` on claude-code and `gpt-6.1-sol` on codex.
 
 Existing calibrations and published reports are unchanged; this ticket adds
