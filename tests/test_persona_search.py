@@ -437,6 +437,23 @@ def test_failed_exa_fetch_is_not_successful_evidence(response, status, error, ba
     assert not model.payloads
 
 
+@pytest.mark.parametrize("poll_error", ["poll_timeout", None])
+def test_missing_poll_response_fails_arm_without_extraction(monkeypatch, poll_error):
+    monkeypatch.setattr(
+        search.insight, "_poll", lambda *args: (None, poll_error, False)
+    )
+    arm = "exa.research"
+    task = search.search_task("metrics", PERSONA, creator=CREATOR)
+    model = Extractor([])
+    responses = recorded(arm, "https://x.example/example-voice", "12345 followers.")
+    result, _ = _run(arm, task, model, responses[:1])
+    assert result.status == "failed"
+    assert result.error == (poll_error or "poll_response_missing")
+    assert result.cost["usd"] > 0
+    assert result.evidence == evidence.Evidence((), ())
+    assert not model.payloads
+
+
 def test_unsupported_claims_use_only_the_selected_source():
     task = search.search_task("metrics", PERSONA, creator=CREATOR)
     model = Extractor(

@@ -21,6 +21,8 @@ handles in hostname labels and Bluesky profiles. It matches citations and
 passages on public URLs after removing recognized tracking keys and fragments.
 Unknown query keys are refused because their values can carry private data or
 change which page a URL identifies. Failed enrichment requests fail the arm.
+If polling returns without a response, the arm reports failure and uses the
+accepted request's response for cost accounting.
 The cost estimate includes transport errors and server errors as potentially
 billable calls.
 

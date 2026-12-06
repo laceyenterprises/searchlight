@@ -222,7 +222,7 @@ def run_search_arm(
             (clock() - started) * 1000,
         )
     if profile.poll:
-        response, error, _ = insight._poll(
+        polled, error, _ = insight._poll(
             profile,
             response,
             transport,
@@ -231,6 +231,10 @@ def run_search_arm(
             sleep,
             clock,
         )
+        if polled is None:
+            error = error or "poll_response_missing"
+        else:
+            response = polled
     bodies = [response.body]
     billed = 1
     evidence = empty
