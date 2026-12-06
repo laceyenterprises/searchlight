@@ -1,0 +1,3 @@
+# Invented creator entries for offline tests.
+youtube:example-withdrawn
+name:Example Withdrawn Voice
