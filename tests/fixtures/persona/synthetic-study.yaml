@@ -1,0 +1,30 @@
+set_id: synthetic-study
+version: 1
+frozen_on: 2026-12-06
+personas:
+  - id: example-persona
+    description: An educator who explains synthetic tools to example teams.
+    skills: [teaching]
+    themes: [instrumentation]
+    audiences: [example teams]
+    platforms: [youtube, bluesky]
+    exclusions: [reposts]
+    target_orgs: [example-org]
+panel:
+  - id: creator-a
+    name: Example Voice A
+    public_professional: true
+    accounts:
+      youtube: {handle: '@example-voice', followers: 10000}
+      bluesky: {handle: 'example-voice.example', followers: 42, last_public_post: 2026-09-07}
+  - id: creator-b
+    name: Example Withdrawn Voice
+    public_professional: true
+    accounts:
+      youtube: {handle: '@Example-Withdrawn', followers: 8000, last_public_post: 2026-07-01}
+      bluesky: {handle: 'example-withdrawn-alt.example', followers: 20}
+target_orgs:
+  - id: example-org
+    name: Example Org
+    job_boards: {greenhouse: example-org, ashby: example-org}
+task_families: [discovery, metrics, content, communities, org_signals]

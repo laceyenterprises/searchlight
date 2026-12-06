@@ -650,6 +650,18 @@ def _claude_provider_auth(args, harnesses):
     return selected
 
 
+def _persona_set_validate(args):
+    from .persona.catalog import load_set
+
+    study = load_set(args.set)
+    print(
+        f"Set {study.set_id} is valid "
+        f"({len(study.personas)} personas, {len(study.panel)} panel creators, "
+        f"{len(study.target_orgs)} target orgs, {study.opted_out_count} opted out)"
+    )
+    return 0
+
+
 def _insight_run(args):
     from .insight.run import dry_run_view, plan_run, run
 
@@ -1430,6 +1442,13 @@ def build_parser() -> argparse.ArgumentParser:
     insight_report.add_argument("--run", required=True, help="run id or run directory")
     insight_report.add_argument("--state-root")
     insight_report.set_defaults(func=_insight_report)
+    persona = sub.add_parser("persona", help="PRB: persona research bench")
+    persona_sub = persona.add_subparsers(dest="persona_command", required=True)
+    persona_set = persona_sub.add_parser("set", help="work with frozen study sets")
+    persona_set_sub = persona_set.add_subparsers(dest="persona_set_command", required=True)
+    persona_validate = persona_set_sub.add_parser("validate", help="check a study set and its panel")
+    persona_validate.add_argument("--set", required=True, help="catalogs/persona/<set>.yaml id")
+    persona_validate.set_defaults(func=_persona_set_validate)
     bakeoff = sub.add_parser(
         "bakeoff", help="WSB web search bakeoff reports, bundles, and explain"
     )
