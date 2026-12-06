@@ -20,40 +20,56 @@ vendors:
     meter: requests
     rate_basis: published_list_price
     source: https://exa.ai/pricing
-    as_of: "2026-10-05"
+    as_of: "2026-12-06"
     usd_per_request:
+      search:lite: 0.004
       search:instant: 0.004
       search:auto: 0.007
       search:fast: 0.007
       search:deep: 0.012
       search:deep-reasoning: 0.015
       contents:page: 0.001
+      # Exa Agent fixed efforts bill one flat price per run. `ultra` is not
+      # listed: the page meters it by usage (ACU, searches, enrichment), so it
+      # has no flat rate to record.
+      agent:minimal: 0.012
+      agent:low: 0.025
+      agent:medium: 0.10
+      agent:high: 0.50
+      agent:xhigh: 1.00
     usd_per_additional_result: 0.001
   firecrawl:
     # Firecrawl meters in credits; the dollar value of a credit depends on the
     # account's plan, so this is an assumed rate, not an observed one. Standard
     # plan: $83/month billed yearly for 100,000 credits/month.
+    # Pay-as-you-go top-ups cost more per credit: the pricing page sells 2,000
+    # extra credits per $5 on the Standard plan, which is $0.0025 a credit (an
+    # arithmetic result; the page prints no per-credit figure). The reports
+    # priced credits at the plan rate below, and that rate is unchanged.
     meter: credits
     usd_per_credit: 0.00083
     rate_basis: plan_rate_assumption
     plan: standard (billed yearly)
     source: https://www.firecrawl.dev/pricing
-    as_of: "2026-09-25"
+    as_of: "2026-12-06"
   tavily:
     meter: credits
     usd_per_credit: 0.008
     rate_basis: plan_rate_assumption
     plan: pay-as-you-go
     source: https://www.tavily.com/pricing
-    as_of: "2026-09-25"
+    as_of: "2026-12-06"
   parallel-web:
     # Parallel returns no spend on the response. It publishes a per-request
     # list price per search mode and per task processor; the tier a call ran
-    # at must be supplied by the caller (`pricing_tier`), never guessed.
+    # at must be supplied by the caller (`pricing_tier`), never guessed. The
+    # rates are read from the pricing docs, which list the per-processor table
+    # (the marketing page shows only a starting price). Task prices are per
+    # 1,000 successful runs divided by 1,000.
     meter: requests
     rate_basis: published_list_price
-    source: https://parallel.ai/pricing
-    as_of: "2026-10-05"
+    source: https://docs.parallel.ai/getting-started/pricing
+    as_of: "2026-12-06"
     usd_per_additional_result: 0.001
     usd_per_request:
       extract:page: 0.001
@@ -67,39 +83,81 @@ vendors:
       task:core2x: 0.050
       task:pro: 0.100
       task:ultra: 0.300
+      task:ultra2x: 0.600
+      task:ultra4x: 1.200
+      task:ultra8x: 2.400
 
   brave:
     # Search plan: every search endpoint (web, news, images, videos, local,
     # LLM context) bills per request. Answers is a separate plan, priced per
-    # query plus tokens, and is not listed here.
+    # query plus tokens; see `brave-answers`.
     meter: requests
     rate_basis: published_list_price
     plan: search
     source: https://api-dashboard.search.brave.com/documentation/pricing
-    as_of: "2026-09-27"
+    as_of: "2026-12-06"
     usd_per_request:
       search:request: 0.005
+  brave-answers:
+    # Answers plan: $4.00 per 1,000 queries plus $5.00 per million input
+    # tokens and $5.00 per million output tokens. Only the query fee is a
+    # request rate. The token fees are recorded for reference and are not
+    # applied by the vendor-call path, so an Answers call priced from this row
+    # alone is a lower bound until its tokens are counted.
+    meter: requests
+    rate_basis: published_list_price
+    plan: answers
+    source: https://api-dashboard.search.brave.com/documentation/pricing
+    as_of: "2026-12-06"
+    usd_per_request:
+      answers:request: 0.004
+    input_usd_per_mtok: 5.00
+    output_usd_per_mtok: 5.00
   perplexity:
     # Search API bills per successful request (up to five queries is one
     # request); invalid, rate-limited and upstream-failed requests are not
-    # billed. The Agent API's web_search tool bills per invocation. Sonar
-    # model calls bill by tokens and are measured from the response instead.
+    # billed. The Agent API's web_search and fetch_url tools bill per
+    # invocation. `context:url` is the Context API's fee per fetched URL
+    # (ok or not_modified responses; failed URLs are free). Sonar model calls
+    # bill by tokens and are measured from the response instead.
     meter: requests
     rate_basis: published_list_price
     source: https://docs.perplexity.ai/docs/getting-started/pricing
-    as_of: "2026-09-27"
+    as_of: "2026-12-06"
     usd_per_request:
       search:web: 0.005
       search:fast: 0.001
       agent:web_search: 0.0025
       agent:web_search_fast: 0.001
+      agent:fetch_url: 0.0005
+      context:url: 0.001
+  xai:
+    # The Responses API's server-side web_search tool bills per call, on top
+    # of the model's token charges (see the grok-4.7 model row).
+    meter: requests
+    rate_basis: published_list_price
+    source: https://docs.grok.com/developers/pricing
+    as_of: "2026-12-06"
+    usd_per_request:
+      web_search: 0.005
+  gemini:
+    # Grounding with Google Search bills per search query the model runs, on
+    # top of token charges, after 5,000 free queries a month shared across the
+    # Gemini 3 and newer models (capped at 1,500 queries a day). This is the
+    # list rate; the free allowance is not netted out.
+    meter: requests
+    rate_basis: published_list_price
+    source: https://aistudio.google.com/docs/pricing
+    as_of: "2026-12-06"
+    usd_per_request:
+      google_search: 0.014
   claude-code-native:
     # Claude WebSearch bills $10/1,000 successful searches. WebFetch adds
     # no tool fee; both still incur model token charges.
     meter: requests
     rate_basis: published_list_price
-    source: https://docs.anthropic.com/en/docs/about-claude/pricing
-    as_of: "2026-09-27"
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    as_of: "2026-12-06"
     usd_per_request:
       search:request: 0.01
       fetch:request: 0.0
@@ -108,7 +166,9 @@ vendors:
     # Operator decision (2026-09-30): price it at the Brave Search plan's
     # per-request rate, as a proxy for its backing vendor. Opening or searching
     # within a fetched page adds no tool fee, as with Claude's WebFetch. The
-    # Claude native arm keeps Anthropic's published rate above.
+    # Claude native arm keeps Anthropic's published rate above. The as_of is the
+    # date of that decision, which a re-read of Brave's rate (unchanged on
+    # 2026-12-06) does not move.
     meter: requests
     rate_basis: operator_proxy_rate
     proxy_for: brave
