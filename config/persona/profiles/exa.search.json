@@ -1,0 +1,63 @@
+{
+  "arm": "exa",
+  "operation": "search",
+  "endpoint": "POST https://api.exa.ai/search",
+  "headers": {
+    "x-api-key": "<EXA_API_KEY>",
+    "Exa-Beta": "dynamic-highlights-2026-08-28"
+  },
+  "params": {
+    "query": "{{QUERY}}",
+    "type": "auto",
+    "numResults": 10,
+    "contents": {
+      "highlights": {
+        "dynamic": true
+      }
+    }
+  },
+  "freshness_overlay": {
+    "startPublishedDate": "{{AFTER_DATE}}T00:00:00.000Z"
+  },
+  "post_steps": [
+    {
+      "op": "fetch",
+      "endpoint": "POST https://api.exa.ai/contents",
+      "params": {
+        "urls": "{{TOP_K_URLS}}",
+        "text": {
+          "maxCharacters": 20000
+        }
+      },
+      "top_k": 3,
+      "why": "Search Best Practices: 'To get more context from a few pages, search with highlights first, then call the Contents API for those URLs.'"
+    }
+  ],
+  "top_k": 10,
+  "pace_seconds": 0.2,
+  "est_cost_usd_per_question": 0.01,
+  "cost_model": "auto search $7/1k requests (<=10 results; Exa 3.0 post: Auto 'uses more compute across the retrieval stack, including candidate generation, highlights, and ranking'; Dynamic Highlights GA 'at no additional charge') + /contents text $1/1k pages x3 = ~$0.010. Upper bound if highlights bill per page: ~$0.020. Response costDollars.total is authoritative.",
+  "unverified_fields": {
+    "est_cost_usd_per_question": {
+      "unverified": true,
+      "note": "Pricing page bills /contents per page per content type; neither it nor the /search reference says whether highlights inside /search bill separately. Read costDollars."
+    },
+    "contents.highlights.dynamic": {
+      "unverified": true,
+      "note": "Conflict: the Exa 3.0 launch post (2026-10-19) says Dynamic Highlights is generally available; the API reference read 2026-11-11 still marks it beta (x-exa-lifecycle: beta) and says requests setting dynamic without the Exa-Beta: dynamic-highlights-2026-08-28 header are rejected. We send the header. Not compatible with highlights.maxCharacters. Fallback variant EXA-S-STD = highlights: true."
+    }
+  },
+  "unverified": true,
+  "docs": [
+    {
+      "url": "https://exa.ai/docs/search/best-practices.md",
+      "read_on": "2026-11-11",
+      "supports": "type choice, natural-language query, highlights default, search-then-contents, filters, deprecated params"
+    },
+    {
+      "url": "https://docs.exa.ai/reference/search",
+      "read_on": "2026-11-11",
+      "supports": "all /search params, type enum, numResults 1-100, contents.highlights, maxAgeHours"
+    }
+  ]
+}

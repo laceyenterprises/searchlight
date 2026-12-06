@@ -1,0 +1,48 @@
+{
+  "arm": "brave",
+  "operation": "search",
+  "endpoint": "POST https://api.search.brave.com/res/v1/llm/context",
+  "headers": {
+    "X-Subscription-Token": "<BRAVE_API_KEY>",
+    "Accept": "application/json"
+  },
+  "params": {
+    "q": "{{QUERY}}",
+    "count": 20,
+    "maximum_number_of_urls": 10,
+    "maximum_number_of_tokens": 16384,
+    "country": "us",
+    "search_lang": "en"
+  },
+  "freshness_overlay": {
+    "freshness": "{{AFTER_DATE}}to{{RUN_DATE}}"
+  },
+  "post_steps": [],
+  "top_k": 10,
+  "pace_seconds": 0.1,
+  "est_cost_usd_per_question": 0.005,
+  "cost_model": "Search plan: $5 per 1,000 requests (LLM Context bills like web search). $5 monthly free credit.",
+  "unverified_fields": {
+    "est_cost_usd_per_question": {
+      "unverified": true,
+      "note": "brave.com/search/api says the Search plan includes LLM Context; the dashboard pricing page rendered empty. Price-table entry (2026-09-27) also says LLM context bills per request."
+    },
+    "post_steps": {
+      "unverified": true,
+      "note": "Brave sells no page-fetch endpoint; page text arrives only as LLM Context snippets (up to maximum_number_of_tokens_per_url, default 4096)."
+    }
+  },
+  "unverified": true,
+  "docs": [
+    {
+      "url": "https://api-dashboard.search.brave.com/documentation/services/llm-context",
+      "read_on": "2026-11-11",
+      "supports": "params and ranges; 16384 tokens for complex research; keep other defaults"
+    },
+    {
+      "url": "https://api-dashboard.search.brave.com/documentation/services/web-search",
+      "read_on": "2026-11-11",
+      "supports": "web search params; recommends LLM Context for agents"
+    }
+  ]
+}
