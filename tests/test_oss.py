@@ -142,7 +142,7 @@ def test_catalog_costs_and_unknown():
     table = load_price_table()
     result = model_cost('litellm/glm-5.2', usage, table)
     assert result['amount_usd'] == pytest.approx(6.06)
-    assert result['price_as_of'] == '2026-10-06'
+    assert result['price_as_of'] == '2026-12-06'
     assert result['assumed_rate']['rate_basis'] == 'list'
     assert model_cost('litellm/local/qwen3-coder-next-80b-a3b-6bit', usage, table)['amount_usd'] == 0
     assert model_cost('litellm/unknown', usage, table)['reason'].endswith('no_published_rate')
@@ -338,3 +338,21 @@ def test_full_doctor_oss_output(tmp_path, monkeypatch):
     output = doctor(env)
     assert 'oss models   enabled (SEW_OSS_ENABLED)' in output and f'{len(oss.load_catalog())}/{len(oss.load_catalog())} listed' in output
     assert 'fake-proxy' not in output
+
+
+def test_deepseek_cached_input_rate_and_unread_rows_keep_their_date():
+    catalog = oss.load_catalog()
+    assert catalog['together/deepseek-v4.1-flash']['cached_input_usd_per_mtok'] == 0.006
+    assert {n: r['as_of'] for n, r in catalog.items() if r['as_of'] != '2026-12-06'} == {
+        'kimi-k3': '2026-10-06',
+        'local/qwen3-coder-next-80b-a3b-6bit': '2026-10-06',
+    }
+    assert {
+        "glm-5.2",
+        "kimi-k3",
+        "fireworks/kimi-k3",
+        "together/deepseek-v4.1-flash",
+        "baseten/glm-5.3-flash",
+        "fireworks/qwen3.8-max",
+        "local/qwen3-coder-next-80b-a3b-6bit",
+    } <= catalog.keys()

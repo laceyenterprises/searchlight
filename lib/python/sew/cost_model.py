@@ -35,6 +35,7 @@ from typing import Any, Iterable, Mapping
 import yaml
 
 from .catalog import module_root
+from .schema import CACHE_WRITE_TTL_FIELDS
 
 PRICE_TABLE_RELATIVE_PATH = Path("config") / "price-table.yaml"
 BASES = ("measured", "inferred", "estimated", "unknown")
@@ -108,22 +109,23 @@ def parse_price_table(document: Any) -> PriceTable:
         _require_rate(entry, "output_usd_per_mtok", where)
         if entry.get("cached_input_usd_per_mtok") is not None:
             _require_rate(entry, "cached_input_usd_per_mtok", where)
-        for bucket in (
-            "cache_write_5m_usd_per_mtok",
-            "cache_write_1h_usd_per_mtok",
-            "cache_write_usd_per_mtok",
-        ):
+        ttl_rates = [f"{field}_usd_per_mtok" for field in CACHE_WRITE_TTL_FIELDS]
+        for bucket in (*ttl_rates, "cache_write_usd_per_mtok"):
             if entry.get(bucket) is not None:
                 _require_rate(entry, bucket, where)
-        if entry.get("cache_write_usd_per_mtok") is not None and (
-            entry.get("cache_write_5m_usd_per_mtok") is not None
-            or entry.get("cache_write_1h_usd_per_mtok") is not None
+        if entry.get("cache_write_usd_per_mtok") is not None and any(
+            entry.get(rate) is not None for rate in ttl_rates
         ):
-            # One vendor publishes one write rate, another TTL-specific ones.
-            # Both on one model would price TTL-less writes silently as exact.
             raise PriceTableError(
                 f"{where} declares both cache_write_usd_per_mtok and TTL-specific write rates"
             )
+        has_30m_rate = entry.get("cache_write_30m_usd_per_mtok") is not None
+        has_12h_rate = entry.get("cache_write_12h_usd_per_mtok") is not None
+        if has_30m_rate != has_12h_rate or (
+            has_30m_rate
+            and any(entry.get(f"cache_write_{ttl}_usd_per_mtok") is not None for ttl in ("5m", "1h"))
+        ):
+            raise PriceTableError(f"{where} must declare 30m and 12h write rates together as a pair")
         short_limit = entry.get("max_short_context_input_tokens")
         if short_limit is not None and (type(short_limit) is not int or short_limit <= 0):
             raise PriceTableError(
@@ -284,16 +286,21 @@ def vendor_call_cost(call: Mapping[str, Any], table: PriceTable) -> dict[str, An
     extra_rate = entry.get("usd_per_additional_result")
     if additional and extra_rate is None:
         return _unknown("vendor", provider_id, "no_additional_result_rate")
+    request_fee_only = provider_id == "brave-answers" and requests > 0
     component = _component(
         "vendor",
         provider_id,
         amount=rate * requests + additional * float(extra_rate or 0),
         basis="estimated"
-        if units.get("requests_source") == "estimated_from_request"
+        if request_fee_only or units.get("requests_source") == "estimated_from_request"
         else "inferred",
         price_source=entry["source"],
         price_as_of=entry["as_of"],
-        quantity={"requests": requests, "pricing_tier": tier, "additional_results": additional},
+        quantity={
+            "requests": requests,
+            "pricing_tier": tier,
+            "additional_results": additional,
+        },
         assumed_rate={
             "usd_per_request": rate,
             **({"usd_per_additional_result": extra_rate} if additional else {}),
@@ -307,6 +314,8 @@ def vendor_call_cost(call: Mapping[str, Any], table: PriceTable) -> dict[str, An
     )
     if entry.get("rate_basis") == "operator_proxy_rate":
         component["pricing_note"] = f"proxy_rate:{provider_id}->{entry['proxy_for']}"
+    if request_fee_only:
+        component["pricing_note"] = "brave_answers_request_fee_lower_bound"
     return component
 
 
@@ -351,52 +360,46 @@ def model_cost(
         return _unknown("model", subject, "no_published_cached_input_rate")
     input_rate = float(entry["input_usd_per_mtok"])
     output_rate = float(entry["output_usd_per_mtok"])
-    # OpenAI publishes one cache-write rate; Anthropic has TTL-specific rates.
     single_write_rate = entry.get("cache_write_usd_per_mtok")
-    write_5m_rate = entry.get("cache_write_5m_usd_per_mtok", single_write_rate)
-    write_1h_rate = entry.get("cache_write_1h_usd_per_mtok", single_write_rate)
-    declared_write_rates = write_5m_rate is not None and write_1h_rate is not None
+    write_fields = (
+        ("cache_write_30m", "cache_write_12h")
+        if entry.get("cache_write_30m_usd_per_mtok") is not None
+        else ("cache_write_5m", "cache_write_1h")
+    )
+    write_rates = {
+        field: entry.get(f"{field}_usd_per_mtok", single_write_rate) for field in write_fields
+    }
+    declared_write_rates = all(rate is not None for rate in write_rates.values())
     writes = usage.get("cache_write")
-    write_5m = usage.get("cache_write_5m", 0)
-    write_1h = usage.get("cache_write_1h", 0)
+    ttl_counts = {field: usage.get(field, 0) for field in CACHE_WRITE_TTL_FIELDS}
+    if any(type(count) is not int or count < 0 for count in ttl_counts.values()):
+        return _unknown("model", subject, "invalid_cache_write_usage")
+    known_writes = sum(ttl_counts.values())
     pricing_note = None
     if writes is None:
-        if write_5m or write_1h:
+        if known_writes:
             return _unknown("model", subject, "invalid_cache_write_usage")
         # Older bundles merged writes into input. Preserve their lower-bound
         # number, but do not call it a published-rate calculation.
         writes = 0
-        if subject.startswith("claude-") or write_5m_rate is not None or write_1h_rate is not None:
+        if subject.startswith("claude-") or any(rate is not None for rate in write_rates.values()):
             pricing_note = "cache_writes_priced_at_base_input"
-    elif (
-        not isinstance(writes, int)
-        or isinstance(writes, bool)
-        or writes < 0
-        or writes > input_tokens
-        or not isinstance(write_5m, int)
-        or isinstance(write_5m, bool)
-        or not isinstance(write_1h, int)
-        or isinstance(write_1h, bool)
-        or write_5m < 0
-        or write_1h < 0
-        or write_5m + write_1h > writes
-    ):
+    elif type(writes) is not int or not known_writes <= writes <= input_tokens:
         return _unknown("model", subject, "invalid_cache_write_usage")
     if writes and not declared_write_rates:
         # Other Claude rows have no write-rate receipt yet. Retain their
         # former base-rate lower bound with an honest estimated label.
         pricing_note = "cache_write_rate_missing_priced_at_base_input"
-        write_5m_rate = input_rate
-        write_1h_rate = input_rate
-    unspecified_writes = writes - write_5m - write_1h
+        write_rates = dict.fromkeys(write_fields, input_rate)
+    fallback_field = min(write_fields, key=lambda field: float(write_rates[field] or 0))
+    unspecified_writes = writes - sum(ttl_counts[field] for field in write_fields)
     if unspecified_writes and pricing_note is None and single_write_rate is None:
-        # Five-minute writes are the cheaper declared rate. The missing TTL
-        # breakdown makes this a visible lower-bound estimate.
-        pricing_note = "cache_write_ttl_unknown_priced_at_5m_rate"
+        ttl = fallback_field.removeprefix("cache_write_")
+        pricing_note = f"cache_write_ttl_unknown_priced_at_{ttl}_rate"
     amount = (
         (input_tokens - writes) * input_rate
-        + (write_5m + unspecified_writes) * float(write_5m_rate or 0.0)
-        + write_1h * float(write_1h_rate or 0.0)
+        + sum(ttl_counts[field] * float(rate or 0.0) for field, rate in write_rates.items())
+        + unspecified_writes * float(write_rates[fallback_field] or 0.0)
         + cached_tokens * float(cached_rate or 0.0)
         + output_tokens * output_rate
     ) / TOKENS_PER_MTOK
@@ -412,6 +415,7 @@ def model_cost(
             "cache_write": usage.get("cache_write"),
             "cache_write_5m": usage.get("cache_write_5m"),
             "cache_write_1h": usage.get("cache_write_1h"),
+            **{field: usage[field] for field in ("cache_write_30m", "cache_write_12h") if field in usage},
             "cached_input": cached_tokens,
             "output": output_tokens,
             "token_accounting_source": usage.get("accounting_source"),
@@ -419,15 +423,10 @@ def model_cost(
         },
         assumed_rate={
             "input_usd_per_mtok": input_rate,
-            # A single-write-rate model (OpenAI) is labelled with that one rate,
-            # never with Anthropic-style TTL keys it does not publish.
             **(
                 {"cache_write_usd_per_mtok": single_write_rate}
                 if single_write_rate is not None
-                else {
-                    "cache_write_5m_usd_per_mtok": write_5m_rate,
-                    "cache_write_1h_usd_per_mtok": write_1h_rate,
-                }
+                else {f"{field}_usd_per_mtok": rate for field, rate in write_rates.items()}
             ),
             # Only claim a write-rate source when writes were actually priced.
             "cache_write_rate_source": (
