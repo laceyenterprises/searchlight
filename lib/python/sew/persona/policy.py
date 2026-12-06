@@ -87,6 +87,9 @@ class OptOuts:
         key = normalize_handle(handle, "account handle")
         return key in self.handles or (platform, key) in self.accounts
 
+    def matches_name(self, name: object) -> bool:
+        return isinstance(name, str) and _name_key(name) in self.names
+
     def exclude(
         self, creators: Iterable[Creator]
     ) -> tuple[tuple[Creator, ...], OptOuts]:
@@ -101,7 +104,7 @@ class OptOuts:
             kept = []
             aliases = set(policy.accounts)
             for creator in remaining:
-                if _name_key(creator.name) in policy.names or any(
+                if policy.matches_name(creator.name) or any(
                     policy.matches_handle(platform, handle)
                     for platform, handle in creator.handles
                 ):

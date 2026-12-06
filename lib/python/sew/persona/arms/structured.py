@@ -1,0 +1,611 @@
+"""Offline-testable executors for the structured persona arms."""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+import time
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field, replace
+from datetime import date
+from uuid import uuid4
+
+from ...async_poll import _ASYNC_RUN_HANDLE_RE
+from ...domain_surfaces import resolve_domain_surface
+from ...insight.catalog import CREDIT_USD, KEY_SLOTS
+from ...insight.run import Ledger, _send
+from ...meter_pricing import measured_spend
+from ...providers import CredentialResolver, ExaProvider, HttpTransport, ProviderRequest
+from ..catalog import TASK_FAMILIES, TargetOrg
+from ..policy import OptOuts, PersonaError, PublicAccount, normalize_handle
+from .records import (
+    ArmResult,
+    Cost,
+    Evidence,
+    account_url,
+    count,
+    handle,
+    obj,
+    opted_out,
+    post_link,
+    profile,
+    rows,
+    web_parts,
+)
+
+EXA_PEOPLE = "exa.people"
+FIRECRAWL_STRUCTURED = "firecrawl.structured"
+PARALLEL_TASK = "parallel.task"
+STRUCTURED_ARMS = frozenset({EXA_PEOPLE, FIRECRAWL_STRUCTURED, PARALLEL_TASK})
+
+_EXA_MAX_USD = 0.027  # Auto, ten page summaries, with room for an extra content view.
+_PARALLEL_USD = (
+    0.025  # Core Task, fixed published tariff. Status and result GETs are free.
+)
+_FIRECRAWL_URL = "https://api.firecrawl.dev/v2/scrape"
+_PARALLEL_URL = "https://api.parallel.ai/v1/tasks/runs"
+_PUBLIC_ONLY = "Use only public professional evidence. Omit unknown fields, contact information and personal details."
+_PROFILE_FIELDS = {
+    "source_url": "string",
+    "handle": "string",
+    "name": "string",  # Used transiently to apply name opt-outs.
+    "followers": "integer",
+    "as_of": "string",
+    "public_professional": "boolean",
+}
+_POST_FIELDS = {
+    "source_url": "string",
+    "author_handle": "string",
+    "author_url": "string",
+    "published_on": "string",
+    "is_repost": "boolean",
+    "is_quote": "boolean",
+    "reactions": "integer",
+    "comments": "integer",
+    "views": "integer",
+    "format": "string",
+}
+
+
+class ArmError(PersonaError):
+    """A structured call or its declared configuration could not be used."""
+
+
+@dataclass(frozen=True)
+class ArmCell:
+    task: str
+    subject: str
+    observed_on: date
+    objective: str = ""
+    account: PublicAccount | None = None
+    organization: TargetOrg | None = None
+    optouts: OptOuts = field(default_factory=OptOuts)
+
+
+@dataclass(frozen=True)
+class AlexandriaTool:
+    """One approved Find Tools contract projected onto public persona fields.
+
+    `fields` maps persona field names to dotted paths in a provider row. A blank
+    `rows_path` means the tool payload itself contains the row or row array.
+    Map `repost_of` alone only when the provider omits that marker on originals.
+    `max_credits` bounds the selected inputs, including any per-record charges.
+    """
+
+    provider: str
+    capability: str
+    identity_option: str
+    fields: Mapping[str, str]
+    max_credits: int
+    rows_path: str = ""
+    limit_option: str | None = None
+    limit: int = 50
+
+    def call(self, platform: str, account_handle: str) -> dict:
+        if (
+            not self.provider
+            or not self.capability
+            or type(self.max_credits) is not int
+            or self.max_credits <= 0
+        ):
+            raise ArmError(
+                "Alexandria requires a catalogued tool with a positive credit bound"
+            )
+        if self.identity_option in {"url", "profile_url", "linkedin_url", "profileUrl"}:
+            identity = account_url(platform, account_handle)
+        elif self.identity_option in {
+            "handle",
+            "username",
+            "screen_name",
+            "screenName",
+            "slug",
+            "vanityName",
+        }:
+            identity = account_handle
+        else:
+            raise ArmError("unsupported Alexandria account option")
+        options = {self.identity_option: identity}
+        if self.limit_option is not None:
+            if (
+                self.limit_option not in {"limit", "count", "max_results", "maxResults"}
+                or not 1 <= self.limit <= 50
+            ):
+                raise ArmError("unsupported Alexandria row limit")
+            options[self.limit_option] = self.limit
+        return {
+            "provider": self.provider,
+            "capability": self.capability,
+            "options": options,
+        }
+
+    def project(self, payload: object, kind: str, platform: str) -> list[Mapping]:
+        items = _at(payload, self.rows_path) if self.rows_path else payload
+        if isinstance(items, Mapping):
+            items = [items]
+        allowed = (
+            _PROFILE_FIELDS
+            if kind == "profiles"
+            else {**_POST_FIELDS, "repost_of": "string"}
+        )
+        projected = []
+        for item in rows(items):
+            row = {
+                key: _at(item, path)
+                for key, path in self.fields.items()
+                if key in allowed
+            }
+            if "repost_of" in row and "is_repost" not in row:
+                row["is_repost"] = bool(row["repost_of"])
+            if (
+                kind == "profiles"
+                and not row.get("source_url")
+                and (account_handle := handle(row.get("handle")))
+            ):
+                row["source_url"] = account_url(platform, account_handle)
+            projected.append(row)
+        return projected
+
+
+def _at(value: object, path: str) -> object:
+    for part in path.split("."):
+        value = obj(value).get(part)
+    return value
+
+
+def _schema(groups: Mapping[str, Mapping[str, str]]) -> dict:
+    return {
+        "type": "object",
+        "properties": {
+            name: {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        field: {"type": kind} for field, kind in fields.items()
+                    },
+                    "required": ["source_url"],
+                    "additionalProperties": False,
+                },
+            }
+            for name, fields in groups.items()
+        },
+        "required": list(groups),
+        "additionalProperties": False,
+    }
+
+
+def _groups(task: str) -> dict[str, Mapping[str, str]]:
+    if task == "discovery":
+        return {"profiles": _PROFILE_FIELDS}
+    if task == "metrics":
+        return {"profiles": _PROFILE_FIELDS, "posts": _POST_FIELDS}
+    if task == "content":
+        return {"posts": _POST_FIELDS}
+    if task == "org_signals":
+        return {
+            "openings": {
+                "source_url": "string",
+                "annual_pay_min_usd": "integer",
+                "annual_pay_max_usd": "integer",
+                "experience_years_min": "integer",
+            }
+        }
+    return {"communities": {"source_url": "string", "members": "integer"}}
+
+
+def _brief(cell: ArmCell) -> str:
+    subject = cell.objective
+    if cell.account:
+        subject = f"The exact account is {account_url(cell.account.platform, cell.account.handle)}."
+    if cell.organization:
+        boards = ", ".join(
+            f"{board.provider} / {board.id}" for board in cell.organization.job_boards
+        )
+        subject = f"Find matching openings at {cell.organization.name} on these job boards: {boards}. {subject}"
+    return (
+        f"Task: {cell.task}. Observation date: {cell.observed_on.isoformat()}. {_PUBLIC_ONLY} "
+        "Cite each profile, original post, community or open job at its own URL. "
+        "Report the exact profile and author handles. For a feed, return up to 50 recent posts with their "
+        "dates, public engagement counts and media format. Set is_repost to false only for an original post. "
+        f"{subject}"
+    )
+
+
+def _job_url(value: object, organization: TargetOrg) -> str | None:
+    host, path = web_parts(value)
+    for board in organization.job_boards:
+        slug = re.escape(board.id)
+        if board.provider == "greenhouse" and host in {
+            "job-boards.greenhouse.io",
+            "boards.greenhouse.io",
+        }:
+            pattern = rf"/{slug}/jobs/[0-9]+"
+        elif board.provider == "ashby" and host == "jobs.ashbyhq.com":
+            pattern = rf"/{slug}/[0-9a-f-]{{36}}"
+        elif board.provider == "lever" and host in {
+            "jobs.lever.co",
+            "jobs.eu.lever.co",
+        }:
+            pattern = rf"/{slug}/[0-9a-f-]{{36}}"
+        else:
+            continue
+        if re.fullmatch(pattern, path, re.IGNORECASE):
+            return f"https://{host}{path}"
+    return None
+
+
+def _cited(
+    output: Mapping, group: str, canonical: Callable[[object], str | None]
+) -> list[Mapping]:
+    citations: dict[int, set[str]] = {}
+    for basis in rows(output.get("basis")):
+        match = re.fullmatch(rf"{group}\.([0-9]{{1,6}})", str(basis.get("field")))
+        if match:
+            urls = citations.setdefault(int(match[1]), set())
+            urls.update(
+                url
+                for cite in rows(basis.get("citations"))
+                if (url := canonical(cite.get("url")))
+            )
+    # Preserve original array indices even when a malformed row is dropped.
+    items = obj(output.get("content")).get(group)
+    return (
+        [
+            item
+            for i, item in enumerate(items)
+            if isinstance(item, Mapping)
+            and canonical(item.get("source_url")) in citations.get(i, ())
+        ]
+        if isinstance(items, list)
+        else []
+    )
+
+
+def _canonical_social(value: object) -> str | None:
+    found = profile(value) or post_link(value)
+    return found[2] if found else None
+
+
+def _community_url(value: object) -> str | None:
+    host, path = web_parts(value)
+    if host == "reddit.com" and re.fullmatch(r"/r/[A-Za-z0-9_]+", path):
+        return f"https://www.reddit.com{path.lower()}"
+    return None
+
+
+class StructuredArms:
+    """Execute a cell with injected transport, credentials and spend accounting.
+
+    The caller supplies the reviewed Alexandria contracts keyed by (platform,
+    "profiles" or "posts"). The run layer owns approval and persistence of cells.
+    """
+
+    def __init__(
+        self,
+        *,
+        transport: HttpTransport,
+        resolver: CredentialResolver,
+        ledger: Ledger,
+        firecrawl_tools: Mapping[tuple[str, str], AlexandriaTool] | None = None,
+        sleep: Callable[[float], None] = time.sleep,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
+        self.transport = transport
+        self.resolver = resolver
+        self.ledger = ledger
+        self.firecrawl_tools = dict(firecrawl_tools or {})
+        self.sleep, self.clock = sleep, clock
+
+    def execute(self, arm: str, cell: ArmCell) -> ArmResult:
+        if arm not in STRUCTURED_ARMS or cell.task not in TASK_FAMILIES:
+            raise ArmError("unknown structured persona arm or task")
+        if cell.task in {"metrics", "content"}:
+            if not cell.account:
+                raise ArmError("a metrics or content cell requires a public account")
+            platform = cell.account.platform.strip().lower()
+            platform = "x" if platform == "twitter" else platform
+            account_handle = normalize_handle(cell.account.handle, "cell account")
+            if opted_out(cell.optouts, platform, account_handle):
+                return ArmResult()
+            if not account_url(platform, account_handle):
+                raise ArmError("unsupported public account")
+            cell = replace(
+                cell,
+                account=replace(cell.account, platform=platform, handle=account_handle),
+            )
+        evidence = Evidence(
+            cell.task, cell.subject, cell.observed_on, arm, cell.optouts, cell.account
+        )
+        if arm == EXA_PEOPLE and cell.task in {"discovery", "metrics", "content"}:
+            return self._exa(cell, evidence)
+        if arm == FIRECRAWL_STRUCTURED and cell.task in {"metrics", "content"}:
+            return self._firecrawl(cell, evidence)
+        if arm == PARALLEL_TASK:
+            return self._parallel(cell, evidence)
+        raise ArmError("structured persona arm does not support this task")
+
+    def _request(
+        self,
+        method: str,
+        url: str,
+        headers: Mapping,
+        body: Mapping | None = None,
+        *,
+        timeout: float = 30,
+    ) -> Mapping:
+        response, error = _send(
+            self.transport,
+            method,
+            url,
+            headers,
+            body,
+            timeout=timeout,
+            sleep=self.sleep,
+            retries=0,
+        )
+        if response is None:
+            raise ArmError(f"structured provider {error}")
+        if not 200 <= response.status_code < 300:
+            raise ArmError(f"structured provider HTTP {response.status_code}")
+        if not isinstance(response.body, Mapping):
+            raise ArmError("structured provider returned invalid JSON")
+        return response.body
+
+    def _reserve(self, arm: str, bound: float) -> None:
+        if not self.ledger.reserve(arm, bound):
+            raise ArmError("structured call exceeds the spend budget")
+
+    def _settle(
+        self, arm: str, bound: float, body: Mapping, *, firecrawl: Mapping | None = None
+    ) -> Cost:
+        spend = measured_spend(
+            [body], server="firecrawl" if firecrawl else None, arguments=firecrawl
+        )
+        # A response can supply both USD and credit units. Keep both when available.
+        credits = obj(spend.get("provider_units")).get(
+            "credits_used", obj(body.get("usage")).get("credits")
+        )
+        usd = obj(spend.get("provider_cost")).get("total")
+        if (
+            type(credits) not in (int, float)
+            or not math.isfinite(credits)
+            or credits < 0
+        ):
+            credits = None
+        basis = "measured"
+        if usd is None and firecrawl:
+            if credits is None:
+                raise ArmError("Alexandria credit receipt missing")
+            usd = credits * CREDIT_USD["firecrawl"]
+        if usd is None or not math.isfinite(usd):
+            usd = bound
+            basis = "tariff" if arm == PARALLEL_TASK else "estimate"
+        self.ledger.settle(arm, bound, usd, credits=credits)
+        return Cost(usd, credits, basis)
+
+    @staticmethod
+    def _without_secret(result: ArmResult, key: str) -> ArmResult:
+        result.records[:] = [
+            record
+            for record in result.records
+            if key not in record.source_url
+            and (not isinstance(record.value, str) or key not in record.value)
+        ]
+        return result
+
+    def _exa(self, cell: ArmCell, evidence: Evidence) -> ArmResult:
+        adapter = ExaProvider()
+        surface = resolve_domain_surface(
+            "exa",
+            "entity_resolution",
+            adapter.capabilities,
+            context={"exa_category": "people"},
+        )
+        if surface.generic_surface:
+            raise ArmError("Exa people category is unavailable")
+        groups = _groups(cell.task)
+        schema = _schema(groups)
+        if "profiles" in groups:
+            # The search result itself is the profile citation.
+            schema["properties"]["profiles"]["items"]["required"] = []
+        request = ProviderRequest(
+            "search",
+            "persona",
+            query=_brief(cell),
+            options=surface.apply(
+                {
+                    "num_results": 10,
+                    "contents": {
+                        "summary": {
+                            "query": _PUBLIC_ONLY
+                            + " Extract fields supported by this result. Mark reposts and quotes explicitly.",
+                            "schema": schema,
+                        }
+                    },
+                }
+            ),
+        )
+        key, _ = self.resolver.resolve(KEY_SLOTS["EXA_API_KEY"])
+        self._reserve(EXA_PEOPLE, _EXA_MAX_USD)
+        response = self._request(
+            "POST",
+            adapter._base_url + surface.endpoint,
+            adapter._headers(key),
+            adapter._request_body(request),
+        )
+        result = ArmResult(cost=self._settle(EXA_PEOPLE, _EXA_MAX_USD, response))
+        posts = []
+        for item in rows(response.get("results")):
+            summary = item.get("summary")
+            if isinstance(summary, str):
+                try:
+                    summary = json.loads(summary)
+                except (ValueError, RecursionError):
+                    continue
+            if "profiles" in groups:
+                for row in rows(obj(summary).get("profiles")):
+                    result.extend(
+                        evidence.profiles([{**row, "source_url": item.get("url")}])
+                    )
+            if "posts" in groups:
+                posts.extend(rows(obj(summary).get("posts")))
+        result.extend(evidence.posts(posts))
+        return self._without_secret(result, key)
+
+    def _firecrawl(self, cell: ArmCell, evidence: Evidence) -> ArmResult:
+        assert cell.account is not None
+        platform, account_handle = cell.account.platform, cell.account.handle
+        if platform not in {"linkedin", "x"}:
+            raise ArmError("Alexandria supports LinkedIn and X accounts")
+        kinds = tuple(_groups(cell.task))
+        tools = [self.firecrawl_tools.get((platform, kind)) for kind in kinds]
+        if any(tool is None for tool in tools):
+            raise ArmError("missing approved Alexandria profile or posts contract")
+        selected = [
+            (kind, tool, tool.call(platform, account_handle))
+            for kind, tool in zip(kinds, tools)
+            if tool is not None
+        ]
+        options = {"alexandria": [call for _, _, call in selected]}
+        bound = (
+            sum(tool.max_credits for _, tool, _ in selected) * CREDIT_USD["firecrawl"]
+        )
+        key, _ = self.resolver.resolve(KEY_SLOTS["FIRECRAWL_API_KEY"])
+        self._reserve(FIRECRAWL_STRUCTURED, bound)
+        response = self._request(
+            "POST",
+            _FIRECRAWL_URL,
+            {"Authorization": f"Bearer {key}", "x-request-id": str(uuid4())},
+            options,
+        )
+        cost = self._settle(FIRECRAWL_STRUCTURED, bound, response, firecrawl=options)
+        replies = obj(response.get("data")).get("alexandria")
+        if (
+            response.get("success") is not True
+            or not isinstance(replies, list)
+            or len(replies) != len(selected)
+        ):
+            raise ArmError("invalid Alexandria results envelope")
+        result = ArmResult(cost=cost)
+        for (kind, tool, call), reply in zip(selected, replies):
+            reply = obj(reply)
+            if reply.get("error") or any(
+                reply.get(key) != call[key] for key in ("provider", "capability")
+            ):
+                raise ArmError(
+                    "Alexandria tool failed or returned an unexpected identity"
+                )
+            candidates = tool.project(reply.get("data"), kind, platform)
+            result.extend(
+                evidence.profiles(candidates)
+                if kind == "profiles"
+                else evidence.posts(candidates)
+            )
+        return self._without_secret(result, key)
+
+    def _parallel(self, cell: ArmCell, evidence: Evidence) -> ArmResult:
+        if cell.task == "org_signals" and cell.organization is None:
+            raise ArmError("an org signals cell requires a target organization")
+        key, _ = self.resolver.resolve(KEY_SLOTS["PARALLEL_API_KEY"])
+        headers = {"x-api-key": key}
+        params = {
+            "input": _brief(cell),
+            "processor": "core",
+            "task_spec": {
+                "output_schema": {
+                    "type": "json",
+                    "json_schema": _schema(_groups(cell.task)),
+                }
+            },
+        }
+        self._reserve(PARALLEL_TASK, _PARALLEL_USD)
+        state = self._request("POST", _PARALLEL_URL, headers, params)
+        run_id = state.get("run_id")
+        if not isinstance(run_id, str) or not _ASYNC_RUN_HANDLE_RE.fullmatch(run_id):
+            raise ArmError("invalid Parallel task run ID")
+        url = f"{_PARALLEL_URL}/{run_id}"
+        deadline = self.clock() + 300
+        while state.get("status") in ("queued", "running", "cancelling"):
+            remaining = deadline - self.clock()
+            if remaining <= 0:
+                raise ArmError("Parallel task timed out")
+            self.sleep(min(5, remaining))
+            remaining = deadline - self.clock()
+            if remaining <= 0:
+                raise ArmError("Parallel task timed out")
+            state = self._request("GET", url, headers, timeout=min(30, remaining))
+        if state.get("status") != "completed":
+            raise ArmError("Parallel task did not complete")
+        reply = self._request("GET", f"{url}/result", headers)
+        cost = self._settle(PARALLEL_TASK, _PARALLEL_USD, reply)
+        output = obj(reply.get("output"))
+        if output.get("type") != "json" or not isinstance(
+            output.get("content"), Mapping
+        ):
+            raise ArmError("Parallel task returned no structured output")
+        result = ArmResult(cost=cost)
+        groups = _groups(cell.task)
+        if "profiles" in groups:
+            result.extend(
+                evidence.profiles(_cited(output, "profiles", _canonical_social))
+            )
+        if "posts" in groups:
+            result.extend(evidence.posts(_cited(output, "posts", _canonical_social)))
+        if cell.task == "org_signals":
+            assert cell.organization is not None
+            organization = cell.organization
+
+            def opening_url(value: object) -> str | None:
+                return _job_url(value, organization)
+
+            result.extend(self._signals(evidence, output, "openings", opening_url))
+        if cell.task == "communities":
+            result.extend(
+                self._signals(evidence, output, "communities", _community_url)
+            )
+        return self._without_secret(result, key)
+
+    def _signals(
+        self,
+        evidence: Evidence,
+        output: Mapping,
+        group: str,
+        canonical: Callable[[object], str | None],
+    ) -> ArmResult:
+        result = ArmResult()
+        for row in _cited(output, group, canonical):
+            url = canonical(row.get("source_url"))
+            assert url is not None
+            as_of = evidence.observed_on.isoformat()
+            result.records.append(
+                evidence.record(
+                    "opening" if group == "openings" else "community", True, as_of, url
+                )
+            )
+            names = set(_groups(evidence.task)[group]) - {"source_url"}
+            for name in sorted(names):
+                value = count(row.get(name), name, result)
+                if value is not None:
+                    result.records.append(evidence.record(name, value, as_of, url))
+        return result

@@ -104,6 +104,7 @@ class Ledger:
         self._lock = threading.Lock()
         data = read_json(path) if path.is_file() else {}
         self.spent: dict[str, float] = {k: float(v) for k, v in data.get("spent", {}).items()}
+        self.credits: dict[str, float] = {k: float(v) for k, v in data.get("credits", {}).items()}
         self.reserved: dict[str, float] = {}
 
     def total(self) -> float:
@@ -119,12 +120,16 @@ class Ledger:
             self.reserved[arm] = self.reserved.get(arm, 0.0) + usd
             return True
 
-    def settle(self, arm: str, reserved: float, usd: float) -> None:
+    def settle(self, arm: str, reserved: float, usd: float, *, credits: float | None = None) -> None:
         with self._lock:
             self.reserved[arm] = max(0.0, self.reserved.get(arm, 0.0) - reserved)
             self.spent[arm] = self.spent.get(arm, 0.0) + usd
-            write_json(self.path, {"spent": self.spent, "max_usd": self.max_usd,
-                                   "arm_caps": self.arm_caps})
+            if credits is not None:
+                self.credits[arm] = self.credits.get(arm, 0.0) + credits
+            data = {"spent": self.spent, "max_usd": self.max_usd, "arm_caps": self.arm_caps}
+            if self.credits:
+                data["credits"] = self.credits
+            write_json(self.path, data)
 
 
 # --------------------------------------------------------------------------
