@@ -303,6 +303,113 @@ def test_exa_checks_extracted_profile_against_result_url(tmp_path):
 
 
 @pytest.mark.parametrize(
+    "url,source,accepted,mismatch",
+    [
+        ("https://x.com/example_voice/status/101", "example_voice", True, False),
+        ("https://x.com/example_voice/status/101", "another_voice", False, True),
+        ("https://x.com/another_voice/status/101", "example_voice", False, True),
+        ("https://x.com/i/status/101", "example_voice", False, False),
+        ("https://x.com/example_voice/status/101", None, False, False),
+    ],
+)
+def test_exa_checks_feed_profile_against_permalink_author(
+    tmp_path, url, source, accepted, mismatch
+):
+    transport = PersonaTransport()
+    row = {"followers": 5200}
+    if source is not None:
+        row["source_url"] = f"https://x.com/{source}"
+    transport.fixtures["exa"]["results"] = [
+        {"url": url, "summary": {"profiles": [row]}}
+    ]
+    result = _executor(tmp_path, transport).execute(
+        EXA_PEOPLE,
+        ArmCell(
+            "metrics",
+            "Example Voice",
+            OBSERVED,
+            account=PublicAccount("x", "example_voice"),
+        ),
+    )
+    expected = [("followers", 5200, "https://x.com/example_voice")] if accepted else []
+    assert [
+        (row.field, row.value, row.source_url) for row in result.records
+    ] == expected
+    assert result.traps == (
+        [TrapHit("identity_mismatch", "followers")] if mismatch else []
+    )
+
+
+@pytest.mark.parametrize(
+    "task,subject",
+    [("discovery", "Example Voice"), ("communities", "Agent evaluation groups")],
+)
+def test_parallel_default_brief_includes_cell_subject(tmp_path, task, subject):
+    transport = PersonaTransport()
+    _executor(tmp_path, transport).execute(
+        PARALLEL_TASK, ArmCell(task, subject, OBSERVED)
+    )
+    assert f"Subject: {subject}." in transport.calls[0][3]["input"]
+
+
+@pytest.mark.parametrize("arm", [EXA_PEOPLE, PARALLEL_TASK])
+@pytest.mark.parametrize("missing", [True, False], ids=["omitted", "null"])
+def test_extracted_feed_requires_explicit_non_quote(tmp_path, arm, missing):
+    transport = PersonaTransport()
+    if arm == EXA_PEOPLE:
+        item = transport.fixtures["exa"]["results"][1]
+        summary = json.loads(item["summary"])
+        item["summary"] = summary
+        posts = summary["posts"]
+    else:
+        posts = transport.fixtures["parallel"]["output"]["content"]["posts"]
+    original_url = posts[0]["source_url"]
+    for row in posts:
+        if row["source_url"].split("?", 1)[0] == original_url:
+            if missing:
+                del row["is_quote"]
+            else:
+                row["is_quote"] = None
+    result = _executor(tmp_path, transport).execute(
+        arm,
+        ArmCell(
+            "content",
+            "Example Voice",
+            OBSERVED,
+            account=PublicAccount("x", "example_voice"),
+        ),
+    )
+    assert not result.records
+    assert result.traps.count(TrapHit("repost", "post")) == 2
+
+
+@pytest.mark.parametrize(
+    "arm,bound,charged",
+    [(EXA_PEOPLE, 0.027, 0.04), (FIRECRAWL_STRUCTURED, 0.105, 0.15)],
+)
+def test_measured_overrun_is_flagged_and_persisted(
+    tmp_path, caplog, arm, bound, charged
+):
+    transport = PersonaTransport()
+    transport.fixtures["exa"]["costDollars"]["total"] = 0.04
+    transport.fixtures["firecrawl"]["x"]["data"]["creditsCost"] = 30
+    executor = _executor(tmp_path, transport, cap=bound)
+    cell = ArmCell(
+        "metrics", "creator-a", OBSERVED, account=PublicAccount("x", "example_voice")
+    )
+    result = executor.execute(arm, cell)
+    assert result.cost.basis == "measured_overrun"
+    assert result.cost.usd == pytest.approx(charged)
+    assert f"{arm} provider charged" in caplog.text
+    assert executor.ledger.reserved[arm] == 0
+    reopened = Ledger(executor.ledger.path, max_usd=bound, arm_caps={})
+    assert reopened.spent == pytest.approx({arm: charged})
+    with pytest.raises(ArmError, match="spend budget"):
+        executor.execute(arm, cell)
+    assert len(transport.calls) == 1
+
+
+@pytest.mark.parametrize(
     "arm,responses,message,spent",
     [
         (EXA_PEOPLE, [TimeoutError()], "timeout", 0.027),
@@ -454,15 +561,21 @@ def test_alexandria_without_receipt_uses_estimate(tmp_path):
     )
 
 
-def test_alexandria_requires_quote_mapping_before_submission(tmp_path):
+@pytest.mark.parametrize(
+    "override,message",
+    [
+        ({"fields": {"source_url": "url"}}, "must map is_quote"),
+        ({"limit_option": None}, "requires a row limit"),
+    ],
+)
+def test_alexandria_validates_post_contract_before_submission(
+    tmp_path, override, message
+):
     transport = PersonaTransport()
     executor = _executor(tmp_path, transport)
     tool = executor.firecrawl_tools["x", "posts"]
-    executor.firecrawl_tools["x", "posts"] = replace(
-        tool,
-        fields={key: path for key, path in tool.fields.items() if key != "is_quote"},
-    )
-    with pytest.raises(ArmError, match="must map is_quote"):
+    executor.firecrawl_tools["x", "posts"] = replace(tool, **override)
+    with pytest.raises(ArmError, match=message):
         executor.execute(
             FIRECRAWL_STRUCTURED,
             ArmCell(
