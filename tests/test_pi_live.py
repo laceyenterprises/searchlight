@@ -25,7 +25,7 @@ EXTENSIONS = ROOT / 'lib/python/sew/harnesses/pi_extensions'
 @pytest.fixture
 def fake_pi(tmp_path):
     path = tmp_path / 'pi'
-    path.write_text('#!/bin/sh\nif [ "$1" = "--version" ]; then echo 0.79.8; exit 0; fi\ncat >/dev/null\ncat <<\'JSON\'\n' +
+    path.write_text('#!/bin/sh\nif [ "$1" = "--version" ]; then echo 1.8.0; exit 0; fi\ncat >/dev/null\ncat <<\'JSON\'\n' +
                     (ROOT / 'tests/fixtures/pi-session.jsonl').read_text() + '\nJSON\n')
     path.chmod(0o755)
     return path
@@ -66,7 +66,7 @@ def test_isolated_surface(fake_pi, tmp_path, arm):
 
 def test_version_and_model_refused(fake_pi, tmp_path):
     assert version_status(str(fake_pi), environment(fake_pi)).startswith('ok')
-    fake_pi.write_text('#!/bin/sh\necho 0.79.7\n')
+    fake_pi.write_text('#!/bin/sh\necho 1.7.0\n')
     with pytest.raises(SchemaError, match='version'):
         prepare_arm_spawn(config(), tmp_path, environment(fake_pi), harness_auth='litellm')
     with pytest.raises(SchemaError, match='explicit'):
@@ -90,7 +90,7 @@ def test_version_probe_errors_propagate(fake_pi, tmp_path, monkeypatch, error):
 
 
 def test_unsuccessful_version_probe_is_not_a_version_refusal(fake_pi, tmp_path):
-    fake_pi.write_text('#!/bin/sh\necho 0.79.7\nexit 1\n')
+    fake_pi.write_text('#!/bin/sh\necho 1.7.0\nexit 1\n')
     with pytest.raises(subprocess.CalledProcessError):
         prepare_arm_spawn(config(), tmp_path, environment(fake_pi), harness_auth='litellm')
 
@@ -195,7 +195,7 @@ def test_live_cell_normalizes_key_for_provider_extension(fake_pi, tmp_path, monk
 import {dirname, join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 if (process.argv.includes('--version')) {
- console.log('0.79.8');
+ console.log('1.8.0');
 } else {
  const extension = await import(pathToFileURL(join(dirname(process.env.SEW_PI_CELL_CONFIG),
   'extensions/litellm.mjs')).href);
@@ -224,7 +224,7 @@ def test_mcp_initialization_stderr_reaches_scrubbed_bundle(fake_pi, tmp_path, mo
     fake_pi.write_text(f'#!{node}\n' + '''import {dirname, join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 if (process.argv.includes('--version')) {
- console.log('0.79.8');
+ console.log('1.8.0');
 } else {
  const bridge = await import(pathToFileURL(join(dirname(process.env.SEW_PI_CELL_CONFIG),
   'extensions/mcp-bridge.mjs')).href);
@@ -265,7 +265,7 @@ def test_mcp_env_scrubs_credentials_without_changing_benign_text(fake_pi, tmp_pa
     events = [json.loads(line) for line in (ROOT / 'tests/fixtures/pi-session.jsonl').read_text().splitlines()]
     events[3]['message']['content'][0]['text'] = echoed
     events[4]['message']['content'][0]['text'] = echoed
-    fake_pi.write_text('#!/bin/sh\nif [ "$1" = "--version" ]; then echo 0.79.8; exit 0; fi\n'
+    fake_pi.write_text('#!/bin/sh\nif [ "$1" = "--version" ]; then echo 1.8.0; exit 0; fi\n'
                        'cat >/dev/null\ncat <<\'JSON\'\n' +
                        '\n'.join(json.dumps(event) for event in events) +
                        '\nJSON\ncat >&2 <<\'TEXT\'\n' + echoed + '\nTEXT\n')

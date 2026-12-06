@@ -1,6 +1,7 @@
-"""Hermes Agent >= 0.16.0: isolated configuration and SQLite session events.
+"""Hermes Agent >= 0.23.6: isolated configuration and SQLite session events.
 
-Verified against 0.16.0 --help and its oneshot/session-store implementation.
+The floor is pending re-qualification: --help and the oneshot/session-store
+implementation were last verified against 0.16.0, and no live cell has run on 0.23.6.
 Oneshot stdout is plain final text; state.db is the authoritative tool ledger.
 """
 from __future__ import annotations
@@ -9,7 +10,7 @@ import yaml
 
 from .registry import HarnessSpec
 
-MIN_VERSION = (0, 16, 0)
+MIN_VERSION = (0, 23, 6)
 
 
 def arm_spawn(config, contract, server_config, scratch, source_env, *, harness_auth="account"):

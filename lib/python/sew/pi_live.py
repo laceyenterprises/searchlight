@@ -1,4 +1,4 @@
-"""Isolated Pi invocation and JSON event protocol (Pi >= 0.79.8)."""
+"""Isolated Pi invocation and JSON event protocol (Pi >= 1.8.0)."""
 from collections.abc import Mapping
 import json
 import re

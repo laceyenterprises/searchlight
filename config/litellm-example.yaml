@@ -25,6 +25,22 @@ model_list:
   litellm_params:
     model: fireworks_ai/accounts/fireworks/models/qwen3p8-max
     api_key: os.environ/FIREWORKS_API_KEY
+- model_name: glm-5.4
+  litellm_params:
+    model: zai/glm-5.4
+    api_key: os.environ/ZAI_API_KEY
+- model_name: kimi-k3.1-pro
+  litellm_params:
+    model: moonshot/kimi-k3.1-pro
+    api_key: os.environ/MOONSHOT_API_KEY
+- model_name: deepseek-v4-pro-0813
+  litellm_params:
+    model: deepseek/deepseek-v4-pro
+    api_key: os.environ/DEEPSEEK_API_KEY
+- model_name: deepseek-v4.1-flash-1017
+  litellm_params:
+    model: deepseek/deepseek-flash
+    api_key: os.environ/DEEPSEEK_API_KEY
 - model_name: local/qwen3-coder-next-80b-a3b-6bit
   litellm_params:
     model: openai/qwen3-coder-next-80b-a3b-6bit

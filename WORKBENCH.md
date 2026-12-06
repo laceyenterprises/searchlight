@@ -395,9 +395,9 @@ need none of it.
 
 | Harness | Minimum version | Provider arm | Native arm | Usage source |
 |---|---|---|---|---|
-| Hermes Agent | 0.16.0 | one `mcp-<server>` toolset in a fresh `HERMES_HOME` | not applicable | `HERMES_HOME/state.db` session ledger |
-| Opencode | 1.17.3 | one local MCP server in a cell `opencode.json` | client-side `websearch` + `webfetch` | `step_finish` tokens |
-| Pi | 0.79.8 | one server through Searchlight's stdio MCP bridge extension | not applicable | `message_end` usage |
+| Hermes Agent | 0.23.6 (pending re-qualification) | one `mcp-<server>` toolset in a fresh `HERMES_HOME` | not applicable | `HERMES_HOME/state.db` session ledger |
+| Opencode | 1.19.6 (pending re-qualification) | one local MCP server in a cell `opencode.json` | client-side `websearch` + `webfetch` | `step_finish` tokens |
+| Pi (npm `@earendil-works/pi-coding-agent`) | 1.8.0 (pending re-qualification) | one server through Searchlight's stdio MCP bridge extension | not applicable | `message_end` usage |
 | Claude Code, Codex on a `litellm/<route>` | | unchanged | not applicable | harness usage, else the LiteLLM response |
 
 Configuration:
