@@ -419,9 +419,15 @@ def _resume_cell(records, matching, runs_root, brief_judges):
         except (SchemaError, OSError, ValueError, AttributeError, TypeError):
             continue
         if brief_judges is not None:
+            recorded_judges = record.get("judges")
+            if recorded_judges is not None and (
+                not isinstance(recorded_judges, list)
+                or any(not isinstance(entry, dict) for entry in recorded_judges)
+            ):
+                continue
             try:
                 require_resume_judges(
-                    record.get("judges"), brief_judges, "calibration checkpoint"
+                    recorded_judges, brief_judges, "calibration checkpoint"
                 )
             except ValueError as exc:
                 raise CalibrationError(

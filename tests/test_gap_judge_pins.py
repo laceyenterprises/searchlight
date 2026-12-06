@@ -427,6 +427,34 @@ def test_interrupted_brief_calibration_requires_provenance_to_reuse_grades(
     assert outcome_path.read_bytes() == original_grade
 
 
+@pytest.mark.parametrize("malformed_judges", [[None], {"judge_id": "claude-code"}])
+def test_brief_calibration_skips_malformed_judge_checkpoint(battery, malformed_judges):
+    calibration_kwargs, _, _ = battery
+    judges = _pair("claude-opus-5-5", "gpt-6.1-sol")
+    original, _ = calibrate(**calibration_kwargs, judges=judges, reps=1)
+    runs_root = calibration_kwargs["state_root"] / "gap/calibration-runs"
+    original_run = next(runs_root.iterdir())
+    (original_floor,) = original["tasks"][0]["floor"]["cells"]
+    (original_ceiling,) = original["tasks"][0]["ceiling"]["cells"]
+    for checkpoint in original_run.glob("*.calibration.json"):
+        saved = json.loads(checkpoint.read_bytes())
+        if saved["cell"]["run_dir"] == original_floor["run_dir"]:
+            saved["judges"] = malformed_judges
+            _write(checkpoint, saved)
+            break
+    else:
+        pytest.fail("floor checkpoint was not written")
+
+    resumed, _ = calibrate(
+        **calibration_kwargs, judges=judges, reps=1, resume=original_run.name
+    )
+
+    (floor,) = resumed["tasks"][0]["floor"]["cells"]
+    (ceiling,) = resumed["tasks"][0]["ceiling"]["cells"]
+    assert floor["run_dir"] != original_floor["run_dir"]
+    assert ceiling["reused"] and ceiling["run_dir"] == original_ceiling["run_dir"]
+
+
 def test_code_only_battery_records_no_judges(battery):
     # Code tasks are graded by their verifier; no brief judge runs.
     assert judge_manifest([]) == {"judges": [], "judge_warnings": []}
