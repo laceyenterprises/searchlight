@@ -93,8 +93,16 @@ def parse_price_table(document: Any) -> PriceTable:
                 raise PriceTableError(f"{where}.usd_per_request must be a non-empty mapping")
             for tier in tiers:
                 _require_rate(tiers, tier, f"{where}.usd_per_request")
-            if "usd_per_additional_result" in entry:
+            if "usd_per_additional_result" in entry or "additional_result_tiers" in entry:
                 _require_rate(entry, "usd_per_additional_result", where)
+            if "additional_result_tiers" in entry:
+                extra_tiers = entry["additional_result_tiers"]
+                if not isinstance(extra_tiers, list) or any(
+                    not isinstance(tier, str) or tier not in tiers for tier in extra_tiers
+                ):
+                    raise PriceTableError(
+                        f"{where}.additional_result_tiers must list declared request tiers"
+                    )
         else:
             raise PriceTableError(f"{where}.meter must be 'credits' or 'requests'")
     for provider_id, entry in vendors.items():
@@ -284,13 +292,15 @@ def vendor_call_cost(call: Mapping[str, Any], table: PriceTable) -> dict[str, An
     if any(isinstance(n, bool) or not isinstance(n, int) or n < 0 for n in (requests, additional)):
         return _unknown("vendor", provider_id, "invalid_request_quantity")
     extra_rate = entry.get("usd_per_additional_result")
-    if additional and extra_rate is None:
+    extra_tiers = entry.get("additional_result_tiers")
+    billable_additional = additional if extra_tiers is None or tier in extra_tiers else 0
+    if billable_additional and extra_rate is None:
         return _unknown("vendor", provider_id, "no_additional_result_rate")
     request_fee_only = provider_id == "brave-answers" and requests > 0
     component = _component(
         "vendor",
         provider_id,
-        amount=rate * requests + additional * float(extra_rate or 0),
+        amount=rate * requests + billable_additional * float(extra_rate or 0),
         basis="estimated"
         if request_fee_only or units.get("requests_source") == "estimated_from_request"
         else "inferred",
@@ -303,7 +313,7 @@ def vendor_call_cost(call: Mapping[str, Any], table: PriceTable) -> dict[str, An
         },
         assumed_rate={
             "usd_per_request": rate,
-            **({"usd_per_additional_result": extra_rate} if additional else {}),
+            **({"usd_per_additional_result": extra_rate} if billable_additional else {}),
             "rate_basis": entry.get("rate_basis"),
             **(
                 {"proxy_for": entry["proxy_for"]}

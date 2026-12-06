@@ -146,6 +146,37 @@ def test_exa_reported_dollars_are_measured_and_stamped_with_the_call_time(table)
     assert component["price_as_of"] == ENDED
 
 
+@pytest.mark.parametrize(
+    ("tier", "expected_usd", "expected_extra_rate"),
+    [
+        ("agent:minimal", 0.012, None),
+        ("agent:low", 0.025, None),
+        ("agent:medium", 0.10, None),
+        ("agent:high", 0.50, None),
+        ("agent:xhigh", 1.00, None),
+        ("contents:page", 0.001, None),
+        ("search:auto", 0.010, 0.001),
+    ],
+)
+def test_exa_additional_result_surcharge_applies_only_to_search(
+    table, tier, expected_usd, expected_extra_rate
+):
+    call = vendor_call(
+        provider_id="exa",
+        status="ok",
+        ended_at=ENDED,
+        pricing_tier=tier,
+        provider_units={"requests": 1, "additional_results": 3},
+    )
+
+    component = vendor_call_cost(call, table)
+
+    assert component["basis"] == "inferred"
+    assert component["amount_usd"] == pytest.approx(expected_usd)
+    assert component["quantity"]["additional_results"] == 3
+    assert component["assumed_rate"].get("usd_per_additional_result") == expected_extra_rate
+
+
 def test_credit_to_dollar_conversion_carries_its_assumed_rate(table):
     call = vendor_call(
         provider_id="firecrawl",
