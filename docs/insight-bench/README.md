@@ -285,6 +285,11 @@ Profiles are data. A new vendor product, Exa 3.0's for example, is one file
 vendor's adapter in `sew/providers.py`, with a generic fallback that reads any record carrying a
 web URL.
 
+Profile sets are dated. `config/insight/profiles/` is the current set (2026-12). A set that a published report
+measured is kept beside it as a frozen copy, `config/insight/profiles@2026-11/`, and is never edited: the
+report's comparable key hashes those exact bytes. Change a current profile in place, never a frozen one. Runs take
+a different set through the `profile_dir` argument of `sew.insight.run.plan_run`.
+
 | Field | Meaning |
 |---|---|
 | `arm`, `operation`, `variant` | the vendor, the product and an optional pre-registered variant; together they form the arm id and the file name |
