@@ -265,6 +265,23 @@ def test_new_models_have_a_catalog_price_row_and_a_litellm_route(route):
     assert cost['amount_usd'] == pytest.approx(sum(SLUP08_RATES[route]))
 
 
+@pytest.mark.parametrize('breakdown,amount,basis,note', [
+    ({'cache_write_5m': 1_000_000}, 2, 'inferred', None),
+    ({'cache_write_1h': 1_000_000}, 4, 'inferred', None),
+    ({}, 2, 'estimated', 'cache_write_ttl_unknown_priced_at_5m_rate'),
+])
+def test_kimi_k31_pro_cache_write_prices(breakdown, amount, basis, note):
+    usage = {
+        'accounting_source': 'measured', 'input': 1_000_000, 'output': 0,
+        'cache_write': 1_000_000, **breakdown,
+    }
+    cost = model_cost('litellm/kimi-k3.1-pro', usage, load_price_table())
+    assert cost['amount_usd'] == pytest.approx(amount)
+    assert cost['basis'] == basis
+    assert cost.get('pricing_note') == note
+    assert cost['assumed_rate']['cache_write_rate_source'] == 'published_cache_write_rate'
+
+
 def test_earlier_catalog_pins_are_unchanged():
     catalog = oss.load_catalog()
     assert catalog['glm-5.2']['input_usd_per_mtok'] == 1.4 and catalog['kimi-k3']['output_usd_per_mtok'] == 15
