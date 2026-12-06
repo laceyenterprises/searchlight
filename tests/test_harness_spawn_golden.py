@@ -3,9 +3,9 @@
 The harness registry moved every per-harness spawn decision behind one lookup.
 This test pins what Claude Code and Codex are actually launched with on every
 arm: the argv, the arm's spawn env, the child environment, every config file
-the arm writes, and which harness arguments the arm refuses. The golden file was
-generated from searchlight e02eaa1, before the registry existed, so any byte of
-drift in a frontier spawn fails here.
+the arm writes, and which harness arguments the arm refuses. The original
+surfaces date to searchlight e02eaa1, before the registry existed. New arms add
+their own surfaces to the fixture.
 
 Regenerate only when a spawn change is intended and reviewed:
 
@@ -33,6 +33,7 @@ if str(ROOT / "lib" / "python") not in sys.path:
 from sew.arms import PROVIDER_SERVER_NAMES, prepare_arm_spawn  # noqa: E402
 from sew.harness import HarnessRunConfig, ProviderExposure  # noqa: E402
 from sew.live_harness import PROTOCOLS, child_environment, resolve_binary  # noqa: E402
+from sew.runner import load_provider_exposures  # noqa: E402
 from sew.schema import SchemaError  # noqa: E402
 
 GOLDEN_PATH = Path(__file__).parent / "fixtures" / "harness-spawn-golden.json"
@@ -40,6 +41,8 @@ GAP_FIXTURE = Path(__file__).parent / "fixtures" / "gap"
 HOSTED = ("claude-code", "codex")
 SEARCH_ARMS = ("native", "no-search", *sorted(PROVIDER_SERVER_NAMES))
 CODE_ARMS = ("no-search", "floor", "ceiling", "native", *sorted(PROVIDER_SERVER_NAMES))
+V2_ARM = "parallel-web-v2"
+V2_ENV = {"SEW_PARALLEL_WEB_API_KEY": "synthetic-credential-for-test"}
 # Every option either harness's arm contract refuses today, plus options it must
 # keep accepting. Probing the union pins the refusal set exactly.
 FLAG_PROBES = (
@@ -126,6 +129,10 @@ def _exposure(arm: str, *, header: bool = False) -> ProviderExposure | None:
 
 def _cases(base: Path) -> list[tuple[str, HarnessRunConfig, str]]:
     gap_root, wheelhouse, gap_task = _gap_root(base)
+    manifest = yaml.safe_load((ROOT / "config" / "provider-arm-tools.yaml").read_text(encoding="utf-8"))
+    v2_config = base / "v2-provider.yaml"
+    v2_config.write_text(yaml.safe_dump({V2_ARM: manifest["providers"][V2_ARM]}), encoding="utf-8")
+    v2_exposure = load_provider_exposures(v2_config, V2_ENV)[V2_ARM]
     cases = []
     for harness in HOSTED:
         search = HarnessRunConfig(
@@ -144,7 +151,7 @@ def _cases(base: Path) -> list[tuple[str, HarnessRunConfig, str]]:
                         search,
                         provider_id=arm,
                         native_search_available=arm == "native",
-                        external_provider=_exposure(arm),
+                        external_provider=v2_exposure if arm == V2_ARM else _exposure(arm),
                     ),
                     "account",
                 )
@@ -187,7 +194,7 @@ def _cases(base: Path) -> list[tuple[str, HarnessRunConfig, str]]:
                         code,
                         provider_id=arm,
                         native_search_available=arm == "native",
-                        external_provider=_exposure(arm),
+                        external_provider=v2_exposure if arm == V2_ARM else _exposure(arm),
                     ),
                     "account",
                 )
@@ -233,6 +240,8 @@ def _surface(base: Path, key: str, config: HarnessRunConfig, auth: str) -> dict[
     scratch = base / "cells" / key.replace("/", "__")
     scratch.mkdir(parents=True)
     source_env = _source_env(scratch.parent / (scratch.name + "-env"))
+    if config.provider_id == V2_ARM:
+        source_env.update(V2_ENV)
     normalize = _normalizer(
         (scratch, "<SCRATCH>"),
         (Path(source_env["CODEX_HOME"]), "<SOURCE_CODEX_HOME>"),
@@ -328,7 +337,7 @@ def test_golden_covers_every_hosted_harness_and_arm(golden: dict[str, Any]) -> N
         assert {f"{harness}/code/{arm}" for arm in CODE_ARMS} <= keys
 
 
-def test_hosted_spawn_surfaces_are_byte_identical_to_e02eaa1(
+def test_hosted_spawn_surfaces_match_golden(
     actual: dict[str, Any], golden: dict[str, Any]
 ) -> None:
     assert sorted(actual["surfaces"]) == sorted(golden["surfaces"])

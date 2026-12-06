@@ -539,6 +539,66 @@
       "mcp_config_path": "<SCRATCH>/claude-mcp.json",
       "surface_env": {}
     },
+    "claude-code/code/parallel-web-v2": {
+      "argv": [
+        "/opt/golden/bin/claude",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--no-session-persistence",
+        "--model",
+        "golden-model",
+        "--mcp-config",
+        "<SCRATCH>/claude-mcp.json",
+        "--strict-mcp-config",
+        "--tools",
+        "Read,Edit,Write,Bash,ToolSearch",
+        "--allowedTools",
+        "Read,Edit,Write,Bash,mcp__parallel-v2__web_fetch,mcp__parallel-v2__web_search",
+        "--settings",
+        "<SCRATCH>/claude-workspace-settings.json",
+        "--setting-sources",
+        "",
+        "--permission-mode",
+        "acceptEdits"
+      ],
+      "child_env": {
+        "CODEX_HOME": "<SOURCE_CODEX_HOME>",
+        "HOME": "<HOME>",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C",
+        "PATH": "/opt/golden/venv/bin:/usr/bin",
+        "PIP_NO_INDEX": "1",
+        "SEW_GOLDEN_CELL": "1",
+        "SEW_PARALLEL_WEB_API_KEY": "synthetic-credential-for-test",
+        "TZ": "UTC",
+        "VIRTUAL_ENV": "/opt/golden/venv"
+      },
+      "contract": {
+        "allowed_mcp_servers": [
+          "parallel-v2"
+        ],
+        "kind": "provider",
+        "native_search": false,
+        "provider_id": "parallel-web-v2",
+        "workspace_profile": true
+      },
+      "files": {
+        "claude-mcp.json": {
+          "mode": "0o644",
+          "text": "{\"mcpServers\": {\"parallel-v2\": {\"headers\": {\"Authorization\": \"Bearer ${SEW_PARALLEL_WEB_API_KEY}\"}, \"type\": \"http\", \"url\": \"https://mcp.parallel.ai/mcp?tools=web_fetch,web_search\"}}}\n"
+        },
+        "claude-workspace-settings.json": {
+          "mode": "0o644",
+          "text": "{\"sandbox\": {\"enabled\": true, \"failIfUnavailable\": true, \"autoAllowBashIfSandboxed\": true, \"allowUnsandboxedCommands\": false, \"excludedCommands\": [], \"network\": {\"allowedDomains\": [], \"deniedDomains\": [\"*\"], \"strictAllowlist\": true, \"allowLocalBinding\": false, \"allowAllUnixSockets\": false}}, \"disableAllHooks\": true}\n"
+        }
+      },
+      "mcp_config_path": "<SCRATCH>/claude-mcp.json",
+      "surface_env": {
+        "SEW_PARALLEL_WEB_API_KEY": "synthetic-credential-for-test"
+      }
+    },
     "claude-code/code/perplexity": {
       "argv": [
         "/opt/golden/bin/claude",
@@ -1042,6 +1102,53 @@
       },
       "mcp_config_path": "<SCRATCH>/claude-mcp.json",
       "surface_env": {}
+    },
+    "claude-code/search/parallel-web-v2": {
+      "argv": [
+        "/opt/golden/bin/claude",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--no-session-persistence",
+        "--model",
+        "golden-model",
+        "--mcp-config",
+        "<SCRATCH>/claude-mcp.json",
+        "--strict-mcp-config",
+        "--tools",
+        "ToolSearch,Read",
+        "--allowedTools",
+        "mcp__parallel-v2__web_fetch,mcp__parallel-v2__web_search"
+      ],
+      "child_env": {
+        "CODEX_HOME": "<SOURCE_CODEX_HOME>",
+        "HOME": "<HOME>",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "SEW_GOLDEN_CELL": "1",
+        "SEW_PARALLEL_WEB_API_KEY": "synthetic-credential-for-test",
+        "TZ": "UTC"
+      },
+      "contract": {
+        "allowed_mcp_servers": [
+          "parallel-v2"
+        ],
+        "kind": "provider",
+        "native_search": false,
+        "provider_id": "parallel-web-v2"
+      },
+      "files": {
+        "claude-mcp.json": {
+          "mode": "0o644",
+          "text": "{\"mcpServers\": {\"parallel-v2\": {\"headers\": {\"Authorization\": \"Bearer ${SEW_PARALLEL_WEB_API_KEY}\"}, \"type\": \"http\", \"url\": \"https://mcp.parallel.ai/mcp?tools=web_fetch,web_search\"}}}\n"
+        }
+      },
+      "mcp_config_path": "<SCRATCH>/claude-mcp.json",
+      "surface_env": {
+        "SEW_PARALLEL_WEB_API_KEY": "synthetic-credential-for-test"
+      }
     },
     "claude-code/search/perplexity": {
       "argv": [
@@ -1702,6 +1809,80 @@
       "mcp_config_path": "<SCRATCH>/codex-home/config.toml",
       "surface_env": {
         "CODEX_HOME": "<SCRATCH>/codex-home"
+      }
+    },
+    "codex/code/parallel-web-v2": {
+      "argv": [
+        "/opt/golden/bin/codex",
+        "exec",
+        "--json",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "workspace-write",
+        "--output-last-message",
+        "<SCRATCH>/last-message.txt",
+        "--model",
+        "golden-model",
+        "--disable",
+        "browser_use",
+        "--disable",
+        "browser_use_external",
+        "--disable",
+        "browser_use_full_cdp_access",
+        "--disable",
+        "computer_use",
+        "--disable",
+        "in_app_browser",
+        "--disable",
+        "in_app_local_automation",
+        "--disable",
+        "apps",
+        "--disable",
+        "plugins",
+        "--disable",
+        "remote_plugin",
+        "--disable",
+        "skill_mcp_dependency_install",
+        "--disable",
+        "tool_suggest",
+        "-"
+      ],
+      "child_env": {
+        "CODEX_HOME": "<SCRATCH>/codex-home",
+        "HOME": "<HOME>",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C",
+        "PATH": "/opt/golden/venv/bin:/usr/bin",
+        "PIP_NO_INDEX": "1",
+        "SEW_GOLDEN_CELL": "1",
+        "SEW_PARALLEL_WEB_API_KEY": "synthetic-credential-for-test",
+        "TZ": "UTC",
+        "VIRTUAL_ENV": "/opt/golden/venv"
+      },
+      "contract": {
+        "allowed_mcp_servers": [
+          "parallel-v2"
+        ],
+        "kind": "provider",
+        "native_search": false,
+        "provider_id": "parallel-web-v2",
+        "workspace_profile": true
+      },
+      "files": {
+        "codex-home/auth.json": {
+          "mode": "0o644",
+          "text": "{\"golden\": \"account-login\"}\n"
+        },
+        "codex-home/config.toml": {
+          "mode": "0o600",
+          "text": "web_search = \"disabled\"\napproval_policy = \"never\"\n[sandbox_workspace_write]\nnetwork_access = false\n[shell_environment_policy.set]\nPATH = \"/opt/golden/venv/bin:/usr/bin\"\nVIRTUAL_ENV = \"/opt/golden/venv\"\nPIP_NO_INDEX = \"1\"\n[mcp_servers.parallel-v2]\nstartup_timeout_sec = 120\nrequired = true\nurl = \"https://mcp.parallel.ai/mcp?tools=web_fetch,web_search\"\ndefault_tools_approval_mode = \"approve\"\nenabled_tools = [\"web_fetch\", \"web_search\"]\nbearer_token_env_var = \"SEW_PARALLEL_WEB_API_KEY\"\n"
+        }
+      },
+      "mcp_config_path": "<SCRATCH>/codex-home/config.toml",
+      "surface_env": {
+        "CODEX_HOME": "<SCRATCH>/codex-home",
+        "SEW_PARALLEL_WEB_API_KEY": "synthetic-credential-for-test"
       }
     },
     "codex/code/perplexity": {
@@ -2495,6 +2676,81 @@
       "mcp_config_path": "<SCRATCH>/codex-home/config.toml",
       "surface_env": {
         "CODEX_HOME": "<SCRATCH>/codex-home"
+      }
+    },
+    "codex/search/parallel-web-v2": {
+      "argv": [
+        "/opt/golden/bin/codex",
+        "exec",
+        "--json",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--output-last-message",
+        "<SCRATCH>/last-message.txt",
+        "--model",
+        "golden-model",
+        "--disable",
+        "shell_tool",
+        "--disable",
+        "unified_exec",
+        "--disable",
+        "browser_use",
+        "--disable",
+        "browser_use_external",
+        "--disable",
+        "browser_use_full_cdp_access",
+        "--disable",
+        "computer_use",
+        "--disable",
+        "in_app_browser",
+        "--disable",
+        "in_app_local_automation",
+        "--disable",
+        "apps",
+        "--disable",
+        "plugins",
+        "--disable",
+        "remote_plugin",
+        "--disable",
+        "skill_mcp_dependency_install",
+        "--disable",
+        "tool_suggest",
+        "-"
+      ],
+      "child_env": {
+        "CODEX_HOME": "<SCRATCH>/codex-home",
+        "HOME": "<HOME>",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "SEW_GOLDEN_CELL": "1",
+        "SEW_PARALLEL_WEB_API_KEY": "synthetic-credential-for-test",
+        "TZ": "UTC"
+      },
+      "contract": {
+        "allowed_mcp_servers": [
+          "parallel-v2"
+        ],
+        "kind": "provider",
+        "native_search": false,
+        "provider_id": "parallel-web-v2"
+      },
+      "files": {
+        "codex-home/auth.json": {
+          "mode": "0o644",
+          "text": "{\"golden\": \"account-login\"}\n"
+        },
+        "codex-home/config.toml": {
+          "mode": "0o600",
+          "text": "web_search = \"disabled\"\n[mcp_servers.parallel-v2]\nstartup_timeout_sec = 120\nrequired = true\nurl = \"https://mcp.parallel.ai/mcp?tools=web_fetch,web_search\"\ndefault_tools_approval_mode = \"approve\"\nenabled_tools = [\"web_fetch\", \"web_search\"]\nbearer_token_env_var = \"SEW_PARALLEL_WEB_API_KEY\"\n"
+        }
+      },
+      "mcp_config_path": "<SCRATCH>/codex-home/config.toml",
+      "surface_env": {
+        "CODEX_HOME": "<SCRATCH>/codex-home",
+        "SEW_PARALLEL_WEB_API_KEY": "synthetic-credential-for-test"
       }
     },
     "codex/search/perplexity": {
