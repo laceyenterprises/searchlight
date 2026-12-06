@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 from urllib.parse import urlencode, urlsplit
 
-from ..async_poll import _ASYNC_RUN_HANDLE_RE
+from ..async_poll import is_valid_async_run_handle
 from ..backoff import bounded_exponential_delay
 from ..meter_pricing import measured_spend
 from ..providers import (
@@ -104,6 +104,7 @@ class Ledger:
         self._lock = threading.Lock()
         data = read_json(path) if path.is_file() else {}
         self.spent: dict[str, float] = {k: float(v) for k, v in data.get("spent", {}).items()}
+        self.credits: dict[str, float] = {k: float(v) for k, v in data.get("credits", {}).items()}
         self.reserved: dict[str, float] = {}
 
     def total(self) -> float:
@@ -119,12 +120,16 @@ class Ledger:
             self.reserved[arm] = self.reserved.get(arm, 0.0) + usd
             return True
 
-    def settle(self, arm: str, reserved: float, usd: float) -> None:
+    def settle(self, arm: str, reserved: float, usd: float, *, credits: float | None = None) -> None:
         with self._lock:
             self.reserved[arm] = max(0.0, self.reserved.get(arm, 0.0) - reserved)
             self.spent[arm] = self.spent.get(arm, 0.0) + usd
-            write_json(self.path, {"spent": self.spent, "max_usd": self.max_usd,
-                                   "arm_caps": self.arm_caps})
+            if credits is not None:
+                self.credits[arm] = self.credits.get(arm, 0.0) + credits
+            data = {"spent": self.spent, "max_usd": self.max_usd, "arm_caps": self.arm_caps}
+            if self.credits:
+                data["credits"] = self.credits
+            write_json(self.path, data)
 
 
 # --------------------------------------------------------------------------
@@ -137,8 +142,18 @@ def _query_string(body: Mapping[str, Any]) -> str:
     return urlencode(flat, doseq=True)
 
 
-def _send(transport, method, url, headers, body, *, timeout, sleep, retries=3):
-    """One request with bounded backoff on 429/5xx and transport errors."""
+def send_http_request(
+    transport: HttpTransport,
+    method: str,
+    url: str,
+    headers: Mapping[str, str],
+    body: Mapping[str, Any] | None,
+    *,
+    timeout: float,
+    sleep: Callable[[float], None],
+    retries: int = 3,
+) -> tuple[HttpResponse | None, str | None]:
+    """Send a request with optional backoff on transient HTTP and transport errors."""
     if method == "GET" and body:
         url, body = f"{url}{'&' if '?' in url else '?'}{_query_string(body)}", None
     response, error = None, None
@@ -176,7 +191,7 @@ def _poll(profile, first, transport, headers, deadline, sleep, clock):
         return template.replace("{" + poll["id_name"] + "}", str(handle))
 
     if state not in poll["done"]:
-        if not isinstance(handle, str) or not _ASYNC_RUN_HANDLE_RE.fullmatch(handle):
+        if not is_valid_async_run_handle(handle):
             return first, "async_run_handle_missing", False
         while state not in poll["done"]:
             if clock() >= deadline:
@@ -184,13 +199,35 @@ def _poll(profile, first, transport, headers, deadline, sleep, clock):
                     return response, "poll_timeout", False
                 # The frozen budget is spent: stop the run and keep what it gathered.
                 method, stop_url = poll["stop"]
-                _send(transport, method, url(stop_url), headers, {}, timeout=60.0, sleep=sleep)
-                got, _ = _send(transport, "GET", url(poll["status_url"]), headers, None,
-                               timeout=60.0, sleep=sleep)
+                send_http_request(
+                    transport,
+                    method,
+                    url(stop_url),
+                    headers,
+                    {},
+                    timeout=60.0,
+                    sleep=sleep,
+                )
+                got, _ = send_http_request(
+                    transport,
+                    "GET",
+                    url(poll["status_url"]),
+                    headers,
+                    None,
+                    timeout=60.0,
+                    sleep=sleep,
+                )
                 return (got if got is not None and got.status_code < 300 else response), None, True
             sleep(poll["interval_seconds"])
-            got, _ = _send(transport, "GET", url(poll["status_url"]), headers, None,
-                           timeout=60.0, sleep=sleep)
+            got, _ = send_http_request(
+                transport,
+                "GET",
+                url(poll["status_url"]),
+                headers,
+                None,
+                timeout=60.0,
+                sleep=sleep,
+            )
             if got is None or got.status_code >= 300:
                 if got is not None and got.status_code < 500:
                     return got, f"poll_http_{got.status_code}", False
@@ -199,8 +236,15 @@ def _poll(profile, first, transport, headers, deadline, sleep, clock):
             if state in poll["failed"]:
                 return response, f"run_{state}", False
     if poll.get("result_url") and handle:
-        got, error = _send(transport, "GET", url(poll["result_url"]), headers, None,
-                           timeout=120.0, sleep=sleep)
+        got, error = send_http_request(
+            transport,
+            "GET",
+            url(poll["result_url"]),
+            headers,
+            None,
+            timeout=120.0,
+            sleep=sleep,
+        )
         if got is None or got.status_code >= 300:
             return got or first, error or f"result_http_{getattr(got, 'status_code', 'none')}", False
         return got, None, False
@@ -310,8 +354,15 @@ def _post_steps(profile, items, values, transport, headers, sleep, cost_bodies) 
                 continue
             body = render(step["params"], {**values, "TOP_K_URLS": [t["url"] for t in batch],
                                            "URL": batch[0]["url"]})
-            got, error = _send(transport, method or "POST", url, headers, body,
-                               timeout=120.0, sleep=sleep)
+            got, error = send_http_request(
+                transport,
+                method or "POST",
+                url,
+                headers,
+                body,
+                timeout=120.0,
+                sleep=sleep,
+            )
             calls += 1
             if got is None or got.status_code >= 300:
                 for t in batch:
@@ -361,9 +412,16 @@ def execute_cell(
                 "detail": str(exc)[:200]}
     headers = _headers(profile, secret)
     t0 = clock()
-    response, error = _send(transport, profile.method, profile.endpoint, headers, body,
-                            timeout=180.0 if profile.poll else profile.timeout_seconds, sleep=sleep,
-                            retries=0 if profile.poll and profile.method == "POST" else 3)
+    response, error = send_http_request(
+        transport,
+        profile.method,
+        profile.endpoint,
+        headers,
+        body,
+        timeout=180.0 if profile.poll else profile.timeout_seconds,
+        sleep=sleep,
+        retries=0 if profile.poll and profile.method == "POST" else 3,
+    )
     status = classify_http_status(response.status_code) if response is not None else error
     # A timed-out/5xx task submission may already have created a paid run.
     uncertain_submission = bool(profile.poll and profile.method == "POST" and (

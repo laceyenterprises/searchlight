@@ -106,6 +106,9 @@ class OptOuts:
         _, handle = account
         return handle in self.handles or account in self.accounts
 
+    def matches_name(self, name: object) -> bool:
+        return isinstance(name, str) and _name_key(name) in self.names
+
     def exclude(
         self, creators: Iterable[Creator]
     ) -> tuple[tuple[Creator, ...], OptOuts]:

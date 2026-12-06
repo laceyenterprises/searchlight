@@ -36,6 +36,13 @@ if TYPE_CHECKING:
 _ASYNC_RUN_HANDLE_RE = re.compile(r"(?=[A-Za-z0-9._~-]{1,128}$)[.~_-]*[A-Za-z0-9][A-Za-z0-9._~-]*")
 
 
+def is_valid_async_run_handle(handle: object) -> bool:
+    """Check whether a vendor run handle can be used as a URL path segment."""
+    return (
+        isinstance(handle, str) and _ASYNC_RUN_HANDLE_RE.fullmatch(handle) is not None
+    )
+
+
 @dataclass(frozen=True)
 class FetchOutcome:
     """One GET's outcome: the response, or WHY it failed and whether to retry.
@@ -133,7 +140,7 @@ class AsyncRunPollingMixin:
                 handle = response.get("async_run_handle")
         if not paths or not handle:
             return submission
-        if not _ASYNC_RUN_HANDLE_RE.fullmatch(handle):
+        if not is_valid_async_run_handle(handle):
             # The handle is vendor-controlled data interpolated into an
             # authenticated URL path; `../`, `?` or `#` would redirect the GET
             # to a different path on the vendor host.
