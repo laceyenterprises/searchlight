@@ -426,7 +426,7 @@ def test_opencode_glob_cannot_search_forbidden_paths_via_pattern(tmp_path):
 def fake_pi(tmp_path):
     path = tmp_path / "bin" / "pi"
     path.parent.mkdir()
-    path.write_text("#!/bin/sh\necho 0.79.8\n")
+    path.write_text("#!/bin/sh\necho 1.8.0\n")
     path.chmod(0o755)
     return path
 

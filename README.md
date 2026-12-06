@@ -307,7 +307,7 @@ Engineers from every tested service will read this. These are the limits to keep
 | Firecrawl | stdio MCP server | `firecrawl-mcp@3.26.0` | 29 (search, scrape, crawl, map, extract, agent, research, monitor, …) |
 | Perplexity | stdio MCP server | `@perplexity-ai/mcp-server@1.3.0` | 4 (search, ask, research, reason) |
 | native | harness built-in | Claude Code 2.1.282 / codex `--search` | WebSearch + WebFetch (Claude Code); built-in search and page views (codex) |
-| native (OSS) | harness built-in | Opencode >= 1.17.3 | `websearch` + `webfetch` (Opencode); not applicable on Hermes Agent and Pi |
+| native (OSS) | harness built-in | Opencode >= 1.19.6 (pending re-qualification) | `websearch` + `webfetch` (Opencode); not applicable on Hermes Agent and Pi |
 
 ## Quickstart
 
@@ -396,11 +396,11 @@ flowchart LR
   Built-in search: WebSearch + WebFetch, not applicable on an OSS model. GAP: yes.
 - **Codex** (`codex`, `SEW_CODEX_BIN`): its own models or a `litellm/<route>`. Built-in search: `--search`, not
   applicable on an OSS model. GAP: yes.
-- **Hermes Agent** (`hermes` 0.16.0 or newer, `SEW_HERMES_BIN`): a `litellm/<route>` only. Built-in search: not
+- **Hermes Agent** (`hermes` 0.23.6 or newer, pending re-qualification; `SEW_HERMES_BIN`): a `litellm/<route>` only. Built-in search: not
   applicable. GAP: not yet.
-- **Opencode** (`opencode` 1.17.3 or newer, `SEW_OPENCODE_BIN`): a `litellm/<route>` only. Built-in search:
+- **Opencode** (`opencode` 1.19.6 or newer, pending re-qualification; `SEW_OPENCODE_BIN`): a `litellm/<route>` only. Built-in search:
   `websearch` + `webfetch`. GAP: not yet.
-- **Pi** (`pi` 0.79.8 or newer, with Node.js; `SEW_PI_BIN`): a `litellm/<route>` only. Built-in search: not
+- **Pi** (`pi` 1.8.0 or newer, pending re-qualification, from npm `@earendil-works/pi-coding-agent` with Node.js; `SEW_PI_BIN`): a `litellm/<route>` only. Built-in search: not
   applicable. GAP: not yet.
 
 `sew doctor` checks each OSS harness's version with `--version`, without a model call.
@@ -498,7 +498,7 @@ space per panel, and expands the finding's height to fit every row.
 
 ### Hermes Agent search cells
 
-Hermes Agent search cells require Hermes >= 0.16.0 and the opt-in OSS
+Hermes Agent search cells require Hermes >= 0.23.6 (pending re-qualification) and the opt-in OSS
 configuration described above. Set `SEW_HERMES_BIN` to override its binary.
 Select an explicit `litellm/<route>` model. Each cell creates a fresh
 `HERMES_HOME/config.yaml`, uses a custom OpenAI-compatible provider with the
@@ -509,8 +509,8 @@ toolsets under the bench's portable sandbox; see
 [OSS harness code cells](lib/python/sew/gap/WORKSPACE.md#ohm-08-oss-harness-code-cells).
 
 The adapter uses `hermes -z PROMPT -m ROUTE --provider custom:searchlight
---ignore-rules` (plus `-t SERVER` for provider arms), verified with 0.16.0
-`hermes --help`. One-shot stdout contains only final text; the driver polls
+--ignore-rules` (plus `-t SERVER` for provider arms), last verified with 0.16.0
+`hermes --help`; the 0.23.6 floor has not been re-qualified. One-shot stdout contains only final text; the driver polls
 `HERMES_HOME/state.db` for machine-readable messages, tool calls and session
 usage. A separate thread reads stdout; the driver waits at most 50 ms for queued
 stdout before polling the ledger, so silent or partial-line output cannot block
@@ -525,11 +525,12 @@ This adds support only; no model runs are required to validate the adapter.
 ### Opencode search cells
 
 The [Opencode adapter](docs/opencode.md) supports isolated search cells on
-Opencode >= 1.17.3 with OSS models, including its client-side native web tools.
+Opencode >= 1.19.6 (pending re-qualification) with OSS models, including its client-side native web tools.
 
 ### Pi search cells (support only)
 
-Pi requires version 0.79.8 or newer, Node.js, an enabled `oss` configuration,
+Pi requires version 1.8.0 or newer (pending re-qualification; npm package
+`@earendil-works/pi-coding-agent`), Node.js, an enabled `oss` configuration,
 a catalog `litellm/<route>` model and a scoped LiteLLM key. `sew doctor` checks
 its version; `SEW_PI_BIN` selects an alternate binary. Preview a cell without
 calling a model:

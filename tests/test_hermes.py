@@ -155,10 +155,10 @@ print('final answer')
 def test_doctor_minimum_version(tmp_path):
     from sew.doctor import doctor
     binary = tmp_path / 'hermes'
-    binary.write_text('#!/bin/sh\necho "Hermes Agent v0.15.0"\n')
+    binary.write_text('#!/bin/sh\necho "Hermes Agent v0.23.5"\n')
     binary.chmod(0o755)
     text = doctor({'PATH': str(tmp_path), 'SEW_HOST': 'standalone', 'SEW_STATE_ROOT': str(tmp_path / 'state')})
-    assert 'hermes: unsupported version; requires >= 0.16.0' in text
+    assert 'hermes: unsupported version; requires >= 0.23.6' in text
 
 
 @pytest.mark.parametrize('model, status', [(None, 'unsupported'), ('litellm/glm-5.2', 'not_applicable')])
