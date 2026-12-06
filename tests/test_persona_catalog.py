@@ -199,6 +199,7 @@ def test_discovery_normalizes_platforms_for_optouts_and_aliases(tmp_path):
         ("youtube:Ｉ", "Example Voice", "i"),
         ("youtube:İ", "Example Voice", "İ"),
         ("youtube:¼", "Example Voice", "¼"),
+        ("youtube:¼", "Example Voice", "¼\ufe0f"),
     ],
 )
 def test_discovery_normalizes_unicode_optouts(tmp_path, entry, name, handle):
@@ -212,6 +213,43 @@ def test_discovery_normalizes_unicode_optouts(tmp_path, entry, name, handle):
     )
 
     assert public_discovery_rows((creator,), load_optouts(path)) == []
+
+
+@pytest.mark.parametrize(
+    "ignorable",
+    [
+        "\u034f",
+        "\u115f",
+        "\u1160",
+        "\u17b4",
+        "\u180b",
+        "\u180f",
+        "\u3164",
+        "\ufe0f",
+        "\uffa0",
+        "\U000e0100",
+    ],
+)
+def test_discovery_ignores_unicode_name_formatting(tmp_path, ignorable):
+    path = tmp_path / "optout.txt"
+    path.write_text("name:José Example\n", encoding="utf-8")
+    creator = Creator(
+        "creator-unicode",
+        f"Jose{ignorable}\u0301 Example",
+        True,
+        (PublicAccount("youtube", "example", 15_000),),
+    )
+
+    assert public_discovery_rows((creator,), load_optouts(path)) == []
+
+
+@pytest.mark.parametrize("handle", ["\u3164", "@\u3164"])
+def test_handle_requires_visible_text_after_normalization(tmp_path, handle):
+    path = tmp_path / "optout.txt"
+    path.write_text(f"{handle}\n", encoding="utf-8")
+
+    with pytest.raises(PersonaError, match="line 1 must be a handle"):
+        load_optouts(path)
 
 
 def test_name_optouts_keep_hashes_and_handle_comments(tmp_path):
@@ -243,6 +281,35 @@ def test_name_optouts_keep_hashes_and_handle_comments(tmp_path):
     assert public_discovery_rows(creators, load_optouts(path)) == [
         {"voice": "C", "followers": 15_000},
         {"voice": "Kept on Bluesky", "followers": 15_000},
+    ]
+
+
+def test_name_optouts_match_inline_comment_prefix_and_full_name(tmp_path):
+    path = tmp_path / "optout.txt"
+    path.write_text("name:Jane Doe # requested removal\n", encoding="utf-8")
+    creators = (
+        Creator(
+            "creator-prefix",
+            "Jane Doe",
+            True,
+            (PublicAccount("youtube", "jane", 15_000),),
+        ),
+        Creator(
+            "creator-full",
+            "Jane Doe # requested removal",
+            True,
+            (PublicAccount("youtube", "jane-full", 15_000),),
+        ),
+        Creator(
+            "creator-other",
+            "Jane Doe Jr.",
+            True,
+            (PublicAccount("youtube", "jane-jr", 15_000),),
+        ),
+    )
+
+    assert public_discovery_rows(creators, load_optouts(path)) == [
+        {"voice": "Jane Doe Jr.", "followers": 15_000},
     ]
 
 

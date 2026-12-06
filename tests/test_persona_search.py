@@ -548,7 +548,8 @@ def test_unsupported_claims_use_only_the_selected_source():
     assert "45678" not in model.payloads[1]["page"]
 
 
-def test_filters_contact_and_optout_entries_before_extraction():
+@pytest.mark.parametrize("source_name", ["Excluded Creator", "Excluded\u034f Creator"])
+def test_filters_contact_and_optout_entries_before_extraction(source_name):
     task = search.search_task("discovery", PERSONA)
     model = Extractor(
         [
@@ -560,7 +561,7 @@ def test_filters_contact_and_optout_entries_before_extraction():
     responses = recorded(
         "firecrawl.search",
         "https://x.example/example-voice?utm_source=example",
-        "Public handle: @example-voice.\nEmail contact@contact.example\nExcluded Creator endorses this post.",
+        f"Public handle: @example-voice.\nEmail contact@contact.example\n{source_name} endorses this post.",
     )
     result, _ = _run(
         "firecrawl.search",
@@ -570,7 +571,7 @@ def test_filters_contact_and_optout_entries_before_extraction():
         optouts=OptOuts(names=frozenset({"excluded creator"})),
     )
     assert "contact@contact.example" not in repr(model.payloads)
-    assert "Excluded Creator" not in repr(model.payloads)
+    assert "endorses this post" not in repr(model.payloads)
     assert [drop.reason for drop in result.evidence.dropped] == [
         "disallowed_value",
         "opted_out",
