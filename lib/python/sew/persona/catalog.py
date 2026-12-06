@@ -22,6 +22,7 @@ from .policy import (
     identifier,
     load_optouts,
     normalize_handle,
+    public_reference_url,
 )
 
 SET_DIR = Path("catalogs/persona")
@@ -195,7 +196,7 @@ def _org(value: object, where: str) -> TargetOrg:
 
 
 def _account(platform: object, value: object, where: str) -> PublicAccount:
-    raw = _mapping(value, where, allowed="handle followers last_public_post")
+    raw = _mapping(value, where, allowed="handle followers last_public_post public_url")
     handle = _text(raw.get("handle"), f"{where}.handle")
     normalize_handle(handle, f"{where}.handle")
     followers = raw.get("followers")
@@ -204,8 +205,11 @@ def _account(platform: object, value: object, where: str) -> PublicAccount:
     posted = raw.get("last_public_post")
     if posted is not None:
         posted = _date(posted, f"{where}.last_public_post")
+    url = raw.get("public_url")
+    if url is not None and not public_reference_url(url):
+        raise PersonaError(f"{where}.public_url must be a plain public HTTPS URL")
     return PublicAccount(
-        identifier(platform, f"{where} platform"), handle, followers, posted
+        identifier(platform, f"{where} platform"), handle, followers, posted, url
     )
 
 
@@ -230,11 +234,20 @@ def _creator(value: object, where: str) -> Creator:
 
 def _validate_panel(panel: tuple[Creator, ...], frozen_on: date) -> None:
     handles: set[tuple[str, str]] = set()
+    urls: set[str] = set()
     for index, creator in enumerate(panel, 1):
         where = f"retained panel row {index}"
         if handles & creator.handles:
             raise PersonaError(f"{where} shares a platform handle with another creator")
         handles.update(creator.handles)
+        creator_urls = {
+            account.public_url.casefold().rstrip("/")
+            for account in creator.accounts
+            if account.public_url
+        }
+        if urls & creator_urls:
+            raise PersonaError(f"{where} shares a public URL with another creator")
+        urls.update(creator_urls)
         if not creator.public_professional:
             raise PersonaError(f"{where} must be a public professional creator")
         if not creator.meets_follower_floor:
