@@ -780,6 +780,7 @@ def _gap_run(args):
         harness_auth=args.harness_auth,
         judge_model=args.judge_model,
         second_judge_model=args.second_judge_model,
+        allow_unverified_judges=args.allow_unverified_judges,
         provider_exposures=load_provider_exposures(args.provider_mcp_config)
         if args.provider_mcp_config and not args.dry_run
         else None,
@@ -1257,6 +1258,11 @@ def build_parser() -> argparse.ArgumentParser:
     gap_run.add_argument(
         "--second-judge-model",
         help="pin the second (codex) brief judge's model; recorded in the manifest",
+    )
+    gap_run.add_argument(
+        "--allow-unverified-judges",
+        action="store_true",
+        help="allow a fresh battery with unverifiable calibration judge compatibility and record a warning",
     )
     gap_run.set_defaults(func=_gap_run)
     calibration = gap_sub.add_parser(

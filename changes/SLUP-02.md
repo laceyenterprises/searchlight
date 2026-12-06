@@ -11,12 +11,13 @@ no second judge.
 The calibration record and the battery's `runner-state.json` record `judges`
 (judge id, model id, origin) and `judge_warnings`. A battery whose judges differ
 from its calibration's is refused with a message naming both sets, before any
-state is written. A brief resume requires recorded judges and the original
-judge IDs, model IDs and model origins. Start a new brief battery if the
-saved run predates judge recording. A calibration written before this change
-has no judge record, so a new battery runs and the manifest warns. Each graded
-judge entry in `brief_grade.py` records the model id, or `unrecorded`, where
-it recorded `null`.
+state is written. An unverifiable comparison requires
+`--allow-unverified-judges` to start a battery and is recorded in its warnings.
+Brief calibration checkpoints record the judges before grading. Calibration
+and battery resumes require known judge model IDs and the original judge IDs,
+model IDs and model origins. Start a fresh run if the saved evidence lacks
+verifiable judges. Each graded judge entry in `brief_grade.py` records the
+model id, or `unrecorded`.
 
 With no flag the harness default still applies. The manifest records the model
 the harness reports (codex: its config's model) or `unrecorded`, with a warning

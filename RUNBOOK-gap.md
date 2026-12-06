@@ -285,8 +285,12 @@ and its grade in `evaluations/calibration-outcome.json` inside that bundle.
 Resume reuses matching, clean pass/fail cells and regrades matching bundles whose
 grade was never saved; unreadable or malformed checkpoints are skipped and their
 cells run normally. Older bundles without matching config and catalog evidence
-cannot be reused. The final record marks reused cells and retains their original
-run directories. Fully graded reused cells save a single checkpoint without
+cannot be reused. Brief checkpoints also record the judges before grading.
+Resuming from a matching brief checkpoint requires known judge model IDs and
+matching judge IDs, model IDs and origins. Start a fresh calibration if the
+checkpoint lacks judge provenance or you changed the judge models or pin
+origins. The final record marks reused cells and retains their original run
+directories. Fully graded reused cells save a single checkpoint without
 repeating grading.
 
 Calibration and recalibration defer a `provider_unavailable` cell to the end of
@@ -295,10 +299,12 @@ Three consecutive unavailable cells stop the run resumably, and every refusal
 after checkpointing includes the run ID and `sew gap calibrate … --resume RUN_ID`.
 Resume after provider capacity recovers to reuse the checkpointed cells.
 
-For a run made before checkpoints existed, use `sew gap calibrate-backfill RUN_ID
---harness H --model M --catalog-hash SHA256` (add `--dry-run` to preview), then
-resume it normally. `--catalog-hash` is the operator's statement that the run
-used today's catalog; the command checks it against the SHA256 of the current
+To recover code cells from a run made before checkpoints existed, use
+`sew gap calibrate-backfill RUN_ID --harness H --model M --catalog-hash SHA256`
+(add `--dry-run` to preview), then
+resume it normally. Start a fresh calibration for legacy brief cells because
+backfill recovers harness and catalog evidence only. `--catalog-hash` attests
+that the run used today's catalog. The command checks it against the SHA256 of the current
 `catalogs/gap/tasks.yaml`. It refuses runs with existing checkpoints, recovers
 only clean, succeeded cells with matching identities, and prints skip reasons.
 Unreadable or malformed run/metadata artifacts exclude that attempt; missing or
@@ -373,13 +379,15 @@ The calibration record and the battery's `runner-state.json` both carry a
 `judges` list with each judge's `model_id` and `model_origin`, plus
 `judge_warnings`. A battery whose judge models differ from its calibration's is
 refused before any state is written. Pass the same flags to both, or
-recalibrate. A brief battery can resume only with the same judges, model IDs
-and model origins it recorded. Reuse the original pin flags and harness config
+recalibrate. When either side reports `unrecorded` or the calibration predates
+judge recording, starting a battery requires `--allow-unverified-judges`.
+The battery manifest records the unverified comparison and the override.
+A brief battery can resume only with the same judges, known model IDs and
+model origins it recorded. Reuse the original pin flags and harness config
 even if the default resolves to the same model ID. Start a new run if the
-saved brief battery predates judge recording. A calibration written before
-judge recording can still be used, and the new battery manifest warns that
-its judge models cannot be compared. Judge entries inside each stored grade
-also carry the `model_id`, or `unrecorded`.
+saved battery lacks known judge model IDs, including when it was started with
+the override. Judge entries inside each stored grade also carry the
+`model_id`, or `unrecorded`.
 
 With no flag a judge runs on its harness default, as before. The manifest then
 records the model the harness reports (codex: the model its config selects), or

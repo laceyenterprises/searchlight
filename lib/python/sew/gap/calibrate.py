@@ -29,7 +29,7 @@ from ..runner import (
 from ..schema import SchemaError, load_document
 from ..state import default_state_root
 from .catalog import load_gap_tasks
-from .judges import judge_manifest
+from .judges import judge_manifest, require_resume_judges
 from .source_text import looks_like_html, readable_text
 
 
@@ -382,7 +382,7 @@ def _resume_cells(runs_root, resume):
     return records
 
 
-def _resume_cell(records, matching, runs_root):
+def _resume_cell(records, matching, runs_root, brief_judges):
     for record in records:
         if record.get("config") != matching:
             continue
@@ -418,6 +418,15 @@ def _resume_cell(records, matching, runs_root):
                 grade = None
         except (SchemaError, OSError, ValueError, AttributeError, TypeError):
             continue
+        if brief_judges is not None:
+            try:
+                require_resume_judges(
+                    record.get("judges"), brief_judges, "calibration checkpoint"
+                )
+            except ValueError as exc:
+                raise CalibrationError(
+                    f"{exc}. To grade with new or unverifiable judges, start a fresh calibration"
+                ) from exc
         return dict(cell), grade
     return None
 
@@ -427,6 +436,8 @@ def _resume_on_error(run_root):
     try:
         yield
     except CalibrationError as exc:
+        if not run_root.is_dir():
+            raise
         raise CalibrationError(
             f"{exc}; continue calibration {run_root.name} with "
             f"sew gap calibrate … --resume {run_root.name}"
@@ -527,7 +538,8 @@ def calibrate(
                 harness_auth=harness_auth,
                 run_id_override=f"{cell_id}-defer{deferrals}" if deferrals else cell_id,
             )
-            restored = _resume_cell(resumable, matching, runs_root)
+            brief_judges = manifest["judges"] if task["task_type"] == "brief" else None
+            restored = _resume_cell(resumable, matching, runs_root, brief_judges)
             if restored is None:
                 status, cell = _execute_cell(config, run_root, execute)
                 cell["rep"] = rep
@@ -562,10 +574,13 @@ def calibrate(
                 cell["reused"] = True
             run_dir = Path(cell["run_dir"])
             checkpoint = run_root / f"{cell_id}.calibration.json"
+            checkpoint_record = calibration_checkpoint(matching, cell)
+            if brief_judges is not None:
+                checkpoint_record["judges"] = brief_judges
             if graded is None:
                 # Save identity before grading: an interrupted grader can consume
                 # the completed bundle on resume without another harness call.
-                atomic_write_json(checkpoint, calibration_checkpoint(matching, cell))
+                atomic_write_json(checkpoint, checkpoint_record)
                 graded = grader(task, run_dir, root, wheelhouse, judges or [])
                 atomic_write_json(
                     run_dir / "evaluations/calibration-outcome.json", graded
@@ -575,7 +590,7 @@ def calibrate(
             if graded.get("outcome") not in {"pass", "fail"}:
                 raise CalibrationError("ungraded cell refused")
             cell["outcome"] = graded["outcome"]
-            atomic_write_json(checkpoint, calibration_checkpoint(matching, cell))
+            atomic_write_json(checkpoint, checkpoint_record)
             collected[task_id][arm].append(cell)
         entries = []
         for task_id in selected:

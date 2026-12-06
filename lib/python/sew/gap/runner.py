@@ -24,7 +24,7 @@ from ..schema import SchemaError, load_document
 from ..state import default_state_root
 from .calibrate import _grade, _outside_tree, load_calibration
 from .catalog import load_gap_tasks
-from .judges import judge_manifest, refuse_judge_mismatch
+from .judges import compare_judge_models, judge_manifest, require_resume_judges
 
 
 ARMS = frozenset({"floor", "ceiling", "native", *PROVIDER_SERVER_NAMES})
@@ -137,6 +137,7 @@ def run(
     judges=None,
     judge_model=None,
     second_judge_model=None,
+    allow_unverified_judges=False,
     price_table=None,
 ):
     state_root = Path(state_root or default_state_root())
@@ -182,14 +183,24 @@ def run(
 
         judges = default_brief_judges(harness_auth, judge_model, second_judge_model)
     manifest = judge_manifest(judges or [])
-    if calibration.get("judges") is None and manifest["judges"]:
-        manifest["judge_warnings"].append(
-            "calibration predates judge recording: its judge models cannot be compared"
-        )
-    try:
-        refuse_judge_mismatch(calibration, manifest)
-    except ValueError as exc:
-        raise RunnerError(str(exc)) from exc
+    if not resume and manifest["judges"]:
+        try:
+            unverified = compare_judge_models(
+                calibration.get("judges"), manifest["judges"], "calibration"
+            )
+        except ValueError as exc:
+            raise RunnerError(
+                f"{exc}; calibration and battery must share judges: use the same judge pins or recalibrate"
+            ) from exc
+        if unverified:
+            warning = (
+                f"judge compatibility with calibration is unverified: {unverified}"
+            )
+            if not allow_unverified_judges:
+                raise RunnerError(
+                    f"{warning}; recalibrate with known judge models or use --allow-unverified-judges"
+                )
+            manifest["judge_warnings"].append(f"{warning} (--allow-unverified-judges)")
     exposures = provider_exposures or {}
     if (set(arms) & PROVIDER_SERVER_NAMES.keys()) - exposures.keys():
         raise RunnerError("GAP provider arms require --provider-mcp-config exposures")
@@ -259,25 +270,15 @@ def _run_locked(
             raise RunnerError("GAP resume matrix or calibration changed")
         recorded = state.get("judges")
         current = manifest["judges"]
-        if any(catalog[task]["task_type"] == "brief" for task in selected):
-            if not recorded:
-                raise RunnerError(
-                    "GAP cannot resume a brief battery without recorded judges; start a new run"
-                )
-            if not current:
-                raise RunnerError("GAP resume requires the original brief judges")
-        if recorded and current and recorded != current:
+        if any(catalog[task]["task_type"] == "brief" for task in selected) or (
+            recorded and current
+        ):
             try:
-                refuse_judge_mismatch({"judges": recorded}, manifest, against="run")
+                require_resume_judges(recorded, current, "run")
             except ValueError as exc:
-                raise RunnerError(str(exc)) from exc
-            if [judge.get("model_origin") for judge in recorded] != [
-                judge.get("model_origin") for judge in current
-            ]:
                 raise RunnerError(
-                    "GAP resume judge model origins differ from the saved run; "
-                    "use the original judge pin flags and harness config, or start a new run"
-                )
+                    f"GAP {exc}; start a new run if original judge provenance cannot be restored"
+                ) from exc
     else:
         state = dict(
             schema_version="gap-run-v1",

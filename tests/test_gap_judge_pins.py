@@ -9,7 +9,7 @@ import pytest
 import yaml
 
 from sew.cli import build_parser
-from sew.gap.calibrate import calibrate, load_calibration
+from sew.gap.calibrate import CalibrationError, calibrate, load_calibration
 from sew.gap.judges import default_brief_judges, judge_manifest
 from sew.gap.runner import run
 from sew.judge import Judge
@@ -33,7 +33,16 @@ def _write(path, data):
 
 def _execute(config, output):
     directory = output / config.run_id_override
-    _write(directory / "run.json", dict(status="succeeded", metrics_ref="metrics/metrics.json"))
+    _write(
+        directory / "run.json",
+        dict(
+            status="succeeded",
+            metrics_ref="metrics/metrics.json",
+            harness_id=config.harness_id,
+            task_id=config.task_id,
+            provider_id=config.provider_id,
+        ),
+    )
     _write(directory / "metrics/metrics.json", dict(token_usage=USAGE))
     _write(
         directory / "artifacts/spawn-metadata.json",
@@ -57,6 +66,12 @@ def _stub(judge_id, model_id=None, origin="explicit"):
 
 def _pair(primary, second):
     return [_stub("claude-code", primary), _stub("codex", second)]
+
+
+def _interrupt_at_ceiling(config, output):
+    if config.provider_id == "ceiling":
+        raise KeyboardInterrupt
+    return _execute(config, output)
 
 
 @pytest.fixture(autouse=True)
@@ -120,12 +135,34 @@ def test_cli_flags_are_parsed_on_run_and_calibrate():
     parser = build_parser()
     flags = ["--judge-model", "claude-opus-5-5", "--second-judge-model", "gpt-6.1-sol"]
     run_args = parser.parse_args(
-        ["gap", "run", "--harness", "codex", "--model", "m", "--arm", "floor", *flags]
+        [
+            "gap",
+            "run",
+            "--harness",
+            "codex",
+            "--model",
+            "m",
+            "--arm",
+            "floor",
+            *flags,
+            "--allow-unverified-judges",
+        ]
     )
-    calibrate_args = parser.parse_args(["gap", "calibrate", "--harness", "codex", "--model", "m", *flags])
+    calibrate_args = parser.parse_args(
+        ["gap", "calibrate", "--harness", "codex", "--model", "m", *flags]
+    )
     for args in (run_args, calibrate_args):
-        assert (args.judge_model, args.second_judge_model) == ("claude-opus-5-5", "gpt-6.1-sol")
-    assert parser.parse_args(["gap", "calibrate", "--harness", "codex", "--model", "m"]).judge_model is None
+        assert (args.judge_model, args.second_judge_model) == (
+            "claude-opus-5-5",
+            "gpt-6.1-sol",
+        )
+    assert run_args.allow_unverified_judges
+    assert (
+        parser.parse_args(
+            ["gap", "calibrate", "--harness", "codex", "--model", "m"]
+        ).judge_model
+        is None
+    )
 
 
 def test_calibration_and_battery_manifests_record_the_judge_models(battery):
@@ -149,9 +186,12 @@ def test_battery_with_different_judges_is_refused(battery):
     with pytest.raises(RunnerError, match=r"claude-code=claude-opus-5-4.*claude-code=claude-opus-5-5.*share judges"):
         run(**run_kwargs, judge_model="claude-opus-5-4", second_judge_model="gpt-6.1-sol")
     with pytest.raises(RunnerError, match=r"codex=gpt-6\.1-terra.*share judges"):
-        run(**run_kwargs, judge_model="claude-opus-5-5", second_judge_model="gpt-6.1-terra")
-    # An unpinned battery differs from a pinned calibration too.
-    with pytest.raises(RunnerError, match="unrecorded.*share judges"):
+        run(
+            **run_kwargs,
+            judge_model="claude-opus-5-5",
+            second_judge_model="gpt-6.1-terra",
+        )
+    with pytest.raises(RunnerError, match="unrecorded.*--allow-unverified-judges"):
         run(**run_kwargs)
     # Refused before any state is written.
     assert not (tmp_path / "gap").exists() and not list((tmp_path / "state").glob("gap/runs/*"))
@@ -178,13 +218,8 @@ def interrupted_battery(battery):
     _, calibration_path = calibrate(**calibration_kwargs, **pins)
     run_kwargs["run_root"] = tmp_path / "battery"
 
-    def interrupt(config, output):
-        if config.provider_id == "ceiling":
-            raise KeyboardInterrupt
-        return _execute(config, output)
-
     with pytest.raises(KeyboardInterrupt):
-        run(**(run_kwargs | {"execute": interrupt}), **pins)
+        run(**(run_kwargs | {"execute": _interrupt_at_ceiling}), **pins)
     runner_state = run_kwargs["run_root"] / "runner-state.json"
     assert len(json.loads(runner_state.read_text())["entries"]) == 1
     return run_kwargs, pins, calibration_path, runner_state
@@ -229,16 +264,18 @@ def test_resume_requires_the_same_pin_origin(interrupted_battery, tmp_path, monk
 
 
 def test_no_flag_keeps_the_harness_default_and_records_the_warning(battery):
-    calibration_kwargs, run_kwargs, _ = battery
+    calibration_kwargs, _, _ = battery
     record, _ = calibrate(**calibration_kwargs)
-    assert [(j["judge_id"], j["model_id"], j["model_origin"]) for j in record["judges"]] == [
+    assert [
+        (j["judge_id"], j["model_id"], j["model_origin"]) for j in record["judges"]
+    ] == [
         ("claude-code", "unrecorded", "unrecorded"),
         ("codex", "unrecorded", "unrecorded"),
     ]
     assert len(record["judge_warnings"]) == 2
-    assert all("not pinned" in w and "unrecorded" in w for w in record["judge_warnings"])
-    state, _ = run(**run_kwargs)  # same unrecorded judges: today's behaviour
-    assert state["judges"] == record["judges"] and state["judge_warnings"] == record["judge_warnings"]
+    assert all(
+        "not pinned" in w and "unrecorded" in w for w in record["judge_warnings"]
+    )
     # The transports were built without a model, as before.
     assert [j.transport.model_id for j in default_brief_judges(None)] == [None, None]
 
@@ -257,13 +294,115 @@ def test_no_flag_records_the_model_the_harness_reports(tmp_path):
 
 
 def test_calibration_without_a_judge_record_is_compared_with_a_warning(battery):
-    calibration_kwargs, run_kwargs, tmp_path = battery
+    calibration_kwargs, run_kwargs, _ = battery
     _, path = calibrate(**calibration_kwargs)
     record = json.loads(path.read_text())
     del record["judges"], record["judge_warnings"]
     path.write_text(json.dumps(record))
-    state, _ = run(**run_kwargs, judge_model="claude-opus-5-5", second_judge_model="gpt-6.1-sol")
-    assert any("predates judge recording" in w for w in state["judge_warnings"])
+    pins = dict(judge_model="claude-opus-5-5", second_judge_model="gpt-6.1-sol")
+    with pytest.raises(RunnerError, match="calibration has no recorded judges"):
+        run(**run_kwargs, **pins)
+    state, path = run(**run_kwargs, **pins, allow_unverified_judges=True)
+    assert any(
+        "calibration has no recorded judges" in w for w in state["judge_warnings"]
+    )
+    resumed, _ = run(**run_kwargs, **pins, resume=True, run_root=path)
+    assert resumed["judge_warnings"] == state["judge_warnings"]
+
+
+def test_unknown_default_requires_override_for_new_battery_and_prevents_resume(battery):
+    calibration_kwargs, run_kwargs, tmp_path = battery
+    judges = _pair(None, "gpt-6.1-sol")
+    primary = judges[0].transport
+    defaults_used = []
+
+    def grade(task, directory, root, wheelhouse, judges):
+        defaults_used.append(judges[0].transport.simulated_default)
+        return _grader(task, directory, root, wheelhouse, judges)
+
+    primary.simulated_default = "default-at-calibration"
+    calibrate(**(calibration_kwargs | {"grader": grade}), judges=judges, reps=1)
+    primary.simulated_default = "default-at-battery-start"
+    run_kwargs.update(run_root=tmp_path / "battery", grader=grade, judges=judges)
+    with pytest.raises(RunnerError, match="compatibility.*unverified.*claude-code"):
+        run(**run_kwargs)
+    assert not run_kwargs["run_root"].exists()
+    assert defaults_used == ["default-at-calibration"] * 2
+
+    with pytest.raises(RunnerError, match="differ from calibration judges"):
+        run(
+            **(run_kwargs | {"judges": _pair(None, "gpt-6.1-terra")}),
+            allow_unverified_judges=True,
+        )
+    with pytest.raises(KeyboardInterrupt):
+        run(
+            **(run_kwargs | {"execute": _interrupt_at_ceiling}),
+            allow_unverified_judges=True,
+        )
+    state_path = run_kwargs["run_root"] / "runner-state.json"
+    before = state_path.read_bytes()
+    state = json.loads(before)
+    assert len(state["entries"]) == 1
+    assert any(
+        "compatibility" in w and "unverified" in w and "--allow-unverified-judges" in w
+        for w in state["judge_warnings"]
+    )
+
+    primary.simulated_default = "default-after-interruption"
+    with pytest.raises(RunnerError, match="cannot resume.*unrecorded for claude-code"):
+        run(**run_kwargs, resume=True, allow_unverified_judges=True)
+    assert state_path.read_bytes() == before
+    assert defaults_used == ["default-at-calibration"] * 2 + [
+        "default-at-battery-start"
+    ]
+
+
+@pytest.mark.parametrize("scenario", ["changed", "legacy", "unrecorded", "same"])
+def test_interrupted_brief_calibration_requires_provenance_to_reuse_grades(
+    battery, scenario
+):
+    calibration_kwargs, _, _ = battery
+    primary = None if scenario == "unrecorded" else "claude-opus-5-5"
+    judges = _pair(primary, "gpt-6.1-sol")
+    with pytest.raises(KeyboardInterrupt):
+        calibrate(
+            **(calibration_kwargs | {"execute": _interrupt_at_ceiling}),
+            judges=judges,
+            reps=1,
+        )
+    runs_root = calibration_kwargs["state_root"] / "gap/calibration-runs"
+    interrupted = next(runs_root.iterdir())
+    (checkpoint,) = interrupted.glob("*.calibration.json")
+    saved = json.loads(checkpoint.read_bytes())
+    original_dir = Path(saved["cell"]["run_dir"])
+    outcome_path = original_dir / "evaluations/calibration-outcome.json"
+    original_grade = outcome_path.read_bytes()
+    assert saved["judges"] == judge_manifest(judges)["judges"]
+    if scenario == "legacy":
+        del saved["judges"]
+        _write(checkpoint, saved)
+    elif scenario == "changed":
+        judges = _pair("claude-opus-5-4", "gpt-6.1-sol")
+
+    if scenario == "same":
+        record, _ = calibrate(
+            **calibration_kwargs, judges=judges, reps=1, resume=interrupted.name
+        )
+        (floor,) = record["tasks"][0]["floor"]["cells"]
+        assert floor["reused"] and Path(floor["run_dir"]) == original_dir
+        assert record["judges"] == saved["judges"]
+    else:
+        error = {
+            "changed": "differ from calibration checkpoint judges",
+            "legacy": "without recorded judges",
+            "unrecorded": "unrecorded for claude-code",
+        }[scenario]
+        with pytest.raises(CalibrationError, match=error):
+            calibrate(
+                **calibration_kwargs, judges=judges, reps=1, resume=interrupted.name
+            )
+        assert list(runs_root.iterdir()) == [interrupted]
+    assert outcome_path.read_bytes() == original_grade
 
 
 def test_code_only_battery_records_no_judges(battery):

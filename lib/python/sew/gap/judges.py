@@ -86,23 +86,52 @@ def judge_model_id(transport):
     return getattr(transport, "model_id", None) or UNRECORDED
 
 
-def refuse_judge_mismatch(calibration, battery, against="calibration"):
-    """Raise ValueError unless a battery graded with its calibration's judges.
+def compare_judge_models(recorded, current, against):
+    """Raise for known mismatches or return a reason compatibility is unverified."""
+    if not recorded:
+        return f"{against} has no recorded judges"
+    recorded_ids = [entry.get("judge_id") for entry in recorded]
+    current_ids = [entry["judge_id"] for entry in current]
+    pairs = [
+        (old.get("model_id"), new["model_id"]) for old, new in zip(recorded, current)
+    ]
+    unknown = (None, "", UNRECORDED)
+    if recorded_ids != current_ids or any(
+        old != new and old not in unknown and new not in unknown for old, new in pairs
+    ):
 
-    A calibration written before judge models were recorded has nothing to
-    compare against and is let through; the battery manifest warns instead.
-    """
-    recorded = calibration.get("judges")
-    used = battery["judges"]
-    if recorded is None or not used or not recorded:
-        return
-    key = lambda entries: [(e["judge_id"], e["model_id"]) for e in entries]  # noqa: E731
-    if key(recorded) != key(used):
         def show(entries):
-            return ", ".join(f"{e['judge_id']}={e['model_id']}" for e in entries)
+            return ", ".join(
+                f"{entry.get('judge_id')}={entry.get('model_id')}" for entry in entries
+            )
 
         raise ValueError(
-            f"battery judges ({show(used)}) differ from {against} judges ({show(recorded)}); "
-            f"{against} and battery must share judges: pass the same --judge-model and "
-            "--second-judge-model, or recalibrate"
+            f"current judges ({show(current)}) differ from {against} judges ({show(recorded)})"
+        )
+    unverified = [
+        judge
+        for judge, (old, new) in zip(current_ids, pairs, strict=True)
+        if old in unknown or new in unknown
+    ]
+    if unverified:
+        return f"judge model identity is unrecorded for {', '.join(unverified)} when comparing with {against}"
+    return None
+
+
+def require_resume_judges(recorded, current, against):
+    """Require known model identities and preserve the original pin origins."""
+    if not recorded:
+        raise ValueError(
+            f"cannot resume a brief run without recorded judges in {against}"
+        )
+    if not current:
+        raise ValueError("resume requires the original brief judges")
+    unverified = compare_judge_models(recorded, current, against)
+    if unverified:
+        raise ValueError(f"cannot resume: {unverified}")
+    if [entry.get("model_origin") for entry in recorded] != [
+        entry["model_origin"] for entry in current
+    ]:
+        raise ValueError(
+            f"resume judge model origins differ from {against}; use the original judge pin flags and harness config"
         )
