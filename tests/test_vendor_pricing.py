@@ -5,12 +5,14 @@ import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 import yaml
 
 from conftest import MODULE_ROOT
+from sew import agent_lane
 from sew.arms import PROVIDER_SERVER_NAMES
 from sew.cost_model import load_price_table, vendor_call, vendor_call_cost
 from sew.mcp_meter import metered_server_config, parallel_search_settings
@@ -619,3 +621,57 @@ def test_new_vendor_call_prices_through_the_cost_model():
         priced = vendor_call_cost(call, table)
         assert priced["amount_usd"] == pytest.approx(expected), tier
         assert priced["price_as_of"] == REFRESH_DATE
+
+
+@pytest.mark.parametrize(
+    ("usage", "expected_cost", "display_cost"),
+    [
+        (
+            {"prompt_tokens": 1000, "completion_tokens": 1000, "total_tokens": 2000},
+            0.014,
+            "$0.0140",
+        ),
+        ({}, None, "unreported"),
+    ],
+    ids=["includes-query-and-token-fees", "no-token-usage"],
+)
+def test_brave_answers_report_prices_both_query_and_tokens(
+    tmp_path, monkeypatch, usage, expected_cost, display_cost
+):
+    catalog = tmp_path / "tasks.yaml"
+    catalog.write_text(
+        yaml.safe_dump(
+            {
+                "catalog_id": "synthetic",
+                "tasks": [
+                    {
+                        "id": "synthetic-task",
+                        "task_class": "fact_lookup",
+                        "prompt": "Return the fixture value.",
+                        "output_schema": {"type": "object"},
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    response = {"choices": [{"message": {"content": '{"value": 1}'}}], "usage": usage}
+    monkeypatch.setattr(agent_lane, "_credential", lambda arm: "fixture-key")
+    monkeypatch.setattr(agent_lane, "_post", lambda *args: (200, response))
+
+    report = agent_lane.run_lane(
+        tmp_path,
+        arms=("brave-answers",),
+        repetitions=1,
+        catalog_path=catalog,
+        progress=False,
+    )
+
+    run_dir = Path(report["run_dir"])
+    saved = json.loads((run_dir / "report.json").read_text(encoding="utf-8"))
+    answers = saved["by_arm"]["brave-answers"]
+    assert answers["ok"] == 1
+    assert answers["vendor_cost_total_usd"] == expected_cost
+    markdown = (run_dir / "report.md").read_text(encoding="utf-8")
+    row = next(line for line in markdown.splitlines() if line.startswith("| brave-answers |"))
+    assert row.endswith(f"| {display_cost} |")
