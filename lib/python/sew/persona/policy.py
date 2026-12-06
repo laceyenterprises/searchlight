@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
@@ -33,14 +34,26 @@ def _normalize_platform(value: object) -> str:
     return identifier(value, "account platform")
 
 
+def _identity_text(value: str) -> str:
+    without_formatting = "".join(
+        char for char in value if unicodedata.category(char) != "Cf"
+    )
+    return unicodedata.normalize("NFKC", without_formatting)
+
+
 def normalize_handle(value: object, where: str) -> str:
-    if not isinstance(value, str) or not _HANDLE.fullmatch(value.strip()):
-        raise PersonaError(f"{where} must be a handle, optionally starting with @")
-    return value.strip().removeprefix("@").casefold()
+    if isinstance(value, str):
+        normalized = _identity_text(value).strip()
+        # Some valid handle characters expand to non-word characters in NFKC.
+        if _HANDLE.fullmatch(normalized) or _HANDLE.fullmatch(value.strip()):
+            return normalized.removeprefix("@").casefold()
+    raise PersonaError(f"{where} must be a handle, optionally starting with @")
 
 
-def _name_key(value: str) -> str:
-    return " ".join(value.casefold().split())
+def _name_key(value: object) -> str:
+    if not isinstance(value, str):
+        raise PersonaError("creator name must be text")
+    return " ".join(_identity_text(value).casefold().split())
 
 
 @dataclass(frozen=True)
@@ -83,9 +96,15 @@ class OptOuts:
     names: frozenset[str] = frozenset()
 
     def matches_handle(self, platform: str, handle: str) -> bool:
-        platform = _normalize_platform(platform)
-        key = normalize_handle(handle, "account handle")
-        return key in self.handles or (platform, key) in self.accounts
+        account = (
+            _normalize_platform(platform),
+            normalize_handle(handle, "account handle"),
+        )
+        return self._matches_account(account)
+
+    def _matches_account(self, account: tuple[str, str]) -> bool:
+        _, handle = account
+        return handle in self.handles or account in self.accounts
 
     def matches_name(self, name: object) -> bool:
         return isinstance(name, str) and _name_key(name) in self.names
@@ -104,11 +123,11 @@ class OptOuts:
             kept = []
             aliases = set(policy.accounts)
             for creator in remaining:
+                accounts = creator.handles
                 if policy.matches_name(creator.name) or any(
-                    policy.matches_handle(platform, handle)
-                    for platform, handle in creator.handles
+                    map(policy._matches_account, accounts)
                 ):
-                    aliases.update(creator.handles)
+                    aliases.update(accounts)
                 else:
                     kept.append(creator)
             remaining = tuple(kept)
@@ -127,7 +146,9 @@ def load_optouts(path: Path) -> OptOuts:
     accounts = set()
     names = set()
     for number, line in enumerate(lines, 1):
-        value = line.partition("#")[0].strip()
+        value = line.strip()
+        if not value.startswith("name:"):
+            value = value.partition("#")[0].strip()
         if not value:
             continue
         where = f"optout.txt line {number}"
@@ -135,9 +156,10 @@ def load_optouts(path: Path) -> OptOuts:
         if not separator:
             handles.add(normalize_handle(value, where))
         elif platform == "name":
-            if not entry.strip():
+            name = _name_key(entry)
+            if not name:
                 raise PersonaError(f"{where} requires a display name")
-            names.add(_name_key(entry))
+            names.add(name)
         else:
             accounts.add((identifier(platform, where), normalize_handle(entry, where)))
     return OptOuts(frozenset(handles), frozenset(accounts), frozenset(names))
