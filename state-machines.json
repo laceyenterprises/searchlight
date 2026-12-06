@@ -1029,6 +1029,12 @@
       "status: status",
       "terminal.status == STATUS_SUCCEEDED"
     ],
+    "persona/first_party.py": [
+      "status != 429",
+      "status = exc.code",
+      "status = response.status_code",
+      "status == 200"
+    ],
     "providers.py": [
       "SCHEMA_STATUS_BY_RESULT_STATUS = {'ok': 'ok', 'failed': 'failed', 'rate_limited': 'rate_limited', 'timeout': 'timeout', 'refused': 'refused', 'not_applicable': 'not_applicable', 'unavailable': 'failed'}",
       "body.get('status') == 'completed'",
