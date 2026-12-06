@@ -15,6 +15,7 @@ from conftest import MODULE_ROOT
 from sew import agent_lane
 from sew.arms import PROVIDER_SERVER_NAMES
 from sew.cost_model import load_price_table, vendor_call, vendor_call_cost
+from sew.insight.catalog import slots
 from sew.mcp_meter import metered_server_config, parallel_search_settings
 from sew.pricing_coverage import (
     configured_pricing_tools,
@@ -517,20 +518,26 @@ def test_discovery_coverage_requires_observed_matching_identity(tmp_path, change
 
 # SLUP-01: price-table refresh.
 
-LLM_PREFIXES = ("claude-", "gpt-", "grok-", "gemini-")
+# These research APIs use params.model to select a vendor product or tier.
+VENDOR_MODEL_SELECTORS = {("brave", "research"), ("firecrawl", "research"), ("tavily", "research")}
 
 
-def _profile_price_needs():
-    """Every model id and vendor tier a shipped insight profile calls for."""
+def _profile_price_needs(directory):
+    """Collect literal model IDs and vendor tariffs from insight profiles."""
     needs = set()
-    for path in sorted(PROFILES.glob("*.json")):
+    for path in sorted(directory.glob("*.json")):
         if path.name == "_shared.json":
             continue
-        arm = path.stem.split(".")[0]
-        params = json.loads(path.read_text())["params"]
-        model = params.get("model")
-        if isinstance(model, str) and model.startswith(LLM_PREFIXES):
-            needs.add(("model", model))
+        profile = json.loads(path.read_text())
+        arm, operation = profile["arm"], profile["operation"]
+        params = profile["params"]
+        models = []
+        if (arm, operation) not in VENDOR_MODEL_SELECTORS and "model" in params:
+            models.append(params["model"])
+        cli = params.get("cli", [])
+        models.extend(value for flag, value in zip(cli, cli[1:]) if flag == "--model")
+        # Placeholder values resolve from the run configuration.
+        needs.update(("model", model) for model in models if not slots(model))
         if arm == "exa" and "effort" in params:
             needs.add(("exa", f"agent:{params['effort']}"))
         if arm == "exa" and "type" in params:
@@ -553,7 +560,7 @@ def _profile_price_needs():
 
 def test_every_model_and_tool_a_profile_names_has_a_price_row():
     table = load_price_table()
-    needs = _profile_price_needs()
+    needs = _profile_price_needs(PROFILES)
     assert ("model", "claude-opus-5-5") in needs and ("xai", "web_search") in needs
     assert ("exa", "agent:high") in needs and ("parallel-web", "task:ultra") in needs
     missing = [
@@ -566,6 +573,20 @@ def test_every_model_and_tool_a_profile_names_has_a_price_row():
     # The Perplexity high effort runs gpt-6.1-terra inside the vendor's API; the
     # extractor for the insight bakeoff is claude-sonnet-5-5.
     assert {"gpt-6.1-terra", "claude-sonnet-5-5"} <= set(table.models)
+
+
+@pytest.mark.parametrize(
+    "arm,operation,params",
+    [
+        ("claude-native", "research", {"model": "mistral/example-model"}),
+        ("new-provider", "research", {"model": "mistral/example-model"}),
+        ("codex-native", "search", {"cli": ["codex", "exec", "--model", "mistral/example-model"]}),
+    ],
+)
+def test_profile_price_needs_includes_models_with_unfamiliar_ids(tmp_path, arm, operation, params):
+    profile = {"arm": arm, "operation": operation, "params": params}
+    (tmp_path / f"{arm}.{operation}.json").write_text(json.dumps(profile))
+    assert _profile_price_needs(tmp_path) == {("model", "mistral/example-model")}
 
 
 def test_refreshed_rows_carry_the_refresh_date():
