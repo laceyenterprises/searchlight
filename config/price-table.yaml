@@ -134,7 +134,7 @@ models:
     output_usd_per_mtok: 10.00
     rate_basis: published_list_price
     source: https://developers.openai.com/api/docs/models/gpt-6-sol
-    as_of: "2026-09-29"
+    as_of: "2026-12-06"
   gpt-6.1-sol:
     # Same 272K long-context threshold as gpt-6-sol. Allowed for Codex spawns
     # (SOL61-01) but never a default, so it is priced only when pinned.
@@ -145,7 +145,7 @@ models:
     output_usd_per_mtok: 10.00
     rate_basis: published_list_price
     source: https://developers.openai.com/api/docs/models/gpt-6.1-sol
-    as_of: "2026-09-29"
+    as_of: "2026-12-06"
   gpt-6-astra:
     max_short_context_input_tokens: 272000
     input_usd_per_mtok: 10.00
@@ -154,7 +154,7 @@ models:
     output_usd_per_mtok: 50.00
     rate_basis: published_list_price
     source: https://developers.openai.com/api/docs/models/gpt-6-astra
-    as_of: "2026-09-29"
+    as_of: "2026-12-06"
   gpt-6-luna:
     max_short_context_input_tokens: 272000
     input_usd_per_mtok: 0.10
@@ -163,18 +163,54 @@ models:
     output_usd_per_mtok: 0.50
     rate_basis: published_list_price
     source: https://developers.openai.com/api/docs/models/gpt-6-luna
-    as_of: "2026-09-29"
-  gpt-5.6-sol:
-    # The model page lists these rates as a promotion running at least
-    # through 2026-11-21; re-read the page after that date. It states no
-    # cache-write dollar figure, so none is recorded here.
+    as_of: "2026-12-06"
+  gpt-6.2-sol:
+    # Same 272K threshold; above it input and cache rates double and output is
+    # 1.5x for the full request. The cache write is the 30-minute rate; a
+    # 12-hour write costs $5.00 (the schema carries one write rate).
     max_short_context_input_tokens: 272000
-    input_usd_per_mtok: 4.00
+    input_usd_per_mtok: 2.00
+    cached_input_usd_per_mtok: 0.10
+    cache_write_usd_per_mtok: 2.50
+    output_usd_per_mtok: 10.00
+    rate_basis: published_list_price
+    source: https://developers.openai.com/api/docs/models/gpt-6.2-sol
+    as_of: "2026-12-06"
+  gpt-6.2-astra:
+    # 30-minute cache write; a 12-hour write costs $20.00.
+    max_short_context_input_tokens: 272000
+    input_usd_per_mtok: 8.00
     cached_input_usd_per_mtok: 0.40
-    output_usd_per_mtok: 20.00
+    cache_write_usd_per_mtok: 10.00
+    output_usd_per_mtok: 40.00
+    rate_basis: published_list_price
+    source: https://developers.openai.com/api/docs/models/gpt-6.2-astra
+    as_of: "2026-12-06"
+  gpt-6.1-terra:
+    # 30-minute cache write; a 12-hour write costs $2.50.
+    max_short_context_input_tokens: 272000
+    input_usd_per_mtok: 1.00
+    cached_input_usd_per_mtok: 0.05
+    cache_write_usd_per_mtok: 1.25
+    output_usd_per_mtok: 5.00
+    rate_basis: published_list_price
+    source: https://developers.openai.com/api/docs/models/gpt-6.1-terra
+    as_of: "2026-12-06"
+  gpt-5.6-sol:
+    # The promotional price ended; these are the standard rates the model
+    # page lists on the as_of date. OpenAI sells cache writes at two
+    # retentions, 1.25x input for 30 minutes and 2.5x input for 12 hours, and
+    # prints a dollar figure only for the 30-minute write ($6.25). The schema
+    # carries one cache-write rate per model, so that is the rate recorded;
+    # a 12-hour write would be priced too low by this row.
+    max_short_context_input_tokens: 272000
+    input_usd_per_mtok: 5.00
+    cached_input_usd_per_mtok: 0.50
+    cache_write_usd_per_mtok: 6.25
+    output_usd_per_mtok: 30.00
     rate_basis: published_list_price
     source: https://developers.openai.com/api/docs/models/gpt-5.6-sol
-    as_of: "2026-09-29"
+    as_of: "2026-12-06"
   gpt-5.6-terra:
     max_short_context_input_tokens: 272000
     input_usd_per_mtok: 2.00
@@ -182,7 +218,7 @@ models:
     output_usd_per_mtok: 12.00
     rate_basis: published_list_price
     source: https://developers.openai.com/api/docs/models/gpt-5.6-terra
-    as_of: "2026-09-29"
+    as_of: "2026-12-06"
   gpt-5.6-luna:
     max_short_context_input_tokens: 272000
     input_usd_per_mtok: 0.20
@@ -190,7 +226,7 @@ models:
     output_usd_per_mtok: 1.20
     rate_basis: published_list_price
     source: https://developers.openai.com/api/docs/models/gpt-5.6-luna
-    as_of: "2026-09-29"
+    as_of: "2026-12-06"
   claude-opus-5-5:
     # Claude usage retains cache-write counts and any TTL breakdown alongside
     # the disjoint input bucket; cached_input is cache hits/refreshes.
@@ -200,47 +236,120 @@ models:
     cached_input_usd_per_mtok: 0.20
     output_usd_per_mtok: 20.00
     rate_basis: published_list_price
-    source: https://docs.anthropic.com/en/docs/about-claude/pricing
-    as_of: "2026-09-29"
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    as_of: "2026-12-06"
+  claude-sonnet-5-5:
+    # The INS extractor. Cache hits bill at 0.05x base input.
+    input_usd_per_mtok: 2.00
+    cache_write_5m_usd_per_mtok: 2.50
+    cache_write_1h_usd_per_mtok: 4.00
+    cached_input_usd_per_mtok: 0.10
+    output_usd_per_mtok: 10.00
+    rate_basis: published_list_price
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    as_of: "2026-12-06"
+  claude-fable-5-1:
+    # Cache hits bill at 0.025x base input.
+    input_usd_per_mtok: 10.00
+    cache_write_5m_usd_per_mtok: 12.50
+    cache_write_1h_usd_per_mtok: 20.00
+    cached_input_usd_per_mtok: 0.25
+    output_usd_per_mtok: 50.00
+    rate_basis: published_list_price
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    as_of: "2026-12-06"
+  claude-fable-5-2:
+    input_usd_per_mtok: 8.00
+    cache_write_5m_usd_per_mtok: 10.00
+    cache_write_1h_usd_per_mtok: 16.00
+    cached_input_usd_per_mtok: 0.20
+    output_usd_per_mtok: 40.00
+    rate_basis: published_list_price
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    as_of: "2026-12-06"
+  claude-haiku-5-5:
+    # Two prompt-length bands. A request's length counts every input token,
+    # cache reads and writes included, and the whole request bills at its
+    # band's rates. This row is the band up to 100,000 tokens. Aggregate cell
+    # usage cannot show which request crossed the threshold, so `model_cost`
+    # reports a larger prompt as unknown rather than price it at the wrong
+    # band. The band above 100,000 tokens is recorded below for that day.
+    max_short_context_input_tokens: 100000
+    input_usd_per_mtok: 0.10
+    cache_write_5m_usd_per_mtok: 0.125
+    cache_write_1h_usd_per_mtok: 0.20
+    cached_input_usd_per_mtok: 0.01
+    output_usd_per_mtok: 0.50
+    over_100k_prompt_band:
+      input_usd_per_mtok: 0.50
+      cache_write_5m_usd_per_mtok: 0.625
+      cache_write_1h_usd_per_mtok: 1.00
+      cached_input_usd_per_mtok: 0.05
+      output_usd_per_mtok: 2.50
+    rate_basis: published_list_price
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    as_of: "2026-12-06"
   claude-fable-5:
     input_usd_per_mtok: 10.00
     cached_input_usd_per_mtok: 1.00
     output_usd_per_mtok: 50.00
     rate_basis: published_list_price
     source: https://platform.claude.com/docs/en/about-claude/pricing
-    as_of: "2026-06-24"
+    as_of: "2026-12-06"
   claude-opus-5:
     input_usd_per_mtok: 5.00
     cached_input_usd_per_mtok: 0.50
     output_usd_per_mtok: 25.00
     rate_basis: published_list_price
     source: https://platform.claude.com/docs/en/about-claude/pricing
-    as_of: "2026-06-24"
+    as_of: "2026-12-06"
   claude-opus-4-8:
     input_usd_per_mtok: 5.00
     cached_input_usd_per_mtok: 0.50
     output_usd_per_mtok: 25.00
     rate_basis: published_list_price
     source: https://platform.claude.com/docs/en/about-claude/pricing
-    as_of: "2026-06-24"
+    as_of: "2026-12-06"
   claude-sonnet-5:
     input_usd_per_mtok: 2.00
     cached_input_usd_per_mtok: 0.20
     output_usd_per_mtok: 10.00
     rate_basis: published_list_price
     source: https://platform.claude.com/docs/en/about-claude/pricing
-    as_of: "2026-09-29"
+    as_of: "2026-12-06"
   claude-sonnet-4-6:
     input_usd_per_mtok: 3.00
     cached_input_usd_per_mtok: 0.30
     output_usd_per_mtok: 15.00
     rate_basis: published_list_price
     source: https://platform.claude.com/docs/en/about-claude/pricing
-    as_of: "2026-06-24"
+    as_of: "2026-12-06"
   claude-haiku-4-5:
     input_usd_per_mtok: 1.00
     cached_input_usd_per_mtok: 0.10
     output_usd_per_mtok: 5.00
     rate_basis: published_list_price
     source: https://platform.claude.com/docs/en/about-claude/pricing
-    as_of: "2026-09-29"
+    as_of: "2026-12-06"
+  grok-4.7:
+    # xAI bills a request at the higher band when its prompt reaches 200K
+    # tokens: $4.00 input, $1.00 cached, $12.00 output for every token.
+    # `model_cost` treats a larger input as unknown, so the limit sits one
+    # token below the band edge.
+    max_short_context_input_tokens: 199999
+    input_usd_per_mtok: 2.00
+    cached_input_usd_per_mtok: 0.50
+    output_usd_per_mtok: 6.00
+    rate_basis: published_list_price
+    source: https://docs.grok.com/developers/pricing
+    as_of: "2026-12-06"
+  gemini-4-argon:
+    # Single price, no prompt-length band; implicit caching only. Google
+    # deprecates this id on 2026-12-15 and routes calls to gemini-4-carbon at
+    # that model's rates, which match these.
+    input_usd_per_mtok: 4.00
+    cached_input_usd_per_mtok: 0.20
+    output_usd_per_mtok: 20.00
+    rate_basis: published_list_price
+    source: https://aistudio.google.com/docs/pricing
+    as_of: "2026-12-06"
