@@ -46,6 +46,10 @@ def _strip_identity_formatting(value: str) -> str:
     return "".join(char for char in value if unicodedata.category(char) != "Cf")
 
 
+def _identity_text(value: str) -> str:
+    return unicodedata.normalize("NFKC", _strip_identity_formatting(value))
+
+
 def normalize_handle(value: object, where: str) -> str:
     if isinstance(value, str):
         cleaned = _strip_identity_formatting(value)
