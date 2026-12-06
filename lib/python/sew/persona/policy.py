@@ -16,6 +16,13 @@ ACTIVE_DAYS = 90
 
 _IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
 _HANDLE = re.compile(r"@?[\w-][\w.-]{0,127}")
+# Unicode 17.0.0 DerivedCoreProperties.txt, Default_Ignorable_Code_Point.
+_DEFAULT_IGNORABLE = re.compile(
+    "[\u00ad\u034f\u061c\u115f-\u1160\u17b4-\u17b5\u180b-\u180f"
+    "\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff"
+    "\uffa0\ufff0-\ufff8\U0001bca0-\U0001bca3\U0001d173-\U0001d17a"
+    "\U000e0000-\U000e0fff]"
+)
 
 
 class PersonaError(SchemaError):
@@ -34,18 +41,17 @@ def _normalize_platform(value: object) -> str:
     return identifier(value, "account platform")
 
 
-def _identity_text(value: str) -> str:
-    without_formatting = "".join(
-        char for char in value if unicodedata.category(char) != "Cf"
-    )
-    return unicodedata.normalize("NFKC", without_formatting)
+def _strip_identity_formatting(value: str) -> str:
+    value = _DEFAULT_IGNORABLE.sub("", value)
+    return "".join(char for char in value if unicodedata.category(char) != "Cf")
 
 
 def normalize_handle(value: object, where: str) -> str:
     if isinstance(value, str):
-        normalized = _identity_text(value).strip()
+        cleaned = _strip_identity_formatting(value)
+        normalized = unicodedata.normalize("NFKC", cleaned).strip()
         # Some valid handle characters expand to non-word characters in NFKC.
-        if _HANDLE.fullmatch(normalized) or _HANDLE.fullmatch(value.strip()):
+        if _HANDLE.fullmatch(normalized) or _HANDLE.fullmatch(cleaned.strip()):
             return normalized.removeprefix("@").casefold()
     raise PersonaError(f"{where} must be a handle, optionally starting with @")
 
@@ -53,7 +59,8 @@ def normalize_handle(value: object, where: str) -> str:
 def _name_key(value: object) -> str:
     if not isinstance(value, str):
         raise PersonaError("creator name must be text")
-    return " ".join(_identity_text(value).casefold().split())
+    normalized = unicodedata.normalize("NFKC", _strip_identity_formatting(value))
+    return " ".join(normalized.casefold().split())
 
 
 @dataclass(frozen=True)
@@ -155,10 +162,16 @@ def load_optouts(path: Path) -> OptOuts:
         if not separator:
             handles.add(normalize_handle(value, where))
         elif platform == "name":
+            entry = entry.strip()
             name = _name_key(entry)
             if not name:
                 raise PersonaError(f"{where} requires a display name")
             names.add(name)
+            # Legacy files could use an inline comment after a display name.
+            if comment := re.search(r"\s+#", entry):
+                prefix = _name_key(entry[: comment.start()])
+                if prefix:
+                    names.add(prefix)
         else:
             accounts.add((identifier(platform, where), normalize_handle(entry, where)))
     return OptOuts(frozenset(handles), frozenset(accounts), frozenset(names))
