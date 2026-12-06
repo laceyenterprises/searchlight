@@ -1323,6 +1323,16 @@
       "status: c['run'].row.status",
       "t['status'] == 'pass'",
       "t['status'] in {'failure', 'error'}"
+    ],
+    "persona/arms/search.py": [
+      "fetched.status_code >= 500",
+      "response.status_code >= 500",
+      "status != 'ok'",
+      "status = 'failed'",
+      "status = classify_http_status(fetched.status_code)",
+      "status = classify_http_status(response.status_code) if response is not None else error",
+      "status = fetch_error or 'failed'",
+      "status: str"
     ]
   },
   "inventoryNotes": [

@@ -1,0 +1,67 @@
+{
+  "arm": "exa",
+  "operation": "research",
+  "endpoint": "POST https://api.exa.ai/agent/runs",
+  "headers": {
+    "x-api-key": "<EXA_API_KEY>"
+  },
+  "params": {
+    "query": "{{RESEARCH_BRIEF}}",
+    "effort": "high"
+  },
+  "freshness_overlay": {
+    "query_suffix": "Only use sources published on or after {{AFTER_DATE}}."
+  },
+  "post_steps": [
+    {
+      "op": "fetch",
+      "endpoint": "POST https://api.exa.ai/contents",
+      "params": {
+        "urls": "{{TOP_K_URLS}}",
+        "text": {
+          "maxCharacters": 20000
+        }
+      },
+      "top_k": 3,
+      "why": "Read the cited pages through Exa Contents to verify claims from Agent output."
+    }
+  ],
+  "async": {
+    "poll_endpoint": "GET https://api.exa.ai/agent/runs/{id}",
+    "interval_s": 10,
+    "timeout_s": 1800,
+    "terminal_states": [
+      "completed",
+      "failed",
+      "cancelled"
+    ],
+    "on_timeout": "POST https://api.exa.ai/agent/runs/{id}/stop (keeps results gathered so far)"
+  },
+  "pace_seconds": 0.4,
+  "est_cost_usd_per_question": 0.503,
+  "cost_model": "Agent high effort ($0.50), plus up to three cited URLs in Exa Contents ($0.001 each).",
+  "unverified_fields": {
+    "async.timeout_s": {
+      "unverified": true,
+      "note": "Docs give no latency figures for effort levels ('high: slower, more thorough'). 30 min is our ceiling; record actual durations."
+    }
+  },
+  "unverified": true,
+  "docs": [
+    {
+      "url": "https://exa.ai/docs/agent/quickstart.md",
+      "read_on": "2026-11-11",
+      "supports": "POST /agent/runs fields, effort enum, polling, output.text/grounding, prices per effort"
+    },
+    {
+      "url": "https://exa.ai/docs/agent/best-practices.md",
+      "read_on": "2026-11-11",
+      "supports": "query as task spec, effort guidance, no outputSchema for prose, persist run id"
+    },
+    {
+      "url": "https://exa.ai/docs/reference/get-contents.md",
+      "read_on": "2026-11-11",
+      "supports": "/contents urls, text.maxCharacters, verbosity"
+    }
+  ]
+}
