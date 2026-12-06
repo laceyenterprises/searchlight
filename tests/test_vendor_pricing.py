@@ -1,5 +1,6 @@
 """VENDORPRICE-01: no vendor tool may silently disappear from pricing."""
 
+import importlib.util
 import json
 from types import SimpleNamespace
 
@@ -181,6 +182,65 @@ def test_every_configured_provider_arm_tool_has_a_pricing_contract():
     require_pricing_parity({p: c["enabled_tools"] for p, c in providers.items()})
 
 
+def _manifest():
+    return yaml.safe_load((MODULE_ROOT / "config/provider-arm-tools.yaml").read_text())
+
+
+def test_firecrawl_data_tools_stay_out_of_the_allow_list():
+    """SLUP-04: structured-data lookups are not web search and are billed per capability."""
+    manifest = _manifest()
+    data_tools = {
+        "alexandria_library_search",
+        "alexandria_library_read",
+        "people_company_search",
+        "people_company_enrich",
+        "jobs_search",
+    }
+    for arm in ("firecrawl", "firecrawl@baseline"):
+        tools = (manifest["providers"] | manifest["baseline_providers"])[arm]["enabled_tools"]
+        assert not data_tools & set(tools)
+        assert not [t for t in tools if t.startswith(("alexandria", "people_company", "jobs_"))]
+
+
+def test_pins_are_refreshed_and_baselines_keep_the_previous_pins_and_allow_lists():
+    manifest = _manifest()
+    arms, baselines = manifest["providers"], manifest["baseline_providers"]
+    pins = {
+        "brave": ("@brave/brave-search-mcp-server@2.2.0", "@brave/brave-search-mcp-server@2.1.4"),
+        "exa": ("exa-mcp-server@3.5.1", "exa-mcp-server@3.4.1"),
+        "firecrawl": ("firecrawl-mcp@3.42.0", "firecrawl-mcp@3.26.0"),
+        "parallel-web": ("mcp-remote@0.17.4", "mcp-remote@0.14.3"),
+        "perplexity": ("@perplexity-ai/mcp-server@1.5.0", "@perplexity-ai/mcp-server@1.3.0"),
+    }
+    assert arms["tavily"]["args"] == ["-y", "tavily-mcp@0.2.22"]
+    assert set(baselines) == {f"{arm}@baseline" for arm in pins}
+    for arm, (new, old) in pins.items():
+        assert new in arms[arm]["args"] and old not in arms[arm]["args"]
+        baseline = baselines[f"{arm}@baseline"]
+        assert old in baseline["args"] and new not in baseline["args"]
+        # Only the pin differs: same command, same remaining args, same allow-list.
+        assert baseline["command"] == arms[arm]["command"]
+        assert [new if a == old else a for a in baseline["args"]] == arms[arm]["args"]
+        assert baseline["enabled_tools"] == arms[arm]["enabled_tools"]
+    require_pricing_parity({a: c["enabled_tools"] for a, c in arms.items()})
+
+
+def test_baseline_arms_render_with_the_old_pins():
+    spec = importlib.util.spec_from_file_location(
+        "build_site", MODULE_ROOT / "scripts" / "build_site.py"
+    )
+    site = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(site)
+    packages = {c["label"]: c["package"] for c in site.arm_configs()}
+    assert packages["Brave"] == "@brave/brave-search-mcp-server@2.2.0"
+    assert packages["Brave (baseline)"] == "@brave/brave-search-mcp-server@2.1.4"
+    assert packages["Exa (baseline)"] == "exa-mcp-server@3.4.1"
+    assert packages["Firecrawl (baseline)"] == "firecrawl-mcp@3.26.0"
+    assert packages["Parallel (baseline)"] == "mcp-remote@0.14.3"
+    assert packages["Perplexity (baseline)"] == "@perplexity-ai/mcp-server@1.3.0"
+    assert "Tavily (baseline)" not in packages
+
+
 def test_parity_gate_rejects_a_missing_rule_and_accepts_documented_receipts():
     with pytest.raises(ValueError, match="exa:web_search_exa"):
         require_pricing_parity({"exa": ["web_search_exa"]}, {"exa": {"other_tool": {}}})
@@ -196,7 +256,7 @@ def test_arm_config_cannot_enable_a_tool_without_a_pricing_contract(tmp_path):
             {
                 "exa": {
                     "command": "npx",
-                    "args": ["exa-mcp-server@3.4.1"],
+                    "args": ["exa-mcp-server@3.5.1"],
                     "env": {"ENABLED_TOOLS": "${TOOLS_SELECTION}"},
                 }
             }
