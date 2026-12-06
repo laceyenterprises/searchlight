@@ -351,6 +351,38 @@ bin/hq-sew gap calibrate --harness codex --model MODEL_ID --reps 5 --wheelhouse 
 Gap admission requires floor ≤ 20% and ceiling ≥ 80%; controls require floor
 ≥ 80%. A contaminated or incomplete reference cannot establish admission.
 
+### Judge model pins
+
+Brief tasks are graded by two judges: claude-code (primary, decides the verdict)
+and codex (second, measures agreement). Pin both so a CLI update cannot change
+the grader between batteries. The baseline pins are `claude-opus-5-5` on the
+claude-code harness and `gpt-6.1-sol` on the codex harness:
+
+```bash
+bin/hq-sew gap calibrate --harness codex --model MODEL_ID --reps 5 --wheelhouse /tmp/gap-wheelhouse --judge-model claude-opus-5-5 --second-judge-model gpt-6.1-sol
+bin/hq-sew gap run --harness codex --model MODEL_ID --arm floor --arm ceiling --reps 3 --wheelhouse /tmp/gap-wheelhouse --run-root /tmp/gap-battery --judge-model claude-opus-5-5 --second-judge-model gpt-6.1-sol
+```
+
+`--judge-model` pins the primary judge and `--second-judge-model` the second.
+With `SEW_GAP_JUDGES=claude-code` there is no second judge, and
+`--second-judge-model` is refused. The flags apply when the selected tasks
+include a brief; code tasks are graded by their verifier and record no judges.
+
+The calibration record and the battery's `runner-state.json` both carry a
+`judges` list with each judge's `model_id` and `model_origin`, plus
+`judge_warnings`. A battery whose judge models differ from its calibration's is
+refused before any state is written, and so is a resume whose judges changed:
+calibration and battery must share judges. Pass the same flags to both, or
+recalibrate. A calibration written before judge recording has no list to
+compare; the battery runs and its manifest warns. Judge entries inside each
+stored grade also carry the `model_id`, or `unrecorded`.
+
+With no flag a judge runs on its harness default, as before. The manifest then
+records the model the harness reports (codex: the model its config selects), or
+`unrecorded`, and a warning that the judge is not pinned. Treat a battery with
+an `unrecorded` judge as not reproducible. `gap recalibrate` and `gap agree`
+take no judge flags yet, so they run unpinned.
+
 ## Project cost, run and resume
 
 Dry-run reads calibration and its usage bundles, without spawning a harness,

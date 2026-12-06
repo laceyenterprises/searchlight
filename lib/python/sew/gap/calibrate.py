@@ -29,6 +29,7 @@ from ..runner import (
 from ..schema import SchemaError, load_document
 from ..state import default_state_root
 from .catalog import load_gap_tasks
+from .judges import judge_manifest
 from .source_text import looks_like_html, readable_text
 
 
@@ -448,6 +449,8 @@ def calibrate(
     execute=None,
     grader=None,
     judges=None,
+    judge_model=None,
+    second_judge_model=None,
     resume=None,
     _previous=None,
 ):
@@ -486,7 +489,8 @@ def calibrate(
     if judges is None and any(tasks[t]["task_type"] == "brief" for t in selected):
         from .judges import default_brief_judges
 
-        judges = default_brief_judges(harness_auth)
+        judges = default_brief_judges(harness_auth, judge_model, second_judge_model)
+    manifest = judge_manifest(judges or [])
     execute = execute or run_harness
     grader = grader or _grade
     date = datetime.now(timezone.utc).isoformat()
@@ -653,6 +657,7 @@ def calibrate(
             "reps": reps,
             "thresholds": {"max_floor": max_floor, "min_ceiling": min_ceiling},
             "tasks": entries,
+            **manifest,
         }
         if resume is not None:
             record["resumed_from"] = resume

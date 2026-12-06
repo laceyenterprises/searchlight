@@ -778,6 +778,8 @@ def _gap_run(args):
         dry_run=args.dry_run,
         wheelhouse=args.wheelhouse,
         harness_auth=args.harness_auth,
+        judge_model=args.judge_model,
+        second_judge_model=args.second_judge_model,
         provider_exposures=load_provider_exposures(args.provider_mcp_config)
         if args.provider_mcp_config and not args.dry_run
         else None,
@@ -804,6 +806,8 @@ def _gap_calibrate(args):
         resume=args.resume,
         export=args.export,
         harness_auth=args.harness_auth,
+        judge_model=args.judge_model,
+        second_judge_model=args.second_judge_model,
     )
     print(render_calibration(record))
     print(f"  -> {path}")
@@ -1246,6 +1250,14 @@ def build_parser() -> argparse.ArgumentParser:
     gap_run.add_argument("--provider-mcp-config", type=Path)
     gap_run.add_argument("--harness-auth", choices=("broker", "account", "litellm"))
     gap_run.add_argument("--price-table", type=Path)
+    gap_run.add_argument(
+        "--judge-model",
+        help="pin the primary (claude-code) brief judge's model; recorded in the manifest",
+    )
+    gap_run.add_argument(
+        "--second-judge-model",
+        help="pin the second (codex) brief judge's model; recorded in the manifest",
+    )
     gap_run.set_defaults(func=_gap_run)
     calibration = gap_sub.add_parser(
         "calibrate", help="run floor and ceiling admission references"
@@ -1277,6 +1289,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--export", type=Path, help="explicit reviewed-record export path"
     )
     calibration.add_argument("--harness-auth", choices=("broker", "account"))
+    calibration.add_argument(
+        "--judge-model",
+        help="pin the primary (claude-code) brief judge's model; recorded in the manifest",
+    )
+    calibration.add_argument(
+        "--second-judge-model",
+        help="pin the second (codex) brief judge's model; recorded in the manifest",
+    )
     calibration.set_defaults(func=_gap_calibrate)
     backfill = gap_sub.add_parser(
         "calibrate-backfill",
