@@ -45,6 +45,7 @@ jobs:
           CI_EVENT: ${{ github.event_name }}
           CI_BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
           CI_HEAD: ${{ github.sha }}
+          CI_PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: python3 scripts/ci_scope.py
       - name: Fetch pull-request history
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'

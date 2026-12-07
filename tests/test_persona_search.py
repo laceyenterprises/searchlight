@@ -1,5 +1,6 @@
 """Offline contracts for all seven search arms and five task families."""
 
+import json
 from dataclasses import asdict, replace
 from datetime import date
 
@@ -548,7 +549,9 @@ def test_unsupported_claims_use_only_the_selected_source():
     assert "45678" not in model.payloads[1]["page"]
 
 
-@pytest.mark.parametrize("source_name", ["Excluded Creator", "Excluded\u034f Creator"])
+@pytest.mark.parametrize(
+    "source_name", ["Excluded Creator", "Excluded\u034f Creator", "Excluded\u200b Creator"]
+)
 def test_filters_contact_and_optout_entries_before_extraction(source_name):
     task = search.search_task("discovery", PERSONA)
     model = Extractor(
@@ -570,13 +573,62 @@ def test_filters_contact_and_optout_entries_before_extraction(source_name):
         responses,
         optouts=OptOuts(names=frozenset({"excluded creator"})),
     )
-    assert "contact@contact.example" not in repr(model.payloads)
-    assert "endorses this post" not in repr(model.payloads)
+    forbidden = (
+        "contact@contact.example",
+        "endorses this post",
+        source_name.casefold(),
+        "excluded creator",
+    )
+    assert model.payloads
+    assert model.payloads[0]["instructions"] == evidence.EXTRACT
+    assert "Public handle: @example-voice." in model.payloads[0]["sources"][0]["text"]
+    for payload in model.payloads:
+        # Inspect JSON keys and values without escaping invisible Unicode.
+        folded = json.dumps(payload, ensure_ascii=False).casefold()
+        for term in forbidden:
+            assert term not in folded
     assert [drop.reason for drop in result.evidence.dropped] == [
         "disallowed_value",
         "opted_out",
     ]
     assert result.evidence.records[0].source_url == "https://x.example/example-voice"
+
+
+@pytest.mark.parametrize(
+    ("wrapped_name", "name"),
+    [
+        ("Excluded Creator", "excluded creator"),
+        ("Excluded\nCreator", "excluded creator"),
+        ("Excluded\nCreator", "Ｅｘｃｌｕｄｅｄ\tCreator"),
+        ("Excluded\nResearch\nCreator", "excluded research creator"),
+    ],
+)
+def test_opted_out_name_is_removed_from_answer_and_both_model_passages(
+    wrapped_name, name
+):
+    arm = "exa.research"
+    url = "https://public.example/profile"
+    public = "Public handle: @example-voice."
+    passage = f"{public}\nEndorsed by {wrapped_name} on Tuesday."
+    model = Extractor([{"field": "handle", "value": "example-voice", "source": 1}])
+    result, _ = _run(
+        arm,
+        search.search_task("discovery", PERSONA),
+        model,
+        recorded(arm, url, passage),
+        optouts=OptOuts(names=frozenset({name})),
+    )
+    assert [record.value for record in result.evidence.records] == ["example-voice"]
+    extract, verify = model.payloads
+    assert extract["answer"] == public
+    assert extract["sources"][0]["text"] == public
+    assert verify["page"] == public
+
+
+def test_filtering_contact_line_cannot_reassemble_opted_out_name():
+    optouts = OptOuts(names=frozenset({"excluded creator"}))
+    text = "Public text\nExcluded\nContact email@public.example\nCreator"
+    assert evidence._safe_text(text, optouts, "") == "Public text"
 
 
 def test_opted_out_creator_is_not_queried():
@@ -675,10 +727,11 @@ def test_bare_opted_out_domains_are_removed_from_sources_and_claims(platform, do
     assert [record.value for record in result.evidence.records] == [f"other-{domain}"]
 
 
-def test_bracketed_url_decodes_opted_out_bluesky_handle():
+@pytest.mark.parametrize("prefix", ["", "@", "%40"])
+def test_bracketed_url_decodes_opted_out_bluesky_handle(prefix):
     optouts = OptOuts(handles=frozenset({"example-voice"}))
     assert evidence.opted_out(
-        "[https://bsky.app/profile/%65xample-voice.bsky.social]", optouts
+        f"[https://bsky.app/profile/{prefix}%65xample-voice.bsky.social]", optouts
     )
 
 
@@ -689,6 +742,7 @@ def test_bracketed_url_decodes_opted_out_bluesky_handle():
         ("medium", "https://example-voice.medium.com/post"),
         ("github", "https://example-voice.github.io/post"),
         ("bluesky", "https://bsky.app/profile/example-voice.bsky.social"),
+        ("bluesky", "https://bsky.app/profile/@%65xample-voice.bsky.social"),
     ],
 )
 def test_opted_out_url_is_neither_fetched_nor_sent_as_text(platform, url):
@@ -722,6 +776,37 @@ def test_subdomain_creator_with_stated_count_can_earn_credit():
     responses = recorded("brave.search", url, "This newsletter has 2000 followers.")
     result, _ = _run("brave.search", task, model, responses)
     assert [record.value for record in result.evidence.records] == [2000]
+
+
+@pytest.mark.parametrize(
+    ("platform", "handle", "mention", "matches"),
+    [
+        ("bluesky", "example-voice", "@example-voice.bsky.social", True),
+        ("bluesky", "example-voice.bsky.social", "@example-voice.bsky.social", True),
+        ("bluesky", "example-voice", "@example-voice.bsky.social.example", False),
+        ("bluesky", "example-voice", "@other-example-voice.bsky.social", False),
+        ("bluesky", "voice.example", "@voice.example.bsky.social", False),
+        ("x", "example-voice", "@example-voice.bsky.social", False),
+    ],
+)
+def test_secondary_source_requires_exact_account_mention(
+    platform, handle, mention, matches
+):
+    creator = replace(CREATOR, accounts=(PublicAccount(platform, handle),))
+    task = search.search_task("metrics", PERSONA, creator=creator)
+    model = Extractor([{"field": "followers", "value": 12345, "source": 1}])
+    responses = recorded(
+        "brave.search",
+        "https://public.example/creator-metrics",
+        f"{mention} has 12345 followers.",
+    )
+    result, _ = _run("brave.search", task, model, responses)
+    if matches:
+        assert [record.value for record in result.evidence.records] == [12345]
+        assert not result.evidence.dropped
+    else:
+        assert not result.evidence.records
+        assert result.evidence.dropped == (evidence.DroppedClaim(1, "identity_mismatch"),)
 
 
 def test_firecrawl_description_alone_is_not_page_evidence():

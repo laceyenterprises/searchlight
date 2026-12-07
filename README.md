@@ -305,7 +305,7 @@ Engineers from every tested service will read this. These are the limits to keep
 | Tavily | stdio MCP server | `tavily-mcp@0.2.22` | 5 (search, extract, crawl, map, research) |
 | Exa | stdio MCP server | `exa-mcp-server@3.5.1` | 2 (`web_search_exa`, `web_fetch_exa`) at defaults: `auto`, 10 results, highlights |
 | Parallel | hosted MCP via `mcp-remote@0.17.4` | `search.parallel.ai/mcp-oauth` | 2 (`web_search`, `web_fetch`), no mode override |
-| Firecrawl | stdio MCP server | `firecrawl-mcp@3.42.0` | 29 (search, scrape, crawl, map, extract, agent, research, monitor, …) |
+| Firecrawl | stdio MCP server | `firecrawl-mcp@3.42.0` | 29 pricing entries, 26 tools exposed by the relay (search, scrape, crawl, map, agent, research, monitor, …) |
 | Perplexity | stdio MCP server | `@perplexity-ai/mcp-server@1.5.0` | 4 (search, ask, research, reason) |
 | native | harness built-in | Claude Code 2.1.282 / codex `--search` | WebSearch + WebFetch (Claude Code); built-in search and page views (codex) |
 | native (OSS) | harness built-in | Opencode >= 1.19.6 (pending re-qualification) | `websearch` + `webfetch` (Opencode); not applicable on Hermes Agent and Pi |
@@ -315,10 +315,10 @@ measured the previous pins (Brave 2.1.4, Exa 3.4.1, Firecrawl 3.26.0, `mcp-remot
 in the config as `<vendor>@baseline` entries under `baseline_providers` for one battery, so a pin change is its own axis.
 To run one, give its server config to the base provider id in a provider MCP config.
 
-Searchlight requires its stdio relay for Firecrawl. It filters discovery and rejects calls outside the manifest,
-including calls to the Alexandria library, people/company and jobs tools. It also rejects `firecrawl_scrape` requests
-with an `alexandria` argument, which can bill by capability. Launches matching only the manifest's `firecrawl@baseline`
-configuration keep server-defined tool exposure.
+Searchlight requires its stdio relay for Brave 2.2.0, Perplexity 1.5.0, and Firecrawl launches other than the
+manifest's baseline. It filters discovery and rejects calls outside the manifest, including `brave_answers`,
+Firecrawl's structured-data tools, and `perplexity_context`. It rejects Firecrawl scrape requests with an
+`alexandria` argument, which can bill by capability. Baseline pins keep their historical launch behavior.
 
 ## Quickstart
 
@@ -407,12 +407,13 @@ flowchart LR
   Built-in search: WebSearch + WebFetch, not applicable on an OSS model. GAP: yes.
 - **Codex** (`codex`, `SEW_CODEX_BIN`): its own models or a `litellm/<route>`. Built-in search: `--search`, not
   applicable on an OSS model. GAP: yes.
-- **Hermes Agent** (`hermes` 0.23.6 or newer, pending re-qualification; `SEW_HERMES_BIN`): a `litellm/<route>` only. Built-in search: not
-  applicable. GAP: not yet.
+- **Hermes Agent** (`hermes` 0.16.0, `SEW_HERMES_BIN`): a `litellm/<route>` only. Built-in search: not
+  applicable. GAP code cells use the portable sandbox.
 - **Opencode** (`opencode` 1.19.6 or newer, pending re-qualification; `SEW_OPENCODE_BIN`): a `litellm/<route>` only. Built-in search:
   `websearch` + `webfetch`. GAP: not yet.
-- **Pi** (`pi` 1.8.0 or newer, pending re-qualification, from npm `@earendil-works/pi-coding-agent` with Node.js; `SEW_PI_BIN`): a `litellm/<route>` only. Built-in search: not
-  applicable. GAP: not yet.
+- **Pi** (`pi` 1.8.0 or newer, pending re-qualification, from npm `@earendil-works/pi-coding-agent`
+  with Node.js 22.19.0 or newer; `SEW_PI_BIN`): a `litellm/<route>` only. Built-in search:
+  not applicable. GAP: not yet.
 
 `sew doctor` checks each OSS harness's version with `--version`, without a model call.
 GAP calibration and batteries accept `claude-code` and `codex`; code cells on the OSS
@@ -436,7 +437,7 @@ qualify search arms or native resume.
    [example route list](config/litellm-example.yaml) maps every catalog route to an
    upstream model and reads each upstream key from LiteLLM's own environment. It holds
    no credentials.
-2. **Pick models.** The [OSS catalog](config/oss-models.yaml) contains the seven
+2. **Pick models.** The [OSS catalog](config/oss-models.yaml) lists the
    `litellm/<route>` model ids, their context and output limits, and dated rates. A
    route's LiteLLM `model_name` must match the catalog route.
 3. **Configure `sew.yaml`:**
@@ -509,7 +510,7 @@ space per panel, and expands the finding's height to fit every row.
 
 ### Hermes Agent search cells
 
-Hermes Agent search cells require Hermes >= 0.23.6 (pending re-qualification) and the opt-in OSS
+Hermes Agent cells require exactly Hermes 0.16.0 and the opt-in OSS
 configuration described above. Set `SEW_HERMES_BIN` to override its binary.
 Select an explicit `litellm/<route>` model. Each cell creates a fresh
 `HERMES_HOME/config.yaml`, uses a custom OpenAI-compatible provider with the
@@ -519,9 +520,12 @@ arm is unavailable in this adapter. GAP code cells add the `terminal` and `file`
 toolsets under the bench's portable sandbox; see
 [OSS harness code cells](lib/python/sew/gap/WORKSPACE.md#ohm-08-oss-harness-code-cells).
 
+The adapter checks the executable's version before launching a canary or task.
+Hermes 0.16.0 runs the one-shot turn in the cell process group. In Hermes 0.23.6,
+`-z` connects to a separate gateway. [Hermes 0.23.6 source](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/hermes_cli/gateway_chat.py#L185-L196)
+
 The adapter uses `hermes -z PROMPT -m ROUTE --provider custom:searchlight
---ignore-rules` (plus `-t SERVER` for provider arms), last verified with 0.16.0
-`hermes --help`; the 0.23.6 floor has not been re-qualified. One-shot stdout contains only final text; the driver polls
+--ignore-rules` (plus `-t SERVER` for provider arms). One-shot stdout contains only final text. The driver polls
 `HERMES_HOME/state.db` for machine-readable messages, tool calls and session
 usage. A separate thread reads stdout; the driver waits at most 50 ms for queued
 stdout before polling the ledger, so silent or partial-line output cannot block
@@ -541,7 +545,7 @@ Opencode >= 1.19.6 (pending re-qualification) with OSS models, including its cli
 ### Pi search cells (support only)
 
 Pi requires version 1.8.0 or newer (pending re-qualification; npm package
-`@earendil-works/pi-coding-agent`), Node.js, an enabled `oss` configuration,
+`@earendil-works/pi-coding-agent`), Node.js 22.19.0 or newer, an enabled `oss` configuration,
 a catalog `litellm/<route>` model and a scoped LiteLLM key. `sew doctor` checks
 its version; `SEW_PI_BIN` selects an alternate binary. Preview a cell without
 calling a model:

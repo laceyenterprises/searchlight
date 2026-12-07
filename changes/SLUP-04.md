@@ -14,11 +14,11 @@ Source for every row: `https://registry.npmjs.org/<package>` (`time` and `versio
 `https://registry.npmjs.org/<package>/-/<name>-<version>.tgz`, read 2026-12-06. Each from and to version exists.
 Tool names were read from the unpacked tarballs' `registerTool` and `addTool` calls, not by running any server.
 
-**Allow-lists.** Every allow-listed tool exists under the same name at the new pin, so no bump was stopped:
-all 8 Brave tools, `web_search_exa` and `web_fetch_exa`, all 29 Firecrawl tools, all 4 Perplexity tools, and
-Parallel's `web_search` and `web_fetch` (hosted; not checkable from a package, and unchanged). Exa 3.5.1 keeps the
-tariff's assumptions: `auto` search type, 10 results, highlights only. Its new opt-in `DYNAMIC_HIGHLIGHTS` setting is
-off unless set.
+**Allow-lists.** The manifests retain their pricing entries across the pin changes. Default stdio discovery for
+Firecrawl 3.26.0 advertises all 29 listed tools. Firecrawl 3.42.0 no longer advertises `firecrawl_extract`,
+`firecrawl_find_tools`, or `firecrawl_research_search_github`, so its relay exposes 26 listed tools. Exa 3.5.1 keeps
+the tariff's assumptions of `auto` search type, 10 results, and highlights only. Its opt-in `DYNAMIC_HIGHLIGHTS`
+setting is off by default.
 
 **Changed tool descriptions and surfaces.**
 - Brave: `brave_summarizer` is now marked "DEPRECATED ... Prefer brave_answers" but remains available. 2.2.0 adds
@@ -46,7 +46,16 @@ MCP config. They render on the methodology page as "<Vendor> (baseline)" cards. 
 `python3 scripts/build_site.py`. Tests: `tests/test_provider_availability.py` (every arm and baseline is an exact pin),
 `tests/test_vendor_pricing.py` (pins, baselines, Firecrawl data tools absent, baseline rendering).
 
-`enabled_tools` is a pricing-parity manifest. Searchlight's stdio relay applies the Firecrawl list to discovery and
-calls for Firecrawl launches and refuses them when the relay is unavailable. A launch matching only the manifest's
-`firecrawl@baseline` entry keeps server-defined tool exposure as its pin rotates. The stdio regression test
-verifies that excluded calls never reach Firecrawl and that ordinary search and scrape still pass through.
+`enabled_tools` is a pricing-parity manifest. Searchlight's stdio relay applies it to discovery and calls for Brave
+2.2.0, Perplexity 1.5.0, and Firecrawl launches that match anything other than the manifest's baseline alone.
+The other arms and baselines keep their server-defined tool exposure. The stdio regression tests verify that excluded calls never reach any of the
+three servers and that ordinary search and Firecrawl scrape still work.
+
+Refresh the [default stdio discovery snapshot](../fixtures/pricing/mcp-tool-lists.json) with Python, Node and npm
+from the repository root. The capture initializes the refreshed and baseline Brave, Firecrawl and Perplexity pins
+with placeholder API keys and reads every `tools/list` page.
+
+```sh
+python3 bin/capture-mcp-tool-lists > fixtures/pricing/mcp-tool-lists.tmp &&
+  mv fixtures/pricing/mcp-tool-lists.tmp fixtures/pricing/mcp-tool-lists.json
+```

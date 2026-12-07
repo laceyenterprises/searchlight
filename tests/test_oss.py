@@ -142,7 +142,7 @@ def test_catalog_costs_and_unknown():
     table = load_price_table()
     result = model_cost('litellm/glm-5.2', usage, table)
     assert result['amount_usd'] == pytest.approx(6.06)
-    assert result['price_as_of'] == '2026-10-06'
+    assert result['price_as_of'] == '2026-12-06'
     assert result['assumed_rate']['rate_basis'] == 'list'
     assert model_cost('litellm/local/qwen3-coder-next-80b-a3b-6bit', usage, table)['amount_usd'] == 0
     assert model_cost('litellm/unknown', usage, table)['reason'].endswith('no_published_rate')
@@ -265,23 +265,40 @@ def test_new_models_have_a_catalog_price_row_and_a_litellm_route(route):
     assert cost['amount_usd'] == pytest.approx(sum(SLUP08_RATES[route]))
 
 
+@pytest.mark.parametrize('breakdown,amount,basis,note', [
+    ({'cache_write_5m': 1_000_000}, 2, 'inferred', None),
+    ({'cache_write_1h': 1_000_000}, 4, 'inferred', None),
+    ({}, 2, 'estimated', 'cache_write_ttl_unknown_priced_at_5m_rate'),
+])
+def test_kimi_k31_pro_cache_write_prices(breakdown, amount, basis, note):
+    usage = {
+        'accounting_source': 'measured', 'input': 1_000_000, 'output': 0,
+        'cache_write': 1_000_000, **breakdown,
+    }
+    cost = model_cost('litellm/kimi-k3.1-pro', usage, load_price_table())
+    assert cost['amount_usd'] == pytest.approx(amount)
+    assert cost['basis'] == basis
+    assert cost.get('pricing_note') == note
+    assert cost['assumed_rate']['cache_write_rate_source'] == 'published_cache_write_rate'
+
+
 def test_earlier_catalog_pins_are_unchanged():
     catalog = oss.load_catalog()
     assert catalog['glm-5.2']['input_usd_per_mtok'] == 1.4 and catalog['kimi-k3']['output_usd_per_mtok'] == 15
     assert catalog['together/deepseek-v4.1-flash']['upstream'] == 'deepseek-ai/DeepSeek-V4.1-Flash'
 
 
-def test_harness_floors_match_their_stubs_and_docs():
+def test_harness_versions_match_their_stubs_and_docs():
     from sew.harnesses import hermes, opencode, pi
-    assert hermes.MIN_VERSION == (0, 23, 6) and opencode.MIN_VERSION == '1.19.6' and pi.MIN_VERSION == '1.8.0'
+    assert hermes.QUALIFIED_VERSION == '0.16.0' and opencode.MIN_VERSION == '1.19.6' and pi.MIN_VERSION == '1.8.0'
     root = Path(__file__).resolve().parents[1]
     table = (root / 'WORKBENCH.md').read_text()
-    for row in ('| Hermes Agent | 0.23.6 (pending re-qualification) |',
+    for row in ('| Hermes Agent | 0.16.0 (required) |',
                 '| Opencode | 1.19.6 (pending re-qualification) |',
                 '| Pi (npm `@earendil-works/pi-coding-agent`) | 1.8.0 (pending re-qualification) |'):
         assert row in table
     readme = (root / 'README.md').read_text()
-    for text in ('`hermes` 0.23.6 or newer, pending re-qualification', '`opencode` 1.19.6 or newer, pending re-qualification',
+    for text in ('`hermes` 0.16.0, `SEW_HERMES_BIN`', '`opencode` 1.19.6 or newer, pending re-qualification',
                  '`pi` 1.8.0 or newer, pending re-qualification, from npm `@earendil-works/pi-coding-agent`'):
         assert text in readme
     assert 'mariozechner' not in readme + table
@@ -338,3 +355,21 @@ def test_full_doctor_oss_output(tmp_path, monkeypatch):
     output = doctor(env)
     assert 'oss models   enabled (SEW_OSS_ENABLED)' in output and f'{len(oss.load_catalog())}/{len(oss.load_catalog())} listed' in output
     assert 'fake-proxy' not in output
+
+
+def test_deepseek_cached_input_rate_and_unread_rows_keep_their_date():
+    catalog = oss.load_catalog()
+    assert catalog['together/deepseek-v4.1-flash']['cached_input_usd_per_mtok'] == 0.006
+    assert {n: r['as_of'] for n, r in catalog.items() if r['as_of'] != '2026-12-06'} == {
+        'kimi-k3': '2026-10-06',
+        'local/qwen3-coder-next-80b-a3b-6bit': '2026-10-06',
+    }
+    assert {
+        "glm-5.2",
+        "kimi-k3",
+        "fireworks/kimi-k3",
+        "together/deepseek-v4.1-flash",
+        "baseten/glm-5.3-flash",
+        "fireworks/qwen3.8-max",
+        "local/qwen3-coder-next-80b-a3b-6bit",
+    } <= catalog.keys()

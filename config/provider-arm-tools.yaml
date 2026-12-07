@@ -2,6 +2,7 @@ version: 1
 source: 2026-10-03 GAP battery MCP configuration and transcript system init tools;
   refreshed 2026-10-05; pins refreshed 2026-12-06 with unchanged allow-lists (SLUP-04)
 providers:
+  # The stdio relay enforces this pin's enabled_tools list, excluding brave_answers.
   brave:
     command: npx
     args:
@@ -71,6 +72,7 @@ providers:
     enabled_tools:
     - web_fetch
     - web_search
+  # The stdio relay enforces this pin's enabled_tools list, excluding perplexity_context.
   perplexity:
     command: npx
     args:
