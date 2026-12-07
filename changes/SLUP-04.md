@@ -46,7 +46,10 @@ MCP config. They render on the methodology page as "<Vendor> (baseline)" cards. 
 `python3 scripts/build_site.py`. Tests: `tests/test_provider_availability.py` (every arm and baseline is an exact pin),
 `tests/test_vendor_pricing.py` (pins, baselines, Firecrawl data tools absent, baseline rendering).
 
-`enabled_tools` is a pricing-parity manifest. Searchlight's stdio relay applies it to discovery and calls for Brave
-2.2.0, Firecrawl 3.42.0 and Perplexity 1.5.0. These pins require the relay. The other arms and the baselines keep
-their server-defined tool exposure. The stdio regression tests verify that excluded calls never reach any of the
-three servers and that ordinary search and Firecrawl scrape still work.
+`enabled_tools` is a pricing-parity manifest. Brave, Firecrawl and Perplexity require stdio so the relay can apply
+the manifest to tool discovery and calls. A recognized `npx` or `npm exec` launch of the exact manifest baseline
+keeps the server-defined tool exposure and can run without the relay. Other launch forms for these providers
+require the relay, including unpinned packages and local executables. Execution preflight checks that the relay
+is available before launching cells. Suite and GAP projections can run without loading the provider MCP config.
+The stdio regression tests verify that excluded calls never reach any of the three servers and that ordinary
+search and Firecrawl scrape still work.

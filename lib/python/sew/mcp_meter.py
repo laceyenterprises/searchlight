@@ -56,11 +56,11 @@ OBSERVATION_FAILED = "mcp_meter_snapshot_write_failed"
 OBSERVATION_FAILURE_REF = "artifacts/meter-observation-failed.txt"
 RATE_LIMIT_MARKERS = ("429", "rate limit", "rate-limit", "too many requests")
 BRAVE_WEB_EMPTY_RESULT = "No web results found"
-# Only the known baseline releases of these packages may run without filtering.
-TOOL_FILTER_BASELINES = {
-    "@brave/brave-search-mcp-server": ("brave", "2.1.4"),
-    "firecrawl-mcp": ("firecrawl", "3.26.0"),
-    "@perplexity-ai/mcp-server": ("perplexity", "1.3.0"),
+# Only verified baseline launches of these providers may run without filtering.
+TOOL_FILTER_PACKAGES = {
+    "brave": ("@brave/brave-search-mcp-server", "brave-search-mcp-server"),
+    "firecrawl": ("firecrawl-mcp", "firecrawl-mcp"),
+    "perplexity": ("@perplexity-ai/mcp-server", "perplexity-mcp"),
 }
 # Names of ordinary tool inputs that are safe to describe in a published record.
 # Pricing selectors are added from the checked-in tariff for the called tool.
@@ -810,37 +810,85 @@ def _vendor_environment(core: SimpleNamespace | None) -> dict[str, str]:
     return env
 
 
-def _requires_tool_filter(provider_id: str, command_args: Sequence[Any]) -> bool:
-    restricted = False
+def _npm_launch_spec(command: str, args: Sequence[Any], executable: str) -> str | None:
+    """Recognize direct npm launches with one package and its own executable."""
+    if command == "npm" and list(args[:1]) == ["exec"]:
+        args = args[1:]
+    elif command != "npx":
+        return None
+    while args and args[0] in ("-y", "--yes"):
+        args = args[1:]
+
+    match list(args):
+        case ["--", str(spec)]:
+            return spec
+        case [str(spec)] if command == "npx":
+            return spec
+        case ["-p" | "--package", str(spec), run] if command == "npx" and run == executable:
+            return spec
+        case [option, str(spec), "--", run] if run == executable and (
+            option == "--package" or (command == "npx" and option == "-p")
+        ):
+            return spec
+        case [str(option), *tail] if option.startswith("--package=") or (
+            command == "npx" and option.startswith("-p=")
+        ):
+            if tail == ["--", executable] or (command == "npx" and tail == [executable]):
+                return option.split("=", 1)[1]
+    return None
+
+
+def _requires_tool_filter(provider_id: str, command: str, command_args: Sequence[Any]) -> bool:
     for arg in command_args:
         if not isinstance(arg, str):
             continue
         spec = arg.removeprefix("--package=").removeprefix("-p=")
         # npm accepts both package specs and aliases such as name@npm:package@version.
         spec = spec.split("@npm:", 1)[-1].removeprefix("npm:")
-        for package, (owner, baseline) in TOOL_FILTER_BASELINES.items():
-            if spec != package and not spec.startswith(f"{package}@"):
-                continue
-            if provider_id != owner:
+        for owner, (package, _) in TOOL_FILTER_PACKAGES.items():
+            if provider_id != owner and (spec == package or spec.startswith(f"{package}@")):
                 raise ValueError(f"The {package} package requires the {owner} provider ID")
-            if spec != f"{package}@{baseline}":
-                restricted = True
-    return restricted
+
+    if provider_id not in TOOL_FILTER_PACKAGES:
+        return False
+    package, executable = TOOL_FILTER_PACKAGES[provider_id]
+    spec = _npm_launch_spec(command, command_args, executable)
+    if spec is None or not re.fullmatch(rf"{re.escape(package)}@[0-9]+\.[0-9]+\.[0-9]+", spec):
+        return True
+
+    import yaml
+
+    from .catalog import module_root
+
+    try:
+        manifest = yaml.safe_load(
+            (module_root() / "config/provider-arm-tools.yaml").read_text(encoding="utf-8")
+        )
+    except FileNotFoundError:
+        return True
+    baseline = manifest.get("baseline_providers", {}).get(f"{provider_id}@baseline", {})
+    return spec != _npm_launch_spec(baseline.get("command", ""), baseline.get("args", []), executable)
 
 
-def validate_tool_relay(provider_id: str, server_config: Mapping[str, Any]) -> None:
-    """Check that a restricted provider config can use the relay without launching it."""
+def validate_tool_relay(
+    provider_id: str, server_config: Mapping[str, Any], *, check_availability: bool = True
+) -> None:
+    """Validate relay config and, for execution, check that the relay is available."""
 
-    args = server_config.get("args")
-    if not isinstance(args, (list, tuple)) or not _requires_tool_filter(provider_id, args):
-        return
+    args = server_config.get("args", [])
     command = server_config.get("command")
-    if not isinstance(command, str) or not command or server_config.get("url"):
-        raise ValueError(f"The restricted {provider_id} pin requires a stdio command")
-    if not isinstance(args, list):
-        raise ValueError(f"The restricted {provider_id} pin requires a stdio args list")
-    if _core() is None:
-        raise RuntimeError(f"The {provider_id} tool restriction requires the MCP relay")
+    if provider_id in TOOL_FILTER_PACKAGES:
+        if not isinstance(command, str) or not command or server_config.get("url"):
+            raise ValueError(f"The restricted {provider_id} package requires a stdio command")
+        if not isinstance(args, list) or not all(isinstance(arg, str) for arg in args):
+            raise ValueError(
+                f"The restricted {provider_id} package requires a stdio args list of strings"
+            )
+    if isinstance(args, (list, tuple)) and _requires_tool_filter(
+        provider_id, command if isinstance(command, str) else "", args
+    ):
+        if check_availability and _core() is None:
+            raise RuntimeError(f"The {provider_id} tool restriction requires the MCP relay")
 
 
 class ArmCallMeter(CallMeter):
@@ -961,7 +1009,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not command:
         parser.error("the vendor MCP server command follows --")
     try:
-        restricted = _requires_tool_filter(args.provider, command[1:])
+        restricted = _requires_tool_filter(args.provider, command[0], command[1:])
     except ValueError as exc:
         parser.error(str(exc))
     if _core() is None:
@@ -1082,9 +1130,9 @@ def metered_server_config(
 ) -> dict[str, Any] | None:
     """The MCP server config that runs ``server_config`` behind the meter.
 
-    Only stdio servers (a ``command``) can be wrapped. Other servers and
-    optional metering fall back to the original config. Pins with tool
-    restrictions require the relay.
+    Only stdio servers (a ``command``) can be wrapped. Optional metering
+    falls back to the original config. Restricted providers require the
+    relay except for recognized launches of their manifest baselines.
     """
 
     validate_tool_relay(provider_id, server_config)

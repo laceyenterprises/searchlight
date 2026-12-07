@@ -824,7 +824,7 @@ def test_a_meter_without_the_shared_core_records_calls_unpriced(
     assert mcp_meter.load_tariffs() == {}
     assert (
         metered_server_config(
-            {"command": "vendor"}, provider_id="brave", run_id="r", call_dir=tmp_path
+            {"command": "vendor"}, provider_id="exa", run_id="r", call_dir=tmp_path
         )
         is None
     )
@@ -866,7 +866,7 @@ def test_a_checkout_without_the_shared_core_still_imports_and_relays(tmp_path: P
             "-m",
             "sew.mcp_meter",
             "--provider",
-            "brave",
+            "exa",
             "--run-id",
             "r",
             "--call-dir",

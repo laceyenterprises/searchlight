@@ -47,7 +47,7 @@ from .live_harness import (
 )
 from .pi_driver import PiHarnessDriver
 from . import harnesses
-from .mcp_meter import provider_available, validate_tool_relay
+from .mcp_meter import default_tariffs_path, provider_available, validate_tool_relay
 from .providers import make_provider
 from .schema import (
     SchemaError,
@@ -520,6 +520,11 @@ def load_provider_exposures(
     doc = load_document(path)
     if not isinstance(doc, Mapping) or not doc:
         raise RunnerError(f"{path}: expected a mapping of provider id to MCP server config")
+    from .meter_core import load_tariffs
+    from .pricing_coverage import configured_pricing_tools, require_pricing_parity
+
+    # Pricing parity reads the registry even when execution cannot use the relay.
+    tariffs = load_tariffs(default_tariffs_path())
     exposures = {}
     for provider_id, server_config in doc.items():
         if provider_id not in PROVIDER_SERVER_NAMES:
@@ -530,15 +535,14 @@ def load_provider_exposures(
         if not isinstance(server_config, Mapping) or not server_config:
             raise RunnerError(f"{path}: {provider_id} needs a non-empty MCP server config")
         server = PROVIDER_SERVER_NAMES[provider_id]
-        from .pricing_coverage import configured_pricing_tools, require_pricing_parity
-
         resolved_config = _resolve_env_refs(server_config, source, f"{path}: {provider_id}")
         try:
-            validate_tool_relay(provider_id, resolved_config)
+            validate_tool_relay(provider_id, resolved_config, check_availability=False)
             require_pricing_parity(
-                {provider_id: configured_pricing_tools(provider_id, resolved_config)}
+                {provider_id: configured_pricing_tools(provider_id, resolved_config)},
+                tariffs=tariffs,
             )
-        except (RuntimeError, ValueError) as exc:
+        except ValueError as exc:
             raise RunnerError(f"{path}: {exc}") from exc
         exposures[provider_id] = ProviderExposure(
             provider_id=provider_id,

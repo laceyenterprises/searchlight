@@ -458,11 +458,9 @@ def test_preflight_requires_relay_before_running_any_arm(tmp_path, fake_harness,
         "brave:\n  command: npx\n  args: ['--package=@brave/brave-search-mcp-server@2.2.0']\n",
         encoding="utf-8",
     )
-    exposures = load_provider_exposures(config, {})
     monkeypatch.setattr("sew.mcp_meter._core_cache", [None])
+    exposures = load_provider_exposures(config, {})
     message = "brave tool restriction requires the MCP relay"
-    with pytest.raises(RunnerError, match=message):
-        load_provider_exposures(config, {})
     runner = SuiteRunner(
         module_base=module_base,
         state_root=tmp_path / "state",
@@ -999,6 +997,17 @@ def test_a_fixture_run_cannot_be_resumed_in_live_mode(tmp_path: Path, fake_harne
     assert live["suite_run_id"] != fixture["suite_run_id"]
 
 
+def test_live_cli_dry_run_skips_provider_config(monkeypatch, capsys):
+    from sew.cli import main
+
+    monkeypatch.setattr("sew.cli.load_provider_exposures", lambda *_: pytest.fail("config read"))
+    assert main([
+        "run", "--suite", "lighthouse", "--mode", "live", "--dry-run",
+        "--provider-mcp-config", "/missing",
+    ]) == 0
+    assert json.loads(capsys.readouterr().out)["total_cells"] > 0
+
+
 def test_pi_live_requires_catalog_model_before_spawn(tmp_path: Path, fake_harness: Path) -> None:
     module_base = _module(tmp_path, providers=["exa"], harnesses={"pi": ["oss-small"]})
     config = tmp_path / "mcp.yaml"
@@ -1054,15 +1063,15 @@ def test_provider_mcp_config_resolves_env_references_and_fails_closed(
 ) -> None:
     config = tmp_path / "mcp.json"
     config.write_text(
-        json.dumps({"firecrawl": {"url": "https://mcp.example/${SEW_FC_KEY}/sse"}}),
+        json.dumps({"exa": {"url": "https://mcp.example/${SEW_EXA_KEY}/sse"}}),
         encoding="utf-8",
     )
 
-    exposure = load_provider_exposures(config, {"SEW_FC_KEY": "fc-key"})["firecrawl"]
-    assert exposure.mcp_server_name == "firecrawl"
-    assert exposure.mcp_server_config == {"url": "https://mcp.example/fc-key/sse"}
+    exposure = load_provider_exposures(config, {"SEW_EXA_KEY": "exa-key"})["exa"]
+    assert exposure.mcp_server_name == "exa"
+    assert exposure.mcp_server_config == {"url": "https://mcp.example/exa-key/sse"}
 
-    with pytest.raises(RunnerError, match=r"references \$\{SEW_FC_KEY\}, which is unset"):
+    with pytest.raises(RunnerError, match=r"references \$\{SEW_EXA_KEY\}, which is unset"):
         load_provider_exposures(config, {})
     config.write_text(json.dumps({"google": {"command": "x"}}), encoding="utf-8")
     with pytest.raises(RunnerError, match="unknown provider arm 'google'"):

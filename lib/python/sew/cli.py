@@ -342,7 +342,7 @@ def _runner_budgets(args: argparse.Namespace) -> OperatorBudgets | None:
 
 def _run_suite(args: argparse.Namespace) -> int:
     live_executor = None
-    if args.mode == "live":
+    if args.mode == "live" and not args.dry_run:
         selected_auth = broker_auth.auth_source(args.harness_auth)
         print(
             f"harness auth source: {selected_auth} "
