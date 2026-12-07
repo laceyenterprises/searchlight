@@ -8,7 +8,7 @@ from urllib.parse import unquote
 from ..governed_credentials import PLACEHOLDER
 from ..providers import CredentialUnavailable
 from .arms.evidence import _CONTACT, _URL_IN_VALUE, _iso_date, _valid_value, opted_out
-from .arms.records import post_link, profile
+from .arms.records import post_link, profile, web_parts
 from .arms.search import FIELDS
 from .arms.structured import _community_url, _job_url
 from .policy import PersonaError, _identity_text
@@ -118,7 +118,22 @@ def unsafe_text(text, credentials, optouts):
     )
 
 
-def project(raw, cell, arm, day, credentials, optouts):
+def _community_labels(url):
+    host, path = web_parts(url)
+    parts = path.split("/")
+    if host == "reddit.com":
+        subreddit = parts[2]
+        return {subreddit, subreddit.replace("_", " ")}, set()
+    if host == "github.com":
+        owner, repo = parts[1:3]
+        return {repo, f"{owner}/{repo}"}, set()
+    if host == "x.com" and parts[1] == "hashtag":
+        tag = parts[2]
+        return {tag, tag.replace("_", " ")}, {f"#{tag}"}
+    return set(), set()
+
+
+def project(raw, cell, arm, day, credentials, optouts, *, metrics_names=False):
     record = asdict(raw) if is_dataclass(raw) else raw
     if (
         not isinstance(record, dict)
@@ -137,10 +152,10 @@ def project(raw, cell, arm, day, credentials, optouts):
     if record["task"] != task or record["persona_or_subject"] != subject:
         raise PersonaError("persona evidence does not match its cell")
     field, value, as_of = (record[k] for k in ("field", "value", "as_of"))
-    if (
-        not isinstance(field, str)
-        or field not in set(FIELDS[task].split()) | _EXTRA_FIELDS[task]
-    ):
+    fields = set(FIELDS[task].split()) | _EXTRA_FIELDS[task]
+    if task == "metrics" and metrics_names:
+        fields.add("creator_name")
+    if not isinstance(field, str) or field not in fields:
         return None
     if field in _INT_FIELDS:
         valid = type(value) is int and 0 <= value <= 10**18
@@ -186,7 +201,9 @@ def project(raw, cell, arm, day, credentials, optouts):
     elif isinstance(value, str):
         if unsafe_text(value, credentials, optouts):
             return None
-        slug = url.rsplit("/", 1)[-1].casefold()
+        community_names, hashtags = (
+            _community_labels(url) if task == "communities" else (set(), set())
+        )
         allowed = {
             "profile": {account[1]} if account else set(),
             "handle": {account[1], "@" + account[1]} if account else set(),
@@ -203,8 +220,8 @@ def project(raw, cell, arm, day, credentials, optouts):
                 if _PUBLIC_LABEL.fullmatch(value)
                 and re.search(rf"(?<!\w){re.escape(skill)}(?!\w)", value, re.I)
             },
-            "community_name": {slug, slug.replace("_", " ")},
-            "hashtag": {"#" + slug},
+            "community_name": community_names,
+            "hashtag": hashtags,
         }
         if value.casefold() not in {item.casefold() for item in allowed.get(field, ())}:
             return None

@@ -27,6 +27,8 @@ LOW = "https://x.com/low_voice"
 OWNER = "https://x.com/account_owner"
 ALIAS = "https://x.com/withdrawn_alias"
 COMMUNITY = "https://www.reddit.com/r/examplebuilders"
+THREAD = f"{COMMUNITY}/comments/abc123"
+DISCUSSIONS = "https://github.com/example-org/repo/discussions"
 HASHTAG = "https://x.com/hashtag/exampletesting"
 JOB = "https://boards.greenhouse.io/example-org/jobs/123"
 CONTACT = "creator-contact@example.test"
@@ -64,7 +66,7 @@ def _profiles():
         }
         for url, name, count in (
             (PROFILE, "Creator A", 35000),
-            (LOW, "Creator Low", 7500),
+            (LOW, "Ｃreator  Low", 7500),
             (OWNER, "Account Owner", 35000),
             (ALIAS, "Example Withdrawal", 35000),
             ("https://x.com/not_public", "Example Private Person", 35000),
@@ -131,6 +133,9 @@ class ResearchTransport(Transport):
                         f"Examplebuilders has 600 members. Release testing is a recurring conversation.\nHome address {CONTACT}\n{EXA_KEY}",
                     ),
                     (HASHTAG, "#exampletesting is a public professional hashtag."),
+                    (f"{THREAD}/release_testing_discussion", "Examplebuilders discussion."),
+                    (DISCUSSIONS, "Repo discussions."),
+                    (f"{DISCUSSIONS}/42", "Example-org/repo discussion."),
                 ]
             else:
                 assert "example-org" in query
@@ -169,8 +174,21 @@ class ResearchModel(FakeModel):
                 ("community_size", 600),
                 ("conversation", "Release testing"),
                 ("conversation", "Creator Low"),
+                ("conversation", "Metrics Alias"),
             ],
             HASHTAG: [("hashtag", "#exampletesting")],
+            f"{THREAD}/release_testing_discussion": [
+                ("community_name", "examplebuilders"),
+                ("hashtag", "#abc123"),
+            ],
+            DISCUSSIONS: [
+                ("community_name", "repo"),
+                ("hashtag", "#discussions"),
+            ],
+            f"{DISCUSSIONS}/42": [
+                ("community_name", "example-org/repo"),
+                ("hashtag", "#42"),
+            ],
             JOB: [("role_title", "Testing Engineer"), ("recurring_ask", "testing")],
         }
         return {
@@ -320,6 +338,72 @@ def test_guardrails_withhold_anonymous_and_opted_out_identities_and_unsafe_data(
     )
 
 
+def test_community_links_use_the_community_identity(inputs):
+    persona, pack, kwargs = inputs
+    tool.research(persona, pack, **kwargs)
+    places = (pack / "places.md").read_text()
+    page = (pack / "pack.html").read_text()
+    for name, url in (
+        ("examplebuilders", THREAD),
+        ("repo", DISCUSSIONS),
+        ("example-org/repo", f"{DISCUSSIONS}/42"),
+    ):
+        assert f"Community name · {name} · [Source]({url})" in places
+        assert f'href="{url}"' in page
+        assert f"Community name · {name}" in page
+    assert "release_testing_discussion" not in places
+    for value in ("#abc123", "#discussions", "#42"):
+        assert value not in places and value not in page
+
+
+def test_metrics_name_is_redacted_when_the_voice_is_demoted(inputs, monkeypatch):
+    persona, pack, kwargs = inputs
+    request = kwargs["transport"].request
+
+    def demote(*args, **options):
+        response = request(*args, **options)
+        if args[1] == "https://api.exa.ai/search":
+            query = options["json_body"]["contents"]["summary"]["query"]
+            if query.startswith("Task: metrics."):
+                response.body["results"][0]["summary"]["profiles"][0].update(
+                    name="Ｍetrics  Alias", followers=7500
+                )
+        return response
+
+    monkeypatch.setattr(kwargs["transport"], "request", demote)
+    tool.research(persona, pack, **kwargs)
+    assert _rows(pack / "voices.csv")[0]["voice"] == "voice-01"
+    for file in pack.iterdir():
+        assert "Metrics Alias" not in file.read_text()
+        assert "Ｍetrics  Alias" not in file.read_text()
+
+
+def test_malformed_structured_labels_do_not_fail_research_steps(inputs, monkeypatch):
+    persona, pack, kwargs = inputs
+    request = kwargs["transport"].request
+
+    def malformed(*args, **options):
+        response = request(*args, **options)
+        if args[1] == "https://api.exa.ai/search":
+            for result in response.body["results"]:
+                summary = result["summary"]
+                if summary.get("posts"):
+                    themes = ("", "x" * 121, " release testing ")
+                    for post, theme in zip(summary["posts"], themes):
+                        post["theme"] = theme
+                elif result["url"] == LOW:
+                    summary["profiles"][0]["name"] = "x" * 121
+                elif result["url"] == OWNER:
+                    summary["profiles"][0]["name"] = "   "
+        return response
+
+    monkeypatch.setattr(kwargs["transport"], "request", malformed)
+    tool.research(persona, pack, **kwargs)
+    assert "Theme · release testing" in (pack / "content.md").read_text()
+    assert _rows(pack / "voices.csv")[0]["voice"] == "Creator A"
+    assert "failed" not in (pack / "README.md").read_text()
+
+
 def test_own_profile_is_refused_as_an_input_and_baseline_is_not_a_research_flag(inputs):
     persona, pack, kwargs = inputs
     for addition in ("own_profile: '@account_owner'\n", "baseline: local.csv\n"):
@@ -383,6 +467,9 @@ def test_newest_published_carried_hybrid_and_cyclic_refusal(
         report.mkdir(parents=True)
         (report / "summary.json").write_text(json.dumps({**summary, "schema": schema}))
         (report / "recipe.yaml").write_text(yaml.safe_dump(carried))
+    summary_only = tmp_path / "reports" / "2026-12-15-summary-only"
+    summary_only.mkdir()
+    (summary_only / "summary.json").write_text(json.dumps(summary))
     current = tmp_path / "reports" / f"{day}-fixture-study" / "recipe.yaml"
     assert tool.newest_recipe() == current
     valid = current.read_text()

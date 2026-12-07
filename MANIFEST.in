@@ -11,5 +11,5 @@ prune **/.pytest_cache
 include LICENSE NOTICE
 
 recursive-include lib/python/sew/harnesses/pi_extensions *.mjs
-include reports/*-persona-research-bakeoff/recipe.yaml
-include reports/*-persona-research-bakeoff/summary.json
+include reports/*/recipe.yaml
+include reports/*/summary.json

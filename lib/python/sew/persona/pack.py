@@ -13,7 +13,7 @@ from .arms.records import post_link
 from .artifacts import unsafe_text
 from .grade import FOLLOWER_TIERS
 from .grade_scores import field_answer, metric_rows, unique_value
-from .policy import OptOuts
+from .policy import OptOuts, _name_key
 
 _HEADERS = ("voice_id", "voice", "tier", "platform", "handle", "profile_url")
 _METRICS = (
@@ -229,10 +229,11 @@ def write_pack(directory, persona, runner, voices, places, signals):
         optouts.accounts,
         optouts.names
         | {
-            name.casefold()
+            key
             for voice in voices
             if not voice.named
             for name in voice.names
+            if (key := _name_key(name))
         },
     )
 

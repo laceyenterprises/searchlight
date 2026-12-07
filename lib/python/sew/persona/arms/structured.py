@@ -35,6 +35,7 @@ from .records import (
     account_url,
     count,
     handle,
+    label,
     obj,
     opted_out,
     post_link,
@@ -105,6 +106,7 @@ class ArmCell:
     organization: TargetOrg | None = None
     optouts: OptOuts = field(default_factory=OptOuts)
     on_withdrawn: Callable[[str, str | None], None] | None = None
+    metrics_names: bool = False
 
 
 @dataclass(frozen=True)
@@ -332,10 +334,14 @@ def _canonical_social(value: object) -> str | None:
 
 def _community_url(value: object) -> str | None:
     host, path = web_parts(value)
-    if host == "reddit.com" and re.fullmatch(
-        r"/r/[A-Za-z0-9_]+(?:/comments/[A-Za-z0-9]+)?", path
-    ):
-        return f"https://www.reddit.com{path.lower()}"
+    if host == "reddit.com":
+        match = re.fullmatch(
+            r"(/r/[A-Za-z0-9_]+)(?:(/comments/[A-Za-z0-9]+)(?:/[A-Za-z0-9_%-]+)?)?",
+            path,
+        )
+        if match:
+            canonical = match[1] + (match[2] or "")
+            return f"https://www.reddit.com{canonical.lower()}"
     if host in {"x.com", "twitter.com"} and re.fullmatch(
         r"/hashtag/\w+", path, re.ASCII
     ):
@@ -399,6 +405,7 @@ class StructuredArms:
             cell.optouts,
             cell.account,
             cell.on_withdrawn,
+            metrics_names=cell.metrics_names,
         )
         if arm == EXA_PEOPLE and cell.task in {"discovery", "metrics", "content"}:
             return self._exa(cell, evidence)
@@ -766,7 +773,7 @@ class StructuredArms:
             for name in sorted(fields.keys() - {"source_url"}):
                 raw = row.get(name)
                 value = (
-                    (raw if type(raw) is str and 0 < len(raw) <= 120 else None)
+                    label(raw, name, evidence.observed_on)
                     if fields[name] == "string"
                     else count(raw, name, result)
                 )

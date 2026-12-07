@@ -70,15 +70,16 @@ def newest_recipe(root: Path | None = None) -> Path:
     found = []
     for reports in dict.fromkeys((Path.cwd() / "reports", root / "reports")):
         for summary in reports.glob("[0-9][0-9][0-9][0-9]-*/summary.json"):
+            recipe = summary.with_name("recipe.yaml")
+            if not recipe.is_file():
+                continue
             try:
                 day = date.fromisoformat(summary.parent.name[:10])
                 data = json.loads(summary.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 continue
             if isinstance(data, dict) and data.get("schema") == SCHEMA:
-                found.append(
-                    (day, summary.parent.name, summary.with_name("recipe.yaml"))
-                )
+                found.append((day, summary.parent.name, recipe))
     if not found:
         raise PersonaError("no published persona recipe is available; supply --recipe")
     # In a date/name tie prefer the first location (the current checkout).
@@ -175,7 +176,8 @@ class _Research:
     def withdraw(self, url, name):
         if account := profile(url):
             optouts = self.plan.optouts
-            names = optouts.names | {_name_key(name)} if name else optouts.names
+            key = _name_key(name) if name else ""
+            names = optouts.names | {key} if key else optouts.names
             self.plan = replace(
                 self.plan,
                 optouts=replace(
@@ -266,6 +268,7 @@ class _Research:
                 source_allowed=source_allowed,
                 source_text_allowed=safe,
                 on_withdrawn=self.withdraw,
+                metrics_names=True,
             )
 
         def attempt(step):
@@ -409,11 +412,7 @@ def _voices(runner, persona):
         runner.discover(persona), 1
     ):
         subject = f"account-{index:02d}"
-        names = tuple(
-            sorted(
-                {row["value"] for row in discovery if row["field"] == "creator_name"}
-            )
-        )
+        names = {row["value"] for row in discovery if row["field"] == "creator_name"}
         counts = [row for row in discovery if row["field"] == "followers"]
         can_name = any(row["as_of"] for row in counts) and all(
             row["value"] >= FOLLOWER_FLOOR for row in counts
@@ -429,5 +428,11 @@ def _voices(runner, persona):
                 content = runner.cell(
                     Cell("content", subject, (persona,), creator=creator)
                 )
-        voices.append(Voice(account, names, counts, can_name, metrics, content))
+        if not can_name:
+            names.update(
+                row["value"] for row in metrics if row["field"] == "creator_name"
+            )
+        voices.append(
+            Voice(account, tuple(sorted(names)), counts, can_name, metrics, content)
+        )
     return voices

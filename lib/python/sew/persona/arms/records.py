@@ -10,6 +10,7 @@ from email.utils import parsedate_to_datetime
 from urllib.parse import parse_qs, urlsplit
 
 from ..policy import OptOuts, PersonaError, PublicAccount, normalize_handle
+from .evidence import _valid_value
 
 
 @dataclass(frozen=True)
@@ -222,6 +223,14 @@ def count(value: object, field_name: str, result: ArmResult) -> int | None:
     return value
 
 
+def label(value: object, field_name: str, observed_on: date) -> str | None:
+    if isinstance(value, str):
+        value = value.strip()
+        if _valid_value(field_name, value, observed_on):
+            return value
+    return None
+
+
 @dataclass(frozen=True)
 class Evidence:
     task: str
@@ -231,6 +240,7 @@ class Evidence:
     optouts: OptOuts
     account: PublicAccount | None = None
     on_withdrawn: Callable[[str, str | None], None] | None = None
+    metrics_names: bool = False
 
     def record(
         self, field_name: str, value: bool | int | str, as_of: str, url: str
@@ -275,8 +285,8 @@ class Evidence:
                 result.records.append(
                     self.record("profile", account_handle, as_of, url)
                 )
-                name = row.get("name")
-                if isinstance(name, str) and name.strip():
+            if self.task == "discovery" or (self.task == "metrics" and self.metrics_names):
+                if name := label(row.get("name"), "creator_name", self.observed_on):
                     result.records.append(self.record("creator_name", name, as_of, url))
             followers = count(row.get("followers"), "followers", result)
             if followers is not None:
@@ -340,6 +350,8 @@ class Evidence:
             media_format = row.get("format")
             if media_format in ("text", "image", "video", "document", "link", "poll"):
                 result.records.append(self.record("format", media_format, as_of, url))
-            if self.task == "content" and isinstance(theme := row.get("theme"), str):
+            if self.task == "content" and (
+                theme := label(row.get("theme"), "theme", self.observed_on)
+            ):
                 result.records.append(self.record("theme", theme, as_of, url))
         return result

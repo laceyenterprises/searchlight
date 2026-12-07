@@ -515,6 +515,7 @@ def _execute_step(
     source_allowed=None,
     source_text_allowed=None,
     on_withdrawn=None,
+    metrics_names=False,
 ):
     optouts = plan.optouts
     if step in plan.profiles:
@@ -576,6 +577,7 @@ def _execute_step(
                     cell.org,
                     optouts,
                     on_withdrawn,
+                    metrics_names=metrics_names,
                 ),
             )
         except CallBlocked:
@@ -605,6 +607,7 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
                     plan.day,
                     credentials,
                     plan.optouts,
+                    metrics_names=benchmark_arm is None,
                 )
                 if evidence is not None:
                     key = tuple(
@@ -622,7 +625,9 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
         except (PersonaError, OSError, URLError, ValueError, TypeError, KeyError):
             status = "failed"
         outcomes.append({"arm": step, "status": status})
-        if cell.task != "discovery" and records:
+        if cell.task != "discovery" and any(
+            record["field"] != "creator_name" for record in records.values()
+        ):
             break
     return list(records.values()), traps, outcomes
 
