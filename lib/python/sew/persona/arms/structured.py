@@ -104,6 +104,7 @@ class ArmCell:
     account: PublicAccount | None = None
     organization: TargetOrg | None = None
     optouts: OptOuts = field(default_factory=OptOuts)
+    on_withdrawn: Callable[[str, str | None], None] | None = None
 
 
 @dataclass(frozen=True)
@@ -170,7 +171,7 @@ class AlexandriaTool:
         allowed = (
             _PROFILE_FIELDS
             if kind == "profiles"
-            else {**_POST_FIELDS, "repost_of": "string"}
+            else {**_POST_FIELDS, "repost_of": "string", "theme": "string"}
         )
         projected = []
         for item in rows(items):
@@ -225,7 +226,7 @@ def _groups(task: str) -> dict[str, Mapping[str, str]]:
     if task == "metrics":
         return {"profiles": _PROFILE_FIELDS, "posts": _POST_FIELDS}
     if task == "content":
-        return {"posts": _POST_FIELDS}
+        return {"posts": {**_POST_FIELDS, "theme": "string"}}
     if task == "org_signals":
         return {
             "openings": {
@@ -233,17 +234,28 @@ def _groups(task: str) -> dict[str, Mapping[str, str]]:
                 "annual_pay_min_usd": "integer",
                 "annual_pay_max_usd": "integer",
                 "experience_years_min": "integer",
+                "recurring_ask": "string",
             }
         }
     if task == "communities":
-        return {"communities": {"source_url": "string", "members": "integer"}}
+        return {
+            "communities": {
+                "source_url": "string",
+                "members": "integer",
+                "conversation": "string",
+                "hashtag": "string",
+            }
+        }
     raise ArmError("no structured schema for this persona task")
 
 
 def _brief(cell: ArmCell) -> str:
     subject = cell.objective
     if cell.account:
-        subject = f"The exact account is {account_url(cell.account.platform, cell.account.handle)}."
+        subject = (
+            f"The exact account is {account_url(cell.account.platform, cell.account.handle)}. "
+            + subject
+        )
     if cell.organization:
         boards = ", ".join(
             f"{board.provider} / {board.id}" for board in cell.organization.job_boards
@@ -320,8 +332,18 @@ def _canonical_social(value: object) -> str | None:
 
 def _community_url(value: object) -> str | None:
     host, path = web_parts(value)
-    if host == "reddit.com" and re.fullmatch(r"/r/[A-Za-z0-9_]+", path):
+    if host == "reddit.com" and re.fullmatch(
+        r"/r/[A-Za-z0-9_]+(?:/comments/[A-Za-z0-9]+)?", path
+    ):
         return f"https://www.reddit.com{path.lower()}"
+    if host in {"x.com", "twitter.com"} and re.fullmatch(
+        r"/hashtag/\w+", path, re.ASCII
+    ):
+        return f"https://x.com{path.lower()}"
+    if host == "github.com" and re.fullmatch(
+        r"/[\w.-]+/[\w.-]+/discussions(?:/\d+)?", path, re.ASCII
+    ):
+        return f"https://github.com{path.lower()}"
     return None
 
 
@@ -370,7 +392,13 @@ class StructuredArms:
                 account=replace(cell.account, platform=platform, handle=account_handle),
             )
         evidence = Evidence(
-            cell.task, cell.subject, cell.observed_on, arm, cell.optouts, cell.account
+            cell.task,
+            cell.subject,
+            cell.observed_on,
+            arm,
+            cell.optouts,
+            cell.account,
+            cell.on_withdrawn,
         )
         if arm == EXA_PEOPLE and cell.task in {"discovery", "metrics", "content"}:
             return self._exa(cell, evidence)
@@ -523,7 +551,7 @@ class StructuredArms:
             query=(
                 account_url(cell.account.platform, cell.account.handle)
                 if cell.account
-                else cell.subject
+                else cell.objective or cell.subject
             ),
             options=surface.apply(
                 {
@@ -734,9 +762,14 @@ class StructuredArms:
                     "opening" if group == "openings" else "community", True, as_of, url
                 )
             )
-            names = set(_groups(evidence.task)[group]) - {"source_url"}
-            for name in sorted(names):
-                value = count(row.get(name), name, result)
+            fields = _groups(evidence.task)[group]
+            for name in sorted(fields.keys() - {"source_url"}):
+                raw = row.get(name)
+                value = (
+                    (raw if type(raw) is str and 0 < len(raw) <= 120 else None)
+                    if fields[name] == "string"
+                    else count(raw, name, result)
+                )
                 if value is not None:
                     result.records.append(evidence.record(name, value, as_of, url))
         return result

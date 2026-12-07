@@ -190,6 +190,10 @@ class RunPlan:
     def pin(self):
         return self.view["approval"]
 
+    @property
+    def optouts(self):
+        return self.study.optouts
+
 
 def _accounts(cell, arm):
     if not cell.creator:
@@ -458,7 +462,7 @@ def _status(status):
 
 
 def _task_request(plan, cell, credentials):
-    optouts = plan.study.optouts
+    optouts = plan.optouts
     persona = cell.personas[0]
     fields = ("skills", "themes", "audiences", "platforms", "exclusions")
     context = {
@@ -488,7 +492,7 @@ def _task_request(plan, cell, credentials):
             raise CallBlocked("study target includes disallowed information")
     return search_task(
         cell.task,
-        replace(persona, **context),
+        replace(persona, id=cell.subject, **context),
         creator=cell.creator,
         org=cell.org,
         optouts=optouts,
@@ -508,8 +512,11 @@ def _execute_step(
     sleep,
     *,
     writer_blocked,
+    source_allowed=None,
+    source_text_allowed=None,
+    on_withdrawn=None,
 ):
-    optouts = plan.study.optouts
+    optouts = plan.optouts
     if step in plan.profiles:
         prof = plan.profiles[step]
         if not search_bounds(prof):
@@ -529,6 +536,9 @@ def _execute_step(
             written_queries=written,
             optouts=optouts,
             sleep=sleep,
+            source_allowed=source_allowed,
+            source_text_allowed=source_text_allowed,
+            on_withdrawn=on_withdrawn,
         )
         traps = [{"reason": drop.reason} for drop in search.evidence.dropped]
         return _status(search.status), search.evidence.records, traps
@@ -565,6 +575,7 @@ def _execute_step(
                     account,
                     cell.org,
                     optouts,
+                    on_withdrawn,
                 ),
             )
         except CallBlocked:
@@ -579,9 +590,8 @@ def _execute_step(
     return status, records, traps
 
 
-def _cell_result(plan, cell, arm, execute, meter, credentials):
-    started = time.monotonic()
-    steps = plan.recipe.tasks[cell.task] if arm == RECIPE_ARM else (arm,)
+def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None):
+    """Union discovery evidence and stop at the first usable result for other tasks."""
     records, traps, outcomes = {}, [], []
     for step in steps:
         try:
@@ -589,10 +599,17 @@ def _cell_result(plan, cell, arm, execute, meter, credentials):
             traps.extend(hits)
             for row in raw:
                 evidence = project(
-                    row, cell, arm, plan.day, credentials, plan.study.optouts
+                    row,
+                    cell,
+                    benchmark_arm or step,
+                    plan.day,
+                    credentials,
+                    plan.optouts,
                 )
                 if evidence is not None:
-                    key = tuple(evidence.values())
+                    key = tuple(
+                        value for key, value in evidence.items() if key != "via"
+                    )
                     record = records.setdefault(key, {**evidence, "source_arms": []})
                     if step not in record["source_arms"]:
                         record["source_arms"].append(step)
@@ -605,8 +622,17 @@ def _cell_result(plan, cell, arm, execute, meter, credentials):
         except (PersonaError, OSError, URLError, ValueError, TypeError, KeyError):
             status = "failed"
         outcomes.append({"arm": step, "status": status})
-        if arm == RECIPE_ARM and cell.task != "discovery" and records:
+        if cell.task != "discovery" and records:
             break
+    return list(records.values()), traps, outcomes
+
+
+def _cell_result(plan, cell, arm, execute, meter, credentials):
+    started = time.monotonic()
+    steps = plan.recipe.tasks[cell.task] if arm == RECIPE_ARM else (arm,)
+    records, traps, outcomes = collect_steps(
+        plan, cell, steps, execute, credentials, benchmark_arm=arm
+    )
     status = "ok" if records else outcomes[-1]["status"]
     return {
         "status": status,
@@ -622,7 +648,7 @@ def _cell_result(plan, cell, arm, execute, meter, credentials):
             else [],
         },
         "steps": outcomes,
-        "records": list(records.values()),
+        "records": records,
         "traps": traps,
         "cost": meter.cost,
         "latency_ms": round((time.monotonic() - started) * 1000, 3),

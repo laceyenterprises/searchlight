@@ -173,6 +173,9 @@ def run_search_arm(
     optouts: OptOuts = OptOuts(),
     sleep: Callable[[float], None] = time.sleep,
     clock: Callable[[], float] = time.monotonic,
+    source_allowed: Callable[[str], bool] | None = None,
+    source_text_allowed: Callable[[str], bool] | None = None,
+    on_withdrawn: Callable[[str, str | None], None] | None = None,
 ) -> SearchResult:
     """Run a single arm and return projected records, fixed drop reasons and cost."""
     if (
@@ -254,7 +257,10 @@ def run_search_arm(
     else:
 
         def project_url(raw_url: object) -> str | None:
-            return evidence_url(raw_url, optouts, secret)
+            url = evidence_url(raw_url, optouts, secret)
+            return (
+                url if url and (source_allowed is None or source_allowed(url)) else None
+            )
 
         answer, pages = sources.material(profile, response.body, project_url)
         for step in profile.post_steps:
@@ -298,6 +304,8 @@ def run_search_arm(
                     pages,
                     optouts=optouts,
                     secret=secret,
+                    source_text_allowed=source_text_allowed,
+                    on_withdrawn=on_withdrawn,
                 )
             except InvalidExtractorClaims:
                 status = "failed"

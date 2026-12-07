@@ -11,7 +11,7 @@ from .arms.evidence import _CONTACT, _URL_IN_VALUE, _iso_date, _valid_value, opt
 from .arms.records import post_link, profile
 from .arms.search import FIELDS
 from .arms.structured import _community_url, _job_url
-from .policy import PersonaError
+from .policy import PersonaError, _identity_text
 
 
 class StudyCredentials:
@@ -89,7 +89,9 @@ _PERIODS = {
     "yearly",
 }
 _PERSONAL = re.compile(
-    r"(?:^|[\W_])(?:address|contact|private|personal|phone|email|family|children|wedding|birthday|divorce|dating|spouse|street|married|residence)(?:$|[\W_])",
+    r"(?:^|[\W_])(?:address|contact|private|personal|phone|email|family|children|"
+    r"wedding|birthday|divorce|dating|spouse|street|married|residence|wife|husband|"
+    r"girlfriend|boyfriend|daughter|son|home\s+(?:address|location|town))(?:$|[\W_])",
     re.I,
 )
 _PUBLIC_LABEL = re.compile(r"[\w][\w .,'’&()+#/-]*")
@@ -107,7 +109,7 @@ def decoded_text(text):
 def unsafe_text(text, credentials, optouts):
     if not isinstance(text, str):
         return True
-    decoded = decoded_text(text)
+    decoded = _identity_text(decoded_text(text))
     return bool(
         credentials.contains_secret(text)
         or _CONTACT.search(decoded)
@@ -195,7 +197,12 @@ def project(raw, cell, arm, day, credentials, optouts):
             "pay_currency": {"USD", "EUR", "GBP", "CAD", "AUD", "JPY", "CHF", "NZD"},
             "theme": cell.persona_values("themes"),
             "recurring_ask": cell.persona_values("skills"),
-            "role_title": cell.persona_values("skills"),
+            "role_title": {
+                value
+                for skill in cell.persona_values("skills")
+                if _PUBLIC_LABEL.fullmatch(value)
+                and re.search(rf"(?<!\w){re.escape(skill)}(?!\w)", value, re.I)
+            },
             "community_name": {slug, slug.replace("_", " ")},
             "hashtag": {"#" + slug},
         }

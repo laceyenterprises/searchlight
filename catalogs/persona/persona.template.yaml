@@ -1,4 +1,6 @@
-# Copy this file and replace the examples with your public research criteria.
+# Replace the examples with public professional research criteria.
+# Keep your own profile handles and other excluded identities in optout.txt
+# alongside this file. Research reads that list locally.
 id: developer-educator
 description: An educator who explains how to build reliable developer tools.
 skills: [technical writing, developer tooling]
@@ -6,5 +8,6 @@ themes: [testing, release engineering]
 audiences: [software engineers, developer advocates]
 platforms: [youtube, bluesky]
 exclusions: [reposts, sponsored promotions]
-# Optional. In a study set these ids must match entries in target_orgs.
+# Optional public job-board slugs for research. In a study set these IDs
+# match entries in target_orgs.
 target_orgs: []

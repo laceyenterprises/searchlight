@@ -1,0 +1,407 @@
+"""Offline research pack contracts using synthetic provider responses."""
+
+import csv
+from datetime import date
+from decimal import Decimal
+import json
+from urllib.parse import urlsplit
+
+import pytest
+import yaml
+from conftest import FakeModel, Transport
+
+from sew import cli
+from sew.persona import billing
+from sew.persona import research as tool
+from sew.persona.arms import evidence
+from sew.persona.catalog import TASK_FAMILIES, load_persona
+from sew.persona.policy import PersonaError
+from sew.persona.recipe import load_recipe
+from sew.persona.report import SCHEMA, select_recipe
+from sew.persona.run import recipe_executors
+from sew.providers import CredentialResolver, HttpResponse
+
+DAY = date(2026, 12, 7)
+PROFILE = "https://x.com/author_a"
+LOW = "https://x.com/low_voice"
+OWNER = "https://x.com/account_owner"
+ALIAS = "https://x.com/withdrawn_alias"
+COMMUNITY = "https://www.reddit.com/r/examplebuilders"
+HASHTAG = "https://x.com/hashtag/exampletesting"
+JOB = "https://boards.greenhouse.io/example-org/jobs/123"
+CONTACT = "creator-contact@example.test"
+EXA_KEY = "synthetic-exa-research-credential"
+BRAVE_KEY = "synthetic-brave-research-credential"
+RECIPE = {
+    "recipe": "fixture-hybrid",
+    "from_study": "fixture-study",
+    "tasks": {
+        "discovery": ["exa.people", "brave.search"],
+        "metrics": ["firecrawl.structured", "exa.people"],
+        "content": ["exa.people"],
+        "communities": ["brave.search"],
+        "org_signals": ["brave.search"],
+    },
+}
+
+
+def _profiles():
+    return [
+        {
+            "url": url,
+            "summary": {
+                "profiles": [
+                    {
+                        "name": name,
+                        "followers": count,
+                        "public_professional": True,
+                        "as_of": str(DAY),
+                        "contact": CONTACT,
+                        "debug": EXA_KEY,
+                    }
+                ]
+            },
+        }
+        for url, name, count in (
+            (PROFILE, "Creator A", 35000),
+            (LOW, "Creator Low", 7500),
+            (OWNER, "Account Owner", 35000),
+            (ALIAS, "Example Withdrawal", 35000),
+            ("https://x.com/not_public", "Example Private Person", 35000),
+        )
+    ]
+
+
+def _posts():
+    return [
+        {
+            "source_url": f"{PROFILE}/status/{idx}",
+            "author_handle": "author_a",
+            "is_repost": repost,
+            "is_quote": False,
+            "published_on": day,
+            "format": media,
+            "theme": "release testing",
+            "reactions": count,
+            "comments": 2,
+            "text": f"Raw post text, family details and {CONTACT}",
+        }
+        for idx, day, media, count, repost in (
+            (1, "2026-10-01", "video", 3, False),
+            (2, "2026-12-01", "text", 8, False),
+            (3, "2026-12-06", "video", 30, False),
+            (4, "2026-12-07", "image", 1000, True),
+        )
+    ]
+
+
+class ResearchTransport(Transport):
+    def request(self, method, url, *, headers, json_body, timeout_seconds):
+        self.calls.append((method, url, dict(headers), json_body))
+        parts = urlsplit(url)
+        if parts.netloc == "api.exa.ai" and parts.path == "/search":
+            assert headers["x-api-key"] == EXA_KEY
+            query = json_body["contents"]["summary"]["query"]
+            if query.startswith("Task: discovery."):
+                profiles = _profiles()
+                profiles[-1]["summary"]["profiles"][0]["public_professional"] = False
+                results = profiles
+            else:
+                assert json_body["query"] == PROFILE
+                results = [
+                    {
+                        "url": PROFILE,
+                        "summary": {
+                            "profiles": [{"followers": 35000}],
+                            "posts": _posts(),
+                        },
+                    }
+                ]
+            return HttpResponse(
+                200, {"results": results, "costDollars": {"total": 0.008}}
+            )
+        if parts.netloc == "api.search.brave.com":
+            query = json_body["q"]
+            if query.startswith("Find public professional creator"):
+                pages = [(ALIAS, "A professional researcher with 35000 followers.")]
+            elif query.startswith("Find relevant public professional communities"):
+                pages = [
+                    (
+                        COMMUNITY,
+                        f"Examplebuilders has 600 members. Release testing is a recurring conversation.\nHome address {CONTACT}\n{EXA_KEY}",
+                    ),
+                    (HASHTAG, "#exampletesting is a public professional hashtag."),
+                ]
+            else:
+                assert "example-org" in query
+                pages = [
+                    (JOB, "Open role: Testing Engineer. Testing is a recurring ask.")
+                ]
+            return HttpResponse(
+                200,
+                {
+                    "grounding": {
+                        "generic": [
+                            {"url": page, "snippets": [text]} for page, text in pages
+                        ]
+                    }
+                },
+            )
+        pytest.fail("unexpected call in offline research fixture")
+
+
+class ResearchModel(FakeModel):
+    model_id = tool.DEFAULT_MODEL
+
+    def ask(self, payload, meter):
+        meter.reserve("model", "0.002")
+        meter.record_charge(billing.Cost(Decimal("0.001"), None, "measured"))
+        self.seen.append(payload)
+        if payload["instructions"] == evidence.VERIFY:
+            return {
+                "supported": {str(claim["index"]): True for claim in payload["claims"]}
+            }
+        assert payload["instructions"] == evidence.EXTRACT
+        data = {
+            ALIAS: [("followers", 35000)],
+            COMMUNITY: [
+                ("community_name", "examplebuilders"),
+                ("community_size", 600),
+                ("conversation", "Release testing"),
+                ("conversation", "Creator Low"),
+            ],
+            HASHTAG: [("hashtag", "#exampletesting")],
+            JOB: [("role_title", "Testing Engineer"), ("recurring_ask", "testing")],
+        }
+        return {
+            "claims": [
+                {"field": field, "value": value, "source": page["n"], "as_of": str(DAY)}
+                for page in payload["sources"]
+                for field, value in data[page["url"]]
+            ]
+        }
+
+
+@pytest.fixture
+def inputs(tmp_path, monkeypatch):
+    monkeypatch.setattr(tool, "today", lambda: DAY)
+    monkeypatch.setattr(billing, "today", lambda: DAY)
+    persona = tmp_path / "persona.yaml"
+    persona.write_text("""\
+id: fixture-persona
+description: A builder who teaches reliable testing.
+skills: [testing]
+themes: [release testing]
+audiences: [engineers]
+platforms: [x]
+exclusions: [reposts]
+target_orgs: [example-org]
+""")
+    (tmp_path / "optout.txt").write_text("@account_owner\nname=Example Withdrawal\n")
+    recipe = tmp_path / "recipe.yaml"
+    recipe.write_text(yaml.safe_dump(RECIPE))
+    return (
+        persona,
+        tmp_path / "pack",
+        {
+            "recipe_path": recipe,
+            "max_usd": "0.15",
+            "transport": ResearchTransport([]),
+            "model": ResearchModel([]),
+            "resolver": CredentialResolver(
+                environ={
+                    "SEW_EXA_API_KEY": EXA_KEY,
+                    "SEW_BRAVE_API_KEY": BRAVE_KEY,
+                }
+            ),
+        },
+    )
+
+
+def _rows(path):
+    with path.open(newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def test_cli_init_writes_a_loadable_template_without_overwriting(tmp_path):
+    persona = tmp_path / "persona.yaml"
+    assert cli.main(["persona", "init", str(persona)]) == 0
+    assert load_persona(persona).id == "developer-educator"
+    persona.write_text("existing")
+    assert cli.main(["persona", "init", str(persona)]) == 2
+    assert persona.read_text() == "existing"
+
+
+def test_fixture_pack_uses_recorded_arms_and_preserves_provenance(inputs):
+    persona, pack, kwargs = inputs
+    result = tool.research(persona, pack, **kwargs)
+    assert set(file.name for file in pack.iterdir()) == {
+        "README.md",
+        "pack.html",
+        "voices.csv",
+        "metrics.csv",
+        "content.md",
+        "places.md",
+        "signals.md",
+        "recipe.yaml",
+    }
+    voices = _rows(pack / "voices.csv")
+    assert [(row["voice"], row["tier"], row["profile_url"]) for row in voices] == [
+        ("Creator A", "10k_to_100k", PROFILE),
+        ("voice-02", "below_10k", ""),
+    ]
+    metrics = {row["metric"]: row for row in _rows(pack / "metrics.csv")}
+    assert set(metrics) == {
+        "followers",
+        "posts_per_week",
+        "median_reactions",
+        "median_comments",
+        "engagement_rate",
+    }
+    assert metrics["posts_per_week"]["value"] == "0.5"
+    assert metrics["followers"]["value"] == "35000"
+    assert metrics["followers"]["source_urls"] == PROFILE
+    assert all(
+        row["as_of"] == str(DAY)
+        and row["truth_tier"] == "unverified"
+        and row["source_urls"]
+        and row["source_arms"]
+        for row in metrics.values()
+    )
+    assert "Above own median" in (pack / "content.md").read_text()
+    assert "/status/3" in (pack / "content.md").read_text()
+    assert "Theme · release testing" in (pack / "content.md").read_text()
+    assert "Format · video" in (pack / "content.md").read_text()
+    assert "600" in (pack / "places.md").read_text()
+    assert "Release testing" in (pack / "places.md").read_text()
+    assert HASHTAG in (pack / "places.md").read_text()
+    assert "Testing Engineer" in (pack / "signals.md").read_text()
+    assert "Recurring ask" in (pack / "signals.md").read_text()
+    assert '<meta name="viewport"' in (pack / "pack.html").read_text()
+    assert Decimal("0") < Decimal(result["committed_usd"]) <= Decimal("0.15")
+
+
+def test_guardrails_withhold_anonymous_and_opted_out_identities_and_unsafe_data(inputs):
+    persona, pack, kwargs = inputs
+    tool.research(persona, pack, **kwargs)
+    forbidden = (
+        "low_voice",
+        "Creator Low",
+        "account_owner",
+        "Account Owner",
+        "withdrawn_alias",
+        "Example Withdrawal",
+        "not_public",
+        CONTACT,
+        "Home address",
+        "Raw post text",
+        EXA_KEY,
+        BRAVE_KEY,
+        "/status/4",
+    )
+    for file in pack.iterdir():
+        assert all(value not in file.read_text() for value in forbidden)
+    requests = "\n".join(
+        [json.dumps(call[3]) + call[1] for call in kwargs["transport"].calls]
+        + [json.dumps(payload) for payload in kwargs["model"].seen]
+    )
+    assert all(
+        value not in requests
+        for value in (
+            "account_owner",
+            "Account Owner",
+            "withdrawn_alias",
+            CONTACT,
+            "Home address",
+            EXA_KEY,
+            BRAVE_KEY,
+            "Raw post text",
+        )
+    )
+
+
+def test_own_profile_is_refused_as_an_input_and_baseline_is_not_a_research_flag(inputs):
+    persona, pack, kwargs = inputs
+    for addition in ("own_profile: '@account_owner'\n", "baseline: local.csv\n"):
+        original = persona.read_text()
+        persona.write_text(original + addition)
+        with pytest.raises(PersonaError, match="unsupported fields"):
+            tool.research(persona, pack, **kwargs)
+        persona.write_text(original)
+    persona.write_text(
+        persona.read_text().replace("A builder", "A builder named @account_owner")
+    )
+    with pytest.raises(PersonaError, match="public research criteria"):
+        tool.research(persona, pack, **kwargs)
+    assert not kwargs["transport"].calls and not kwargs["model"].seen
+    assert not pack.exists()
+
+
+def test_spend_cap_blocks_provider_and_model_before_attempt(inputs):
+    persona, pack, kwargs = inputs
+    result = tool.research(persona, pack, **{**kwargs, "max_usd": "0.004999999"})
+    assert not kwargs["transport"].calls and not kwargs["model"].seen
+    assert result["committed_usd"] == "0"
+    assert "blocked" in (pack / "README.md").read_text()
+
+
+def test_fallback_runs_available_arm_without_firecrawl_key(inputs):
+    persona, pack, kwargs = inputs
+    tool.research(persona, pack, **kwargs)
+    calls = kwargs["transport"].calls
+    assert all("firecrawl" not in call[1] for call in calls)
+    assert sum("Task: metrics." in str(call[3]) for call in calls) == 1
+    assert [
+        row["source_arms"]
+        for row in _rows(pack / "metrics.csv")
+        if row["metric"] == "posts_per_week"
+    ] == ["exa.people"]
+    assert "1 unavailable" in (pack / "README.md").read_text()
+
+
+def test_newest_published_carried_hybrid_and_cyclic_refusal(
+    inputs, tmp_path, monkeypatch
+):
+    persona, pack, kwargs = inputs
+    executors = recipe_executors()
+    original = load_recipe(kwargs.pop("recipe_path"), executors)
+    day = str(DAY)
+    summary = {
+        "schema": SCHEMA,
+        "observation_date": day,
+        "study": "published-fixture",
+        "tasks": {task: {"metric": "fixture", "arms": {}} for task in TASK_FAMILIES},
+    }
+    carried = select_recipe(summary, original, executors)
+    monkeypatch.chdir(tmp_path)
+    for name, schema in (
+        (f"{day}-fixture-study", SCHEMA),
+        ("2026-12-12-other-study", "sew-insight-summary"),
+        ("2026-12-01-older-fixture", SCHEMA),
+    ):
+        report = tmp_path / "reports" / name
+        report.mkdir(parents=True)
+        (report / "summary.json").write_text(json.dumps({**summary, "schema": schema}))
+        (report / "recipe.yaml").write_text(yaml.safe_dump(carried))
+    current = tmp_path / "reports" / f"{day}-fixture-study" / "recipe.yaml"
+    assert tool.newest_recipe() == current
+    valid = current.read_text()
+    for invalid, message in (
+        ("recipe.default", "cyclic"),
+        ("missing.arm", "unresolved"),
+    ):
+        bad_recipe = yaml.safe_load(valid)
+        bad_recipe["tasks"]["discovery"][0] = invalid
+        current.write_text(yaml.safe_dump(bad_recipe))
+        with pytest.raises(PersonaError, match=message):
+            tool.research(persona, pack, **kwargs)
+        assert (
+            not kwargs["transport"].calls
+            and not kwargs["model"].seen
+            and not pack.exists()
+        )
+    current.write_text(valid)
+    tool.research(persona, pack, **kwargs)
+    resolved = load_recipe(pack / "recipe.yaml", executors)
+    assert resolved.tasks == original.tasks
+    assert resolved.sources["metrics"]["exa.people"] == [original.identity()]
