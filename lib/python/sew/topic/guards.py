@@ -39,8 +39,10 @@ def private_path(path: str | Path) -> Path:
     return resolved
 
 
-def _fold(text: str) -> str:
-    visible = "".join(char for char in text if unicodedata.category(char) != "Cf")
+def _fold(text: str, *, format_separator: str = "") -> str:
+    visible = "".join(
+        format_separator if unicodedata.category(char) == "Cf" else char for char in text
+    )
     folded = unicodedata.normalize("NFKC", unicodedata.normalize("NFKC", visible).casefold())
     return "".join("-" if unicodedata.category(char) == "Pd" else char for char in folded)
 
@@ -94,9 +96,15 @@ def _search_text(text: str) -> Iterable[str]:
     text = unicodedata.normalize("NFKC", text)
     # Decode percent escapes in URLs, including URLs inside encoded parameters.
     while True:
-        yield _fold(text)
-        if "+" in text:
-            yield _fold(text.replace("+", " "))
+        variants = (text, text.replace("+", " ")) if "+" in text else (text,)
+        for variant in variants:
+            # A marker preserves boundaries at either edge of a match. The
+            # pattern can also ignore markers between its literal characters.
+            marked = _fold(variant, format_separator="\0")
+            yield marked
+            if "\0" in marked:
+                # Removing marks before normalization can compose a grapheme.
+                yield _fold(variant)
         decoded = unquote(text)
         if decoded == text:
             break
@@ -113,7 +121,12 @@ class OutboundGuard:
         # Allow separator variants within a phrase. The boundary check still
         # uses the candidate's original underscores to distinguish identifiers.
         self._terms = tuple(
-            re.compile(r"[\s_-]++".join(map(re.escape, _INTERNAL_SEPARATORS.split(term))))
+            re.compile(
+                r"[\s_\x00-]++".join(
+                    r"\x00*".join(map(re.escape, part))
+                    for part in _INTERNAL_SEPARATORS.split(term)
+                )
+            )
             for term in folded
         )
 

@@ -203,7 +203,7 @@ def _load_set(path: Path, set_id: str, *, topic_filename: bool = False) -> Insig
         set_directory = path.parent.resolve()
         baseline_path = (set_directory / str(doc["baseline"])).resolve()
         if set_directory not in baseline_path.parents:
-            raise InsightError(f"{path}: baseline must live under {set_directory}")
+            raise InsightError(f"{path}: baseline must live under the set file's directory")
         try:
             baseline = baseline_path.read_text(encoding="utf-8")
         except OSError as exc:

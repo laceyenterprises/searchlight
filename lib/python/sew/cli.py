@@ -343,20 +343,22 @@ def _runner_budgets(args: argparse.Namespace) -> OperatorBudgets | None:
 def _run_suite(args: argparse.Namespace) -> int:
     live_executor = None
     if args.mode == "live":
+        provider_exposures = (
+            load_provider_exposures(Path(args.provider_mcp_config))
+            if args.provider_mcp_config
+            else None
+        )
         selected_auth = broker_auth.auth_source(args.harness_auth)
         print(
             f"harness auth source: {selected_auth} "
             f"({'explicit' if args.harness_auth else 'auto-selected'})",
             file=sys.stderr,
         )
-        live_executor = LiveCellExecutor(
-            provider_exposures=(
-                load_provider_exposures(Path(args.provider_mcp_config))
-                if args.provider_mcp_config
-                else None
-            ),
-            harness_auth=selected_auth,
-        )
+        if not args.dry_run:
+            live_executor = LiveCellExecutor(
+                provider_exposures=provider_exposures,
+                harness_auth=selected_auth,
+            )
     runner = SuiteRunner(
         state_root=Path(args.state_root) if args.state_root else None,
         live_executor=live_executor,
@@ -695,6 +697,29 @@ def _topic_validate(args):
     if load_topic(args.topic).visibility == "private":
         private_path(args.topic)
     print("Topic file is valid")
+    return 0
+
+
+def _topic_expand(args):
+    from .topic.expansion import expand_topic
+
+    model_id = args.extractor_model.strip()
+    if not model_id:
+        raise SchemaError("pin --extractor-model to a non-empty model id")
+    model = HarnessJudgeTransport(
+        harness_id=args.extractor_harness,
+        model_id=model_id,
+        contract="json",
+    )
+    output = expand_topic(args.topic, model=model, model_id=model_id, out=args.out)
+    print(f"Wrote {output}")
+    return 0
+
+
+def _topic_freeze(args):
+    from .topic.freeze import freeze_topic
+
+    print(f"Wrote {freeze_topic(args.topic, reviewed=args.reviewed)}")
     return 0
 
 
@@ -1512,6 +1537,28 @@ def build_parser() -> argparse.ArgumentParser:
     topic_validate = topic_sub.add_parser("validate", help="check a topic file")
     topic_validate.add_argument("--topic", required=True, help="topic file path")
     topic_validate.set_defaults(func=_topic_validate)
+    topic_expand = topic_sub.add_parser(
+        "expand", help="propose questions for review using a fixed model"
+    )
+    topic_expand.add_argument("--topic", required=True, help="topic file path")
+    topic_expand.add_argument(
+        "--extractor-model", required=True, help="fixed extractor model id"
+    )
+    topic_expand.add_argument(
+        "--extractor-harness", default="claude-code", choices=("claude-code", "codex")
+    )
+    topic_expand.add_argument(
+        "--out", help="editable YAML path (default: <topic>.expanded.yaml)"
+    )
+    topic_expand.set_defaults(func=_topic_expand)
+    topic_freeze = topic_sub.add_parser(
+        "freeze", help="freeze approved questions into an INS set"
+    )
+    topic_freeze.add_argument("--topic", required=True, help="original topic file path")
+    topic_freeze.add_argument(
+        "--reviewed", help="edited expansion YAML (default: <topic>.expanded.yaml)"
+    )
+    topic_freeze.set_defaults(func=_topic_freeze)
     persona = sub.add_parser("persona", help="PRB: persona research bench")
     persona_sub = persona.add_subparsers(dest="persona_command", required=True)
     persona_set = persona_sub.add_parser("set", help="work with frozen study sets")

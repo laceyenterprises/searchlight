@@ -213,8 +213,8 @@ def test_load_set_file_rejects_same_invalid_sets(
     with pytest.raises(InsightError, match=message) as file_error:
         load_set_file(external)
     if "baseline" in update:
-        assert str(catalog_error.value) == f"{insight_set}: baseline must live under {insight_set.parent.resolve()}"
-        assert str(file_error.value) == f"{external}: baseline must live under {external.parent.resolve()}"
+        assert str(catalog_error.value) == f"{insight_set}: baseline must live under the set file's directory"
+        assert str(file_error.value) == f"{external}: baseline must live under the set file's directory"
     else:
         assert str(catalog_error.value).replace(str(insight_set), str(external)) == str(
             file_error.value
@@ -368,6 +368,11 @@ def test_topic_validate_checks_path_for_private_topics(tmp_path, capsys):
         "violet—beacon",
         "vio\u00adlet beacon",
         "vio\u200blet beacon",
+        "prefix\u200bviolet beacon",
+        "prefix\u200fviolet beacon",
+        "prefix\u2060violet beacon",
+        "prefix\u200bvio\u00adlet beacon",
+        "violet beacon\u200bsuffix",
         bytearray(b"violet beacon"),
         memoryview(b"violet beacon"),
         {"violet beacon"},

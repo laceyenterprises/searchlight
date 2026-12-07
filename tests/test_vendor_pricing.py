@@ -15,7 +15,7 @@ from conftest import MODULE_ROOT
 from sew import agent_lane
 from sew.arms import PROVIDER_SERVER_NAMES
 from sew.cost_model import load_price_table, vendor_call, vendor_call_cost
-from sew.insight.catalog import slots
+from sew.insight.catalog import InsightError, slots
 from sew.mcp_meter import metered_server_config, parallel_search_settings
 from sew.pricing_coverage import (
     configured_pricing_tools,
@@ -256,8 +256,16 @@ def test_allow_lists_match_pinned_stdio_discovery(arm_id, excluded, unlisted):
         ("perplexity", "perplexity_context", "perplexity_search"),
     ],
 )
-def test_refreshed_stdio_filters_discovery_and_calls(tmp_path, provider, excluded, search):
+@pytest.mark.parametrize(
+    "package_spec",
+    ["{pin}", "--package={pin}", "vendor@npm:{pin}", "{package}@v{version}", "{package}@latest"],
+)
+def test_refreshed_stdio_filters_discovery_and_calls(
+    tmp_path, provider, excluded, search, package_spec
+):
     arm = _manifest()["providers"][provider]
+    pin = arm["args"][1]
+    package, version = pin.rsplit("@", 1)
     allowed = arm["enabled_tools"]
     advertised = MCP_TOOL_LISTS[provider]["tools"]
     assert excluded in advertised
@@ -288,7 +296,10 @@ for line in sys.stdin:
         {
             **arm,
             "command": sys.executable,
-            "args": [str(vendor), *arm["args"], json.dumps(advertised)],
+            "args": [
+                str(vendor), "-y", package_spec.format(pin=pin, package=package, version=version),
+                json.dumps(advertised),
+            ],
         },
         provider_id=provider,
         run_id="run-1",
@@ -329,14 +340,18 @@ for line in sys.stdin:
 
 
 @pytest.mark.parametrize("provider", ["brave", "firecrawl", "perplexity"])
-def test_refreshed_stdio_requires_relay_but_baseline_can_fall_back(tmp_path, monkeypatch, provider):
+@pytest.mark.parametrize("prefix", ["", "--package="])
+def test_refreshed_stdio_requires_relay_but_baseline_can_fall_back(
+    tmp_path, monkeypatch, provider, prefix
+):
     from sew import mcp_meter
 
     monkeypatch.setattr(mcp_meter, "_core", lambda: None)
     manifest = _manifest()
+    arm = manifest["providers"][provider]
     with pytest.raises(RuntimeError, match="tool restriction requires the MCP relay"):
         metered_server_config(
-            manifest["providers"][provider],
+            {**arm, "args": ["-y", prefix + arm["args"][1]]},
             provider_id=provider,
             run_id="run-1",
             call_dir=tmp_path,
@@ -347,6 +362,264 @@ def test_refreshed_stdio_requires_relay_but_baseline_can_fall_back(tmp_path, mon
         run_id="run-1",
         call_dir=tmp_path,
     ) is None
+
+
+@pytest.mark.parametrize(
+    "command,args",
+    [
+        ("/opt/homebrew/bin/npx", ["-y", "{pin}"]),
+        (r"C:\Program Files\nodejs\npx.cmd", ["-y", "{pin}"]),
+        (r"C:\Program Files\nodejs\npx.CMD", ["-y", "{pin}"]),
+        ("/opt/homebrew/bin/npm", ["exec", "--yes", "--", "{pin}"]),
+        ("npx", ["-y", "-p", "{pin}", "firecrawl-mcp"]),
+        ("npx", ["-y", "--package={pin}", "firecrawl-mcp"]),
+        ("npm", ["exec", "--yes", "--package={pin}", "--", "firecrawl-mcp"]),
+    ],
+)
+def test_firecrawl_distinguishes_baseline_and_refreshed_npm_launches(
+    tmp_path, monkeypatch, command, args
+):
+    from sew import mcp_meter
+
+    manifest = _manifest()
+    baseline = manifest["baseline_providers"]["firecrawl@baseline"]["args"][1]
+    refreshed = manifest["providers"]["firecrawl"]["args"][1]
+    argv = ["--provider", "firecrawl", "--run-id", "r", "--call-dir", str(tmp_path), "--", command]
+    monkeypatch.setattr(mcp_meter, "serve", lambda _, meter: type(meter))
+    for pin, meter_type in [
+        (baseline, mcp_meter.CallMeter),
+        (refreshed, mcp_meter.ArmCallMeter),
+    ]:
+        assert mcp_meter.main([*argv, *(arg.format(pin=pin) for arg in args)]) is meter_type
+
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    baseline_config = {
+        "command": command,
+        "args": [arg.format(pin=baseline) for arg in args],
+    }
+    assert (
+        metered_server_config(
+            baseline_config, provider_id="firecrawl", run_id="r", call_dir=tmp_path
+        )
+        is None
+    )
+
+
+@pytest.mark.parametrize(
+    "config",
+    [
+        {"command": "npx", "args": ["https://example.test/vendor.tgz"]},
+        {"command": "npx", "args": ["github:example/vendor"]},
+        {"command": "sh", "args": ["-c", "npx -y firecrawl-mcp"]},
+        {"command": "firecrawl-mcp"},
+        {"command": "node", "args": ["node_modules/firecrawl-mcp/dist/index.js"]},
+        {"command": "bunx", "args": ["firecrawl-mcp@3.26.0"]},
+        pytest.param(
+            {"command": r"wrap\npx", "args": ["firecrawl-mcp@3.26.0"]},
+            marks=pytest.mark.skipif(os.name == "nt", reason="POSIX filename semantics"),
+        ),
+        {"command": "pnpm", "args": ["dlx", "firecrawl-mcp@3.26.0"]},
+        {"command": "npx", "args": ["--package=firecrawl-mcp@3.26.0", "other"]},
+        {
+            "command": "npx",
+            "args": ["-p", "firecrawl-mcp@3.26.0", "-p", "other", "firecrawl-mcp"],
+        },
+    ],
+)
+def test_unverified_firecrawl_launch_requires_relay(tmp_path, monkeypatch, config):
+    from sew import mcp_meter
+
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    with pytest.raises(RuntimeError, match="firecrawl tool restriction requires the MCP relay"):
+        metered_server_config(config, provider_id="firecrawl", run_id="r", call_dir=tmp_path)
+
+
+@pytest.mark.parametrize("config,diagnostic", [
+    ({"url": "https://example.test/mcp"}, "stdio command"),
+    ({"command": "npx", "args": ("firecrawl-mcp",)}, "stdio args list"),
+    ({"command": "npx", "args": "firecrawl-mcp"}, "stdio args list"),
+])
+def test_restricted_provider_requires_valid_stdio_config(config, diagnostic):
+    from sew.mcp_meter import validate_tool_relay
+
+    with pytest.raises(ValueError, match=f"restricted firecrawl package requires a {diagnostic}"):
+        validate_tool_relay("firecrawl", config, check_availability=False)
+
+
+def test_provider_config_does_not_wrap_internal_pricing_errors(tmp_path, monkeypatch):
+    from sew import pricing_coverage
+
+    def fail(*_args, **_kwargs):
+        raise NotImplementedError("internal pricing failure")
+
+    monkeypatch.setattr(pricing_coverage, "require_pricing_parity", fail)
+    config = tmp_path / "mcp.yaml"
+    config.write_text("exa:\n  command: npx\n  args: [exa-mcp-server]\n")
+    with pytest.raises(NotImplementedError, match="internal pricing failure"):
+        load_provider_exposures(config, {})
+
+
+@pytest.mark.parametrize(
+    "command,args",
+    [
+        ("npx", ["--package=@brave/brave-search-mcp-server@2.2.0"]),
+        ("/opt/homebrew/bin/brave-search-mcp-server", []),
+        ("/opt/brave-search-mcp-server/bin/server", []),
+        ("npx", ["alias@npm:@brave/brave-search-mcp-server@2.2.0"]),
+        ("sh", ["-c", "npx -y @brave/brave-search-mcp-server@2.2.0"]),
+        (
+            "npx",
+            [
+                "https://registry.npmjs.org/@brave%2Fbrave-search-mcp-server/-/server.tgz"
+            ],
+        ),
+    ],
+)
+def test_restricted_package_cannot_launch_under_another_provider(
+    tmp_path, capsys, command, args
+):
+    from sew import mcp_meter
+
+    config = {"command": command, "args": args}
+    message = "package requires the brave provider ID"
+    with pytest.raises(ValueError, match=message):
+        metered_server_config(config, provider_id="exa", run_id="run-1", call_dir=tmp_path)
+    with pytest.raises(SystemExit) as exited:
+        mcp_meter.main(
+            [
+                "--provider",
+                "exa",
+                "--run-id",
+                "run-1",
+                "--call-dir",
+                str(tmp_path),
+                "--",
+                command,
+                *args,
+            ]
+        )
+    assert exited.value.code == 2
+    assert message in capsys.readouterr().err
+
+
+def test_provider_guard_allows_restricted_names_inside_longer_tokens():
+    from sew.mcp_meter import validate_tool_relay
+
+    validate_tool_relay(
+        "exa",
+        {
+            "command": "npx",
+            "args": ["-y", "exa-mcp-server@3.4.1", "--log-dir", "/var/log/perplexity-mcp-compare"],
+        },
+    )
+
+
+@pytest.mark.parametrize(
+    "content,diagnostic",
+    [
+        (None, "cannot read"),
+        ("", "expected a provider arm manifest mapping"),
+        ("providers: [", "invalid document"),
+        ("baseline_providers: []", "baseline_providers must be a mapping"),
+        (
+            "baseline_providers:\n  firecrawl@baseline:\n    command: npx\n"
+            "    args: [-y, 'firecrawl-mcp@3.26.0']\nproviders: []",
+            "firecrawl needs an enabled_tools list",
+        ),
+    ],
+)
+def test_bad_arm_manifest_refuses_provider_config_and_relay(
+    tmp_path, monkeypatch, capsys, content, diagnostic
+):
+    from sew import catalog, mcp_meter
+
+    manifest = tmp_path / "config/provider-arm-tools.yaml"
+    manifest.parent.mkdir()
+    if content is not None:
+        manifest.write_text(content)
+    monkeypatch.setattr(catalog, "module_root", lambda: tmp_path)
+    config = tmp_path / "mcp.yaml"
+    config.write_text(
+        "firecrawl:\n  command: npx\n  args: [-y, 'firecrawl-mcp@3.26.0']\n"
+    )
+    with pytest.raises(RunnerError, match=diagnostic) as error:
+        load_provider_exposures(config, {})
+    assert str(manifest) in str(error.value)
+    with pytest.raises(SystemExit) as exited:
+        mcp_meter.main(
+            [
+                "--provider",
+                "firecrawl",
+                "--run-id",
+                "run-1",
+                "--call-dir",
+                str(tmp_path),
+                "--",
+                "npx",
+                "-y",
+                "firecrawl-mcp@3.26.0",
+            ]
+        )
+    assert exited.value.code == 2
+    error_output = capsys.readouterr().err
+    assert str(manifest) in error_output
+    assert diagnostic in error_output
+
+
+def test_provider_config_checks_real_pricing_without_relay(tmp_path, monkeypatch):
+    from sew import mcp_meter
+
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    config = tmp_path / "mcp.yaml"
+    config.write_text(
+        "firecrawl:\n  command: npx\n  args: [-y, 'firecrawl-mcp@3.42.0']\n"
+        "  enabled_tools: [firecrawl_search]\n"
+    )
+    assert set(load_provider_exposures(config, {})) == {"firecrawl"}
+    config.write_text(config.read_text().replace("firecrawl_search", "unknown_tool"))
+    with pytest.raises(
+        RunnerError, match="pricing parity missing: firecrawl:unknown_tool"
+    ):
+        load_provider_exposures(config, {})
+
+
+def test_retired_baseline_requires_tool_filter(tmp_path, monkeypatch):
+    from sew import catalog, mcp_meter
+
+    manifest = tmp_path / "config/provider-arm-tools.yaml"
+    manifest.parent.mkdir()
+    manifest.write_text("providers:\n  firecrawl:\n    enabled_tools: [firecrawl_search]\n")
+    monkeypatch.setattr(catalog, "module_root", lambda: tmp_path)
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    config = {"command": "npx", "args": ["-y", "firecrawl-mcp@3.26.0"]}
+    with pytest.raises(
+        RuntimeError, match="firecrawl tool restriction requires the MCP relay"
+    ):
+        metered_server_config(config, provider_id="firecrawl", run_id="r", call_dir=tmp_path)
+
+
+def test_unrecognized_baseline_keeps_refreshed_arm_available(tmp_path, monkeypatch):
+    from sew import catalog, mcp_meter
+
+    manifest = tmp_path / "config/provider-arm-tools.yaml"
+    manifest.parent.mkdir()
+    manifest.write_text(
+        "baseline_providers:\n"
+        "  firecrawl@baseline:\n"
+        "    command: npx\n"
+        "    args: [-y, 'firecrawl-mcp@latest']\n"
+        "providers:\n"
+        "  firecrawl:\n"
+        "    enabled_tools: [firecrawl_search]\n"
+    )
+    monkeypatch.setattr(catalog, "module_root", lambda: tmp_path)
+    refreshed = {"command": "npx", "args": ["-y", "firecrawl-mcp@3.42.0"]}
+    mcp_meter.validate_tool_relay("firecrawl", refreshed, check_availability=False)
+
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    for config in (refreshed, {**refreshed, "args": ["-y", "firecrawl-mcp@latest"]}):
+        with pytest.raises(RuntimeError, match="firecrawl tool restriction requires the MCP relay"):
+            mcp_meter.validate_tool_relay("firecrawl", config)
 
 
 def test_pins_are_refreshed_and_baselines_keep_the_previous_pins_and_allow_lists():
@@ -582,49 +855,88 @@ VENDOR_MODEL_SELECTORS = {
 }
 
 
+def _cli_models(cli, path):
+    if not isinstance(cli, list) or not all(isinstance(arg, str) for arg in cli):
+        raise InsightError(f"{path}: params.cli must be a list of strings")
+    if not cli:
+        return
+    executable = Path(cli[0]).name
+    args = iter(cli[1:])
+    for arg in args:
+        if arg == "--":
+            break
+        if arg == "--model" or (executable == "codex" and arg == "-m"):
+            model = next(args, "")
+        elif arg.startswith("--model="):
+            model = arg.removeprefix("--model=")
+        elif executable == "codex" and arg.startswith("-m"):
+            model = arg.removeprefix("-m").removeprefix("=")
+        else:
+            continue
+        if not model.strip() or model.startswith("-"):
+            raise InsightError(f"{path}: params.cli option {arg!r} requires a model ID")
+        yield model
+
+
 def _profile_price_needs(directory):
-    """Collect literal model IDs and vendor tariffs from insight profiles."""
+    """Check each insight profile's filename and collect its pricing needs."""
     needs = set()
     for path in sorted(directory.glob("*.json")):
-        if path.name == "_shared.json":
+        if path.name.startswith("_"):
             continue
-        profile = json.loads(path.read_text())
+        identity = path.stem.split(".", 2)[:2]
+        if len(identity) != 2 or not all(identity):
+            raise InsightError(f"{path}: expected a profile filename of <arm>.<operation>[.<variant>].json")
+        try:
+            profile = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise InsightError(f"cannot load {path}: {exc}") from exc
+        if not isinstance(profile, dict):
+            raise InsightError(f"{path} must hold a JSON object")
         arm, operation = profile.get("arm"), profile.get("operation")
-        assert [arm, operation] == path.stem.split(".", 2)[:2], (
-            f"{path}: arm and operation must match the profile filename "
-            f"(got arm={arm!r}, operation={operation!r})"
-        )
-        params = profile["params"]
+        if [arm, operation] != identity:
+            raise InsightError(
+                f"{path}: arm and operation must match the profile filename "
+                f"(got arm={arm!r}, operation={operation!r})"
+            )
+        params = profile.get("params")
+        if not isinstance(params, dict):
+            raise InsightError(f"{path}: params must be an object")
         models = []
         if "model" in params:
             model = params["model"]
-            assert isinstance(model, str), f"{path}: params.model must be a string"
-            parallel_responses = (arm, operation, model) == (
-                "parallel", "research", "parallel"
-            )
+            if not isinstance(model, str):
+                raise InsightError(f"{path}: params.model must be a string")
+            parallel_responses = (arm, operation, model) == ("parallel", "research", "parallel")
             if (arm, operation) not in VENDOR_MODEL_SELECTORS and not parallel_responses:
                 models.append(model)
-        cli = params.get("cli", [])
-        assert isinstance(cli, list) and all(isinstance(arg, str) for arg in cli), (
-            f"{path}: params.cli must be a list of strings"
-        )
-        models.extend(value for flag, value in zip(cli, cli[1:]) if flag in ("-m", "--model"))
-        models.extend(arg.removeprefix("--model=") for arg in cli if arg.startswith("--model="))
+        models.extend(_cli_models(params.get("cli", []), path))
         # Placeholder values resolve from the run configuration.
         needs.update(("model", model) for model in models if not slots(model))
         if arm == "exa" and "effort" in params:
-            needs.add(("exa", f"agent:{params['effort']}"))
-        if arm == "exa" and "type" in params:
-            needs.add(("exa", f"search:{params['type']}"))
-        if arm == "parallel" and "processor" in params:
-            needs.add(("parallel-web", f"task:{params['processor']}"))
-        if arm == "parallel" and "mode" in params:
-            needs.add(("parallel-web", f"search:{params['mode']}"))
-        if arm == "perplexity" and "search_type" in params:
-            needs.add(("perplexity", f"search:{params['search_type']}"))
+            effort = params["effort"]
+            if not isinstance(effort, str):
+                raise InsightError(f"{path}: params.effort must be a string")
+            needs.add(("exa", f"agent:{effort}"))
+        for price_arm, field, vendor, tariff in (
+            ("exa", "type", "exa", "search"),
+            ("parallel", "processor", "parallel-web", "task"),
+            ("parallel", "mode", "parallel-web", "search"),
+            ("perplexity", "search_type", "perplexity", "search"),
+        ):
+            if arm == price_arm and field in params:
+                value = params[field]
+                if not isinstance(value, str):
+                    raise InsightError(f"{path}: params.{field} must be a string")
+                needs.add((vendor, f"{tariff}:{value}"))
         if arm == "brave" and operation in {"answers", "research"}:
             needs.add(("brave-answers", "answers:request"))
-        for tool in params.get("tools", []):
+        tools = params.get("tools", [])
+        if not isinstance(tools, list):
+            raise InsightError(f"{path}: params.tools must be a list")
+        for index, tool in enumerate(tools):
+            if not isinstance(tool, dict) or not isinstance(tool.get("type"), str):
+                raise InsightError(f"{path}: params.tools[{index}] must be an object with a string type")
             if arm == "xai-grok":
                 needs.add(("xai", tool["type"]))
             if arm == "gemini-grounding":
@@ -656,7 +968,10 @@ def test_every_model_and_tool_a_profile_names_has_a_price_row():
         ("new-provider", "research", {"model": "mistral/example-model"}),
         ("codex-native", "search", {"cli": ["codex", "exec", "--model", "mistral/example-model"]}),
         ("codex-native", "search", {"cli": ["codex", "exec", "-m", "mistral/example-model"]}),
+        ("codex-native", "search", {"cli": ["codex", "exec", "-mmistral/example-model"]}),
         ("claude-native", "search", {"cli": ["claude", "--model=mistral/example-model"]}),
+        ("new-provider", "search", {"cli": ["gemini", "--model", "mistral/example-model"]}),
+        ("new-provider", "search", {"cli": ["env", "codex", "exec", "--model=mistral/example-model"]}),
         ("tavily", "search", {"model": "mistral/example-model"}),
     ],
 )
@@ -672,12 +987,15 @@ def test_profile_price_needs_includes_models_with_unfamiliar_ids(tmp_path, arm, 
         ("tavily", "research", {"model": "pro"}, set()),
         ("firecrawl", "research", {"model": "spark-2"}, set()),
         ("brave", "research", {"model": "brave"}, {("brave-answers", "answers:request")}),
-        ("brave", "answers", {"model": "brave"}, {("brave-answers", "answers:request")}),
         ("parallel", "research", {"model": "parallel"}, set()),
+        ("brave", "answers", {"model": "brave"}, {("brave-answers", "answers:request")}),
         ("claude-native", "research", {"model": "{{EXTRACTOR_MODEL}}"}, set()),
         ("codex-native", "search", {"cli": ["codex", "exec", "--model", "{{CODEX_MODEL}}"]}, set()),
         ("codex-native", "search", {"cli": ["codex", "exec", "-m", "{{CODEX_MODEL}}"]}, set()),
         ("claude-native", "search", {"cli": ["claude", "--model={{EXTRACTOR_MODEL}}"]}, set()),
+        ("new-provider", "search", {"cli": ["python", "-m", "searchlight.runner"]}, set()),
+        ("new-provider", "search", {"cli": ["uv", "run", "-m", "searchlight.runner"]}, set()),
+        ("codex-native", "search", {"cli": ["codex", "exec", "--", "--model=prompt"]}, set()),
     ],
 )
 def test_profile_price_needs_exempts_vendor_selectors_and_placeholders(
@@ -693,7 +1011,7 @@ def test_profile_price_needs_rejects_non_string_models(tmp_path, model):
     path = tmp_path / "claude-native.research.json"
     profile = {"arm": "claude-native", "operation": "research", "params": {"model": model}}
     path.write_text(json.dumps(profile))
-    with pytest.raises(AssertionError, match=r"params\.model must be a string") as exc:
+    with pytest.raises(InsightError, match=r"params\.model must be a string") as exc:
         _profile_price_needs(tmp_path)
     assert str(path) in str(exc.value)
 
@@ -711,7 +1029,70 @@ def test_profile_price_needs_rejects_non_string_models(tmp_path, model):
 def test_profile_price_needs_rejects_invalid_identity(tmp_path, identity):
     path = tmp_path / "exa.research.xhigh.json"
     path.write_text(json.dumps({**identity, "params": {"effort": "xhigh"}}))
-    with pytest.raises(AssertionError, match="must match the profile filename") as exc:
+    with pytest.raises(InsightError, match="must match the profile filename") as exc:
+        _profile_price_needs(tmp_path)
+    assert str(path) in str(exc.value)
+
+
+@pytest.mark.parametrize("args", [["--model"], ["-m"], ["--model="], ["-m", "--quiet"]])
+def test_profile_price_needs_rejects_missing_cli_model(tmp_path, args):
+    path = tmp_path / "codex-native.search.json"
+    path.write_text(json.dumps({
+        "arm": "codex-native", "operation": "search", "params": {"cli": ["codex", "exec", *args]},
+    }))
+    with pytest.raises(InsightError, match="requires a model ID") as exc:
+        _profile_price_needs(tmp_path)
+    assert str(path) in str(exc.value)
+
+
+@pytest.mark.parametrize(
+    "filename,text,message",
+    [
+        ("exa.json", '{"arm": "exa", "operation": "research", "params": {}}', "filename"),
+        ("exa.research.json", "[]", "JSON object"),
+        ("exa.research.json", "{", "cannot load"),
+        (
+            "exa.research.json",
+            '{"arm": "exa", "operation": "research", "params": {"effort": 2}}',
+            r"params\.effort must be a string",
+        ),
+        ("exa.search.json", '{"arm": "exa", "operation": "search", "params": {"type": 2}}', r"params\.type"),
+        (
+            "parallel.research.json",
+            '{"arm": "parallel", "operation": "research", "params": {"processor": []}}',
+            r"params\.processor",
+        ),
+        (
+            "parallel.search.json",
+            '{"arm": "parallel", "operation": "search", "params": {"mode": false}}',
+            r"params\.mode",
+        ),
+        (
+            "perplexity.search.json",
+            '{"arm": "perplexity", "operation": "search", "params": {"search_type": null}}',
+            r"params\.search_type",
+        ),
+        (
+            "xai-grok.research.json",
+            '{"arm": "xai-grok", "operation": "research", "params": {"tools": {}}}',
+            r"params\.tools must be a list",
+        ),
+        (
+            "xai-grok.research.json",
+            '{"arm": "xai-grok", "operation": "research", "params": {"tools": ["web_search"]}}',
+            r"params\.tools\[0\].*string type",
+        ),
+        (
+            "gemini-grounding.research.json",
+            '{"arm": "gemini-grounding", "operation": "research", "params": {"tools": [{"type": 2}]}}',
+            r"params\.tools\[0\].*string type",
+        ),
+    ],
+)
+def test_profile_price_needs_reports_invalid_profile_path(tmp_path, filename, text, message):
+    path = tmp_path / filename
+    path.write_text(text)
+    with pytest.raises(InsightError, match=message) as exc:
         _profile_price_needs(tmp_path)
     assert str(path) in str(exc.value)
 
@@ -976,12 +1357,12 @@ def test_other_firecrawl_launches_require_the_relay(tmp_path, monkeypatch, serve
         )
 
 
-@pytest.mark.parametrize("server_config", [
-    {"url": "https://example.test/mcp"},
-    {"command": "firecrawl-mcp", "args": "invalid"},
+@pytest.mark.parametrize(("server_config", "diagnostic"), [
+    ({"url": "https://example.test/mcp"}, "requires a stdio command"),
+    ({"command": "firecrawl-mcp", "args": "invalid"}, "requires a stdio args list"),
 ])
-def test_firecrawl_rejects_configs_the_relay_cannot_wrap(tmp_path, server_config):
-    with pytest.raises(ValueError, match="require a stdio command and an args list"):
+def test_firecrawl_rejects_configs_the_relay_cannot_wrap(tmp_path, server_config, diagnostic):
+    with pytest.raises(ValueError, match=diagnostic):
         metered_server_config(
             server_config, provider_id="firecrawl", run_id="run-1", call_dir=tmp_path
         )
@@ -990,7 +1371,7 @@ def test_firecrawl_rejects_configs_the_relay_cannot_wrap(tmp_path, server_config
 @pytest.mark.parametrize("inline_package", [False, True])
 @pytest.mark.parametrize("rotated", [False, True])
 def test_firecrawl_baseline_can_run_without_the_relay(tmp_path, monkeypatch, inline_package, rotated):
-    from sew import mcp_meter, pricing_coverage
+    from sew import mcp_meter
 
     manifest = _manifest()
     baseline = manifest["baseline_providers"]["firecrawl@baseline"]
@@ -998,7 +1379,7 @@ def test_firecrawl_baseline_can_run_without_the_relay(tmp_path, monkeypatch, inl
         live = manifest["providers"]["firecrawl"]
         baseline["args"] = live["args"]
         live["args"] = ["-y", "firecrawl-mcp@3.43.0"]
-    monkeypatch.setattr(pricing_coverage, "load_provider_arm_manifest", lambda: manifest)
+    monkeypatch.setattr(mcp_meter, "_load_arm_manifest", lambda _path: manifest)
     args = baseline["args"]
     if inline_package:
         args = ["-y", f"--package={args[-1]}", "firecrawl-mcp"]
@@ -1022,12 +1403,12 @@ def test_firecrawl_baseline_can_run_without_the_relay(tmp_path, monkeypatch, inl
 
 
 def test_firecrawl_live_launch_stays_restricted_if_the_baseline_matches(tmp_path, monkeypatch):
-    from sew import mcp_meter, pricing_coverage
+    from sew import mcp_meter
 
     manifest = _manifest()
     live = manifest["providers"]["firecrawl"]
     manifest["baseline_providers"]["firecrawl@baseline"] = live
-    monkeypatch.setattr(pricing_coverage, "load_provider_arm_manifest", lambda: manifest)
+    monkeypatch.setattr(mcp_meter, "_load_arm_manifest", lambda _path: manifest)
     monkeypatch.setattr(mcp_meter, "_core", lambda: None)
     with pytest.raises(RuntimeError, match="firecrawl tool restriction requires the MCP relay"):
         metered_server_config(live, provider_id="firecrawl", run_id="run-1", call_dir=tmp_path)

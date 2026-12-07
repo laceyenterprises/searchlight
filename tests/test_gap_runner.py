@@ -11,6 +11,7 @@ import yaml
 from sew.cli import build_parser, main
 from sew.gap.calibrate import calibrate
 from sew.gap.runner import run
+from sew.harness import ProviderExposure
 from sew.runner import RunnerError
 from test_bakeoff_report import PRICES
 from test_gap_calibrate import synthetic_wheelhouse
@@ -212,6 +213,19 @@ def test_projection_and_no_execution_or_state(setup):
     assert result["projected_model_usd"] == pytest.approx(6 * 0.00064)
     assert result["pricing_lower_bound"]
     assert path is None and not configs and not kwargs["run_root"].exists()
+
+
+def test_restricted_arm_requires_relay_before_any_battery_cell(setup, monkeypatch):
+    kwargs, configs, _, _, _ = setup
+    monkeypatch.setattr("sew.mcp_meter._core_cache", [None])
+    exposure = ProviderExposure(
+        provider_id="perplexity",
+        tool_name="search",
+        mcp_server_config={"command": "npx", "args": ["@perplexity-ai/mcp-server@1.5.0"]},
+    )
+    with pytest.raises(RunnerError, match="perplexity tool restriction requires the MCP relay"):
+        run(**(kwargs | dict(arms=["floor", "perplexity"], provider_exposures={"perplexity": exposure})))
+    assert not configs and not kwargs["run_root"].exists()
 
 
 def test_projection_uses_arm_means_and_retry_spend(setup):

@@ -12,7 +12,7 @@ from ..bakeoff_report import _priceable_usage
 from ..catalog import module_root
 from ..cost_model import load_price_table, model_cost
 from ..harness import HarnessRunConfig, provider_availability_eligible, run_harness
-from ..mcp_meter import provider_available
+from ..mcp_meter import provider_available, validate_tool_relay
 from ..report import _total_tokens
 from ..runner import (
     PROVIDER_UNAVAILABLE_MAX_DEFERRALS,
@@ -202,8 +202,15 @@ def run(
                 )
             manifest["judge_warnings"].append(f"{warning} (--allow-unverified-judges)")
     exposures = provider_exposures or {}
-    if (set(arms) & PROVIDER_SERVER_NAMES.keys()) - exposures.keys():
+    provider_arms = set(arms) & PROVIDER_SERVER_NAMES.keys()
+    if provider_arms - exposures.keys():
         raise RunnerError("GAP provider arms require --provider-mcp-config exposures")
+    for arm in sorted(provider_arms):
+        exposure = exposures[arm]
+        try:
+            validate_tool_relay(exposure.provider_id, exposure.mcp_server_config or {})
+        except (RuntimeError, ValueError) as exc:
+            raise RunnerError(f"GAP run refused before any cell ran: {exc}") from exc
     destination = _outside_tree(run_root or state_root / "gap/runs" / uuid4().hex)
     if resume and not (destination / "runner-state.json").is_file():
         raise RunnerError("GAP --resume requires an existing run root")

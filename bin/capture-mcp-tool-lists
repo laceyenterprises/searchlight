@@ -27,17 +27,11 @@ async def capture(arm, key, home):
     env = {"PATH": os.environ["PATH"], "HOME": home, key: "offline-placeholder"}
     if proxy := os.environ.get("HTTPS_PROXY"):
         env["npm_config_https_proxy"] = proxy
-    # Retain the transport so cleanup can close our end of the pipes even
-    # when a descendant outside the process group still holds them open.
-    loop = asyncio.get_running_loop()
-    transport, protocol = await loop.subprocess_exec(
-        lambda: asyncio.subprocess.SubprocessStreamProtocol(
-            limit=4 * 1024 * 1024, loop=loop
-        ),
+    process = await asyncio.create_subprocess_exec(
         command, *args, env=env, cwd=home, start_new_session=True,
         stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
+        limit=4 * 1024 * 1024,
     )
-    process = asyncio.subprocess.Process(transport, protocol, loop)
 
     async def request(method, params, request_id=None):
         message = {"jsonrpc": "2.0", "method": method, "params": params}
@@ -88,9 +82,18 @@ async def capture(arm, key, home):
             os.killpg(process.pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
-        finally:
-            transport.close()
-        await asyncio.wait_for(process.wait(), timeout=5)
+        except OSError as exc:
+            print(f"discovery cleanup could not stop the process group: {type(exc).__name__}", file=sys.stderr)
+        # asyncio has no public close for the stdout pipe. Close the CPython
+        # transport so an escaped descendant holding stdout cannot stall wait().
+        try:
+            process._transport.close()
+        except OSError as exc:
+            print(f"discovery cleanup could not close the pipes: {type(exc).__name__}", file=sys.stderr)
+        try:
+            await asyncio.wait_for(process.wait(), timeout=5)
+        except TimeoutError:
+            print("discovery cleanup timed out waiting for process exit", file=sys.stderr)
     if not tools:
         raise RuntimeError("tools/list returned no tools")
     return {"command": command, "args": args, "tools": sorted(tools)}

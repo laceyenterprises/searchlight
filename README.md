@@ -380,7 +380,8 @@ that stopped at its previous cap. The run summary reports `budget_limits` and
 `budget_elapsed_seconds`.
 
 The provider MCP configuration is a YAML file outside the repository, and it names keys by
-environment reference. See [configuration and metering](WORKBENCH.md) and
+environment reference. For Brave, Firecrawl and Perplexity, use the stdio `command` and `args`
+from [the provider arm manifest](config/provider-arm-tools.yaml). See [configuration and metering](WORKBENCH.md) and
 [RUNBOOK-gap.md](RUNBOOK-gap.md) before any live execution.
 
 ## OSS models

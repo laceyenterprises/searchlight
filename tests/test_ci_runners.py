@@ -342,7 +342,7 @@ def test_scope_diff_keeps_deletions_and_renames(tmp_path, monkeypatch):
         ci_scope.scope("pull_request", "missing-ref", "HEAD", tmp_path)["mode"]
         == "full"
     )
-    assert ci_scope.full_suite("pull_request", "HEAD", "HEAD")
+    assert ci_scope.scope("pull_request", base, base, tmp_path)["mode"] == "full"
     assert ci_scope.full_suite("schedule", "", "")
     assert ci_scope.full_suite("workflow_dispatch", "", "")
     assert not ci_scope.full_suite("push", "", "")
@@ -495,15 +495,15 @@ def _stale_pr_repo(tmp_path, pr_path, merge=True):
 
 @pytest.mark.parametrize("merge", [True, False])
 def test_pr_scope_ignores_main_commits_made_after_the_pr_base(tmp_path, merge):
-    base, head, _ = _stale_pr_repo(tmp_path, "docs/note.md", merge)
-    result = ci_scope.scope("pull_request", base, head, tmp_path)
+    base, head, pr_head = _stale_pr_repo(tmp_path, "docs/note.md", merge)
+    result = ci_scope.scope("pull_request", base, head, tmp_path, pr_head=pr_head)
     assert result["mode"] == "content-only", result
 
 
 @pytest.mark.parametrize("merge", [True, False])
 def test_pr_scope_selects_only_the_prs_own_module_tests(tmp_path, merge):
-    base, head, _ = _stale_pr_repo(tmp_path, "lib/python/sew/alpha.py", merge)
-    result = ci_scope.scope("pull_request", base, head, tmp_path)
+    base, head, pr_head = _stale_pr_repo(tmp_path, "lib/python/sew/alpha.py", merge)
+    result = ci_scope.scope("pull_request", base, head, tmp_path, pr_head=pr_head)
     assert result["mode"] == "selected", result
     assert list(result["tests"]) == ["tests/test_alpha.py"]
 
@@ -521,6 +521,20 @@ def test_pr_scope_checks_the_second_parent_against_the_pr_head(tmp_path):
     # which here is the stale base, so main's own change shows up.
     other = ci_scope.scope("pull_request", base, head, tmp_path, pr_head=base)
     assert other["mode"] == "selected", other
+
+
+def test_pr_scope_without_pr_head_includes_changes_before_a_topic_merge(tmp_path):
+    base, _, _ = _stale_pr_repo(tmp_path, "lib/python/sew/alpha.py", merge=False)
+    _git(tmp_path, "checkout", "-qb", "topic", base)
+    (tmp_path / "docs/note.md").write_text("note\n")
+    _git(tmp_path, "add", "docs/note.md")
+    _git(tmp_path, "commit", "-qm", "topic docs")
+    _git(tmp_path, "checkout", "-q", "pr")
+    _git(tmp_path, "merge", "-q", "--no-ff", "-m", "merge topic", "topic")
+
+    result = ci_scope.scope("pull_request", base, "HEAD", tmp_path)
+    assert result["mode"] == "selected", result
+    assert list(result["tests"]) == ["tests/test_alpha.py"]
 
 
 def test_pr_scope_with_unreadable_ref_runs_full(tmp_path):

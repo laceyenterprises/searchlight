@@ -1,5 +1,6 @@
 """Exercise real CLI gates with disposable repositories and installed metadata."""
 import email.message
+import hashlib
 import importlib.util
 import os
 import subprocess
@@ -79,6 +80,19 @@ def test_synthetic_scrub_values_do_not_hide_real_keys():
     synthetic = ('sk-' + 'ant-api03-' + 'SECRET' * 4).encode()
     assert gates.findings(synthetic, gates.SECRETS) == []
     assert gates.findings(synthetic + b'\nghp_' + b'Ab19' * 10, gates.SECRETS)
+
+
+def test_credential_fixture_fingerprints_match_only_the_exact_value(monkeypatch):
+    fixture = b'recorded-' + b'example-placeholder'
+    monkeypatch.setattr(
+        gates, 'CREDENTIAL_FIXTURE_SHA256', {hashlib.sha256(fixture).hexdigest()}
+    )
+    assignment = b'api_key=' + fixture
+    assert gates.findings(assignment, gates.SECRETS) == []
+    assert gates.findings(assignment + b'x', gates.SECRETS) == ['credential-assignment']
+    assert gates.findings(assignment + b'\n' + assignment + b'x', gates.SECRETS) == [
+        'credential-assignment'
+    ]
 
 
 @pytest.mark.parametrize('expression,allowed', [
