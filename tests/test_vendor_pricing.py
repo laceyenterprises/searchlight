@@ -260,6 +260,7 @@ def test_refreshed_stdio_filters_discovery_and_calls(tmp_path, provider, exclude
     arm = _manifest()["providers"][provider]
     allowed = arm["enabled_tools"]
     advertised = MCP_TOOL_LISTS[provider]["tools"]
+    assert excluded in advertised
     vendor = tmp_path / "vendor.py"
     vendor.write_text(
         """import json

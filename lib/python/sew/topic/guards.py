@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import unicodedata
 from collections.abc import Iterable, Mapping
 from pathlib import Path
@@ -12,7 +13,11 @@ from .catalog import TopicError
 
 
 def private_path(path: str | Path) -> Path:
-    """Return a resolved destination, or refuse a path in any git work tree."""
+    """Refuse destinations whose resolved path has a .git entry on an ancestor.
+
+    Git can also use a work tree configured externally, such as a bare
+    dotfiles repository with an explicit --work-tree. This check cannot see it.
+    """
     try:
         resolved = Path(path).expanduser().resolve()
     except (OSError, RuntimeError, ValueError):
@@ -35,22 +40,27 @@ def private_path(path: str | Path) -> Path:
 
 
 def _fold(text: str) -> str:
-    return unicodedata.normalize("NFKC", unicodedata.normalize("NFKC", text).casefold())
+    visible = "".join(char for char in text if unicodedata.category(char) != "Cf")
+    folded = unicodedata.normalize("NFKC", unicodedata.normalize("NFKC", visible).casefold())
+    return "".join("-" if unicodedata.category(char) == "Pd" else char for char in folded)
+
+
+_INTERNAL_SEPARATORS = re.compile(r"(?<=[^\s_-])[\s_-]+(?=[^\s_-])")
 
 
 def _word_character(char: str) -> bool:
     return char.isalnum() or char == "_" or unicodedata.category(char).startswith("M")
 
 
-def _contains_word(text: str, term: str) -> bool:
-    start = text.find(term)
-    while start != -1:
-        end = start + len(term)
+def _contains_word(text: str, term: re.Pattern[str]) -> bool:
+    match = term.search(text)
+    while match is not None:
+        start, end = match.span()
         if (start == 0 or not _word_character(text[start - 1])) and (
             end == len(text) or not _word_character(text[end])
         ):
             return True
-        start = text.find(term, start + 1)
+        match = term.search(text, start + 1)
     return False
 
 
@@ -59,11 +69,11 @@ def _body_text(body: object) -> Iterable[str]:
         for key, value in body.items():
             yield from _body_text(key)
             yield from _body_text(value)
-    elif isinstance(body, (list, tuple)):
+    elif isinstance(body, (list, tuple, set, frozenset)):
         for item in body:
             yield from _body_text(item)
-    elif isinstance(body, bytes):
-        yield from _body_text(body.decode("utf-8", errors="replace"))
+    elif isinstance(body, (bytes, bytearray, memoryview)):
+        yield from _body_text(bytes(body).decode("utf-8", errors="replace"))
     elif isinstance(body, str):
         yield body
         if body.lstrip().startswith(("{", "[", '"')):
@@ -76,6 +86,8 @@ def _body_text(body: object) -> Iterable[str]:
                 yield from _body_text(decoded)
     elif body is None or isinstance(body, (int, float)):
         yield json.dumps(body)
+    else:
+        raise TopicError("cannot inspect request body type")
 
 
 def _search_text(text: str) -> Iterable[str]:
@@ -89,30 +101,38 @@ def _search_text(text: str) -> Iterable[str]:
         if decoded == text:
             break
         text = decoded
-        yield _fold(text)
 
 
 class OutboundGuard:
     """Match whole terms in text, JSON fields and URL-encoded text."""
 
     def __init__(self, terms: Iterable[str]) -> None:
-        self._terms = tuple(_fold(term) for term in terms)
-        if any(not term.strip() for term in self._terms):
+        folded = tuple(_fold(term) for term in terms)
+        if any(not term.strip() for term in folded):
             raise TopicError("never_send terms must be non-empty")
+        # Allow separator variants within a phrase. The boundary check still
+        # uses the candidate's original underscores to distinguish identifiers.
+        self._terms = tuple(
+            re.compile(r"[\s_-]++".join(map(re.escape, _INTERNAL_SEPARATORS.split(term))))
+            for term in folded
+        )
 
     def match(self, body: object) -> int | None:
         """Return the lowest matching zero-based term index, or None."""
         if not self._terms:
             return None
         first = len(self._terms)
-        for text in _body_text(body):
-            for candidate in _search_text(text):
-                for index in range(first):
-                    if _contains_word(candidate, self._terms[index]):
-                        if index == 0:
-                            return index
-                        first = index
-                        break
+        try:
+            for text in _body_text(body):
+                for candidate in _search_text(text):
+                    for index in range(first):
+                        if _contains_word(candidate, self._terms[index]):
+                            if index == 0:
+                                return index
+                            first = index
+                            break
+        except RecursionError:
+            raise TopicError("request body is nested too deeply to inspect") from None
         return first if first < len(self._terms) else None
 
     def check(self, body: object) -> None:

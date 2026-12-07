@@ -156,7 +156,7 @@ def test_topic_init_writes_valid_commented_file_once(tmp_path, capsys):
     init = ["topic", "init", "--topic", str(path)]
     assert cli.main(init) == 0
     template = path.read_text(encoding="utf-8")
-    assert "#" in template
+    assert 'use "NO" for Norway and quote numeric terms or IDs' in template
     assert load_topic(path).visibility == "private"
     assert cli.main(["topic", "validate", "--topic", str(path)]) == 0
     assert cli.main(init) == 2
@@ -212,9 +212,13 @@ def test_load_set_file_rejects_same_invalid_sets(
         load_set(SET_ID)
     with pytest.raises(InsightError, match=message) as file_error:
         load_set_file(external)
-    assert str(catalog_error.value).replace(str(insight_set), str(external)) == str(
-        file_error.value
-    )
+    if "baseline" in update:
+        assert str(catalog_error.value) == f"{insight_set}: baseline must live under {insight_set.parent.resolve()}"
+        assert str(file_error.value) == f"{external}: baseline must live under {external.parent.resolve()}"
+    else:
+        assert str(catalog_error.value).replace(str(insight_set), str(external)) == str(
+            file_error.value
+        )
 
 
 def test_run_accepts_set_path(insight_set, insight_helpers, tmp_path, monkeypatch):
@@ -331,6 +335,22 @@ def test_private_path_refuses_git_tree_and_resolved_symlink(tmp_path, capsys):
     assert not (repo / "topic.yaml").exists()
 
 
+def test_topic_validate_checks_path_for_private_topics(tmp_path, capsys):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    topic = tmp_path / "topic.yaml"
+    content = "topic: example-topic\ntitle: Example\ncontext: Example context\n"
+    topic.write_text(content, encoding="utf-8")
+    validate = ["topic", "validate", "--topic", str(topic)]
+    assert cli.main(validate) == 2
+    captured = capsys.readouterr()
+    assert "inside the git work tree" in captured.err
+    assert not captured.out
+
+    topic.write_text(content + "visibility: public\n", encoding="utf-8")
+    assert cli.main(validate) == 0
+    assert capsys.readouterr().out == "Topic file is valid\n"
+
+
 @pytest.mark.parametrize(
     "body",
     [
@@ -341,6 +361,17 @@ def test_private_path_refuses_git_tree_and_resolved_symlink(tmp_path, capsys):
         {"nested": [{"violet beacon": "irrelevant"}]},
         rb'{"nested": [{"field": "\u0076iolet\u0020beacon"}]}',
         {"body": r'{"field": "\u0076iolet beacon", "field": "other"}'},
+        "violet  beacon",
+        "violet\nbeacon",
+        "violet-beacon",
+        "violet_beacon",
+        "violet—beacon",
+        "vio\u00adlet beacon",
+        "vio\u200blet beacon",
+        bytearray(b"violet beacon"),
+        memoryview(b"violet beacon"),
+        {"violet beacon"},
+        frozenset({"violet beacon"}),
     ],
 )
 def test_outbound_guard_reports_index_without_term(body, caplog):
@@ -363,3 +394,20 @@ def test_outbound_guard_uses_unicode_word_boundaries():
     assert guard.match("fin\u034ftext") is None
     assert guard.match(["Straße", "violet beacon"]) == 0
     assert OutboundGuard([]).match("violet beacon") is None
+
+
+def test_outbound_guard_normalizes_terms_too():
+    assert OutboundGuard(["vio\u200blet_beacon"]).match("violet beacon") == 0
+
+
+def test_outbound_guard_refuses_uninspectable_bodies():
+    guard = OutboundGuard(["violet beacon"])
+    with pytest.raises(TopicError, match="cannot inspect request body type"):
+        guard.check({"nested": [object()]})
+    with pytest.raises(TopicError, match="nested too deeply"):
+        guard.check("[" * 100_000 + "]" * 100_000)
+
+    cyclic = []
+    cyclic.append(cyclic)
+    with pytest.raises(TopicError, match="nested too deeply"):
+        guard.check(cyclic)

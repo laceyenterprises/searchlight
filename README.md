@@ -557,9 +557,10 @@ configuration, a catalog `litellm/<route>` model and a scoped LiteLLM key.
 Pi 1.8.0 declares `engines.node` as `>=22.19.0` in its
 [npm metadata](https://registry.npmjs.org/@earendil-works%2fpi-coding-agent/1.8.0).
 
-`sew doctor` runs `pi --version` and does not check the Node.js version
-separately. `SEW_PI_BIN` selects an alternate binary. Preview a cell without
-calling a model:
+`sew doctor` runs `--version` on the executable selected by `SEW_PI_BIN`
+(default `pi`). An `ok` result confirms the Pi version floor. Check
+`node --version` separately for the Node.js requirement.
+Preview a cell without calling a model:
 
 ```sh
 sew run-live-harness --harness pi --model litellm/glm-5.2 --arm exa --dry-run

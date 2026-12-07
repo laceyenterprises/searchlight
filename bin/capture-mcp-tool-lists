@@ -5,6 +5,7 @@ import asyncio
 import json
 import os
 import signal
+import sys
 import tempfile
 from pathlib import Path
 
@@ -26,11 +27,17 @@ async def capture(arm, key, home):
     env = {"PATH": os.environ["PATH"], "HOME": home, key: "offline-placeholder"}
     if proxy := os.environ.get("HTTPS_PROXY"):
         env["npm_config_https_proxy"] = proxy
-    process = await asyncio.create_subprocess_exec(
+    # Retain the transport so cleanup can close our end of the pipes even
+    # when a descendant outside the process group still holds them open.
+    loop = asyncio.get_running_loop()
+    transport, protocol = await loop.subprocess_exec(
+        lambda: asyncio.subprocess.SubprocessStreamProtocol(
+            limit=4 * 1024 * 1024, loop=loop
+        ),
         command, *args, env=env, cwd=home, start_new_session=True,
         stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
-        limit=4 * 1024 * 1024,
     )
+    process = asyncio.subprocess.Process(transport, protocol, loop)
 
     async def request(method, params, request_id=None):
         message = {"jsonrpc": "2.0", "method": method, "params": params}
@@ -41,7 +48,14 @@ async def capture(arm, key, home):
         if request_id is None:
             return
         while line := await process.stdout.readline():
-            reply = json.loads(line)
+            try:
+                reply = json.loads(line)
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                print(f"{method}: ignored a non-JSON line on server stdout", file=sys.stderr)
+                continue
+            if not isinstance(reply, dict):
+                print(f"{method}: ignored a non-object JSON value on server stdout", file=sys.stderr)
+                continue
             if reply.get("id") == request_id:
                 if "error" in reply:
                     raise RuntimeError(f"{method}: {reply['error']}")
@@ -70,19 +84,20 @@ async def capture(arm, key, home):
                 cursors.add(cursor)
                 params = {"cursor": cursor}
     finally:
-        process.stdin.close()
         try:
             os.killpg(process.pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
-        await process.communicate()
+        finally:
+            transport.close()
+        await asyncio.wait_for(process.wait(), timeout=5)
     if not tools:
         raise RuntimeError("tools/list returned no tools")
     return {"command": command, "args": args, "tools": sorted(tools)}
 
 
 async def main():
-    manifest = yaml.safe_load((ROOT / "config/provider-arm-tools.yaml").read_text())
+    manifest = yaml.safe_load((ROOT / "config/provider-arm-tools.yaml").read_text(encoding="utf-8"))
     snapshots = {}
     with tempfile.TemporaryDirectory() as home:
         for provider, key in KEYS.items():
