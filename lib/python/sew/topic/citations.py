@@ -51,18 +51,32 @@ def _modalities(text):
     return tokens
 
 
-def check_urls(text, sources):
+def _link_tokens(text):
     for match in _LINK.finditer(unicodedata.normalize("NFKC", text)):
-        candidate = match.group()
+        yield match.group()
+
+
+def dotted_terms(texts):
+    terms = set()
+    for text in texts:
+        for token in _link_tokens(text):
+            term = token.rstrip(_URL_PUNCTUATION)
+            if not any(char in term for char in "/:?#"):
+                terms.add(term)
+    return terms
+
+
+def check_urls(text, allowed):
+    for candidate in _link_tokens(text):
         # A known URL may itself end in punctuation. Prefer the exact match.
         if (
-            candidate not in sources
-            and candidate.rstrip(_URL_PUNCTUATION) not in sources
+            candidate not in allowed
+            and candidate.rstrip(_URL_PUNCTUATION) not in allowed
         ):
-            raise CitationError("a URL is absent from sources.json")
+            raise CitationError("a URL or dotted term is absent from the allowed evidence")
 
 
-def _sentence(text, clusters, sources):
+def _sentence(text, clusters):
     match = _TRAILING.search(text)
     if not match or not (body := text[: match.start()].strip()):
         raise CitationError("end every sentence with a citation marker")
@@ -79,8 +93,15 @@ def _sentence(text, clusters, sources):
     ids = MARKER.findall(match.group())
     if any(not clusters.get(cluster_id) for cluster_id in ids):
         raise CitationError("a citation names a cluster without a verified claim")
-    claims = [claim["text"] for cluster_id in ids for claim in clusters[cluster_id]]
-    check_urls(body, sources)
+    evidence = [claim for cluster_id in ids for claim in clusters[cluster_id]]
+    claims = [claim["text"] for claim in evidence]
+    allowed = {claim["url"] for claim in evidence}
+    allowed.update(
+        token.rstrip(_URL_PUNCTUATION)
+        for claim in claims
+        for token in _link_tokens(claim)
+    )
+    check_urls(body, allowed)
     if set(_NUMBER.findall(_fold(body))) - {
         number for claim in claims for number in _NUMBER.findall(_fold(claim))
     }:
@@ -92,12 +113,12 @@ def _sentence(text, clusters, sources):
     return body, list(dict.fromkeys(claims))
 
 
-def check_answer(answer, clusters, sources, *, judge, arms):
+def check_answer(answer, clusters, *, judge, arms):
     """Return sentence judgments and the first rejection, if any."""
     inputs = []
     for index, text in enumerate(answer, 1):
         try:
-            inputs.append(_sentence(text, clusters, sources))
+            inputs.append(_sentence(text, clusters))
         except CitationError as exc:
             return [], f"Sentence {index}: {exc}"
 

@@ -9,6 +9,11 @@ URLs, and modality and polarity markers before judging. A rejected answer
 gets one retry with feedback, and the JSON records both attempts and any
 reason a question remains unanswered.
 
+Answer links must come from the cited verified sources or appear verbatim in
+the cited claims. This also allows quoted dotted terms such as `package.json`.
+Gaps and expert questions may use the question's verified source URLs and
+dotted terms from the question or its verified claims.
+
 The brief calculates strength from verified sources and conflict pairs.
 Cards show source tiers, capture dates, gaps, and questions for an expert.
 Cluster summaries reuse up to three checked answer sentences and run through

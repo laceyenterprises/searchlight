@@ -22,8 +22,10 @@ from sew.topic.freeze import freeze_topic
 
 URL = "https://regulator.example.gov/rule"
 OTHER = "https://garden.example/rule"
+VISITORS = "https://visitors.example/count"
 CLAIM = "Some garden providers may file 12 notices."
 NEGATIVE = "Garden providers must not share the notices."
+VISITOR_CLAIM = "Garden providers count visitors at the gate."
 IDS = ("garden-01-k1", "garden-01-k2")
 ANSWER = [f"{CLAIM} [c:{IDS[0]}]", f"{NEGATIVE} [c:{IDS[1]}]"]
 REPLY = {
@@ -67,8 +69,11 @@ def stub_models(insight_helpers):
 def _check(text, judge):
     return check_answer(
         [text],
-        {"one": [{"text": CLAIM}], "two": [{"text": NEGATIVE}], "unverified": []},
-        {URL: {}},
+        {
+            "one": [{"text": CLAIM, "url": URL}],
+            "two": [{"text": NEGATIVE, "url": OTHER}],
+            "unverified": [],
+        },
         judge=judge,
         arms=["exa.search"],
     )
@@ -84,6 +89,7 @@ def _check(text, judge):
         ("Some garden providers may file 12.5 notices. [c:one]", "number"),
         ("See https://unknown.example/rule. [c:one]", "URL"),
         ("See unknown.example/rule. [c:one]", "URL"),
+        (f"See {OTHER}. [c:one]", "URL"),
         ("Some garden providers must file 12 notices. [c:one]", "modality"),
         ("All garden providers may file 12 notices. [c:one]", "modality"),
         ("Garden providers must share the notices. [c:two]", "polarity"),
@@ -101,7 +107,9 @@ def test_deterministic_rejections_precede_judging(sentence, error, stub_models):
 
 def test_dropped_not_and_scope_are_judged_against_blind_claim_texts(stub_models):
     claims = {
-        "one": [{"text": f"Some gardens do not open daily. See {URL} (Exa.search)."}],
+        "one": [
+            {"text": "Some gardens do not open daily (Exa.search).", "url": URL}
+        ],
     }
     _, judge = stub_models(
         judgments=[
@@ -114,7 +122,7 @@ def test_dropped_not_and_scope_are_judged_against_blind_claim_texts(stub_models)
         ("Gardens do not open daily. [c:one]", "overstated"),
     ]:
         judgments, reason = check_answer(
-            [text], claims, {URL: {}}, judge=judge, arms=["exa.search"]
+            [text], claims, judge=judge, arms=["exa.search"]
         )
         assert judgments[0]["label"] == expected
         assert expected in reason
@@ -139,7 +147,7 @@ clusters:
     description: Garden notices
     questions:
       - id: garden-01
-        text: Which garden notices apply?
+        text: Which garden notices apply to tsconfig.json?
         generated: true
       - id: garden-02
         text: How do gardens count visitors?
@@ -235,6 +243,116 @@ def _brief(run, writer, judge, **options):
         judge=lambda: judge,
         **{"extractor_model": "fake-1", "judge_model": "fake-2", **options},
     )
+
+
+def _add_visitor_evidence(run, *, cluster_id="garden-02-k1", verdict=1, status="captured"):
+    grading = run / "grading"
+    write_json(
+        grading / "extract/garden-02/exa.search.json",
+        {
+            "arm_id": "exa.search",
+            "question_id": "garden-02",
+            "claims": [{"url": VISITORS, "text": VISITOR_CLAIM}],
+        },
+    )
+    write_json(
+        grading / "verify/visitors.json",
+        {"url": VISITORS, "verdicts": {VISITOR_CLAIM: verdict}},
+    )
+    write_json(
+        grading / "clusters/garden-02.json",
+        {"clusters": [{"id": cluster_id, "members": ["exa.search#1"]}]},
+    )
+    path = grading / "sources.json"
+    sources = read_json(path)
+    sources["sources"][VISITORS] = {
+        **sources["sources"][OTHER],
+        "domain": "",
+        "capture_status": status,
+    }
+    write_json(path, sources)
+
+
+@pytest.mark.parametrize("field", ["answer", "gaps", "for_an_expert"])
+@pytest.mark.parametrize(
+    ("verdict", "status"), [(1, "captured"), (0, "captured"), (None, "unavailable")]
+)
+def test_inventory_urls_without_question_evidence_cannot_reach_judge(
+    graded_run, stub_models, field, verdict, status
+):
+    _add_visitor_evidence(graded_run, verdict=verdict, status=status)
+    text = f"See {URL} for details."
+    _replace_official_claim(graded_run, text)
+    grounded_reply = {**REPLY, "answer": [f"{text} [c:{IDS[0]}]", ANSWER[1]]}
+    reply = {
+        **grounded_reply,
+        field: (
+            [f"See {VISITORS} for details. [c:{IDS[0]}]", ANSWER[1]]
+            if field == "answer"
+            else [f"Which notices appear at {VISITORS}?"]
+        ),
+    }
+    writer, judge = stub_models(replies=[reply, grounded_reply])
+    q = _brief(graded_run, writer, judge)["questions"][0]
+    rejected, accepted = q["attempts"]
+    assert rejected["judgments"] == []
+    assert "URL" in rejected["reason"]
+    assert writer.seen[1]["check_failure"] == rejected["reason"]
+    assert accepted["reason"] is None and q["answer"] == grounded_reply["answer"]
+    assert URL not in judge.seen[0]["sentence"]
+    assert judge.seen[0]["sentence"] == judge.seen[0]["claims"][0]
+
+
+def _replace_official_claim(graded_run, text):
+    grading = graded_run / "grading"
+    extract = grading / "extract/garden-01/exa.search.json"
+    extracted = read_json(extract)
+    extracted["claims"][0]["text"] = text
+    write_json(extract, extracted)
+    write_json(grading / "verify/official.json", {"url": URL, "verdicts": {text: 1}})
+
+
+def test_verbatim_dotted_terms_in_verified_claim_and_question(graded_run, stub_models):
+    text = (
+        "Garden providers use package.json on Node.js and file at regulator.example.gov."
+    )
+    _replace_official_claim(graded_run, text)
+    reply = {
+        "answer": [f"{text} [c:{IDS[0]}]", ANSWER[1]],
+        "gaps": ["Which notices are in package.json?"],
+        "for_an_expert": [f"Does tsconfig.json need a link to {URL}?"],
+    }
+    writer, judge = stub_models(replies=[reply])
+    q = _brief(graded_run, writer, judge)["questions"][0]
+    assert len(writer.seen) == 1
+    assert q["answer"] == reply["answer"]
+    assert q["gaps"] == reply["gaps"]
+    assert q["for_an_expert"] == reply["for_an_expert"]
+
+
+def test_multi_question_summary_uses_each_questions_sources(graded_run, stub_models):
+    _add_visitor_evidence(graded_run)
+    visitor_answer = f"{VISITOR_CLAIM} [c:garden-02-k1]"
+    writer, judge = stub_models(
+        replies=[REPLY, {**REPLY, "answer": [visitor_answer, visitor_answer]}]
+    )
+    result = _brief(graded_run, writer, judge)
+    assert result["clusters"][0]["answer"] == [ANSWER[0], visitor_answer, ANSWER[1]]
+    markdown = (graded_run / "brief/BRIEF.md").read_text().split("## garden-01")[0]
+    assert f"[{VISITORS}](<{VISITORS}>)" in markdown
+    html = (graded_run / "brief/brief.html").read_text().split("</section>")[0]
+    for question, paragraph in zip(
+        ("garden-01", "garden-02", "garden-01"), html.split("<p>")[1:], strict=True
+    ):
+        assert f'href="#q-{question}-source-' in paragraph
+
+
+def test_duplicate_cluster_ids_fail_before_model_calls(graded_run, stub_models):
+    _add_visitor_evidence(graded_run, cluster_id=IDS[0])
+    writer, judge = stub_models()
+    with pytest.raises(TopicError, match="duplicate verified cluster ID"):
+        _brief(graded_run, writer, judge)
+    assert writer.seen == judge.seen == []
 
 
 def test_retry_uses_checker_reason_and_writes_validated_brief(
@@ -410,6 +528,38 @@ def test_private_out_guard_from_cli_and_through_symlinks(
         _brief(graded_run, writer, judge, out=output)
     assert not (checkout / "brief.json").exists()
     assert writer.seen == judge.seen == []
+
+
+def test_symlinked_run_is_a_cli_error(graded_run, tmp_path, capsys):
+    link = tmp_path / "linked-run"
+    link.symlink_to(graded_run, target_is_directory=True)
+    assert (
+        cli.main(
+            [
+                "topic",
+                "brief",
+                "--run",
+                str(link),
+                "--extractor-model",
+                "fake-1",
+                "--judge-model",
+                "fake-2",
+            ]
+        )
+        == 2
+    )
+    assert "cannot read or write topic brief artifacts" in capsys.readouterr().err
+
+
+def test_out_file_is_rejected_before_model_calls(graded_run, stub_models, tmp_path):
+    output = tmp_path / "existing-file"
+    output.write_text("keep this")
+    writer, judge = stub_models()
+    with pytest.raises(TopicError, match="brief output path must be a directory"):
+        _brief(graded_run, writer, judge, out=output)
+    assert writer.seen == judge.seen == []
+    assert not (graded_run / "model-calls.json").exists()
+    assert output.read_text() == "keep this"
 
 
 def test_distinct_models_and_live_gate(graded_run, stub_models, monkeypatch, capsys):

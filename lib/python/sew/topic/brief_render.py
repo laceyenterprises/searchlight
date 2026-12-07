@@ -59,7 +59,8 @@ def render_markdown(brief):
 
             def cite(key):
                 return " ".join(
-                    _md_link(_md(sources[url]["domain"]), url) for url in citations[key]
+                    _md_link(_md(sources[url]["domain"] or url), url)
+                    for url in citations[key]
                 )
 
             lines += ["", f"## {_md(summary['id'])} summary", ""]
@@ -181,11 +182,12 @@ def render_html(brief):
     summaries = []
     for summary in brief["clusters"]:
         if summary["answer"]:
-            body = " ".join(
-                _marked(s, escape, citations.__getitem__) for s in summary["answer"]
+            paragraphs = "".join(
+                f"<p>{_marked(s, escape, citations.__getitem__)}</p>"
+                for s in summary["answer"]
             )
             summaries.append(
-                f"<section><h2>{escape(summary['id'])} summary</h2><p>{body}</p></section>"
+                f"<section><h2>{escape(summary['id'])} summary</h2>{paragraphs}</section>"
             )
     expert_list = _html_list(experts) if experts else "<p>No questions listed.</p>"
     return (

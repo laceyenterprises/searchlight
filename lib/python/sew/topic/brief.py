@@ -14,7 +14,7 @@ from ..judge_transport import JudgeTransportError
 from .artifacts import json_bytes, sha256, write_artifact
 from .brief_render import render_html, render_markdown
 from .catalog import TopicError
-from .citations import CitationError, check_answer, check_urls
+from .citations import CitationError, check_answer, check_urls, dotted_terms
 from .guards import private_path
 from .run import ModelCallLimit, _check_run_path
 
@@ -81,6 +81,7 @@ def _evidence(run_dir, question_ids):
     claims = load_claims(run_dir)
     support = supported_claims(run_dir, claims)
     by_question = {}
+    cluster_ids = set()
     for qid in question_ids:
         verified = {
             c["id"]: {"text": c["text"], "url": c["url"]}
@@ -96,7 +97,13 @@ def _evidence(run_dir, question_ids):
                     verified[cid] for cid in cluster["members"] if cid in verified
                 ]
                 if members:
-                    clusters[cluster["id"]] = members
+                    cluster_id = cluster["id"]
+                    if cluster_id in cluster_ids:
+                        raise TopicError(
+                            f"duplicate verified cluster ID {cluster_id}; run sew topic grade"
+                        )
+                    cluster_ids.add(cluster_id)
+                    clusters[cluster_id] = members
             if set(verified) - {
                 cid for cluster in groupings for cid in cluster["members"]
             }:
@@ -122,7 +129,7 @@ def _evidence(run_dir, question_ids):
     return sources, by_question
 
 
-def _reply_lists(reply, sources):
+def _reply_lists(reply, allowed_links):
     if not isinstance(reply, Mapping):
         raise CitationError("return an object with answer, gaps and for_an_expert")
     answer = reply.get("answer")
@@ -147,7 +154,7 @@ def _reply_lists(reply, sources):
         ):
             raise CitationError(f"return {name} as a list of open questions")
         for item in items:
-            check_urls(item, sources)
+            check_urls(item, allowed_links)
         fields[name] = [item.strip() for item in items]
     return fields
 
@@ -175,13 +182,17 @@ def _question_brief(question, clusters, conflicts, sources, *, writer, checker):
     }
     if not clusters:
         return result
+    claim_texts = {
+        key: list(dict.fromkeys(c["text"] for c in claims))
+        for key, claims in clusters.items()
+    }
+    allowed_links = set(urls) | dotted_terms(
+        [question["text"], *(text for texts in claim_texts.values() for text in texts)]
+    )
     payload = {
         "instructions": WRITE,
         "question": question["text"],
-        "claims": {
-            key: list(dict.fromkeys(c["text"] for c in claims))
-            for key, claims in clusters.items()
-        },
+        "claims": claim_texts,
         "conflicts": [{"a": pair["a"], "b": pair["b"]} for pair in conflicts],
         "response_contract": {
             "answer": ["<sentence ending in citation markers>"],
@@ -192,7 +203,7 @@ def _question_brief(question, clusters, conflicts, sources, *, writer, checker):
     for _ in range(2):
         judgments = []
         try:
-            fields = _reply_lists(writer(payload), sources)
+            fields = _reply_lists(writer(payload), allowed_links)
         except CitationError as exc:
             reason = str(exc)
         except JudgeTransportError:
@@ -239,6 +250,8 @@ def _summaries(questions, evidence, checker):
 def _destinations(path, private):
     path = path.expanduser()
     directory = private_path(path) if private else path.resolve()
+    if directory.exists() and not directory.is_dir():
+        raise TopicError(f"brief output path must be a directory: {directory}")
     files = [directory / name for name in _OUTPUTS]
     for target in files:
         if private:
@@ -261,8 +274,9 @@ def brief_topic_run(
     """Return the validated brief and write its three representations."""
     extractor_model, judge_model = brief_model_ids(extractor_model, judge_model)
     run_dir = run_dir.absolute()
-    fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    fd = None
     try:
+        fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
         flock(fd, LOCK_EX)
         manifest = read_json(run_dir / "manifest.json")
         topic = manifest.get("topic")
@@ -286,6 +300,8 @@ def brief_topic_run(
         frozen = load_set_file(set_path, data=data)
         try:
             sources, evidence = _evidence(run_dir, manifest["questions"])
+        except TopicError:
+            raise
         except (FileNotFoundError, KeyError, ValueError):
             raise TopicError(
                 "brief requires complete topic grading; run sew topic grade"
@@ -320,7 +336,7 @@ def brief_topic_run(
 
         def checker(answer, claims):
             return check_answer(
-                answer, claims, sources, judge=support_judge, arms=manifest["profiles"]
+                answer, claims, judge=support_judge, arms=manifest["profiles"]
             )
 
         questions = [
@@ -382,4 +398,5 @@ def brief_topic_run(
     except OSError as exc:
         raise TopicError(f"cannot read or write topic brief artifacts: {exc}") from None
     finally:
-        os.close(fd)
+        if fd is not None:
+            os.close(fd)
