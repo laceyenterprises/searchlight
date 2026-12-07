@@ -64,7 +64,10 @@ for event in events: print(json.dumps(event), flush=True)
 @pytest.mark.parametrize("harness", ["claude-code", "codex"])
 @pytest.mark.parametrize("never", [False, True])
 @pytest.mark.parametrize("snapshot_failure", [False, True])
-def test_live_discovery_without_calls(tmp_path, harness, never, snapshot_failure, monkeypatch):
+@pytest.mark.parametrize("provider", ["exa", "brave"])
+def test_live_discovery_without_calls(
+    tmp_path, harness, never, snapshot_failure, monkeypatch, provider
+):
     if snapshot_failure:
         from sew import live_harness
 
@@ -89,7 +92,7 @@ def test_live_discovery_without_calls(tmp_path, harness, never, snapshot_failure
     result = run_live_harness(
         HarnessRunConfig(
             harness_id=harness,
-            provider_id="brave",
+            provider_id=provider,
             task_id="current-fact-lookup-v1",
             mode="live",
             harness_auth="account",
@@ -103,9 +106,9 @@ def test_live_discovery_without_calls(tmp_path, harness, never, snapshot_failure
             timeout_seconds=90,
             boot_timeout_seconds=60,
             external_provider=ProviderExposure(
-                provider_id="brave",
-                tool_name="mcp__brave__*",
-                mcp_server_name="brave",
+                provider_id=provider,
+                tool_name=f"mcp__{provider}__*",
+                mcp_server_name=provider,
                 mcp_server_config={
                     "command": sys.executable,
                     "args": [
@@ -118,19 +121,24 @@ def test_live_discovery_without_calls(tmp_path, harness, never, snapshot_failure
         tmp_path / "runs",
         environ={"PATH": os.environ.get("PATH", ""), "HOME": str(tmp_path), LIVE_ENV: "1"},
     )
+    # The fixture advertises only "search", which is outside the Brave arm's scope.
+    discovery_failed = never or provider == "brave"
     assert result.status == (
-        "provider_unavailable" if never and not snapshot_failure else "succeeded"
+        "provider_unavailable" if discovery_failed and not snapshot_failure else "succeeded"
     )
     run = json.loads((result.bundle_dir / "run.json").read_text())
     assert run["provider_call_refs"] == []
     availability = json.loads((result.bundle_dir / AVAILABILITY_REF).read_text())
-    assert availability["availability"] == ("unknown" if snapshot_failure or never else "available")
+    expected_snapshot = "unknown"
+    if not snapshot_failure and not never:
+        expected_snapshot = "unavailable" if discovery_failed else "available"
+    assert availability["availability"] == expected_snapshot
     assert run["provider_availability"] == (
-        "unknown" if snapshot_failure else "unavailable" if never else "available"
+        "unknown" if snapshot_failure else "unavailable" if discovery_failed else "available"
     )
     assert availability["wrapper_engaged"] is True
-    assert provider_available(result.bundle_dir, "brave", result.run_id) is (
-        None if snapshot_failure else not never
+    assert provider_available(result.bundle_dir, provider, result.run_id) is (
+        None if snapshot_failure else not discovery_failed
     )
     evidence = (result.bundle_dir / "evidence/bundle.yaml").read_text()
     assert AVAILABILITY_REF in evidence
@@ -379,14 +387,19 @@ def test_exported_meter_survives_stripped_child_env(tmp_path):
     import shutil
     from sew import mcp_meter
 
+    # Use a pass-through provider to exercise a code-only export without arm data.
     wrapped = metered_server_config(
         {"command": sys.executable, "args": [str(SERVER.resolve()), "--delay", "0"]},
-        provider_id="brave",
+        provider_id="exa",
         run_id="export",
         call_dir=tmp_path / "provider-calls",
     )
     exported = tmp_path / "export/lib/python"
-    shutil.copytree(Path(mcp_meter.__file__).parent, exported / "sew")
+    shutil.copytree(
+        Path(mcp_meter.__file__).parent,
+        exported / "sew",
+        ignore=shutil.ignore_patterns("_data"),
+    )
     paths = wrapped["env"]["PYTHONPATH"].split(os.pathsep)
     paths[0] = str(exported)
     env = {"HOME": str(tmp_path), "PATH": "/usr/bin:/bin", "PYTHONPATH": os.pathsep.join(paths)}
@@ -405,8 +418,8 @@ def test_exported_meter_survives_stripped_child_env(tmp_path):
         timeout=10,
     )
     assert result.returncode == 0, result.stderr
-    assert provider_available(tmp_path, "brave", "export") is True
-    assert len(list((tmp_path / "provider-calls").glob("brave-*.json"))) == 1
+    assert provider_available(tmp_path, "exa", "export") is True
+    assert len(list((tmp_path / "provider-calls").glob("exa-*.json"))) == 1
 
 
 @pytest.mark.parametrize("completed", [False, True])
