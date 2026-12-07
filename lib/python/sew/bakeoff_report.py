@@ -76,6 +76,7 @@ from .cost_model import (
 )
 from .production_catalog import load_production_catalog
 from .pricing_coverage import pricing_coverage, render_pricing_coverage
+from .schema import CACHE_WRITE_TTL_FIELDS
 from .report import (
     ReportArtifacts,
     ReportError,
@@ -650,22 +651,15 @@ def _priceable_usage(usage: Mapping[str, Any]) -> tuple[dict[str, Any] | None, s
         "cached_input": cached,
         "output": output_tokens + reasoning,
     }
-    for key in ("cache_write", "cache_write_5m", "cache_write_1h"):
+    for key in ("cache_write", *CACHE_WRITE_TTL_FIELDS):
         if key in usage:
             value = _int(usage.get(key))
             if value is None or value < 0:
                 return None, "invalid_cache_write"
             priced_usage[key] = value
     writes = priced_usage.get("cache_write")
-    if writes is None and (
-        priced_usage.get("cache_write_5m", 0) or priced_usage.get("cache_write_1h", 0)
-    ):
-        return None, "invalid_cache_write"
-    if writes is not None and writes > input_tokens:
-        return None, "invalid_cache_write"
-    if writes is not None and (
-        priced_usage.get("cache_write_5m", 0) + priced_usage.get("cache_write_1h", 0) > writes
-    ):
+    known_writes = sum(priced_usage.get(field, 0) for field in CACHE_WRITE_TTL_FIELDS)
+    if not known_writes <= (writes or 0) <= input_tokens:
         return None, "invalid_cache_write"
     return priced_usage, None
 
@@ -1552,6 +1546,35 @@ def _cost_notes(report: Mapping[str, Any]) -> list[str]:
         for warning in report.get("warnings", [])
         if warning["kind"] in {"not_in_cost_table", "cost_partial", UNKNOWN_TOKENS, UNKNOWN_COST}
     ]
+    pricing_notes = {
+        note
+        for run in report.get("runs", [])
+        for note in run.get("cost_pricing_notes", [])
+    }
+    if "cache_writes_priced_at_base_input" in pricing_notes:
+        notes.append(
+            "- When cache-write counts are missing, pricing all uncached tokens at the base "
+            "input rate gives a lower bound."
+        )
+    if "cache_write_rate_missing_priced_at_base_input" in pricing_notes:
+        notes.append(
+            "- When the cache-write rate is unavailable, pricing writes at the base input rate "
+            "gives a lower bound."
+        )
+    for ttl, label in (
+        ("5m", "5-minute"),
+        ("1h", "1-hour"),
+        ("30m", "30-minute"),
+        ("12h", "12-hour"),
+    ):
+        if f"cache_write_ttl_unknown_priced_at_{ttl}_rate" in pricing_notes:
+            notes.append(
+                f"- Cache writes with unknown retention use the {label} rate as a lower bound."
+            )
+    if "brave_answers_request_fee_lower_bound" in pricing_notes:
+        notes.append(
+            "- Brave Answers request fees are a lower bound when token charges are missing."
+        )
     if not notes:
         notes = ["- every attempted run has a known cost"]
     sources = report.get("price_sources", [])
@@ -1562,17 +1585,12 @@ def _cost_notes(report: Mapping[str, Any]) -> list[str]:
             *(f"- {item['price_source']} (as of {item['price_as_of']})" for item in sources),
         ]
     proxy_notes = sorted(
-        {
-            note
-            for run in report.get("runs", [])
-            for note in run.get("cost_pricing_notes", [])
-            if note.startswith("proxy_rate:")
-        }
+        note for note in pricing_notes if note.startswith("proxy_rate:")
     )
     if proxy_notes:
         notes += ["", "Operator proxy rates:", *(f"- {note}" for note in proxy_notes)]
     notes += _oss_rate_notes(report.get("headline", []))
-    return notes or ["- every attempted run has a known cost"]
+    return notes
 
 
 def _marked_table(rows: Sequence[Mapping[str, Any]]) -> str:

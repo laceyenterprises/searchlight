@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import math
 import re
+from bisect import bisect_right
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
+from itertools import accumulate
 from typing import TYPE_CHECKING, Any
 from urllib.parse import unquote, urlsplit
 
@@ -63,8 +65,9 @@ _CREATOR_SUBDOMAINS = {
     "medium": "medium.com",
     "substack": "substack.com",
 }
+_BLUESKY_SUFFIX = ".bsky.social"
 _CREATOR_DOMAINS = "|".join(
-    re.escape(domain) for domain in (*_CREATOR_SUBDOMAINS.values(), "bsky.social")
+    re.escape(domain) for domain in (*_CREATOR_SUBDOMAINS.values(), _BLUESKY_SUFFIX[1:])
 )
 _CREATOR_DOMAIN = re.compile(
     rf"(?<![\w.-])@?([\w-]+(?:\.[\w-]+)*)\.(?:{_CREATOR_DOMAINS})(?![\w-]|\.[\w-])"
@@ -128,12 +131,12 @@ def _valid_value(field: str, value: Any, today: date) -> bool:
     )
 
 
+def _mention_pattern(identity: str) -> str:
+    return rf"(?<![\w.-]){identity}(?![\w-]|\.[\w-])"
+
+
 def _mentions(text: str, handle: str, *, prefix: str = "") -> bool:
-    return bool(
-        re.search(
-            rf"(?<![\w.-]){prefix}{re.escape(handle)}(?![\w-]|\.[\w-])", text, re.I
-        )
-    )
+    return bool(re.search(_mention_pattern(prefix + re.escape(handle)), text, re.I))
 
 
 def _url_identity(url: str) -> tuple[str, set[str]]:
@@ -147,8 +150,10 @@ def _url_identity(url: str) -> tuple[str, set[str]]:
     path = unquote(parts.path).strip("/").casefold().split("/")
     handles = {part.removeprefix("@") for part in path if part}
     if host == "bsky.app" and len(path) >= 2 and path[0] == "profile":
-        if path[1].endswith(".bsky.social"):
-            handles.add(path[1].removesuffix(".bsky.social"))
+        if path[1].endswith(_BLUESKY_SUFFIX):
+            short = path[1].removeprefix("@").removesuffix(_BLUESKY_SUFFIX)
+            if short:
+                handles.add(short)
     return host, handles
 
 
@@ -184,6 +189,11 @@ def _matches_account(page: Page, accounts: Sequence[tuple[str, str]]) -> bool:
             and host == f"{handle}.{_CREATOR_SUBDOMAINS[platform]}"
         )
         or _mentions(page.text, handle, prefix="@")
+        or (
+            platform == "bluesky"
+            and "." not in handle
+            and _mentions(page.text, handle + _BLUESKY_SUFFIX, prefix="@")
+        )
         for platform, handle in accounts
     )
 
@@ -195,14 +205,41 @@ def _stated_count(field: str, value: int, text: str) -> bool:
     return re.search(pattern, text, re.I) is not None
 
 
+def _wrapped_name_lines(lines: Sequence[str], names: frozenset[str]) -> set[int]:
+    wrapped_names = [
+        parts for name in names if len(parts := _identity_text(name).casefold().split()) > 1
+    ]
+    if not wrapped_names or len(lines) < 2:
+        return set()
+    normalized = [_identity_text(line).casefold() for line in lines]
+    text = "\n".join(normalized)
+    next_line_offsets = list(accumulate(len(line) + 1 for line in normalized))
+    excluded = set()
+    for name in wrapped_names:
+        pattern = _mention_pattern(r"\s+".join(map(re.escape, name)))
+        for match in re.finditer(pattern, text, re.I):
+            first = bisect_right(next_line_offsets, match.start())
+            last = bisect_right(next_line_offsets, match.end() - 1)
+            excluded.update(range(first, last + 1))
+    return excluded
+
+
 def _safe_text(text: str, optouts: OptOuts, secret: str) -> str:
-    return "\n".join(
+    lines = text.splitlines()
+    excluded = _wrapped_name_lines(lines, optouts.names)
+    lines = [
         line
-        for line in text.splitlines()
-        if not _CONTACT.search(line)
+        for index, line in enumerate(lines)
+        if index not in excluded
+        and not _CONTACT.search(line)
         and not (secret and secret in line)
         and not opted_out(line, optouts)
-    ).strip()
+    ]
+    # Filtering can bring formerly separated parts of a name together.
+    while excluded := _wrapped_name_lines(lines, optouts.names):
+        lines = [line for index, line in enumerate(lines) if index not in excluded]
+    safe = "\n".join(lines).strip()
+    return "" if opted_out(safe, OptOuts(names=optouts.names)) else safe
 
 
 def evidence_url(raw_url: object, optouts: OptOuts, secret: str) -> str | None:

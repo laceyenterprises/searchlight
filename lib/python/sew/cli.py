@@ -662,6 +662,21 @@ def _persona_set_validate(args):
     return 0
 
 
+def _topic_init(args):
+    from .topic.template import init_topic
+
+    print(f"Wrote {init_topic(args.topic)}")
+    return 0
+
+
+def _topic_validate(args):
+    from .topic.catalog import load_topic
+
+    load_topic(args.topic)
+    print("Topic file is valid")
+    return 0
+
+
 def _insight_run(args):
     from .insight.run import dry_run_view, plan_run, run
 
@@ -778,6 +793,9 @@ def _gap_run(args):
         dry_run=args.dry_run,
         wheelhouse=args.wheelhouse,
         harness_auth=args.harness_auth,
+        judge_model=args.judge_model,
+        second_judge_model=args.second_judge_model,
+        allow_unverified_judges=args.allow_unverified_judges,
         provider_exposures=load_provider_exposures(args.provider_mcp_config)
         if args.provider_mcp_config and not args.dry_run
         else None,
@@ -804,6 +822,8 @@ def _gap_calibrate(args):
         resume=args.resume,
         export=args.export,
         harness_auth=args.harness_auth,
+        judge_model=args.judge_model,
+        second_judge_model=args.second_judge_model,
     )
     print(render_calibration(record))
     print(f"  -> {path}")
@@ -1246,6 +1266,19 @@ def build_parser() -> argparse.ArgumentParser:
     gap_run.add_argument("--provider-mcp-config", type=Path)
     gap_run.add_argument("--harness-auth", choices=("broker", "account", "litellm"))
     gap_run.add_argument("--price-table", type=Path)
+    gap_run.add_argument(
+        "--judge-model",
+        help="pin the primary (claude-code) brief judge's model; recorded in the manifest",
+    )
+    gap_run.add_argument(
+        "--second-judge-model",
+        help="pin the second (codex) brief judge's model; recorded in the manifest",
+    )
+    gap_run.add_argument(
+        "--allow-unverified-judges",
+        action="store_true",
+        help="allow a fresh battery with unverifiable calibration judge compatibility and record a warning",
+    )
     gap_run.set_defaults(func=_gap_run)
     calibration = gap_sub.add_parser(
         "calibrate", help="run floor and ceiling admission references"
@@ -1277,6 +1310,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--export", type=Path, help="explicit reviewed-record export path"
     )
     calibration.add_argument("--harness-auth", choices=("broker", "account"))
+    calibration.add_argument(
+        "--judge-model",
+        help="pin the primary (claude-code) brief judge's model; recorded in the manifest",
+    )
+    calibration.add_argument(
+        "--second-judge-model",
+        help="pin the second (codex) brief judge's model; recorded in the manifest",
+    )
     calibration.set_defaults(func=_gap_calibrate)
     backfill = gap_sub.add_parser(
         "calibrate-backfill",
@@ -1442,6 +1483,14 @@ def build_parser() -> argparse.ArgumentParser:
     insight_report.add_argument("--run", required=True, help="run id or run directory")
     insight_report.add_argument("--state-root")
     insight_report.set_defaults(func=_insight_report)
+    topic = sub.add_parser("topic", help="prepare a research topic")
+    topic_sub = topic.add_subparsers(dest="topic_command", required=True)
+    topic_init = topic_sub.add_parser("init", help="write a commented topic template")
+    topic_init.add_argument("--topic", required=True, help="new topic file path")
+    topic_init.set_defaults(func=_topic_init)
+    topic_validate = topic_sub.add_parser("validate", help="check a topic file")
+    topic_validate.add_argument("--topic", required=True, help="topic file path")
+    topic_validate.set_defaults(func=_topic_validate)
     persona = sub.add_parser("persona", help="PRB: persona research bench")
     persona_sub = persona.add_subparsers(dest="persona_command", required=True)
     persona_set = persona_sub.add_parser("set", help="work with frozen study sets")

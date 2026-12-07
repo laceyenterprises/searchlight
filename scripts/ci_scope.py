@@ -243,7 +243,27 @@ def select(paths, root=ROOT):
     }
 
 
-def scope(event, base, head, root=ROOT):
+def effective_base(base, head, root, pr_head=None):
+    """Return the commit that the PR's own change should be diffed against.
+
+    On pull_request events actions/checkout builds a synthetic merge of current
+    main and the PR head, while the recorded base can lag main. Diffing that
+    stale base would present main's newer commits as PR changes.
+    """
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=root, text=True).split()
+
+    [base_commit] = git("rev-parse", "--verify", "--quiet", f"{base}^{{commit}}")
+    head_commit, *parents = git("rev-list", "--parents", "-n", "1", head)
+    if base_commit == head_commit:
+        return base_commit
+    if len(parents) == 2 and parents[1] == (pr_head or parents[1]):
+        return parents[0]
+    return git("merge-base", base, head)[0]
+
+
+def scope(event, base, head, root=ROOT, pr_head=None):
     if event == "push":
         return {"mode": "smoke", "tests": {}, "reason": "main push", "battery": False}
     if event != "pull_request":
@@ -254,12 +274,19 @@ def scope(event, base, head, root=ROOT):
             "battery": True,
         }
     try:
+        base = effective_base(base, head, root, pr_head)
         output = subprocess.check_output(
             ["git", "diff", "--no-renames", "--name-only", "-z", base, head, "--"],
             cwd=root,
         )
         paths = output.decode("utf-8").rstrip("\0").split("\0") if output else []
-    except (OSError, subprocess.CalledProcessError, UnicodeError):
+    except (
+        OSError,
+        subprocess.CalledProcessError,
+        UnicodeError,
+        IndexError,
+        ValueError,
+    ):
         paths = []
     return select(paths, root)
 
@@ -270,7 +297,10 @@ def full_suite(event, base, head):
 
 if __name__ == "__main__":
     decision = scope(
-        os.environ["CI_EVENT"], os.environ["CI_BASE"], os.environ["CI_HEAD"]
+        os.environ["CI_EVENT"],
+        os.environ["CI_BASE"],
+        os.environ["CI_HEAD"],
+        pr_head=os.environ.get("CI_PR_HEAD") or None,
     )
     lines = [f"CI tests: {decision['mode']} — {decision['reason']}"]
     lines += [

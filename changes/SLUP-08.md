@@ -1,4 +1,4 @@
-# SLUP-08 — OSS catalog gains four current models; Hermes, Opencode and Pi floors rise
+# SLUP-08 — OSS catalog gains four current models and records harness version requirements
 
 ## Catalog
 
@@ -29,22 +29,31 @@ V4.1-Flash-1017), also read 2026-12-06.
 - No existing entry changed. `glm-5.2`, `kimi-k3` and `together/deepseek-v4.1-flash` stay as the earlier pins, so
   historical bundles and reports are untouched.
 
-## Harness floors
+## Harness versions
 
-| Harness | Old floor | New floor | Verified to exist (public, 2026-12-06) |
+| Harness | Prior version | Current Searchlight requirement | Release pending live re-qualification (public, 2026-12-06) |
 |---|---|---|---|
-| Hermes Agent | 0.16.0 | 0.23.6 | https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6 (published 2026-12-02) |
-| Opencode | 1.17.3 | 1.19.6 | https://registry.npmjs.org/opencode-ai (`opencode-ai@1.19.6`, published 2026-11-17) |
-| Pi | 0.79.8 | 1.8.0 | https://registry.npmjs.org/@earendil-works%2fpi-coding-agent (`1.8.0`, published 2026-12-03) |
+| Hermes Agent | 0.16.0 | Exactly 0.16.0 | [0.23.6](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6) (published 2026-12-02) |
+| Opencode | 1.17.3 | 1.19.6 or newer (advisory in `sew doctor`) | [`opencode-ai@1.19.6`](https://registry.npmjs.org/opencode-ai) (published 2026-11-17) |
+| Pi | 0.79.8 | 1.8.0 or newer (enforced before launch) | [`@earendil-works/pi-coding-agent@1.8.0`](https://registry.npmjs.org/@earendil-works%2fpi-coding-agent) (published 2026-12-03) |
 
-- The code floors (`MIN_VERSION` and the registry field `sew doctor` reads) are raised, and every test that stubs a
-  harness version follows them. `tests/test_oss.py::test_harness_floors_match_their_stubs_and_docs` pins the code
-  floors against the README and WORKBENCH tables.
-- **Pending re-qualification.** The README, WORKBENCH and `docs/opencode.md` tables mark all three floors "pending
-  re-qualification" rather than asserting them. The adapters' documented claims (Hermes `--help` and session ledger,
-  Opencode run events, Pi flags and `message_end` usage) were verified on the old versions, and the repository ties
-  harness qualification to live runs. No live cell was run for this change, so the new floors are enforced by
-  `sew doctor` but not yet shown to work. The replay fixtures stay the recorded 0.16.0 and 1.17.3 shapes.
+- `tests/test_oss.py::test_harness_versions_match_their_stubs_and_docs` checks Hermes `QUALIFIED_VERSION`
+  (`0.16.0`), Opencode `MIN_VERSION` (`1.19.6`), Pi `MIN_VERSION` (`1.8.0`), and the corresponding version
+  text in README and WORKBENCH.
+- **Pending live re-qualification.** SLUP-08 ran no live cells on the candidate releases. Before qualifying those
+  releases, recheck the Hermes `--help` flags and SQLite session ledger, the Opencode CLI flags and run JSON
+  events, and the Pi CLI flags and `message_end` usage fields.
+- **Current enforcement.** Hermes requires exactly 0.16.0 in `sew doctor` and before a live canary or task. That
+  release keeps the one-shot turn in the cell process group. In 0.23.6, `-z` calls the gateway chat launcher,
+  so an upgrade also needs to verify network isolation and cancellation.
+  [Hermes 0.23.6 source](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/hermes_cli/main.py#L2774-L2780)
+- While live qualification is pending, keeping Opencode's 1.19.6 floor advisory in `sew doctor` lets live setup
+  still use 1.17.3, the version used to check the adapter's CLI flags and event format. Pi's
+  [`arm_spawn`](../lib/python/sew/pi_live.py) rejects versions below 1.8.0 before launching a cell, as covered
+  by [`test_version_and_model_refused`](../tests/test_pi_live.py).
+- **Offline evidence.** Replay exercises the Hermes Agent 0.16.0 session ledger and Opencode 1.17.3 run events.
+  The [Pi replay fixture](../tests/fixtures/pi-session.jsonl) is a synthetic sample of the fields Searchlight
+  reads from Pi 0.79.8 `message_end` events. It covers parsing and accounting for those fields.
 - Pi: the package name `@earendil-works/pi-coding-agent` is now written beside the floor. The old
   `@mariozechner/pi-coding-agent` stopped at 0.73.1 and is deprecated on npm. The new scope also carries releases
   from 0.74.2, so the scope move predates 1.8.0; the 1.8.0 floor is the major-version jump. 1.8.0 needs Node 22.19

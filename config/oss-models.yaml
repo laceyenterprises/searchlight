@@ -1,4 +1,7 @@
-# Rates are USD per million tokens, captured on each entry's as_of date.
+# Rates are USD per million tokens. Each row's `as_of` is the day its rate was
+# last read on the cited page. kimi-k3 keeps 2026-10-06: its Moonshot pricing
+# tables did not render on 2026-12-06, so the rate could not be re-read. The
+# self-hosted row is a $0 definition, not a vendor price.
 # Limits are conservative route caps; a proxy may impose lower limits.
 # Where a vendor states a limit as "1M" or "128K" without a token count, the entry uses the
 # decimal value. DeepSeek bills peak and off-peak rates; the entry records the peak rate.
@@ -13,8 +16,8 @@ models:
     output_usd_per_mtok: 4.4
     cached_input_usd_per_mtok: 0.26
     rate_basis: list
-    source: https://docs.z.ai/guides/llm/glm-5.2
-    as_of: '2026-10-06'
+    source: https://docs.z.ai/guides/overview/pricing
+    as_of: '2026-12-06'
   kimi-k3:
     upstream: kimi-k3
     provider: moonshot
@@ -36,7 +39,7 @@ models:
     cached_input_usd_per_mtok: 0.3
     rate_basis: list
     source: https://fireworks.ai/models/fireworks/kimi-k3
-    as_of: '2026-10-06'
+    as_of: '2026-12-06'
   together/deepseek-v4.1-flash:
     upstream: deepseek-ai/DeepSeek-V4.1-Flash
     provider: together
@@ -44,10 +47,10 @@ models:
     max_output_tokens: 131072
     input_usd_per_mtok: 0.3
     output_usd_per_mtok: 1.2
-    cached_input_usd_per_mtok: null
+    cached_input_usd_per_mtok: 0.006
     rate_basis: list
     source: https://www.together.ai/models/deepseek-v4-1-flash
-    as_of: '2026-10-06'
+    as_of: '2026-12-06'
   baseten/glm-5.3-flash:
     upstream: GLM-5.3-Flash
     provider: baseten
@@ -57,8 +60,8 @@ models:
     output_usd_per_mtok: 0.5
     cached_input_usd_per_mtok: 0.03
     rate_basis: list
-    source: https://www.baseten.co/library/glm-5-3-flash/
-    as_of: '2026-10-06'
+    source: https://www.baseten.co/pricing/
+    as_of: '2026-12-06'
   fireworks/qwen3.8-max:
     upstream: accounts/fireworks/models/qwen3p8-max
     provider: fireworks
@@ -69,7 +72,7 @@ models:
     cached_input_usd_per_mtok: 0.25
     rate_basis: list
     source: https://fireworks.ai/models/fireworks/qwen3p8-max
-    as_of: '2026-10-06'
+    as_of: '2026-12-06'
   glm-5.4:
     upstream: glm-5.4
     provider: zai
@@ -89,6 +92,9 @@ models:
     input_usd_per_mtok: 2
     output_usd_per_mtok: 10
     cached_input_usd_per_mtok: 0.2
+    # TTL tiers: https://platform.kimi.ai/docs/guide/context-caching#pricing
+    cache_write_5m_usd_per_mtok: 2
+    cache_write_1h_usd_per_mtok: 4
     rate_basis: list
     source: https://platform.kimi.ai/docs/pricing/chat
     as_of: '2026-12-06'

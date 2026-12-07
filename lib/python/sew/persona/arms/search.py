@@ -209,7 +209,7 @@ def run_search_arm(
     except CredentialUnavailable:
         return SearchResult("unavailable", "missing_credential", empty, no_cost, 0.0)
     headers = insight._headers(profile, secret)
-    response, error = insight._send(
+    response, error = insight.send_http_request(
         transport,
         profile.method,
         profile.endpoint,
@@ -263,7 +263,7 @@ def run_search_arm(
                 continue
             method, endpoint = step["endpoint"].split(maxsplit=1)
             body = profiles.render(step["params"], {**values, "TOP_K_URLS": targets})
-            fetched, fetch_error = insight._send(
+            fetched, fetch_error = insight.send_http_request(
                 transport,
                 method,
                 endpoint,

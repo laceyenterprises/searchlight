@@ -1153,11 +1153,11 @@
       "status = 'CLI available; account login unverified' if binary else 'CLI unavailable'",
       "status = 'OAuth broker configured; authentication unverified'",
       "status = 'version check failed'",
-      "status = f\"version {'.'.join(map(str, version))}; minimum {minimum}\" if version >= spec.min_version else f'unsupported version; requires >= {minimum}'",
       "status = f'ok {version}' if version >= Version(spec.minimum_version) else f'unsupported version; requires >= {spec.minimum_version}'",
       "status = f'version probe failed ({type(exc).__name__})'",
       "status = f'version unverified; requires >= {spec.minimum_version}'",
       "status = response.status",
+      "status = version_refusal(os.path.abspath(binary), env) or f'ok (Hermes Agent {QUALIFIED_VERSION})'",
       "status = version_status(command, env)"
     ],
     "evaluator.py": [
