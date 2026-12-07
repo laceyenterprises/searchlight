@@ -997,15 +997,40 @@ def test_a_fixture_run_cannot_be_resumed_in_live_mode(tmp_path: Path, fake_harne
     assert live["suite_run_id"] != fixture["suite_run_id"]
 
 
-def test_live_cli_dry_run_skips_provider_config(monkeypatch, capsys):
+def test_live_cli_dry_run_validates_provider_config_without_execution(
+    tmp_path, monkeypatch, capsys
+):
     from sew.cli import main
 
-    monkeypatch.setattr("sew.cli.load_provider_exposures", lambda *_: pytest.fail("config read"))
-    assert main([
-        "run", "--suite", "lighthouse", "--mode", "live", "--dry-run",
-        "--provider-mcp-config", "/missing",
-    ]) == 0
-    assert json.loads(capsys.readouterr().out)["total_cells"] > 0
+    monkeypatch.setattr(
+        "sew.cli.LiveCellExecutor", lambda **_: pytest.fail("executor built")
+    )
+    monkeypatch.setattr("sew.mcp_meter._core", lambda: pytest.fail("relay probed"))
+    config = tmp_path / "mcp.yaml"
+    argv = [
+        "run",
+        "--suite",
+        "lighthouse",
+        "--mode",
+        "live",
+        "--dry-run",
+        "--provider-mcp-config",
+        str(config),
+        "--harness-auth",
+        "account",
+    ]
+    assert main(argv) == 2
+    assert "cannot read" in capsys.readouterr().err
+    config.write_text("firecrawl:\n  url: https://example.test/mcp\n")
+    assert main(argv) == 2
+    assert "requires a stdio command" in capsys.readouterr().err
+    config.write_text(
+        "firecrawl:\n  command: npx\n  args: [-y, 'firecrawl-mcp@3.42.0']\n"
+    )
+    assert main(argv) == 0
+    captured = capsys.readouterr()
+    assert json.loads(captured.out)["total_cells"] > 0
+    assert "harness auth source: account (explicit)" in captured.err
 
 
 def test_pi_live_requires_catalog_model_before_spawn(tmp_path: Path, fake_harness: Path) -> None:

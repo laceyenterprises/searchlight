@@ -26,6 +26,10 @@ operator-owned config outside the repository as `provider-mcp.yaml` below;
 never commit resolved configuration or raw keys. No provider config is needed
 for floor, ceiling or native alone.
 
+For Brave, Firecrawl and Perplexity, replace hosted `url` entries with the
+stdio `command` and `args` from [the provider arm manifest](config/provider-arm-tools.yaml).
+Pass credentials through the server's `env` mapping.
+
 For hosted endpoints through `mcp-remote`, keep credentials out of process
 arguments. References in `args` must be named `URL`, `ENDPOINT`, `HOST`, `PATH`
 or `DIR`, or end with one of those suffixes after `_`, and contain no secret or

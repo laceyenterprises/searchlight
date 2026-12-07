@@ -39,9 +39,12 @@ import tempfile
 import threading
 from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
+from functools import cache
+from ntpath import basename
 from pathlib import Path
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, BinaryIO
+from urllib.parse import unquote
 
 if TYPE_CHECKING:
     from .harness import TerminalStatus
@@ -812,6 +815,7 @@ def _vendor_environment(core: SimpleNamespace | None) -> dict[str, str]:
 
 def _npm_launch_spec(command: str, args: Sequence[Any], executable: str) -> str | None:
     """Recognize direct npm launches with one package and its own executable."""
+    command = basename(command).removesuffix(".cmd")
     if command == "npm" and list(args[:1]) == ["exec"]:
         args = args[1:]
     elif command != "npx":
@@ -838,36 +842,76 @@ def _npm_launch_spec(command: str, args: Sequence[Any], executable: str) -> str 
     return None
 
 
-def _requires_tool_filter(provider_id: str, command: str, command_args: Sequence[Any]) -> bool:
-    for arg in command_args:
-        if not isinstance(arg, str):
-            continue
-        spec = arg.removeprefix("--package=").removeprefix("-p=")
-        # npm accepts both package specs and aliases such as name@npm:package@version.
-        spec = spec.split("@npm:", 1)[-1].removeprefix("npm:")
-        for owner, (package, _) in TOOL_FILTER_PACKAGES.items():
-            if provider_id != owner and (spec == package or spec.startswith(f"{package}@")):
-                raise ValueError(f"The {package} package requires the {owner} provider ID")
+@cache
+def _load_arm_manifest(path: Path) -> Mapping[str, Any]:
+    from .schema import load_document
+
+    try:
+        manifest = load_document(path)
+    except UnicodeError as exc:
+        raise ValueError(f"{path}: expected a UTF-8 provider arm manifest") from exc
+    if not isinstance(manifest, Mapping):
+        raise ValueError(f"{path}: expected a provider arm manifest mapping")
+    return manifest
+
+
+def _tool_filter_policy(provider_id: str) -> tuple[str | None, list[str]]:
+    from .catalog import module_root
+
+    path = module_root() / "config/provider-arm-tools.yaml"
+    manifest = _load_arm_manifest(path)
+    baseline_id = f"{provider_id}@baseline"
+    baselines = manifest.get("baseline_providers", {})
+    if not isinstance(baselines, Mapping):
+        raise ValueError(f"{path}: baseline_providers must be a mapping")
+    spec = None
+    if baseline_id in baselines:
+        baseline = baselines[baseline_id]
+        command = baseline.get("command") if isinstance(baseline, Mapping) else None
+        args = baseline.get("args") if isinstance(baseline, Mapping) else None
+        package, executable = TOOL_FILTER_PACKAGES[provider_id]
+        if isinstance(command, str) and isinstance(args, list):
+            spec = _npm_launch_spec(command, args, executable)
+        if not spec or not re.fullmatch(
+            rf"{re.escape(package)}@[0-9]+\.[0-9]+\.[0-9]+", spec
+        ):
+            raise ValueError(
+                f"{path}: {baseline_id} needs a recognized npm launch of an exact {package} pin"
+            )
+    providers = manifest.get("providers")
+    arm = providers.get(provider_id) if isinstance(providers, Mapping) else None
+    tools = arm.get("enabled_tools") if isinstance(arm, Mapping) else None
+    if not isinstance(tools, list) or not all(
+        isinstance(tool, str) and tool for tool in tools
+    ):
+        raise ValueError(
+            f"{path}: {provider_id} needs an enabled_tools list of tool names"
+        )
+    return spec, tools
+
+
+def _requires_tool_filter(
+    provider_id: str, command: str, command_args: Sequence[Any]
+) -> bool:
+    # Recognize names visible in the launch configuration, including direct
+    # executables, shell command strings, npm aliases and tarball URLs.
+    launch_parts = [
+        basename(command),
+        *(unquote(arg) for arg in command_args if isinstance(arg, str)),
+    ]
+    for owner, names in TOOL_FILTER_PACKAGES.items():
+        if provider_id != owner and any(
+            name in part for part in launch_parts for name in names
+        ):
+            raise ValueError(f"The {names[0]} package requires the {owner} provider ID")
 
     if provider_id not in TOOL_FILTER_PACKAGES:
         return False
-    package, executable = TOOL_FILTER_PACKAGES[provider_id]
-    spec = _npm_launch_spec(command, command_args, executable)
-    if spec is None or not re.fullmatch(rf"{re.escape(package)}@[0-9]+\.[0-9]+\.[0-9]+", spec):
-        return True
-
-    import yaml
-
-    from .catalog import module_root
-
-    try:
-        manifest = yaml.safe_load(
-            (module_root() / "config/provider-arm-tools.yaml").read_text(encoding="utf-8")
-        )
-    except FileNotFoundError:
-        return True
-    baseline = manifest.get("baseline_providers", {}).get(f"{provider_id}@baseline", {})
-    return spec != _npm_launch_spec(baseline.get("command", ""), baseline.get("args", []), executable)
+    baseline_spec, _ = _tool_filter_policy(provider_id)
+    _, executable = TOOL_FILTER_PACKAGES[provider_id]
+    return baseline_spec is None or baseline_spec != _npm_launch_spec(
+        command, command_args, executable
+    )
 
 
 def validate_tool_relay(
@@ -879,13 +923,18 @@ def validate_tool_relay(
     command = server_config.get("command")
     if provider_id in TOOL_FILTER_PACKAGES:
         if not isinstance(command, str) or not command or server_config.get("url"):
-            raise ValueError(f"The restricted {provider_id} package requires a stdio command")
+            raise ValueError(
+                f"The restricted {provider_id} package requires a stdio command. "
+                "Use command and args from config/provider-arm-tools.yaml in place of url"
+            )
         if not isinstance(args, list) or not all(isinstance(arg, str) for arg in args):
             raise ValueError(
                 f"The restricted {provider_id} package requires a stdio args list of strings"
             )
-    if isinstance(args, (list, tuple)) and _requires_tool_filter(
-        provider_id, command if isinstance(command, str) else "", args
+    if _requires_tool_filter(
+        provider_id,
+        command if isinstance(command, str) else "",
+        args if isinstance(args, (list, tuple)) else (args,),
     ):
         if check_availability and _core() is None:
             raise RuntimeError(f"The {provider_id} tool restriction requires the MCP relay")
@@ -897,9 +946,8 @@ class ArmCallMeter(CallMeter):
     policy = True
 
     def __init__(self, *, provider_id: str, **kwargs: Any) -> None:
-        from .pricing_coverage import configured_pricing_tools
-
-        self.allowed_tools = frozenset(configured_pricing_tools(provider_id, {}))
+        _, tools = _tool_filter_policy(provider_id)
+        self.allowed_tools = frozenset(tools)
         super().__init__(provider_id=provider_id, **kwargs)
 
     def admit_line(self, raw: bytes) -> tuple[bytes | None, list[bytes]]:

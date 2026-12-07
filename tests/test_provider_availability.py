@@ -383,14 +383,24 @@ def test_prewarm_recovers_from_timeout(monkeypatch):
     assert len(calls) == 2
 
 
-def test_exported_meter_survives_stripped_child_env(tmp_path):
+@pytest.mark.parametrize("provider", ["exa", "firecrawl"])
+def test_exported_meter_handles_stripped_child_env(tmp_path, provider):
     import shutil
     from sew import mcp_meter
 
-    # Use a pass-through provider to exercise a code-only export without arm data.
+    if provider == "firecrawl":
+        command = tmp_path / "npx"
+        command.write_text("#!/bin/sh\nexit 17\n")
+        command.chmod(0o700)
+        config = {"command": str(command), "args": ["-y", "firecrawl-mcp@3.26.0"]}
+    else:
+        config = {
+            "command": sys.executable,
+            "args": [str(SERVER.resolve()), "--delay", "0"],
+        }
     wrapped = metered_server_config(
-        {"command": sys.executable, "args": [str(SERVER.resolve()), "--delay", "0"]},
-        provider_id="exa",
+        config,
+        provider_id=provider,
         run_id="export",
         call_dir=tmp_path / "provider-calls",
     )
@@ -417,6 +427,14 @@ def test_exported_meter_survives_stripped_child_env(tmp_path):
         capture_output=True,
         timeout=10,
     )
+    if provider == "firecrawl":
+        assert result.returncode == 2, result.stderr
+        assert "cannot read" in result.stderr
+        assert (
+            str(exported / "sew/_data/config/provider-arm-tools.yaml") in result.stderr
+        )
+        assert "Traceback" not in result.stderr
+        return
     assert result.returncode == 0, result.stderr
     assert provider_available(tmp_path, "exa", "export") is True
     assert len(list((tmp_path / "provider-calls").glob("exa-*.json"))) == 1

@@ -523,8 +523,7 @@ def load_provider_exposures(
     from .meter_core import load_tariffs
     from .pricing_coverage import configured_pricing_tools, require_pricing_parity
 
-    # Pricing parity reads the registry even when execution cannot use the relay.
-    tariffs = load_tariffs(default_tariffs_path())
+    tariffs = None
     exposures = {}
     for provider_id, server_config in doc.items():
         if provider_id not in PROVIDER_SERVER_NAMES:
@@ -538,6 +537,9 @@ def load_provider_exposures(
         resolved_config = _resolve_env_refs(server_config, source, f"{path}: {provider_id}")
         try:
             validate_tool_relay(provider_id, resolved_config, check_availability=False)
+            # Pricing parity uses the vendored registry independently of relay availability.
+            if tariffs is None:
+                tariffs = load_tariffs(default_tariffs_path())
             require_pricing_parity(
                 {provider_id: configured_pricing_tools(provider_id, resolved_config)},
                 tariffs=tariffs,

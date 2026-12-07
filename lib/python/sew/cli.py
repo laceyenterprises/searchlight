@@ -342,21 +342,23 @@ def _runner_budgets(args: argparse.Namespace) -> OperatorBudgets | None:
 
 def _run_suite(args: argparse.Namespace) -> int:
     live_executor = None
-    if args.mode == "live" and not args.dry_run:
+    if args.mode == "live":
+        provider_exposures = (
+            load_provider_exposures(Path(args.provider_mcp_config))
+            if args.provider_mcp_config
+            else None
+        )
         selected_auth = broker_auth.auth_source(args.harness_auth)
         print(
             f"harness auth source: {selected_auth} "
             f"({'explicit' if args.harness_auth else 'auto-selected'})",
             file=sys.stderr,
         )
-        live_executor = LiveCellExecutor(
-            provider_exposures=(
-                load_provider_exposures(Path(args.provider_mcp_config))
-                if args.provider_mcp_config
-                else None
-            ),
-            harness_auth=selected_auth,
-        )
+        if not args.dry_run:
+            live_executor = LiveCellExecutor(
+                provider_exposures=provider_exposures,
+                harness_auth=selected_auth,
+            )
     runner = SuiteRunner(
         state_root=Path(args.state_root) if args.state_root else None,
         live_executor=live_executor,

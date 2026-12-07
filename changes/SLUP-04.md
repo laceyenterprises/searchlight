@@ -46,10 +46,15 @@ MCP config. They render on the methodology page as "<Vendor> (baseline)" cards. 
 `python3 scripts/build_site.py`. Tests: `tests/test_provider_availability.py` (every arm and baseline is an exact pin),
 `tests/test_vendor_pricing.py` (pins, baselines, Firecrawl data tools absent, baseline rendering).
 
-`enabled_tools` is a pricing-parity manifest. Brave, Firecrawl and Perplexity require stdio so the relay can apply
-the manifest to tool discovery and calls. A recognized `npx` or `npm exec` launch of the exact manifest baseline
-keeps the server-defined tool exposure and can run without the relay. Other launch forms for these providers
-require the relay, including unpinned packages and local executables. Execution preflight checks that the relay
-is available before launching cells. Suite and GAP projections can run without loading the provider MCP config.
+`enabled_tools` defines the pricing-parity manifest. Configure Brave, Firecrawl and Perplexity with stdio
+`command` and `args` so the relay can scope tool discovery and calls. A recognized `npx` or `npm exec` launch
+of the exact manifest baseline keeps the server-defined tool exposure and can run without the relay. The
+launcher can use an absolute path or a Windows `.cmd` suffix. Other launch forms, including `bunx`,
+`pnpm dlx`, unpinned packages and local executables, require the relay. Provider IDs must match restricted
+package or executable names visible in the command or arguments. Opaque wrappers can hide those names.
+A missing or invalid arm manifest refuses restricted launches with a diagnostic that names the manifest path.
+Suite live dry runs validate supplied provider configs and pricing parity without checking relay availability
+or constructing a live executor. Execution preflight checks relay availability before launching cells.
+GAP projections can run without loading the provider MCP config.
 The stdio regression tests verify that excluded calls never reach any of the three servers and that ordinary
 search and Firecrawl scrape still work.
