@@ -1,0 +1,95 @@
+{
+  "arm": "exa",
+  "operation": "search",
+  "endpoint": "POST https://api.exa.ai/search",
+  "headers": {
+    "x-api-key": "<EXA_API_KEY>"
+  },
+  "params": {
+    "query": "{{QUERY}}",
+    "type": "lite",
+    "numResults": 10,
+    "contents": {
+      "highlights": true
+    }
+  },
+  "exa_version": "Exa 3.0 (launched 2026-10-19)",
+  "freshness_overlay": {
+    "startPublishedDate": "{{AFTER_DATE}}T00:00:00.000Z"
+  },
+  "query_transform": "verbatim",
+  "query_transform_notes": "Exa: 'Describe the pages you want rather than listing keywords.' Questions are 154-328 chars, natural language; no rewrite. No site: operators (use includeDomains). objective is optional and documented for agent tool use; omitted in the primary profile so the query is the only steer (variant EXA-S-OBJ adds a shared objective). lite accepts only query, objective, userIdentifier, metadata, category, numResults, contents.highlights, contents.text and the other parameters the reference lists; any other parameter is rejected with a 400.",
+  "post_steps": [
+    {
+      "op": "fetch",
+      "endpoint": "POST https://api.exa.ai/contents",
+      "params": {
+        "urls": "{{TOP_K_URLS}}",
+        "text": {
+          "maxCharacters": 20000
+        }
+      },
+      "top_k": 3,
+      "why": "Search Best Practices: 'To get more context from a few pages, search with highlights first, then call the Contents API for those URLs.'"
+    }
+  ],
+  "async": null,
+  "top_k": 10,
+  "pace_seconds": 0.2,
+  "est_cost_usd_per_question": 0.007,
+  "cost_model": "lite search $4/1k requests (<=10 results; +$1 per 1k results above 10), read 2026-12-06 + /contents text $1/1k pages x3 = ~$0.007. Response costDollars.total is authoritative.",
+  "unverified_fields": {
+    "est_cost_usd_per_question": {
+      "unverified": true,
+      "note": "Pricing page bills /contents per page per content type; neither it nor the /search reference says whether highlights inside /search bill separately. Read costDollars."
+    },
+    "contents.highlights.dynamic": {
+      "unverified": true,
+      "note": "No public page says whether lite accepts highlights.dynamic. This variant sends highlights: true, with no dynamic setting and no Exa-Beta header, which is the documented highlights form for lite."
+    },
+    "numResults": {
+      "unverified": true,
+      "note": "The reference lists numResults for lite with 'limits vary by search type'; a lite-specific cap is not stated. 10 is within every documented limit."
+    }
+  },
+  "docs": [
+    {
+      "url": "https://docs.exa.ai/changelog",
+      "read_on": "2026-12-06",
+      "supports": "2026-10-19: lite added; fast, instant and deep-reasoning are legacy; instant -> lite; fast -> lite (same search) or auto when a parameter lite lacks is needed"
+    },
+    {
+      "url": "https://docs.exa.ai/reference/search",
+      "read_on": "2026-12-06",
+      "supports": "lite parameter allow-list, 400 on any other parameter, fast/instant 'Legacy. Use lite instead', lite serves cached content only"
+    },
+    {
+      "url": "https://exa.ai/pricing",
+      "read_on": "2026-12-06",
+      "supports": "/search lite $4 per 1k requests; auto and fast $7; 10 results included, +$1 per 1k results above"
+    },
+    {
+      "url": "https://exa.ai/blog/exa-3",
+      "read_on": "2026-12-06",
+      "supports": "Lite $4/1k vs Auto $7/1k on the same index"
+    },
+    {
+      "url": "https://exa.ai/docs/search/best-practices.md",
+      "read_on": "2026-12-06",
+      "supports": "lite serves cached content only and rejects contents.maxAgeHours"
+    }
+  ],
+  "rationale": {
+    "type": "lite replaces the legacy fast and instant types: the changelog says to use lite for instant, and for fast unless a parameter lite lacks is needed. This variant is the cheap, cache-only point on Exa 3.0's type axis.",
+    "contents.highlights": "highlights: true, as in exa.search.std, so the only difference from that variant is the search type.",
+    "numResults": "Fixed top-k 10 across arms; 10 is also the price break.",
+    "post_steps": "Top-3 full text through /contents, as in every Exa search arm; /contents is a separate endpoint, so lite's parameter list does not restrict it.",
+    "maxAgeHours": "Omitted: lite serves cached content only and rejects maxAgeHours with any value.",
+    "variant": "Opt-in. Reported beside exa.search, never instead of it; differs from exa.search.std in the search type only."
+  },
+  "unverified": true,
+  "variant": "lite",
+  "variant_id": "EXA-S-LITE",
+  "variant_of": "exa.search",
+  "default_arm": false
+}

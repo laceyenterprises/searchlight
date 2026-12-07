@@ -664,6 +664,25 @@ def _persona_set_validate(args):
     return 0
 
 
+def _persona_truth_capture(args):
+    from .persona.capture import capture_truth
+    from .persona.catalog import load_set
+
+    study = load_set(args.set)
+    run_dir = (
+        Path(args.run_dir)
+        if args.run_dir
+        else default_state_root() / "persona" / "runs" / study.set_id
+    )
+    result = capture_truth(
+        study, run_dir, max_usd=args.max_usd, x_request_max_usd=args.x_request_max_usd
+    )
+    print(f"Wrote {result.path} ({result.first_party} first_party, {result.public_page} public_page)")
+    if result.skipped_billable:
+        print(f"Skipped {result.skipped_billable} billable attempts without a fitting cost bound")
+    return 0
+
+
 def _topic_init(args):
     from .topic.template import init_topic
 
@@ -1500,6 +1519,14 @@ def build_parser() -> argparse.ArgumentParser:
     persona_validate = persona_set_sub.add_parser("validate", help="check a study set and its panel")
     persona_validate.add_argument("--set", required=True, help="catalogs/persona/<set>.yaml id")
     persona_validate.set_defaults(func=_persona_set_validate)
+    persona_truth = persona_sub.add_parser("truth", help="capture same-day reference values")
+    persona_truth_sub = persona_truth.add_subparsers(dest="persona_truth_command", required=True)
+    truth_capture = persona_truth_sub.add_parser("capture", help="write the UTC day's truth.jsonl")
+    truth_capture.add_argument("--set", required=True, help="catalogs/persona/<set>.yaml id")
+    truth_capture.add_argument("--run-dir", help="study directory shared with later stages")
+    truth_capture.add_argument("--max-usd", required=True, help="approved shared study spend cap")
+    truth_capture.add_argument("--x-request-max-usd", help="billing upper bound for each X API attempt")
+    truth_capture.set_defaults(func=_persona_truth_capture)
     bakeoff = sub.add_parser(
         "bakeoff", help="WSB web search bakeoff reports, bundles, and explain"
     )

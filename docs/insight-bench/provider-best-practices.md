@@ -475,8 +475,9 @@ and `country: "US"`.
 - Effort page: `high` is for "deep, source-heavy research without code execution, where completeness matters more
   than latency". It runs `openai/gpt-6.1-terra` for up to 40 steps, with `web_search` and `fetch_url`.
   [Effort levels](https://docs.perplexity.ai/docs/agent-api/effort.md)
-- `xhigh` and `ultra` run on `anthropic/claude-opus-5-5`, which confounds a vendor comparison; they are variants
-  only.
+- `xhigh` now runs `openai/gpt-6.2-sol` (`xhigh@2026-11-18.0`; it ran `anthropic/claude-opus-5-5` before). `ultra`
+  was not re-read in December. Both are variants only.
+  [Changelog](https://docs.perplexity.ai/changelog), read 2026-12-06.
 
 ### Query writing
 - Search: natural language with precise terminology, plus multi-query lists for facets.
@@ -517,8 +518,9 @@ and `country: "US"`.
   profile is obsolete; use Agent efforts.
 - `preset` became `effort`; Fast Search defaults apply to presets; `max_steps` now goes up to 500.
 - The adapter `PerplexityProvider` maps `max_chars` to `max_tokens_per_page` (fine). It checks for
-  `search_context_size`, which the current Search schema no longer has, so drop that branch. It sends a single
+  `search_context_size`, which the current Search schema no longer has; that branch is gone. It sends a single
   string, never a query list.
+- The agent lane sends `effort`. `preset` is a deprecated alias the vendor still accepts.
 
 ---
 

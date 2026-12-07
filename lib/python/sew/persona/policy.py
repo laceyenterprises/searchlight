@@ -9,6 +9,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from ..schema import SchemaError
 
@@ -17,6 +18,8 @@ ACTIVE_DAYS = 90
 
 _IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
 _HANDLE = re.compile(r"@?[\w-][\w.-]{0,127}")
+_PUBLIC_HOST = re.compile(r"(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,63}")
+_PUBLIC_PATH = re.compile(r"(?:/@?[a-zA-Z0-9_~.-]*)*")
 _NAME_HASH = re.compile(r"[#\ufe5f\uff03]")
 # Treat blank Hangul fillers as space only when looking for comment boundaries.
 _COMMENT_SPACING = str.maketrans({char: " " for char in "\u115f\u1160\u3164\uffa0"})
@@ -32,6 +35,28 @@ _DEFAULT_IGNORABLE = re.compile(
 
 class PersonaError(SchemaError):
     """A persona spec, study set or policy file cannot be used as supplied."""
+
+
+def public_reference_url(value: object) -> bool:
+    """Allow simple HTTPS references without URL parameters or contact addresses."""
+    if (
+        not isinstance(value, str)
+        or len(value) > 2048
+        or not value.startswith("https://")
+    ):
+        return False
+    try:
+        parts = urlsplit(value)
+    except ValueError:
+        return False
+    return bool(
+        value == parts.geturl()
+        and _PUBLIC_HOST.fullmatch(parts.netloc)
+        and _PUBLIC_PATH.fullmatch(parts.path)
+        and not parts.query
+        and not parts.fragment
+        and not {".", ".."}.intersection(parts.path.split("/"))
+    )
 
 
 def identifier(value: object, where: str) -> str:
@@ -77,6 +102,7 @@ class PublicAccount:
     handle: str
     followers: int | None = None
     last_public_post: date | None = None
+    public_url: str | None = None
 
 
 @dataclass(frozen=True)

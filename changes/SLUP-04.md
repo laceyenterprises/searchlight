@@ -53,8 +53,8 @@ launcher can use an absolute path or a Windows `.cmd` suffix. Other launch forms
 `pnpm dlx`, unpinned packages and local executables, require the relay. Provider IDs must match restricted
 package or executable names visible in the command or arguments. Opaque wrappers can hide those names.
 A missing or invalid arm manifest refuses restricted launches with a diagnostic that names the manifest path.
-An absent or unrecognized baseline pin requires the relay for all launches of that provider, using the
-refreshed arm's `enabled_tools`. Provider-ID checks match package or executable tokens in full command
+An absent or unrecognized baseline pin, or a baseline that matches the refreshed arm, requires the relay
+for all launches of that provider using the refreshed arm's `enabled_tools`. Provider-ID checks match package or executable tokens in full command
 paths and arguments.
 Suite live dry runs validate supplied provider configs and pricing parity without checking relay availability
 or constructing a live executor. Execution preflight checks relay availability before launching cells.

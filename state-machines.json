@@ -921,7 +921,7 @@
       "status, body = _post('https://api.exa.ai/agent/runs', headers, {'query': task['prompt'], 'effort': cfg['effort'], 'outputSchema': task['output_schema']}, timeout)",
       "status, body = _post('https://api.firecrawl.dev/v2/agent', headers, {'prompt': task['prompt'], 'schema': task['output_schema'], 'model': 'spark-2', 'maxCredits': cfg['max_credits']}, timeout)",
       "status, body = _post('https://api.parallel.ai/v1/tasks/runs', headers, {'input': task['prompt'], 'task_spec': {'output_schema': {'type': 'json', 'json_schema': _closed(task['output_schema'])}}, 'processor': cfg['processor']}, timeout)",
-      "status, body = _post('https://api.perplexity.ai/v1/agent', {'Authorization': f'Bearer {key}'}, {'preset': cfg['preset'], 'input': task['prompt'], 'response_format': {'type': 'json_schema', 'json_schema': {'name': re.sub('[^A-Za-z0-9_]', '_', f\"sew_{task['id']}\")[:64], 'schema': _closed(task['output_schema'])}}}, timeout)",
+      "status, body = _post('https://api.perplexity.ai/v1/agent', {'Authorization': f'Bearer {key}'}, {'effort': effort, 'input': task['prompt'], 'response_format': {'type': 'json_schema', 'json_schema': {'name': re.sub('[^A-Za-z0-9_]', '_', f\"sew_{task['id']}\")[:64], 'schema': _closed(task['output_schema'])}}}, timeout)",
       "status, body = _post('https://api.tavily.com/research', headers, {'input': task['prompt'], 'model': cfg['model'], 'output_schema': _tavily_output_schema(task['output_schema'])}, timeout)",
       "status, response = _post('https://api.search.brave.com/res/v1/chat/completions', {'X-Subscription-Token': key}, body, timeout)",
       "status: 'failed'",
@@ -1028,6 +1028,12 @@
       "status, error_class = ('rate_limited', error_class or 'rate_limited')",
       "status: status",
       "terminal.status == STATUS_SUCCEEDED"
+    ],
+    "persona/first_party.py": [
+      "status != 429",
+      "status = exc.code",
+      "status = response.status_code",
+      "status == 200"
     ],
     "providers.py": [
       "SCHEMA_STATUS_BY_RESULT_STATUS = {'ok': 'ok', 'failed': 'failed', 'rate_limited': 'rate_limited', 'timeout': 'timeout', 'refused': 'refused', 'not_applicable': 'not_applicable', 'unavailable': 'failed'}",

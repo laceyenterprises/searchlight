@@ -870,12 +870,12 @@ def _tool_filter_policy(provider_id: str) -> tuple[str | None, list[str]]:
     baselines = manifest.get("baseline_providers", {})
     if not isinstance(baselines, Mapping):
         raise ValueError(f"{path}: baseline_providers must be a mapping")
+    package, executable = TOOL_FILTER_PACKAGES[provider_id]
     spec = None
     if baseline_id in baselines:
         baseline = baselines[baseline_id]
         command = baseline.get("command") if isinstance(baseline, Mapping) else None
         args = baseline.get("args") if isinstance(baseline, Mapping) else None
-        package, executable = TOOL_FILTER_PACKAGES[provider_id]
         if isinstance(command, str) and isinstance(args, list):
             spec = _npm_launch_spec(command, args, executable)
         if not spec or not re.fullmatch(
@@ -891,6 +891,10 @@ def _tool_filter_policy(provider_id: str) -> tuple[str | None, list[str]]:
         raise ValueError(
             f"{path}: {provider_id} needs an enabled_tools list of tool names"
         )
+    arm_command, arm_args = arm.get("command"), arm.get("args")
+    if spec and isinstance(arm_command, str) and isinstance(arm_args, list):
+        if _npm_launch_spec(arm_command, arm_args, executable) == spec:
+            spec = None
     return spec, tools
 
 

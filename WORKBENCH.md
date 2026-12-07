@@ -464,7 +464,7 @@ SEW_HARNESS_LIVE=1 modules/search-evaluation-workbench/bin/hq-sew run \
 - **Cost metering.** Each stdio provider server runs behind `sew.mcp_meter`,
   which writes one provider-call record per forwarded `tools/call` request
   into the run's `provider-calls/`. The relay passes messages through by default.
-  The refreshed Firecrawl pin has the restriction described below.
+  Firecrawl has the restriction described below.
   Spend comes from the vendor's response when it reports
   one (Exa `costDollars`, Perplexity `usage.cost`, Tavily and Firecrawl
   credits, including Firecrawl Alexandria's inline `data.creditsCost`). Otherwise
@@ -503,9 +503,10 @@ SEW_HARNESS_LIVE=1 modules/search-evaluation-workbench/bin/hq-sew run \
   missing tool rules, unobserved cells, and unpriced reasons independently of
   model-token accounting. Explicit unpriced rules document gaps rather than
   claiming parity of known dollar amounts.
-  For `firecrawl-mcp@3.42.0`, the stdio relay restricts discovery and calls
-  to the Firecrawl manifest. It rejects `firecrawl_scrape` with an `alexandria`
-  argument before forwarding. A missing relay prevents this pin from launching.
+  Firecrawl launches require the stdio relay, which restricts discovery and calls
+  to the manifest and rejects `firecrawl_scrape` with an `alexandria` argument
+  before forwarding. Launches matching only the manifest's `firecrawl@baseline`
+  configuration keep server-defined tool exposure.
   Exa's text-only MCP responses fall back to the published search/contents
   rates; `costDollars` still wins when present. Its stdio search default is
   `auto`, with `DEFAULT_SEARCH_TYPE` respected. Parallel search prices only an
@@ -633,16 +634,17 @@ because the lanes measure different things:
   `max_chars_per_result` becomes `max_tokens_per_page` at 4 chars/token.
   Spend is published, not returned, so `cost_usd` stays unset.
 - **Agent API** (`POST /v1/agent`) is the `perplexity-agent` arm in the agent
-  lane: a preset plus a `response_format` JSON schema, scored like the other
-  vendor agents. `tools` is not sent -- the preset's own web tools would be
-  replaced. `output_text` is an SDK convenience absent from the wire, so the
+  lane: an `effort` plus a `response_format` JSON schema, scored like the other
+  vendor agents. (`effort` was called `preset` until October 2026; the vendor
+  still accepts `preset` as a deprecated alias.) `tools` is not sent -- the
+  effort's own web tools would be replaced. `output_text` is an SDK convenience absent from the wire, so the
   arm assembles it from `message` content parts. Actual spend comes from
   `usage.cost.total_cost`. In structured mode Perplexity returns no URL
   annotations, so `citation_count` is `None`; retrieved results are recorded
   as `units.search_results_retrieved`, never counted as citations.
-  Tiers take the deepest preset whose median cost (the pricing page's own
-  per-preset figures) fits: `low` -> `medium` (~\$0.008), `mid` -> `high`
-  (~\$0.065). Observed 2026-09-25: the presets ran on `openai/gpt-6-luna`
+  Tiers take the deepest effort whose median cost (the pricing page's own
+  per-effort figures) fits: `low` -> `medium` (~\$0.008), `mid` -> `high`
+  (~\$0.065). Observed 2026-09-25: the efforts ran on `openai/gpt-6-luna`
   although the pricing page lists `gpt-5.6-luna`; the arm records the model
   the response reports.
 

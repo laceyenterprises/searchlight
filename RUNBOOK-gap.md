@@ -472,10 +472,11 @@ meter; they remain graded with availability unknown unless a completed matching
 transcript call proves availability. Use a pinned stdio bridge such as
 `npx -y mcp-remote@VERSION URL` to obtain handshake and spend evidence.
 
-Use the `firecrawl-mcp@3.42.0` stdio command from the provider manifest for
-refreshed Firecrawl cells. Searchlight requires its relay for this pin, filters
-tool discovery to the manifest, and rejects calls outside it before forwarding.
-The relay also rejects `firecrawl_scrape` with an `alexandria` argument.
+Use the Firecrawl stdio command from the provider manifest for refreshed cells.
+Searchlight requires its relay for Firecrawl launches, filters tool discovery to
+that manifest, and rejects calls outside it before forwarding. The relay also
+rejects `firecrawl_scrape` with an `alexandria` argument. Launches matching only
+the manifest's `firecrawl@baseline` configuration keep server-defined tool exposure.
 
 To repair terminal unavailable cells, keep the original matrix and calibration
 and add `--resume --rerun-unavailable`. This invocation selects only previously

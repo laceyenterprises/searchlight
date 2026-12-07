@@ -146,14 +146,8 @@ def _capture_source_direct(url):
             or parsed.password
         ):
             raise ValueError("source must be an HTTPS URL without credentials")
-        target = _safe_reachability_target(url)
-        if target is None:
-            raise ValueError("source must resolve only to public addresses")
-        # Reuse SEW's DNS-pinned transport: no proxies or automatic redirects, and
-        # TLS still authenticates the original hostname rather than the address.
-        request = Request(url, headers={"User-Agent": "Agent-OS-SEW-GAP/0.1"})
         try:
-            with _open_reachability_request(request, target, 30) as response:
+            with _open_source(url, user_agent="Agent-OS-SEW-GAP/0.1") as response:
                 return _source_text(response)
         except HTTPError as exc:
             location = (
@@ -169,11 +163,24 @@ def _capture_source_direct(url):
 SOURCE_CAPTURE_LIMIT = 2_000_000
 
 
-def _source_text(response):
+def _open_source(url, *, user_agent):
+    target = _safe_reachability_target(url)
+    if target is None:
+        raise ValueError("source must resolve only to public addresses")
+    # TLS authenticates the original hostname. No proxies or automatic redirects.
+    request = Request(url, headers={"User-Agent": user_agent})
+    return _open_reachability_request(request, target, 30)
+
+
+def _source_bytes(response):
     data = response.read(SOURCE_CAPTURE_LIMIT + 1)
     if len(data) > SOURCE_CAPTURE_LIMIT:
         raise ValueError("source exceeds capture limit")
-    data = _decode_content(data, response.headers.get("Content-Encoding"))
+    return _decode_content(data, response.headers.get("Content-Encoding"))
+
+
+def _source_text(response):
+    data = _source_bytes(response)
     charset = response.headers.get_content_charset() or "utf-8"
     try:
         text = data.decode(charset, errors="replace")
