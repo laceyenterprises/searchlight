@@ -12,6 +12,7 @@ from sew import cli
 from sew.insight import grade as ins
 from sew.insight.run import read_json, write_json
 from sew.providers import CredentialResolver, HttpResponse
+from sew.topic.brief import brief_topic_run
 from sew.topic.catalog import TopicError
 from sew.topic.freeze import freeze_topic
 from sew.topic.grade import (
@@ -227,6 +228,42 @@ def test_topic_grades_verified_stances_and_all_cited_sources(topic_grade_case):
     assert S_IMODE((gdir / "sources.json").stat().st_mode) == 0o600
     assert grade()["model_calls"] == 0
     assert read_json(gdir / "stance/hours.json") == stance
+
+
+def test_topic_brief_consumes_the_grading_outputs(topic_grade_case, insight_helpers):
+    run_dir, _, _, _, grade = topic_grade_case
+    assert not grade(max_model_calls=50)["errors"]
+
+    class Writer(insight_helpers.model):
+        def __call__(self, payload):
+            self.seen.append(payload)
+            claims = {
+                text: key for key, texts in payload["claims"].items() for text in texts
+            }
+            assert CLAIMS[UNSUPPORTED] not in claims
+            return {
+                "answer": [
+                    f"{CLAIMS[url]} [c:{claims[CLAIMS[url]]}]"
+                    for url in (PREFERRED, COURT)
+                ],
+                "gaps": [],
+                "for_an_expert": [],
+            }
+
+    result = brief_topic_run(
+        run_dir,
+        extractor=lambda: Writer([]),
+        judge=lambda: (
+            lambda _: {"label": "supported", "reason": "Matches the cited claim."}
+        ),
+        extractor_model=Writer.model_id,
+        judge_model="fake-2",
+        max_model_calls=50,
+    )
+    (question,) = result["questions"]
+    assert question["strength"] == "contested"
+    assert set(question["sources"]) == {PREFERRED, TERMS, COURT, NEWS}
+    assert len(question["answer"]) == 2
 
 
 def test_stance_blinds_embedded_urls_and_vendor_names_and_caps_pairs(
