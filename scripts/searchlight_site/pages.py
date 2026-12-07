@@ -648,6 +648,14 @@ def methodology_page(configs: list[dict], target: str = 'pages', body_only: bool
 {studies_more}
 </section>
 
+<section id="persona"><p class="eyebrow">{g("study")}How a persona study works</p>
+<h2>Every service researches the same people the same day, checked against reference values</h2>
+{diagrams.figure('persona')}
+<p>Each reference value carries its <a href="learn.html#t-truth-tier">truth tier</a>. Where no first-party source
+exists, <a href="learn.html#t-leave-one-out-consensus">leave-one-out consensus</a> never counts the service being
+scored. Each study writes the <a href="learn.html#t-recipe">recipe</a> the persona tool runs next.</p>
+</section>
+
 <section id="more"><h2>The rest of the apparatus</h2>
 {rest}
 <p class="arrives" id="how-results-get-here">{g("beam")}<span><strong>How results get here.</strong> {ARRIVES}</span></p>

@@ -1,0 +1,194 @@
+# Running a persona study
+
+This kit is for anyone, a vendor included, who wants to run or sponsor a PRB study. In a study, every search and data
+service gets the same persona research tasks on the same day, and each answer is graded against reference values
+captured that day. The method is in the [bench README](README.md). The [removal policy](REMOVAL.md) covers the
+creators a study names.
+
+```
+freeze the set ─► dry run ─► truth capture ─► run ─► import (optional) ─► grade ─► report ─► publish
+                              └──────────── one study directory, one ledger, one cap ────────────┘
+```
+
+The examples below use the synthetic fixture set: `synthetic-study`, with `creator-a` (`@example-voice`) and
+`example-org`. A real study uses a set under `catalogs/persona/`.
+
+## 1. Freeze the study set
+
+Write `catalogs/persona/<set_id>.yaml` with these parts:
+- **Personas.** Each has an id, a description, skills, themes, audiences, platforms, exclusions and optional target
+  orgs.
+- **The panel.** Named creators with their handles on each platform.
+- **Target orgs.** Each with its public job-board ids.
+- **Task families.** `discovery`, `metrics`, `content`, `communities` and `org_signals`.
+
+[`tests/fixtures/persona/synthetic-study.yaml`](../../tests/fixtures/persona/synthetic-study.yaml) shows every
+field.
+
+```sh
+sew persona set validate --set synthetic-study
+```
+
+The panel policy is checked when the set loads:
+- **Size.** Each panel creator has at least 10,000 followers on one platform at freeze time.
+- **Activity.** Each has a public post in the last 90 days.
+- **Opt-outs.** A handle in [`catalogs/persona/optout.txt`](../../catalogs/persona/optout.txt) is removed before any
+  stage runs.
+- **Public professional data only.** No contact fields and no personal-life details.
+
+Once a set has run, it is frozen. A new version is a new `set_id`, so comparable runs stay comparable.
+
+## 2. One study directory, one ledger, one cap
+
+Truth capture, the arm run and grading are three paid stages, and they share one study:
+
+| Shared | What it means |
+|---|---|
+| **Study directory** | `<state>/persona/runs/<set-id>/` by default, or `--run-dir DIR`. Pass the same `--run-dir` to every stage |
+| **Ledger** | `spend.sqlite3` in that directory, created by the first paid stage. It records the cap, every reservation and every charge |
+| **Cap** | `--max-usd` on every stage must equal the cap the ledger was created with. A different value is refused |
+| **Identity** | The ledger pins the set's digest, the UTC observation date and the X request bound (`--x-request-max-usd`). A stage that disagrees with any of them is refused |
+
+**Every billable call reserves first.** This covers reference fetches, arm calls, recipe steps, extraction, judging
+and every retry:
+- Before the call, the stage reserves a cost upper bound against the remaining study balance, and against the arm's
+  cap if one applies.
+- If the cost has no upper bound, or the reservation does not fit, the call is blocked.
+- After the call, the reservation settles against the actual charge, and only the unused amount is released.
+
+**The ledger is durable.** A reservation survives a crash or a restart. Until its charge is known it counts as spent
+in full, so a restart can never spend the same dollars twice. Grading in particular cannot spend what truth capture
+and the run already used. For example, with $149 already committed in a $150 ledger, a $2 grading call is refused
+before the provider is contacted.
+
+## 3. Dry run
+
+```sh
+sew persona run --set synthetic-study --extractor-model MODEL_ID \
+  --recipe config/persona/recipes/persona-seed-v1.yaml --max-usd 150 --dry-run > plan.json
+```
+
+The dry run makes no calls and writes nothing. It prints the plan as JSON:
+- the cells per task family and the arms;
+- the estimated spend for the whole study, by stage (truth capture, arm run, grading);
+- whether the estimate fits the cap;
+- the estimated share of planned metric fields that a first-party or public-page source can cover;
+- leave-one-out consensus coverage, marked `pending grading` because it can only be measured after grading;
+- the profile fields still to confirm (`--questions` lists them for named cells);
+- the opted-out and below-floor counts.
+
+The `approval` block in `plan.json` pins the set digest, the observation date, the caps, the extractor model, every
+profile digest and the recipe's digest and resolved steps. Review it, then run on the same UTC day.
+
+**The first study** passes the seed recipe explicitly with `--recipe`. Later studies pass the recipe that the previous
+study published. A missing, changed or unresolved recipe is refused before any billable call.
+
+## 4. Truth capture
+
+```sh
+SEW_HARNESS_LIVE=1 sew persona truth capture --set synthetic-study --max-usd 150
+```
+
+This writes `truth.jsonl` for the UTC day:
+- **`first_party`.** Job-board JSON (Greenhouse, Ashby, Lever) and the Bluesky public API. The YouTube Data API,
+  GitHub API and X API are read when their keys are configured.
+- **`public_page`.** Each creator's own logged-out page, read once by a neutral fetcher. The fetcher obeys robots.txt,
+  records a content hash and never reads LinkedIn.
+
+The first paid stage creates the ledger with the approved cap. If you set `--x-request-max-usd` here, pass the same
+value to `sew persona run`.
+
+## 5. Run
+
+```sh
+SEW_HARNESS_LIVE=1 sew persona run --set synthetic-study --extractor-model MODEL_ID \
+  --recipe config/persona/recipes/persona-seed-v1.yaml --max-usd 150 --approved-plan plan.json
+```
+
+- **What runs.** Every arm runs every task cell on the observation day, and `recipe.default` runs the pinned recipe as
+  one more arm.
+- **What is kept.** Each cell keeps its filtered request, the permitted public professional evidence, its cost and
+  its latency. Raw vendor responses are discarded once evidence is extracted. Contact fields and personal-life
+  details are dropped, even when a vendor returns them unasked.
+- **Refusals before any call.** The run refuses to start when:
+  - the full-study estimate exceeds the cap;
+  - the plan differs from the approved one;
+  - the recipe or the shared query configuration changed after approval;
+  - the UTC observation day has ended.
+- **The manifest.** The first live run writes `manifest.json` from the approved plan. Later runs in the same directory
+  must match it.
+
+**Import a native-harness arm** (optional):
+
+```sh
+sew persona import --set synthetic-study --arm claude-native.agent --records records.jsonl
+```
+
+Each line in `records.jsonl` is one record in the common shape:
+`{task, persona_or_subject, field, value, as_of, source_url, via}`. Invalid records are refused.
+
+## 6. Grade
+
+```sh
+SEW_HARNESS_LIVE=1 sew persona grade --set synthetic-study --max-usd 150 --seed 20261206
+```
+
+- **Scoring.** Each task family has its own scorer. Metrics are scored separately by truth tier.
+- **Consensus.** Leave-one-out consensus is computed here. It never counts the arm being scored. For the recipe, it
+  leaves out every source arm behind the recipe's answer.
+- **The blind judge.** It never sees an arm name, and it sees answers in a shuffle seeded by the recorded seed.
+- **Refusals.** Grading refuses a study whose set changed, a cap that differs from the ledger, and a directory with no
+  ledger.
+- **Budget.** Work skipped for lack of budget is marked `ungraded`, with the reason. Reference reads made during
+  grading happen only on the observation date.
+
+## 7. Resume from the same ledger
+
+Every stage resumes when you run the same command again with the same directory and cap:
+- **The ledger.** Nothing is reset. Settled charges stay settled. An interrupted attempt's reservation counts as spent
+  until its charge is reconciled.
+- **The run.** Cells already written are skipped, and only missing cells run. The run's output counts the skipped
+  cells as `resumed`.
+  Each new attempt must fit the remaining balance.
+- **Grading.** Grading resumes from `grading/inputs.json`, and refuses inputs that changed after grading began.
+- **The observation date.** It bounds every paid stage. On a new UTC day the same directory refuses further paid work.
+
+If a batch is unfinished when its observation day ends:
+- stop live calls, and keep the ledger as it is: its charges and open reservations still count against the cap;
+- exclude the unfinished batch's evidence from grading and publication;
+- before starting again on a new date, get a fresh approval with a no-call estimate of the whole replacement, and
+  start again from truth capture only if that estimate fits the remaining balance.
+
+## 8. Report and publish
+
+```sh
+sew persona report --run-dir ~/.local/share/sew/persona/runs/synthetic-study
+sew persona publish --run-dir ~/.local/share/sew/persona/runs/synthetic-study \
+  --to reports/2026-12-06-example-persona-study/
+python3 scripts/check_reports.py && python3 scripts/build_site.py
+```
+
+- **`report`.** Offline and free. It writes `report/`: `summary.json`, `REPORT.md`, `dashboard.html`, `recipe.yaml`,
+  `methodology.md` and `reproduce.md`.
+- **`publish`.** Writes the same bundle sanitized:
+  - no raw responses;
+  - opt-outs removed (`--optout` adds a local list);
+  - creators below the floor shown as `voice-NN`.
+- **Discovery.** The reports gates and the site find the study by its summary's `schema`, the way they find insight
+  studies. Rebuilding the site adds it to the reports index and the studies and results pages. There is no list to
+  edit.
+- **Late opt-outs.** `--replace` refreshes the same bundle after an opt-out.
+
+## 9. Fairness and disclosure rules
+
+1. **Same day, same tasks.** Every arm gets every task cell on one UTC day, from one frozen set, with frozen profiles.
+2. **Every vendor at its documented best.** Profiles follow each vendor's own docs, with links and a rationale per
+   field. Unconfirmed fields are listed in the dry run and the report.
+3. **Truth is never an arm.** Structured vendor feeds are graded like any other arm. Consensus never grades an arm
+   against itself.
+4. **Blind judging.** Judges never see arm names. The seed is recorded, so the shuffle repeats exactly.
+5. **Honest ranges.** Every score has a 95% range. Overlapping ranges are reported as ties, and the report never ranks
+   inside one.
+6. **Disclosure.** An imported arm did not run under the study's profiles or ledger. Say so wherever its result is
+   quoted. A sponsor, and what it paid for, is disclosed wherever the study is announced.
+7. **Corrections are published beside the original numbers, never in place of them.**

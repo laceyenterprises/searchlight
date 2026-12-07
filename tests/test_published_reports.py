@@ -28,6 +28,7 @@ def publication(tmp_path):
     # The only cross-report Markdown links target these documents/catalogs.
     for name in ('README.md', 'WORKBENCH.md', 'RUNBOOK-gap.md'):
         shutil.copy(ROOT / name, tmp_path)
+    shutil.copytree(ROOT / 'docs' / 'persona-bench', tmp_path / 'docs' / 'persona-bench')
     return tmp_path
 
 

@@ -633,7 +633,8 @@ def art(boards: list[dict], analysis: dict, reports: dict, studies: list[dict]) 
     return files
 
 
-DOCS = ('README.md', 'docs/insight-bench/README.md', 'reports/README.md', 'design/README.md')
+DOCS = ('README.md', 'docs/insight-bench/README.md', 'docs/persona-bench/README.md', 'reports/README.md',
+        'design/README.md')
 CHARTS = ('results', 'study')  # images whose alt text carries their numbers
 
 

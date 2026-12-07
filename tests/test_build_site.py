@@ -394,10 +394,10 @@ def test_infographic_names_every_arm_and_no_private_paths():
 def test_page_has_apparatus_diagrams_and_resolved_links():
     files = site.build()
     methodology, results = files['methodology.html'], files['results.html']
-    # The apparatus diagrams are drawn by the generator: six figures (the insight study's since the README upgrade),
-    # each with a wide and a tall layout, and no third-party diagram script on any page.
-    assert methodology.count('<figure class="flow"') == 6
-    assert methodology.count('<svg class="wide"') == 6 and methodology.count('<svg class="tall"') == 6
+    # The apparatus diagrams are drawn by the generator: seven figures (the insight study's since the README upgrade,
+    # the persona study's since PRB), each with a wide and a tall layout, and no third-party diagram script on any page.
+    assert methodology.count('<figure class="flow"') == 7
+    assert methodology.count('<svg class="wide"') == 7 and methodology.count('<svg class="tall"') == 7
     assert all('mermaid' not in page for page in files.values())
     # Each report has its own page; the results page keeps the old #run- and #method- anchors on its index.
     assert 'id="run-2026-10-05-agent-search-behavior"' in results

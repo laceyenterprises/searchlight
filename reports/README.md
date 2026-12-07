@@ -21,6 +21,12 @@ Every published report and study, oldest first, each with its data, method and c
 The [leaderboard, infographic and rendered reports](../README.md#how-the-leaderboard-stays-current) are generated from these
 directories by `scripts/build_site.py` and published to GitHub Pages.
 
+`sew insight publish` and `sew persona publish` add a study's line to this index. The gates and the site find
+studies by the `schema` in their `summary.json`, so there is no list to edit. A persona study bundle holds `summary.json`,
+`REPORT.md`, `dashboard.html`, `recipe.yaml`, `methodology.md` and `reproduce.md`
+([persona bench](../docs/persona-bench/README.md)). A creator a persona study names can opt out through the
+[removal policy](../docs/persona-bench/REMOVAL.md).
+
 Each directory contains REPORT.md, summary.json, calibration.json, methodology.md
 and reproduce.md. The summary stores labelled table cells at their recorded display
 precision and the narrative that explains them. It is a transcription of the

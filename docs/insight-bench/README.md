@@ -236,8 +236,8 @@ signal also has text or a shape.
 
 Published data keeps claims, URLs, verdicts, values, metadata and excerpts of at most 300
 characters. Captured page text and full vendor answer bodies stay local, and their links read
-*local only*. The published bundle passes `scripts/check_reports.py`. The site leaderboard is a
-curated list (`REPORTS` in that script), so adding a study there is a separate, reviewed step.
+*local only*. The published bundle passes `scripts/check_reports.py`. The gates and the site find
+studies by their summary's `schema`, so rebuilding the site adds the study with no list to edit.
 
 ## Layout
 

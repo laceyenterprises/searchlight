@@ -17,7 +17,8 @@ given. The published results cover Claude Code and Codex; Hermes Agent, Opencode
 
 **Contents:** [60 seconds](#searchlight-in-60-seconds) · [Results](#results-so-far) ·
 [What it measures](#what-searchlight-measures) · [How a run works](#how-a-run-works) ·
-[Limitations](#fairness-and-known-limitations) · [Quickstart](#quickstart) · [OSS models](#oss-models) ·
+[Persona research](#persona-research) · [Limitations](#fairness-and-known-limitations) · [Quickstart](#quickstart) ·
+[OSS models](#oss-models) ·
 [Reproducing](#reproducing-the-published-results) · [For vendors](#for-vendors-corrections-and-re-runs) ·
 [Internals](#internals)
 
@@ -79,6 +80,10 @@ before quoting a position. The [one-page infographic](site/infographic.svg) has 
 - **Insight bench (INS, [docs](docs/insight-bench/README.md)).** Which search or research API finds the most verified
   insight no other API finds? A versioned question set, every service the same day with a frozen request profile;
   claims verified on their own cited page and valued blind.
+- **Persona research bench (PRB, [docs](docs/persona-bench/README.md)).** Which search or data service gets persona
+  research right: who speaks to an audience, how big and active they are, what performs, where the audience gathers
+  and what target orgs ask for? Every service researches the same personas the same day, graded against same-day
+  reference values with traps named. The winners per task become the [persona tool](#persona-research)'s recipe.
 - **Behavior analysis.** How did the agent actually use its tool? Every logged tool call: query style, search versus
   fetch, primary-source retrieval.
 
@@ -257,6 +262,37 @@ record, code and data.
   <img src="docs/readme/diagram-direct-light.svg" alt="The search API head-to-head: pre-registered question sets from one knowledge base go to Exa, Tavily, Parallel and Firecrawl; their results are pooled, deduplicated and shuffled; blind model judges verify each claim on its page and check whether it is already in the knowledge base; attribution is rejoined, crediting a provider only where its own page states the claim; the results are reports/*/summary.json.">
 </picture>
 
+## Persona research
+
+`sew persona` is an open-source tool for researching a persona: who already speaks to its audience, how big and active
+they are, what they post and what performs, where the audience gathers, and what target organizations ask for. It runs
+a **recipe**, the services that won each task in the newest [persona bench](docs/persona-bench/README.md) study, and
+writes a research pack in which every number carries its source, date and truth tier.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/readme/diagram-persona-tall-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/readme/diagram-persona-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/diagram-persona-dark.svg">
+  <img src="docs/readme/diagram-persona-light.svg" alt="How a persona study works: a study set of personas, a named creator panel and target orgs passes the panel policy (10,000+ followers, a public post in 90 days, opt-outs removed). Then, in one study directory with one spend cap: sew persona truth capture reads first-party APIs and the creators' own public pages on the same day; sew persona run sends every arm every task the same day, with the recipe as one more arm; sew persona grade scores each task by truth tier, with leave-one-out consensus and a blind judge; sew persona report gives 95% ranges, traps by arm and the next recipe. sew persona research runs that recipe and writes a pack with every number's source.">
+</picture>
+
+In 60 seconds, from a checkout with the [Quickstart](#quickstart) keys set:
+
+```sh
+sew persona init my-persona.yaml   # skills, themes, audiences, platforms, target orgs; your own handles go in optout.txt
+sew persona research --persona my-persona.yaml --max-usd 15 --out ./persona-pack \
+  --recipe config/persona/recipes/persona-seed-v1.yaml   # leave out once a study has published a recipe
+open ./persona-pack/pack.html      # voices, metrics, content, places and signals, each number with its source
+sew persona remeasure --pack ./persona-pack --baseline me.csv   # later: growth, cadence and engagement changes
+```
+
+- **`--max-usd` is a hard cap**, extraction included.
+- **Only public professional data.** The tool never requests contact fields, and it honors the
+  [opt-out list](docs/persona-bench/REMOVAL.md).
+- **Your own profile stays local.** It is never sent to a vendor, and `--baseline` is read only on your machine.
+- **More.** The [bench README](docs/persona-bench/README.md) explains the tasks, truth tiers and recipe. To run a
+  study, use the [study kit](docs/persona-bench/STUDY-KIT.md).
+
 ## Fairness and known limitations
 
 Engineers from every tested service will read this. These are the limits to keep in mind before quoting any position.
@@ -337,7 +373,7 @@ sew doctor          # mode, state root, key presence, harness logins, sandbox qu
 
 Provider keys come from environment variables: `SEW_EXA_API_KEY`, `SEW_PARALLEL_WEB_API_KEY`,
 `SEW_FIRECRAWL_API_KEY`, `SEW_BRAVE_API_KEY`, `SEW_BRAVE_ANSWERS_API_KEY`, `SEW_TAVILY_API_KEY`
-and `SEW_PERPLEXITY_API_KEY`.
+and `SEW_PERPLEXITY_API_KEY`. The persona bench and tool also read `SEW_OPENAI_API_KEY` for their fixed extractor model.
 - An untracked `.env` also works (`SEW_ENV_FILE` selects it).
 - `SEW_*_API_KEY_REF=env:NAME` references another variable.
 - On Agent OS, `SEW_BRAVE_CREDENTIAL_LEASE=<credential-name>` (off by default; a
@@ -702,7 +738,7 @@ searchlight/
 ├── config/                  pinned provider arm tools, price table, MCP meter tariffs,
 │                            OSS model catalog, example LiteLLM routes
 ├── design/                  design system: tokens, glyphs, marks, vocabulary
-├── docs/                    insight bench, architecture notes; readme/ holds the generated README art
+├── docs/                    insight and persona benches, architecture notes; readme/ holds the generated README art
 ├── lib/python/sew/          runner, arms, harness adapters, meter, grading, reports
 │   └── gap/                 calibration, workspace sandbox, verifier, brief grading
 ├── reports/                 published reports (summary.json is the source of truth)
