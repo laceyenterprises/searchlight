@@ -469,8 +469,10 @@ with ThreadingHTTPServer(('127.0.0.1', 0), LocalHandler) as server:
             env.update(PATH=os.defpath, CODEX_HOME=str(tmp_path))
             if scheme == "https":
                 env["TEST_TLS_CERT"] = str(cert)
-            # Keep Unix socket paths short on both macOS and Linux.
-            with tempfile.TemporaryDirectory(prefix="swx-", dir="/tmp") as directory:
+            # Use the runner's short, writable socket directory when configured.
+            with tempfile.TemporaryDirectory(
+                dir=os.environ.get("TMPDIR", "/tmp"), prefix="swx-"
+            ) as directory:
                 path = Path(directory) / "proxy.sock"
                 with endpoint_proxy(endpoints, socket_path=path):
                     # Qualification and cell launches must each refresh stale config.
