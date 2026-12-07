@@ -1,0 +1,28 @@
+# A public example topic for `sew topic`. See docs/topic-research/README.md.
+# Topics are private by default; this one is public so it can live in the repository.
+topic: gpai-obligations-2026-12
+title: Obligations for general-purpose AI model providers in the EU
+visibility: public            # private by default
+jurisdiction: European Union
+context: >
+  A small team ships an open-weights model. They want to know what the EU AI Act
+  requires of them, and by when.
+defaults: {freshness_days: 180, questions_per_cluster: 3}
+sources:
+  prefer: [eur-lex.europa.eu, digital-strategy.ec.europa.eu]
+  avoid: []
+never_send: []                # terms that must never reach a vendor
+arms: [exa.research, parallel.research.pro, tavily.research.mini, firecrawl.search]
+max_usd: 10
+keywords: [code of practice, systemic risk, training data summary]
+clusters:
+  - id: duties
+    label: Provider duties
+    description: What a provider of a general-purpose AI model must do.
+    terms: [technical documentation, copyright policy, training data summary]
+    questions:
+      - Which duties apply to providers of open-weights models, and which are waived?
+  - id: dates
+    label: Deadlines
+    description: When each duty applies, and to which models.
+    terms: [entry into application, grandfathering]

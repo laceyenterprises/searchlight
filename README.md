@@ -17,7 +17,7 @@ given. The published results cover Claude Code and Codex; Hermes Agent, Opencode
 
 **Contents:** [60 seconds](#searchlight-in-60-seconds) · [Results](#results-so-far) ·
 [What it measures](#what-searchlight-measures) · [How a run works](#how-a-run-works) ·
-[Persona research](#persona-research) · [Limitations](#fairness-and-known-limitations) · [Quickstart](#quickstart) ·
+[Persona research](#persona-research) · [Topic research](#topic-research) · [Limitations](#fairness-and-known-limitations) · [Quickstart](#quickstart) ·
 [OSS models](#oss-models) ·
 [Reproducing](#reproducing-the-published-results) · [For vendors](#for-vendors-corrections-and-re-runs) ·
 [Internals](#internals)
@@ -292,6 +292,37 @@ sew persona remeasure --pack ./persona-pack --baseline me.csv   # later: growth,
 - **Your own profile stays local.** It is never sent to a vendor, and `--baseline` is read only on your machine.
 - **More.** The [bench README](docs/persona-bench/README.md) explains the tasks, truth tiers and recipe. To run a
   study, use the [study kit](docs/persona-bench/STUDY-KIT.md).
+
+## Topic research
+
+`sew topic` answers your own questions with the insight bench's machinery. Point it at a topic file of seed keywords,
+named clusters of related terms and explicit questions. It expands them into specific questions that you review and
+freeze, runs several research services on every question within a hard spend cap, checks every claim on the page it
+cites, and writes an answer brief. Every sentence in the brief cites verified claims, and each question carries a
+computed strength label (`settled`, `supported`, `thin`, `contested` or `unanswered`), its gaps and what an expert
+still has to decide.
+
+In 60 seconds, from a checkout with the [Quickstart](#quickstart) keys set (`MODEL_ID` and `JUDGE_ID` are the model
+ids you pin):
+
+```sh
+mkdir -p ~/topics && cp examples/topic/gpai-obligations.yaml ~/topics/   # or: sew topic init --topic ~/topics/my-topic.yaml
+sew topic expand --topic ~/topics/gpai-obligations.yaml --extractor-model MODEL_ID   # then review gpai-obligations.expanded.yaml
+sew topic freeze --topic ~/topics/gpai-obligations.yaml
+sew topic run --topic ~/topics/gpai-obligations.yaml --extractor-model MODEL_ID --dry-run   # cells, spend, model calls; no calls
+SEW_HARNESS_LIVE=1 sew topic run --topic ~/topics/gpai-obligations.yaml --extractor-model MODEL_ID
+SEW_HARNESS_LIVE=1 sew topic grade --run gpai-obligations-2026-12-20261208 --extractor-model MODEL_ID \
+  --judge-model JUDGE_ID --max-model-calls 600
+SEW_HARNESS_LIVE=1 sew topic brief --run gpai-obligations-2026-12-20261208 --extractor-model MODEL_ID \
+  --judge-model JUDGE_ID --max-model-calls 800   # brief.json, BRIEF.md and a phone-first brief.html
+```
+
+- **Private by default.** A private topic never publishes, refuses to write inside a git work tree, and its
+  `never_send` terms never reach a research service.
+- **`--max-usd` is a hard cap**, and model calls are bounded separately.
+- **Not advice.** A brief reports verified public sources; applying them to your situation is for an expert.
+- **More.** The [topic research README](docs/topic-research/README.md) covers every topic file field, each step,
+  the strength labels, and `sew topic refresh` and `sew topic diff`.
 
 ## Fairness and known limitations
 
@@ -738,7 +769,9 @@ searchlight/
 ├── config/                  pinned provider arm tools, price table, MCP meter tariffs,
 │                            OSS model catalog, example LiteLLM routes
 ├── design/                  design system: tokens, glyphs, marks, vocabulary
-├── docs/                    insight and persona benches, architecture notes; readme/ holds the generated README art
+├── docs/                    insight and persona benches, topic research, architecture notes; readme/ holds the
+│                            generated README art
+├── examples/topic/          a public example topic for sew topic
 ├── lib/python/sew/          runner, arms, harness adapters, meter, grading, reports
 │   └── gap/                 calibration, workspace sandbox, verifier, brief grading
 ├── reports/                 published reports (summary.json is the source of truth)
