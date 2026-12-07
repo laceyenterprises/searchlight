@@ -78,12 +78,42 @@ class StudyLedger:
         with self._transaction() as db:
             return Decimal(self._committed(db)) / _NANODOLLARS
 
-    def reserve(self, operation: str, maximum_usd: USD) -> int | None:
+    def bind(self, key: str, value: str) -> None:
+        """Pin an immutable study input alongside the approved cap."""
+        with self._transaction() as db:
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS identity (key TEXT PRIMARY KEY, value TEXT NOT NULL)"
+            )
+            db.execute("INSERT OR IGNORE INTO identity VALUES (?, ?)", (key, value))
+            if (
+                db.execute(
+                    "SELECT value FROM identity WHERE key = ?", (key,)
+                ).fetchone()[0]
+                != value
+            ):
+                raise PersonaError("study identity does not match the existing ledger")
+
+    def reserve(
+        self, operation: str, maximum_usd: USD, *, arm_max_usd: USD | None = None
+    ) -> int | None:
         """Return the durable attempt ID, or None if the bound does not fit."""
         amount = _reservation_units(maximum_usd)
         with self._transaction() as db:
             if self._committed(db) + amount > self._cap:
                 return None
+            if db.execute(
+                "SELECT 1 FROM attempts WHERE operation = ? AND charged_units > reserved_units LIMIT 1",
+                (operation,),
+            ).fetchone():
+                return None
+            if arm_max_usd is not None:
+                arm_total = db.execute(
+                    "SELECT COALESCE(SUM(COALESCE(charged_units, reserved_units)), 0) "
+                    "FROM attempts WHERE operation = ?",
+                    (operation,),
+                ).fetchone()[0]
+                if arm_total + amount > _units(arm_max_usd):
+                    return None
             return db.execute(
                 "INSERT INTO attempts (operation, reserved_units) VALUES (?, ?)",
                 (operation, amount),

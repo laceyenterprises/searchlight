@@ -683,6 +683,64 @@ def _persona_truth_capture(args):
     return 0
 
 
+def _persona_run(args):
+    from .persona.catalog import load_set
+    from .persona.run import load_tools, plan_run, read_json, run, study_dir
+
+    study = load_set(args.set)
+    plan = plan_run(
+        study,
+        study_dir(study, args.run_dir),
+        recipe_path=args.recipe,
+        extractor_model=args.extractor_model,
+        max_usd=args.max_usd,
+        arm_max_usd=args.arm_max_usd,
+        x_request_max_usd=args.x_request_max_usd,
+        firecrawl_tools=load_tools(args.firecrawl_tools),
+        questions=args.questions.split(",") if args.questions else None,
+        workers=args.workers,
+    )
+    if args.dry_run:
+        print(
+            json.dumps(
+                {**plan.view, "effect": "No calls made. Nothing written."}, indent=2
+            )
+        )
+        return 0
+    if args.questions:
+        raise SchemaError("--questions is for dry-run inspection")
+    if os.environ.get(LIVE_ENV) != "1":
+        raise SchemaError(
+            f"a persona run makes paid calls; set {LIVE_ENV}=1 (or use --dry-run)"
+        )
+    approved = None
+    if args.approved_plan:
+        document = read_json(args.approved_plan)
+        if not isinstance(document, dict) or not isinstance(
+            document.get("approval"), dict
+        ):
+            raise SchemaError("invalid persona approval file")
+        approved = document["approval"]
+    print(json.dumps(run(plan, approved=approved), indent=2))
+    return 0
+
+
+def _persona_import(args):
+    from .persona.catalog import load_set
+    from .persona.importer import import_arm
+    from .persona.run import study_dir
+
+    study = load_set(args.set)
+    result = import_arm(
+        study,
+        study_dir(study, args.run_dir),
+        arm_name=args.arm,
+        records_path=args.records,
+    )
+    print(json.dumps(result, indent=2))
+    return 0
+
+
 def _topic_init(args):
     from .topic.template import init_topic
 
@@ -1572,6 +1630,66 @@ def build_parser() -> argparse.ArgumentParser:
     truth_capture.add_argument("--max-usd", required=True, help="approved shared study spend cap")
     truth_capture.add_argument("--x-request-max-usd", help="billing upper bound for each X API attempt")
     truth_capture.set_defaults(func=_persona_truth_capture)
+    persona_run = persona_sub.add_parser(
+        "run", help="plan or execute the persona benchmark"
+    )
+    persona_run.add_argument(
+        "--set", required=True, help="catalogs/persona/<set>.yaml id"
+    )
+    persona_run.add_argument(
+        "--run-dir", help="study directory shared with later stages"
+    )
+    persona_run.add_argument(
+        "--max-usd", required=True, help="approved shared study spend cap"
+    )
+    persona_run.add_argument(
+        "--arm-max-usd", help="maximum spend for each individual arm"
+    )
+    persona_run.add_argument(
+        "--x-request-max-usd", help="billing upper bound used by truth capture"
+    )
+    persona_run.add_argument(
+        "--extractor-model",
+        required=True,
+        help="pinned model for writing and extracting",
+    )
+    persona_run.add_argument(
+        "--recipe",
+        type=Path,
+        help="recipe YAML (explicit seed required for the first study)",
+    )
+    persona_run.add_argument(
+        "--firecrawl-tools",
+        type=Path,
+        help="reviewed Alexandria tool contracts as JSON",
+    )
+    persona_run.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="print the full study plan without calls or writes",
+    )
+    persona_run.add_argument(
+        "--workers", type=int, default=4, help="concurrent task workers (default: 4)"
+    )
+    persona_run.add_argument(
+        "--questions", help="comma-separated cell IDs to inspect in the dry run"
+    )
+    persona_run.add_argument(
+        "--approved-plan", type=Path, help="reviewed JSON output from --dry-run"
+    )
+    persona_run.set_defaults(func=_persona_run)
+    persona_import = persona_sub.add_parser(
+        "import", help="add native-harness evidence to a study"
+    )
+    persona_import.add_argument(
+        "--set", required=True, help="catalogs/persona/<set>.yaml id"
+    )
+    persona_import.add_argument("--run-dir", help="existing study directory")
+    persona_import.add_argument("--arm", required=True, help="native arm name")
+    persona_import.add_argument(
+        "--records", required=True, type=Path, help="common evidence records in JSONL"
+    )
+    persona_import.set_defaults(func=_persona_import)
     bakeoff = sub.add_parser(
         "bakeoff", help="WSB web search bakeoff reports, bundles, and explain"
     )

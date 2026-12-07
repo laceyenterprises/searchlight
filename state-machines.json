@@ -1339,6 +1339,25 @@
       "status = classify_http_status(response.status_code) if response is not None else error",
       "status = fetch_error or 'failed'",
       "status: str"
+    ],
+    "persona/run.py": [
+      "records, traps, outcomes = ({}, [], [])",
+      "status = 'blocked'",
+      "status = 'failed'",
+      "status = 'ok' if records else outcomes[-1]['status']",
+      "status = 'unavailable'",
+      "status in {'ok', 'unavailable', 'timeout', 'rate_limited', 'refused'}",
+      "status, raw, hits = execute(step)",
+      "status: status"
+    ],
+    "persona/importer.py": [
+      "status: 'ok'"
+    ],
+    "persona/billing.py": [
+      "body.get('status') != 'completed'",
+      "response.status_code != 200",
+      "response.status_code < 300",
+      "response.status_code in _REJECTED"
     ]
   },
   "inventoryNotes": [

@@ -1,0 +1,199 @@
+"""The allowlist at the persona artifact boundary, shared by run and import."""
+
+import re
+from dataclasses import asdict, is_dataclass
+from html import unescape
+from urllib.parse import unquote
+
+from ..governed_credentials import PLACEHOLDER
+from ..providers import CredentialUnavailable
+from .arms.evidence import _CONTACT, _iso_date, _valid_value, opted_out
+from .arms.records import post_link, profile
+from .arms.search import FIELDS
+from .arms.structured import _community_url, _job_url
+from .policy import PersonaError
+
+
+class StudyCredentials:
+    def __init__(self, resolver, providers):
+        self.credentials = {}
+        for provider in sorted(providers):
+            try:
+                key, source = resolver.resolve(provider)
+            except CredentialUnavailable:
+                continue
+            if key and key != PLACEHOLDER:
+                self.credentials[provider] = key, source
+        self.values = (PLACEHOLDER, *(key for key, _ in self.credentials.values()))
+
+    def resolve(self, provider):
+        if provider not in self.credentials:
+            raise CredentialUnavailable("study credential unavailable")
+        return self.credentials[provider]
+
+    def contains_secret(self, value):
+        if isinstance(value, dict):
+            return any(
+                self.contains_secret(item) for pair in value.items() for item in pair
+            )
+        if isinstance(value, (list, tuple)):
+            return any(self.contains_secret(item) for item in value)
+        if not isinstance(value, str):
+            return False
+        decoded = decoded_text(value)
+        return any(key in value or key in decoded for key in self.values)
+
+
+_EXTRA_FIELDS = {
+    "discovery": {"profile"},
+    "metrics": {"post", "reactions", "comments", "views", "format"},
+    "content": {"post", "reactions", "comments", "views"},
+    "communities": {"community", "members"},
+    "org_signals": {
+        "opening",
+        "annual_pay_min_usd",
+        "annual_pay_max_usd",
+        "experience_years_min",
+    },
+}
+_INT_FIELDS = {
+    "members",
+    "reactions",
+    "comments",
+    "views",
+    "annual_pay_min_usd",
+    "annual_pay_max_usd",
+    "experience_years_min",
+}
+_FLAGS = {"post", "community", "opening"}
+_FORMATS = {
+    "text",
+    "image",
+    "video",
+    "document",
+    "link",
+    "poll",
+    "newsletter",
+    "article",
+}
+_PERIODS = {
+    "hour",
+    "day",
+    "week",
+    "month",
+    "year",
+    "hourly",
+    "daily",
+    "weekly",
+    "monthly",
+    "yearly",
+}
+_PERSONAL = re.compile(
+    r"(?:^|[\W_])(?:address|contact|private|personal|phone|email|family|children|wedding|birthday|divorce|dating|spouse|street|married|residence)(?:$|[\W_])",
+    re.I,
+)
+
+
+def decoded_text(text):
+    for _ in range(3):
+        decoded = unescape(unquote(text))
+        if decoded == text:
+            break
+        text = decoded
+    return text
+
+
+def unsafe_text(text, credentials, optouts):
+    if not isinstance(text, str):
+        return True
+    decoded = decoded_text(text)
+    return bool(
+        credentials.contains_secret(text)
+        or _CONTACT.search(decoded)
+        or _PERSONAL.search(decoded)
+        or opted_out(decoded, optouts)
+    )
+
+
+def project(raw, cell, arm, day, credentials, optouts):
+    record = asdict(raw) if is_dataclass(raw) else raw
+    if (
+        not isinstance(record, dict)
+        or not {
+            "task",
+            "persona_or_subject",
+            "field",
+            "value",
+            "as_of",
+            "source_url",
+        }
+        <= record.keys()
+    ):
+        raise PersonaError("invalid persona evidence record")
+    task, subject = cell.task, cell.subject
+    if record["task"] != task or record["persona_or_subject"] != subject:
+        raise PersonaError("persona evidence does not match its cell")
+    field, value, as_of = (record[k] for k in ("field", "value", "as_of"))
+    if (
+        not isinstance(field, str)
+        or field not in set(FIELDS[task].split()) | _EXTRA_FIELDS[task]
+    ):
+        return None
+    if field in _INT_FIELDS:
+        valid = type(value) is int and 0 <= value <= 10**18
+    elif field in _FLAGS:
+        valid = value is True
+    else:
+        valid = _valid_value(field, value, day)
+    if not valid or (as_of is not None and not _iso_date(as_of, day)):
+        raise PersonaError("invalid persona evidence value or date")
+    raw_url = record["source_url"]
+    if unsafe_text(raw_url, credentials, optouts):
+        return None
+    account, post = profile(raw_url), post_link(raw_url)
+    if task == "org_signals":
+        url = _job_url(raw_url, cell.org)
+    elif task == "communities":
+        url = _community_url(raw_url)
+    elif task == "discovery":
+        url = account[2] if account else None
+    else:
+        url = post[2] if post else account[2] if account else None
+        if account and account[:2] not in cell.accounts:
+            return None
+        if post and post[1] and post[:2] not in cell.accounts:
+            return None
+    if url is None or unsafe_text(url, credentials, optouts):
+        return None
+    if field == "followers" and 1900 <= value <= 2099:
+        return None
+    if isinstance(value, str):
+        if unsafe_text(value, credentials, optouts):
+            return None
+        slug = url.rsplit("/", 1)[-1].casefold()
+        allowed = {
+            "creator_name": {cell.creator.name} if cell.creator else set(),
+            "profile": {account[1]} if account else set(),
+            "handle": {account[1], "@" + account[1]} if account else set(),
+            "platform": {account[0]} if account else set(),
+            "last_public_post": {value},  # already validated as an ISO date
+            "format": _FORMATS,
+            "pay_period": _PERIODS,
+            "pay_currency": {"USD", "EUR", "GBP", "CAD", "AUD", "JPY", "CHF", "NZD"},
+            "theme": set(cell.persona.themes),
+            "recurring_ask": set(cell.persona.skills),
+            "role_title": set(cell.persona.skills),
+            "community_name": {slug, slug.replace("_", " ")},
+            "hashtag": {"#" + slug},
+        }
+        if value.casefold() not in {item.casefold() for item in allowed.get(field, ())}:
+            return None
+    return {
+        "task": task,
+        "persona_or_subject": subject,
+        "field": field,
+        "value": value,
+        "as_of": as_of,
+        "source_url": url,
+        "via": arm,
+    }

@@ -1,0 +1,8 @@
+recipe: persona-seed-v1
+from_study: null
+tasks:
+  discovery: [exa.people]
+  metrics: [firecrawl.structured]
+  content: [firecrawl.structured]
+  communities: [exa.search]
+  org_signals: [parallel.task]

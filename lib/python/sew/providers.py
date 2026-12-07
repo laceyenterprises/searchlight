@@ -48,6 +48,7 @@ PROVIDER_CREDENTIALS: Mapping[str, tuple[str, str]] = {
     # plan-scoped, so the Answers endpoint needs the Answers key (1Password
     # "Brave Answers API Key"), not the Search key the `brave` adapter uses.
     "brave-answers": ("SEW_BRAVE_ANSWERS_API_KEY", "SEW_BRAVE_ANSWERS_API_KEY_REF"),
+    "openai": ("SEW_OPENAI_API_KEY", "SEW_OPENAI_API_KEY_REF"),
     "youtube": ("SEW_YOUTUBE_API_KEY", "SEW_YOUTUBE_API_KEY_REF"),
     "github": ("SEW_GITHUB_API_KEY", "SEW_GITHUB_API_KEY_REF"),
     "x": ("SEW_X_API_KEY", "SEW_X_API_KEY_REF"),
@@ -242,6 +243,20 @@ class CredentialResolver:
         self._environ = None  # legacy files are opened only for unmigrated providers
         self._environ_lock = Lock()
         self._worker_class = worker_class
+
+    def locally_available(self, provider_id: str) -> bool:
+        """Check local credential configuration without contacting a host or vault."""
+        from .host import credential_environment
+
+        with self._environ_lock:
+            if self._environ is None:
+                self._environ = credential_environment(self._host_environ)
+        value_env, ref_env = PROVIDER_CREDENTIALS[provider_id]
+        ref = self._environ.get(ref_env, "")
+        return bool(
+            self._environ.get(value_env)
+            or (ref.startswith("env:") and self._environ.get(ref.removeprefix("env:")))
+        )
 
     def resolve(self, provider_id: str) -> tuple[str, str]:
         try:

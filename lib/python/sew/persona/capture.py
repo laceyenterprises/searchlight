@@ -13,7 +13,8 @@ from tempfile import NamedTemporaryFile
 
 from ..providers import CredentialResolver, HttpTransport, UrllibTransport
 from ..runner import atomic_write_json
-from .catalog import StudySet
+from .catalog import StudySet, study_digest
+from .artifacts import StudyCredentials, unsafe_text
 from .first_party import ReferenceClient
 from .policy import PersonaError
 from .public_page import PageSnapshot, capture_page, eligible_page
@@ -58,6 +59,7 @@ def _public_values(
     run_dir: Path,
     day: str,
     read_page: Callable[[str], PageSnapshot | None],
+    credentials: StudyCredentials,
 ) -> list[TruthValue]:
     targets = [
         (creator.id, account.platform, account.public_url)
@@ -66,6 +68,7 @@ def _public_values(
         if account.platform != "linkedin"
         and account.public_url
         and eligible_page(account.public_url)
+        and not unsafe_text(account.public_url, credentials, study.optouts)
     ]
     manifest = run_dir / "public-pages.json"
     state = (
@@ -122,12 +125,21 @@ def capture_truth(
     resolver: CredentialResolver | None = None,
     read_page: Callable[[str], PageSnapshot | None] = capture_page,
 ) -> CaptureResult:
-    if x_request_max_usd is not None:
-        _reservation_units(x_request_max_usd)
+    x_bound = (
+        _reservation_units(x_request_max_usd) if x_request_max_usd is not None else 0
+    )
     ledger = StudyLedger(run_dir, max_usd=max_usd)
+    day = _utc_day()
+    ledger.bind("set_sha256", study_digest(study))
+    ledger.bind("observation_date", day)
+    ledger.bind("x_request_bound_units", str(x_bound))
+    credentials = StudyCredentials(
+        resolver if resolver is not None else CredentialResolver(),
+        {"youtube", "github", "x"},
+    )
     client = ReferenceClient(
         transport if transport is not None else UrllibTransport(follow_redirects=False),
-        resolver if resolver is not None else CredentialResolver(),
+        credentials,
         ledger,
         x_request_max_usd=x_request_max_usd,
         request_allowed=lambda: _utc_day() == day,
@@ -135,8 +147,7 @@ def capture_truth(
     path = run_dir / "truth.jsonl"
     with (run_dir / ".truth.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        day = _utc_day()
-        pages = _public_values(study, run_dir, day, read_page)
+        pages = _public_values(study, run_dir, day, read_page, credentials)
         first_party = []
         for org in study.target_orgs:
             for board in org.job_boards:
@@ -168,5 +179,10 @@ def capture_truth(
                     )
         # Publish observations from work started on this UTC day, including
         # requests already in flight at midnight.
-        _write_truth(path, first_party + pages)
+        allowed = [
+            row
+            for row in first_party + pages
+            if not credentials.contains_secret(asdict(row))
+        ]
+        _write_truth(path, allowed)
     return CaptureResult(path, len(first_party), len(pages), client.skipped_billable)
