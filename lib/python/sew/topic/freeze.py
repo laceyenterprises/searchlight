@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -143,14 +144,47 @@ def freeze_topic(path: str | Path, *, reviewed: str | Path | None = None) -> Pat
 
 def load_frozen_topic(path: str | Path) -> tuple[Topic, InsightSet]:
     """Require a frozen set for the exact source bytes, with no model or vendor calls."""
+    topic, frozen, _ = read_frozen_topic(path)
+    return topic, frozen
+
+
+def _approved_digest(name: str, expected: str | None, actual: str) -> None:
+    if expected is None:
+        return
+    if not re.fullmatch(r"sha256:[0-9a-fA-F]{64}", expected):
+        raise TopicError(f"--expect-{name}-digest must be sha256:<64 hex digits>")
+    if expected.lower() != actual:
+        raise TopicError(
+            f"{name} digest differs from approved bytes (current {actual})"
+        )
+
+
+def read_frozen_topic(
+    path: str | Path,
+    *,
+    expect_topic_digest: str | None = None,
+    expect_set_digest: str | None = None,
+) -> tuple[Topic, InsightSet, str]:
+    """Check and parse the same bytes, returning the frozen set's byte digest."""
     path = Path(path).expanduser()
     set_path = frozen_set_path(path)
     if not set_path.is_file():
         raise TopicError("topic is unfrozen; run sew topic freeze")
     data = topic_bytes(path)
-    frozen = load_set_file(set_path)
+    topic_digest = sha256(data)
+    _approved_digest("topic", expect_topic_digest, topic_digest)
+    try:
+        set_data = set_path.read_bytes()
+    except OSError:
+        raise TopicError("cannot read frozen set") from None
+    set_digest = sha256(set_data)
+    _approved_digest("set", expect_set_digest, set_digest)
+    try:
+        frozen = load_set_file(set_path, data=set_data)
+    except UnicodeError:
+        raise TopicError("cannot read frozen set as UTF-8") from None
     _check_digest(
-        "topic_digest in the frozen set", frozen.raw.get("topic_digest"), sha256(data)
+        "topic_digest in the frozen set", frozen.raw.get("topic_digest"), topic_digest
     )
     topic = decode_topic(data)
     checked_path(path, topic)
@@ -158,4 +192,4 @@ def load_frozen_topic(path: str | Path) -> tuple[Topic, InsightSet]:
     OutboundGuard(topic.never_send).check(
         [topic.context, frozen.context, *(q["text"] for q in frozen.questions)]
     )
-    return topic, frozen
+    return topic, frozen, set_digest

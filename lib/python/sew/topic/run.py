@@ -1,0 +1,429 @@
+"""Plan and execute frozen topic sets through the INS runner."""
+
+from __future__ import annotations
+
+import math
+import os
+from datetime import UTC, datetime
+from fcntl import LOCK_EX, flock
+from pathlib import Path
+
+from ..catalog import module_root
+from ..insight.catalog import InsightError, placeholders, request_body
+from ..insight.run import (
+    COMPLETE,
+    Ledger,
+    RequestBlocked,
+    cell_path,
+    dry_run_view,
+    plan_run,
+    read_json,
+    request_target,
+    run,
+    write_json,
+    write_queries,
+)
+from ..providers import UrllibTransport
+from ..state import default_state_root
+from .catalog import TopicError
+from .freeze import frozen_set_path, read_frozen_topic
+from .guards import OutboundGuard, private_path
+
+
+class GuardedTransport:
+    def __init__(self, transport, guard):
+        self.transport = transport
+        self.guard = guard
+
+    def request(self, method, url, *, headers, json_body, timeout_seconds):
+        if self.guard.match(url if json_body is None else [url, json_body]) is not None:
+            raise RequestBlocked
+        return self.transport.request(
+            method,
+            url,
+            headers=headers,
+            json_body=json_body,
+            timeout_seconds=timeout_seconds,
+        )
+
+
+class ModelCallLimit(RuntimeError):
+    """Stop query preparation when the run's model-call budget is exhausted."""
+
+
+def _selected_questions(frozen, clusters, questions):
+    for qid in questions or ():
+        frozen.question(qid)
+    known_clusters = {q.get("cluster") for q in frozen.questions}
+    unknown = set(clusters or ()) - known_clusters
+    if unknown:
+        raise TopicError(
+            f"no frozen questions for cluster(s) {', '.join(sorted(unknown))}"
+        )
+    selected = [
+        q["id"]
+        for q in frozen.questions
+        if (clusters is None or q.get("cluster") in clusters)
+        and (questions is None or q["id"] in questions)
+    ]
+    if not selected:
+        raise TopicError("no frozen questions match --clusters and --questions")
+    return selected
+
+
+def _check_run_path(run_dir, state_root, visibility):
+    if visibility == "private":
+        private_path(run_dir)
+        for path in run_dir.rglob("*"):
+            if path.name == ".git":
+                private_path(path.parent)
+            if path.is_symlink():
+                raise TopicError(
+                    f"private topic run contains a symbolic link at {path}"
+                )
+    if run_dir.resolve() != run_dir or not run_dir.is_relative_to(state_root):
+        raise TopicError(
+            "topic runs must stay under the state root without symbolic links"
+        )
+
+
+def _resume_manifest(plan):
+    path = Path(plan["run_dir"]) / "manifest.json"
+    if not path.is_file():
+        return {}
+    manifest = read_json(path)
+    required = {
+        **plan["identity"],
+        "shared_sha256": plan["shared"].sha256,
+        "extractor_model": plan["extractor_model"],
+    }
+    for field, value in required.items():
+        if manifest.get(field) != value:
+            raise TopicError(
+                f"run {plan['run_id']} has different {field}; use a fresh state root"
+            )
+    for arm, profile in plan["profiles"].items():
+        if manifest["profiles"][arm]["sha256"] != profile.sha256:
+            raise TopicError(f"profile {arm} changed since run {plan['run_id']} began")
+    return manifest
+
+
+def plan_topic_run(
+    topic_path,
+    *,
+    extractor_model,
+    clusters=None,
+    questions=None,
+    max_usd=None,
+    max_model_calls=None,
+    state_root=None,
+    expect_topic_digest=None,
+    expect_set_digest=None,
+    profile_dir=None,
+    today=None,
+):
+    topic, frozen, set_digest = read_frozen_topic(
+        topic_path,
+        expect_topic_digest=expect_topic_digest,
+        expect_set_digest=expect_set_digest,
+    )
+    if expect_topic_digest is not None and not topic.arms:
+        raise TopicError("--expect-topic-digest requires arms in the topic file")
+    arms = list(
+        topic.arms or read_json(module_root() / "config/topic/defaults.json")["arms"]
+    )
+    extractor_model = extractor_model.strip()
+    if not extractor_model:
+        raise TopicError("pin --extractor-model to a non-empty model id")
+    cap = topic.max_usd if max_usd is None else max_usd
+    cap = 25.0 if cap is None else cap
+    if not math.isfinite(cap) or cap < 0:
+        raise TopicError("--max-usd must be finite and non-negative")
+    if max_model_calls is None:
+        # Two attempts per shared query and one guard rewrite per cell.
+        max_model_calls = len(frozen.questions) * (2 + len(set(arms)))
+    if max_model_calls < 0:
+        raise TopicError("--max-model-calls must be non-negative")
+
+    root = Path(state_root or default_state_root()).expanduser()
+    root = private_path(root) if topic.visibility == "private" else root.resolve()
+    today = today or datetime.now(UTC).date()
+    runs = root / "topic" / "runs"
+    run_id = f"{topic.topic}-{today:%Y%m%d}"
+    _check_run_path(runs / run_id, root, topic.visibility)
+    options = {
+        "arms": arms,
+        "question_ids": _selected_questions(frozen, clusters, questions),
+        "max_usd": cap,
+        "run_id": run_id,
+        "today": today,
+        "extractor_model": extractor_model,
+        "profile_dir": profile_dir,
+        "run_root": runs,
+        "completed_statuses": COMPLETE | {"blocked_term"},
+    }
+    plan = plan_run(frozen, **options)
+    if set(plan["profiles"]) != set(arms):
+        raise TopicError("topic arms must name exact runnable INS profile IDs")
+    plan.update(
+        options=options,
+        topic=topic,
+        state_root=root,
+        identity={
+            "topic": {
+                "id": topic.topic,
+                "digest": frozen.raw["topic_digest"],
+                "visibility": topic.visibility,
+            },
+            "set_digest": set_digest,
+            "arms": list(plan["profiles"]),
+        },
+        set_path=str(frozen_set_path(topic_path).absolute()),
+        max_model_calls=max_model_calls,
+    )
+    _resume_manifest(plan)
+    return plan
+
+
+class QueryWriter:
+    """Share the first query per question and keep rewrites local to their cell."""
+
+    def __init__(self, plan, writer=None):
+        self.plan = plan
+        self.directory = Path(plan["run_dir"]) / "query-writer"
+        self.count_path = self.directory.parent / "model-calls.json"
+        self.calls = (
+            read_json(self.count_path)["calls"] if self.count_path.is_file() else 0
+        )
+        self.guard = OutboundGuard(plan["topic"].never_send)
+        self.writer = writer
+        self.model = None
+        self.shared_queries = {}
+
+    def _call(self, payload):
+        if self.calls >= self.plan["max_model_calls"]:
+            raise ModelCallLimit
+        if self.model is None:
+            self.model = self.writer()
+        # Count even failed calls and preserve the bound across resumes.
+        self.calls += 1
+        write_json(self.count_path, {"calls": self.calls})
+        return self.model(payload)
+
+    def _write(self, path, question, *, rewrite=False):
+        if self.writer is None:
+            raise TopicError("this topic requires a query writer")
+        try:
+            out = write_queries(
+                self._call,
+                self.plan["shared"],
+                question,
+                instruction=(
+                    "\nRewrite from the original question. Leave out the idea that "
+                    "triggered the outbound guard. Use only the original question's "
+                    "public research scope."
+                    if rewrite
+                    else ""
+                ),
+                attempts=1 if rewrite else 2,
+            )
+        except ModelCallLimit:
+            raise TopicError(
+                "query writer reached --max-model-calls for this run"
+            ) from None
+        except InsightError:
+            raise TopicError(
+                f"query-writer reply unusable for {question['id']}"
+            ) from None
+        if self.guard.match(out) is None:
+            write_json(
+                path,
+                {
+                    **out,
+                    "question_id": question["id"],
+                    "shared_sha256": self.plan["shared"].sha256,
+                    "model": {
+                        "harness": getattr(self.model, "harness_id", None),
+                        "model": getattr(self.model, "model_id", None)
+                        or self.plan["extractor_model"],
+                    },
+                },
+            )
+        return out
+
+    def _paths(self, profile, question):
+        qid = question["id"]
+        return (
+            self.directory / f"{qid}.json",
+            self.directory / qid / f"{profile.arm_id}.json",
+        )
+
+    def _render(self, profile, question, written, *, rewrite=False):
+        # Verbatim and research-brief profiles also get one chance to use a safe rewrite.
+        effective = {**question, "text": written["objective"]} if rewrite else question
+        values = placeholders(
+            effective,
+            profile,
+            self.plan["shared"],
+            self.plan["today"],
+            writer=written,
+            extractor_model=self.plan["extractor_model"],
+        )
+        body = request_body(profile, effective, values)
+        url, body = request_target(profile.method, profile.endpoint, body)
+        return values, self.guard.match(url if body is None else [url, body])
+
+    def prepare(self, profile, question):
+        base, retry = self._paths(profile, question)
+        if retry.is_file():
+            return self._render(profile, question, read_json(retry), rewrite=True)
+        written = None
+        if profile.needs_writer:
+            qid = question["id"]
+            if qid not in self.shared_queries:
+                self.shared_queries[qid] = (
+                    read_json(base) if base.is_file() else self._write(base, question)
+                )
+            written = self.shared_queries[qid]
+        values, hit = self._render(profile, question, written)
+        if hit is None:
+            return values, hit
+        return self._render(
+            profile, question, self._write(retry, question, rewrite=True), rewrite=True
+        )
+
+    def coverage(self):
+        covered, pending = [], []
+        for cell in self.plan["cells"]:
+            qid, arm = cell["question_id"], cell["arm_id"]
+            label = f"{qid}/{arm}"
+            if cell["done"]:
+                record = read_json(cell_path(Path(self.plan["run_dir"]), qid, arm))
+                covered.append(
+                    {"cell": label, "blocked": record["status"] == "blocked_term"}
+                )
+                continue
+            profile, question = (
+                self.plan["profiles"][arm],
+                self.plan["set"].question(qid),
+            )
+            base, retry = self._paths(profile, question)
+            if retry.is_file():
+                _, hit = self._render(profile, question, read_json(retry), rewrite=True)
+            elif profile.needs_writer and base.is_file():
+                _, hit = self._render(profile, question, read_json(base))
+            else:
+                pending.append(label)
+                continue
+            covered.append({"cell": label, "blocked": hit is not None})
+        return covered, pending
+
+
+def _ledger(plan):
+    return Ledger(
+        Path(plan["run_dir"]) / "ledger.json",
+        max_usd=plan["max_usd"],
+        arm_caps=plan["arm_caps_usd"],
+        persist_reservations=True,
+    )
+
+
+def topic_dry_run(plan):
+    queries = QueryWriter(plan)
+    covered, pending = queries.coverage()
+    questions = [plan["set"].question(qid) for qid in plan["questions"]]
+    ledger = _ledger(plan)
+    view = dry_run_view(plan)
+    view.update(
+        **plan["identity"],
+        extractor_model=plan["extractor_model"],
+        frozen_on=plan["set"].raw.get("frozen_on"),
+        question_metadata=[
+            {key: q.get(key) for key in ("id", "cluster", "generated", "priority")}
+            for q in questions
+        ],
+        spent_usd=round(sum(ledger.spent.values()), 4),
+        held_usd=round(sum(ledger.reserved.values()), 4),
+        fits_cap=ledger.total() + plan["est_usd_total"] <= plan["max_usd"] + 1e-9,
+        max_model_calls=plan["max_model_calls"],
+        model_calls_used=queries.calls,
+        outbound_guard={
+            "never_send_terms": len(plan["topic"].never_send),
+            "static_check": "questions and context clean",
+            "final_request_block_count": "checked at run time",
+            "cached_block_count": sum(entry["blocked"] for entry in covered),
+            "cached_cells": covered,
+            "unchecked_cells": pending,
+            "cached_check_note": "Cached first-request hits are re-asked at run time.",
+        },
+        execution="No calls made. Nothing written.",
+    )
+    return view
+
+
+def _check_cap(plan):
+    ledger = _ledger(plan)
+    estimate = plan["est_usd_total"]
+    cap = plan["max_usd"]
+    if ledger.total() + estimate > cap + 1e-9:
+        held = sum(ledger.reserved.values())
+        spent = sum(ledger.spent.values())
+        across_resumes = (
+            f" plus ${held:.2f} held for interrupted requests" if held else ""
+        )
+        raise TopicError(
+            f"estimated ${estimate:.2f} plus ${spent:.2f} already spent{across_resumes} "
+            f"exceeds --max-usd ${cap:.2f}. "
+            "Drop generated questions first, then low-priority questions using --questions."
+        )
+
+
+def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
+    run_dir = Path(plan["run_dir"])
+    _check_run_path(run_dir, plan["state_root"], plan["topic"].visibility)
+    if not run_dir.exists():
+        _check_cap(plan)
+    run_dir.mkdir(parents=True, exist_ok=True)
+    # A single process owns the model counter, spend ledger and cell cache.
+    fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        flock(fd, LOCK_EX)
+        fresh = plan_run(plan["set"], **plan["options"])
+        plan = {**plan, **fresh}
+        _check_cap(plan)
+        previous = _resume_manifest(plan)
+        queries = QueryWriter(plan, writer)
+        if queries.calls > plan["max_model_calls"]:
+            raise TopicError(
+                "this run has already exceeded the requested --max-model-calls"
+            )
+        clusters = {
+            **previous.get("question_clusters", {}),
+            **{
+                qid: plan["set"].question(qid).get("cluster")
+                for qid in plan["questions"]
+            },
+        }
+        topic = plan["topic"]
+        result = run(
+            {**plan, "query_writer_questions": []},
+            manifest_fields={
+                **plan["identity"],
+                "set_path": plan["set_path"],
+                "question_clusters": clusters,
+                "max_usd": plan["max_usd"],
+                "max_model_calls": plan["max_model_calls"],
+                "sources": {
+                    "prefer": list(topic.sources.prefer),
+                    "avoid": list(topic.sources.avoid),
+                },
+            },
+            prepare_cell=queries.prepare,
+            avoid_domains=topic.sources.avoid,
+            transport=GuardedTransport(transport or UrllibTransport(), queries.guard),
+            **runner_options,
+        )
+        held = sum(_ledger(plan).reserved.values())
+        return {**result, "model_calls_used": queries.calls, "held_usd": round(held, 4)}
+    finally:
+        os.close(fd)

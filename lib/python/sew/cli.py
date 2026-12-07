@@ -802,6 +802,49 @@ def _topic_freeze(args):
     return 0
 
 
+def _topic_run(args):
+    from .topic.run import execute_topic_run, plan_topic_run, topic_dry_run
+
+    def ids(value):
+        return (
+            None
+            if value is None
+            else [part.strip() for part in value.split(",") if part.strip()]
+        )
+
+    plan = plan_topic_run(
+        args.topic,
+        extractor_model=args.extractor_model,
+        clusters=ids(args.clusters),
+        questions=ids(args.questions),
+        max_usd=args.max_usd,
+        max_model_calls=args.max_model_calls,
+        state_root=args.state_root,
+        expect_topic_digest=args.expect_topic_digest,
+        expect_set_digest=args.expect_set_digest,
+    )
+    if args.dry_run:
+        print(json.dumps(topic_dry_run(plan), indent=2, sort_keys=True))
+        return 0
+    if os.environ.get(LIVE_ENV) != "1":
+        raise SchemaError(
+            f"a topic run makes paid provider calls. Set {LIVE_ENV}=1 or use --dry-run"
+        )
+
+    def writer():
+        return HarnessJudgeTransport(
+            harness_id=args.extractor_harness,
+            model_id=plan["extractor_model"],
+            contract="json",
+            harness_auth=_claude_provider_auth(args, [args.extractor_harness]),
+            claude_broker_provider=args.claude_broker_provider,
+            retry_non_json=False,  # The topic runner counts and limits every attempt.
+        )
+
+    print(json.dumps(execute_topic_run(plan, writer=writer), indent=2, sort_keys=True))
+    return 0
+
+
 def _insight_run(args):
     from .insight.run import dry_run_view, plan_run, run
 
@@ -1608,7 +1651,7 @@ def build_parser() -> argparse.ArgumentParser:
     insight_report.add_argument("--run", required=True, help="run id or run directory")
     insight_report.add_argument("--state-root")
     insight_report.set_defaults(func=_insight_report)
-    topic = sub.add_parser("topic", help="prepare a research topic")
+    topic = sub.add_parser("topic", help="prepare and run a research topic")
     topic_sub = topic.add_subparsers(dest="topic_command", required=True)
     topic_init = topic_sub.add_parser("init", help="write a commented topic template")
     topic_init.add_argument("--topic", required=True, help="new topic file path")
@@ -1638,6 +1681,41 @@ def build_parser() -> argparse.ArgumentParser:
         "--reviewed", help="edited expansion YAML (default: <topic>.expanded.yaml)"
     )
     topic_freeze.set_defaults(func=_topic_freeze)
+    topic_run = topic_sub.add_parser(
+        "run", help="research frozen questions with a spend cap"
+    )
+    topic_run.add_argument("--topic", required=True, help="original topic file path")
+    topic_run.add_argument(
+        "--extractor-model", required=True, help="fixed extractor model id"
+    )
+    topic_run.add_argument(
+        "--extractor-harness", default="claude-code", choices=("claude-code", "codex")
+    )
+    topic_run.add_argument("--harness-auth", choices=("broker", "account"))
+    topic_run.add_argument(
+        "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
+    )
+    topic_run.add_argument("--clusters", help="comma-separated cluster IDs")
+    topic_run.add_argument("--questions", help="comma-separated question IDs")
+    topic_run.add_argument(
+        "--max-usd", type=float, help="spend cap (default: topic cap or $25)"
+    )
+    topic_run.add_argument(
+        "--max-model-calls",
+        type=int,
+        help="query writer limit (default: two per question plus one per cell)",
+    )
+    topic_run.add_argument("--state-root", help="state root (default: the host's)")
+    topic_run.add_argument(
+        "--expect-topic-digest", help="approved topic file SHA-256 digest"
+    )
+    topic_run.add_argument(
+        "--expect-set-digest", help="approved frozen file SHA-256 digest"
+    )
+    topic_run.add_argument(
+        "--dry-run", action="store_true", help="print the plan without calls or writes"
+    )
+    topic_run.set_defaults(func=_topic_run)
     persona = sub.add_parser("persona", help="PRB: persona research bench")
     persona_sub = persona.add_subparsers(dest="persona_command", required=True)
     persona_set = persona_sub.add_parser("set", help="work with frozen study sets")

@@ -143,9 +143,11 @@ def digest(document: Any) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def _read_json(path: Path) -> dict[str, Any]:
+def _read_json(path: Path, data: bytes | None = None) -> dict[str, Any]:
     try:
-        value = json.loads(path.read_text(encoding="utf-8"))
+        value = json.loads(
+            path.read_text(encoding="utf-8") if data is None else data.decode("utf-8")
+        )
     except (OSError, json.JSONDecodeError) as exc:
         raise InsightError(f"cannot load {path}: {exc}") from exc
     if not isinstance(value, dict):
@@ -162,14 +164,18 @@ def load_set(set_id: str, root: Path | None = None) -> InsightSet:
     return _load_set(path, set_id)
 
 
-def load_set_file(path: str | Path) -> InsightSet:
-    """Load an INS set from a path, including a topic's ``<id>.set.json``."""
+def load_set_file(path: str | Path, *, data: bytes | None = None) -> InsightSet:
+    """Load an INS set from a path or from bytes already read and approved for it."""
     path = Path(path)
-    return _load_set(path, path.stem, topic_filename=path.name.endswith(".set.json"))
+    return _load_set(
+        path, path.stem, topic_filename=path.name.endswith(".set.json"), data=data
+    )
 
 
-def _load_set(path: Path, set_id: str, *, topic_filename: bool = False) -> InsightSet:
-    doc = _read_json(path)
+def _load_set(
+    path: Path, set_id: str, *, topic_filename: bool = False, data: bytes | None = None
+) -> InsightSet:
+    doc = _read_json(path, data)
     if topic_filename and doc.get("set_id") == set_id.removesuffix(".set"):
         set_id = set_id.removesuffix(".set")
     if doc.get("set_id") != set_id:

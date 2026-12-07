@@ -1,0 +1,398 @@
+"""Offline coverage of the frozen topic run and its request boundary."""
+
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+from conftest import KEYS, Transport, _profiles
+
+from sew import cli
+from sew.insight.grade import extract_cell
+from sew.insight.publish import publish
+from sew.insight.run import Ledger, cell_path, read_json, write_json
+from sew.judge_transport import HarnessJudgeTransport, JudgeTransportError
+from sew.providers import CredentialResolver
+from sew.topic.artifacts import sha256
+from sew.topic.catalog import TopicError
+from sew.topic.freeze import freeze_topic
+from sew.topic.run import execute_topic_run, plan_topic_run, topic_dry_run
+
+TERM = "restricted turnip"
+CLEAN = {
+    "objective": "Find the published garden hours.",
+    "keyword_queries": ["garden hours"],
+}
+HIT = {"objective": "Find the restricted turnip.", "keyword_queries": ["garden hours"]}
+
+
+@pytest.fixture
+def topic_file(tmp_path):
+    def make(**overrides):
+        path = tmp_path / "example-topic.yaml"
+        path.write_text(
+            yaml.safe_dump(
+                {
+                    "topic": "example-topic",
+                    "title": "Example garden",
+                    "context": "Plan a visit.",
+                    "arms": ["parallel.search"],
+                    "max_usd": 1,
+                    "never_send": [TERM],
+                    "clusters": [
+                        {
+                            "id": "hours",
+                            "label": "Hours",
+                            "description": "Opening schedules.",
+                            "questions": [
+                                {"id": "hours-01", "text": "When does the garden open?"}
+                            ],
+                        },
+                        {
+                            "id": "access",
+                            "label": "Access",
+                            "description": "Entrances.",
+                            "questions": [
+                                {
+                                    "id": "access-01",
+                                    "text": "Which garden entrances are step-free?",
+                                    "priority": "low",
+                                }
+                            ],
+                        },
+                    ],
+                    **overrides,
+                }
+            )
+        )
+        return path, freeze_topic(path)
+
+    return make
+
+
+@pytest.fixture
+def offline(tmp_path, insight_helpers):
+    profile_dir = _profiles(tmp_path)
+    state = tmp_path / "state"
+    transport = Transport()
+
+    class Writer(insight_helpers.model):
+        def __init__(self):
+            super().__init__([])
+            self.replies = iter(())
+
+        def __call__(self, payload):
+            self.seen.append(payload)
+            return next(self.replies)
+
+    writer = Writer()
+
+    def plan(path, **options):
+        return plan_topic_run(
+            path,
+            **{
+                "extractor_model": writer.model_id,
+                "state_root": state,
+                "profile_dir": profile_dir,
+                **options,
+            },
+        )
+
+    def execute(prepared, *replies):
+        writer.replies = iter(replies)
+        return execute_topic_run(
+            prepared,
+            writer=lambda: writer,
+            transport=transport,
+            resolver=CredentialResolver(environ=KEYS),
+            sleep=lambda _: None,
+            progress=None,
+        )
+
+    return plan, execute, writer, transport, state
+
+
+def test_dry_run_cli_defaults_and_wire_coverage(
+    topic_file, tmp_path, monkeypatch, capsys
+):
+    path, frozen = topic_file(arms=[], max_usd=10)
+    state = tmp_path / "state"
+    transport = Transport()
+    monkeypatch.setattr(
+        cli, "HarnessJudgeTransport", lambda **_: pytest.fail("model was built")
+    )
+    monkeypatch.setattr("sew.topic.run.UrllibTransport", lambda: transport)
+    args = [
+        "topic",
+        "run",
+        "--topic",
+        str(path),
+        "--extractor-model",
+        "fake-1",
+        "--state-root",
+        str(state),
+        "--max-model-calls",
+        "7",
+    ]
+    assert cli.main([*args, "--dry-run"]) == 0
+    view = json.loads(capsys.readouterr().out)
+    assert set(view["arms"]) == {
+        "exa.research",
+        "parallel.research.pro",
+        "tavily.research.mini",
+        "firecrawl.search",
+    }
+    assert view["max_usd"] == 10 and view["max_model_calls"] == 7
+    assert view["cells_planned"] == 8 and view["est_usd_total"] > 0
+    assert view["set_digest"] == sha256(frozen.read_bytes())
+    assert view["outbound_guard"]["never_send_terms"] == 1
+    assert view["outbound_guard"]["static_check"] == "questions and context clean"
+    assert view["outbound_guard"]["final_request_block_count"] == "checked at run time"
+    assert view["outbound_guard"]["cached_cells"] == []
+    assert view["execution"] == "No calls made. Nothing written."
+    assert not state.exists() and not transport.calls
+    monkeypatch.delenv(cli.LIVE_ENV, raising=False)
+    assert cli.main(args) != 0
+    assert cli.LIVE_ENV in capsys.readouterr().err
+    assert not state.exists() and not transport.calls
+
+
+def test_cluster_and_question_filters_intersect(topic_file, offline):
+    path, _ = topic_file()
+    plan, *_ = offline
+    assert plan(path, clusters=["hours"])["questions"] == ["hours-01"]
+    assert plan(path, questions=["access-01"])["questions"] == ["access-01"]
+    selected = plan(
+        path, clusters=["hours"], questions=["access-01", "hours-01", "hours-01"]
+    )
+    assert selected["questions"] == ["hours-01"]
+    assert topic_dry_run(selected)["question_metadata"][0]["cluster"] == "hours"
+    with pytest.raises(TopicError, match="no frozen questions match"):
+        plan(path, clusters=["hours"], questions=["access-01"])
+
+
+def test_over_cap_refuses_before_calls_and_writes(topic_file, offline):
+    path, _ = topic_file(max_usd=0.001)
+    plan, execute, writer, transport, state = offline
+    prepared = plan(path)
+    assert not topic_dry_run(prepared)["fits_cap"]
+    with pytest.raises(
+        TopicError, match="Drop generated questions first, then low-priority"
+    ):
+        execute(prepared, CLEAN)
+    assert not state.exists() and not writer.seen and not transport.calls
+
+
+def test_interrupted_reservation_still_counts_against_cap(topic_file, offline):
+    path, _ = topic_file()
+    plan, execute, writer, transport, _ = offline
+    prepared = plan(path, questions=["hours-01"], max_usd=0.005)
+    ledger = Ledger(
+        Path(prepared["run_dir"]) / "ledger.json",
+        max_usd=prepared["max_usd"],
+        arm_caps=prepared["arm_caps_usd"],
+        persist_reservations=True,
+    )
+    assert ledger.reserve("parallel.search", 0.005)
+    assert topic_dry_run(prepared)["held_usd"] == 0.005
+    with pytest.raises(TopicError, match="held for interrupted requests"):
+        execute(prepared)
+    assert not writer.seen and not transport.calls
+
+
+def test_resume_skips_finished_cells_and_keeps_manifest(topic_file, offline):
+    path, frozen = topic_file()
+    plan, execute, writer, transport, _ = offline
+    options = {
+        "expect_topic_digest": sha256(path.read_bytes()),
+        "expect_set_digest": sha256(frozen.read_bytes()),
+    }
+    first = plan(path, **options)
+    initial = execute(first, CLEAN, CLEAN)
+    assert initial["status_counts"] == {"ok": 2}
+    assert len(transport.calls) == 4 and len(writer.seen) == 2
+    resumed = execute(first)  # A previously planned run still rechecks completion.
+    assert (
+        not resumed["status_counts"]
+        and resumed["spent_usd_total"] == initial["spent_usd_total"]
+    )
+    assert len(transport.calls) == 4 and len(writer.seen) == 2
+    run_dir = Path(initial["run_dir"])
+    assert run_dir.parent.parts[-2:] == ("topic", "runs")
+    manifest = read_json(run_dir / "manifest.json")
+    assert manifest["topic"] == {
+        "id": "example-topic",
+        "visibility": "private",
+        "digest": options["expect_topic_digest"],
+    }
+    assert manifest["set_digest"] == options["expect_set_digest"]
+    assert manifest["question_clusters"] == {"hours-01": "hours", "access-01": "access"}
+    assert manifest["arms"] == ["parallel.search"]
+    assert manifest["max_usd"] == 1 and manifest["extractor_model"] == "fake-1"
+    with pytest.raises(TopicError, match="already spent exceeds"):
+        execute(plan(path, max_usd=0))
+
+
+def test_first_guard_hit_gets_one_clean_rewrite(topic_file, offline):
+    path, _ = topic_file()
+    plan, execute, writer, transport, _ = offline
+    prepared = plan(path, questions=["hours-01"])
+    result = execute(prepared, HIT, CLEAN)
+    assert result["status_counts"] == {"ok": 1}
+    assert len(writer.seen) == 2
+    assert "Leave out" in writer.seen[1]["instructions"]
+    assert TERM not in json.dumps(writer.seen)
+    assert len(transport.calls) == 2
+    assert transport.calls[0][3]["objective"] == CLEAN["objective"]
+    assert TERM not in json.dumps(transport.calls)
+
+
+def test_second_guard_hit_blocks_without_vendor_calls_or_spend(topic_file, offline):
+    path, _ = topic_file()
+    plan, execute, writer, transport, _ = offline
+    prepared = plan(path, questions=["hours-01"])
+    result = execute(prepared, HIT, HIT)
+    assert (
+        result["status_counts"] == {"blocked_term": 1}
+        and result["spent_usd_total"] == 0
+    )
+    run_dir = Path(result["run_dir"])
+    cell = read_json(cell_path(run_dir, "hours-01", "parallel.search"))
+    assert cell["term_index"] == 0 and cell["cost"]["usd"] == 0
+    assert not (run_dir / "ledger.json").exists()
+    assert all(TERM not in artifact.read_text() for artifact in run_dir.rglob("*.json"))
+    assert execute(prepared)["status_counts"] == {}
+    assert len(writer.seen) == 2 and not transport.calls
+
+
+def test_keys_stay_off_disk_and_avoided_results_are_skipped(topic_file, offline):
+    path, _ = topic_file(arms=["exa.search"], sources={"avoid": ["a.example"]})
+    plan, execute, writer, transport, _ = offline
+    result = execute(plan(path, questions=["hours-01"]))
+    run_dir = Path(result["run_dir"])
+    record = read_json(cell_path(run_dir, "hours-01", "exa.search"))
+    assert [item["url"] for item in record["items"]] == ["https://b.example/2"]
+    assert transport.calls[1][3]["urls"] == ["https://b.example/2"]
+    assert transport.calls[0][2]["x-api-key"] == KEYS["SEW_EXA_API_KEY"]
+    assert all(
+        key not in artifact.read_text()
+        for key in KEYS.values()
+        for artifact in run_dir.rglob("*.json")
+    )
+    assert not writer.seen
+
+
+def test_forbidden_vendor_result_url_cannot_reach_followup_request(topic_file, offline):
+    path, _ = topic_file(never_send=["b.example"])
+    plan, execute, _, transport, _ = offline
+    result = execute(plan(path, questions=["hours-01"]), CLEAN)
+    assert len(transport.calls) == 1
+    record = read_json(
+        cell_path(Path(result["run_dir"]), "hours-01", "parallel.search")
+    )
+    assert record["items"][0]["post_step"] == "fetch_failed_blocked_term"
+    assert result["spent_usd_total"] > 0
+
+
+def test_avoided_answer_citations_are_unavailable_to_extractor(insight_helpers):
+    seen = []
+    model = insight_helpers.model(seen)
+    claims = extract_cell(
+        model,
+        "What does the garden publish?",
+        {
+            "response": "Garden maps. https://sub.avoid.example/map and https://keep.example/map",
+            "avoid_domains": ["avoid.example"],
+        },
+    )
+    assert claims[0]["url"] == "https://keep.example/map"
+    assert [source["url"] for source in seen[0]["sources"]] == [
+        "https://keep.example/map"
+    ]
+
+
+def test_private_run_refuses_repo_state_root_and_publish(topic_file, offline, tmp_path):
+    path, _ = topic_file()
+    plan, execute, writer, transport, _ = offline
+    git_tree = tmp_path / "repo"
+    git_tree.mkdir()
+    (git_tree / ".git").mkdir()
+    with pytest.raises(TopicError, match="inside the git work tree"):
+        plan(path, state_root=git_tree / "state")
+    assert not (git_tree / "state").exists() and not writer.seen and not transport.calls
+    result = execute(plan(path, questions=["hours-01"]), HIT, HIT)
+    out = git_tree / "reports/2026-12-07-example"
+    with pytest.raises(ValueError, match="private topic runs cannot be published"):
+        publish(Path(result["run_dir"]), out)
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("field", ["topic", "set"])
+def test_approved_digests_refuse_changed_bytes_before_calls(topic_file, offline, field):
+    path, frozen = topic_file()
+    plan, execute, writer, transport, state = offline
+    options = {
+        "expect_topic_digest": sha256(path.read_bytes()),
+        "expect_set_digest": sha256(frozen.read_bytes()),
+    }
+    changed = path if field == "topic" else frozen
+    changed.write_bytes(changed.read_bytes() + b"\n")
+    with pytest.raises(TopicError, match=f"{field} digest differs from approved bytes"):
+        execute(plan(path, **options), CLEAN)
+    assert not state.exists() and not writer.seen and not transport.calls
+
+
+def test_approved_topic_must_declare_arms(topic_file, offline):
+    path, _ = topic_file(arms=[])
+    plan, _, writer, transport, _ = offline
+    with pytest.raises(TopicError, match="requires arms"):
+        plan(path, expect_topic_digest=sha256(path.read_bytes()))
+    assert not writer.seen and not transport.calls
+
+
+def test_dry_run_reports_cached_hits_and_the_cells_covered(topic_file, offline):
+    path, _ = topic_file()
+    plan, _, writer, transport, _ = offline
+    prepared = plan(path)
+    write_json(Path(prepared["run_dir"]) / "query-writer/hours-01.json", HIT)
+    report = topic_dry_run(prepared)["outbound_guard"]
+    assert report["cached_block_count"] == 1
+    assert report["cached_cells"] == [
+        {"cell": "hours-01/parallel.search", "blocked": True}
+    ]
+    assert report["unchecked_cells"] == ["access-01/parallel.search"]
+    assert not writer.seen and not transport.calls
+
+
+def test_model_bound_counts_rewrite_attempt_across_resume(topic_file, offline):
+    path, _ = topic_file()
+    plan, execute, writer, transport, _ = offline
+    prepared = plan(path, questions=["hours-01"], max_model_calls=1)
+    for replies in [(HIT,), ()]:
+        with pytest.raises(TopicError, match="reached --max-model-calls"):
+            execute(prepared, *replies)
+    assert len(writer.seen) == 1 and not transport.calls
+    assert topic_dry_run(prepared)["model_calls_used"] == 1
+
+
+def test_query_writer_counts_malformed_harness_responses(
+    topic_file, offline, monkeypatch
+):
+    path, _ = topic_file()
+    plan, _, _, transport, _ = offline
+    prepared = plan(path, questions=["hours-01"], max_model_calls=1)
+    harness = HarnessJudgeTransport(
+        model_id="fake-1", contract="json", retry_non_json=False
+    )
+    attempts = []
+
+    def malformed(payload, **_):
+        attempts.append(payload)
+        harness.last_error = "response_not_json"
+        harness.usage = {"total_billable": 1}
+        raise JudgeTransportError("synthetic malformed reply")
+
+    monkeypatch.setattr(harness, "_call_once", malformed)
+    with pytest.raises(TopicError, match="reached --max-model-calls"):
+        execute_topic_run(prepared, writer=lambda: harness, transport=transport)
+    assert len(attempts) == 1 and not transport.calls
