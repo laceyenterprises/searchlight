@@ -1206,12 +1206,13 @@
       "got.status_code < 300",
       "got.status_code < 500",
       "got.status_code >= 300",
-      "read_json(path).get('status') in COMPLETE",
+      "read_json(path).get('status') in completed_statuses",
       "response.status_code >= 500",
       "response.status_code not in RETRY_CODES",
       "status = 'timeout' if error == 'poll_timeout' else 'failed' if error else 'ok'",
       "status = classify_http_status(response.status_code) if response is not None else error",
       "status == 'ok'",
+      "status: 'blocked_term'",
       "status: 'error'",
       "status: 'skipped_cap'",
       "status: 'unavailable'",
@@ -1374,6 +1375,9 @@
       "status: 'missing'",
       "status: 'off_day'",
       "status: 'ungraded'"
+    ],
+    "topic/run.py": [
+      "record['status'] == 'blocked_term'"
     ]
   },
   "inventoryNotes": [

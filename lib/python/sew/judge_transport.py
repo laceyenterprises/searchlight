@@ -96,6 +96,7 @@ class HarnessJudgeTransport:
         harness_auth: str | None = None,
         claude_broker_provider: str | None = None,
         contract: str = "dimensions",
+        retry_non_json: bool = True,
     ) -> None:
         if harness_id not in {"claude-code", "codex"}:
             raise ValueError(f"unsupported judge harness: {harness_id}")
@@ -106,6 +107,7 @@ class HarnessJudgeTransport:
         # "dimensions" scores a rubric; "json" returns whatever object the
         # payload's own response_contract asks for, validated by the caller.
         self.contract = contract
+        self.retry_non_json = retry_non_json
         self.claude_broker_provider = claude_broker_provider
         self.auth_source = None
         self.broker_provider = None
@@ -128,7 +130,7 @@ class HarnessJudgeTransport:
         try:
             return self._call_once(payload)
         except JudgeTransportError:
-            if self.last_error != "response_not_json":
+            if not self.retry_non_json or self.last_error != "response_not_json":
                 raise
             first_usage = self.usage
             # Without a usage row, the first attempt may have spent the full

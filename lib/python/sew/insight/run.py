@@ -23,9 +23,11 @@ import time
 import urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime
+from functools import partial
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 from urllib.parse import urlencode, urlsplit
+from uuid import uuid4
 
 from ..async_poll import is_valid_async_run_handle
 from ..backoff import bounded_exponential_delay
@@ -63,16 +65,24 @@ COMPLETE = frozenset({"ok", "failed"})  # a rerun skips these; anything else is 
 Model = Callable[[Mapping[str, Any]], Mapping[str, Any]]
 
 
+class RequestBlocked(Exception):
+    """A transport policy refused to send a request."""
+
+
 def now() -> str:
     return datetime.now(UTC).isoformat().replace("+00:00", "Z")
 
 
-def write_json(path: Path, data: Any) -> None:
+def write_json(path: Path, data: Any, *, private: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + f".{os.getpid()}.{threading.get_ident()}.tmp")
-    tmp.write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False, default=str),
-                   encoding="utf-8")
-    tmp.replace(path)
+    tmp = path.parent / f".{uuid4().hex}.tmp"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600 if private else 0o666)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            json.dump(data, stream, indent=1, sort_keys=True, ensure_ascii=False, default=str)
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def read_json(path: Path) -> Any:
@@ -108,13 +118,37 @@ class Ledger:
     estimate is reserved before the call and replaced by its recorded cost after.
     """
 
-    def __init__(self, path: Path, *, max_usd: float, arm_caps: Mapping[str, float]) -> None:
+    def __init__(
+        self,
+        path: Path,
+        *,
+        max_usd: float,
+        arm_caps: Mapping[str, float],
+        persist_reservations: bool = False,
+        private: bool = False,
+    ) -> None:
         self.path, self.max_usd, self.arm_caps = path, float(max_usd), dict(arm_caps)
+        self.persist_reservations = persist_reservations
+        self.private = private
         self._lock = threading.Lock()
         data = read_json(path) if path.is_file() else {}
         self.spent: dict[str, float] = {k: float(v) for k, v in data.get("spent", {}).items()}
         self.credits: dict[str, float] = {k: float(v) for k, v in data.get("credits", {}).items()}
-        self.reserved: dict[str, float] = {}
+        self.reserved: dict[str, float] = (
+            {k: float(v) for k, v in data.get("reserved", {}).items()}
+            if persist_reservations
+            else {}
+        )
+
+    def _save(self) -> None:
+        data = {"spent": self.spent, "max_usd": self.max_usd, "arm_caps": self.arm_caps}
+        if self.credits:
+            data["credits"] = self.credits
+        if self.persist_reservations:
+            data["reserved"] = {
+                arm: usd for arm, usd in self.reserved.items() if usd > 1e-9
+            }
+        write_json(self.path, data, private=self.private)
 
     def total(self) -> float:
         return sum(self.spent.values()) + sum(self.reserved.values())
@@ -127,6 +161,8 @@ class Ledger:
             if arm_total > self.arm_caps.get(arm, self.max_usd) + 1e-9:
                 return False
             self.reserved[arm] = self.reserved.get(arm, 0.0) + usd
+            if self.persist_reservations:
+                self._save()
             return True
 
     def settle(self, arm: str, reserved: float, usd: float, *, credits: float | None = None) -> None:
@@ -135,10 +171,7 @@ class Ledger:
             self.spent[arm] = self.spent.get(arm, 0.0) + usd
             if credits is not None:
                 self.credits[arm] = self.credits.get(arm, 0.0) + credits
-            data = {"spent": self.spent, "max_usd": self.max_usd, "arm_caps": self.arm_caps}
-            if self.credits:
-                data["credits"] = self.credits
-            write_json(self.path, data)
+            self._save()
 
 
 # --------------------------------------------------------------------------
@@ -149,6 +182,12 @@ class Ledger:
 def _query_string(body: Mapping[str, Any]) -> str:
     flat = {k: (str(v).lower() if isinstance(v, bool) else v) for k, v in body.items()}
     return urlencode(flat, doseq=True)
+
+
+def request_target(method, url, body):
+    if method == "GET" and body:
+        return f"{url}{'&' if '?' in url else '?'}{_query_string(body)}", None
+    return url, body
 
 
 def send_http_request(
@@ -163,8 +202,7 @@ def send_http_request(
     retries: int = 3,
 ) -> tuple[HttpResponse | None, str | None]:
     """Send a request with optional backoff on transient HTTP and transport errors."""
-    if method == "GET" and body:
-        url, body = f"{url}{'&' if '?' in url else '?'}{_query_string(body)}", None
+    url, body = request_target(method, url, body)
     response, error = None, None
     for attempt in range(retries + 1):
         try:
@@ -173,8 +211,13 @@ def send_http_request(
             ), None
         except urllib.error.HTTPError as exc:
             response, error = HttpResponse(exc.code, http_error_body(exc)), None
+        except RequestBlocked:
+            return None, "blocked_term"
         except OSError as exc:
-            response, error = None, ("timeout" if is_timeout_error(exc) else "transport_error")
+            response, error = (
+                None,
+                ("timeout" if is_timeout_error(exc) else "transport_error"),
+            )
         if response is not None and response.status_code not in RETRY_CODES:
             return response, None
         if attempt < retries:
@@ -192,12 +235,21 @@ def _field(body: Any, dotted: str) -> Any:
     return body
 
 
+_ASYNC_GUARD_ERRORS = frozenset({
+    "async_status_blocked_term", "async_stop_blocked_term", "async_result_blocked_term",
+})
+
+
+def _run_handle(poll, body):
+    names = dict.fromkeys([poll["id_name"], "id", "run_id", "request_id"])
+    return next((_field(body, name) for name in names if _field(body, name)), None)
+
+
 def _poll(profile, first, transport, headers, deadline, sleep, clock):
     """Poll an accepted run. Returns (final response, error class, stopped at timeout)."""
     poll = profile.poll
     state = _field(first.body, "status")
-    names = list(dict.fromkeys([poll["id_name"], "id", "run_id", "request_id"]))
-    handle = next((_field(first.body, n) for n in names if _field(first.body, n)), None)
+    handle = _run_handle(poll, first.body)
     response = first
 
     def url(template: str) -> str:
@@ -212,7 +264,7 @@ def _poll(profile, first, transport, headers, deadline, sleep, clock):
                     return response, "poll_timeout", False
                 # The frozen budget is spent: stop the run and keep what it gathered.
                 method, stop_url = poll["stop"]
-                send_http_request(
+                _, stop_error = send_http_request(
                     transport,
                     method,
                     url(stop_url),
@@ -221,7 +273,9 @@ def _poll(profile, first, transport, headers, deadline, sleep, clock):
                     timeout=60.0,
                     sleep=sleep,
                 )
-                got, _ = send_http_request(
+                if stop_error == "blocked_term":
+                    return response, "async_stop_blocked_term", False
+                got, error = send_http_request(
                     transport,
                     "GET",
                     url(poll["status_url"]),
@@ -230,9 +284,11 @@ def _poll(profile, first, transport, headers, deadline, sleep, clock):
                     timeout=60.0,
                     sleep=sleep,
                 )
+                if error == "blocked_term":
+                    return response, "async_status_blocked_term", True
                 return (got if got is not None and got.status_code < 300 else response), None, True
             sleep(poll["interval_seconds"])
-            got, _ = send_http_request(
+            got, error = send_http_request(
                 transport,
                 "GET",
                 url(poll["status_url"]),
@@ -241,6 +297,8 @@ def _poll(profile, first, transport, headers, deadline, sleep, clock):
                 timeout=60.0,
                 sleep=sleep,
             )
+            if error == "blocked_term":
+                return response, "async_status_blocked_term", False
             if got is None or got.status_code >= 300:
                 if got is not None and got.status_code < 500:
                     return got, f"poll_http_{got.status_code}", False
@@ -258,6 +316,8 @@ def _poll(profile, first, transport, headers, deadline, sleep, clock):
             timeout=120.0,
             sleep=sleep,
         )
+        if error == "blocked_term":
+            return got or first, "async_result_blocked_term", False
         if got is None or got.status_code >= 300:
             return got or first, error or f"result_http_{getattr(got, 'status_code', 'none')}", False
         return got, None, False
@@ -408,6 +468,7 @@ def execute_cell(
     resolver: CredentialResolver,
     sleep: Callable[[float], None] = time.sleep,
     clock: Callable[[], float] = time.monotonic,
+    avoid_domains: tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
     body = request_body(profile, question, values)
     record: dict[str, Any] = {
@@ -442,16 +503,25 @@ def execute_cell(
     ))
     accepted, stopped = status == "ok" or uncertain_submission, False
     if status == "ok" and profile.poll:
-        response, error, stopped = _poll(profile, response, transport, headers,
+        first = response
+        response, error, stopped = _poll(profile, first, transport, headers,
                                          t0 + profile.timeout_seconds, sleep, clock)
+        if error in _ASYNC_GUARD_ERRORS:
+            record["async_run_handle"] = _run_handle(profile.poll, first.body)
         status = "timeout" if error == "poll_timeout" else ("failed" if error else "ok")
     final = response.body if response is not None else None
     cost_bodies, billed, items = [final], 1, []
     if status == "ok" and profile.kind == "results":
         items = items_from(profile, final)
+        if avoid_domains:
+            items = [item for item in items if not _skip(item["url"], avoid_domains)]
         billed += _post_steps(profile, items, values, transport, headers, sleep, cost_bodies)
     notices = final.get("notices") if isinstance(final, Mapping) else None
     raw = json.dumps(final, default=str)
+    redaction = json.dumps(secret)[1:-1] if avoid_domains is not None else secret
+    if avoid_domains is not None and redaction:
+        # Scrub before truncating a response and embedding it as a JSON string.
+        raw = raw.replace(redaction, "<redacted:credential>")
     record.update(
         status=status,
         error_class=None if status == "ok" else (error or f"http_{response.status_code}"),
@@ -462,9 +532,12 @@ def execute_cell(
     )
     if accepted:
         record["cost"] = _cost(profile, cost_bodies, billed)
+    if avoid_domains:
+        record["avoid_domains"] = list(avoid_domains)
+        record["kind"] = profile.kind
     text = json.dumps(record, default=str)
-    if secret and secret in text:
-        record = json.loads(text.replace(secret, "<redacted:credential>"))
+    if redaction and redaction in text:
+        record = json.loads(text.replace(redaction, "<redacted:credential>"))
     return record
 
 
@@ -473,14 +546,22 @@ def execute_cell(
 # --------------------------------------------------------------------------
 
 
-def write_queries(model: Model, shared: Shared, question: Mapping[str, Any]) -> dict[str, Any]:
+def write_queries(
+    model: Model,
+    shared: Shared,
+    question: Mapping[str, Any],
+    *,
+    instruction: str = "",
+    attempts: int = 2,
+) -> dict[str, Any]:
     """One objective and 2-3 keyword queries, for the vendors whose docs prescribe them."""
     payload = {
-        "instructions": shared.writer_prompt.replace("{{QUERY}}", str(question["text"])),
+        "instructions": shared.writer_prompt.replace("{{QUERY}}", str(question["text"]))
+        + instruction,
         "response_contract": {"objective": "<string>", "keyword_queries": ["<string>"]},
     }
     error: Exception | None = None
-    for _ in range(2):
+    for _ in range(attempts):
         try:
             reply = model(copy.deepcopy(payload))
             objective = str(reply["objective"]).strip()
@@ -528,7 +609,7 @@ def _manifest(run_dir, iset: InsightSet, shared: Shared, profiles, qids, run_dat
 
 
 def plan_run(
-    set_id: str | Path,
+    set_id: str | Path | InsightSet,
     *,
     arms: list[str] | None = None,
     question_ids: list[str] | None = None,
@@ -540,9 +621,18 @@ def plan_run(
     extractor_model: str | None = None,
     set_root: Path | None = None,
     profile_dir: Path | None = None,
+    run_root: Path | None = None,
+    completed_statuses: frozenset[str] = COMPLETE,
 ) -> dict[str, Any]:
     """Plan a catalog ID or explicit Path, without any calls or writes."""
-    iset = load_set_file(set_id) if isinstance(set_id, Path) else load_set(set_id, set_root)
+    if isinstance(set_id, InsightSet):
+        iset = set_id
+    else:
+        iset = (
+            load_set_file(set_id)
+            if isinstance(set_id, Path)
+            else load_set(set_id, set_root)
+        )
     set_id = iset.set_id
     shared = load_shared(profile_dir)
     every = load_profiles(arms, directory=profile_dir)
@@ -553,12 +643,14 @@ def plan_run(
         iset.question(qid)
     today = today or datetime.now(UTC).date()
     run_id = run_id or f"{set_id}-{today:%Y%m%d}"
-    run_dir = runs_root(state_root) / run_id
+    run_dir = (run_root or runs_root(state_root)) / run_id
     cells = []
     for arm_id, profile in profiles.items():
         for qid in qids:
             path = cell_path(run_dir, qid, arm_id)
-            done = path.is_file() and read_json(path).get("status") in COMPLETE
+            done = (
+                path.is_file() and read_json(path).get("status") in completed_statuses
+            )
             cells.append({"question_id": qid, "arm_id": arm_id, "done": done,
                           "est_usd": 0.0 if done else profile.est_cost_usd})
     est = {a: round(sum(c["est_usd"] for c in cells if c["arm_id"] == a), 4) for a in profiles}
@@ -594,8 +686,16 @@ def run(
     resolver: CredentialResolver | None = None,
     sleep: Callable[[float], None] = time.sleep,
     progress: Callable[[str], None] | None = print,
+    manifest_fields: Mapping[str, Any] | None = None,
+    prepare_cell: Callable[
+        [Profile, Mapping[str, Any]], tuple[Mapping[str, Any], int | None]
+    ]
+    | None = None,
+    avoid_domains: tuple[str, ...] | None = None,
+    private: bool = False,
 ) -> dict[str, Any]:
     """Execute a prepared plan or plan and execute a set path with defaults."""
+    save_json = partial(write_json, private=private)
     if isinstance(plan, Path):
         plan = plan_run(plan)
     run_dir = Path(plan["run_dir"])
@@ -610,54 +710,117 @@ def run(
         raise InsightError("these profiles need the shared query-writer; pin --extractor-model")
     manifest = _manifest(run_dir, iset, shared, profiles, plan["questions"], plan["today"],
                          plan["extractor_model"])
-    write_json(run_dir / "manifest.json", manifest)
+    if manifest_fields:
+        manifest.update(manifest_fields)
+    save_json(run_dir / "manifest.json", manifest)
     run_date = date.fromisoformat(manifest["run_date"])
     if plan["query_writer_questions"]:
         model = writer()
         for qid in plan["query_writer_questions"]:
             out = write_queries(model, shared, iset.question(qid))
-            write_json(run_dir / "query-writer" / f"{qid}.json", {
+            save_json(run_dir / "query-writer" / f"{qid}.json", {
                 **out, "question_id": qid, "shared_sha256": shared.sha256,
                 "model": {"harness": getattr(model, "harness_id", None),
                           "model": getattr(model, "model_id", None) or manifest["extractor_model"]}})
     transport = transport or UrllibTransport()
     resolver = resolver or CredentialResolver()
-    ledger = Ledger(run_dir / "ledger.json", max_usd=plan["max_usd"], arm_caps=plan["arm_caps_usd"])
+    ledger = Ledger(
+        run_dir / "ledger.json",
+        max_usd=plan["max_usd"],
+        arm_caps=plan["arm_caps_usd"],
+        persist_reservations=prepare_cell is not None,
+        private=private,
+    )
     lock = threading.Lock()
     counts: dict[str, int] = {}
 
+    def save(record):
+        arm_id, qid = record["arm_id"], record["question_id"]
+        save_json(cell_path(run_dir, qid, arm_id), record)
+        with lock:
+            counts[record["status"]] = counts.get(record["status"], 0) + 1
+        if progress:
+            progress(
+                f"[{arm_id:<24}] {qid:<6} {record['status']:<12} "
+                f"{record.get('latency_ms', 0):>9.0f}ms ${record['cost']['usd']:.4f}"
+            )
+
+    prepared = {}
+    if prepare_cell is not None:
+        # Prepare serially so query caches and the model budget have a single writer.
+        for cell in plan["cells"]:
+            if not cell["done"]:
+                arm_id, qid = cell["arm_id"], cell["question_id"]
+                values, hit = prepare_cell(profiles[arm_id], iset.question(qid))
+                if hit is None:
+                    prepared[arm_id, qid] = values
+                else:
+                    save(
+                        {
+                            "version": RUN_VERSION,
+                            "arm_id": arm_id,
+                            "question_id": qid,
+                            "status": "blocked_term",
+                            "error_class": "never_send",
+                            "term_index": hit,
+                            "cost": {"usd": 0.0, "basis": "none"},
+                        }
+                    )
+
     def one(arm_id: str, qid: str) -> None:
         profile, question = profiles[arm_id], iset.question(qid)
-        written = run_dir / "query-writer" / f"{qid}.json"
-        values = placeholders(question, profile, shared, run_date,
-                              writer=read_json(written) if written.is_file() else None,
-                              extractor_model=manifest["extractor_model"])
+        if prepare_cell is not None:
+            values = prepared[arm_id, qid]
+        else:
+            written = run_dir / "query-writer" / f"{qid}.json"
+            values = placeholders(
+                question,
+                profile,
+                shared,
+                run_date,
+                writer=read_json(written) if written.is_file() else None,
+                extractor_model=manifest["extractor_model"],
+            )
         if not ledger.reserve(arm_id, profile.est_cost_usd):
             record = {"version": RUN_VERSION, "arm_id": arm_id, "question_id": qid,
                       "status": "skipped_cap", "error_class": "spend_cap",
                       "cost": {"usd": 0.0, "basis": "none"}}
         else:
             try:
-                record = execute_cell(profile, question, values=values, transport=transport,
-                                      resolver=resolver, sleep=sleep)
+                record = execute_cell(
+                    profile,
+                    question,
+                    values=values,
+                    transport=transport,
+                    resolver=resolver,
+                    sleep=sleep,
+                    avoid_domains=avoid_domains,
+                )
             except Exception as exc:  # noqa: BLE001 - one bad cell must not end the run
-                record = {"version": RUN_VERSION, "arm_id": arm_id, "question_id": qid,
-                          "status": "error", "error_class": f"runner_exception:{type(exc).__name__}",
-                          "detail": str(exc)[:300],
-                          "cost": {"usd": profile.est_cost_usd, "basis": "estimate"}}
+                record = {
+                    "version": RUN_VERSION,
+                    "arm_id": arm_id,
+                    "question_id": qid,
+                    "status": "error",
+                    "error_class": f"runner_exception:{type(exc).__name__}",
+                    "cost": {"usd": profile.est_cost_usd, "basis": "estimate"},
+                }
+                if prepare_cell is None:
+                    record["detail"] = str(exc)[:300]
             ledger.settle(arm_id, profile.est_cost_usd, float(record["cost"]["usd"]))
             if profile.pace_seconds:
                 sleep(profile.pace_seconds)
-        write_json(cell_path(run_dir, qid, arm_id), record)
-        with lock:
-            counts[record["status"]] = counts.get(record["status"], 0) + 1
-        if progress:
-            progress(f"[{arm_id:<24}] {qid:<6} {record['status']:<12} "
-                     f"{record.get('latency_ms', 0):>9.0f}ms ${record['cost']['usd']:.4f}")
+        save(record)
 
     def drive(arm_id: str) -> None:
         # Each arm walks the questions in set order; arms run side by side.
-        todo = [c["question_id"] for c in plan["cells"] if c["arm_id"] == arm_id and not c["done"]]
+        todo = [
+            c["question_id"]
+            for c in plan["cells"]
+            if c["arm_id"] == arm_id
+            and not c["done"]
+            and (prepare_cell is None or (arm_id, c["question_id"]) in prepared)
+        ]
         with ThreadPoolExecutor(max_workers=max(1, profiles[arm_id].concurrency)) as pool:
             list(pool.map(lambda qid: one(arm_id, qid), todo))
 

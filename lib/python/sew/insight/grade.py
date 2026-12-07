@@ -25,7 +25,7 @@ from typing import Any, Callable, Iterable, Mapping, Sequence
 
 from ..judge import BlindingError
 from .catalog import _STOPWORDS, InsightError, load_set
-from .run import now, read_json, write_json
+from .run import _skip, now, read_json, write_json
 
 GRADE_VERSION = "insight-grade-v1"
 MAX_CLAIMS = 25
@@ -186,8 +186,10 @@ def _answer_material(record: Mapping[str, Any]) -> tuple[str, list[str]]:
     else:
         body = json.dumps(response, ensure_ascii=False, default=str)
         text = "\n".join(_strings(response))
-    urls = list(dict.fromkeys(u.rstrip(".,;:") for u in _URL.findall(text)))[:80]
-    return body[:ANSWER_CHARS], urls
+    urls = list(dict.fromkeys(u.rstrip(".,;:") for u in _URL.findall(text)))
+    if domains := record.get("avoid_domains"):
+        urls = [url for url in urls if not _skip(url, domains)]
+    return body[:ANSWER_CHARS], urls[:80]
 
 
 def extract_cell(model: Model, question: str, record: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -197,7 +199,12 @@ def extract_cell(model: Model, question: str, record: Mapping[str, Any]) -> list
                    for i, it in enumerate(record["items"])]
         answer = None
     else:
-        if record.get("response") in (None, {}, [], ""):
+        if record.get("kind") == "results" or record.get("response") in (
+            None,
+            {},
+            [],
+            "",
+        ):
             return []
         answer, urls = _answer_material(record)
         sources = [{"n": i + 1, "url": u} for i, u in enumerate(urls)]
