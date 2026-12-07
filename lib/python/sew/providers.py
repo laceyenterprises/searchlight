@@ -48,6 +48,9 @@ PROVIDER_CREDENTIALS: Mapping[str, tuple[str, str]] = {
     # plan-scoped, so the Answers endpoint needs the Answers key (1Password
     # "Brave Answers API Key"), not the Search key the `brave` adapter uses.
     "brave-answers": ("SEW_BRAVE_ANSWERS_API_KEY", "SEW_BRAVE_ANSWERS_API_KEY_REF"),
+    "youtube": ("SEW_YOUTUBE_API_KEY", "SEW_YOUTUBE_API_KEY_REF"),
+    "github": ("SEW_GITHUB_API_KEY", "SEW_GITHUB_API_KEY_REF"),
+    "x": ("SEW_X_API_KEY", "SEW_X_API_KEY_REF"),
 }
 LIVE_SMOKE_ENV = "SEW_ALLOW_LIVE_PROVIDER_SMOKE"
 DEFAULT_USER_AGENT = "SearchEvaluationWorkbench/1.0"
@@ -193,6 +196,14 @@ class ProviderResult:
 class UrllibTransport:
     """Small stdlib transport used only when explicit live mode is enabled."""
 
+    def __init__(self, *, follow_redirects: bool = True) -> None:
+        if follow_redirects:
+            self._open = None
+        else:
+            from .evaluator import _NoRedirectHandler
+
+            self._open = urlrequest.build_opener(_NoRedirectHandler()).open
+
     def request(
         self,
         method: str,
@@ -208,7 +219,8 @@ class UrllibTransport:
             headers = {**headers, "Content-Type": "application/json"}
         request_headers = {"User-Agent": DEFAULT_USER_AGENT, **headers}
         req = urlrequest.Request(url, data=data, method=method, headers=request_headers)
-        with urlrequest.urlopen(req, timeout=timeout_seconds) as response:
+        open_request = self._open or urlrequest.urlopen
+        with open_request(req, timeout=timeout_seconds) as response:
             raw = response.read(MAX_HTTP_RESPONSE_BYTES).decode("utf-8", errors="replace")
             try:
                 body: Mapping[str, Any] | list[Any] | str | None = json.loads(raw)
