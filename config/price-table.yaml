@@ -38,6 +38,15 @@ vendors:
       agent:high: 0.50
       agent:xhigh: 1.00
     usd_per_additional_result: 0.001
+    # Search includes up to 10 results. Contents bills per page and Agent
+    # fixed efforts bill per run.
+    additional_result_tiers:
+      - search:lite
+      - search:instant
+      - search:auto
+      - search:fast
+      - search:deep
+      - search:deep-reasoning
   firecrawl:
     # Firecrawl meters in credits; the dollar value of a credit depends on the
     # account's plan, so this is an assumed rate, not an observed one. Standard
