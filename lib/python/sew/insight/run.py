@@ -245,10 +245,11 @@ def _run_handle(poll, body):
     return next((_field(body, name) for name in names if _field(body, name)), None)
 
 
-def _poll(profile, first, handle, transport, headers, deadline, sleep, clock):
+def _poll(profile, first, transport, headers, deadline, sleep, clock):
     """Poll an accepted run. Returns (final response, error class, stopped at timeout)."""
     poll = profile.poll
     state = _field(first.body, "status")
+    handle = _run_handle(poll, first.body)
     response = first
 
     def url(template: str) -> str:
@@ -502,11 +503,11 @@ def execute_cell(
     ))
     accepted, stopped = status == "ok" or uncertain_submission, False
     if status == "ok" and profile.poll:
-        handle = _run_handle(profile.poll, response.body)
-        response, error, stopped = _poll(profile, response, handle, transport, headers,
+        first = response
+        response, error, stopped = _poll(profile, first, transport, headers,
                                          t0 + profile.timeout_seconds, sleep, clock)
         if error in _ASYNC_GUARD_ERRORS:
-            record["async_run_handle"] = handle
+            record["async_run_handle"] = _run_handle(profile.poll, first.body)
         status = "timeout" if error == "poll_timeout" else ("failed" if error else "ok")
     final = response.body if response is not None else None
     cost_bodies, billed, items = [final], 1, []

@@ -14,7 +14,7 @@ from sew.insight.grade import extract_cell
 from sew.insight.publish import publish
 from sew.insight.run import Ledger, cell_path, execute_cell, read_json, write_json
 from sew.judge_transport import HarnessJudgeTransport, JudgeTransportError
-from sew.providers import CredentialResolver
+from sew.providers import CredentialResolver, HttpResponse
 from sew.topic.artifacts import sha256
 from sew.topic.catalog import TopicError
 from sew.topic.freeze import freeze_topic
@@ -390,6 +390,27 @@ def test_blocked_async_stop_preserves_vendor_handle(topic_file, offline):
     assert record["error_class"] == "async_stop_blocked_term"
     assert record["async_run_handle"] == "run_1"
     assert not record["stopped_at_timeout"] and record["cost"]["usd"] > 0
+
+
+def test_blocked_async_result_uses_submission_handle(topic_file, offline, monkeypatch):
+    path, _ = topic_file(arms=["parallel.research"], never_send=["result"])
+    plan, execute, _, transport, _ = offline
+    request = transport.request
+
+    def request_without_status_handle(method, url, **kwargs):
+        response = request(method, url, **kwargs)
+        if method == "GET" and "/tasks/runs/" in url:
+            return HttpResponse(200, {"status": "completed"})
+        return response
+
+    monkeypatch.setattr(transport, "request", request_without_status_handle)
+    result = execute(plan(path, questions=["hours-01"]))
+    record = read_json(
+        cell_path(Path(result["run_dir"]), "hours-01", "parallel.research")
+    )
+    assert [call[0] for call in transport.calls] == ["POST", "GET"]
+    assert record["error_class"] == "async_result_blocked_term"
+    assert record["async_run_handle"] == "run_1"
 
 
 def test_avoided_answer_citations_are_unavailable_to_extractor(insight_helpers):
