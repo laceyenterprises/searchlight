@@ -835,17 +835,21 @@ def fake_hermes(tmp_path):
     return binary
 
 
-@pytest.mark.parametrize(("version_output", "exit_code"), [
-    ("Hermes Agent v0.23.6", 0),
-    ("unknown", 0),
-    ("Hermes Agent v0.16.0", 1),
+@pytest.mark.parametrize(("version_output", "exit_code", "refusal"), [
+    pytest.param("Hermes Agent v0.23.6", 0, "Hermes Agent 0.16.0 required", id="wrong-version"),
+    pytest.param("unknown", 0, "Hermes Agent 0.16.0 required", id="unknown-version"),
+    pytest.param("Hermes Agent v0.16.0", 1, "Hermes Agent 0.16.0 required", id="failed-version-check"),
+    pytest.param(None, None, "Hermes executable unavailable", id="missing-executable"),
 ])
 def test_live_hermes_refuses_unqualified_binary_before_canary(
-    gap_config, tmp_path, monkeypatch, fake_hermes, version_output, exit_code
+    gap_config, tmp_path, monkeypatch, fake_hermes, version_output, exit_code, refusal
 ):
-    fake_hermes.write_text(
-        f'#!/bin/sh\n[ "$1" = --version ] || exit 2\necho "{version_output}"\nexit {exit_code}\n'
-    )
+    binary = tmp_path / "missing-hermes"
+    if version_output is not None:
+        binary = fake_hermes
+        binary.write_text(
+            f'#!/bin/sh\n[ "$1" = --version ] || exit 2\necho "{version_output}"\nexit {exit_code}\n'
+        )
     monkeypatch.setattr(
         gap_workspace, "bench_network_boundary",
         lambda *a, **kw: pytest.fail("refuse the binary before sandbox setup"),
@@ -858,11 +862,11 @@ def test_live_hermes_refuses_unqualified_binary_before_canary(
         "SEW_HARNESS_LIVE": "1",
         "SEW_OSS_ENABLED": "1",
         "SEW_LITELLM_API_KEY": "offline-placeholder",
-        "SEW_HERMES_BIN": str(fake_hermes),
+        "SEW_HERMES_BIN": str(binary),
         "PATH": os.defpath,
     }
-    with pytest.raises(live_harness.LiveHarnessRefused, match="Hermes Agent 0.16.0 required"):
-        run_live_harness(gap_config, tmp_path / "runs", environ=environ)
+    with pytest.raises(live_harness.LiveHarnessRefused, match=refusal):
+        run_live_harness(replace(gap_config, harness_id="hermes"), tmp_path / "runs", environ=environ)
 
 
 @pytest.mark.parametrize("harness", OSS)
