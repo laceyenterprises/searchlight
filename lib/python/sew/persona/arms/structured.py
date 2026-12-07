@@ -10,12 +10,13 @@ import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field, replace
 from datetime import date
+from typing import Protocol
 from uuid import uuid4
 
 from ...async_poll import is_valid_async_run_handle
 from ...domain_surfaces import resolve_domain_surface
 from ...insight.catalog import CREDIT_USD, KEY_SLOTS
-from ...insight.run import Ledger, send_http_request
+from ...insight.run import send_http_request
 from ...meter_pricing import measured_spend
 from ...providers import (
     CredentialResolver,
@@ -80,6 +81,14 @@ _POST_FIELDS = {
     "views": "integer",
     "format": "string",
 }
+
+
+class Ledger(Protocol):
+    def reserve(self, arm: str, usd: float) -> bool: ...
+
+    def settle(
+        self, arm: str, reserved: float, usd: float, *, credits: float | None = None
+    ) -> None: ...
 
 
 class ArmError(PersonaError):
@@ -332,12 +341,14 @@ class StructuredArms:
         firecrawl_tools: Mapping[tuple[str, str], AlexandriaTool] | None = None,
         sleep: Callable[[float], None] = time.sleep,
         clock: Callable[[], float] = time.monotonic,
+        request_allowed: Callable[[], None] | None = None,
     ) -> None:
         self.transport = transport
         self.resolver = resolver
         self.ledger = ledger
         self.firecrawl_tools = dict(firecrawl_tools or {})
         self.sleep, self.clock = sleep, clock
+        self.request_allowed = request_allowed
 
     def execute(self, arm: str, cell: ArmCell) -> ArmResult:
         if arm not in STRUCTURED_ARMS or cell.task not in TASK_FAMILIES:
@@ -377,6 +388,8 @@ class StructuredArms:
         deadline: float,
     ) -> Mapping:
         for attempt in range(3):
+            if self.request_allowed:
+                self.request_allowed()
             remaining = deadline - self.clock()
             if remaining <= 0:
                 raise ArmError("Parallel task timed out")
@@ -435,7 +448,7 @@ class StructuredArms:
             )
             if response is not None:
                 if response.status_code in _REJECTED_POST:
-                    cost = Cost(0.0, None, "estimate")
+                    cost = Cost(0.0, None, "rejected")
                 cost = self._cost(obj(response.body), cost, firecrawl=firecrawl)
             reply = self._response_body(response, error)
             if finish is not None:
@@ -444,15 +457,15 @@ class StructuredArms:
                     cost = replace(cost, basis="tariff")
                 cost = self._cost(reply, cost)
         finally:
-            self.ledger.settle(arm, bound, cost.usd, credits=cost.credits)
             if cost.usd > bound + 1e-9:
                 cost = replace(cost, basis="measured_overrun")
-                _LOGGER.warning(
-                    "%s provider charged $%s against a $%s reservation",
-                    arm,
-                    cost.usd,
-                    bound,
-                )
+                _LOGGER.warning("%s provider charged above its reservation", arm)
+            # Readers of the durable ledger can reconcile a pending estimate later.
+            record_charge = getattr(self.ledger, "record_charge", None)
+            if record_charge is not None:
+                record_charge(cost)
+            else:
+                self.ledger.settle(arm, bound, cost.usd, credits=cost.credits)
         return reply, cost
 
     @staticmethod

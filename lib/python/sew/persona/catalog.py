@@ -6,6 +6,8 @@ import re
 from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass, field
 from datetime import date
+from hashlib import sha256
+import json
 from pathlib import Path
 from typing import TypeVar
 
@@ -70,6 +72,12 @@ class StudySet:
     task_families: tuple[str, ...]
     optouts: OptOuts = field(repr=False)
     opted_out_count: int
+
+
+def study_digest(study: StudySet) -> str:
+    data = asdict(study)
+    data["optouts"] = {key: sorted(value) for key, value in data["optouts"].items()}
+    return sha256(json.dumps(data, sort_keys=True, default=str).encode()).hexdigest()
 
 
 class _CatalogLoader(yaml.SafeLoader):

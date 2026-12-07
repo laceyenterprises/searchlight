@@ -19,7 +19,8 @@
           "type": "markdown"
         }
       ],
-      "onlyMainContent": true
+      "onlyMainContent": true,
+      "parsers": []
     },
     "ignoreInvalidURLs": true
   },
@@ -30,11 +31,11 @@
   "top_k": 10,
   "pace_seconds": 0.2,
   "est_cost_usd_per_question": 0.036,
-  "cost_model": "2 credits per 10 results + 1 credit per scraped page (10) + 1 credit per PDF page = ~12+ credits. USD/credit $0.001-$0.005 by plan (price-table assumption $0.00083 Standard yearly). At $0.003 = $0.036. creditsUsed is authoritative.",
+  "cost_model": "2 credits per 10 results + 1 credit per scraped page (10) with optional parsers disabled = 12 credits. USD/credit $0.001-$0.005 by plan (price-table assumption $0.00083 Standard yearly). At $0.003 = $0.036. creditsUsed is authoritative.",
   "unverified_fields": {
     "scrapeOptions.parsers": {
       "unverified": true,
-      "note": "Default parsers ['pdf','image'] parse PDFs at 1 credit/page with no documented page cap in the v2 search reference; our 2026-09 maxPages:3 shape was not re-verified. Watch creditsUsed on PDF-heavy questions."
+      "note": "Optional parsers are disabled to bound the number of billed credits."
     }
   },
   "unverified": true,
