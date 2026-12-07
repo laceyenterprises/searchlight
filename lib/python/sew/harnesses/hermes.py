@@ -13,24 +13,28 @@ from .registry import HarnessSpec
 QUALIFIED_VERSION = "0.16.0"
 
 
-def version_refusal(binary, env):
+def version_refusal(command, env, *, scratch=None):
     """Keep launches on the qualified in-process one-shot implementation."""
     requirement = f"Hermes Agent {QUALIFIED_VERSION} required; set SEW_HERMES_BIN to its executable"
     try:
-        with tempfile.TemporaryDirectory(prefix="sew-hermes-version-") as home:
+        with tempfile.TemporaryDirectory(prefix="sew-hermes-version-", dir=scratch) as home:
             result = subprocess.run(
-                [binary, "--version"], cwd=home,
+                [*command, "--version"], cwd=home,
                 env={"PATH": env.get("PATH", os.defpath), "HOME": home,
                      "HERMES_HOME": home, "TMPDIR": home},
                 capture_output=True, encoding="utf-8", errors="replace", timeout=5, check=True,
             )
-    except (OSError, subprocess.SubprocessError):
-        return f"version check failed; {requirement}"
+    except subprocess.TimeoutExpired:
+        return f"version check failed (timed out); {requirement}"
+    except subprocess.CalledProcessError as exc:
+        return f"version check failed (exit code {exc.returncode}); {requirement}"
+    except OSError:
+        return f"version check failed (could not start probe); {requirement}"
     match = re.search(r"^Hermes Agent v(\S+)(?:[ \t]|$)", result.stdout, re.MULTILINE)
-    if match is None:
+    if match is None or not re.fullmatch(r"[0-9][0-9A-Za-z.!+_-]{0,79}", match[1]):
         return f"version unverified; {requirement}"
     if match[1] != QUALIFIED_VERSION:
-        return f"unsupported version; {requirement}"
+        return f"unsupported version {match[1]}; {requirement}"
     return None
 
 

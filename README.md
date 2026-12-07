@@ -511,6 +511,9 @@ space per panel, and expands the finding's height to fit every row.
 
 Hermes Agent cells require Hermes 0.16.0 and the opt-in OSS
 configuration described above. Set `SEW_HERMES_BIN` to override its binary.
+Use a self-contained Python environment such as a virtual environment, `uv tool`
+or `pipx`. The version probe uses a temporary home, so installs that rely on
+Python's user site-packages under your home directory fail qualification.
 Select an explicit `litellm/<route>` model. Each cell creates a fresh
 `HERMES_HOME/config.yaml`, uses a custom OpenAI-compatible provider with the
 proxy key read from the child environment, and exposes only the selected MCP
@@ -520,6 +523,9 @@ toolsets under the bench's portable sandbox; see
 [OSS harness code cells](lib/python/sew/gap/WORKSPACE.md#ohm-08-oss-harness-code-cells).
 
 The adapter checks the executable's version before launching a canary or task.
+For GAP code cells, the probe uses the same portable sandbox as the canary and
+task. For search cells and `sew doctor`, it runs as a host diagnostic with a
+temporary home and a minimal environment.
 Hermes 0.16.0 runs the one-shot turn in the cell process group. Hermes 0.23.6
 uses a separate gateway whose loopback port and process lifetime the cell does
 not control. The adapter uses `hermes -z PROMPT -m ROUTE --provider custom:searchlight
