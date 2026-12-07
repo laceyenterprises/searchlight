@@ -11,6 +11,8 @@ topic: example-topic
 title: Example research topic
 context: Describe what the research should help you understand.
 visibility: private  # Change to public only for a topic that can be shared.
+# Quote text that YAML could read as a number, date or boolean.
+# For example, use "NO" for Norway and quote numeric terms or IDs.
 # jurisdiction: Example jurisdiction
 defaults:
   freshness_days: 365

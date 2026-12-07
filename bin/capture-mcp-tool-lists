@@ -5,6 +5,7 @@ import asyncio
 import json
 import os
 import signal
+import sys
 import tempfile
 from pathlib import Path
 
@@ -41,7 +42,14 @@ async def capture(arm, key, home):
         if request_id is None:
             return
         while line := await process.stdout.readline():
-            reply = json.loads(line)
+            try:
+                reply = json.loads(line)
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                print(f"{method}: ignored a non-JSON line on server stdout", file=sys.stderr)
+                continue
+            if not isinstance(reply, dict):
+                print(f"{method}: ignored a non-object JSON value on server stdout", file=sys.stderr)
+                continue
             if reply.get("id") == request_id:
                 if "error" in reply:
                     raise RuntimeError(f"{method}: {reply['error']}")
@@ -70,19 +78,29 @@ async def capture(arm, key, home):
                 cursors.add(cursor)
                 params = {"cursor": cursor}
     finally:
-        process.stdin.close()
         try:
             os.killpg(process.pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
-        await process.communicate()
+        except OSError as exc:
+            print(f"discovery cleanup could not stop the process group: {type(exc).__name__}", file=sys.stderr)
+        # asyncio has no public close for the stdout pipe. Close the CPython
+        # transport so an escaped descendant holding stdout cannot stall wait().
+        try:
+            process._transport.close()
+        except OSError as exc:
+            print(f"discovery cleanup could not close the pipes: {type(exc).__name__}", file=sys.stderr)
+        try:
+            await asyncio.wait_for(process.wait(), timeout=5)
+        except TimeoutError:
+            print("discovery cleanup timed out waiting for process exit", file=sys.stderr)
     if not tools:
         raise RuntimeError("tools/list returned no tools")
     return {"command": command, "args": args, "tools": sorted(tools)}
 
 
 async def main():
-    manifest = yaml.safe_load((ROOT / "config/provider-arm-tools.yaml").read_text())
+    manifest = yaml.safe_load((ROOT / "config/provider-arm-tools.yaml").read_text(encoding="utf-8"))
     snapshots = {}
     with tempfile.TemporaryDirectory() as home:
         for provider, key in KEYS.items():

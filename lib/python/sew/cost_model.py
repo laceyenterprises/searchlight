@@ -97,11 +97,14 @@ def parse_price_table(document: Any) -> PriceTable:
                 _require_rate(entry, "usd_per_additional_result", where)
             if "additional_result_tiers" in entry:
                 extra_tiers = entry["additional_result_tiers"]
-                if not isinstance(extra_tiers, list) or not extra_tiers or any(
-                    not isinstance(tier, str) or tier not in tiers for tier in extra_tiers
+                if (
+                    not isinstance(extra_tiers, list)
+                    or not extra_tiers
+                    or any(not isinstance(tier, str) or tier not in tiers for tier in extra_tiers)
+                    or len(set(extra_tiers)) != len(extra_tiers)
                 ):
                     raise PriceTableError(
-                        f"{where}.additional_result_tiers must be a non-empty list of declared request tiers"
+                        f"{where}.additional_result_tiers must be a non-empty list of distinct declared request tiers"
                     )
         else:
             raise PriceTableError(f"{where}.meter must be 'credits' or 'requests'")

@@ -12,7 +12,8 @@ changes; those reports measured the previous pins.
 
 Source for every row: `https://registry.npmjs.org/<package>` (`time` and `versions` fields) and the published tarball
 `https://registry.npmjs.org/<package>/-/<name>-<version>.tgz`, read 2026-12-06. Each from and to version exists.
-Tool names were read from the unpacked tarballs' `registerTool` and `addTool` calls, not by running any server.
+Tool descriptions and registration changes were reviewed in the unpacked tarballs.
+The discovery counts below come from the default stdio snapshot captured at runtime.
 
 **Allow-lists.** The manifests retain their pricing entries across the pin changes. Default stdio discovery for
 Firecrawl 3.26.0 advertises all 29 listed tools. Firecrawl 3.42.0 no longer advertises `firecrawl_extract`,

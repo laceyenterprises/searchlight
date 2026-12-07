@@ -692,8 +692,10 @@ def _topic_init(args):
 
 def _topic_validate(args):
     from .topic.catalog import load_topic
+    from .topic.guards import private_path
 
-    load_topic(args.topic)
+    if load_topic(args.topic).visibility == "private":
+        private_path(args.topic)
     print("Topic file is valid")
     return 0
 

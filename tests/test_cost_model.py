@@ -111,8 +111,9 @@ def test_price_entry_without_source_or_timestamp_is_refused():
         ({"additional_result_tiers": None}, False, "additional_result_tiers"),
         ({"additional_result_tiers": [42]}, False, "additional_result_tiers"),
         ({"additional_result_tiers": ["search:typo"]}, False, "additional_result_tiers"),
+        ({"additional_result_tiers": ["search:auto", "search:auto"]}, False, "additional_result_tiers"),
     ],
-    ids=["missing-rate", "string", "null", "non-string-item", "undeclared-tier"],
+    ids=["missing-rate", "string", "null", "non-string-item", "undeclared-tier", "duplicate-tier"],
 )
 def test_additional_result_tiers_require_a_rate_and_declared_tier_list(
     overrides, missing_rate, field
