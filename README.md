@@ -411,8 +411,9 @@ flowchart LR
   applicable. GAP code cells use the portable sandbox.
 - **Opencode** (`opencode` 1.19.6 or newer, pending re-qualification; `SEW_OPENCODE_BIN`): a `litellm/<route>` only. Built-in search:
   `websearch` + `webfetch`. GAP: not yet.
-- **Pi** (`pi` 1.8.0 or newer, pending re-qualification, from npm `@earendil-works/pi-coding-agent` with Node.js; `SEW_PI_BIN`): a `litellm/<route>` only. Built-in search: not
-  applicable. GAP: not yet.
+- **Pi** (`pi` 1.8.0 or newer, pending re-qualification, from npm `@earendil-works/pi-coding-agent`
+  with Node.js 22.19.0 or newer; `SEW_PI_BIN`): a `litellm/<route>` only. Built-in search:
+  not applicable. GAP: not yet.
 
 `sew doctor` checks each OSS harness's version with `--version`, without a model call.
 GAP calibration and batteries accept `claude-code` and `codex`; code cells on the OSS
@@ -436,7 +437,7 @@ qualify search arms or native resume.
    [example route list](config/litellm-example.yaml) maps every catalog route to an
    upstream model and reads each upstream key from LiteLLM's own environment. It holds
    no credentials.
-2. **Pick models.** The [OSS catalog](config/oss-models.yaml) contains the seven
+2. **Pick models.** The [OSS catalog](config/oss-models.yaml) lists the
    `litellm/<route>` model ids, their context and output limits, and dated rates. A
    route's LiteLLM `model_name` must match the catalog route.
 3. **Configure `sew.yaml`:**
@@ -543,7 +544,7 @@ Opencode >= 1.19.6 (pending re-qualification) with OSS models, including its cli
 ### Pi search cells (support only)
 
 Pi requires version 1.8.0 or newer (pending re-qualification; npm package
-`@earendil-works/pi-coding-agent`), Node.js, an enabled `oss` configuration,
+`@earendil-works/pi-coding-agent`), Node.js 22.19.0 or newer, an enabled `oss` configuration,
 a catalog `litellm/<route>` model and a scoped LiteLLM key. `sew doctor` checks
 its version; `SEW_PI_BIN` selects an alternate binary. Preview a cell without
 calling a model:
