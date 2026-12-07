@@ -81,6 +81,8 @@ def _public_values(
     rows = []
     for subject, platform, url in targets:
         if url not in pages:
+            if _utc_day() != day:
+                continue
             # Checkpoint the attempt before reading. A restart keeps an interrupted
             # read unavailable for this day instead of fetching the page twice.
             pages[url] = None
@@ -128,6 +130,7 @@ def capture_truth(
         resolver if resolver is not None else CredentialResolver(),
         ledger,
         x_request_max_usd=x_request_max_usd,
+        request_allowed=lambda: _utc_day() == day,
     )
     path = run_dir / "truth.jsonl"
     with (run_dir / ".truth.lock").open("a") as lock:
@@ -163,7 +166,7 @@ def capture_truth(
                             "first_party",
                         )
                     )
-        if _utc_day() != day:
-            raise PersonaError("reference capture crossed the UTC day boundary")
+        # Publish observations from work started on this UTC day, including
+        # requests already in flight at midnight.
         _write_truth(path, first_party + pages)
     return CaptureResult(path, len(first_party), len(pages), client.skipped_billable)

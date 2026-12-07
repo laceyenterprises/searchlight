@@ -1,8 +1,10 @@
 # PRB-02 — capture dated persona references and separate truth tiers
 
 `sew persona truth capture --set <id> --max-usd <approved-cap>` writes
-`truth.jsonl` for the current UTC day. `--run-dir` selects the directory to
-share with execution and grading. The default is `persona/runs/<set>` under
+`truth.jsonl` for the UTC day when capture starts. At midnight, capture stops
+starting new page reads and API attempts and publishes the observations from
+that day, including results already in flight. `--run-dir` selects the
+directory to share with execution and grading. The default is `persona/runs/<set>` under
 the Searchlight state root. Each row contains `subject`, `field`, `value`,
 `as_of`, `source_url` and `tier`. Creator counts use `platform.followers`
 (including YouTube or newsletter subscribers). Board listings use
@@ -15,7 +17,8 @@ YouTube and X use the corresponding `SEW_GITHUB_API_KEY`,
 forms. X requires `--x-request-max-usd` with a conservative ceiling for each
 attempt. A supplied ceiling must be positive and valid before capture starts.
 Truncated or malformed HTTP responses can be retried once. An unavailable
-target does not stop capture of other observations. HTTP 429 and 5xx retries
+target does not stop capture of other observations. A billable transport
+retry waits one second before reserving more spend. HTTP 429 and 5xx retries
 wait at least one second and are skipped if `Retry-After` exceeds five
 seconds. `spend.sqlite3` stores the approved cap, UTC reservation timestamps,
 and reconciled charges. An attempt, including a retry, can start only when

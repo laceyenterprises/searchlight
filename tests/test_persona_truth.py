@@ -241,6 +241,58 @@ def test_capture_writes_other_observations_after_http_protocol_errors(
     assert StudyLedger(tmp_path, max_usd=1).total() == Decimal("0.1")
 
 
+def test_capture_keeps_paid_observation_when_its_request_crosses_midnight(
+    tmp_path, monkeypatch
+):
+    study = load_study_set(FIXTURES / "synthetic-study.yaml")
+    creator = replace(
+        study.panel[0], accounts=(X_ACCOUNT, PublicAccount("x", "another_creator"))
+    )
+    study = replace(study, target_orgs=(), panel=(creator,))
+    day = DAY.isoformat()
+
+    class MidnightTransport(ReferenceTransport):
+        def request(self, *args, **kwargs):
+            nonlocal day
+            response = super().request(*args, **kwargs)
+            day = "2026-12-07"
+            return response
+
+    http = MidnightTransport(
+        {
+            X_URL: [
+                HttpResponse(
+                    200,
+                    {
+                        "data": {
+                            "username": "example_voice",
+                            "public_metrics": {"followers_count": 23},
+                        }
+                    },
+                )
+            ],
+        }
+    )
+    monkeypatch.setattr(capture, "_utc_day", lambda: day)
+    result = capture.capture_truth(
+        study,
+        tmp_path,
+        max_usd=1,
+        x_request_max_usd="0.1",
+        transport=http,
+        resolver=CredentialResolver(environ={"SEW_X_API_KEY": "test-x"}),
+        read_page=lambda _: None,
+    )
+    assert [call[1] for call in http.calls] == [X_URL]
+    row = json.loads(result.path.read_text())
+    assert (row["field"], row["as_of"], row["value"]) == (
+        "x.followers",
+        DAY.isoformat(),
+        23,
+    )
+    assert StudyLedger(tmp_path, max_usd=1).total() == Decimal("0.1")
+
+
 @pytest.mark.parametrize("bound", ["0", "abc", "0.0000000001"])
 def test_invalid_x_bound_rejected_before_capture_side_effects(tmp_path, bound):
     study = load_study_set(FIXTURES / "synthetic-study.yaml")
@@ -344,6 +396,26 @@ def test_rate_limit_waits_before_reserving_retry(
     assert client.followers(X_ACCOUNT) is None
     assert delays == expected_sleep
     assert len(http.calls) == ledger.total() == 1 + len(expected_sleep)
+
+
+@pytest.mark.parametrize("error", [ConnectionResetError(), IncompleteRead(b"partial")])
+def test_billable_transport_backoff_precedes_retry_reservation(
+    tmp_path, monkeypatch, error
+):
+    http = ReferenceTransport({X_URL: [error, IncompleteRead(b"partial")]})
+    ledger = StudyLedger(tmp_path, max_usd=3)
+    resolver = CredentialResolver(environ={"SEW_X_API_KEY": "test-reference-key"})
+    delays = []
+
+    def sleep(delay):
+        assert len(http.calls) == ledger.total() == 1
+        delays.append(delay)
+
+    monkeypatch.setattr(first_party.time, "sleep", sleep)
+    client = ReferenceClient(http, resolver, ledger, x_request_max_usd=1)
+    assert client.followers(X_ACCOUNT) is None
+    assert delays == [1]
+    assert len(http.calls) == ledger.total() == 2
 
 
 def test_first_party_credential_and_x_cost_bound_are_required(tmp_path):

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import time
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from http.client import HTTPException
@@ -77,17 +77,21 @@ class ReferenceClient:
         ledger: StudyLedger,
         *,
         x_request_max_usd: USD | None = None,
+        request_allowed: Callable[[], bool] | None = None,
     ):
         self.transport = transport
         self.resolver = resolver
         self.ledger = ledger
         self.x_request_max_usd = x_request_max_usd
+        self.request_allowed = request_allowed
         self.skipped_billable = 0
 
     def _get(
         self, url: str, *, headers: Mapping[str, str], billable: bool = False
     ) -> object:
         for attempt in range(2):
+            if self.request_allowed is not None and not self.request_allowed():
+                break
             if billable:
                 if (
                     self.x_request_max_usd is None
@@ -110,6 +114,8 @@ class ReferenceClient:
                 response_headers = exc.headers if exc.headers is not None else {}
                 exc.close()
             except (OSError, HTTPException):
+                if billable and not attempt:
+                    time.sleep(_RETRY_BACKOFF_SECONDS)
                 continue
             except ValueError:
                 return None
