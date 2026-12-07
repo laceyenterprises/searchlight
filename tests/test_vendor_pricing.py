@@ -254,8 +254,16 @@ def test_allow_lists_match_pinned_stdio_discovery(provider, excluded, unlisted):
         ("perplexity", "perplexity_context", "perplexity_search"),
     ],
 )
-def test_refreshed_stdio_filters_discovery_and_calls(tmp_path, provider, excluded, search):
+@pytest.mark.parametrize(
+    "package_spec",
+    ["{pin}", "--package={pin}", "vendor@npm:{pin}", "{package}@v{version}", "{package}@latest"],
+)
+def test_refreshed_stdio_filters_discovery_and_calls(
+    tmp_path, provider, excluded, search, package_spec
+):
     arm = _manifest()["providers"][provider]
+    pin = arm["args"][1]
+    package, version = pin.rsplit("@", 1)
     allowed = arm["enabled_tools"]
     vendor = tmp_path / "vendor.py"
     vendor.write_text(
@@ -284,7 +292,10 @@ for line in sys.stdin:
         {
             **arm,
             "command": sys.executable,
-            "args": [str(vendor), *arm["args"], json.dumps([allowed, excluded])],
+            "args": [
+                str(vendor), "-y", package_spec.format(pin=pin, package=package, version=version),
+                json.dumps([allowed, excluded]),
+            ],
         },
         provider_id=provider,
         run_id="run-1",
@@ -325,14 +336,18 @@ for line in sys.stdin:
 
 
 @pytest.mark.parametrize("provider", ["brave", "firecrawl", "perplexity"])
-def test_refreshed_stdio_requires_relay_but_baseline_can_fall_back(tmp_path, monkeypatch, provider):
+@pytest.mark.parametrize("prefix", ["", "--package="])
+def test_refreshed_stdio_requires_relay_but_baseline_can_fall_back(
+    tmp_path, monkeypatch, provider, prefix
+):
     from sew import mcp_meter
 
     monkeypatch.setattr(mcp_meter, "_core", lambda: None)
     manifest = _manifest()
+    arm = manifest["providers"][provider]
     with pytest.raises(RuntimeError, match="tool restriction requires the MCP relay"):
         metered_server_config(
-            manifest["providers"][provider],
+            {**arm, "args": ["-y", prefix + arm["args"][1]]},
             provider_id=provider,
             run_id="run-1",
             call_dir=tmp_path,
@@ -343,6 +358,22 @@ def test_refreshed_stdio_requires_relay_but_baseline_can_fall_back(tmp_path, mon
         run_id="run-1",
         call_dir=tmp_path,
     ) is None
+
+
+def test_restricted_package_cannot_launch_under_another_provider(tmp_path, capsys):
+    from sew import mcp_meter
+
+    config = _manifest()["providers"]["brave"]
+    message = "package requires the brave provider ID"
+    with pytest.raises(ValueError, match=message):
+        metered_server_config(config, provider_id="exa", run_id="run-1", call_dir=tmp_path)
+    with pytest.raises(SystemExit) as exited:
+        mcp_meter.main([
+            "--provider", "exa", "--run-id", "run-1", "--call-dir", str(tmp_path),
+            "--", config["command"], *config["args"],
+        ])
+    assert exited.value.code == 2
+    assert message in capsys.readouterr().err
 
 
 def test_pins_are_refreshed_and_baselines_keep_the_previous_pins_and_allow_lists():

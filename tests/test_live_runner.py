@@ -451,6 +451,34 @@ def test_preflight_refuses_a_provider_config_the_arm_contract_rejects(
     assert _spawns(tmp_path) == []
 
 
+def test_preflight_requires_relay_before_running_any_arm(tmp_path, fake_harness, monkeypatch):
+    module_base = _module(tmp_path, providers=["native", "brave"], harnesses={"codex": ["default"]})
+    config = tmp_path / "mcp.yaml"
+    config.write_text(
+        "brave:\n  command: npx\n  args: ['--package=@brave/brave-search-mcp-server@2.2.0']\n",
+        encoding="utf-8",
+    )
+    exposures = load_provider_exposures(config, {})
+    monkeypatch.setattr("sew.mcp_meter._core_cache", [None])
+    message = "brave tool restriction requires the MCP relay"
+    with pytest.raises(RunnerError, match=message):
+        load_provider_exposures(config, {})
+    runner = SuiteRunner(
+        module_base=module_base,
+        state_root=tmp_path / "state",
+        live_executor=_executor(
+            module_base,
+            fake_harness,
+            tmp_path,
+            provider_exposures=exposures,
+        ),
+    )
+    with pytest.raises(RunnerError, match=message):
+        runner.run("tiny", mode="live", run_id="no-relay", operator_budgets=BUDGETS)
+    assert _spawns(tmp_path) == []
+    assert not (tmp_path / "state" / ".sew" / "runs" / "no-relay").exists()
+
+
 @pytest.mark.parametrize("harness_id", ["claude-code", "codex"])
 def test_cell_exceeding_its_token_budget_terminates_as_budget_exhausted(
     tmp_path: Path, fake_harness: Path, harness_id: str

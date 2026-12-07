@@ -47,7 +47,7 @@ from .live_harness import (
 )
 from .pi_driver import PiHarnessDriver
 from . import harnesses
-from .mcp_meter import provider_available
+from .mcp_meter import provider_available, validate_tool_relay
 from .providers import make_provider
 from .schema import (
     SchemaError,
@@ -289,6 +289,12 @@ class LiveCellExecutor:
             )
         if problems:
             raise RunnerError("live run refused before any cell ran: " + "; ".join(problems))
+        for provider in sorted({cell.provider_id for cell in hosted} & PROVIDER_SERVER_NAMES.keys()):
+            exposure = self._exposures[provider]
+            try:
+                validate_tool_relay(exposure.provider_id, exposure.mcp_server_config or {})
+            except (RuntimeError, ValueError) as exc:
+                raise RunnerError(f"live run refused before any cell ran: {exc}") from exc
         from .oss import litellm_cell_env
 
         for harness_id in sorted({c.harness_id for c in hosted if c.model_profile.startswith("litellm/")}):
@@ -528,10 +534,11 @@ def load_provider_exposures(
 
         resolved_config = _resolve_env_refs(server_config, source, f"{path}: {provider_id}")
         try:
+            validate_tool_relay(provider_id, resolved_config)
             require_pricing_parity(
                 {provider_id: configured_pricing_tools(provider_id, resolved_config)}
             )
-        except ValueError as exc:
+        except (RuntimeError, ValueError) as exc:
             raise RunnerError(f"{path}: {exc}") from exc
         exposures[provider_id] = ProviderExposure(
             provider_id=provider_id,

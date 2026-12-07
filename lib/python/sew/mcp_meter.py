@@ -5,11 +5,11 @@ This proxy sits between the harness and the server on the stdio transport:
 
     harness  <-- stdio -->  sew.mcp_meter  <-- stdio -->  vendor MCP server
 
-The relay passes traffic through by default. The refreshed Firecrawl pin uses
-the pricing manifest to scope discovery and calls. The meter pairs forwarded
-``tools/call`` requests with responses and writes one provider-call record per
-call into the run's ``provider-calls/`` directory. It uses the most direct
-spend evidence available:
+The relay passes traffic through by default. Restricted Brave, Firecrawl and
+Perplexity packages use the pricing manifest to scope discovery and calls.
+The meter pairs forwarded ``tools/call`` requests with responses and writes
+one provider-call record per call into the run's ``provider-calls/`` directory.
+It uses the most direct spend evidence available:
 
 1. **measured**: the vendor response itself reports it (Exa ``costDollars``,
    Perplexity ``usage.cost``, Tavily ``usage.credits``, Firecrawl
@@ -18,8 +18,8 @@ spend evidence available:
    list-price tier or a published credit rule, and the price table prices it;
 3. otherwise nothing, and the call stays unpriced, never guessed.
 
-Writing metering evidence is best effort. The Firecrawl tool restriction
-requires the relay and is enforced even when evidence cannot be written.
+Writing metering evidence is best effort. Tool restrictions require the relay
+and are enforced even when evidence cannot be written.
 
 The transparent relay and pricing helpers are vendored locally for standalone
 runs. The selected host receives best-effort metering calls in addition to the
@@ -56,10 +56,11 @@ OBSERVATION_FAILED = "mcp_meter_snapshot_write_failed"
 OBSERVATION_FAILURE_REF = "artifacts/meter-observation-failed.txt"
 RATE_LIMIT_MARKERS = ("429", "rate limit", "rate-limit", "too many requests")
 BRAVE_WEB_EMPTY_RESULT = "No web results found"
-RESTRICTED_PINS = {
-    "brave": "@brave/brave-search-mcp-server@2.2.0",
-    "firecrawl": "firecrawl-mcp@3.42.0",
-    "perplexity": "@perplexity-ai/mcp-server@1.5.0",
+# Only the known baseline releases of these packages may run without filtering.
+TOOL_FILTER_BASELINES = {
+    "@brave/brave-search-mcp-server": ("brave", "2.1.4"),
+    "firecrawl-mcp": ("firecrawl", "3.26.0"),
+    "@perplexity-ai/mcp-server": ("perplexity", "1.3.0"),
 }
 # Names of ordinary tool inputs that are safe to describe in a published record.
 # Pricing selectors are added from the checked-in tariff for the called tool.
@@ -810,8 +811,36 @@ def _vendor_environment(core: SimpleNamespace | None) -> dict[str, str]:
 
 
 def _requires_tool_filter(provider_id: str, command_args: Sequence[Any]) -> bool:
-    pin = RESTRICTED_PINS.get(provider_id)
-    return pin is not None and pin in command_args
+    restricted = False
+    for arg in command_args:
+        if not isinstance(arg, str):
+            continue
+        spec = arg.removeprefix("--package=").removeprefix("-p=")
+        # npm accepts both package specs and aliases such as name@npm:package@version.
+        spec = spec.split("@npm:", 1)[-1].removeprefix("npm:")
+        for package, (owner, baseline) in TOOL_FILTER_BASELINES.items():
+            if spec != package and not spec.startswith(f"{package}@"):
+                continue
+            if provider_id != owner:
+                raise ValueError(f"The {package} package requires the {owner} provider ID")
+            if spec != f"{package}@{baseline}":
+                restricted = True
+    return restricted
+
+
+def validate_tool_relay(provider_id: str, server_config: Mapping[str, Any]) -> None:
+    """Check that a restricted provider config can use the relay without launching it."""
+
+    args = server_config.get("args")
+    if not isinstance(args, (list, tuple)) or not _requires_tool_filter(provider_id, args):
+        return
+    command = server_config.get("command")
+    if not isinstance(command, str) or not command or server_config.get("url"):
+        raise ValueError(f"The restricted {provider_id} pin requires a stdio command")
+    if not isinstance(args, list):
+        raise ValueError(f"The restricted {provider_id} pin requires a stdio args list")
+    if _core() is None:
+        raise RuntimeError(f"The {provider_id} tool restriction requires the MCP relay")
 
 
 class ArmCallMeter(CallMeter):
@@ -931,7 +960,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
     if not command:
         parser.error("the vendor MCP server command follows --")
-    restricted = _requires_tool_filter(args.provider, command[1:])
+    try:
+        restricted = _requires_tool_filter(args.provider, command[1:])
+    except ValueError as exc:
+        parser.error(str(exc))
     if _core() is None:
         if restricted:
             parser.error(f"the {args.provider} tool restriction requires the MCP relay")
@@ -1055,12 +1087,10 @@ def metered_server_config(
     restrictions require the relay.
     """
 
+    validate_tool_relay(provider_id, server_config)
     record = availability_record(provider_id, run_id)
     command = server_config.get("command")
     args = server_config.get("args") or []
-    restricted = isinstance(args, list) and _requires_tool_filter(provider_id, args)
-    if restricted and (not isinstance(command, str) or not command or server_config.get("url")):
-        raise ValueError(f"The restricted {provider_id} pin requires a stdio command")
     if not isinstance(command, str) or not command or server_config.get("url"):
         record["observation_reason"] = (
             "url_transport" if server_config.get("url") else "wrapper_not_engaged"
@@ -1068,8 +1098,6 @@ def metered_server_config(
         write_availability(call_dir, record)
         return None
     core = _core()
-    if restricted and core is None:
-        raise RuntimeError(f"The {provider_id} tool restriction requires the MCP relay")
     if not isinstance(args, list) or core is None:
         record["observation_reason"] = CORE_UNAVAILABLE if core is None else "wrapper_not_engaged"
         write_availability(call_dir, record)
