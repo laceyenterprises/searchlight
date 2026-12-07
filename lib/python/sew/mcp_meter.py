@@ -815,7 +815,13 @@ def _vendor_environment(core: SimpleNamespace | None) -> dict[str, str]:
 
 def _npm_launch_spec(command: str, args: Sequence[Any], executable: str) -> str | None:
     """Recognize direct npm launches with one package and its own executable."""
-    command = basename(command).removesuffix(".cmd")
+    # Keep support for absolute Windows paths in shared configurations.
+    if re.match(r"^(?:[A-Za-z]:[\\/]|\\\\)", command):
+        command = basename(command)
+    else:
+        command = os.path.basename(command)
+    if command.lower().endswith(".cmd"):
+        command = command[:-4]
     if command == "npm" and list(args[:1]) == ["exec"]:
         args = args[1:]
     elif command != "npx":
@@ -875,9 +881,7 @@ def _tool_filter_policy(provider_id: str) -> tuple[str | None, list[str]]:
         if not spec or not re.fullmatch(
             rf"{re.escape(package)}@[0-9]+\.[0-9]+\.[0-9]+", spec
         ):
-            raise ValueError(
-                f"{path}: {baseline_id} needs a recognized npm launch of an exact {package} pin"
-            )
+            spec = None
     providers = manifest.get("providers")
     arm = providers.get(provider_id) if isinstance(providers, Mapping) else None
     tools = arm.get("enabled_tools") if isinstance(arm, Mapping) else None
@@ -895,14 +899,14 @@ def _requires_tool_filter(
 ) -> bool:
     # Recognize names visible in the launch configuration, including direct
     # executables, shell command strings, npm aliases and tarball URLs.
-    launch_parts = [
-        basename(command),
-        *(unquote(arg) for arg in command_args if isinstance(arg, str)),
-    ]
+    launch_parts = [unquote(part) for part in (command, *command_args) if isinstance(part, str)]
     for owner, names in TOOL_FILTER_PACKAGES.items():
-        if provider_id != owner and any(
-            name in part for part in launch_parts for name in names
-        ):
+        if provider_id == owner:
+            continue
+        # Dots, hyphens and word characters can extend a package name.
+        alternatives = "|".join(re.escape(name) for name in names)
+        token = re.compile(rf"(?<![\w.@-])(?:{alternatives})(?:\.(?i:cmd|exe))?(?![\w.-])")
+        if any(token.search(part) for part in launch_parts):
             raise ValueError(f"The {names[0]} package requires the {owner} provider ID")
 
     if provider_id not in TOOL_FILTER_PACKAGES:
