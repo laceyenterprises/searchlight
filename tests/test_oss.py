@@ -300,10 +300,10 @@ def test_harness_floors_match_their_stubs_and_docs():
         ),
     }
     for filename, expected_references in references.items():
-        document = (root / filename).read_text()
+        document = (root / filename).read_text(encoding='utf-8')
         for reference in expected_references:
             assert reference in document, f'{filename} is missing {reference!r}'
-        assert 'mariozechner' not in document
+        assert 'mariozechner' not in document.lower()
 
 
 def test_proxy_host_reads_only_its_named_key(tmp_path):
