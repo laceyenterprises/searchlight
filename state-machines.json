@@ -1080,6 +1080,7 @@
       "status_response: HttpResponse | None = None"
     ],
     "cli.py": [
+      "cell['status'] == 'ungraded'",
       "result.status == 'succeeded'",
       "status = 'resolved' if check.resolved else 'unresolved'",
       "task['expected_outcome'] == 'expected_fail'"
@@ -1360,6 +1361,19 @@
       "response.status_code != 200",
       "response.status_code < 300",
       "response.status_code in _REJECTED"
+    ],
+    "persona/grade.py": [
+      "artifacts[row['arm']][0]['status'] == 'ok'",
+      "cell['status'] in {'graded', 'partial'}",
+      "raw['status'] != 'missing'",
+      "raw['status'] != 'ok'",
+      "raw['status'] == 'ok'",
+      "row['status'] = 'partial' if unavailable else 'graded'",
+      "row['status'] in {'graded', 'partial'}",
+      "status: 'invalid'",
+      "status: 'missing'",
+      "status: 'off_day'",
+      "status: 'ungraded'"
     ]
   },
   "inventoryNotes": [

@@ -149,8 +149,7 @@ def _read_page(url: str) -> bytes:
         return _source_bytes(response)
 
 
-def capture_page_direct(url: str) -> PageSnapshot | None:
-    """Run in the bounded capture worker. Redirects are refused for both reads."""
+def _allowed_page(url: str) -> bytes | None:
     if not eligible_page(url):
         return None
     parts = urlsplit(url)
@@ -164,9 +163,16 @@ def capture_page_direct(url: str) -> PageSnapshot | None:
     if not _robots_allows(robots, parts.path or "/"):
         return None
     try:
-        raw = _read_page(url)
+        return _read_page(url)
     except HTTPError as exc:
         exc.close()
+        return None
+
+
+def capture_page_direct(url: str) -> PageSnapshot | None:
+    """Run in the bounded capture worker. Redirects are refused for both reads."""
+    raw = _allowed_page(url)
+    if raw is None:
         return None
     metrics = _Metrics()
     metrics.read(raw.decode("utf-8", errors="replace"))
@@ -177,14 +183,14 @@ def capture_page_direct(url: str) -> PageSnapshot | None:
     )
 
 
-def capture_page(url: str) -> PageSnapshot | None:
+def _capture(url: str, *args: str):
     if not eligible_page(url):
         return None
     # A whole-worker deadline also bounds DNS and slow reads. Raw page content
     # stays in the worker and only the typed metrics and digest cross stdout.
     try:
         result = subprocess.run(
-            [sys.executable, "-m", "sew.persona.public_page"],
+            [sys.executable, "-m", "sew.persona.public_page", *args],
             input=url.encode(),
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
@@ -193,13 +199,32 @@ def capture_page(url: str) -> PageSnapshot | None:
         )
     except (OSError, subprocess.SubprocessError):
         return None
-    output = json.loads(result.stdout)
+    return json.loads(result.stdout)
+
+
+def capture_page(url: str) -> PageSnapshot | None:
+    output = _capture(url)
     return PageSnapshot(**output) if output else None
+
+
+def capture_page_text(url: str) -> str | None:
+    """Read a cited page for grading without retaining a copy on disk."""
+    return _capture(url, "text")
 
 
 if __name__ == "__main__":
     try:
-        snapshot = capture_page_direct(sys.stdin.read())
+        url = sys.stdin.read()
+        if sys.argv[1:] == ["text"]:
+            raw = _allowed_page(url)
+            output = (
+                readable_text(raw.decode("utf-8", errors="replace"))[:16000]
+                if raw
+                else None
+            )
+        else:
+            snapshot = capture_page_direct(url)
+            output = asdict(snapshot) if snapshot else None
     except (OSError, ValueError, RecursionError):
-        snapshot = None
-    print(json.dumps(asdict(snapshot) if snapshot else None))
+        output = None
+    print(json.dumps(output))
