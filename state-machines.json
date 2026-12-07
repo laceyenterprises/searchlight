@@ -1370,6 +1370,7 @@
       "raw['status'] == 'ok'",
       "row['status'] = 'partial' if unavailable else 'graded'",
       "row['status'] in {'graded', 'partial'}",
+      "status: 'invalid'",
       "status: 'missing'",
       "status: 'off_day'",
       "status: 'ungraded'"

@@ -12,6 +12,7 @@ from ..insight.report import BOOTSTRAP, bootstrap_ci
 from .arms.records import post_link, profile
 from .arms.search import FIELDS
 from .arms.structured import _job_url
+from .first_party import _JOB_HOSTS
 from .run import _identity
 from .truth import FieldAnswer, truth_by_tier
 
@@ -177,12 +178,9 @@ def _title_matches(title, terms):
 
 
 def _provider(url):
+    host = urlsplit(url).netloc.lower()
     return next(
-        (
-            name
-            for name in ("ashby", "greenhouse", "lever")
-            if name in urlsplit(url).netloc.split(".")
-        ),
+        (name for name, hosts in _JOB_HOSTS.items() if host in hosts),
         None,
     )
 

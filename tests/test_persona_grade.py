@@ -83,7 +83,7 @@ class BlueskyTransport(Transport):
                 "uri": "at://did:plc:example/app.bsky.feed.post/123",
                 "author": {"handle": "example-voice.example"},
                 "record": {
-                    "text": "An example workshop on instrumentation",
+                    "text": "An example workshop on instrumentation with ChatGPT and EXA.SEARCH",
                     "createdAt": "2026-12-07T01:00:00Z",
                     "embed": {"$type": "app.bsky.embed.video"},
                 },
@@ -284,7 +284,7 @@ def test_recipe_consensus_without_provenance_is_unavailable(tmp_path, study):
 
 
 def test_discovery_verified_unique_tiers_seed_and_blinding(tmp_path, study):
-    arms = ["exa.search", "brave.search", "native.exampleengine"]
+    arms = ["exa.search", "brave.search", "native.exampleengine", "recipe.default"]
     spec = replace(
         study.personas[0],
         description="AI educators use Exa and BRAVE SEARCH, plus native.exampleengine.",
@@ -300,7 +300,13 @@ def test_discovery_verified_unique_tiers_seed_and_blinding(tmp_path, study):
         directory = tmp_path / suffix
         cells, _ = make_run(directory, study, arms, {"discovery"})
         for arm, urls in zip(
-            arms, [(PROFILE_A, PROFILE_B, PROFILE_C), (PROFILE_A,), (PROFILE_A,)]
+            arms,
+            [
+                (PROFILE_A, PROFILE_B, PROFILE_C),
+                (PROFILE_A,),
+                (PROFILE_A,),
+                (PROFILE_A, PROFILE_B),
+            ],
         ):
             make_cell(
                 directory,
@@ -315,12 +321,19 @@ def test_discovery_verified_unique_tiers_seed_and_blinding(tmp_path, study):
         score = scores(result, "discovery", "exa.search")
         assert score["profile_verification"] == 2 / 3
         assert score["unique_verified_voices"] == 1
+        assert score["unique_relevant_voices"] == 1
+        recipe = scores(result, "discovery", "recipe.default")
+        assert "unique_verified_voices" not in recipe
         assert score["follower_tier_spread"] == 2
         assert score["followers_1m_plus"] == 0
         assert score["relevance"] == 3
         relevance = result["scores"]["discovery"]["exa.search"]["scores"]["relevance"]
         assert relevance["ci95"] == [3, 3]
-        assert relevance["tied_with"] == ["brave.search", "native.exampleengine"]
+        assert relevance["tied_with"] == [
+            "brave.search",
+            "native.exampleengine",
+            "recipe.default",
+        ]
         serialized = json.dumps(seen).casefold()
         assert seen and all(
             name not in serialized
@@ -336,7 +349,7 @@ def test_discovery_verified_unique_tiers_seed_and_blinding(tmp_path, study):
 
 
 def test_communities_grade_only_own_citation_and_size(tmp_path, study):
-    arms = ["exa.search", "parallel.task"]
+    arms = ["exa.search", "parallel.task", "recipe.default"]
     cells, _ = make_run(tmp_path, study, arms, {"communities"})
     make_cell(
         tmp_path,
@@ -350,6 +363,7 @@ def test_communities_grade_only_own_citation_and_size(tmp_path, study):
         ],
     )
     make_cell(tmp_path, cells["communities"], arms[1], [("members", 1200, COMMUNITY_A)])
+    make_cell(tmp_path, cells["communities"], arms[2], [("members", 1400, COMMUNITY_B)])
     pages = {
         COMMUNITY_A: "exampleteams is free and has 1,200 members",
         COMMUNITY_B: "examplesensors has 1,200 members",
@@ -359,6 +373,7 @@ def test_communities_grade_only_own_citation_and_size(tmp_path, study):
     assert score["claim_verification"] == 0.5
     assert score["size_accuracy"] == 0.5
     assert score["unique_verified_communities"] == 1
+    assert "unique_verified_communities" not in scores(result, "communities", arms[2])
     assert all(payload["page"] == pages[payload["citation"]] for payload in seen)
 
 
@@ -378,6 +393,11 @@ def test_content_uses_independent_reference_extractor_and_blind_judge(tmp_path, 
     assert [item["instructions"] for item in seen].count(
         (grade._SOURCE_RULE + grade._EXTRACT)
     ) == 1
+    extraction = next(
+        item for item in seen if item["instructions"].endswith(grade._EXTRACT)
+    )
+    assert "ChatGPT" in extraction["posts"][0]["text"]
+    assert "exa.search" not in extraction["posts"][0]["text"].casefold()
     assert all(
         "posts" not in item
         for item in seen
@@ -390,26 +410,112 @@ def test_content_uses_independent_reference_extractor_and_blind_judge(tmp_path, 
     ] == pytest.approx(1.015 / 2)
 
 
-def test_org_signals_recall_precision_and_floors(tmp_path, study):
+def test_failed_reference_extraction_is_shared_within_pass(tmp_path, study):
+    class InvalidExtractor(PersonaModel):
+        def __call__(self, payload):
+            self.seen.append(payload)
+            return {"theme": "invalid"}
+
+    arms = ["exa.search", "parallel.task"]
+    cells, ledger = make_run(tmp_path, study, arms, {"content"})
+    for arm in arms:
+        make_cell(tmp_path, cells["content"], arm, [("format", "video", PROFILE_A)])
+    extractor = InvalidExtractor([])
+    result, judges = run_grade(
+        tmp_path, study, transport=BlueskyTransport(), extractor=extractor
+    )
+    assert len(extractor.seen) == 1
+    assert not judges
+    assert ledger.total() == Decimal("0.01")
+    for row in result["cells"]:
+        assert row["status"] == "ungraded"
+        assert row["reason"] == "grading_evidence_or_model_unavailable"
+        assert row["grading_cost_usd"] == pytest.approx(0.005)
+
+
+@pytest.mark.parametrize("legacy_null", [False, True])
+def test_unavailable_profile_recovers_on_same_day_resume(tmp_path, study, legacy_null):
+    arm = "exa.search"
+    cells, _ = make_run(tmp_path, study, [arm], {"discovery"})
+    cell = cells["discovery"]
+    make_cell(tmp_path, cell, arm, [("followers", 15000, PROFILE_A)])
+    result, seen = run_grade(tmp_path, study, read_page=lambda _: None)
+    assert result["cells"][0]["reason"] == "cited_profiles_unavailable"
+    assert not seen
+    cache = tmp_path / "grading" / "calls"
+    assert not list(cache.glob("*.json"))
+    if legacy_null:
+        key = grade.digest([arm, "discovery", [cell.id, PROFILE_A]])
+        atomic_write_json(cache / f"{key}.json", {"usd": 0.0, "answer": None})
+    resumed, seen = run_grade(tmp_path, study, read_page=lambda _: "public profile")
+    assert len(seen) == 1
+    assert resumed["cells"][0]["status"] == "graded"
+
+
+def test_missing_reference_feed_recovers_on_same_day_resume(tmp_path, study):
+    class UnavailableFeed(BlueskyTransport):
+        def request(self, method, url, *, headers, json_body, timeout_seconds):
+            return HttpResponse(503, {}, {"Retry-After": "60"})
+
+    arm = "exa.search"
+    cells, _ = make_run(tmp_path, study, [arm], {"content"})
+    make_cell(tmp_path, cells["content"], arm, [("format", "video", PROFILE_A)])
+    result, seen = run_grade(tmp_path, study, transport=UnavailableFeed())
+    assert result["cells"][0]["reason"] == "independent_reference_posts_unavailable"
+    assert not seen
+    resumed, seen = run_grade(tmp_path, study, transport=BlueskyTransport())
+    assert len(seen) == 2
+    assert resumed["cells"][0]["status"] == "graded"
+
+
+def test_malformed_record_only_invalidates_its_arm_cell(tmp_path, study):
+    arms = ["exa.search", "parallel.task"]
+    cells, _ = make_run(tmp_path, study, arms, {"discovery"})
+    cell = cells["discovery"]
+    make_cell(
+        tmp_path,
+        cell,
+        arms[0],
+        [("followers", 15000, PROFILE_A), ("followers", "invalid", PROFILE_B)],
+    )
+    make_cell(tmp_path, cell, arms[1], [("followers", 15000, PROFILE_A)])
+    result, seen = run_grade(tmp_path, study, read_page=lambda _: "public profile")
+    invalid, valid = result["cells"]
+    assert invalid["status"] == "ungraded"
+    assert invalid["reason"] == "run_cell_invalid"
+    assert invalid["run_cost_usd"] == 1
+    assert valid["status"] == "graded"
+    assert valid["scores"]["unique_verified_voices"] == [1, 1]
+    assert len(seen) == 1
+
+
+@pytest.mark.parametrize("provider", ["greenhouse", "ashby"])
+def test_org_signals_recall_precision_and_floors(tmp_path, study, provider):
+    job_a, job_b, job_c = JOB_A, JOB_B, JOB_C
+    if provider == "ashby":
+        job_a, job_b, job_c = (
+            f"https://jobs.ashbyhq.com/example-org/12345678-abcd-1234-abcd-{ident:012d}"
+            for ident in (42, 43, 44)
+        )
     jobs = [
         {
             "id": "42",
-            "url": JOB_A,
+            "url": job_a,
             "title": "Director of Teaching",
             "experience_years_min": 3,
             "salary_ranges": [
                 {"min": 110000, "max": 140000, "interval": "year", "currency": "USD"}
             ],
         },
-        {"id": "43", "url": JOB_B, "title": "Teaching Specialist"},
+        {"id": "43", "url": job_b, "title": "Teaching Specialist"},
     ]
     refs = [
         TruthValue(
             "example-org",
-            "greenhouse.jobs",
+            f"{provider}.jobs",
             jobs,
             DAY.isoformat(),
-            JOB_A,
+            job_a,
             "first_party",
         )
     ]
@@ -419,10 +525,10 @@ def test_org_signals_recall_precision_and_floors(tmp_path, study):
         cell_map["org_signals"],
         "exa.search",
         [
-            ("role_title", "teaching", JOB_A),
-            ("annual_pay_min_usd", 110000, JOB_A),
-            ("experience_years_min", 4, JOB_A),
-            ("opening", True, JOB_C),
+            ("role_title", "teaching", job_a),
+            ("annual_pay_min_usd", 110000, job_a),
+            ("experience_years_min", 4, job_a),
+            ("opening", True, job_c),
         ],
     )
     result, seen = run_grade(tmp_path, study)
