@@ -58,6 +58,14 @@ def test_shipped_price_table_loads_and_every_entry_has_a_receipt(table):
         assert entry["as_of"]
 
 
+def test_price_table_rejects_empty_additional_result_tiers(table):
+    exa = {**table.vendors["exa"], "additional_result_tiers": []}
+    document = {"version": 1, "vendors": {"exa": exa}, "models": {}}
+
+    with pytest.raises(PriceTableError, match=r"vendors\.exa\.additional_result_tiers.*non-empty"):
+        parse_price_table(document)
+
+
 def test_price_entry_without_source_or_timestamp_is_refused():
     base = {
         "version": 1,
