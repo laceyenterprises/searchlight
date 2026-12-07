@@ -901,6 +901,10 @@ def run_live_harness(
                     if config.harness_id == "hermes":
                         # Use the qualified wrapper and its resolved executable.
                         # The probe's disposable home must be inside the sandbox.
+                        if list(argv[-len(harness_argv):]) != harness_argv:
+                            raise LiveHarnessRefused(
+                                "Hermes launch refused: sandbox wrapper did not preserve the harness command"
+                            )
                         probe_command = argv[:len(argv) - len(harness_argv) + 1]
                         if refusal := version_refusal(probe_command, child_env, scratch=scratch_path.resolve()):
                             raise LiveHarnessRefused(f"Hermes launch refused: {refusal}")

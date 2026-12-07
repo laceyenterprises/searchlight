@@ -892,6 +892,29 @@ def test_live_hermes_refuses_unqualified_binary_before_canary(
     assert str(exc.value).startswith(f"Hermes launch refused: {reason}; Hermes Agent 0.16.0 required")
 
 
+def test_live_hermes_refuses_malformed_wrapper_before_probe(gap_config, tmp_path, monkeypatch, fake_hermes):
+    from contextlib import nullcontext
+
+    from sew.harnesses import hermes
+
+    monkeypatch.setattr(
+        gap_workspace, "bench_network_boundary",
+        lambda argv, env, **kw: nullcontext(([*argv, "unexpected-wrapper-argument"], {})),
+    )
+    monkeypatch.setattr(
+        hermes, "version_refusal", lambda *a, **kw: pytest.fail("malformed wrapper must not run"),
+    )
+    environ = {
+        "SEW_HARNESS_LIVE": "1",
+        "SEW_OSS_ENABLED": "1",
+        "SEW_LITELLM_API_KEY": "offline-placeholder",
+        "SEW_HERMES_BIN": str(fake_hermes),
+        "PATH": os.defpath,
+    }
+    with pytest.raises(live_harness.LiveHarnessRefused, match="sandbox wrapper did not preserve"):
+        run_live_harness(gap_config, tmp_path / "runs", environ=environ)
+
+
 @pytest.mark.parametrize("harness", OSS)
 def test_live_code_cell_runs_canary_then_task(
     gap_config, tmp_path, monkeypatch, fake_pi, fake_hermes, fake_portable_prefix, harness

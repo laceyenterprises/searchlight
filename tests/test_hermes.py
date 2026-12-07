@@ -183,6 +183,26 @@ def test_version_probe_timeout_diagnostic(monkeypatch):
     assert hermes.version_refusal(['hermes'], {}).startswith('version check failed (timed out);')
 
 
+@pytest.mark.parametrize(('command', 'error'), [('hermes', TypeError), (b'hermes', TypeError), ([], ValueError)])
+def test_version_probe_requires_argv(command, error):
+    from sew.harnesses import hermes
+
+    with pytest.raises(error):
+        hermes.version_refusal(command, {})
+
+
+def test_version_probe_distinguishes_home_setup_and_launch_errors(tmp_path):
+    from sew.harnesses import hermes
+
+    command = [str(tmp_path / 'missing-executable')]
+    assert hermes.version_refusal(command, {}, scratch=tmp_path / 'missing-scratch').startswith(
+        'version check failed (could not set up or clean up probe home);'
+    )
+    assert hermes.version_refusal(command, {}, scratch=tmp_path).startswith(
+        'version check failed (could not start probe);'
+    )
+
+
 @pytest.mark.parametrize('model, status', [(None, 'unsupported'), ('litellm/glm-5.2', 'not_applicable')])
 def test_native_arm_is_unavailable(tmp_path, monkeypatch, model, status):
     from sew import harnesses
