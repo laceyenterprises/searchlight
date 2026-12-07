@@ -456,6 +456,74 @@ def test_path_loads_transitive_imports_and_data(tmp_path):
     assert ci_scope.select(["fixtures/unknown.json"], tmp_path)["mode"] == "full"
 
 
+def _git(root, *args):
+    return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
+
+
+def _stale_pr_repo(tmp_path, pr_path, merge=True):
+    """Main advances after the PR branches; return (stale_base, head, pr_head)."""
+    _git(tmp_path, "init", "-q", "-b", "main")
+    for key, value in (("user.name", "Test"), ("user.email", "test@example.org")):
+        _git(tmp_path, "config", key, value)
+    for directory in ("lib/python/sew", "tests", "scripts", "docs"):
+        (tmp_path / directory).mkdir(parents=True)
+    files = {
+        "lib/python/sew/alpha.py": "A = 1\n",
+        "lib/python/sew/beta.py": "B = 1\n",
+        "tests/test_alpha.py": "import sew.alpha\n",
+        "tests/test_beta.py": "import sew.beta\n",
+    }
+    for path, text in files.items():
+        (tmp_path / path).write_text(text)
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-qm", "base")
+    stale_base = _git(tmp_path, "rev-parse", "HEAD")
+    _git(tmp_path, "checkout", "-qb", "pr")
+    (tmp_path / pr_path).write_text("A = 2\n" if pr_path.endswith(".py") else "note\n")
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-qm", "pr")
+    pr_head = _git(tmp_path, "rev-parse", "HEAD")
+    _git(tmp_path, "checkout", "-q", "main")
+    (tmp_path / "lib/python/sew/beta.py").write_text("B = 2\n")
+    _git(tmp_path, "commit", "-qam", "main moves on")
+    if merge:
+        _git(tmp_path, "merge", "-q", "--no-ff", "-m", "merge", pr_head)
+        return stale_base, _git(tmp_path, "rev-parse", "HEAD"), pr_head
+    _git(tmp_path, "checkout", "-q", "pr")
+    return stale_base, pr_head, pr_head
+
+
+@pytest.mark.parametrize("merge", [True, False])
+def test_pr_scope_ignores_main_commits_made_after_the_pr_base(tmp_path, merge):
+    base, head, _ = _stale_pr_repo(tmp_path, "docs/note.md", merge)
+    result = ci_scope.scope("pull_request", base, head, tmp_path)
+    assert result["mode"] == "content-only", result
+
+
+@pytest.mark.parametrize("merge", [True, False])
+def test_pr_scope_selects_only_the_prs_own_module_tests(tmp_path, merge):
+    base, head, _ = _stale_pr_repo(tmp_path, "lib/python/sew/alpha.py", merge)
+    result = ci_scope.scope("pull_request", base, head, tmp_path)
+    assert result["mode"] == "selected", result
+    assert list(result["tests"]) == ["tests/test_alpha.py"]
+
+
+def test_pr_scope_checks_the_second_parent_against_the_pr_head(tmp_path):
+    base, head, pr_head = _stale_pr_repo(tmp_path, "docs/note.md")
+    exact = ci_scope.scope("pull_request", base, head, tmp_path, pr_head=pr_head)
+    assert exact["mode"] == "content-only", exact
+    # A merge commit that is not the checkout merge falls back to the merge-base,
+    # which here is the stale base, so main's own change shows up.
+    other = ci_scope.scope("pull_request", base, head, tmp_path, pr_head=base)
+    assert other["mode"] == "selected", other
+
+
+def test_pr_scope_with_unreadable_ref_runs_full(tmp_path):
+    base, head, _ = _stale_pr_repo(tmp_path, "docs/note.md")
+    assert ci_scope.scope("pull_request", base, "missing", tmp_path)["mode"] == "full"
+    assert ci_scope.scope("pull_request", "missing", head, tmp_path)["mode"] == "full"
+
+
 @pytest.mark.parametrize("directory", ["tests", "scripts"])
 @pytest.mark.parametrize("qualified", [False, True])
 def test_helper_import_names_select_the_importer(tmp_path, directory, qualified):

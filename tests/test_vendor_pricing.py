@@ -681,13 +681,24 @@ def _profile_price_needs(directory):
         if path.name == "_shared.json":
             continue
         profile = json.loads(path.read_text())
-        arm, operation = profile["arm"], profile["operation"]
+        arm, operation = profile.get("arm"), profile.get("operation")
+        assert [arm, operation] == path.stem.split(".", 2)[:2], (
+            f"{path}: arm and operation must match the profile filename "
+            f"(got arm={arm!r}, operation={operation!r})"
+        )
         params = profile["params"]
         models = []
-        if (arm, operation) not in VENDOR_MODEL_SELECTORS and "model" in params:
-            models.append(params["model"])
+        if "model" in params:
+            model = params["model"]
+            assert isinstance(model, str), f"{path}: params.model must be a string"
+            if (arm, operation) not in VENDOR_MODEL_SELECTORS:
+                models.append(model)
         cli = params.get("cli", [])
-        models.extend(value for flag, value in zip(cli, cli[1:]) if flag == "--model")
+        assert isinstance(cli, list) and all(isinstance(arg, str) for arg in cli), (
+            f"{path}: params.cli must be a list of strings"
+        )
+        models.extend(value for flag, value in zip(cli, cli[1:]) if flag in ("-m", "--model"))
+        models.extend(arg.removeprefix("--model=") for arg in cli if arg.startswith("--model="))
         # Placeholder values resolve from the run configuration.
         needs.update(("model", model) for model in models if not slots(model))
         if arm == "exa" and "effort" in params:
@@ -733,12 +744,63 @@ def test_every_model_and_tool_a_profile_names_has_a_price_row():
         ("claude-native", "research", {"model": "mistral/example-model"}),
         ("new-provider", "research", {"model": "mistral/example-model"}),
         ("codex-native", "search", {"cli": ["codex", "exec", "--model", "mistral/example-model"]}),
+        ("codex-native", "search", {"cli": ["codex", "exec", "-m", "mistral/example-model"]}),
+        ("claude-native", "search", {"cli": ["claude", "--model=mistral/example-model"]}),
+        ("tavily", "search", {"model": "mistral/example-model"}),
     ],
 )
 def test_profile_price_needs_includes_models_with_unfamiliar_ids(tmp_path, arm, operation, params):
     profile = {"arm": arm, "operation": operation, "params": params}
     (tmp_path / f"{arm}.{operation}.json").write_text(json.dumps(profile))
     assert _profile_price_needs(tmp_path) == {("model", "mistral/example-model")}
+
+
+@pytest.mark.parametrize(
+    "arm,operation,params,expected",
+    [
+        ("tavily", "research", {"model": "pro"}, set()),
+        ("firecrawl", "research", {"model": "spark-2"}, set()),
+        ("brave", "research", {"model": "brave"}, {("brave-answers", "answers:request")}),
+        ("claude-native", "research", {"model": "{{EXTRACTOR_MODEL}}"}, set()),
+        ("codex-native", "search", {"cli": ["codex", "exec", "--model", "{{CODEX_MODEL}}"]}, set()),
+        ("codex-native", "search", {"cli": ["codex", "exec", "-m", "{{CODEX_MODEL}}"]}, set()),
+        ("claude-native", "search", {"cli": ["claude", "--model={{EXTRACTOR_MODEL}}"]}, set()),
+    ],
+)
+def test_profile_price_needs_exempts_vendor_selectors_and_placeholders(
+    tmp_path, arm, operation, params, expected
+):
+    profile = {"arm": arm, "operation": operation, "params": params}
+    (tmp_path / f"{arm}.{operation}.json").write_text(json.dumps(profile))
+    assert _profile_price_needs(tmp_path) == expected
+
+
+@pytest.mark.parametrize("model", [None, ["model"], {"id": "model"}])
+def test_profile_price_needs_rejects_non_string_models(tmp_path, model):
+    path = tmp_path / "claude-native.research.json"
+    profile = {"arm": "claude-native", "operation": "research", "params": {"model": model}}
+    path.write_text(json.dumps(profile))
+    with pytest.raises(AssertionError, match=r"params\.model must be a string") as exc:
+        _profile_price_needs(tmp_path)
+    assert str(path) in str(exc.value)
+
+
+@pytest.mark.parametrize(
+    "identity",
+    [
+        {"operation": "research"},
+        {"arm": "exa"},
+        {"arm": "other", "operation": "research"},
+        {"arm": "exa", "operation": "search"},
+    ],
+    ids=["missing-arm", "missing-operation", "wrong-arm", "wrong-operation"],
+)
+def test_profile_price_needs_rejects_invalid_identity(tmp_path, identity):
+    path = tmp_path / "exa.research.xhigh.json"
+    path.write_text(json.dumps({**identity, "params": {"effort": "xhigh"}}))
+    with pytest.raises(AssertionError, match="must match the profile filename") as exc:
+        _profile_price_needs(tmp_path)
+    assert str(path) in str(exc.value)
 
 
 def test_refreshed_rows_carry_the_refresh_date():
