@@ -634,16 +634,17 @@ because the lanes measure different things:
   `max_chars_per_result` becomes `max_tokens_per_page` at 4 chars/token.
   Spend is published, not returned, so `cost_usd` stays unset.
 - **Agent API** (`POST /v1/agent`) is the `perplexity-agent` arm in the agent
-  lane: a preset plus a `response_format` JSON schema, scored like the other
-  vendor agents. `tools` is not sent -- the preset's own web tools would be
-  replaced. `output_text` is an SDK convenience absent from the wire, so the
+  lane: an `effort` plus a `response_format` JSON schema, scored like the other
+  vendor agents. (`effort` was called `preset` until October 2026; the vendor
+  still accepts `preset` as a deprecated alias.) `tools` is not sent -- the
+  effort's own web tools would be replaced. `output_text` is an SDK convenience absent from the wire, so the
   arm assembles it from `message` content parts. Actual spend comes from
   `usage.cost.total_cost`. In structured mode Perplexity returns no URL
   annotations, so `citation_count` is `None`; retrieved results are recorded
   as `units.search_results_retrieved`, never counted as citations.
-  Tiers take the deepest preset whose median cost (the pricing page's own
-  per-preset figures) fits: `low` -> `medium` (~\$0.008), `mid` -> `high`
-  (~\$0.065). Observed 2026-09-25: the presets ran on `openai/gpt-6-luna`
+  Tiers take the deepest effort whose median cost (the pricing page's own
+  per-effort figures) fits: `low` -> `medium` (~\$0.008), `mid` -> `high`
+  (~\$0.065). Observed 2026-09-25: the efforts ran on `openai/gpt-6-luna`
   although the pricing page lists `gpt-5.6-luna`; the arm records the model
   the response reports.
 

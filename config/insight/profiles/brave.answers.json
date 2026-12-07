@@ -1,0 +1,68 @@
+{
+  "arm": "brave",
+  "operation": "answers",
+  "optional": true,
+  "endpoint": "POST https://api.search.brave.com/res/v1/chat/completions",
+  "headers": {
+    "x-subscription-token": "<BRAVE_ANSWERS_KEY>"
+  },
+  "params": {
+    "model": "brave",
+    "stream": true,
+    "messages": [
+      {
+        "role": "user",
+        "content": "{{RESEARCH_BRIEF}}"
+      }
+    ],
+    "country": "us",
+    "language": "en",
+    "enable_research": false,
+    "enable_citations": true
+  },
+  "freshness_overlay": {
+    "messages[0].content_suffix": "Only use sources published on or after {{AFTER_DATE}}."
+  },
+  "query_transform": "research_brief",
+  "query_transform_notes": "Same single user message as brave.research, so the only difference between the two arms is research mode off and enable_citations on. Exactly one user message (more returns HTTP 422).",
+  "post_steps": [],
+  "async": null,
+  "top_k": null,
+  "pace_seconds": 0.5,
+  "est_cost_usd_per_question": 0.02,
+  "cost_model": "One search x $4/1k + input tokens x $5/M + output tokens x $5/M (Answers plan, read 2026-12-06). The <usage> tag reports the bill.",
+  "unverified_fields": {
+    "est_cost_usd_per_question": {
+      "unverified": true,
+      "note": "The per-search and per-token prices are documented; the token volume of a single-search answer is not. 0.02 is a reservation assumption (one $0.004 search plus a few thousand tokens), not a vendor figure. Read <usage>."
+    },
+    "plan": {
+      "unverified": true,
+      "note": "The reference says the plan option grounding_single is required; whether the account's plan includes it is not knowable offline."
+    }
+  },
+  "docs": [
+    {
+      "url": "https://api-dashboard.search.brave.com/documentation/services/answers",
+      "read_on": "2026-12-06",
+      "supports": "single search is the default; enable_citations requires stream=true; <citation> tag format; one user message; cost formula; 2 rps"
+    },
+    {
+      "url": "https://api-dashboard.search.brave.com/api-reference/summarizer/answers",
+      "read_on": "2026-12-06",
+      "supports": "enable_citations: inline citation tags, not supported in research mode; grounding_single plan option; X-Subscription-Token header"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/brave/brave-search-skills/main/skills/answers/SKILL.md",
+      "read_on": "2026-12-06",
+      "supports": "enable_citations=true requires stream=true; research incompatible with enable_citations"
+    }
+  ],
+  "rationale": {
+    "enable_research": "false (the documented default, 'Single Search'), so one search backs the answer and citations are allowed.",
+    "enable_citations": "true: the only way Brave Answers returns <citation> tags with URLs. Requires stream=true, which the stream parameter already sets.",
+    "stream": "true, passed explicitly as the docs advise.",
+    "variant": "Opt-in new operation, reported beside brave.research and brave.search, never instead of them."
+  },
+  "unverified": true
+}

@@ -1739,8 +1739,8 @@ class PerplexityProvider(HttpProvider):
     ``{title, url, snippet, date, last_updated}`` plus a top-level ``id``.
     ``search_type`` is ``web`` (standard) or ``fast`` (lower latency);
     ``max_results`` tops out at 20 for web search. Page content is sized by
-    ``search_context_size`` or, when a per-page budget is given,
-    ``max_tokens_per_page`` -- the docs say not to send both. Billing is a flat
+    ``max_tokens_per_page`` when a per-page budget is given; the current
+    schema has no ``search_context_size``. Billing is a flat
     $5 (web) / $1 (fast) per 1,000 requests with no token charges, but the
     response reports no spend, so none is recorded here.
 
@@ -1777,6 +1777,7 @@ class PerplexityProvider(HttpProvider):
         mode = options.pop("mode", None)
         max_chars = options.pop("max_chars_per_result", None)
         options.pop("content_view", None)
+        options.pop("search_context_size", None)
         body: dict[str, Any] = {
             "query": request.query,
             # `fast` is the documented low-latency search type; anything else
@@ -1786,7 +1787,7 @@ class PerplexityProvider(HttpProvider):
         }
         if num_results is not None:
             body["max_results"] = max(1, min(20, int(num_results)))
-        if max_chars is not None and "search_context_size" not in options:
+        if max_chars is not None:
             body["max_tokens_per_page"] = max(1, int(max_chars) // self.CHARS_PER_TOKEN)
         body.update(options)
         return body

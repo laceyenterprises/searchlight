@@ -182,7 +182,7 @@ def send_http_request(
     return response, error
 
 
-# Persona search on main still uses the original name.
+# Persona search still uses the original transport helper name.
 _send = send_http_request
 
 

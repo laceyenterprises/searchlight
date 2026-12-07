@@ -67,12 +67,12 @@ TIERS: dict[str, dict[str, Any]] = {
         "exa-agent": {"effort": "low", "list_price_usd": 0.025},
         "parallel-task": {"processor": "core", "list_price_usd": 0.025},
         "firecrawl-agent": {"max_credits": 30, "list_price_usd": 30 * CREDIT_USD},
-        # Perplexity prices by tokens plus tool calls, so no preset has a flat
-        # per-run price. Each tier takes the deepest preset whose MEDIAN cost
-        # (docs.perplexity.ai pricing page's own per-preset usage figures,
+        # Perplexity prices by tokens plus tool calls, so no effort has a flat
+        # per-run price. Each tier takes the deepest effort whose MEDIAN cost
+        # (docs.perplexity.ai pricing page's own per-effort usage figures,
         # 2026-09-25) does not exceed the tier; the list figure is that
         # estimate, and the actual spend is read back from usage.cost.
-        "perplexity-agent": {"preset": "medium", "list_price_usd": 0.008},
+        "perplexity-agent": {"effort": "medium", "list_price_usd": 0.008},
         # Brave Answers: $4/1K requests + $5/1M tokens (brave.com/search/api,
         # 2026-09-25). Tokens are reported, so actual spend is computed exactly;
         # a live single-search run on the catalog cost ~$0.027. Research mode
@@ -90,7 +90,7 @@ TIERS: dict[str, dict[str, Any]] = {
         "exa-agent": {"effort": "medium", "list_price_usd": 0.100},
         "parallel-task": {"processor": "pro", "list_price_usd": 0.100},
         "firecrawl-agent": {"max_credits": 120, "list_price_usd": 120 * CREDIT_USD},
-        "perplexity-agent": {"preset": "high", "list_price_usd": 0.065},
+        "perplexity-agent": {"effort": "high", "list_price_usd": 0.065},
         "brave-answers": {"search_context_size": "high", "list_price_usd": 0.025},
         "tavily-research": {"model": "pro", "list_price_usd": 15 * TAVILY_CREDIT_USD},
     },
@@ -515,20 +515,27 @@ def run_perplexity_agent(
     """Perplexity Agent API: one synchronous web-grounded structured answer.
 
     Request and response per docs.perplexity.ai/api-reference/agent-post,
-    verified live 2026-09-25. ``POST /v1/agent`` takes a ``preset`` (which
+    verified live 2026-09-25. ``POST /v1/agent`` takes an ``effort`` (which
     bundles model, step budget and web tools -- so ``tools`` is deliberately
-    not sent, since passing it would replace the preset's set) and a
+    not sent, since passing it would replace the effort's set) and a
     ``response_format`` JSON schema. The wire response has no ``output_text``;
     that is an SDK convenience, so the text is assembled from the
     ``output_text`` parts of ``message`` items exactly as the SDK does. Spend
     is reported in ``usage.cost.total_cost`` (USD).
+
+    The field was called ``preset`` when that call was made. The vendor
+    renamed it ``effort`` in October 2026, still accepts ``preset`` as a
+    deprecated alias, and calls the change "a naming change only"
+    (docs.perplexity.ai/changelog, read 2026-12-06), so the request means the
+    same thing; no call has been made with the new name.
     """
     key = _credential("perplexity-agent")
+    effort = cfg["effort"] if "effort" in cfg else cfg["preset"]
     status, body = _post(
         "https://api.perplexity.ai/v1/agent",
         {"Authorization": f"Bearer {key}"},
         {
-            "preset": cfg["preset"],
+            "effort": effort,
             "input": task["prompt"],
             "response_format": {
                 "type": "json_schema",

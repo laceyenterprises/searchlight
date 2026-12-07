@@ -572,8 +572,13 @@ def test_discovery_coverage_requires_observed_matching_identity(tmp_path, change
 
 # SLUP-01: price-table refresh.
 
-# These research APIs use params.model to select a vendor product or tier.
-VENDOR_MODEL_SELECTORS = {("brave", "research"), ("firecrawl", "research"), ("tavily", "research")}
+# These APIs use params.model to select a vendor product or tier.
+VENDOR_MODEL_SELECTORS = {
+    ("brave", "answers"),
+    ("brave", "research"),
+    ("firecrawl", "research"),
+    ("tavily", "research"),
+}
 
 
 def _profile_price_needs(directory):
@@ -593,7 +598,10 @@ def _profile_price_needs(directory):
         if "model" in params:
             model = params["model"]
             assert isinstance(model, str), f"{path}: params.model must be a string"
-            if (arm, operation) not in VENDOR_MODEL_SELECTORS:
+            parallel_responses = (arm, operation, model) == (
+                "parallel", "research", "parallel"
+            )
+            if (arm, operation) not in VENDOR_MODEL_SELECTORS and not parallel_responses:
                 models.append(model)
         cli = params.get("cli", [])
         assert isinstance(cli, list) and all(isinstance(arg, str) for arg in cli), (
@@ -613,7 +621,7 @@ def _profile_price_needs(directory):
             needs.add(("parallel-web", f"search:{params['mode']}"))
         if arm == "perplexity" and "search_type" in params:
             needs.add(("perplexity", f"search:{params['search_type']}"))
-        if arm == "brave" and path.stem.endswith(".research"):
+        if arm == "brave" and operation in {"answers", "research"}:
             needs.add(("brave-answers", "answers:request"))
         for tool in params.get("tools", []):
             if arm == "xai-grok":
@@ -663,6 +671,8 @@ def test_profile_price_needs_includes_models_with_unfamiliar_ids(tmp_path, arm, 
         ("tavily", "research", {"model": "pro"}, set()),
         ("firecrawl", "research", {"model": "spark-2"}, set()),
         ("brave", "research", {"model": "brave"}, {("brave-answers", "answers:request")}),
+        ("brave", "answers", {"model": "brave"}, {("brave-answers", "answers:request")}),
+        ("parallel", "research", {"model": "parallel"}, set()),
         ("claude-native", "research", {"model": "{{EXTRACTOR_MODEL}}"}, set()),
         ("codex-native", "search", {"cli": ["codex", "exec", "--model", "{{CODEX_MODEL}}"]}, set()),
         ("codex-native", "search", {"cli": ["codex", "exec", "-m", "{{CODEX_MODEL}}"]}, set()),
