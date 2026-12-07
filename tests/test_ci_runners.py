@@ -342,7 +342,7 @@ def test_scope_diff_keeps_deletions_and_renames(tmp_path, monkeypatch):
         ci_scope.scope("pull_request", "missing-ref", "HEAD", tmp_path)["mode"]
         == "full"
     )
-    assert ci_scope.full_suite("pull_request", "HEAD", "HEAD")
+    assert ci_scope.scope("pull_request", base, base, tmp_path)["mode"] == "full"
     assert ci_scope.full_suite("schedule", "", "")
     assert ci_scope.full_suite("workflow_dispatch", "", "")
     assert not ci_scope.full_suite("push", "", "")
