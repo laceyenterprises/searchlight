@@ -508,6 +508,11 @@ def test_pr_scope_selects_only_the_prs_own_module_tests(tmp_path, merge):
     assert list(result["tests"]) == ["tests/test_alpha.py"]
 
 
+def test_pr_scope_same_merge_commit_preserves_empty_diff(tmp_path):
+    _, merge_head, pr_head = _stale_pr_repo(tmp_path, "lib/python/sew/alpha.py")
+    assert ci_scope.scope("pull_request", merge_head, merge_head, tmp_path, pr_head)["mode"] == "full"
+
+
 def test_pr_scope_checks_the_second_parent_against_the_pr_head(tmp_path):
     base, head, pr_head = _stale_pr_repo(tmp_path, "docs/note.md")
     exact = ci_scope.scope("pull_request", base, head, tmp_path, pr_head=pr_head)
