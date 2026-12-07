@@ -830,20 +830,42 @@ def gap_config(tmp_path):
 @pytest.fixture
 def fake_hermes(tmp_path):
     binary = tmp_path / "hermes"
-    binary.write_text('#!/bin/sh\n[ "$1" = --version ] || exit 1\necho "Hermes Agent v0.16.0"\n')
+    binary.write_text(
+        '#!/bin/sh\n[ "$1" = --version ] && [ "$TEST_PORTABLE_PREFIX" = 1 ] || exit 99\n'
+        'echo "Hermes Agent v0.16.0"\n'
+    )
     binary.chmod(0o755)
     return binary
 
 
+@pytest.fixture
+def fake_portable_prefix(tmp_path):
+    wrapper = tmp_path / "portable-prefix"
+    wrapper.write_text(
+        '#!/bin/sh\n'
+        'scratch="$1"\n'
+        'shift\n'
+        'case "$HOME" in "$scratch"/sew-hermes-version-*) ;; *) exit 98 ;; esac\n'
+        '[ "$HOME" = "$PWD" ] && [ "$HOME" = "$HERMES_HOME" ] || exit 98\n'
+        '[ -z "${SEW_LITELLM_API_KEY+x}" ] || exit 98\n'
+        'export TEST_PORTABLE_PREFIX=1\n'
+        'exec "$@"\n'
+    )
+    wrapper.chmod(0o755)
+    return str(wrapper)
+
+
 @pytest.mark.parametrize(("version_output", "exit_code", "refusal"), [
-    pytest.param("Hermes Agent v0.23.6", 0, "Hermes Agent 0.16.0 required", id="wrong-version"),
-    pytest.param("unknown", 0, "Hermes Agent 0.16.0 required", id="unknown-version"),
-    pytest.param("Hermes Agent v0.16.0", 1, "Hermes Agent 0.16.0 required", id="failed-version-check"),
+    pytest.param("Hermes Agent v0.23.6", 0, "unsupported version 0.23.6; Hermes Agent 0.16.0 required", id="wrong-version"),
+    pytest.param("unknown", 0, "version unverified; Hermes Agent 0.16.0 required", id="unknown-version"),
+    pytest.param("Hermes Agent v0.16.0", 1, "version check failed (exit code 1); Hermes Agent 0.16.0 required", id="failed-version-check"),
     pytest.param(None, None, "Hermes executable unavailable", id="missing-executable"),
 ])
 def test_live_hermes_refuses_unqualified_binary_before_canary(
-    gap_config, tmp_path, monkeypatch, version_output, exit_code, refusal
+    gap_config, tmp_path, monkeypatch, fake_portable_prefix, version_output, exit_code, refusal
 ):
+    from contextlib import nullcontext
+
     binary = tmp_path / "configured-hermes"
     path_bin = tmp_path / "path-bin"
     path_bin.mkdir()
@@ -854,12 +876,14 @@ def test_live_hermes_refuses_unqualified_binary_before_canary(
         fallback.chmod(0o755)
     else:
         binary.write_text(
-            f'#!/bin/sh\n[ "$1" = --version ] || exit 2\necho "{version_output}"\nexit {exit_code}\n'
+            f'#!/bin/sh\n[ "$1" = --version ] && [ "$TEST_PORTABLE_PREFIX" = 1 ] || exit 99\necho "{version_output}"\nexit {exit_code}\n'
         )
         binary.chmod(0o755)
     monkeypatch.setattr(
         gap_workspace, "bench_network_boundary",
-        lambda *a, **kw: pytest.fail("refuse the binary before sandbox setup"),
+        lambda argv, env, *, cwd, **kw: nullcontext(
+            ([fake_portable_prefix, str(cwd.resolve().parent), *argv], {})
+        ),
     )
     monkeypatch.setattr(
         live_harness, "spawn_and_capture",
@@ -872,13 +896,37 @@ def test_live_hermes_refuses_unqualified_binary_before_canary(
         "SEW_HERMES_BIN": str(binary),
         "PATH": str(path_bin),
     }
-    with pytest.raises(live_harness.LiveHarnessRefused, match=refusal):
-        run_live_harness(replace(gap_config, harness_id="hermes"), tmp_path / "runs", environ=environ)
+    with pytest.raises(live_harness.LiveHarnessRefused) as exc:
+        run_live_harness(gap_config, tmp_path / "runs", environ=environ)
+    assert refusal in str(exc.value)
+
+
+def test_live_hermes_refuses_malformed_wrapper_before_probe(gap_config, tmp_path, monkeypatch, fake_hermes):
+    from contextlib import nullcontext
+
+    from sew.harnesses import hermes
+
+    monkeypatch.setattr(
+        gap_workspace, "bench_network_boundary",
+        lambda argv, env, **kw: nullcontext(([*argv, "unexpected-wrapper-argument"], {})),
+    )
+    monkeypatch.setattr(
+        hermes, "version_refusal", lambda *a, **kw: pytest.fail("malformed wrapper must not run"),
+    )
+    environ = {
+        "SEW_HARNESS_LIVE": "1",
+        "SEW_OSS_ENABLED": "1",
+        "SEW_LITELLM_API_KEY": "offline-placeholder",
+        "SEW_HERMES_BIN": str(fake_hermes),
+        "PATH": os.defpath,
+    }
+    with pytest.raises(live_harness.LiveHarnessRefused, match="sandbox wrapper did not preserve"):
+        run_live_harness(gap_config, tmp_path / "runs", environ=environ)
 
 
 @pytest.mark.parametrize("harness", OSS)
 def test_live_code_cell_runs_canary_then_task(
-    gap_config, tmp_path, monkeypatch, fake_pi, fake_hermes, harness
+    gap_config, tmp_path, monkeypatch, fake_pi, fake_hermes, fake_portable_prefix, harness
 ):
     """The canary precedes the task, carries its own prompt, and leaves no trace."""
     from contextlib import nullcontext
@@ -888,7 +936,8 @@ def test_live_code_cell_runs_canary_then_task(
     def fake_boundary(argv, env, **kwargs):
         boundary.append((kwargs["harness_id"], kwargs["harness_auth"]))
         return nullcontext(
-            (["portable-prefix", *argv], {"attribution": "harness-runner-permission:bench-seatbelt"})
+            ([fake_portable_prefix, str(kwargs["cwd"].resolve().parent), *argv],
+             {"attribution": "harness-runner-permission:bench-seatbelt"})
         )
 
     monkeypatch.setattr(gap_workspace, "bench_network_boundary", fake_boundary)
@@ -896,9 +945,9 @@ def test_live_code_cell_runs_canary_then_task(
 
     def spawn(argv, *, prompt, cwd, env, **kwargs):
         spawned.append((argv, prompt))
-        assert argv[0] == "portable-prefix"
+        assert argv[:2] == [fake_portable_prefix, str(cwd.resolve().parent)]
         if harness == "hermes":
-            assert argv[1] == str(fake_hermes)
+            assert argv[2] == str(fake_hermes)
         assert env["PIP_NO_INDEX"] == "1" and env["SEW_LITELLM_API_KEY"] == "offline-placeholder"
         if len(spawned) == 1:
             command = prompt.split("\n", 1)[1]
@@ -939,13 +988,15 @@ def test_live_code_cell_runs_canary_then_task(
 
 @pytest.mark.parametrize("harness", OSS)
 def test_live_code_cell_refuses_task_after_failed_canary(
-    gap_config, tmp_path, monkeypatch, fake_pi, fake_hermes, harness
+    gap_config, tmp_path, monkeypatch, fake_pi, fake_hermes, fake_portable_prefix, harness
 ):
     from contextlib import nullcontext
 
     monkeypatch.setattr(
         gap_workspace, "bench_network_boundary",
-        lambda argv, env, **kw: nullcontext((list(argv), {"attribution": "fixture"})),
+        lambda argv, env, *, cwd, **kw: nullcontext(
+            ([fake_portable_prefix, str(cwd.resolve().parent), *argv], {"attribution": "fixture"})
+        ),
     )
     prompts = []
 
