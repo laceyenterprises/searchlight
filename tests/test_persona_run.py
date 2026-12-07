@@ -12,9 +12,10 @@ from sew import cli
 from sew.catalog import module_root
 from sew.persona import billing, run as bench
 from sew.persona.arms import evidence
+from sew.persona.arms.structured import ArmError, ArmResult
 from sew.persona.catalog import load_study_set
 from sew.persona.importer import import_arm
-from sew.persona.policy import PersonaError
+from sew.persona.policy import PersonaError, PublicAccount
 from sew.persona.spend import StudyLedger
 from sew.providers import CredentialResolver, HttpResponse
 
@@ -64,7 +65,15 @@ class BenchTransport(Transport):
                 },
             )
         if url.endswith("/contents"):
-            return HttpResponse(200, {"costDollars": {"total": 0.001}, "results": []})
+            return HttpResponse(
+                200,
+                {
+                    "costDollars": {"total": 0.001},
+                    "results": [
+                        {"url": PROFILE, "text": "Example Voice has 12345 followers."}
+                    ],
+                },
+            )
         pytest.fail(f"unexpected offline request to {url}")
 
 
@@ -78,6 +87,12 @@ class BenchModel(FakeModel):
         if payload["instructions"] == evidence.EXTRACT:
             return {
                 "claims": [
+                    {
+                        "field": "creator_name",
+                        "value": "Example Voice",
+                        "source": 1,
+                        "as_of": str(DAY),
+                    },
                     {
                         "field": "followers",
                         "value": 12345,
@@ -227,6 +242,13 @@ def test_run_preserves_professional_evidence_and_charge_without_contact_or_key(
     assert cell["request"]["steps"] == plan.pin["recipe"]["tasks"]["discovery"]
     assert cell["records"][-1]["value"] == 12345
     assert cell["records"][-1]["source_arms"] == ["exa.people"]
+    search_cell = bench.read_json(
+        directory / "cells/discovery-example-persona/exa.search.json"
+    )
+    assert any(
+        row["field"] == "creator_name" and row["value"] == "Example Voice"
+        for row in search_cell["records"]
+    )
     assert cell["cost"]["usd"] == 0.008
     manifests = json.loads((directory / "manifest.json").read_text())
     assert manifests == plan.pin
@@ -326,6 +348,220 @@ def test_import_validates_entire_jsonl_then_projects_it(inputs, tmp_path):
         "native.fixture": ["discovery-example-persona"]
     }
     assert CONTACT not in artifact.read_text() and EXA_KEY not in artifact.read_text()
+
+
+def test_import_projects_labels_accounts_and_multi_persona_evidence(inputs, tmp_path):
+    study, directory, seed, resolver = inputs
+    persona = study.personas[0]
+    creator = replace(
+        study.panel[0], accounts=(PublicAccount("twitter", "@example_voice"),)
+    )
+    study = replace(
+        study,
+        personas=(
+            persona,
+            replace(
+                persona,
+                id="security-persona",
+                themes=("security",),
+                skills=("auditing",),
+            ),
+            replace(persona, id="other-persona", skills=("tuning",), target_orgs=()),
+        ),
+        panel=(creator,),
+    )
+    plan = plan_for((study, directory, seed, resolver))
+    credentials = bench.credentials_for(resolver, plan.profiles)
+    cells = {cell.task: cell for cell in plan.cells if cell.creator or cell.org}
+    content_query = bench._task_request(plan, cells["content"], credentials).query
+    assert "instrumentation, security" in content_query
+    org_query = bench._task_request(plan, cells["org_signals"], credentials).query
+    assert "teaching, auditing" in org_query and "tuning" not in org_query
+
+    job = "https://boards.greenhouse.io/example-org/jobs/123"
+    community = "https://www.reddit.com/r/python"
+    rows = [
+        ("discovery", persona.id, "creator_name", "Example Voice", PROFILE),
+        ("communities", persona.id, "conversation", "API limits", community),
+        (
+            "metrics",
+            creator.id,
+            "followers",
+            12345,
+            "https://twitter.com/example_voice",
+        ),
+        ("content", creator.id, "theme", "security", f"{PROFILE}/status/1"),
+        ("content", creator.id, "format", "text", "https://x.com/i/status/2"),
+        ("org_signals", "example-org", "role_title", "auditing", job),
+        ("org_signals", "example-org", "recurring_ask", "auditing", job),
+    ]
+    rejected = [
+        ("discovery", persona.id, "creator_name", CONTACT, PROFILE),
+        ("discovery", persona.id, "creator_name", "Example Withdrawn Voice", PROFILE),
+        ("communities", persona.id, "conversation", EXA_KEY, community),
+        ("communities", persona.id, "conversation", "Home address", community),
+        ("communities", persona.id, "conversation", "www.example.test", community),
+        ("content", creator.id, "theme", "security", "https://x.com/other/status/1"),
+        (
+            "content",
+            creator.id,
+            "format",
+            "text",
+            "https://www.linkedin.com/feed/update/urn:li:activity:3",
+        ),
+        ("org_signals", "example-org", "role_title", "tuning", job),
+    ]
+    directory.mkdir()
+    (directory / "manifest.json").write_text(json.dumps(plan.pin))
+    path = tmp_path / "input.jsonl"
+    path.write_text(
+        "\n".join(
+            json.dumps(
+                {
+                    "task": task,
+                    "persona_or_subject": subject,
+                    "field": field,
+                    "value": value,
+                    "source_url": url,
+                    "as_of": str(DAY),
+                    "via": "fixture",
+                }
+            )
+            for task, subject, field, value, url in rows + rejected
+        )
+    )
+    result = import_arm(
+        study, directory, arm_name="fixture", records_path=path, resolver=resolver
+    )
+    assert result["records"] == len(rows)
+    actual = {
+        (row["task"], row["persona_or_subject"], row["field"], row["value"])
+        for artifact in directory.glob("cells/*/native.fixture.json")
+        for row in json.loads(artifact.read_text())["records"]
+    }
+    assert actual == {row[:4] for row in rows}
+
+
+def test_firecrawl_distinguishes_missing_contracts_from_unsupported_accounts(inputs):
+    plan = plan_for(inputs)
+    cell = next(cell for cell in plan.cells if cell.task == "content")
+    arm = bench.FIRECRAWL_STRUCTURED
+    meter = billing.Meter(
+        StudyLedger(plan.directory, max_usd=plan.cap), arm, plan.arm_cap, DAY
+    )
+
+    def execute(cell):
+        return bench._execute_step(
+            plan,
+            cell,
+            arm,
+            meter,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            writer_blocked=False,
+        )
+
+    assert execute(cell) == ("not_applicable", [], [])
+    creator = replace(
+        cell.creator, accounts=(PublicAccount("twitter", "example_voice"),)
+    )
+    assert execute(replace(cell, creator=creator)) == ("blocked", [], [])
+
+
+@pytest.mark.parametrize(
+    ("error", "status"),
+    [(ArmError, "failed"), (billing.CallBlocked, "blocked")],
+)
+def test_structured_step_keeps_earlier_account_records(
+    inputs, monkeypatch, error, status
+):
+    _, directory, _, resolver = inputs
+    plan = plan_for(inputs)
+    credentials = bench.credentials_for(resolver, plan.profiles)
+    cell = next(cell for cell in plan.cells if cell.task == "metrics")
+    query = bench._task_request(plan, cell, credentials)
+    arm = bench.EXA_PEOPLE
+    meter = billing.Meter(
+        StudyLedger(directory, max_usd=plan.cap), arm, plan.arm_cap, DAY
+    )
+    first, _ = cell.creator.accounts
+    record = evidence.PersonaRecord(
+        "metrics",
+        cell.subject,
+        "followers",
+        12345,
+        str(DAY),
+        bench.account_url(*bench._identity(first)),
+        arm,
+    )
+
+    def execute_account(_runner, _arm, target):
+        if target.account != first:
+            raise error("fixture exception")
+        return ArmResult(records=[record])
+
+    monkeypatch.setattr(bench.StructuredArms, "execute", execute_account)
+
+    def execute(step):
+        return bench._execute_step(
+            plan,
+            cell,
+            step,
+            meter,
+            None,
+            None,
+            credentials,
+            query,
+            None,
+            None,
+            writer_blocked=False,
+        )
+
+    result = bench._cell_result(plan, cell, arm, execute, meter, credentials)
+    assert result["status"] == "ok"
+    assert result["steps"] == [{"arm": arm, "status": status}]
+    assert [row["value"] for row in result["records"]] == [12345]
+
+
+def test_writer_cap_block_reaches_parallel_cell_status(inputs):
+    _, directory, _, resolver = inputs
+    plan = plan_for(inputs, arm_max_usd="0.000001")
+    arm = "parallel.search"
+    plan.pin["arms"] = [arm]
+    credentials = bench.credentials_for(resolver, plan.profiles)
+    credentials.credentials[plan.profiles[arm].credential] = ("fixture", "test")
+    cell = next(cell for cell in plan.cells if cell.task == "discovery")
+    ledger = StudyLedger(directory, max_usd=plan.cap)
+    transport = BenchTransport()
+
+    counts = bench._run_task(
+        plan, cell, ledger, credentials, transport, BenchModel([]), None
+    )
+    assert counts["blocked"] == 1
+    assert not transport.calls
+    assert bench.read_json(bench.cell_path(directory, cell, arm))["status"] == "blocked"
+
+
+def test_structured_overrun_warns_before_meter_refuses_settlement(inputs, caplog):
+    _, directory, _, resolver = inputs
+    arm = bench.EXA_PEOPLE
+    ledger = StudyLedger(directory, max_usd="20")
+    meter = billing.Meter(ledger, arm, Decimal("20"), DAY)
+    runner = bench.StructuredArms(
+        transport=BenchTransport(), resolver=resolver, ledger=meter
+    )
+    with pytest.raises(
+        PersonaError, match="reconciled charge exceeded its reservation"
+    ):
+        runner._paid_request(
+            arm, 0.005, "https://api.exa.ai/search", {"x-api-key": EXA_KEY}, {}
+        )
+    assert f"{arm} provider charged above its reservation" in caplog.text
+    assert ledger.total() == Decimal("0.008")
 
 
 def test_arm_cap_counts_pending_reservations_across_processes(inputs):

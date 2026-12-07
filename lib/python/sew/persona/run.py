@@ -33,6 +33,7 @@ from .arms.structured import (
     PARALLEL_TASK,
     AlexandriaTool,
     ArmCell,
+    ArmError,
     StructuredArms,
     _EXA_MAX_USD,
     _PARALLEL_USD,
@@ -72,6 +73,10 @@ _CREDENTIALS = {
 _EXTRACTION_ESTIMATE = Decimal("0.015")
 _WRITER_ESTIMATE = Decimal("0.004")
 _GRADE_ESTIMATE = Decimal("0.01")
+
+
+class _WriterInterrupted(Exception):
+    """Carry run controls past query reply validation, which retries ValueError."""
 
 
 def study_dir(study, override=None):
@@ -119,13 +124,22 @@ def load_tools(path):
 class Cell:
     task: str
     subject: str
-    persona: PersonaSpec
+    personas: tuple[PersonaSpec, ...]
     creator: Creator | None = None
     org: TargetOrg | None = None
 
     @property
     def accounts(self):
-        return self.creator.handles if self.creator else ()
+        if self.creator is None:
+            return frozenset()
+        return frozenset(_identity(account) for account in self.creator.accounts)
+
+    def persona_values(self, field):
+        return tuple(
+            dict.fromkeys(
+                value for persona in self.personas for value in getattr(persona, field)
+            )
+        )
 
     @property
     def id(self):
@@ -136,17 +150,16 @@ def study_cells(study):
     for task in study.task_families:
         if task in {"discovery", "communities"}:
             for persona in study.personas:
-                yield Cell(task, persona.id, persona)
+                yield Cell(task, persona.id, (persona,))
         elif task in {"metrics", "content"}:
             for creator in study.panel:
-                yield Cell(task, creator.id, study.personas[0], creator=creator)
+                yield Cell(task, creator.id, study.personas, creator=creator)
         else:
             for org in study.target_orgs:
-                persona = next(
-                    (spec for spec in study.personas if org.id in spec.target_orgs),
-                    study.personas[0],
+                personas = tuple(
+                    spec for spec in study.personas if org.id in spec.target_orgs
                 )
-                yield Cell(task, org.id, persona, org=org)
+                yield Cell(task, org.id, personas or study.personas, org=org)
 
 
 @dataclass(frozen=True)
@@ -171,14 +184,14 @@ class RunPlan:
         return self.view["approval"]
 
 
-def _accounts(cell, arm, tools):
+def _accounts(cell, arm):
     if not cell.creator:
         return (None,)
     return tuple(
         account
         for account in cell.creator.accounts
         if account_url(*_identity(account))
-        and (arm != FIRECRAWL_STRUCTURED or (_identity(account)[0], "posts") in tools)
+        and (arm != FIRECRAWL_STRUCTURED or _identity(account)[0] in {"linkedin", "x"})
     )
 
 
@@ -190,7 +203,7 @@ def _identity(account):
 def _step_cost(cell, arm, search, tools):
     if arm in search:
         return Decimal(str(search[arm].est_cost_usd)) + _EXTRACTION_ESTIMATE
-    accounts = _accounts(cell, arm, tools)
+    accounts = _accounts(cell, arm)
     if arm == EXA_PEOPLE:
         return Decimal(str(_EXA_MAX_USD)) * len(accounts)
     if arm == PARALLEL_TASK:
@@ -439,20 +452,20 @@ def _status(status):
 
 def _task_request(plan, cell, credentials):
     optouts = plan.study.optouts
-    persona = cell.persona
+    persona = cell.personas[0]
     fields = ("skills", "themes", "audiences", "platforms", "exclusions")
     context = {
         name: tuple(
             text
-            for text in getattr(persona, name)
+            for text in cell.persona_values(name)
             if not unsafe_text(text, credentials, optouts)
         )
         for name in fields
     }
-    context["description"] = (
-        ""
-        if unsafe_text(persona.description, credentials, optouts)
-        else persona.description
+    context["description"] = " ".join(
+        text
+        for text in dict.fromkeys(spec.description for spec in cell.personas)
+        if not unsafe_text(text, credentials, optouts)
     )
     for value in [
         cell.subject,
@@ -476,7 +489,18 @@ def _task_request(plan, cell, credentials):
 
 
 def _execute_step(
-    plan, cell, step, meter, transport, model, credentials, query, written, sleep
+    plan,
+    cell,
+    step,
+    meter,
+    transport,
+    model,
+    credentials,
+    query,
+    written,
+    sleep,
+    *,
+    writer_blocked,
 ):
     optouts = plan.study.optouts
     if step in plan.profiles:
@@ -484,6 +508,8 @@ def _execute_step(
         if not search_bounds(prof):
             raise CallBlocked("search arm has no verified cost bound")
         if prof.needs_writer and written is None:
+            if writer_blocked:
+                raise CallBlocked("query writer blocked")
             return "unavailable", [], []
         search = run_search_arm(
             prof,
@@ -501,13 +527,9 @@ def _execute_step(
         return _status(search.status), search.evidence.records, traps
     if cell.task not in _STRUCTURED[step]:
         return "not_applicable", [], []
-    accounts = _accounts(cell, step, plan.tools)
+    accounts = _accounts(cell, step)
     if not accounts:
-        return (
-            ("unavailable" if step == FIRECRAWL_STRUCTURED else "not_applicable"),
-            [],
-            [],
-        )
+        return "not_applicable", [], []
     runner = StructuredArms(
         transport=transport,
         resolver=credentials,
@@ -517,22 +539,37 @@ def _execute_step(
         request_allowed=meter.check_day,
     )
     records, traps = [], []
+    status = "ok"
     for account in accounts:
-        result = runner.execute(
-            step,
-            ArmCell(
-                cell.task,
-                cell.subject,
-                plan.day,
-                query.query,
-                account,
-                cell.org,
-                optouts,
-            ),
-        )
+        if step == FIRECRAWL_STRUCTURED and any(
+            (_identity(account)[0], kind) not in plan.tools
+            for kind in _groups(cell.task)
+        ):
+            status = "blocked"
+            continue
+        try:
+            result = runner.execute(
+                step,
+                ArmCell(
+                    cell.task,
+                    cell.subject,
+                    plan.day,
+                    query.query,
+                    account,
+                    cell.org,
+                    optouts,
+                ),
+            )
+        except CallBlocked:
+            status = "blocked"
+            continue
+        except ArmError:
+            if status != "blocked":
+                status = "failed"
+            continue
         records.extend(result.records)
         traps.extend(asdict(trap) for trap in result.traps)
-    return "ok", records, traps
+    return status, records, traps
 
 
 def _cell_result(plan, cell, arm, execute, meter, credentials):
@@ -598,6 +635,7 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
         return counts
     query = _task_request(plan, cell, credentials)
     written = None
+    writer_blocked = False
     writer_steps = set(remaining)
     if RECIPE_ARM in writer_steps:
         writer_steps.update(plan.recipe.tasks[cell.task])
@@ -614,19 +652,24 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
     )
     if writer_profiles:
         writer_meter = Meter(ledger, writer_arm, plan.arm_cap, plan.day)
+
+        def write(payload):
+            try:
+                return model.ask(payload, writer_meter)
+            except (CallBlocked, ObservationEnded) as exc:
+                raise _WriterInterrupted from exc
+
         try:
-            written = write_search_queries(
-                query,
-                writer_profiles,
-                writer=lambda payload: model.ask(payload, writer_meter),
-            )
+            written = write_search_queries(query, writer_profiles, writer=write)
             if credentials.contains_secret(written) or any(
                 unsafe_text(text, credentials, plan.study.optouts)
                 for text in (written["objective"], *written["keyword_queries"])
             ):
                 written = None
-        except ObservationEnded:
-            raise
+        except _WriterInterrupted as exc:
+            if isinstance(exc.__cause__, ObservationEnded):
+                raise exc.__cause__ from None
+            writer_blocked = True
         except (PersonaError, CredentialUnavailable, ValueError, OSError):
             pass
     for arm in remaining:
@@ -648,6 +691,7 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
                 query,
                 written,
                 sleep,
+                writer_blocked=writer_blocked,
             )
 
         result = _cell_result(plan, cell, arm, execute, meter, credentials)

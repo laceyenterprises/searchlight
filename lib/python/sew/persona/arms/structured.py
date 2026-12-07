@@ -457,15 +457,15 @@ class StructuredArms:
                     cost = replace(cost, basis="tariff")
                 cost = self._cost(reply, cost)
         finally:
+            if cost.usd > bound + 1e-9:
+                cost = replace(cost, basis="measured_overrun")
+                _LOGGER.warning("%s provider charged above its reservation", arm)
             # Readers of the durable ledger can reconcile a pending estimate later.
             record_charge = getattr(self.ledger, "record_charge", None)
             if record_charge is not None:
                 record_charge(cost)
             else:
                 self.ledger.settle(arm, bound, cost.usd, credits=cost.credits)
-            if cost.usd > bound + 1e-9:
-                cost = replace(cost, basis="measured_overrun")
-                _LOGGER.warning("%s provider charged above its reservation", arm)
         return reply, cost
 
     @staticmethod

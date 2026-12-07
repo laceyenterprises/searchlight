@@ -7,7 +7,7 @@ from urllib.parse import unquote
 
 from ..governed_credentials import PLACEHOLDER
 from ..providers import CredentialUnavailable
-from .arms.evidence import _CONTACT, _iso_date, _valid_value, opted_out
+from .arms.evidence import _CONTACT, _URL_IN_VALUE, _iso_date, _valid_value, opted_out
 from .arms.records import post_link, profile
 from .arms.search import FIELDS
 from .arms.structured import _community_url, _job_url
@@ -92,6 +92,7 @@ _PERSONAL = re.compile(
     r"(?:^|[\W_])(?:address|contact|private|personal|phone|email|family|children|wedding|birthday|divorce|dating|spouse|street|married|residence)(?:$|[\W_])",
     re.I,
 )
+_PUBLIC_LABEL = re.compile(r"[\w][\w .,'’&()+#/-]*")
 
 
 def decoded_text(text):
@@ -159,20 +160,32 @@ def project(raw, cell, arm, day, credentials, optouts):
         url = account[2] if account else None
     else:
         url = post[2] if post else account[2] if account else None
-        if account and account[:2] not in cell.accounts:
+        accounts = cell.accounts
+        if account and account[:2] not in accounts:
             return None
-        if post and post[1] and post[:2] not in cell.accounts:
-            return None
+        if post:
+            platform, author, _ = post
+            if author is None:
+                if not any(p == platform for p, _ in accounts):
+                    return None
+            elif (platform, author) not in accounts:
+                return None
     if url is None or unsafe_text(url, credentials, optouts):
         return None
     if field == "followers" and 1900 <= value <= 2099:
         return None
-    if isinstance(value, str):
+    if field in {"creator_name", "conversation"}:
+        if (
+            unsafe_text(value, credentials, optouts)
+            or not _PUBLIC_LABEL.fullmatch(value)
+            or _URL_IN_VALUE.search(value)
+        ):
+            return None
+    elif isinstance(value, str):
         if unsafe_text(value, credentials, optouts):
             return None
         slug = url.rsplit("/", 1)[-1].casefold()
         allowed = {
-            "creator_name": {cell.creator.name} if cell.creator else set(),
             "profile": {account[1]} if account else set(),
             "handle": {account[1], "@" + account[1]} if account else set(),
             "platform": {account[0]} if account else set(),
@@ -180,9 +193,9 @@ def project(raw, cell, arm, day, credentials, optouts):
             "format": _FORMATS,
             "pay_period": _PERIODS,
             "pay_currency": {"USD", "EUR", "GBP", "CAD", "AUD", "JPY", "CHF", "NZD"},
-            "theme": set(cell.persona.themes),
-            "recurring_ask": set(cell.persona.skills),
-            "role_title": set(cell.persona.skills),
+            "theme": cell.persona_values("themes"),
+            "recurring_ask": cell.persona_values("skills"),
+            "role_title": cell.persona_values("skills"),
             "community_name": {slug, slug.replace("_", " ")},
             "hashtag": {"#" + slug},
         }

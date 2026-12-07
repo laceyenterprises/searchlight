@@ -1342,8 +1342,10 @@
     ],
     "persona/run.py": [
       "records, traps, outcomes = ({}, [], [])",
+      "status != 'blocked'",
       "status = 'blocked'",
       "status = 'failed'",
+      "status = 'ok'",
       "status = 'ok' if records else outcomes[-1]['status']",
       "status = 'unavailable'",
       "status in {'ok', 'unavailable', 'timeout', 'rate_limited', 'refused'}",
