@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 
 from ..insight.publish import rebuild_site, SLUG
 from .policy import PersonaError
-from .report import SCHEMA, summarize, write_bundle
+from .report import SCHEMA, replace_bundle_files, summarize, write_bundle
 from .run import read_json, run_lock
 
 
@@ -22,30 +22,32 @@ def publish(run_dir: Path, to: Path, *, optout_path=None, replace=False):
             raise PersonaError(
                 "publication directory must use the UTC observation date"
             )
-        to.parent.mkdir(parents=True, exist_ok=True)
-        with TemporaryDirectory(dir=to.parent, prefix=".persona-") as work:
+        parent = to.parent.resolve()
+        parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=parent, prefix=".persona-") as work:
             bundle = write_bundle(Path(work) / to.name, summary)
-            if to.exists():
-                if not replace or to.is_symlink():
+            if to.exists() or to.is_symlink():
+                if not replace or to.is_symlink() or not to.is_dir():
                     raise PersonaError("publication directory already exists")
                 previous = read_json(to / "summary.json")
                 if (
-                    previous.get("schema") != SCHEMA
+                    not isinstance(previous, dict)
+                    or previous.get("schema") != SCHEMA
                     or previous.get("study") != summary["study"]
-                    or previous.get("set", {}).get("sha256") != summary["set"]["sha256"]
+                    or not isinstance(previous.get("set"), dict)
+                    or previous["set"].get("sha256") != summary["set"]["sha256"]
                     or {path.name for path in to.iterdir()}
                     - {path.name for path in bundle.iterdir()}
                 ):
                     raise PersonaError(
                         "replacement requires the same persona study bundle"
                     )
-                for path in bundle.iterdir():
-                    path.replace(to / path.name)
+                replace_bundle_files(bundle, to)
             else:
                 bundle.rename(to)
-    if to.parent.name != "reports":
+    if parent.name != "reports":
         return to
-    index = to.parent / "README.md"
+    index = parent / "README.md"
     if index.is_file():
         link = f"{to.name}/REPORT.md"
         text = index.read_text(encoding="utf-8")
@@ -58,5 +60,5 @@ def publish(run_dir: Path, to: Path, *, optout_path=None, replace=False):
             else:
                 text = text.rstrip() + "\n\n" + entry
             index.write_text(text, encoding="utf-8")
-    rebuild_site(to.parent.parent)
+    rebuild_site(parent.parent)
     return to

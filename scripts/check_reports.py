@@ -142,12 +142,11 @@ def check_persona(root, name):
     from sew.persona.policy import PersonaError
     from sew.persona.recipe import load_recipe
     from sew.persona.report import bundle_files, validate_summary
-    from sew.persona.run import recipe_executors
 
     directory = Path(root) / 'reports' / name
     try:
         summary = json.loads((directory / 'summary.json').read_text(encoding='utf-8'))
-        validate_summary(summary)
+        executors = validate_summary(summary)
         if summary['study'] != name:
             return [f'{name}: summary study does not match its directory']
         expected = bundle_files(summary)
@@ -159,7 +158,7 @@ def check_persona(root, name):
             elif path.read_bytes() != contents.encode('utf-8'):
                 errors.append(f'{name}: {file} differs from summary.json rendering')
         if not errors:
-            load_recipe(directory / 'recipe.yaml', recipe_executors())
+            load_recipe(directory / 'recipe.yaml', executors)
         return errors
     except (OSError, ValueError, KeyError, TypeError, PersonaError):
         return [f'{name}: invalid persona publication data']

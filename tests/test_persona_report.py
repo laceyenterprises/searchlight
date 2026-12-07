@@ -23,10 +23,12 @@ from test_persona_grade import (
 )
 
 from sew import cli
+from sew.persona import report
 from sew.persona.policy import PersonaError
 from sew.persona.recipe import load_recipe
-from sew.persona.report import render, summarize, write_report
-from sew.persona.run import cell_path, read_json, recipe_executors
+from sew.persona.publish import publish
+from sew.persona.report import render, summarize, validate_summary, write_report
+from sew.persona.run import Cell, cell_path, read_json, recipe_executors
 from sew.persona.truth import TruthValue
 from sew.runner import atomic_write_json
 
@@ -232,7 +234,8 @@ def test_scripts_discover_published_fixture_by_summary_schema(
         shutil.copy(ROOT / document, checkout)
     name = "2026-12-07-example-study"
     dest = checkout / "reports" / name
-    args = ["persona", "publish", "--run-dir", str(run), "--to", str(dest)]
+    monkeypatch.chdir(checkout / "reports")
+    args = ["persona", "publish", "--run-dir", str(run), "--to", name]
     assert cli.main(args) == 0
     assert "@example-withdrawn-new" in (dest / "REPORT.md").read_text()
     assert cli.main([*args, "--replace", "--optout", str(optout)]) == 0
@@ -260,9 +263,9 @@ def test_scripts_discover_published_fixture_by_summary_schema(
     ) == 1
     for page in ("index.html", "results.html", "studies.html"):
         assert f'href="study-{name}.html"' in (checkout / "site" / page).read_text()
-    assert (
-        'class="persona-card"' in (checkout / "site" / f"study-{name}.html").read_text()
-    )
+    page = (checkout / "site" / f"study-{name}.html").read_text()
+    assert 'class="persona-card"' in page
+    assert ".persona-card" in page.split("<style>", 1)[1].split("</style>", 1)[0]
     assert read_json(dest / "summary.json")["recipe"]["from_study"] == name
     for args in [["check_reports.py"], ["build_site.py", "--check"]]:
         subprocess.run(
@@ -274,6 +277,8 @@ def test_scripts_discover_published_fixture_by_summary_schema(
     monkeypatch.setenv("SEW_REPORT_PRIVATE_NAMES", "example-withdrawn-new")
     dashboard = dest / "dashboard.html"
     dashboard.write_text(dashboard.read_text() + "\n<!-- example-withdrawn-new -->\n")
+    recipe_path = dest / "recipe.yaml"
+    recipe_path.write_text(recipe_path.read_text() + "\n# example-withdrawn-new\n")
     check = subprocess.run(
         [sys.executable, "scripts/check_reports.py"],
         cwd=checkout,
@@ -285,4 +290,81 @@ def test_scripts_discover_published_fixture_by_summary_schema(
         check.returncode != 0
         and f"reports/{name}/dashboard.html: internal identifier" in check.stderr
     )
+    assert f"reports/{name}/recipe.yaml: internal identifier" in check.stderr
     assert "example-withdrawn-new" not in check.stderr
+
+
+def test_historical_recipe_validation_uses_published_executor_snapshot(
+    graded_run, monkeypatch
+):
+    run, _, optout = graded_run
+    output = write_report(run, optout_path=optout)
+    summary = read_json(output / "summary.json")
+    monkeypatch.setattr(report, "recipe_executors", lambda: {})
+    executors = validate_summary(summary)
+
+    assert "brave.search" in executors
+    assert load_recipe(output / "recipe.yaml", executors).tasks["discovery"] == (
+        "exa.people",
+        "brave.search",
+    )
+    with pytest.raises(PersonaError, match="unresolved"):
+        load_recipe(output / "recipe.yaml", {})
+
+
+def test_blank_names_do_not_share_an_opt_out(graded_run):
+    run, _, optout = graded_run
+    discovery = next(
+        cell
+        for cell in read_json(run / "manifest.json")["cells"]
+        if cell["task"] == "discovery"
+    )
+    path = cell_path(run, Cell("discovery", discovery["subject"], ()), "exa.people")
+    evidence = read_json(path)
+    assert "records" in evidence
+    for profile_url in (PROFILE_A, WITHDRAWN):
+        evidence["records"].append(
+            {
+                "field": "creator_name",
+                "value": " ",
+                "source_url": profile_url,
+            }
+        )
+    atomic_write_json(path, evidence)
+
+    summary = summarize(run, optout_path=optout)
+    assert {"voice": "@example-voice (youtube)", "followers": 150000} in summary[
+        "discovered_voices"
+    ]
+
+
+def test_publication_rejects_invalid_existing_destinations(graded_run, tmp_path):
+    run, _, _ = graded_run
+    dest = tmp_path / "2026-12-07-example-study"
+    dest.symlink_to(tmp_path / "missing")
+    with pytest.raises(PersonaError, match="already exists"):
+        publish(run, dest, replace=True)
+    assert dest.is_symlink()
+
+    dest.unlink()
+    publish(run, dest)
+    for previous in ([], {**read_json(dest / "summary.json"), "set": []}):
+        atomic_write_json(dest / "summary.json", previous)
+        with pytest.raises(PersonaError, match="same persona study bundle"):
+            publish(run, dest, replace=True)
+
+
+def test_interrupted_report_staging_keeps_existing_bundle(graded_run, monkeypatch):
+    run, _, optout = graded_run
+    output = write_report(run, optout_path=optout)
+    original = {path.name: path.read_bytes() for path in output.iterdir()}
+
+    def interrupted_staging(directory, summary):
+        directory.mkdir()
+        (directory / "summary.json").write_text("{}")
+        raise OSError("simulated write failure")
+
+    monkeypatch.setattr(report, "write_bundle", interrupted_staging)
+    with pytest.raises(OSError, match="simulated write failure"):
+        write_report(run, optout_path=optout)
+    assert {path.name: path.read_bytes() for path in output.iterdir()} == original

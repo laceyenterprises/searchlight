@@ -4,6 +4,7 @@ from collections import defaultdict
 from datetime import date
 from math import isfinite
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import re
 
 import yaml
@@ -235,10 +236,11 @@ def _public_voices(directory, grading, optouts):
             for item in read_json(path).get("records", []):
                 if (
                     item.get("field") == "creator_name"
-                    and isinstance(item.get("value"), str)
+                    and isinstance(value := item.get("value"), str)
+                    and (value := value.strip())
                     and (account := profile(item.get("source_url")))
                 ):
-                    names[account].add(item["value"])
+                    names[account].add(value)
     withdrawn = {
         account
         for account in verified.keys() | names.keys()
@@ -271,7 +273,7 @@ def validate_summary(summary):
     schema = read_json(module_root() / "config/persona/summary.schema.json")
     if validate(summary, schema):
         raise PersonaError("invalid persona summary schema")
-    executors = recipe_executors()
+    executors = {arm: set(tasks) for arm, tasks in summary["recipe_executors"].items()}
     pinned = recipe_from_pin(summary["input_recipe"], executors)
     selection = select_recipe(summary, pinned, executors)
     if summary["recipe"] != selection:
@@ -284,6 +286,7 @@ def validate_summary(summary):
             raise PersonaError(
                 "named persona profile lacks a verified follower count at the floor"
             )
+    return executors
 
 
 def summarize(directory: Path, study_id=None, *, optout_path=None, publishing=False):
@@ -350,6 +353,15 @@ def summarize(directory: Path, study_id=None, *, optout_path=None, publishing=Fa
         },
         "discovered_voices": _public_voices(directory, grading, optouts),
     }
+    # Freeze only the executable arms that matter to this study's ranking or
+    # input recipe. Catalog retirement can then leave historical bundles intact.
+    frozen = defaultdict(list)
+    for task in TASK_FAMILIES:
+        candidates = set(summary["tasks"][task]["arms"]) | set(pinned.tasks[task])
+        for arm in sorted(candidates):
+            if task in executors.get(arm, ()):
+                frozen[arm].append(task)
+    summary["recipe_executors"] = dict(frozen)
     summary["recipe"] = select_recipe(summary, pinned, executors)
     validate_summary(summary)
     return summary
@@ -526,10 +538,24 @@ def write_bundle(directory, summary):
     return directory
 
 
+def replace_bundle_files(bundle, directory):
+    # Once staging succeeds, replace complete files. Commit the summary last.
+    for path in sorted(bundle.iterdir(), key=lambda path: path.name == "summary.json"):
+        path.replace(directory / path.name)
+
+
 def write_report(run_dir, *, optout_path=None):
     if not run_dir.is_dir():
         raise PersonaError("persona run directory does not exist")
+    output = run_dir / "report"
     with run_lock(run_dir):
-        return write_bundle(
-            run_dir / "report", summarize(run_dir, optout_path=optout_path)
-        )
+        if output.is_symlink() or (output.exists() and not output.is_dir()):
+            raise PersonaError("persona report path must be a directory")
+        summary = summarize(run_dir, optout_path=optout_path)
+        with TemporaryDirectory(dir=run_dir, prefix=".persona-") as work:
+            bundle = write_bundle(Path(work) / "report", summary)
+            if output.is_dir():
+                replace_bundle_files(bundle, output)
+            else:
+                bundle.rename(output)
+    return output

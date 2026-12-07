@@ -16,6 +16,7 @@
     "truth_sha256",
     "spend",
     "input_recipe",
+    "recipe_executors",
     "tasks",
     "discovered_voices",
     "recipe"
@@ -51,6 +52,14 @@
       }
     },
     "input_recipe": {"$ref": "#/$defs/pinned_recipe"},
+    "recipe_executors": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9_-]*\\.[a-z0-9][a-z0-9_-]*$"},
+      "additionalProperties": {
+        "type": "array", "minItems": 1, "uniqueItems": true,
+        "items": {"enum": ["discovery", "metrics", "content", "communities", "org_signals"]}
+      }
+    },
     "tasks": {
       "type": "object",
       "required": ["discovery", "metrics", "content", "communities", "org_signals"],

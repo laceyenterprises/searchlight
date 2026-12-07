@@ -22,3 +22,6 @@ The original aggregate grades remain a record of the study at grading time.
 Offline tests cover a golden report, schema-based site discovery and publication
 checks, redaction, an outright hybrid win, a deduplicated discovery tie and
 refusal of cyclic and unresolved recipes.
+
+Published summaries retain the eligible recipe steps for independent historical
+validation. Report writes stage the bundle before updating existing files.
