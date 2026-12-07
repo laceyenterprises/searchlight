@@ -743,11 +743,12 @@ class HttpProvider(AsyncRunPollingMixin, SearchProvider):
 
         endpoint = self._endpoints[request.operation]
         try:
+            url, headers, body = self.build_http_request(request, credential)
             response = self._transport.request(
                 "POST",
-                f"{self._base_url}{endpoint}",
-                headers=self._headers(credential),
-                json_body=self._request_body(request),
+                url,
+                headers=headers,
+                json_body=body,
                 timeout_seconds=request.timeout_seconds,
             )
         except TimeoutError:
@@ -899,6 +900,17 @@ class HttpProvider(AsyncRunPollingMixin, SearchProvider):
                     f"identifier; expected one of {list(self.ASYNC_RUN_HANDLE_KEYS)}"
                 )
             ),
+        )
+
+    def build_http_request(
+        self, request: ProviderRequest, credential: str, *, endpoint: str | None = None
+    ) -> tuple[str, Mapping[str, str], dict[str, Any]]:
+        """Build the URL, headers and JSON for a POST without sending it."""
+        path = self._endpoints[request.operation] if endpoint is None else endpoint
+        return (
+            f"{self._base_url}{path}",
+            self._headers(credential),
+            self._request_body(request),
         )
 
     def _headers(self, credential: str) -> Mapping[str, str]:

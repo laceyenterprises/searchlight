@@ -113,8 +113,9 @@ providers:
       credits_per_block: {size: 10, credits: 2}
       unpriced_if_args: [scrapeOptions]
 
-  # exa-mcp-server@3.4.1 defaults to auto, 10 results, highlights only.
-  # Published package: https://registry.npmjs.org/exa-mcp-server/-/exa-mcp-server-3.4.1.tgz
+  # exa-mcp-server@3.5.1 defaults to auto, 10 results, highlights only (the same
+  # defaults as 3.4.1; its opt-in DYNAMIC_HIGHLIGHTS setting is off unless set).
+  # Published package: https://registry.npmjs.org/exa-mcp-server/-/exa-mcp-server-3.5.1.tgz
   # dist/stdio.cjs, registerWebSearchTool (src/tools/webSearch.ts): the basic
   # tool schema accepts only query/numResults, and its handler destructures
   # only those fields. API type is config.defaultSearchType || "auto", never

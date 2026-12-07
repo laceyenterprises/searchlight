@@ -346,7 +346,6 @@ pairs to cluster, one per cited page to verify, and one per question to value.
     operation in the adapter).
   - Deferred, for other suites: items 7 (categories) and 8 (findSimilar). Items 6 and 10 need no
     change.
-  - `price-table.yaml` does not yet have `search:lite`.
 - **Reuse notes.**
   - `claim_verification.py` (DSB vendor-claim separability) and `entity_resolution.py` (DSB identifier
     scoring) solve different problems, so INS does not use them.

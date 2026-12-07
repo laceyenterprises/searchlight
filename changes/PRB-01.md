@@ -15,10 +15,17 @@ Copy `catalogs/persona/persona.template.yaml` to describe a persona. In a study,
 adjacent `optout.txt` is required, and the catalog ships an empty list with usage
 comments. Opt-outs apply to the entire creator and carry matched account aliases
 forward. Discovery matching trims and case-folds platform names and refuses
-malformed names. Pass the loaded policy to discovery filtering before producing
-any artifacts. The discovery publication projection emits only a label and
-follower count. It uses `voice-NN` for public professional creators below the
-floor or without a qualifying count.
+malformed platform names and non-text display names. Handle and display-name
+matching ignores Unicode format and default-ignorable characters, applies NFKC,
+and case-folds. Display-name matching also collapses whitespace. A leading `#`
+starts a comment, and handle entries also accept inline comments. A `name:`
+entry matches the full display name, including any `#`. If whitespace precedes
+an embedded `#`, it also matches the text before that `#` for compatibility with
+legacy inline comments. Put comments about name entries on separate lines.
+Pass the loaded policy to discovery filtering before producing any artifacts.
+The discovery publication projection emits only a label and follower count. It
+uses `voice-NN` for public professional creators below the floor or without a
+qualifying count.
 
 Offline tests cover the CLI, round-trip, invalid input, both eligibility
 boundaries, opt-out matching and alias removal, and the discovery projection.

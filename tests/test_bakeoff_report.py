@@ -21,6 +21,7 @@ from sew.bakeoff_report import (
 )
 from sew.cli import main as cli_main
 from sew.cost_model import parse_price_table
+from sew.metrics import normalize_token_usage
 from sew.runner import SuiteRunner
 
 FACT = "current-fact-lookup-v1"  # task_class fact_lookup
@@ -194,6 +195,37 @@ def test_codex_native_search_is_priced_at_the_brave_proxy_rate(tmp_path: Path) -
     )
 
 
+def test_brave_answers_request_fee_is_labeled_in_bakeoff_report(tmp_path: Path) -> None:
+    root = _run_root(tmp_path)
+    entries = _arm(
+        root,
+        "codex",
+        "brave-answers",
+        ["pass"],
+        usage=_usage(1000, 0, 500, 0),
+        model_id="gpt-6-sol",
+        search_calls=1,
+        vendor_usd=0.004,
+    )
+    call_path = Path(entries[0]["run_dir"]) / "provider-calls/search-1.json"
+    call = json.loads(call_path.read_text(encoding="utf-8"))
+    call["response"] = {"pricing_tier": "answers:request"}
+    _write(call_path, call)
+    _state(root, entries)
+
+    report = build_bakeoff_report(
+        root, module_base=MODULE_ROOT, generated_at=GENERATED_AT
+    )
+
+    assert report["runs"][0]["cost_usd"] == pytest.approx(0.011)
+    assert report["runs"][0]["cost_pricing_notes"] == [
+        "brave_answers_request_fee_lower_bound"
+    ]
+    assert "Brave Answers request fees are a lower bound" in render_bakeoff_markdown(
+        report
+    )
+
+
 def test_codex_native_search_above_provider_meter_is_unpriced(tmp_path: Path) -> None:
     root = _run_root(tmp_path)
     entries = _arm(
@@ -328,6 +360,59 @@ def test_legacy_opus_bundle_exposes_cache_write_lower_bound(tmp_path: Path) -> N
     for run in report["runs"]:
         assert run["cost_basis"] == "estimated"
         assert run["cost_pricing_notes"] == ["cache_writes_priced_at_base_input"]
+
+
+@pytest.mark.parametrize("known_retention", [True, False])
+def test_openai_cache_write_retention_reaches_bakeoff_report(tmp_path: Path, known_retention: bool):
+    root = _run_root(tmp_path)
+    short = {**_usage(500, 500, 50, 0), "cache_write": 40}
+    long = {**_usage(500, 500, 50, 0), "cache_write": 60}
+    if known_retention:
+        short["cache_write_30m"] = 40
+        long["cache_write_12h"] = 60
+    usage = normalize_token_usage(harness_usage_rows=[short, long])
+    entries = _arm(
+        root, "codex", "no-search", ["pass"] * 3, usage=usage, model_id="gpt-5.6-sol"
+    )
+    _state(root, entries)
+    report = build_bakeoff_report(root, module_base=MODULE_ROOT, generated_at=GENERATED_AT)
+    priced = _headline(report, "codex+no-search")["cost"]
+    assert priced["basis"] == ("inferred" if known_retention else "estimated")
+    for run in report["runs"]:
+        assert run["cost_pricing_notes"] == (
+            [] if known_retention else ["cache_write_ttl_unknown_priced_at_30m_rate"]
+        )
+    markdown = render_bakeoff_markdown(report)
+    assert ("30-minute rate as a lower bound" in markdown) != known_retention
+    assert ("every attempted run has a known cost" in markdown) == known_retention
+    assert "cache-write counts are missing" not in markdown
+
+
+def test_codex_bakeoff_without_cache_write_counts_discloses_base_input_lower_bound(
+    tmp_path: Path,
+) -> None:
+    root = _run_root(tmp_path)
+    usage = _usage(1000, 0, 500, 0)
+    del usage["cache_write"]
+    entries = _arm(
+        root, "codex", "no-search", ["pass"], usage=usage, model_id="gpt-5.6-sol"
+    )
+    _state(root, entries)
+
+    report = build_bakeoff_report(
+        root, module_base=MODULE_ROOT, generated_at=GENERATED_AT
+    )
+    run = report["runs"][0]
+    assert run["cost_usd"] == pytest.approx(0.020)
+    assert run["cost_basis"] == "estimated"
+    assert run["cost_pricing_notes"] == ["cache_writes_priced_at_base_input"]
+    markdown = render_bakeoff_markdown(report)
+    assert (
+        "When cache-write counts are missing, pricing all uncached tokens at the base "
+        "input rate gives a lower bound."
+    ) in markdown
+    assert "30-minute rate as a lower bound" not in markdown
+    assert "every attempted run has a known cost" not in markdown
 
 
 @pytest.mark.parametrize(
@@ -717,8 +802,8 @@ def test_oss_models_are_priced_and_labelled_from_the_catalog(tmp_path: Path) -> 
     assert glm["model_rate"] == {
         "model_id": "litellm/glm-5.2",
         "rate_basis": "list",
-        "price_source": "https://docs.z.ai/guides/llm/glm-5.2",
-        "price_as_of": "2026-10-06",
+        "price_source": "https://docs.z.ai/guides/overview/pricing",
+        "price_as_of": "2026-12-06",
     }
     local = _headline(report, "claude-code+brave [litellm/local/qwen3-coder-next-80b-a3b-6bit]")
     assert local["model_rate"]["rate_basis"] == "self-hosted"
@@ -732,14 +817,14 @@ def test_oss_models_are_priced_and_labelled_from_the_catalog(tmp_path: Path) -> 
     cost = _section(markdown, "## Cost per successful task")
     assert "| harness | model | arm | costed / attempted |" in cost
     assert (
-        "| opencode | litellm/glm-5.2 | exa | 3/3 | 2 | $1.8400 (catalog 2026-10-06) "
-        "| $2.7600 (catalog 2026-10-06) | inferred |"
+        "| opencode | litellm/glm-5.2 | exa | 3/3 | 2 | $1.8400 (catalog 2026-12-06) "
+        "| $2.7600 (catalog 2026-12-06) | inferred |"
     ) in cost
     # A self-hosted zero is shown, but never without its basis.
     assert "| brave | 3/3 | 3 | $0.0000 (self-hosted) | $0.0000 (self-hosted) |" in cost
     assert "| codex | harness default | no-search | 3/3 | 3 | $0.0070 | $0.0070 | inferred |" in cost
     assert "OSS model rates (config/oss-models.yaml):" in cost
-    assert "- litellm/glm-5.2: catalog list rate as of 2026-10-06 (https://docs.z.ai/guides/llm/glm-5.2)" in cost
+    assert "- litellm/glm-5.2: catalog list rate as of 2026-12-06 (https://docs.z.ai/guides/overview/pricing)" in cost
     assert "- litellm/local/qwen3-coder-next-80b-a3b-6bit: self-hosted, priced at $0 per token" in cost
 
 

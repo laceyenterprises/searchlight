@@ -1,6 +1,6 @@
 # Opencode search harness
 
-Searchlight supports Opencode **1.17.3 or newer**, with an explicit
+Searchlight supports Opencode **1.19.6 or newer** (pending re-qualification, see below), with an explicit
 `litellm/<route>` model from the OSS catalog. `sew doctor` checks the binary
 version and reports `version check failed` if the command exits unsuccessfully;
 `SEW_OPENCODE_BIN` can select a different executable. OSS support is
@@ -53,8 +53,8 @@ GAP code cells also allow the bash, read, write, edit, glob, grep and list
 tools, and run the whole Opencode tree under the bench's portable sandbox; see
 [OSS harness code cells](../lib/python/sew/gap/WORKSPACE.md#ohm-08-oss-harness-code-cells).
 
-The CLI flags were checked with `opencode --help` and `opencode run --help`
-on 1.17.3. The offline replay fixture follows the pinned
+The 1.19.6 floor is pending re-qualification: no live cell has run on it. The CLI flags were last
+checked with `opencode --help` and `opencode run --help` on 1.17.3. The offline replay fixture follows the pinned
 [run event emitter](https://github.com/anomalyco/opencode/blob/v1.17.3/packages/opencode/src/cli/cmd/run.ts)
 and [token normalization](https://github.com/anomalyco/opencode/blob/v1.17.3/packages/opencode/src/session/session.ts).
 Only fake binaries replay it in tests. No live cell or provider call was used

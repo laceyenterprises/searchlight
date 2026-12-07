@@ -1,14 +1,21 @@
 """VENDORPRICE-01: no vendor tool may silently disappear from pricing."""
 
+import importlib.util
 import json
+import os
+import subprocess
+import sys
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 import yaml
 
 from conftest import MODULE_ROOT
+from sew import agent_lane
 from sew.arms import PROVIDER_SERVER_NAMES
 from sew.cost_model import load_price_table, vendor_call, vendor_call_cost
+from sew.insight.catalog import slots
 from sew.mcp_meter import metered_server_config, parallel_search_settings
 from sew.pricing_coverage import (
     configured_pricing_tools,
@@ -20,7 +27,18 @@ from sew.runner import load_provider_exposures, RunnerError
 from test_mcp_meter import _call, _meter, _text
 
 
-FIXTURES = json.loads((MODULE_ROOT / "fixtures/pricing/vendor-calls.json").read_text())
+REFRESH_DATE = "2026-12-06"
+PROFILES = MODULE_ROOT / "config/insight/profiles"
+PRICING_FIXTURE_DIR = MODULE_ROOT / "fixtures/pricing"
+FIXTURES = json.loads((PRICING_FIXTURE_DIR / "vendor-calls.json").read_text())
+MCP_TOOL_LISTS = json.loads((PRICING_FIXTURE_DIR / "mcp-tool-lists.json").read_text())
+FIRECRAWL_DATA_TOOLS = {
+    "alexandria_library_search",
+    "alexandria_library_read",
+    "people_company_search",
+    "people_company_enrich",
+    "jobs_search",
+}
 
 
 def _price(record):
@@ -50,8 +68,11 @@ def test_vendor_call_fixtures(tmp_path, fixture):
     assert record["operation"] == fixture["tool"]
     assert price["amount_usd"] == pytest.approx(fixture["expected_usd"])
     assert price["basis"] == fixture["expected_basis"]
-    assert price["price_as_of"] == "2026-10-05"
-    assert price["price_source"] in {"https://exa.ai/pricing", "https://parallel.ai/pricing"}
+    assert price["price_as_of"] == REFRESH_DATE
+    assert price["price_source"] in {
+        "https://exa.ai/pricing",
+        "https://docs.parallel.ai/getting-started/pricing",
+    }
     assert "example.test" not in json.dumps(record)
 
 
@@ -181,6 +202,191 @@ def test_every_configured_provider_arm_tool_has_a_pricing_contract():
     require_pricing_parity({p: c["enabled_tools"] for p, c in providers.items()})
 
 
+def _manifest():
+    return yaml.safe_load((MODULE_ROOT / "config/provider-arm-tools.yaml").read_text())
+
+
+def test_firecrawl_data_tools_stay_out_of_the_allow_list():
+    """SLUP-04: structured-data lookups are not web search and are billed per capability."""
+    manifest = _manifest()
+    for arm in ("firecrawl", "firecrawl@baseline"):
+        tools = (manifest["providers"] | manifest["baseline_providers"])[arm]["enabled_tools"]
+        assert not FIRECRAWL_DATA_TOOLS & set(tools)
+        assert not [t for t in tools if t.startswith(("alexandria", "people_company", "jobs_"))]
+
+
+@pytest.mark.parametrize(
+    "arm_id,excluded,unlisted",
+    [
+        ("brave", {"brave_answers"}, set()),
+        ("brave@baseline", set(), set()),
+        (
+            "firecrawl",
+            FIRECRAWL_DATA_TOOLS | {
+                "firecrawl_gov_search",
+                "firecrawl_research_lookup_protein",
+                "firecrawl_save_skill",
+            },
+            # 3.26.0 advertises all three. The two pins share a pricing allow-list.
+            {"firecrawl_extract", "firecrawl_find_tools", "firecrawl_research_search_github"},
+        ),
+        ("firecrawl@baseline", set(), set()),
+        ("perplexity", {"perplexity_context"}, set()),
+        ("perplexity@baseline", set(), set()),
+    ],
+)
+def test_allow_lists_match_pinned_stdio_discovery(arm_id, excluded, unlisted):
+    # Regenerate with bin/capture-mcp-tool-lists as described in changes/SLUP-04.md.
+    manifest = _manifest()
+    snapshot = MCP_TOOL_LISTS[arm_id]
+    arm = (manifest["providers"] | manifest["baseline_providers"])[arm_id]
+    assert (snapshot["command"], snapshot["args"]) == (arm["command"], arm["args"])
+    assert not arm.get("env"), "the capture uses default server settings"
+    advertised = set(snapshot["tools"])
+    enabled = set(arm["enabled_tools"])
+    assert enabled - advertised == unlisted
+    assert advertised - enabled == excluded
+
+
+@pytest.mark.parametrize(
+    "provider,excluded,search",
+    [
+        ("brave", "brave_answers", "brave_web_search"),
+        ("firecrawl", "people_company_enrich", "firecrawl_search"),
+        ("perplexity", "perplexity_context", "perplexity_search"),
+    ],
+)
+def test_refreshed_stdio_filters_discovery_and_calls(tmp_path, provider, excluded, search):
+    arm = _manifest()["providers"][provider]
+    allowed = arm["enabled_tools"]
+    advertised = MCP_TOOL_LISTS[provider]["tools"]
+    vendor = tmp_path / "vendor.py"
+    vendor.write_text(
+        """import json
+import sys
+
+advertised = json.loads(sys.argv[-1])
+for line in sys.stdin:
+    request = json.loads(line)
+    if request["method"] == "tools/list":
+        result = {
+            "tools": [{"name": name} for name in advertised],
+            "nextCursor": "page-2",
+        }
+    else:
+        params = request["params"]
+        assert params["name"] in advertised
+        assert "alexandria" not in params.get("arguments", {})
+        result = {"content": [{"type": "text", "text": params["name"]}]}
+    print(json.dumps({"jsonrpc": "2.0", "id": request["id"], "result": result}), flush=True)
+""",
+        encoding="utf-8",
+    )
+    call_dir = tmp_path / "provider-calls"
+    config = metered_server_config(
+        {
+            **arm,
+            "command": sys.executable,
+            "args": [str(vendor), *arm["args"], json.dumps(advertised)],
+        },
+        provider_id=provider,
+        run_id="run-1",
+        call_dir=call_dir,
+    )
+    blocked = {2: {"name": excluded}}
+    admitted = {3: {"name": search}}
+    if provider == "firecrawl":
+        blocked[4] = {"name": "firecrawl_scrape", "arguments": {"alexandria": {}}}
+        admitted[5] = {"name": "firecrawl_scrape", "arguments": {"url": "https://example.test"}}
+    requests = [{"id": 1, "method": "tools/list"}]
+    requests.extend(
+        {"id": call_id, "method": "tools/call", "params": params}
+        for call_id, params in (blocked | admitted).items()
+    )
+    result = subprocess.run(
+        [config["command"], *config["args"]],
+        env={**os.environ, **config["env"]},
+        input="".join(json.dumps({"jsonrpc": "2.0", **req}) + "\n" for req in requests),
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    assert result.returncode == 0, result.stderr
+    responses = {reply["id"]: reply for reply in map(json.loads, result.stdout.splitlines())}
+    assert responses[1]["result"] == {
+        "tools": [{"name": name} for name in advertised if name in allowed],
+        "nextCursor": "page-2",
+    }
+    for call_id in blocked:
+        assert responses[call_id]["error"]["code"] == -32602
+    for call_id, params in admitted.items():
+        assert responses[call_id]["result"]["content"][0]["text"] == params["name"]
+    records = [json.loads(path.read_text()) for path in call_dir.glob("*-*.json")]
+    assert sorted(record["operation"] for record in records) == sorted(
+        params["name"] for params in admitted.values()
+    )
+
+
+@pytest.mark.parametrize("provider", ["brave", "firecrawl", "perplexity"])
+def test_refreshed_stdio_requires_relay_but_baseline_can_fall_back(tmp_path, monkeypatch, provider):
+    from sew import mcp_meter
+
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    manifest = _manifest()
+    with pytest.raises(RuntimeError, match="tool restriction requires the MCP relay"):
+        metered_server_config(
+            manifest["providers"][provider],
+            provider_id=provider,
+            run_id="run-1",
+            call_dir=tmp_path,
+        )
+    assert metered_server_config(
+        manifest["baseline_providers"][f"{provider}@baseline"],
+        provider_id=provider,
+        run_id="run-1",
+        call_dir=tmp_path,
+    ) is None
+
+
+def test_pins_are_refreshed_and_baselines_keep_the_previous_pins_and_allow_lists():
+    manifest = _manifest()
+    arms, baselines = manifest["providers"], manifest["baseline_providers"]
+    pins = {
+        "brave": ("@brave/brave-search-mcp-server@2.2.0", "@brave/brave-search-mcp-server@2.1.4"),
+        "exa": ("exa-mcp-server@3.5.1", "exa-mcp-server@3.4.1"),
+        "firecrawl": ("firecrawl-mcp@3.42.0", "firecrawl-mcp@3.26.0"),
+        "parallel-web": ("mcp-remote@0.17.4", "mcp-remote@0.14.3"),
+        "perplexity": ("@perplexity-ai/mcp-server@1.5.0", "@perplexity-ai/mcp-server@1.3.0"),
+    }
+    assert arms["tavily"]["args"] == ["-y", "tavily-mcp@0.2.22"]
+    assert set(baselines) == {f"{arm}@baseline" for arm in pins}
+    for arm, (new, old) in pins.items():
+        assert new in arms[arm]["args"] and old not in arms[arm]["args"]
+        baseline = baselines[f"{arm}@baseline"]
+        assert old in baseline["args"] and new not in baseline["args"]
+        # Only the pin differs: same command, same remaining args, same allow-list.
+        assert baseline["command"] == arms[arm]["command"]
+        assert [new if a == old else a for a in baseline["args"]] == arms[arm]["args"]
+        assert baseline["enabled_tools"] == arms[arm]["enabled_tools"]
+    require_pricing_parity({a: c["enabled_tools"] for a, c in arms.items()})
+
+
+def test_baseline_arms_render_with_the_old_pins():
+    spec = importlib.util.spec_from_file_location(
+        "build_site", MODULE_ROOT / "scripts" / "build_site.py"
+    )
+    site = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(site)
+    packages = {c["label"]: c["package"] for c in site.arm_configs()}
+    assert packages["Brave"] == "@brave/brave-search-mcp-server@2.2.0"
+    assert packages["Brave (baseline)"] == "@brave/brave-search-mcp-server@2.1.4"
+    assert packages["Exa (baseline)"] == "exa-mcp-server@3.4.1"
+    assert packages["Firecrawl (baseline)"] == "firecrawl-mcp@3.26.0"
+    assert packages["Parallel (baseline)"] == "mcp-remote@0.14.3"
+    assert packages["Perplexity (baseline)"] == "@perplexity-ai/mcp-server@1.3.0"
+    assert "Tavily (baseline)" not in packages
+
+
 def test_parity_gate_rejects_a_missing_rule_and_accepts_documented_receipts():
     with pytest.raises(ValueError, match="exa:web_search_exa"):
         require_pricing_parity({"exa": ["web_search_exa"]}, {"exa": {"other_tool": {}}})
@@ -196,7 +402,7 @@ def test_arm_config_cannot_enable_a_tool_without_a_pricing_contract(tmp_path):
             {
                 "exa": {
                     "command": "npx",
-                    "args": ["exa-mcp-server@3.4.1"],
+                    "args": ["exa-mcp-server@3.5.1"],
                     "env": {"ENABLED_TOOLS": "${TOOLS_SELECTION}"},
                 }
             }
@@ -362,3 +568,273 @@ def test_discovery_coverage_requires_observed_matching_identity(tmp_path, change
     coverage = pricing_coverage([row], load_price_table())["parallel-web"]
     assert coverage["missing_tool_rules_n"] == (3 if observed else 0)
     assert coverage["unobserved_cells_n"] == (0 if observed else 1)
+
+
+# SLUP-01: price-table refresh.
+
+# These research APIs use params.model to select a vendor product or tier.
+VENDOR_MODEL_SELECTORS = {("brave", "research"), ("firecrawl", "research"), ("tavily", "research")}
+
+
+def _profile_price_needs(directory):
+    """Collect literal model IDs and vendor tariffs from insight profiles."""
+    needs = set()
+    for path in sorted(directory.glob("*.json")):
+        if path.name == "_shared.json":
+            continue
+        profile = json.loads(path.read_text())
+        arm, operation = profile.get("arm"), profile.get("operation")
+        assert [arm, operation] == path.stem.split(".", 2)[:2], (
+            f"{path}: arm and operation must match the profile filename "
+            f"(got arm={arm!r}, operation={operation!r})"
+        )
+        params = profile["params"]
+        models = []
+        if "model" in params:
+            model = params["model"]
+            assert isinstance(model, str), f"{path}: params.model must be a string"
+            if (arm, operation) not in VENDOR_MODEL_SELECTORS:
+                models.append(model)
+        cli = params.get("cli", [])
+        assert isinstance(cli, list) and all(isinstance(arg, str) for arg in cli), (
+            f"{path}: params.cli must be a list of strings"
+        )
+        models.extend(value for flag, value in zip(cli, cli[1:]) if flag in ("-m", "--model"))
+        models.extend(arg.removeprefix("--model=") for arg in cli if arg.startswith("--model="))
+        # Placeholder values resolve from the run configuration.
+        needs.update(("model", model) for model in models if not slots(model))
+        if arm == "exa" and "effort" in params:
+            needs.add(("exa", f"agent:{params['effort']}"))
+        if arm == "exa" and "type" in params:
+            needs.add(("exa", f"search:{params['type']}"))
+        if arm == "parallel" and "processor" in params:
+            needs.add(("parallel-web", f"task:{params['processor']}"))
+        if arm == "parallel" and "mode" in params:
+            needs.add(("parallel-web", f"search:{params['mode']}"))
+        if arm == "perplexity" and "search_type" in params:
+            needs.add(("perplexity", f"search:{params['search_type']}"))
+        if arm == "brave" and path.stem.endswith(".research"):
+            needs.add(("brave-answers", "answers:request"))
+        for tool in params.get("tools", []):
+            if arm == "xai-grok":
+                needs.add(("xai", tool["type"]))
+            if arm == "gemini-grounding":
+                needs.add(("gemini", tool["type"]))
+    return needs
+
+
+def test_every_model_and_tool_a_profile_names_has_a_price_row():
+    table = load_price_table()
+    needs = _profile_price_needs(PROFILES)
+    assert ("model", "claude-opus-5-5") in needs and ("xai", "web_search") in needs
+    assert ("exa", "agent:high") in needs and ("parallel-web", "task:ultra") in needs
+    missing = [
+        need
+        for need in sorted(needs)
+        if (need[0] == "model" and need[1] not in table.models)
+        or (need[0] != "model" and need[1] not in table.vendors[need[0]]["usd_per_request"])
+    ]
+    assert missing == []
+    # The Perplexity high effort runs gpt-6.1-terra inside the vendor's API; the
+    # extractor for the insight bakeoff is claude-sonnet-5-5.
+    assert {"gpt-6.1-terra", "claude-sonnet-5-5"} <= set(table.models)
+
+
+@pytest.mark.parametrize(
+    "arm,operation,params",
+    [
+        ("claude-native", "research", {"model": "mistral/example-model"}),
+        ("new-provider", "research", {"model": "mistral/example-model"}),
+        ("codex-native", "search", {"cli": ["codex", "exec", "--model", "mistral/example-model"]}),
+        ("codex-native", "search", {"cli": ["codex", "exec", "-m", "mistral/example-model"]}),
+        ("claude-native", "search", {"cli": ["claude", "--model=mistral/example-model"]}),
+        ("tavily", "search", {"model": "mistral/example-model"}),
+    ],
+)
+def test_profile_price_needs_includes_models_with_unfamiliar_ids(tmp_path, arm, operation, params):
+    profile = {"arm": arm, "operation": operation, "params": params}
+    (tmp_path / f"{arm}.{operation}.json").write_text(json.dumps(profile))
+    assert _profile_price_needs(tmp_path) == {("model", "mistral/example-model")}
+
+
+@pytest.mark.parametrize(
+    "arm,operation,params,expected",
+    [
+        ("tavily", "research", {"model": "pro"}, set()),
+        ("firecrawl", "research", {"model": "spark-2"}, set()),
+        ("brave", "research", {"model": "brave"}, {("brave-answers", "answers:request")}),
+        ("claude-native", "research", {"model": "{{EXTRACTOR_MODEL}}"}, set()),
+        ("codex-native", "search", {"cli": ["codex", "exec", "--model", "{{CODEX_MODEL}}"]}, set()),
+        ("codex-native", "search", {"cli": ["codex", "exec", "-m", "{{CODEX_MODEL}}"]}, set()),
+        ("claude-native", "search", {"cli": ["claude", "--model={{EXTRACTOR_MODEL}}"]}, set()),
+    ],
+)
+def test_profile_price_needs_exempts_vendor_selectors_and_placeholders(
+    tmp_path, arm, operation, params, expected
+):
+    profile = {"arm": arm, "operation": operation, "params": params}
+    (tmp_path / f"{arm}.{operation}.json").write_text(json.dumps(profile))
+    assert _profile_price_needs(tmp_path) == expected
+
+
+@pytest.mark.parametrize("model", [None, ["model"], {"id": "model"}])
+def test_profile_price_needs_rejects_non_string_models(tmp_path, model):
+    path = tmp_path / "claude-native.research.json"
+    profile = {"arm": "claude-native", "operation": "research", "params": {"model": model}}
+    path.write_text(json.dumps(profile))
+    with pytest.raises(AssertionError, match=r"params\.model must be a string") as exc:
+        _profile_price_needs(tmp_path)
+    assert str(path) in str(exc.value)
+
+
+@pytest.mark.parametrize(
+    "identity",
+    [
+        {"operation": "research"},
+        {"arm": "exa"},
+        {"arm": "other", "operation": "research"},
+        {"arm": "exa", "operation": "search"},
+    ],
+    ids=["missing-arm", "missing-operation", "wrong-arm", "wrong-operation"],
+)
+def test_profile_price_needs_rejects_invalid_identity(tmp_path, identity):
+    path = tmp_path / "exa.research.xhigh.json"
+    path.write_text(json.dumps({**identity, "params": {"effort": "xhigh"}}))
+    with pytest.raises(AssertionError, match="must match the profile filename") as exc:
+        _profile_price_needs(tmp_path)
+    assert str(path) in str(exc.value)
+
+
+def test_refreshed_rows_carry_the_refresh_date():
+    table = load_price_table()
+    # codex-native keeps the date of the operator decision that set its rate.
+    for vendor_id, entry in table.vendors.items():
+        assert entry["as_of"] == ("2026-09-30" if vendor_id == "codex-native" else REFRESH_DATE)
+    for model_id, entry in table.models.items():
+        assert entry["as_of"] == REFRESH_DATE, model_id
+
+
+def test_new_search_and_agent_rates():
+    vendors = load_price_table().vendors
+    assert vendors["exa"]["usd_per_request"]["search:lite"] == 0.004
+    assert {
+        k: v for k, v in vendors["exa"]["usd_per_request"].items() if k.startswith("agent:")
+    } == {
+        "agent:minimal": 0.012,
+        "agent:low": 0.025,
+        "agent:medium": 0.10,
+        "agent:high": 0.50,
+        "agent:xhigh": 1.00,
+    }
+    parallel = vendors["parallel-web"]["usd_per_request"]
+    assert [parallel[f"task:ultra{n}"] for n in ("", "2x", "4x", "8x")] == [0.3, 0.6, 1.2, 2.4]
+    perplexity = vendors["perplexity"]["usd_per_request"]
+    assert perplexity["agent:fetch_url"] == 0.0005 and perplexity["context:url"] == 0.001
+    answers = vendors["brave-answers"]
+    assert answers["usd_per_request"] == {"answers:request": 0.004}
+    assert answers["input_usd_per_mtok"] == answers["output_usd_per_mtok"] == 5.0
+    assert vendors["brave"]["usd_per_request"] == {"search:request": 0.005}
+    assert vendors["xai"]["usd_per_request"]["web_search"] == 0.005
+
+
+def test_firecrawl_plan_rate_is_unchanged_and_payg_is_only_a_note():
+    entry = load_price_table().vendors["firecrawl"]
+    assert entry["usd_per_credit"] == 0.00083
+    assert entry["rate_basis"] == "plan_rate_assumption"
+    text = (MODULE_ROOT / "config/price-table.yaml").read_text()
+    assert "$0.0025 a credit" in text
+
+
+def test_new_vendor_call_prices_through_the_cost_model():
+    table = load_price_table()
+    for provider, tier, expected in [
+        ("exa", "search:lite", 0.004),
+        ("parallel-web", "task:ultra8x", 2.4),
+        ("perplexity", "context:url", 0.001),
+    ]:
+        call = vendor_call(
+            provider_id=provider, status="ok", ended_at="2026-12-06T00:00:00Z", pricing_tier=tier
+        )
+        priced = vendor_call_cost(call, table)
+        assert priced["amount_usd"] == pytest.approx(expected), tier
+        assert priced["price_as_of"] == REFRESH_DATE
+
+
+def test_brave_answers_request_fee_is_a_lower_bound():
+    call = vendor_call(
+        provider_id="brave-answers",
+        status="ok",
+        ended_at="2026-12-06T00:00:00Z",
+        pricing_tier="answers:request",
+    )
+    priced = vendor_call_cost(call, load_price_table())
+    assert priced["amount_usd"] == pytest.approx(0.004)
+    assert priced["basis"] == "estimated"
+    assert priced["pricing_note"] == "brave_answers_request_fee_lower_bound"
+
+
+@pytest.mark.parametrize(
+    ("priced_calls", "expected_cost", "display_cost"),
+    [
+        ((True,), 0.014, "$0.0140 | $0.0140 | 1/1"),
+        ((False,), None, "unreported | unreported | 0/1"),
+        ((True, False), 0.014, "$0.0140 | $0.0140 (partial) | 1/2"),
+    ],
+    ids=["includes-query-and-token-fees", "no-token-usage", "partial-coverage"],
+)
+def test_brave_answers_report_prices_both_query_and_tokens(
+    tmp_path, monkeypatch, priced_calls, expected_cost, display_cost
+):
+    catalog = tmp_path / "tasks.yaml"
+    catalog.write_text(
+        yaml.safe_dump(
+            {
+                "catalog_id": "synthetic",
+                "tasks": [
+                    {
+                        "id": "synthetic-task",
+                        "task_class": "fact_lookup",
+                        "prompt": "Return the fixture value.",
+                        "output_schema": {"type": "object"},
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    calls = iter(priced_calls)
+
+    def post(*args):
+        response = {"choices": [{"message": {"content": '{"value": 1}'}}]}
+        if next(calls):
+            response["usage"] = {
+                "prompt_tokens": 1000,
+                "completion_tokens": 1000,
+                "total_tokens": 2000,
+            }
+        return 200, response
+
+    monkeypatch.setattr(agent_lane, "_credential", lambda arm: "fixture-key")
+    monkeypatch.setattr(agent_lane, "_post", post)
+
+    report = agent_lane.run_lane(
+        tmp_path,
+        arms=("brave-answers",),
+        repetitions=len(priced_calls),
+        catalog_path=catalog,
+        progress=False,
+    )
+
+    run_dir = Path(report["run_dir"])
+    saved = json.loads((run_dir / "report.json").read_text(encoding="utf-8"))
+    answers = saved["by_arm"]["brave-answers"]
+    assert answers["ok"] == len(priced_calls)
+    assert answers["vendor_cost_priced_n"] == sum(priced_calls)
+    assert answers["vendor_cost_mean_usd"] == expected_cost
+    assert answers["vendor_cost_total_usd"] == expected_cost
+    assert answers["vendor_cost_total_partial"] is (
+        0 < sum(priced_calls) < len(priced_calls)
+    )
+    markdown = (run_dir / "report.md").read_text(encoding="utf-8")
+    row = next(line for line in markdown.splitlines() if line.startswith("| brave-answers |"))
+    assert row.endswith(f"| {display_cost} |")

@@ -200,6 +200,7 @@ _LATENCY_MS_KEYS = frozenset(
         "unavailable",
     }
 )
+CACHE_WRITE_TTL_FIELDS = ("cache_write_5m", "cache_write_30m", "cache_write_1h", "cache_write_12h")
 _TOKEN_USAGE_KEYS = frozenset(
     {
         "accounting_source",
@@ -208,8 +209,7 @@ _TOKEN_USAGE_KEYS = frozenset(
         "input",
         "cached_input",
         "cache_write",
-        "cache_write_5m",
-        "cache_write_1h",
+        *CACHE_WRITE_TTL_FIELDS,
         "output",
         "reasoning",
         "total_billable",

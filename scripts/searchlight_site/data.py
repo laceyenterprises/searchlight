@@ -259,13 +259,15 @@ def arm_configs(root: Path = ROOT) -> list[dict]:
     import yaml
     data = yaml.safe_load((root / 'config' / 'provider-arm-tools.yaml').read_text(encoding='utf-8'))
     out = []
-    for arm, cfg in data['providers'].items():
+    arms = [(arm, cfg, '') for arm, cfg in data['providers'].items()]
+    arms += [(arm, cfg, ' (baseline)') for arm, cfg in (data.get('baseline_providers') or {}).items()]
+    for arm, cfg, suffix in arms:
         args = cfg.get('args', [])
         package = next((a for a in args if a not in ('-y',) and not a.startswith('-')), '')
         remote = next((a for a in args if a.startswith('https://')), '')
         tools = cfg.get('enabled_tools', [])
         out.append({
-            'arm': arm, 'label': ARM_LABEL.get(arm, arm), 'package': package, 'remote': remote,
+            'arm': arm, 'label': ARM_LABEL.get(arm.split('@')[0], arm) + suffix, 'package': package, 'remote': remote,
             'tools': tools,
         })
     return out

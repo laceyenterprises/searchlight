@@ -1,0 +1,6 @@
+{
+  "research_brief_template": "{{QUERY}}\nUse only public professional sources. Cite the specific page for each claim and quote its supporting passage with its observation date when available. Match exact identities. Count only original posts by the requested creator. Omit contact details and personal-life information.",
+  "query_writer": {
+    "prompt": "Write a search objective that includes this research question verbatim and 2–3 keyword queries of 3–6 words. Include the key subject in every query. Use public professional sources only. Skip contact details, personal-life topics and search operators. Question: {{QUERY}}"
+  }
+}

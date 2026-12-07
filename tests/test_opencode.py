@@ -239,9 +239,9 @@ def test_config_environment_override_refused(tmp_path, key):
 
 
 @pytest.mark.parametrize('version,status', [
-    ('1.17.3', 'ok 1.17.3'), ('1.17.2', 'unsupported version'), ('bad', 'version unverified'),
-    ('update warning\n1.17.3\n \n', 'ok 1.17.3'),
-    ('update warning\n1.17.2', 'unsupported version'), ('\n \n', 'version unverified'),
+    ('1.19.6', 'ok 1.19.6'), ('1.19.5', 'unsupported version'), ('bad', 'version unverified'),
+    ('update warning\n1.19.6\n \n', 'ok 1.19.6'),
+    ('update warning\n1.19.5', 'unsupported version'), ('\n \n', 'version unverified'),
 ])
 def test_doctor_minimum_version(tmp_path, fake_opencode, version, status):
     env = {**environment(tmp_path), 'SEW_OSS_ENABLED': '0', 'PATH': str(tmp_path), 'SEW_OPENCODE_BIN': str(fake_opencode), 'FAKE_VERSION': version}
@@ -250,7 +250,7 @@ def test_doctor_minimum_version(tmp_path, fake_opencode, version, status):
     assert 'oss models   disabled' in output
 
 
-@pytest.mark.parametrize('version', ['1.17.3', 'bad', ''])
+@pytest.mark.parametrize('version', ['1.19.6', 'bad', ''])
 def test_doctor_failed_version_check(tmp_path, fake_opencode, version):
     env = {**environment(tmp_path), 'SEW_OSS_ENABLED': '0', 'PATH': str(tmp_path),
            'SEW_OPENCODE_BIN': str(fake_opencode), 'FAKE_VERSION': version, 'FAKE_VERSION_EXIT': '1'}
@@ -268,14 +268,14 @@ def test_doctor_uses_resolved_binary(tmp_path, fake_opencode, monkeypatch):
     monkeypatch.setattr('sew.doctor.subprocess.run', record_run)
     env = {**environment(tmp_path), 'SEW_OSS_ENABLED': '0', 'PATH': str(tmp_path),
            'SEW_OPENCODE_BIN': fake_opencode.name}
-    assert 'opencode: ok 1.17.3' in doctor(env)
+    assert 'opencode: ok 1.19.6' in doctor(env)
     assert [str(fake_opencode), '--version'] in calls
 
 
 def test_doctor_empty_binary_override_disables_discovery(tmp_path, fake_opencode):
     (tmp_path / 'opencode').symlink_to(fake_opencode)
     env = {**environment(tmp_path), 'SEW_OSS_ENABLED': '0', 'PATH': str(tmp_path)}
-    assert 'opencode: ok 1.17.3' in doctor(env)
+    assert 'opencode: ok 1.19.6' in doctor(env)
     assert 'opencode: CLI unavailable' in doctor({**env, 'SEW_OPENCODE_BIN': ''})
 
 

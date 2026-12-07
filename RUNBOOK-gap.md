@@ -38,7 +38,7 @@ that accept credentials through their environment, or this header-file pattern:
 ```yaml
 parallel-web:
   command: npx
-  args: ["-y", "mcp-remote@0.14.3", "https://search.parallel.ai/mcp-oauth"]
+  args: ["-y", "mcp-remote@0.17.4", "https://search.parallel.ai/mcp-oauth"]
   header_from_env:
     name: Authorization
     value: "Bearer ${SEW_PARALLEL_WEB_API_KEY}"
@@ -50,8 +50,8 @@ success and error. These permissions exclude other OS users, but do not isolate
 the file from an agent running as the same user; treat provider results as
 untrusted and avoid giving the agent instructions to read credentials.
 The resolved header stays out of arguments and evidence bundles.
-The published `mcp-remote@0.14.3` distribution's `parseCommandLine` handles
-`--header-file` through `readHeaderFile`; keep that exact pin. Its `--header`
+The published `mcp-remote@0.17.4` distribution's `parseCommandLineArgs` handles
+`--header-file` through `readHeaderFile` (unchanged from 0.14.3); keep that exact pin. Its `--header`
 also expands environment references, as described in the
 [upstream README](https://github.com/punkpeye/mcp-remote#custom-headers).
 SEW resolves references before spawning, so use `header_from_env` for credentials.
@@ -285,8 +285,12 @@ and its grade in `evaluations/calibration-outcome.json` inside that bundle.
 Resume reuses matching, clean pass/fail cells and regrades matching bundles whose
 grade was never saved; unreadable or malformed checkpoints are skipped and their
 cells run normally. Older bundles without matching config and catalog evidence
-cannot be reused. The final record marks reused cells and retains their original
-run directories. Fully graded reused cells save a single checkpoint without
+cannot be reused. Brief checkpoints also record the judges before grading.
+Resuming from a matching brief checkpoint requires known judge model IDs and
+matching judge IDs, model IDs and origins. Start a fresh calibration if the
+checkpoint lacks judge provenance or you changed the judge models or pin
+origins. The final record marks reused cells and retains their original run
+directories. Fully graded reused cells save a single checkpoint without
 repeating grading.
 
 Calibration and recalibration defer a `provider_unavailable` cell to the end of
@@ -295,10 +299,12 @@ Three consecutive unavailable cells stop the run resumably, and every refusal
 after checkpointing includes the run ID and `sew gap calibrate … --resume RUN_ID`.
 Resume after provider capacity recovers to reuse the checkpointed cells.
 
-For a run made before checkpoints existed, use `sew gap calibrate-backfill RUN_ID
---harness H --model M --catalog-hash SHA256` (add `--dry-run` to preview), then
-resume it normally. `--catalog-hash` is the operator's statement that the run
-used today's catalog; the command checks it against the SHA256 of the current
+To recover code cells from a run made before checkpoints existed, use
+`sew gap calibrate-backfill RUN_ID --harness H --model M --catalog-hash SHA256`
+(add `--dry-run` to preview), then
+resume it normally. Start a fresh calibration for legacy brief cells because
+backfill recovers harness and catalog evidence only. `--catalog-hash` attests
+that the run used today's catalog. The command checks it against the SHA256 of the current
 `catalogs/gap/tasks.yaml`. It refuses runs with existing checkpoints, recovers
 only clean, succeeded cells with matching identities, and prints skip reasons.
 Unreadable or malformed run/metadata artifacts exclude that attempt; missing or
@@ -350,6 +356,45 @@ bin/hq-sew gap calibrate --harness codex --model MODEL_ID --reps 5 --wheelhouse 
 
 Gap admission requires floor ≤ 20% and ceiling ≥ 80%; controls require floor
 ≥ 80%. A contaminated or incomplete reference cannot establish admission.
+
+### Judge model pins
+
+Brief tasks are graded by two judges: claude-code (primary, decides the verdict)
+and codex (second, measures agreement). Pin both so a CLI update cannot change
+the grader between batteries. The baseline pins are `claude-opus-5-5` on the
+claude-code harness and `gpt-6.1-sol` on the codex harness. Before the first
+pinned battery, confirm that the target Codex harness accepts `gpt-6.1-sol`.
+
+```bash
+bin/hq-sew gap calibrate --harness codex --model MODEL_ID --reps 5 --wheelhouse /tmp/gap-wheelhouse --judge-model claude-opus-5-5 --second-judge-model gpt-6.1-sol
+bin/hq-sew gap run --harness codex --model MODEL_ID --arm floor --arm ceiling --reps 3 --wheelhouse /tmp/gap-wheelhouse --run-root /tmp/gap-battery --judge-model claude-opus-5-5 --second-judge-model gpt-6.1-sol
+```
+
+`--judge-model` pins the primary judge and `--second-judge-model` the second.
+With `SEW_GAP_JUDGES=claude-code` there is no second judge, and
+`--second-judge-model` is refused. The flags apply when the selected tasks
+include a brief; code tasks are graded by their verifier and record no judges.
+
+The calibration record and the battery's `runner-state.json` both carry a
+`judges` list with each judge's `model_id` and `model_origin`, plus
+`judge_warnings`. A battery whose judge models differ from its calibration's is
+refused before any state is written. Pass the same flags to both, or
+recalibrate. When either side reports `unrecorded` or the calibration predates
+judge recording, starting a battery requires `--allow-unverified-judges`.
+The battery manifest records the unverified comparison and the override.
+A brief battery can resume only with the same judges, known model IDs and
+model origins it recorded. Reuse the original pin flags and harness config
+even if the default resolves to the same model ID. Start a new run if the
+saved battery lacks known judge model IDs, including when it was started with
+the override. Judge entries inside each stored grade also carry the
+`model_id`, or `unrecorded`.
+
+Without `--second-judge-model`, GAP resolves the Codex config model before
+checking judge compatibility and passes that model to every Codex judge call
+in the invocation. The manifest records its config origin and warns that a
+later invocation can resolve a different model. A judge whose model is unknown
+runs on its harness default and is recorded as `unrecorded`, with a warning.
+`gap recalibrate` and `gap agree` take no judge flags yet.
 
 ## Project cost, run and resume
 
@@ -422,6 +467,11 @@ abort the pre-warm. URL transports cannot currently be observed by the stdio
 meter; they remain graded with availability unknown unless a completed matching
 transcript call proves availability. Use a pinned stdio bridge such as
 `npx -y mcp-remote@VERSION URL` to obtain handshake and spend evidence.
+
+Use the `firecrawl-mcp@3.42.0` stdio command from the provider manifest for
+refreshed Firecrawl cells. Searchlight requires its relay for this pin, filters
+tool discovery to the manifest, and rejects calls outside it before forwarding.
+The relay also rejects `firecrawl_scrape` with an `alexandria` argument.
 
 To repair terminal unavailable cells, keep the original matrix and calibration
 and add `--resume --rerun-unavailable`. This invocation selects only previously

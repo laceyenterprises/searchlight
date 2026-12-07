@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import logging
 import re
+import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
@@ -18,6 +20,17 @@ _IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
 _HANDLE = re.compile(r"@?[\w-][\w.-]{0,127}")
 _PUBLIC_HOST = re.compile(r"(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,63}")
 _PUBLIC_PATH = re.compile(r"(?:/@?[a-zA-Z0-9_~.-]*)*")
+_NAME_HASH = re.compile(r"[#\ufe5f\uff03]")
+# Treat blank Hangul fillers as space only when looking for comment boundaries.
+_COMMENT_SPACING = str.maketrans({char: " " for char in "\u115f\u1160\u3164\uffa0"})
+_LOGGER = logging.getLogger(__name__)
+# Unicode 17.0.0 DerivedCoreProperties.txt, Default_Ignorable_Code_Point.
+_DEFAULT_IGNORABLE = re.compile(
+    "[\u00ad\u034f\u061c\u115f-\u1160\u17b4-\u17b5\u180b-\u180f"
+    "\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff"
+    "\uffa0\ufff0-\ufff8\U0001bca0-\U0001bca3\U0001d173-\U0001d17a"
+    "\U000e0000-\U000e0fff]"
+)
 
 
 class PersonaError(SchemaError):
@@ -58,14 +71,29 @@ def _normalize_platform(value: object) -> str:
     return identifier(value, "account platform")
 
 
+def _strip_identity_formatting(value: str) -> str:
+    value = _DEFAULT_IGNORABLE.sub("", value)
+    return "".join(char for char in value if unicodedata.category(char) != "Cf")
+
+
+def _identity_text(value: str) -> str:
+    return unicodedata.normalize("NFKC", _strip_identity_formatting(value))
+
+
 def normalize_handle(value: object, where: str) -> str:
-    if not isinstance(value, str) or not _HANDLE.fullmatch(value.strip()):
-        raise PersonaError(f"{where} must be a handle, optionally starting with @")
-    return value.strip().removeprefix("@").casefold()
+    if isinstance(value, str):
+        cleaned = _strip_identity_formatting(value)
+        normalized = unicodedata.normalize("NFKC", cleaned).strip()
+        # Some valid handle characters expand to non-word characters in NFKC.
+        if _HANDLE.fullmatch(normalized) or _HANDLE.fullmatch(cleaned.strip()):
+            return normalized.removeprefix("@").casefold()
+    raise PersonaError(f"{where} must be a handle, optionally starting with @")
 
 
-def _name_key(value: str) -> str:
-    return " ".join(value.casefold().split())
+def _name_key(value: object) -> str:
+    if not isinstance(value, str):
+        raise PersonaError("creator name must be text")
+    return " ".join(_identity_text(value).casefold().split())
 
 
 @dataclass(frozen=True)
@@ -109,9 +137,18 @@ class OptOuts:
     names: frozenset[str] = frozenset()
 
     def matches_handle(self, platform: str, handle: str) -> bool:
-        platform = _normalize_platform(platform)
-        key = normalize_handle(handle, "account handle")
-        return key in self.handles or (platform, key) in self.accounts
+        account = (
+            _normalize_platform(platform),
+            normalize_handle(handle, "account handle"),
+        )
+        return self._matches_account(account)
+
+    def _matches_account(self, account: tuple[str, str]) -> bool:
+        _, handle = account
+        return handle in self.handles or account in self.accounts
+
+    def matches_name(self, name: object) -> bool:
+        return isinstance(name, str) and _name_key(name) in self.names
 
     def exclude(
         self, creators: Iterable[Creator]
@@ -127,11 +164,10 @@ class OptOuts:
             kept = []
             aliases = set(policy.accounts)
             for creator in remaining:
-                if _name_key(creator.name) in policy.names or any(
-                    policy.matches_handle(platform, handle)
-                    for platform, handle in creator.handles
-                ):
-                    aliases.update(creator.handles)
+                name = _name_key(creator.name)
+                accounts = creator.handles
+                if name in policy.names or any(map(policy._matches_account, accounts)):
+                    aliases.update(accounts)
                 else:
                     kept.append(creator)
             remaining = tuple(kept)
@@ -141,7 +177,7 @@ class OptOuts:
 
 
 def load_optouts(path: Path) -> OptOuts:
-    """Read one handle, platform:handle or name:display name per line."""
+    """Read handles, platform:handle, name:display name or name=exact name."""
     try:
         lines = path.read_text(encoding="utf-8").splitlines()
     except (OSError, UnicodeError):
@@ -150,17 +186,36 @@ def load_optouts(path: Path) -> OptOuts:
     accounts = set()
     names = set()
     for number, line in enumerate(lines, 1):
-        value = line.partition("#")[0].strip()
+        value = line.strip()
+        exact_name = value.startswith("name=")
+        if not exact_name and not value.startswith("name:"):
+            value = value.partition("#")[0].strip()
         if not value:
             continue
         where = f"optout.txt line {number}"
-        platform, separator, entry = value.partition(":")
+        platform, separator, entry = value.partition("=" if exact_name else ":")
         if not separator:
             handles.add(normalize_handle(value, where))
         elif platform == "name":
-            if not entry.strip():
+            name = _name_key(entry)
+            if not name:
                 raise PersonaError(f"{where} requires a display name")
-            names.add(_name_key(entry))
+            names.add(name)
+            if exact_name:
+                continue
+            # A literal hash can appear before the actual legacy comment.
+            prefixes = set()
+            for marker in _NAME_HASH.finditer(entry):
+                prefix = entry[: marker.start()]
+                boundary = _identity_text(prefix.translate(_COMMENT_SPACING))
+                if boundary[-1:].isspace() and (key := _name_key(prefix)):
+                    prefixes.add(key)
+            if prefixes:
+                names.update(prefixes)
+                _LOGGER.warning(
+                    "%s also matches legacy comment prefixes; use name= for an exact name",
+                    where,
+                )
         else:
             accounts.add((identifier(platform, where), normalize_handle(entry, where)))
     return OptOuts(frozenset(handles), frozenset(accounts), frozenset(names))
