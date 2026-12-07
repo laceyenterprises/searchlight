@@ -572,7 +572,7 @@ def test_discovery_coverage_requires_observed_matching_identity(tmp_path, change
 
 # SLUP-01: price-table refresh.
 
-# These research APIs use params.model to select a vendor product or tier.
+# These APIs use params.model to select a vendor product or tier.
 VENDOR_MODEL_SELECTORS = {
     ("brave", "answers"),
     ("brave", "research"),
@@ -956,3 +956,185 @@ def test_brave_answers_report_prices_both_query_and_tokens(
     markdown = (run_dir / "report.md").read_text(encoding="utf-8")
     row = next(line for line in markdown.splitlines() if line.startswith("| brave-answers |"))
     assert row.endswith(f"| {display_cost} |")
+
+
+@pytest.fixture(
+    params=[
+        pytest.param(None, id="manifest-pin"),
+        pytest.param(["firecrawl-mcp@3.43.0"], id="new-pin"),
+        pytest.param(["firecrawl-mcp"], id="unpinned"),
+        pytest.param(["github:mendableai/firecrawl-mcp-server"], id="git-package"),
+        pytest.param(["--package=firecrawl-mcp@3.42.0", "firecrawl-mcp"], id="inline-package"),
+        pytest.param(["--package", "firecrawl-mcp@3.43.0", "firecrawl-mcp"], id="separate-package"),
+    ],
+)
+def restricted_firecrawl_args(request):
+    if request.param is None:
+        return _manifest()["providers"]["firecrawl"]["args"]
+    return ["-y", *request.param]
+
+
+def test_refreshed_firecrawl_stdio_filters_discovery_and_calls(tmp_path, restricted_firecrawl_args):
+    arm = _manifest()["providers"]["firecrawl"]
+    allowed = arm["enabled_tools"]
+    vendor = tmp_path / "vendor.py"
+    vendor.write_text(
+        """import json
+import sys
+
+allowed = json.loads(sys.argv[-1])
+for line in sys.stdin:
+    request = json.loads(line)
+    if request["method"] == "tools/list":
+        result = {
+            "tools": [{"name": name} for name in [*allowed, "people_company_enrich"]],
+            "nextCursor": "page-2",
+        }
+    else:
+        params = request["params"]
+        assert params["name"] in allowed
+        assert "alexandria" not in params.get("arguments", {})
+        result = {"content": [{"type": "text", "text": params["name"]}]}
+    print(json.dumps({"jsonrpc": "2.0", "id": request["id"], "result": result}), flush=True)
+""",
+        encoding="utf-8",
+    )
+    call_dir = tmp_path / "provider-calls"
+    config = metered_server_config(
+        {
+            **arm,
+            "command": sys.executable,
+            "args": [str(vendor), *restricted_firecrawl_args, json.dumps(allowed)],
+        },
+        provider_id="firecrawl",
+        run_id="run-1",
+        call_dir=call_dir,
+    )
+    requests = [
+        {"id": 1, "method": "tools/list"},
+        {"id": 2, "method": "tools/call", "params": {"name": "people_company_enrich"}},
+        {"id": 3, "method": "tools/call", "params": {"name": "firecrawl_search"}},
+        {
+            "id": 4,
+            "method": "tools/call",
+            "params": {"name": "firecrawl_scrape", "arguments": {"alexandria": {}}},
+        },
+        {
+            "id": 5,
+            "method": "tools/call",
+            "params": {"name": "firecrawl_scrape", "arguments": {"url": "https://example.test"}},
+        },
+    ]
+    result = subprocess.run(
+        [config["command"], *config["args"]],
+        env={**os.environ, **config["env"]},
+        input="".join(json.dumps({"jsonrpc": "2.0", **req}) + "\n" for req in requests),
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    assert result.returncode == 0, result.stderr
+    responses = {reply["id"]: reply for reply in map(json.loads, result.stdout.splitlines())}
+    assert responses[1]["result"] == {
+        "tools": [{"name": name} for name in allowed],
+        "nextCursor": "page-2",
+    }
+    assert responses[2]["error"]["code"] == responses[4]["error"]["code"] == -32602
+    assert responses[3]["result"]["content"][0]["text"] == "firecrawl_search"
+    assert responses[5]["result"]["content"][0]["text"] == "firecrawl_scrape"
+    records = [json.loads(path.read_text()) for path in call_dir.glob("*-*.json")]
+    assert {record["operation"] for record in records} == {"firecrawl_search", "firecrawl_scrape"}
+
+
+def test_refreshed_firecrawl_cannot_launch_without_the_relay(
+    tmp_path, monkeypatch, restricted_firecrawl_args, capsys
+):
+    from sew import mcp_meter
+
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    monkeypatch.setattr(mcp_meter.os, "execvpe", lambda *_: pytest.fail("vendor launch attempted"))
+    with pytest.raises(RuntimeError, match="firecrawl tool restriction requires the MCP relay"):
+        metered_server_config(
+            {"command": "npx", "args": restricted_firecrawl_args},
+            provider_id="firecrawl",
+            run_id="run-1",
+            call_dir=tmp_path,
+        )
+    with pytest.raises(SystemExit) as exit_info:
+        mcp_meter.main([
+            "--provider", "firecrawl", "--run-id", "run-1", "--call-dir", str(tmp_path),
+            "--", "npx", *restricted_firecrawl_args,
+        ])
+    assert exit_info.value.code == 2
+    assert "firecrawl tool restriction requires the MCP relay" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("server_config", [
+    {"command": "firecrawl-mcp"},
+    {"command": "npx", "args": ["-y", "firecrawl-mcp@3.26.0", "other-command"]},
+])
+def test_other_firecrawl_launches_require_the_relay(tmp_path, monkeypatch, server_config):
+    from sew import mcp_meter
+
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    with pytest.raises(RuntimeError, match="firecrawl tool restriction requires the MCP relay"):
+        metered_server_config(
+            server_config, provider_id="firecrawl", run_id="run-1", call_dir=tmp_path
+        )
+
+
+@pytest.mark.parametrize("server_config", [
+    {"url": "https://example.test/mcp"},
+    {"command": "firecrawl-mcp", "args": "invalid"},
+])
+def test_firecrawl_rejects_configs_the_relay_cannot_wrap(tmp_path, server_config):
+    with pytest.raises(ValueError, match="require a stdio command and an args list"):
+        metered_server_config(
+            server_config, provider_id="firecrawl", run_id="run-1", call_dir=tmp_path
+        )
+
+
+@pytest.mark.parametrize("inline_package", [False, True])
+@pytest.mark.parametrize("rotated", [False, True])
+def test_firecrawl_baseline_can_run_without_the_relay(tmp_path, monkeypatch, inline_package, rotated):
+    from sew import mcp_meter, pricing_coverage
+
+    manifest = _manifest()
+    baseline = manifest["baseline_providers"]["firecrawl@baseline"]
+    if rotated:
+        live = manifest["providers"]["firecrawl"]
+        baseline["args"] = live["args"]
+        live["args"] = ["-y", "firecrawl-mcp@3.43.0"]
+    monkeypatch.setattr(pricing_coverage, "load_provider_arm_manifest", lambda: manifest)
+    args = baseline["args"]
+    if inline_package:
+        args = ["-y", f"--package={args[-1]}", "firecrawl-mcp"]
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    assert metered_server_config(
+        {**baseline, "args": args}, provider_id="firecrawl", run_id="run-1", call_dir=tmp_path
+    ) is None
+
+    def exec_baseline(command, argv, _env):
+        assert command == baseline["command"]
+        assert argv == [command, *args]
+        raise SystemExit(0)
+
+    monkeypatch.setattr(mcp_meter.os, "execvpe", exec_baseline)
+    with pytest.raises(SystemExit) as exit_info:
+        mcp_meter.main([
+            "--provider", "firecrawl", "--run-id", "run-1", "--call-dir", str(tmp_path),
+            "--", baseline["command"], *args,
+        ])
+    assert exit_info.value.code == 0
+
+
+def test_firecrawl_live_launch_stays_restricted_if_the_baseline_matches(tmp_path, monkeypatch):
+    from sew import mcp_meter, pricing_coverage
+
+    manifest = _manifest()
+    live = manifest["providers"]["firecrawl"]
+    manifest["baseline_providers"]["firecrawl@baseline"] = live
+    monkeypatch.setattr(pricing_coverage, "load_provider_arm_manifest", lambda: manifest)
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    with pytest.raises(RuntimeError, match="firecrawl tool restriction requires the MCP relay"):
+        metered_server_config(live, provider_id="firecrawl", run_id="run-1", call_dir=tmp_path)

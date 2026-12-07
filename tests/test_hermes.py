@@ -157,16 +157,50 @@ print('final answer')
 
 @pytest.mark.parametrize(('version', 'status'), [
     ('0.16.0 (2026.6.5)', 'ok (Hermes Agent 0.16.0)'),
-    ('0.23.6', 'unsupported version; Hermes Agent 0.16.0 required'),
-    ('0.16.0+canary', 'unsupported version; Hermes Agent 0.16.0 required'),
+    ('0.23.6', 'unsupported version 0.23.6; Hermes Agent 0.16.0 required'),
+    ('0.16.0+canary', 'unsupported version 0.16.0+canary; Hermes Agent 0.16.0 required'),
+    ('0.16.0\033[31m', 'version unverified; Hermes Agent 0.16.0 required'),
 ])
-def test_doctor_qualified_version(tmp_path, version, status):
+def test_doctor_qualified_version(tmp_path, monkeypatch, version, status):
     from sew.doctor import doctor
-    binary = tmp_path / 'hermes'
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / 'bin').mkdir()
+    binary = tmp_path / 'bin' / 'custom-hermes'
     binary.write_text(f'#!/bin/sh\necho "Hermes Agent v{version}"\n')
     binary.chmod(0o755)
-    text = doctor({'PATH': str(tmp_path), 'SEW_HOST': 'standalone', 'SEW_STATE_ROOT': str(tmp_path / 'state')})
+    text = doctor({'PATH': 'bin', 'SEW_HERMES_BIN': binary.name,
+                   'SEW_HOST': 'standalone', 'SEW_STATE_ROOT': str(tmp_path / 'state')})
     assert f'hermes: {status}' in text
+
+
+def test_version_probe_timeout_diagnostic(monkeypatch):
+    from sew.harnesses import hermes
+
+    def timeout(argv, **kwargs):
+        raise hermes.subprocess.TimeoutExpired(argv, kwargs['timeout'])
+
+    monkeypatch.setattr(hermes.subprocess, 'run', timeout)
+    assert hermes.version_refusal(['hermes'], {}).startswith('version check failed (timed out);')
+
+
+@pytest.mark.parametrize(('command', 'error'), [('hermes', TypeError), (b'hermes', TypeError), ([], ValueError)])
+def test_version_probe_requires_argv(command, error):
+    from sew.harnesses import hermes
+
+    with pytest.raises(error):
+        hermes.version_refusal(command, {})
+
+
+def test_version_probe_distinguishes_home_setup_and_launch_errors(tmp_path):
+    from sew.harnesses import hermes
+
+    command = [str(tmp_path / 'missing-executable')]
+    assert hermes.version_refusal(command, {}, scratch=tmp_path / 'missing-scratch').startswith(
+        'version check failed (could not set up or clean up probe home);'
+    )
+    assert hermes.version_refusal(command, {}, scratch=tmp_path).startswith(
+        'version check failed (could not start probe);'
+    )
 
 
 @pytest.mark.parametrize('model, status', [(None, 'unsupported'), ('litellm/glm-5.2', 'not_applicable')])

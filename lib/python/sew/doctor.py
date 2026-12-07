@@ -54,7 +54,7 @@ def doctor(env: Mapping[str, str] | None = None) -> str:
         if spec.id == "hermes" and binary:
             from .harnesses.hermes import QUALIFIED_VERSION, version_refusal
 
-            status = version_refusal(os.path.abspath(binary), env) or f"ok (Hermes Agent {QUALIFIED_VERSION})"
+            status = version_refusal([os.path.abspath(binary)], env) or f"ok (Hermes Agent {QUALIFIED_VERSION})"
         if spec.id == "pi" and binary:
             from .pi_live import version_status
             try:

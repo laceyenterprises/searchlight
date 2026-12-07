@@ -855,7 +855,7 @@ def run_live_harness(
                     if executable is None:
                         raise LiveHarnessRefused("Hermes executable unavailable; set SEW_HERMES_BIN")
                     binary = os.path.abspath(executable)
-                    if refusal := version_refusal(binary, child_env):
+                    if not config.workspace_profile and (refusal := version_refusal([binary], child_env)):
                         raise LiveHarnessRefused(f"Hermes launch refused: {refusal}")
                     argv[0] = binary
                 # Isolated adapters may carry server credentials as a JSON env
@@ -898,6 +898,16 @@ def run_live_harness(
                             wheelhouse=config.wheelhouse,
                         )
                     )
+                    if config.harness_id == "hermes":
+                        # Use the qualified wrapper and its resolved executable.
+                        # The probe's disposable home must be inside the sandbox.
+                        if list(argv[-len(harness_argv):]) != harness_argv:
+                            raise LiveHarnessRefused(
+                                "Hermes launch refused: sandbox wrapper did not preserve the harness command"
+                            )
+                        probe_command = argv[:len(argv) - len(harness_argv) + 1]
+                        if refusal := version_refusal(probe_command, child_env, scratch=scratch_path.resolve()):
+                            raise LiveHarnessRefused(f"Hermes launch refused: {refusal}")
                     if config.harness_id == "claude-code":
                         from .gap.workspace import qualify_claude_code
 
