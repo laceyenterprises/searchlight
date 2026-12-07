@@ -305,7 +305,7 @@ Engineers from every tested service will read this. These are the limits to keep
 | Tavily | stdio MCP server | `tavily-mcp@0.2.22` | 5 (search, extract, crawl, map, research) |
 | Exa | stdio MCP server | `exa-mcp-server@3.5.1` | 2 (`web_search_exa`, `web_fetch_exa`) at defaults: `auto`, 10 results, highlights |
 | Parallel | hosted MCP via `mcp-remote@0.17.4` | `search.parallel.ai/mcp-oauth` | 2 (`web_search`, `web_fetch`), no mode override |
-| Firecrawl | stdio MCP server | `firecrawl-mcp@3.42.0` | 29 (search, scrape, crawl, map, extract, agent, research, monitor, …) |
+| Firecrawl | stdio MCP server | `firecrawl-mcp@3.42.0` | 29 pricing entries, 26 tools exposed by the relay (search, scrape, crawl, map, agent, research, monitor, …) |
 | Perplexity | stdio MCP server | `@perplexity-ai/mcp-server@1.5.0` | 4 (search, ask, research, reason) |
 | native | harness built-in | Claude Code 2.1.282 / codex `--search` | WebSearch + WebFetch (Claude Code); built-in search and page views (codex) |
 | native (OSS) | harness built-in | Opencode >= 1.19.6 (pending re-qualification) | `websearch` + `webfetch` (Opencode); not applicable on Hermes Agent and Pi |
@@ -409,8 +409,8 @@ flowchart LR
   applicable on an OSS model. GAP: yes.
 - **Hermes Agent** (`hermes` 0.16.0, `SEW_HERMES_BIN`): a `litellm/<route>` only. Built-in search: not
   applicable. GAP code cells use the portable sandbox.
-- **Opencode** (`opencode` 1.19.6 or newer, pending re-qualification; `SEW_OPENCODE_BIN`): a `litellm/<route>` only. Built-in search:
-  `websearch` + `webfetch`. GAP: not yet.
+- **Opencode** (`opencode` 1.19.6 or newer, pending re-qualification; `SEW_OPENCODE_BIN`):
+  a `litellm/<route>` only. Built-in search: `websearch` + `webfetch`. GAP: not yet.
 - **Pi** (`pi` 1.8.0 or newer, pending re-qualification, from npm `@earendil-works/pi-coding-agent`
   with Node.js 22.19.0 or newer; `SEW_PI_BIN`): a `litellm/<route>` only. Built-in search:
   not applicable. GAP: not yet.
@@ -510,7 +510,7 @@ space per panel, and expands the finding's height to fit every row.
 
 ### Hermes Agent search cells
 
-Hermes Agent cells require Hermes 0.16.0 and the opt-in OSS
+Hermes Agent cells require exactly Hermes 0.16.0 and the opt-in OSS
 configuration described above. Set `SEW_HERMES_BIN` to override its binary.
 Select an explicit `litellm/<route>` model. Each cell creates a fresh
 `HERMES_HOME/config.yaml`, uses a custom OpenAI-compatible provider with the
@@ -521,9 +521,10 @@ toolsets under the bench's portable sandbox; see
 [OSS harness code cells](lib/python/sew/gap/WORKSPACE.md#ohm-08-oss-harness-code-cells).
 
 The adapter checks the executable's version before launching a canary or task.
-Hermes 0.16.0 runs the one-shot turn in the cell process group. Hermes 0.23.6
-uses a separate gateway whose loopback port and process lifetime the cell does
-not control. The adapter uses `hermes -z PROMPT -m ROUTE --provider custom:searchlight
+Hermes 0.16.0 runs the one-shot turn in the cell process group. In Hermes 0.23.6,
+`-z` connects to a separate gateway. [Hermes 0.23.6 source](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/hermes_cli/gateway_chat.py#L185-L196)
+
+The adapter uses `hermes -z PROMPT -m ROUTE --provider custom:searchlight
 --ignore-rules` (plus `-t SERVER` for provider arms). One-shot stdout contains only final text. The driver polls
 `HERMES_HOME/state.db` for machine-readable messages, tool calls and session
 usage. A separate thread reads stdout; the driver waits at most 50 ms for queued
@@ -544,9 +545,13 @@ Opencode >= 1.19.6 (pending re-qualification) with OSS models, including its cli
 ### Pi search cells (support only)
 
 Pi requires version 1.8.0 or newer (pending re-qualification; npm package
-`@earendil-works/pi-coding-agent`), Node.js 22.19.0 or newer, an enabled `oss` configuration,
-a catalog `litellm/<route>` model and a scoped LiteLLM key. `sew doctor` checks
-its version; `SEW_PI_BIN` selects an alternate binary. Preview a cell without
+`@earendil-works/pi-coding-agent`), Node.js 22.19.0 or newer, an enabled `oss`
+configuration, a catalog `litellm/<route>` model and a scoped LiteLLM key.
+Pi 1.8.0 declares `engines.node` as `>=22.19.0` in its
+[npm metadata](https://registry.npmjs.org/@earendil-works%2fpi-coding-agent/1.8.0).
+
+`sew doctor` runs `pi --version` and does not check the Node.js version
+separately. `SEW_PI_BIN` selects an alternate binary. Preview a cell without
 calling a model:
 
 ```sh

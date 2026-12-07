@@ -159,7 +159,19 @@ def slots(value: Any) -> set[str]:
 
 def load_set(set_id: str, root: Path | None = None) -> InsightSet:
     path = (root or module_root()) / SET_DIR / f"{set_id}.json"
+    return _load_set(path, set_id)
+
+
+def load_set_file(path: str | Path) -> InsightSet:
+    """Load an INS set from a path, including a topic's ``<id>.set.json``."""
+    path = Path(path)
+    return _load_set(path, path.stem, topic_filename=path.name.endswith(".set.json"))
+
+
+def _load_set(path: Path, set_id: str, *, topic_filename: bool = False) -> InsightSet:
     doc = _read_json(path)
+    if topic_filename and doc.get("set_id") == set_id.removesuffix(".set"):
+        set_id = set_id.removesuffix(".set")
     if doc.get("set_id") != set_id:
         raise InsightError(f"{path}: set_id must equal the file name ({set_id})")
     context = doc.get("context_for_judges")

@@ -9,7 +9,7 @@
       {
         "url": "https://x.com/example_voice",
         "title": "Example Voice",
-        "summary": "{\"profiles\": [{\"source_url\": \"https://x.com/example_voice\", \"handle\": \"@Example_Voice\", \"name\": \"Example Voice\", \"followers\": 2026}], \"posts\": [{\"source_url\": \"https://x.com/example_voice/status/101\", \"author_handle\": \"@Example_Voice\", \"published_on\": \"2026-12-03T15:00:00Z\", \"is_repost\": false, \"reactions\": 26, \"comments\": 4, \"debug\": \"contact@example.invalid\"}, {\"source_url\": \"https://x.com/example_voice/status/102\", \"author_handle\": \"example_voice\", \"published_on\": \"2026-12-03\", \"is_repost\": true, \"reactions\": 950}, {\"source_url\": \"https://x.com/example_other/status/103\", \"author_handle\": \"example_other\", \"published_on\": \"2026-12-03\", \"is_repost\": false, \"mentions\": [\"example_voice\"]}, {\"source_url\": \"https://x.com/example_voice/status/104\", \"author_handle\": \"example_voice\", \"published_on\": \"2026-12-03\", \"is_repost\": false, \"is_quote\": true}, {\"source_url\": \"https://x.com/example_voice/status/105\", \"author_handle\": \"example_voice\", \"published_on\": \"2026-12-03\"}, {\"source_url\": \"https://x.com/example_voice/status/101?tracking=example\", \"author_handle\": \"example_voice\", \"published_on\": \"2026-12-03\", \"is_repost\": false, \"reactions\": 27}]}"
+        "summary": "{\"profiles\": [{\"source_url\": \"https://x.com/example_voice\", \"handle\": \"@Example_Voice\", \"name\": \"Example Voice\", \"followers\": 2026}], \"posts\": [{\"source_url\": \"https://x.com/example_voice/status/101\", \"author_handle\": \"@Example_Voice\", \"published_on\": \"2026-12-03T15:00:00Z\", \"is_repost\": false, \"reactions\": 26, \"comments\": 4, \"debug\": \"contact@example.invalid\", \"is_quote\": false}, {\"source_url\": \"https://x.com/example_voice/status/102\", \"author_handle\": \"example_voice\", \"published_on\": \"2026-12-03\", \"is_repost\": true, \"reactions\": 950}, {\"source_url\": \"https://x.com/example_other/status/103\", \"author_handle\": \"example_other\", \"published_on\": \"2026-12-03\", \"is_repost\": false, \"mentions\": [\"example_voice\"]}, {\"source_url\": \"https://x.com/example_voice/status/104\", \"author_handle\": \"example_voice\", \"published_on\": \"2026-12-03\", \"is_repost\": false, \"is_quote\": true}, {\"source_url\": \"https://x.com/example_voice/status/105\", \"author_handle\": \"example_voice\", \"published_on\": \"2026-12-03\"}, {\"source_url\": \"https://x.com/example_voice/status/101?tracking=example\", \"author_handle\": \"example_voice\", \"published_on\": \"2026-12-03\", \"is_repost\": false, \"reactions\": 27, \"is_quote\": false}]}"
       },
       {
         "url": "https://x.com/example_voice",
@@ -56,7 +56,8 @@
             "is_repost": false,
             "reactions": 26,
             "comments": 4,
-            "debug": "contact@example.invalid"
+            "debug": "contact@example.invalid",
+            "is_quote": false
           },
           {
             "source_url": "https://x.com/example_voice/status/102",
@@ -91,13 +92,15 @@
             "author_handle": "example_voice",
             "published_on": "2026-12-03",
             "is_repost": false,
-            "reactions": 27
+            "reactions": 27,
+            "is_quote": false
           },
           {
             "source_url": "https://x.com/example_voice/status/999",
             "author_handle": "example_voice",
             "published_on": "2026-12-02",
-            "is_repost": false
+            "is_repost": false,
+            "is_quote": false
           }
         ]
       },
