@@ -15,6 +15,7 @@ from conftest import MODULE_ROOT
 from sew import agent_lane
 from sew.arms import PROVIDER_SERVER_NAMES
 from sew.cost_model import load_price_table, vendor_call, vendor_call_cost
+from sew.insight.catalog import slots
 from sew.mcp_meter import metered_server_config, parallel_search_settings
 from sew.pricing_coverage import (
     configured_pricing_tools,
@@ -28,7 +29,16 @@ from test_mcp_meter import _call, _meter, _text
 
 REFRESH_DATE = "2026-12-06"
 PROFILES = MODULE_ROOT / "config/insight/profiles"
-FIXTURES = json.loads((MODULE_ROOT / "fixtures/pricing/vendor-calls.json").read_text())
+PRICING_FIXTURE_DIR = MODULE_ROOT / "fixtures/pricing"
+FIXTURES = json.loads((PRICING_FIXTURE_DIR / "vendor-calls.json").read_text())
+MCP_TOOL_LISTS = json.loads((PRICING_FIXTURE_DIR / "mcp-tool-lists.json").read_text())
+FIRECRAWL_DATA_TOOLS = {
+    "alexandria_library_search",
+    "alexandria_library_read",
+    "people_company_search",
+    "people_company_enrich",
+    "jobs_search",
+}
 
 
 def _price(record):
@@ -199,17 +209,43 @@ def _manifest():
 def test_firecrawl_data_tools_stay_out_of_the_allow_list():
     """SLUP-04: structured-data lookups are not web search and are billed per capability."""
     manifest = _manifest()
-    data_tools = {
-        "alexandria_library_search",
-        "alexandria_library_read",
-        "people_company_search",
-        "people_company_enrich",
-        "jobs_search",
-    }
     for arm in ("firecrawl", "firecrawl@baseline"):
         tools = (manifest["providers"] | manifest["baseline_providers"])[arm]["enabled_tools"]
-        assert not data_tools & set(tools)
+        assert not FIRECRAWL_DATA_TOOLS & set(tools)
         assert not [t for t in tools if t.startswith(("alexandria", "people_company", "jobs_"))]
+
+
+@pytest.mark.parametrize(
+    "arm_id,excluded,unlisted",
+    [
+        ("brave", {"brave_answers"}, set()),
+        ("brave@baseline", set(), set()),
+        (
+            "firecrawl",
+            FIRECRAWL_DATA_TOOLS | {
+                "firecrawl_gov_search",
+                "firecrawl_research_lookup_protein",
+                "firecrawl_save_skill",
+            },
+            # 3.26.0 advertises all three. The two pins share a pricing allow-list.
+            {"firecrawl_extract", "firecrawl_find_tools", "firecrawl_research_search_github"},
+        ),
+        ("firecrawl@baseline", set(), set()),
+        ("perplexity", {"perplexity_context"}, set()),
+        ("perplexity@baseline", set(), set()),
+    ],
+)
+def test_allow_lists_match_pinned_stdio_discovery(arm_id, excluded, unlisted):
+    # Regenerate with bin/capture-mcp-tool-lists as described in changes/SLUP-04.md.
+    manifest = _manifest()
+    snapshot = MCP_TOOL_LISTS[arm_id]
+    arm = (manifest["providers"] | manifest["baseline_providers"])[arm_id]
+    assert (snapshot["command"], snapshot["args"]) == (arm["command"], arm["args"])
+    assert not arm.get("env"), "the capture uses default server settings"
+    advertised = set(snapshot["tools"])
+    enabled = set(arm["enabled_tools"])
+    assert enabled - advertised == unlisted
+    assert advertised - enabled == excluded
 
 
 @pytest.mark.parametrize(
@@ -223,22 +259,23 @@ def test_firecrawl_data_tools_stay_out_of_the_allow_list():
 def test_refreshed_stdio_filters_discovery_and_calls(tmp_path, provider, excluded, search):
     arm = _manifest()["providers"][provider]
     allowed = arm["enabled_tools"]
+    advertised = MCP_TOOL_LISTS[provider]["tools"]
     vendor = tmp_path / "vendor.py"
     vendor.write_text(
         """import json
 import sys
 
-allowed, excluded = json.loads(sys.argv[-1])
+advertised = json.loads(sys.argv[-1])
 for line in sys.stdin:
     request = json.loads(line)
     if request["method"] == "tools/list":
         result = {
-            "tools": [{"name": name} for name in [*allowed, excluded]],
+            "tools": [{"name": name} for name in advertised],
             "nextCursor": "page-2",
         }
     else:
         params = request["params"]
-        assert params["name"] in allowed
+        assert params["name"] in advertised
         assert "alexandria" not in params.get("arguments", {})
         result = {"content": [{"type": "text", "text": params["name"]}]}
     print(json.dumps({"jsonrpc": "2.0", "id": request["id"], "result": result}), flush=True)
@@ -250,7 +287,7 @@ for line in sys.stdin:
         {
             **arm,
             "command": sys.executable,
-            "args": [str(vendor), *arm["args"], json.dumps([allowed, excluded])],
+            "args": [str(vendor), *arm["args"], json.dumps(advertised)],
         },
         provider_id=provider,
         run_id="run-1",
@@ -277,7 +314,7 @@ for line in sys.stdin:
     assert result.returncode == 0, result.stderr
     responses = {reply["id"]: reply for reply in map(json.loads, result.stdout.splitlines())}
     assert responses[1]["result"] == {
-        "tools": [{"name": name} for name in allowed],
+        "tools": [{"name": name} for name in advertised if name in allowed],
         "nextCursor": "page-2",
     }
     for call_id in blocked:
@@ -535,20 +572,37 @@ def test_discovery_coverage_requires_observed_matching_identity(tmp_path, change
 
 # SLUP-01: price-table refresh.
 
-LLM_PREFIXES = ("claude-", "gpt-", "grok-", "gemini-")
+# These research APIs use params.model to select a vendor product or tier.
+VENDOR_MODEL_SELECTORS = {("brave", "research"), ("firecrawl", "research"), ("tavily", "research")}
 
 
-def _profile_price_needs():
-    """Every model id and vendor tier a shipped insight profile calls for."""
+def _profile_price_needs(directory):
+    """Collect literal model IDs and vendor tariffs from insight profiles."""
     needs = set()
-    for path in sorted(PROFILES.glob("*.json")):
+    for path in sorted(directory.glob("*.json")):
         if path.name == "_shared.json":
             continue
-        arm = path.stem.split(".")[0]
-        params = json.loads(path.read_text())["params"]
-        model = params.get("model")
-        if isinstance(model, str) and model.startswith(LLM_PREFIXES):
-            needs.add(("model", model))
+        profile = json.loads(path.read_text())
+        arm, operation = profile.get("arm"), profile.get("operation")
+        assert [arm, operation] == path.stem.split(".", 2)[:2], (
+            f"{path}: arm and operation must match the profile filename "
+            f"(got arm={arm!r}, operation={operation!r})"
+        )
+        params = profile["params"]
+        models = []
+        if "model" in params:
+            model = params["model"]
+            assert isinstance(model, str), f"{path}: params.model must be a string"
+            if (arm, operation) not in VENDOR_MODEL_SELECTORS:
+                models.append(model)
+        cli = params.get("cli", [])
+        assert isinstance(cli, list) and all(isinstance(arg, str) for arg in cli), (
+            f"{path}: params.cli must be a list of strings"
+        )
+        models.extend(value for flag, value in zip(cli, cli[1:]) if flag in ("-m", "--model"))
+        models.extend(arg.removeprefix("--model=") for arg in cli if arg.startswith("--model="))
+        # Placeholder values resolve from the run configuration.
+        needs.update(("model", model) for model in models if not slots(model))
         if arm == "exa" and "effort" in params:
             needs.add(("exa", f"agent:{params['effort']}"))
         if arm == "exa" and "type" in params:
@@ -571,7 +625,7 @@ def _profile_price_needs():
 
 def test_every_model_and_tool_a_profile_names_has_a_price_row():
     table = load_price_table()
-    needs = _profile_price_needs()
+    needs = _profile_price_needs(PROFILES)
     assert ("model", "claude-opus-5-5") in needs and ("xai", "web_search") in needs
     assert ("exa", "agent:high") in needs and ("parallel-web", "task:ultra") in needs
     missing = [
@@ -584,6 +638,71 @@ def test_every_model_and_tool_a_profile_names_has_a_price_row():
     # The Perplexity high effort runs gpt-6.1-terra inside the vendor's API; the
     # extractor for the insight bakeoff is claude-sonnet-5-5.
     assert {"gpt-6.1-terra", "claude-sonnet-5-5"} <= set(table.models)
+
+
+@pytest.mark.parametrize(
+    "arm,operation,params",
+    [
+        ("claude-native", "research", {"model": "mistral/example-model"}),
+        ("new-provider", "research", {"model": "mistral/example-model"}),
+        ("codex-native", "search", {"cli": ["codex", "exec", "--model", "mistral/example-model"]}),
+        ("codex-native", "search", {"cli": ["codex", "exec", "-m", "mistral/example-model"]}),
+        ("claude-native", "search", {"cli": ["claude", "--model=mistral/example-model"]}),
+        ("tavily", "search", {"model": "mistral/example-model"}),
+    ],
+)
+def test_profile_price_needs_includes_models_with_unfamiliar_ids(tmp_path, arm, operation, params):
+    profile = {"arm": arm, "operation": operation, "params": params}
+    (tmp_path / f"{arm}.{operation}.json").write_text(json.dumps(profile))
+    assert _profile_price_needs(tmp_path) == {("model", "mistral/example-model")}
+
+
+@pytest.mark.parametrize(
+    "arm,operation,params,expected",
+    [
+        ("tavily", "research", {"model": "pro"}, set()),
+        ("firecrawl", "research", {"model": "spark-2"}, set()),
+        ("brave", "research", {"model": "brave"}, {("brave-answers", "answers:request")}),
+        ("claude-native", "research", {"model": "{{EXTRACTOR_MODEL}}"}, set()),
+        ("codex-native", "search", {"cli": ["codex", "exec", "--model", "{{CODEX_MODEL}}"]}, set()),
+        ("codex-native", "search", {"cli": ["codex", "exec", "-m", "{{CODEX_MODEL}}"]}, set()),
+        ("claude-native", "search", {"cli": ["claude", "--model={{EXTRACTOR_MODEL}}"]}, set()),
+    ],
+)
+def test_profile_price_needs_exempts_vendor_selectors_and_placeholders(
+    tmp_path, arm, operation, params, expected
+):
+    profile = {"arm": arm, "operation": operation, "params": params}
+    (tmp_path / f"{arm}.{operation}.json").write_text(json.dumps(profile))
+    assert _profile_price_needs(tmp_path) == expected
+
+
+@pytest.mark.parametrize("model", [None, ["model"], {"id": "model"}])
+def test_profile_price_needs_rejects_non_string_models(tmp_path, model):
+    path = tmp_path / "claude-native.research.json"
+    profile = {"arm": "claude-native", "operation": "research", "params": {"model": model}}
+    path.write_text(json.dumps(profile))
+    with pytest.raises(AssertionError, match=r"params\.model must be a string") as exc:
+        _profile_price_needs(tmp_path)
+    assert str(path) in str(exc.value)
+
+
+@pytest.mark.parametrize(
+    "identity",
+    [
+        {"operation": "research"},
+        {"arm": "exa"},
+        {"arm": "other", "operation": "research"},
+        {"arm": "exa", "operation": "search"},
+    ],
+    ids=["missing-arm", "missing-operation", "wrong-arm", "wrong-operation"],
+)
+def test_profile_price_needs_rejects_invalid_identity(tmp_path, identity):
+    path = tmp_path / "exa.research.xhigh.json"
+    path.write_text(json.dumps({**identity, "params": {"effort": "xhigh"}}))
+    with pytest.raises(AssertionError, match="must match the profile filename") as exc:
+        _profile_price_needs(tmp_path)
+    assert str(path) in str(exc.value)
 
 
 def test_refreshed_rows_carry_the_refresh_date():

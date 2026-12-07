@@ -58,6 +58,14 @@ def test_shipped_price_table_loads_and_every_entry_has_a_receipt(table):
         assert entry["as_of"]
 
 
+def test_price_table_rejects_empty_additional_result_tiers(table):
+    exa = {**table.vendors["exa"], "additional_result_tiers": []}
+    document = {"version": 1, "vendors": {"exa": exa}, "models": {}}
+
+    with pytest.raises(PriceTableError, match=r"vendors\.exa\.additional_result_tiers.*non-empty"):
+        parse_price_table(document)
+
+
 def test_price_entry_without_source_or_timestamp_is_refused():
     base = {
         "version": 1,
@@ -93,6 +101,37 @@ def test_price_entry_without_source_or_timestamp_is_refused():
         broken["models"]["m"][key] = value
         with pytest.raises(PriceTableError, match=key):
             parse_price_table(broken)
+
+
+@pytest.mark.parametrize(
+    ("overrides", "missing_rate", "field"),
+    [
+        ({}, True, "usd_per_additional_result"),
+        ({"additional_result_tiers": "search:auto"}, False, "additional_result_tiers"),
+        ({"additional_result_tiers": None}, False, "additional_result_tiers"),
+        ({"additional_result_tiers": [42]}, False, "additional_result_tiers"),
+        ({"additional_result_tiers": ["search:typo"]}, False, "additional_result_tiers"),
+    ],
+    ids=["missing-rate", "string", "null", "non-string-item", "undeclared-tier"],
+)
+def test_additional_result_tiers_require_a_rate_and_declared_tier_list(
+    overrides, missing_rate, field
+):
+    exa = {
+        "meter": "requests",
+        "rate_basis": "published_list_price",
+        "source": "https://example.test/pricing",
+        "as_of": "2026-12-06",
+        "usd_per_request": {"search:auto": 0.007},
+        "usd_per_additional_result": 0.001,
+        "additional_result_tiers": ["search:auto"],
+        **overrides,
+    }
+    if missing_rate:
+        del exa["usd_per_additional_result"]
+
+    with pytest.raises(PriceTableError, match=rf"vendors\.exa\.{field}\b"):
+        parse_price_table({"version": 1, "vendors": {"exa": exa}, "models": {}})
 
 
 def test_operator_proxy_rate_must_name_the_vendor_it_stands_in_for(table):

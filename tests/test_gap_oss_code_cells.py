@@ -855,21 +855,30 @@ def fake_portable_prefix(tmp_path):
     return str(wrapper)
 
 
-@pytest.mark.parametrize(("version_output", "exit_code", "reason"), [
-    ("Hermes Agent v0.23.6", 0, "unsupported version 0.23.6"),
-    ("unknown", 0, "version unverified"),
-    ("Hermes Agent v0.16.0", 1, "version check failed (exit code 1)"),
+@pytest.mark.parametrize(("version_output", "exit_code", "refusal"), [
+    pytest.param("Hermes Agent v0.23.6", 0, "unsupported version 0.23.6; Hermes Agent 0.16.0 required", id="wrong-version"),
+    pytest.param("unknown", 0, "version unverified; Hermes Agent 0.16.0 required", id="unknown-version"),
+    pytest.param("Hermes Agent v0.16.0", 1, "version check failed (exit code 1); Hermes Agent 0.16.0 required", id="failed-version-check"),
+    pytest.param(None, None, "Hermes executable unavailable", id="missing-executable"),
 ])
 def test_live_hermes_refuses_unqualified_binary_before_canary(
-    gap_config, tmp_path, monkeypatch, fake_hermes, fake_portable_prefix,
-    version_output, exit_code, reason,
+    gap_config, tmp_path, monkeypatch, fake_portable_prefix, version_output, exit_code, refusal
 ):
     from contextlib import nullcontext
 
-    fake_hermes.write_text(
-        '#!/bin/sh\n[ "$1" = --version ] && [ "$TEST_PORTABLE_PREFIX" = 1 ] || exit 99\n'
-        f'echo "{version_output}"\nexit {exit_code}\n'
-    )
+    binary = tmp_path / "configured-hermes"
+    path_bin = tmp_path / "path-bin"
+    path_bin.mkdir()
+    if version_output is None:
+        # A PATH fallback would pass the version check and reach the sandbox guard.
+        fallback = path_bin / "hermes"
+        fallback.write_text('#!/bin/sh\n[ "$1" = --version ] || exit 1\necho "Hermes Agent v0.16.0"\n')
+        fallback.chmod(0o755)
+    else:
+        binary.write_text(
+            f'#!/bin/sh\n[ "$1" = --version ] && [ "$TEST_PORTABLE_PREFIX" = 1 ] || exit 99\necho "{version_output}"\nexit {exit_code}\n'
+        )
+        binary.chmod(0o755)
     monkeypatch.setattr(
         gap_workspace, "bench_network_boundary",
         lambda argv, env, *, cwd, **kw: nullcontext(
@@ -884,12 +893,12 @@ def test_live_hermes_refuses_unqualified_binary_before_canary(
         "SEW_HARNESS_LIVE": "1",
         "SEW_OSS_ENABLED": "1",
         "SEW_LITELLM_API_KEY": "offline-placeholder",
-        "SEW_HERMES_BIN": str(fake_hermes),
-        "PATH": os.defpath,
+        "SEW_HERMES_BIN": str(binary),
+        "PATH": str(path_bin),
     }
     with pytest.raises(live_harness.LiveHarnessRefused) as exc:
         run_live_harness(gap_config, tmp_path / "runs", environ=environ)
-    assert str(exc.value).startswith(f"Hermes launch refused: {reason}; Hermes Agent 0.16.0 required")
+    assert refusal in str(exc.value)
 
 
 def test_live_hermes_refuses_malformed_wrapper_before_probe(gap_config, tmp_path, monkeypatch, fake_hermes):
