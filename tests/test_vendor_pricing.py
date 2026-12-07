@@ -15,7 +15,7 @@ from conftest import MODULE_ROOT
 from sew import agent_lane
 from sew.arms import PROVIDER_SERVER_NAMES
 from sew.cost_model import load_price_table, vendor_call, vendor_call_cost
-from sew.insight.catalog import InsightError, _read_json, slots
+from sew.insight.catalog import InsightError, slots
 from sew.mcp_meter import metered_server_config, parallel_search_settings
 from sew.pricing_coverage import (
     configured_pricing_tools,
@@ -579,8 +579,6 @@ def _cli_models(cli, path):
     if not cli:
         return
     executable = Path(cli[0]).name
-    if executable not in ("claude", "codex"):
-        return
     args = iter(cli[1:])
     for arg in args:
         if arg == "--":
@@ -607,7 +605,12 @@ def _profile_price_needs(directory):
         identity = path.stem.split(".", 2)[:2]
         if len(identity) != 2 or not all(identity):
             raise InsightError(f"{path}: expected a profile filename of <arm>.<operation>[.<variant>].json")
-        profile = _read_json(path)
+        try:
+            profile = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise InsightError(f"cannot load {path}: {exc}") from exc
+        if not isinstance(profile, dict):
+            raise InsightError(f"{path} must hold a JSON object")
         arm, operation = profile.get("arm"), profile.get("operation")
         if [arm, operation] != identity:
             raise InsightError(
@@ -632,17 +635,25 @@ def _profile_price_needs(directory):
             if not isinstance(effort, str):
                 raise InsightError(f"{path}: params.effort must be a string")
             needs.add(("exa", f"agent:{effort}"))
-        if arm == "exa" and "type" in params:
-            needs.add(("exa", f"search:{params['type']}"))
-        if arm == "parallel" and "processor" in params:
-            needs.add(("parallel-web", f"task:{params['processor']}"))
-        if arm == "parallel" and "mode" in params:
-            needs.add(("parallel-web", f"search:{params['mode']}"))
-        if arm == "perplexity" and "search_type" in params:
-            needs.add(("perplexity", f"search:{params['search_type']}"))
+        for price_arm, field, vendor, tariff in (
+            ("exa", "type", "exa", "search"),
+            ("parallel", "processor", "parallel-web", "task"),
+            ("parallel", "mode", "parallel-web", "search"),
+            ("perplexity", "search_type", "perplexity", "search"),
+        ):
+            if arm == price_arm and field in params:
+                value = params[field]
+                if not isinstance(value, str):
+                    raise InsightError(f"{path}: params.{field} must be a string")
+                needs.add((vendor, f"{tariff}:{value}"))
         if arm == "brave" and path.stem.endswith(".research"):
             needs.add(("brave-answers", "answers:request"))
-        for tool in params.get("tools", []):
+        tools = params.get("tools", [])
+        if not isinstance(tools, list):
+            raise InsightError(f"{path}: params.tools must be a list")
+        for index, tool in enumerate(tools):
+            if not isinstance(tool, dict) or not isinstance(tool.get("type"), str):
+                raise InsightError(f"{path}: params.tools[{index}] must be an object with a string type")
             if arm == "xai-grok":
                 needs.add(("xai", tool["type"]))
             if arm == "gemini-grounding":
@@ -676,6 +687,8 @@ def test_every_model_and_tool_a_profile_names_has_a_price_row():
         ("codex-native", "search", {"cli": ["codex", "exec", "-m", "mistral/example-model"]}),
         ("codex-native", "search", {"cli": ["codex", "exec", "-mmistral/example-model"]}),
         ("claude-native", "search", {"cli": ["claude", "--model=mistral/example-model"]}),
+        ("new-provider", "search", {"cli": ["gemini", "--model", "mistral/example-model"]}),
+        ("new-provider", "search", {"cli": ["env", "codex", "exec", "--model=mistral/example-model"]}),
         ("tavily", "search", {"model": "mistral/example-model"}),
     ],
 )
@@ -757,6 +770,37 @@ def test_profile_price_needs_rejects_missing_cli_model(tmp_path, args):
             "exa.research.json",
             '{"arm": "exa", "operation": "research", "params": {"effort": 2}}',
             r"params\.effort must be a string",
+        ),
+        ("exa.search.json", '{"arm": "exa", "operation": "search", "params": {"type": 2}}', r"params\.type"),
+        (
+            "parallel.research.json",
+            '{"arm": "parallel", "operation": "research", "params": {"processor": []}}',
+            r"params\.processor",
+        ),
+        (
+            "parallel.search.json",
+            '{"arm": "parallel", "operation": "search", "params": {"mode": false}}',
+            r"params\.mode",
+        ),
+        (
+            "perplexity.search.json",
+            '{"arm": "perplexity", "operation": "search", "params": {"search_type": null}}',
+            r"params\.search_type",
+        ),
+        (
+            "xai-grok.research.json",
+            '{"arm": "xai-grok", "operation": "research", "params": {"tools": {}}}',
+            r"params\.tools must be a list",
+        ),
+        (
+            "xai-grok.research.json",
+            '{"arm": "xai-grok", "operation": "research", "params": {"tools": ["web_search"]}}',
+            r"params\.tools\[0\].*string type",
+        ),
+        (
+            "gemini-grounding.research.json",
+            '{"arm": "gemini-grounding", "operation": "research", "params": {"tools": [{"type": 2}]}}',
+            r"params\.tools\[0\].*string type",
         ),
     ],
 )

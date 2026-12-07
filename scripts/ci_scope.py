@@ -289,8 +289,8 @@ def scope(event, base, head, root=ROOT, pr_head=None):
     return select(paths, root)
 
 
-def full_suite(event, base, head):
-    return scope(event, base, head)["mode"] == "full"
+def full_suite(event, base, head, pr_head=None):
+    return scope(event, base, head, pr_head=pr_head)["mode"] == "full"
 
 
 if __name__ == "__main__":
