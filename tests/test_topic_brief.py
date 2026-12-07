@@ -14,6 +14,7 @@ from sew.insight.grade import assert_blind
 from sew.insight.publish import publish
 from sew.insight.report import validate
 from sew.insight.run import read_json, write_json
+from sew.topic import brief as brief_module
 from sew.topic.artifacts import sha256
 from sew.topic.brief import WRITE, brief_topic_run, strength
 from sew.topic.catalog import TopicError
@@ -89,6 +90,7 @@ def _check(text, judge):
         ("Some garden providers may file 12.5 notices. [c:one]", "number"),
         ("See https://unknown.example/rule. [c:one]", "URL"),
         ("See unknown.example/rule. [c:one]", "URL"),
+        ("See garden.example. [c:one]", "URL"),
         (f"See {OTHER}. [c:one]", "URL"),
         ("Some garden providers must file 12 notices. [c:one]", "modality"),
         ("All garden providers may file 12 notices. [c:one]", "modality"),
@@ -133,6 +135,83 @@ def test_dropped_not_and_scope_are_judged_against_blind_claim_texts(stub_models)
             leak not in flat
             for leak in ("exa", URL, "regulator.example.gov", "[c:one]")
         )
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [("package.json", "tsconfig.json"), (URL, OTHER)],
+)
+def test_support_judge_can_distinguish_swapped_evidence_tokens(first, second):
+    claims = {
+        "one": [{"text": f"Scripts go in {first}.", "url": URL}],
+        "two": [{"text": f"Options go in {second}.", "url": OTHER}],
+    }
+
+    def judge(payload):
+        assert_blind(payload, ["exa.search"])
+        assert all(token not in json.dumps(payload) for token in (first, second))
+        scripts, options = payload["claims"]
+        assert scripts == "Scripts go in ⟦1⟧."
+        assert options == "Options go in ⟦2⟧."
+        supported = payload["sentence"] == "Scripts go in ⟦1⟧ and options go in ⟦2⟧."
+        return {
+            "label": "supported" if supported else "contradicted",
+            "reason": "Compare the terms with the cited claims.",
+        }
+
+    for left, right, expected in (
+        (first, second, "supported"),
+        (second, first, "contradicted"),
+    ):
+        judgments, reason = check_answer(
+            [f"Scripts go in {left} and options go in {right}. [c:one][c:two]"],
+            claims,
+            judge=judge,
+            arms=["exa.search"],
+        )
+        assert judgments[0]["label"] == expected
+        assert (reason is None) == (expected == "supported")
+
+
+@pytest.mark.parametrize(
+    "link", ["regulator.example.gov", "https://regulator.example.gov/only/2026-12"]
+)
+def test_cited_source_attribution_is_checked_without_revealing_the_link(
+    link, stub_models
+):
+    _, judge = stub_models()
+    judgments, reason = check_answer(
+        [f"According to {link}, some garden providers may file 12 notices. [c:one]"],
+        {"one": [{"text": CLAIM, "url": "https://regulator.example.gov/only/2026-12"}]},
+        judge=judge,
+        arms=["exa.search"],
+    )
+    assert reason is None and judgments[0]["label"] == "supported"
+    assert judge.seen[0]["claim_source_tokens"] == [["⟦1⟧"]]
+    assert "According to ⟦1⟧," in judge.seen[0]["sentence"]
+    assert link not in json.dumps(judge.seen[0])
+
+
+@pytest.mark.parametrize(
+    ("sentence", "error"),
+    [
+        ("Garden providers file 2026 notices. [c:one]", "number"),
+        ("Garden providers file only notices. [c:one]", "modality"),
+    ],
+)
+def test_source_link_text_cannot_supply_a_prose_number_or_modality(
+    sentence, error, stub_models
+):
+    _, judge = stub_models()
+    link = "https://regulator.example.gov/only/2026"
+    judgments, reason = check_answer(
+        [sentence],
+        {"one": [{"text": f"Garden providers file notices at {link}.", "url": link}]},
+        judge=judge,
+        arms=["exa.search"],
+    )
+    assert error in reason
+    assert judgments == judge.seen == []
 
 
 @pytest.fixture
@@ -353,6 +432,39 @@ def test_duplicate_cluster_ids_fail_before_model_calls(graded_run, stub_models):
     with pytest.raises(TopicError, match="duplicate verified cluster ID"):
         _brief(graded_run, writer, judge)
     assert writer.seen == judge.seen == []
+
+
+def test_missing_topic_visibility_fails_before_model_calls(graded_run, stub_models):
+    path = graded_run / "manifest.json"
+    manifest = read_json(path)
+    del manifest["topic"]["visibility"]
+    write_json(path, manifest)
+    writer, judge = stub_models()
+    with pytest.raises(TopicError, match="topic manifest requires public or private"):
+        _brief(graded_run, writer, judge)
+    assert writer.seen == judge.seen == []
+
+
+@pytest.mark.parametrize("failed_name", ["brief.html", "brief.json"])
+def test_staging_failure_preserves_the_existing_brief(
+    graded_run, stub_models, monkeypatch, failed_name
+):
+    writer, judge = stub_models()
+    _brief(graded_run, writer, judge)
+    directory = graded_run / "brief"
+    old_outputs = {path.name: path.read_bytes() for path in directory.iterdir()}
+    write_artifact = brief_module.write_artifact
+
+    def fail_staging(path, content):
+        if path.name == failed_name:
+            raise TopicError("simulated staging failure")
+        write_artifact(path, content)
+
+    monkeypatch.setattr(brief_module, "write_artifact", fail_staging)
+    writer, judge = stub_models(replies=[{**REPLY, "gaps": ["A changed question?"]}])
+    with pytest.raises(TopicError, match="simulated staging failure"):
+        _brief(graded_run, writer, judge)
+    assert {path.name: path.read_bytes() for path in directory.iterdir()} == old_outputs
 
 
 def test_retry_uses_checker_reason_and_writes_validated_brief(

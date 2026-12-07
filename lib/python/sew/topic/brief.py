@@ -4,6 +4,7 @@ import os
 from collections.abc import Mapping
 from fcntl import LOCK_EX, flock
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from ..catalog import module_root
 from ..insight.catalog import load_set_file
@@ -261,6 +262,20 @@ def _destinations(path, private):
     return files
 
 
+def _write_outputs(destinations, contents, private):
+    directory = destinations[0].parent
+    if private:
+        private_path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=directory, prefix=".brief-") as staging:
+        staged = [Path(staging) / path.name for path in destinations]
+        for path, content in zip(staged, contents, strict=True):
+            write_artifact(path, content)
+        _destinations(directory, private)
+        for path, target in zip(staged, destinations, strict=True):
+            path.replace(target)
+
+
 def brief_topic_run(
     run_dir: Path,
     *,
@@ -282,7 +297,10 @@ def brief_topic_run(
         topic = manifest.get("topic")
         if not topic:
             raise TopicError("brief requires a topic run")
-        private = "private" in (manifest.get("visibility"), topic["visibility"])
+        visibility = topic.get("visibility")
+        if visibility not in ("public", "private"):
+            raise TopicError("topic manifest requires public or private visibility")
+        private = "private" in (manifest.get("visibility"), visibility)
         _check_run_path(run_dir, run_dir.parent, "private" if private else "public")
         destinations = _destinations(
             Path(out) if out is not None else run_dir / "brief", private
@@ -388,10 +406,7 @@ def brief_topic_run(
             render_html(brief).encode(),
             json_bytes(brief),
         )
-        for path, content in zip(destinations, shown):
-            if private:
-                private_path(path)
-            write_artifact(path, content)
+        _write_outputs(destinations, shown, private)
         return brief
     except ModelCallLimit as exc:
         raise TopicError(str(exc)) from None
