@@ -33,7 +33,7 @@ class ObservationEnded(PersonaError):
 
 
 class Meter:
-    def __init__(self, ledger, arm, arm_cap, day):
+    def __init__(self, ledger, arm, arm_cap, day: date | None):
         self.ledger, self.arm, self.arm_cap, self.day = ledger, arm, arm_cap, day
         self.attempt = None
         self.committed = Decimal(0)
@@ -42,7 +42,7 @@ class Meter:
         self.unreconciled = Decimal(0)
 
     def check_day(self):
-        if today() != self.day:
+        if self.day is not None and today() != self.day:
             raise ObservationEnded("the study's UTC observation day has ended")
 
     def reserve(self, arm, usd):

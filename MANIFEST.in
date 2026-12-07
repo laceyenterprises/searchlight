@@ -11,3 +11,5 @@ prune **/.pytest_cache
 include LICENSE NOTICE
 
 recursive-include lib/python/sew/harnesses/pi_extensions *.mjs
+include reports/*/recipe.yaml
+include reports/*/summary.json

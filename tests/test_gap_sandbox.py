@@ -200,11 +200,24 @@ def test_doctor_reports_backend_verdict(tmp_path, monkeypatch):
     )
 
 
+def _socket_temp_root():
+    root = os.path.abspath(os.environ.get("TMPDIR") or "/tmp")
+    # macOS allows 103 path bytes plus the terminating NUL.
+    socket_path = os.path.join(root, "swx-XXXXXXXX", "proxy.sock")
+    return root if len(os.fsencode(socket_path)) <= 103 else "/tmp"
+
+
+@pytest.mark.parametrize(
+    "configured,expected", [("", "/tmp"), ("/" + "é" * 48, "/tmp"), ("/short", "/short")]
+)
+def test_socket_temp_root(monkeypatch, configured, expected):
+    monkeypatch.setenv("TMPDIR", configured)
+    assert _socket_temp_root() == expected
+
+
 @pytest.mark.skipif(sys.platform != "linux", reason="Unix bridge is the Linux namespace transport")
 def test_unix_endpoint_proxy_and_bridge(tmp_path):
-    with tempfile.TemporaryDirectory(
-        dir=os.environ.get("TMPDIR", "/tmp"), prefix="swx-"
-    ) as directory:
+    with tempfile.TemporaryDirectory(dir=_socket_temp_root(), prefix="swx-") as directory:
         _check_bridge(Path(directory), tmp_path)
 
 
@@ -469,8 +482,10 @@ with ThreadingHTTPServer(('127.0.0.1', 0), LocalHandler) as server:
             env.update(PATH=os.defpath, CODEX_HOME=str(tmp_path))
             if scheme == "https":
                 env["TEST_TLS_CERT"] = str(cert)
-            # Keep Unix socket paths short on both macOS and Linux.
-            with tempfile.TemporaryDirectory(prefix="swx-", dir="/tmp") as directory:
+            # Use the runner's short, writable socket directory when configured.
+            with tempfile.TemporaryDirectory(
+                dir=_socket_temp_root(), prefix="swx-"
+            ) as directory:
                 path = Path(directory) / "proxy.sock"
                 with endpoint_proxy(endpoints, socket_path=path):
                     # Qualification and cell launches must each refresh stale config.

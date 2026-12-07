@@ -207,7 +207,9 @@ def _stated_count(field: str, value: int, text: str) -> bool:
 
 def _wrapped_name_lines(lines: Sequence[str], names: frozenset[str]) -> set[int]:
     wrapped_names = [
-        parts for name in names if len(parts := _identity_text(name).casefold().split()) > 1
+        parts
+        for name in names
+        if len(parts := _identity_text(name).casefold().split()) > 1
     ]
     if not wrapped_names or len(lines) < 2:
         return set()
@@ -224,7 +226,7 @@ def _wrapped_name_lines(lines: Sequence[str], names: frozenset[str]) -> set[int]
     return excluded
 
 
-def _safe_text(text: str, optouts: OptOuts, secret: str) -> str:
+def _safe_text(text: str, optouts: OptOuts, secret: str, allowed=None) -> str:
     lines = text.splitlines()
     excluded = _wrapped_name_lines(lines, optouts.names)
     lines = [
@@ -234,6 +236,7 @@ def _safe_text(text: str, optouts: OptOuts, secret: str) -> str:
         and not _CONTACT.search(line)
         and not (secret and secret in line)
         and not opted_out(line, optouts)
+        and (allowed is None or allowed(line))
     ]
     # Filtering can bring formerly separated parts of a name together.
     while excluded := _wrapped_name_lines(lines, optouts.names):
@@ -315,13 +318,27 @@ def extract_records(
     *,
     optouts: OptOuts,
     secret: str,
+    source_text_allowed=None,
+    on_withdrawn=None,
 ) -> Evidence:
     safe_pages = []
     for page in pages.values():
         url = evidence_url(page.url, optouts, secret)
         if url:
-            safe_pages.append(Page(url, _safe_text(page.text, optouts, secret)))
-    answer = _safe_text(answer[:40_000], optouts, secret)
+            if (
+                on_withdrawn
+                and task.task == "discovery"
+                and opted_out(page.text, OptOuts(names=optouts.names))
+            ):
+                on_withdrawn(url, None)
+                continue
+            if source_text_allowed is None or source_text_allowed(url):
+                safe_pages.append(
+                    Page(
+                        url, _safe_text(page.text, optouts, secret, source_text_allowed)
+                    )
+                )
+    answer = _safe_text(answer[:40_000], optouts, secret, source_text_allowed)
     if not answer and not any(page.text for page in safe_pages):
         return Evidence((), ())
     reply = model(

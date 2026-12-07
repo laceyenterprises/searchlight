@@ -664,6 +664,33 @@ def _persona_set_validate(args):
     return 0
 
 
+def _persona_init(args):
+    from .persona.research import init_persona
+
+    init_persona(args.path)
+    print(f"Wrote {args.path}")
+    return 0
+
+
+def _persona_research(args):
+    from .persona.research import DEFAULT_MODEL, research
+    from .persona.run import load_tools
+
+    result = research(
+        args.persona,
+        args.out,
+        max_usd=args.max_usd,
+        recipe_path=args.recipe,
+        extractor_model=args.extractor_model or DEFAULT_MODEL,
+        tools=load_tools(args.firecrawl_tools),
+        optout_path=args.optout,
+    )
+    print(
+        f"Wrote {result['directory']} (${result['committed_usd']} committed of ${result['cap_usd']})"
+    )
+    return 0
+
+
 def _persona_truth_capture(args):
     from .persona.capture import capture_truth
     from .persona.catalog import load_set
@@ -1803,6 +1830,40 @@ def build_parser() -> argparse.ArgumentParser:
     topic_grade.set_defaults(func=_topic_grade)
     persona = sub.add_parser("persona", help="PRB: persona research bench")
     persona_sub = persona.add_subparsers(dest="persona_command", required=True)
+    persona_init = persona_sub.add_parser("init", help="write a persona spec template")
+    persona_init.add_argument(
+        "path", type=Path, nargs="?", default=Path("persona.yaml")
+    )
+    persona_init.set_defaults(func=_persona_init)
+    persona_research = persona_sub.add_parser(
+        "research", help="build a public professional research pack"
+    )
+    persona_research.add_argument(
+        "--persona", type=Path, required=True, help="persona spec YAML"
+    )
+    persona_research.add_argument(
+        "--recipe",
+        type=Path,
+        help="recipe YAML (defaults to the newest published study)",
+    )
+    persona_research.add_argument(
+        "--max-usd", required=True, help="maximum total spend, including extraction"
+    )
+    persona_research.add_argument(
+        "--out", type=Path, default=Path("persona-pack"), help="new pack directory"
+    )
+    persona_research.add_argument(
+        "--optout",
+        type=Path,
+        help="additional local opt-out list, including your own handles",
+    )
+    persona_research.add_argument(
+        "--extractor-model", help="bounded extractor model ID"
+    )
+    persona_research.add_argument(
+        "--firecrawl-tools", type=Path, help="reviewed Firecrawl tool contracts JSON"
+    )
+    persona_research.set_defaults(func=_persona_research)
     persona_set = persona_sub.add_parser("set", help="work with frozen study sets")
     persona_set_sub = persona_set.add_subparsers(dest="persona_set_command", required=True)
     persona_validate = persona_set_sub.add_parser("validate", help="check a study set and its panel")

@@ -96,7 +96,12 @@ def metric_rows(records, day):
             key = f"{platform}.{field}"
             if not metrics[key]:
                 metrics[key].append(
-                    {"value": value, "as_of": day.isoformat(), "source_arms": sources}
+                    {
+                        "value": value,
+                        "as_of": day.isoformat(),
+                        "source_arms": sources,
+                        "source_urls": sorted({row["source_url"] for row in all_rows}),
+                    }
                 )
     return metrics
 

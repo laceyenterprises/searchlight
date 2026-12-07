@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from email.utils import parsedate_to_datetime
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from ..policy import OptOuts, PersonaError, PublicAccount, normalize_handle
+from .evidence import _valid_value
 
 
 @dataclass(frozen=True)
@@ -179,6 +180,20 @@ def post_link(value: object) -> tuple[str, str | None, str] | None:
             None,
             f"https://www.linkedin.com/feed/update/urn:li:{match[1] or 'activity'}:{match[2]}",
         )
+    if platform == "bluesky" and (
+        match := re.fullmatch(r"/profile/([\w.-]+)/post/([a-z0-9]+)", path, re.ASCII)
+    ):
+        author = handle(match[1])
+        if author:
+            return (
+                platform,
+                author,
+                f"https://bsky.app/profile/{author}/post/{match[2]}",
+            )
+    if platform == "youtube" and path == "/watch":
+        ids = parse_qs(urlsplit(value).query).get("v", [])
+        if len(ids) == 1 and re.fullmatch(r"[A-Za-z0-9_-]{11}", ids[0]):
+            return platform, None, f"https://www.youtube.com/watch?v={ids[0]}"
     return None
 
 
@@ -208,6 +223,14 @@ def count(value: object, field_name: str, result: ArmResult) -> int | None:
     return value
 
 
+def label(value: object, field_name: str, observed_on: date) -> str | None:
+    if isinstance(value, str):
+        value = value.strip()
+        if _valid_value(field_name, value, observed_on):
+            return value
+    return None
+
+
 @dataclass(frozen=True)
 class Evidence:
     task: str
@@ -216,6 +239,8 @@ class Evidence:
     arm: str
     optouts: OptOuts
     account: PublicAccount | None = None
+    on_withdrawn: Callable[[str, str | None], None] | None = None
+    metrics_names: bool = False
 
     def record(
         self, field_name: str, value: bool | int | str, as_of: str, url: str
@@ -239,6 +264,9 @@ class Evidence:
             if opted_out(
                 self.optouts, platform, account_handle
             ) or self.optouts.matches_name(row.get("name")):
+                if self.task == "discovery" and self.on_withdrawn:
+                    name = row.get("name")
+                    self.on_withdrawn(url, name if isinstance(name, str) else None)
                 continue
             if (row.get("handle") is not None and claimed_handle != account_handle) or (
                 self.account
@@ -257,6 +285,9 @@ class Evidence:
                 result.records.append(
                     self.record("profile", account_handle, as_of, url)
                 )
+            if self.task == "discovery" or (self.task == "metrics" and self.metrics_names):
+                if name := label(row.get("name"), "creator_name", self.observed_on):
+                    result.records.append(self.record("creator_name", name, as_of, url))
             followers = count(row.get("followers"), "followers", result)
             if followers is not None:
                 result.records.append(self.record("followers", followers, as_of, url))
@@ -319,4 +350,8 @@ class Evidence:
             media_format = row.get("format")
             if media_format in ("text", "image", "video", "document", "link", "poll"):
                 result.records.append(self.record("format", media_format, as_of, url))
+            if self.task == "content" and (
+                theme := label(row.get("theme"), "theme", self.observed_on)
+            ):
+                result.records.append(self.record("theme", theme, as_of, url))
         return result
