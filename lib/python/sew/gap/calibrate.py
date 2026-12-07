@@ -357,8 +357,11 @@ def calibration_cell(
     }
 
 
-def calibration_checkpoint(matching, cell):
-    return {"config": matching, "cell": cell}
+def calibration_checkpoint(matching, cell, judges=None):
+    record = {"config": matching, "cell": dict(cell)}
+    if judges is not None:
+        record["judges"] = judges
+    return record
 
 
 def _resume_cells(runs_root, resume):
@@ -580,13 +583,12 @@ def calibrate(
                 cell["reused"] = True
             run_dir = Path(cell["run_dir"])
             checkpoint = run_root / f"{cell_id}.calibration.json"
-            checkpoint_record = calibration_checkpoint(matching, cell)
-            if brief_judges is not None:
-                checkpoint_record["judges"] = brief_judges
             if graded is None:
                 # Save identity before grading: an interrupted grader can consume
                 # the completed bundle on resume without another harness call.
-                atomic_write_json(checkpoint, checkpoint_record)
+                atomic_write_json(
+                    checkpoint, calibration_checkpoint(matching, cell, brief_judges)
+                )
                 graded = grader(task, run_dir, root, wheelhouse, judges or [])
                 atomic_write_json(
                     run_dir / "evaluations/calibration-outcome.json", graded
@@ -596,7 +598,9 @@ def calibrate(
             if graded.get("outcome") not in {"pass", "fail"}:
                 raise CalibrationError("ungraded cell refused")
             cell["outcome"] = graded["outcome"]
-            atomic_write_json(checkpoint, checkpoint_record)
+            atomic_write_json(
+                checkpoint, calibration_checkpoint(matching, cell, brief_judges)
+            )
             collected[task_id][arm].append(cell)
         entries = []
         for task_id in selected:

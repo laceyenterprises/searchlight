@@ -400,6 +400,7 @@ def test_interrupted_brief_calibration_requires_provenance_to_reuse_grades(
     outcome_path = original_dir / "evaluations/calibration-outcome.json"
     original_grade = outcome_path.read_bytes()
     assert saved["judges"] == judge_manifest(judges)["judges"]
+    assert saved["cell"]["outcome"] == json.loads(original_grade)["outcome"]
     if scenario == "legacy":
         del saved["judges"]
         _write(checkpoint, saved)
