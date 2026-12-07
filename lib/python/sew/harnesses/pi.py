@@ -1,7 +1,9 @@
 """Pi search cells use only the isolated LiteLLM provider and MCP bridge."""
 from .registry import HarnessSpec
 
-MIN_VERSION = "0.79.8"
+# npm package @earendil-works/pi-coding-agent (the @mariozechner scope is deprecated).
+# Pending re-qualification: the adapter was last exercised on 0.79.8.
+MIN_VERSION = "1.8.0"
 FORBIDDEN_FLAGS = frozenset({
     '--provider', '--model', '--api-key', '--mode', '--tools', '-t',
     '--exclude-tools', '-xt', '--extension', '-e', '--skill', '--prompt-template',

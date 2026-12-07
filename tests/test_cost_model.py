@@ -95,6 +95,37 @@ def test_price_entry_without_source_or_timestamp_is_refused():
             parse_price_table(broken)
 
 
+@pytest.mark.parametrize(
+    ("overrides", "missing_rate", "field"),
+    [
+        ({}, True, "usd_per_additional_result"),
+        ({"additional_result_tiers": "search:auto"}, False, "additional_result_tiers"),
+        ({"additional_result_tiers": None}, False, "additional_result_tiers"),
+        ({"additional_result_tiers": [42]}, False, "additional_result_tiers"),
+        ({"additional_result_tiers": ["search:typo"]}, False, "additional_result_tiers"),
+    ],
+    ids=["missing-rate", "string", "null", "non-string-item", "undeclared-tier"],
+)
+def test_additional_result_tiers_require_a_rate_and_declared_tier_list(
+    overrides, missing_rate, field
+):
+    exa = {
+        "meter": "requests",
+        "rate_basis": "published_list_price",
+        "source": "https://example.test/pricing",
+        "as_of": "2026-12-06",
+        "usd_per_request": {"search:auto": 0.007},
+        "usd_per_additional_result": 0.001,
+        "additional_result_tiers": ["search:auto"],
+        **overrides,
+    }
+    if missing_rate:
+        del exa["usd_per_additional_result"]
+
+    with pytest.raises(PriceTableError, match=rf"vendors\.exa\.{field}\b"):
+        parse_price_table({"version": 1, "vendors": {"exa": exa}, "models": {}})
+
+
 def test_operator_proxy_rate_must_name_the_vendor_it_stands_in_for(table):
     """A proxy price (codex-native at Brave's rate) is a decision, so it names its source."""
 
@@ -144,6 +175,37 @@ def test_exa_reported_dollars_are_measured_and_stamped_with_the_call_time(table)
     assert component["amount_usd"] == pytest.approx(0.007)
     assert component["price_source"] == "provider_response"
     assert component["price_as_of"] == ENDED
+
+
+@pytest.mark.parametrize(
+    ("tier", "expected_usd", "expected_extra_rate"),
+    [
+        ("agent:minimal", 0.012, None),
+        ("agent:low", 0.025, None),
+        ("agent:medium", 0.10, None),
+        ("agent:high", 0.50, None),
+        ("agent:xhigh", 1.00, None),
+        ("contents:page", 0.001, None),
+        ("search:auto", 0.010, 0.001),
+    ],
+)
+def test_exa_additional_result_surcharge_applies_only_to_search(
+    table, tier, expected_usd, expected_extra_rate
+):
+    call = vendor_call(
+        provider_id="exa",
+        status="ok",
+        ended_at=ENDED,
+        pricing_tier=tier,
+        provider_units={"requests": 1, "additional_results": 3},
+    )
+
+    component = vendor_call_cost(call, table)
+
+    assert component["basis"] == "inferred"
+    assert component["amount_usd"] == pytest.approx(expected_usd)
+    assert component["quantity"]["additional_results"] == 3
+    assert component["assumed_rate"].get("usd_per_additional_result") == expected_extra_rate
 
 
 def test_credit_to_dollar_conversion_carries_its_assumed_rate(table):
@@ -546,3 +608,105 @@ def test_price_entry_with_single_and_ttl_write_rates_is_refused() -> None:
     }
     with pytest.raises(PriceTableError, match="both cache_write_usd_per_mtok and TTL"):
         parse_price_table(base)
+
+
+def test_gpt_56_sol_prices_at_the_post_promotion_rates(table):
+    rates = table.models["gpt-5.6-sol"]
+    assert rates["input_usd_per_mtok"] == 5.00
+    assert rates["cached_input_usd_per_mtok"] == 0.50
+    assert rates["cache_write_30m_usd_per_mtok"] == 6.25
+    assert rates["cache_write_12h_usd_per_mtok"] == 12.50
+    assert rates["output_usd_per_mtok"] == 30.00
+    assert rates["max_short_context_input_tokens"] == 272_000
+    assert rates["as_of"] == "2026-12-06"
+    plain = model_cost("gpt-5.6-sol", measured_tokens(), table)
+    assert plain["amount_usd"] == pytest.approx((1000 * 5 + 500 * 30) / 1e6)
+    cached = model_cost("gpt-5.6-sol", measured_tokens(cached=2000), table)
+    assert cached["amount_usd"] == pytest.approx((1000 * 5 + 2000 * 0.5 + 500 * 30) / 1e6)
+    assert model_cost("gpt-5.6-sol", measured_tokens(300_000), table)["reason"].endswith(
+        "long_context_rate_requires_per_request_usage"
+    )
+
+
+@pytest.mark.parametrize(
+    ("model_id", "input_rate", "cached_rate", "output_rate", "write_30m", "write_12h"),
+    [
+        ("gpt-5.6-sol", 5.0, 0.50, 30.0, 6.25, 12.50),
+        ("gpt-6.2-sol", 2.0, 0.10, 10.0, 2.50, 5.0),
+        ("gpt-6.2-astra", 8.0, 0.40, 40.0, 10.0, 20.0),
+        ("gpt-6.1-terra", 1.0, 0.05, 5.0, 1.25, 2.50),
+    ],
+)
+@pytest.mark.parametrize(
+    ("retention_counts", "long_writes", "note"),
+    [
+        ({"cache_write_30m": 100}, 0, None),
+        ({"cache_write_12h": 100}, 100, None),
+        ({}, 0, "cache_write_ttl_unknown_priced_at_30m_rate"),
+        ({"cache_write_30m": 10, "cache_write_12h": 60}, 60, "cache_write_ttl_unknown_priced_at_30m_rate"),
+    ],
+    ids=["30m", "12h", "unknown", "partially-known"],
+)
+def test_refreshed_openai_rows_price_cache_writes_by_retention(
+    table, model_id, input_rate, cached_rate, output_rate, write_30m, write_12h,
+    retention_counts, long_writes, note,
+):
+    usage = {**measured_tokens(1000, cached=400, output=500), "cache_write": 100}
+    priced = model_cost(model_id, {**usage, **retention_counts}, table)
+    expected = (
+        900 * input_rate + (100 - long_writes) * write_30m + long_writes * write_12h
+        + 400 * cached_rate + 500 * output_rate
+    )
+    assert priced["amount_usd"] == pytest.approx(expected / 1e6)
+    assert priced["basis"] == ("estimated" if note else "inferred")
+    assert priced.get("pricing_note") == note
+    assert table.models[model_id]["max_short_context_input_tokens"] == 272_000
+
+
+def test_openai_cache_write_breakdown_cannot_exceed_total_writes(table):
+    usage = {**measured_tokens(), "cache_write": 100, "cache_write_30m": 50, "cache_write_12h": 60}
+    assert model_cost("gpt-5.6-sol", usage, table)["reason"].endswith("invalid_cache_write_usage")
+
+
+@pytest.mark.parametrize(
+    ("model_id", "input_rate", "write_5m", "write_1h", "cached_rate", "output_rate"),
+    [
+        ("claude-sonnet-5-5", 2.0, 2.5, 4.0, 0.10, 10.0),
+        ("claude-fable-5-1", 10.0, 12.5, 20.0, 0.25, 50.0),
+        ("claude-fable-5-2", 8.0, 10.0, 16.0, 0.20, 40.0),
+        ("claude-haiku-5-5", 0.10, 0.125, 0.20, 0.01, 0.50),
+    ],
+)
+def test_new_claude_rows_price_with_ttl_write_rates(
+    table, model_id, input_rate, write_5m, write_1h, cached_rate, output_rate
+):
+    usage = {**measured_tokens(1000, cached=400, output=500), "cache_write": 300}
+    usage.update(cache_write_5m=200, cache_write_1h=100)
+    priced = model_cost(model_id, usage, table)
+    expected = (
+        700 * input_rate + 200 * write_5m + 100 * write_1h + 400 * cached_rate + 500 * output_rate
+    ) / 1e6
+    assert priced["amount_usd"] == pytest.approx(expected)
+    assert priced["basis"] == "inferred"
+
+
+def test_haiku_55_records_both_prompt_bands_and_prices_only_the_short_one(table):
+    entry = table.models["claude-haiku-5-5"]
+    assert entry["max_short_context_input_tokens"] == 100_000
+    assert entry["over_100k_prompt_band"] == {
+        "input_usd_per_mtok": 0.50,
+        "cache_write_5m_usd_per_mtok": 0.625,
+        "cache_write_1h_usd_per_mtok": 1.00,
+        "cached_input_usd_per_mtok": 0.05,
+        "output_usd_per_mtok": 2.50,
+    }
+    assert model_cost("claude-haiku-5-5", measured_tokens(100_000), table)["amount_usd"] is not None
+    over = model_cost("claude-haiku-5-5", measured_tokens(60_000, cached=40_001), table)
+    assert over["amount_usd"] is None
+    assert over["reason"].endswith("long_context_rate_requires_per_request_usage")
+
+
+def test_grok_47_prices_below_its_200k_prompt_band(table):
+    priced = model_cost("grok-4.7", measured_tokens(1000, cached=1000, output=500), table)
+    assert priced["amount_usd"] == pytest.approx((1000 * 2 + 1000 * 0.5 + 500 * 6) / 1e6)
+    assert model_cost("grok-4.7", measured_tokens(200_000), table)["amount_usd"] is None

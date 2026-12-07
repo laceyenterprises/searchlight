@@ -27,6 +27,7 @@ from ..judge import (
     quadratic_weighted_kappa,
 )
 from ..schema import SchemaError, load_document
+from .judges import judge_model_id
 
 BRIEF_SCHEMA = {
     "type": "object",
@@ -212,7 +213,7 @@ def grade_brief(
     record["judge_record"] = judged
     scored = judged["judges"]
     for entry, judge in zip(scored, judges, strict=False):
-        entry["model_id"] = getattr(judge.transport, "model_id", None)
+        entry["model_id"] = judge_model_id(judge.transport)
         entry["token_usage"] = getattr(judge.transport, "usage", None)
     if judged["status"] != "scored" or any(j["status"] != "scored" for j in scored):
         return {
@@ -425,7 +426,7 @@ def add_agreement_judge(
     second = judged["judges"][0] if judged["judges"] else {"status": judged["status"]}
     if second.get("status") != "scored":
         raise AgreementUnavailable(", ".join(second.get("errors") or [second["status"]]))
-    second["model_id"] = getattr(judge.transport, "model_id", None)
+    second["model_id"] = judge_model_id(judge.transport)
     second["token_usage"] = getattr(judge.transport, "usage", None)
     first = record["judge_scores"][0]
     graded = _scores(second, rubric, answer, forced, rule, decision, correct)

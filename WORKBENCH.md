@@ -395,9 +395,9 @@ need none of it.
 
 | Harness | Minimum version | Provider arm | Native arm | Usage source |
 |---|---|---|---|---|
-| Hermes Agent | 0.16.0 | one `mcp-<server>` toolset in a fresh `HERMES_HOME` | not applicable | `HERMES_HOME/state.db` session ledger |
-| Opencode | 1.17.3 | one local MCP server in a cell `opencode.json` | client-side `websearch` + `webfetch` | `step_finish` tokens |
-| Pi | 0.79.8 | one server through Searchlight's stdio MCP bridge extension | not applicable | `message_end` usage |
+| Hermes Agent | 0.16.0 (required) | one `mcp-<server>` toolset in a fresh `HERMES_HOME` | not applicable | `HERMES_HOME/state.db` session ledger |
+| Opencode | 1.19.6 (pending re-qualification) | one local MCP server in a cell `opencode.json` | client-side `websearch` + `webfetch` | `step_finish` tokens |
+| Pi (npm `@earendil-works/pi-coding-agent`) | 1.8.0 (pending re-qualification) | one server through Searchlight's stdio MCP bridge extension | not applicable | `message_end` usage |
 | Claude Code, Codex on a `litellm/<route>` | | unchanged | not applicable | harness usage, else the LiteLLM response |
 
 Configuration:
@@ -458,23 +458,23 @@ SEW_HARNESS_LIVE=1 modules/search-evaluation-workbench/bin/hq-sew run \
   non-secret `URL`/`ENDPOINT`/`HOST`/`PATH`/`DIR` names or suffixes are allowed,
   and credential-shaped values are refused after resolution. Keep credentials
   in `env`, or use `header_from_env: {name: Authorization, value: "Bearer ${KEY}"}`
-  with a bridge supporting `--header-file` (verified in `mcp-remote@0.14.3`). SEW
+  with a bridge supporting `--header-file` (verified in `mcp-remote@0.14.3` and `mcp-remote@0.17.4`). SEW
   writes the header to a temporary 0600 file and passes only its path; see the
   [header-file pattern and cleanup contract](RUNBOOK-gap.md#environment-and-egress-canary).
 - **Cost metering.** Each stdio provider server runs behind `sew.mcp_meter`,
-  which relays the MCP stream unchanged (the agent still sees the vendor's own
-  tools) and writes one provider-call record per tools/call request into the run's
-  `provider-calls/`. Spend comes from the vendor's response when it reports
+  which writes one provider-call record per forwarded `tools/call` request
+  into the run's `provider-calls/`. The relay passes messages through by default.
+  The refreshed Firecrawl pin has the restriction described below.
+  Spend comes from the vendor's response when it reports
   one (Exa `costDollars`, Perplexity `usage.cost`, Tavily and Firecrawl
   credits, including Firecrawl Alexandria's inline `data.creditsCost`). Otherwise
   `config/mcp-meter-tariffs.yaml` maps the tool to a
   published price-table tier or credit rule, and otherwise the call is recorded
   unpriced with a reason. A call the server never answered is recorded
-  `failed` (`no_response`). A frame that is not JSON is still relayed; the
-  meter counts and skips it. The relay and pricing come from the shared
-  Agent OS core (`cwp_dispatch.mcp_metering`); a checkout that cannot import it
-  runs every arm unmetered, logs `mcp_metering_core_unavailable` once, and
-  never fails the run. A record never keeps free-text arguments (queries,
+  `failed` (`no_response`). The default relay forwards non-JSON frames and
+  the meter counts them. The relay and pricing are vendored in Searchlight.
+  When the core cannot be imported, optional metering falls back to the vendor
+  server and logs `mcp_metering_core_unavailable`. A record never keeps free-text arguments (queries,
   URLs, prompts) or unexpected argument names: it keeps recognized argument
   names, a count of unexpected names, and the enum values the tariff prices by
   (such as `search_depth` or `search_type`). It keeps no digest of tool inputs
@@ -483,13 +483,13 @@ SEW_HARNESS_LIVE=1 modules/search-evaluation-workbench/bin/hq-sew run \
   Tool identifiers in `operation`, `request.tool`, and `response.meter.tool` are
   kept only when they exactly match a tool in the provider's configured tariff;
   unknown or malformed names become `unknown` before record IDs are derived,
-  including for failed calls. The proxy still forwards the original MCP request.
+  including for failed calls.
   Tavily search calls are unpriced when its MCP server's `DEFAULT_PARAMETERS`
   overrides `search_depth`, unless the response reports actual credit usage;
   that server setting replaces even an explicit depth in the tool call.
   Remote (`url`) servers cannot be wrapped and stay unmetered.
 - **Pricing parity (VENDORPRICE-01).** `config/provider-arm-tools.yaml` captures
-  the six battery arms' pinned MCP configurations and advertised tool names.
+  the six battery arms' pinned MCP configurations and pricing coverage.
   Loading provider exposures checks each enabled tool against the tariffs;
   explicit selections (`enabled_tools`, Exa `ENABLED_TOOLS`/`TOOLS`, or the
   hosted Exa `tools` query parameter) replace the captured default list.
@@ -503,6 +503,9 @@ SEW_HARNESS_LIVE=1 modules/search-evaluation-workbench/bin/hq-sew run \
   missing tool rules, unobserved cells, and unpriced reasons independently of
   model-token accounting. Explicit unpriced rules document gaps rather than
   claiming parity of known dollar amounts.
+  For `firecrawl-mcp@3.42.0`, the stdio relay restricts discovery and calls
+  to the Firecrawl manifest. It rejects `firecrawl_scrape` with an `alexandria`
+  argument before forwarding. A missing relay prevents this pin from launching.
   Exa's text-only MCP responses fall back to the published search/contents
   rates; `costDollars` still wins when present. Its stdio search default is
   `auto`, with `DEFAULT_SEARCH_TYPE` respected. Parallel search prices only an
@@ -968,9 +971,9 @@ judges, whose resolved model is recorded in the judge record. Codex
 `tavily_crawl` calls are recognized by name but stay unpriced without a credit
 receipt because crawl cost varies with pages traversed. Codex Brave calls
 marked failed returned `No web results found`. The pinned Brave MCP server
-@brave/brave-search-mcp-server@2.1.4 throws on non-2xx
-(BraveAPI/index.js:105-115) and emits that exact web result only after the
-request succeeds (tools/web/index.js:25-38). Brave [bills successful API responses only](https://api-dashboard.search.brave.com/documentation/guides/rate-limiting)
+@brave/brave-search-mcp-server@2.2.0 throws on non-2xx
+(BraveAPI/index.js:93-96) and emits that exact web result only after the
+request succeeds (tools/web/index.js:36-43). Brave [bills successful API responses only](https://api-dashboard.search.brave.com/documentation/guides/rate-limiting)
 (read 2026-09-27). New web call records with the exact result carry
 `error_kind: empty_result` and `meter.basis: billed_empty_result`, so reports
 price their `search:request` tier. Historical records have neither marker and
