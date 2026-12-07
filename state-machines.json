@@ -1392,6 +1392,11 @@
       "records, _, outcomes = collect_steps(plan, cell, steps, attempt, self.credentials)",
       "self.outcomes = defaultdict(list)",
       "status: 'blocked'"
+    ],
+    "persona/remeasure.py": [
+      "delta, unit, status = _change(before, after, field)",
+      "status == 'missing'",
+      "status == 'observed'"
     ]
   },
   "inventoryNotes": [

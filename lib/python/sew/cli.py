@@ -691,6 +691,25 @@ def _persona_research(args):
     return 0
 
 
+def _persona_remeasure(args):
+    from .persona.remeasure import remeasure
+    from .persona.research import DEFAULT_MODEL
+
+    result = remeasure(
+        args.pack,
+        baseline_path=args.baseline,
+        max_usd=args.max_usd,
+        extractor_model=args.extractor_model or DEFAULT_MODEL,
+        tools_path=args.firecrawl_tools,
+        optout_path=args.optout,
+    )
+    print(
+        f"Wrote {result['directory']} "
+        f"({result['observed']} voices with current metrics, {result['missing']} missing metrics)"
+    )
+    return 0
+
+
 def _persona_truth_capture(args):
     from .persona.capture import capture_truth
     from .persona.catalog import load_set
@@ -1864,6 +1883,31 @@ def build_parser() -> argparse.ArgumentParser:
         "--firecrawl-tools", type=Path, help="reviewed Firecrawl tool contracts JSON"
     )
     persona_research.set_defaults(func=_persona_research)
+    persona_remeasure = persona_sub.add_parser(
+        "remeasure",
+        help="refresh a research pack's public accounts and compare metrics",
+    )
+    persona_remeasure.add_argument(
+        "--pack", type=Path, required=True, help="existing research pack directory"
+    )
+    persona_remeasure.add_argument(
+        "--baseline",
+        type=Path,
+        help="local CSV with followers, posts_per_week and/or engagement_rate",
+    )
+    persona_remeasure.add_argument(
+        "--max-usd", help="maximum spend for the refresh (defaults to the pack's cap)"
+    )
+    persona_remeasure.add_argument(
+        "--optout", type=Path, help="additional local opt-out list"
+    )
+    persona_remeasure.add_argument(
+        "--extractor-model", help="bounded extractor model ID"
+    )
+    persona_remeasure.add_argument(
+        "--firecrawl-tools", type=Path, help="reviewed Firecrawl tool contracts JSON"
+    )
+    persona_remeasure.set_defaults(func=_persona_remeasure)
     persona_set = persona_sub.add_parser("set", help="work with frozen study sets")
     persona_set_sub = persona_set.add_subparsers(dest="persona_set_command", required=True)
     persona_validate = persona_set_sub.add_parser("validate", help="check a study set and its panel")

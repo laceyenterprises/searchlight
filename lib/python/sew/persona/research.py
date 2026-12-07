@@ -86,16 +86,19 @@ def newest_recipe(root: Path | None = None) -> Path:
     return max(found, key=lambda entry: entry[:2])[2]
 
 
-def _optouts(persona_path, extra):
+def _optout_files(persona_path, *extra):
     shipped = module_root() / SET_DIR / "optout.txt"
     local = persona_path.with_name("optout.txt")
     paths = [shipped]
     if local.is_file():
         paths.append(local)
-    if extra is not None:
-        paths.append(extra)
+    paths.extend(path for path in extra if path is not None)
+    return tuple(dict.fromkeys(paths))
+
+
+def _optouts(persona_path, *extra):
     result = OptOuts()
-    for path in dict.fromkeys(paths):
+    for path in _optout_files(persona_path, *extra):
         more = load_optouts(path)
         result = OptOuts(
             result.handles | more.handles,
@@ -380,7 +383,7 @@ def research(
                 for org in persona.target_orgs
             }
             bundle = Path(work) / "pack"
-            write_pack(bundle, persona.id, runner, voices, places, signals, today())
+            write_pack(bundle, persona, runner, voices, places, signals, today())
             bundle.rename(directory)
             published = True
         return {
