@@ -548,7 +548,20 @@ def test_unsupported_claims_use_only_the_selected_source():
     assert "45678" not in model.payloads[1]["page"]
 
 
-@pytest.mark.parametrize("source_name", ["Excluded Creator", "Excluded\u034f Creator"])
+def _payload_strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for item in value.values():
+            yield from _payload_strings(item)
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            yield from _payload_strings(item)
+
+
+@pytest.mark.parametrize(
+    "source_name", ["Excluded Creator", "Excluded\u034f Creator", "Excluded\u200b Creator"]
+)
 def test_filters_contact_and_optout_entries_before_extraction(source_name):
     task = search.search_task("discovery", PERSONA)
     model = Extractor(
@@ -570,11 +583,16 @@ def test_filters_contact_and_optout_entries_before_extraction(source_name):
         responses,
         optouts=OptOuts(names=frozenset({"excluded creator"})),
     )
-    payloads = repr(model.payloads).casefold()
-    assert "contact@contact.example" not in payloads
-    assert "endorses this post" not in payloads
-    assert source_name.casefold() not in payloads
-    assert "excluded creator" not in payloads
+    forbidden = (
+        "contact@contact.example",
+        "endorses this post",
+        source_name.casefold(),
+        "excluded creator",
+    )
+    for text in _payload_strings(model.payloads):
+        folded = text.casefold()
+        for term in forbidden:
+            assert term not in folded
     assert [drop.reason for drop in result.evidence.dropped] == [
         "disallowed_value",
         "opted_out",

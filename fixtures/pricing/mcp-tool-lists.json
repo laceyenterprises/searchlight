@@ -1,0 +1,77 @@
+{
+  "brave": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@brave/brave-search-mcp-server@2.2.0"
+    ],
+    "tools": [
+      "brave_answers",
+      "brave_image_search",
+      "brave_llm_context",
+      "brave_local_search",
+      "brave_news_search",
+      "brave_place_search",
+      "brave_summarizer",
+      "brave_video_search",
+      "brave_web_search"
+    ]
+  },
+  "firecrawl": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "firecrawl-mcp@3.42.0"
+    ],
+    "tools": [
+      "alexandria_library_read",
+      "alexandria_library_search",
+      "firecrawl_agent",
+      "firecrawl_agent_status",
+      "firecrawl_check_crawl_status",
+      "firecrawl_crawl",
+      "firecrawl_credit_usage",
+      "firecrawl_developer_search",
+      "firecrawl_feedback",
+      "firecrawl_gov_search",
+      "firecrawl_interact",
+      "firecrawl_interact_stop",
+      "firecrawl_map",
+      "firecrawl_monitor_check",
+      "firecrawl_monitor_checks",
+      "firecrawl_monitor_create",
+      "firecrawl_monitor_delete",
+      "firecrawl_monitor_get",
+      "firecrawl_monitor_list",
+      "firecrawl_monitor_run",
+      "firecrawl_monitor_update",
+      "firecrawl_parse",
+      "firecrawl_research_inspect_paper",
+      "firecrawl_research_lookup_protein",
+      "firecrawl_research_read_paper",
+      "firecrawl_research_related_papers",
+      "firecrawl_research_search_papers",
+      "firecrawl_save_skill",
+      "firecrawl_scrape",
+      "firecrawl_search",
+      "firecrawl_search_feedback",
+      "jobs_search",
+      "people_company_enrich",
+      "people_company_search"
+    ]
+  },
+  "perplexity": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@perplexity-ai/mcp-server@1.5.0"
+    ],
+    "tools": [
+      "perplexity_ask",
+      "perplexity_context",
+      "perplexity_reason",
+      "perplexity_research",
+      "perplexity_search"
+    ]
+  }
+}

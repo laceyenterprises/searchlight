@@ -28,7 +28,15 @@ from test_mcp_meter import _call, _meter, _text
 
 REFRESH_DATE = "2026-12-06"
 PROFILES = MODULE_ROOT / "config/insight/profiles"
-FIXTURES = json.loads((MODULE_ROOT / "fixtures/pricing/vendor-calls.json").read_text())
+PRICING_FIXTURE_DIR = MODULE_ROOT / "fixtures/pricing"
+FIXTURES = json.loads((PRICING_FIXTURE_DIR / "vendor-calls.json").read_text())
+FIRECRAWL_DATA_TOOLS = {
+    "alexandria_library_search",
+    "alexandria_library_read",
+    "people_company_search",
+    "people_company_enrich",
+    "jobs_search",
+}
 
 
 def _price(record):
@@ -199,17 +207,42 @@ def _manifest():
 def test_firecrawl_data_tools_stay_out_of_the_allow_list():
     """SLUP-04: structured-data lookups are not web search and are billed per capability."""
     manifest = _manifest()
-    data_tools = {
-        "alexandria_library_search",
-        "alexandria_library_read",
-        "people_company_search",
-        "people_company_enrich",
-        "jobs_search",
-    }
     for arm in ("firecrawl", "firecrawl@baseline"):
         tools = (manifest["providers"] | manifest["baseline_providers"])[arm]["enabled_tools"]
-        assert not data_tools & set(tools)
+        assert not FIRECRAWL_DATA_TOOLS & set(tools)
         assert not [t for t in tools if t.startswith(("alexandria", "people_company", "jobs_"))]
+
+
+@pytest.mark.parametrize(
+    "provider,excluded,unlisted",
+    [
+        ("brave", {"brave_answers"}, set()),
+        (
+            "firecrawl",
+            FIRECRAWL_DATA_TOOLS | {
+                "firecrawl_gov_search",
+                "firecrawl_research_lookup_protein",
+                "firecrawl_save_skill",
+            },
+            # 3.42.0 hides the two deprecated tools and uses dedicated Alexandria
+            # discovery. The benchmark keeps the same allow-list as the baseline.
+            {"firecrawl_extract", "firecrawl_find_tools", "firecrawl_research_search_github"},
+        ),
+        ("perplexity", {"perplexity_context"}, set()),
+    ],
+)
+def test_allow_lists_match_pinned_stdio_discovery(provider, excluded, unlisted):
+    # After MCP initialize, capture every tools/list page from each raw pinned
+    # server with default stdio settings and a placeholder API key. Keep names
+    # only so CI can check discovery without npm, network access or credentials.
+    snapshots = json.loads((PRICING_FIXTURE_DIR / "mcp-tool-lists.json").read_text())
+    snapshot = snapshots[provider]
+    arm = _manifest()["providers"][provider]
+    assert (snapshot["command"], snapshot["args"]) == (arm["command"], arm["args"])
+    advertised = set(snapshot["tools"])
+    enabled = set(arm["enabled_tools"])
+    assert enabled - advertised == unlisted
+    assert advertised - enabled == excluded
 
 
 @pytest.mark.parametrize(
