@@ -29,6 +29,9 @@ Each glyph id names a symbol in [`glyphs/searchlight-glyphs.svg`](glyphs/searchl
 | Unique | unique | A finding only one service earned. | Unique findings show what a service adds that the others do not. They matter most when you can afford only one or two services. |
 | Insight | insight | A verified finding that would change a decision, valued 1 to 3. | A blind judge values each verified finding for the question's reader. Generic claims are worth 0. |
 | Pre-registered | pre-registered | The questions and scoring rules were fixed before any result was seen. | Fixing the rules first stops a test from being tuned to the answer it wants. |
+| Truth tier | primary-source | Where a persona study's reference value came from: a first-party API, the creator's own public page, or consensus. | Each tier is scored and reported on its own, and consensus is never mixed into a first-party headline. A field with no reference value counts toward coverage only. |
+| Leave-one-out consensus | overlap | A reference value set by at least three other services that agree within 3%. | The service being scored never votes on its own answer, and each source counts once. When the recipe is scored, every service behind its answer is left out too. |
+| Recipe | combine | The services the persona tool uses for each task, picked by the latest persona study. | The recipe is scored as a service of its own, so a study shows whether the mix beats every single vendor. Each study writes the next recipe. |
 
 ## Report terms
 

@@ -634,7 +634,29 @@ INSIGHT = Diagram(
           [('J', *C)], [('T', *C)]],
 )
 
-DIAGRAMS = {d.name: d for d in (PIPELINE, ISOLATION, CALIBRATION, DIRECT, INSIGHT)}
+PERSONA = Diagram(
+    'persona', 'How a persona study works',
+    [Node('S', 'pre-registered', 'Study set', ['personas, a named creator panel, target orgs']),
+     Node('O', 'filter', 'Panel policy', ['10,000+ followers, a public post in 90 days, opt-outs removed'],
+          tall=['10,000+ followers, active, opt-outs removed']),
+     Node('T', 'primary-source', '`sew persona truth capture', ['first-party APIs and own public pages, same day'],
+          tall=['first-party APIs and own pages']),
+     Node('R', 'run', '`sew persona run', ['every arm on every task, same day; the recipe runs as one more arm'],
+          tall=['every arm on every task, same day']),
+     Node('G', 'blind', '`sew persona grade', ['per task: truth tiers, leave-one-out consensus, blind judge'],
+          tall=['truth tiers, consensus, blind judge']),
+     Node('P', 'report', '`sew persona report', ['95% ranges, traps by arm, the next recipe'], 'st'),
+     Node('K', 'combine', '`sew persona research', ["runs the recipe: a pack with every number's source"], 'st',
+          tall=['runs the recipe: a source-linked pack'])],
+    [('S', 'O', '', False, None), ('O', 'T', '', False, None), ('T', 'R', '', False, None), ('R', 'G', '', False, None),
+     ('G', 'P', '', False, None), ('P', 'K', '', False, None)],
+    [('One study directory, one spend cap', ['T', 'R', 'G', 'P'], {'tall': 'One ledger'})],
+    wide=[[('S', 12, 190), ('O', 252, 196), ('T', 498, 214), ('R', 762, 186)],
+          [('K', 252, 196), ('P', 498, 214), ('G', 762, 186)]],
+    tall=[[('S', *C)], [('O', *C)], [('T', *C)], [('R', *C)], [('G', *C)], [('P', *C)], [('K', *C)]],
+)
+
+DIAGRAMS = {d.name: d for d in (PIPELINE, ISOLATION, CALIBRATION, DIRECT, INSIGHT, PERSONA)}
 
 
 def figure(name: str) -> str:
