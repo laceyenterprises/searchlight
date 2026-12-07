@@ -746,6 +746,20 @@ def _persona_grade(args):
     return 0
 
 
+def _persona_report(args):
+    from .persona.report import write_report
+
+    print(write_report(args.run_dir, optout_path=args.optout))
+    return 0
+
+
+def _persona_publish(args):
+    from .persona.publish import publish
+
+    print(publish(args.run_dir, args.to, optout_path=args.optout, replace=args.replace))
+    return 0
+
+
 def _persona_import(args):
     from .persona.catalog import load_set
     from .persona.importer import import_arm
@@ -1716,6 +1730,27 @@ def build_parser() -> argparse.ArgumentParser:
         "--judge-model", help="bounded judge model ID (defaults to the run's extractor)"
     )
     persona_grade.set_defaults(func=_persona_grade)
+    persona_report = persona_sub.add_parser(
+        "report", help="render a graded persona study offline"
+    )
+    persona_publish = persona_sub.add_parser(
+        "publish", help="publish a graded persona study offline"
+    )
+    for command in (persona_report, persona_publish):
+        command.add_argument(
+            "--run-dir", "--run", required=True, type=Path, help="graded study directory"
+        )
+        command.add_argument(
+            "--optout", type=Path, help="additional optout.txt to apply at publication"
+        )
+    persona_report.set_defaults(func=_persona_report)
+    persona_publish.add_argument(
+        "--to", required=True, type=Path, help="reports/<yyyy-mm-dd>-<slug>/"
+    )
+    persona_publish.add_argument(
+        "--replace", action="store_true", help="refresh the same published study bundle"
+    )
+    persona_publish.set_defaults(func=_persona_publish)
     persona_import = persona_sub.add_parser(
         "import", help="add native-harness evidence to a study"
     )

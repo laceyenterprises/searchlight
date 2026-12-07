@@ -53,10 +53,9 @@ from .billing import (
 from .catalog import TASK_FAMILIES, PersonaSpec, StudySet, TargetOrg, study_digest
 from .policy import Creator, PersonaError
 from .public_page import eligible_page
-from .recipe import Recipe, load_recipe
+from .recipe import RECIPE_ARM, Recipe, load_recipe
 from .spend import StudyLedger, _reservation_units, _units
 
-RECIPE_ARM = "recipe.default"
 SEED = Path("config/persona/recipes/persona-seed-v1.yaml")
 _STRUCTURED = {
     EXA_PEOPLE: {"discovery", "metrics", "content"},
@@ -89,6 +88,14 @@ def study_dir(study, override=None):
 
 def digest(data):
     return sha256(json.dumps(data, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def recipe_executors(search=None):
+    if search is None:
+        search = {
+            arm: prof for arm, prof in load_search_profiles().items() if prof.runnable
+        }
+    return {**{arm: set(FIELDS) for arm in search}, **_STRUCTURED}
 
 
 def load_tools(path):
@@ -261,7 +268,7 @@ def plan_run(
     search = {
         arm: prof for arm, prof in load_search_profiles().items() if prof.runnable
     }
-    executors = {**{arm: set(FIELDS) for arm in search}, **_STRUCTURED}
+    executors = recipe_executors(search)
     recipe = load_recipe(recipe_path, executors)
     if (
         recipe.from_study is None

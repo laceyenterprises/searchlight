@@ -12,7 +12,7 @@ import re
 
 from . import diagrams as dg
 from .components import ROW_NOTES, board_says, report_date, site_map
-from .data import (ROOT, BENCH_LABEL, GAP_PRIMARY, REPORT_TITLES, data_rows, esc, gap_boards, harness_name, headline,
+from .data import (ROOT, BENCH_LABEL, GAP_PRIMARY, INSIGHT_SCHEMA, REPORT_TITLES, data_rows, esc, gap_boards, harness_name, headline,
                    parse_pct_ci, tables, wilson)
 from .design import LOGO_ID, TOKENS, glyphs, vocabulary
 from .pages import BEAM_ART
@@ -615,8 +615,9 @@ def art(boards: list[dict], analysis: dict, reports: dict, studies: list[dict]) 
     pieces = {'hero': hero(boards, analysis), 'learn': learn(), 'results': results(boards, reports),
               'setups': setups(boards), 'reports': reports_header(reports, studies), 'glyphs': catalogue(),
               'marks': marks()}
-    if studies:
-        pieces['study'] = study_results(studies[0])
+    insight = next((s for s in studies if s['summary'].get('schema') == INSIGHT_SCHEMA), None)
+    if insight:
+        pieces['study'] = study_results(insight)
     for name, diagram in readme_diagrams().items():
         pieces[f'diagram-{name}'] = {'wide': dg._flow_svg(diagram, 'readme'), 'tall': dg._flow_svg(diagram, 'readme-tall')}
     pieces['diagram-grading'] = {'wide': dg._sequence_wide(dg.GRADING, 'readme'),

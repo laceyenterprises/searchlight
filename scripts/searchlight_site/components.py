@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import re
 
-from .data import (ARM_LABEL, BEHAVIOR, BENCH_LABEL, COUNTS_NOTE, GAP_PRIMARY, H2H, INSIGHT_SCHEMA, REPORT_TITLES,
+from .data import (ARM_LABEL, BEHAVIOR, BENCH_LABEL, COUNTS_NOTE, GAP_PRIMARY, H2H, INSIGHT_SCHEMA, PERSONA_SCHEMA, REPORT_TITLES,
                    RERUN_NOTE, WSB_PRIMARY, _gap_range, _point_pct, arm_id, board_caption, data_rows, esc, harness_name, leader,
                    parse_count, parse_pct_ci, report_title, tables, wilson)
 from . import pictures
@@ -391,7 +391,10 @@ def page_meta(name: str, reports: dict, studies: list[dict]) -> str:
     """A short fact for an index line: how big a study or report is."""
     study = next((s for s in studies if s['name'] == name), None)
     if study:
-        return f'{len(study["summary"]["arms"])} services · {study["summary"]["set"]["questions"]} questions'
+        summary = study['summary']
+        if summary.get('schema') == PERSONA_SCHEMA:
+            return f'{len(summary["tasks"])} persona task families'
+        return f'{len(summary["arms"])} services · {summary["set"]["questions"]} questions'
     return bench_label(reports[name]['summary'])
 
 

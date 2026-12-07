@@ -9,7 +9,7 @@ from .components import (LEGEND, behavior_facts, behavior_tiles, bench_label, bo
                          filter_data, finding, latest_strip, lead_clause, lesson, localize_links, measures_html,
                          memory_clause, memory_said, note, numbers_mean, overlap, report_date, report_page_name,
                          reports_list, tie_clause, track)
-from .data import (BEHAVIOR, COUNTS_NOTE, EXAMPLES, GAP_PRIMARY, H2H, REPO_URL, WSB_PRIMARY, _catalog_prompt, _gap_range, esc,
+from .data import (BEHAVIOR, COUNTS_NOTE, EXAMPLES, GAP_PRIMARY, H2H, PERSONA_SCHEMA, REPO_URL, WSB_PRIMARY, _catalog_prompt, _gap_range, esc,
                    harness_name, headline, leader, markdown, more_boards, render_report, report_title, results_language,
                    slug, table_html, wilson)
 from .design import g, vocabulary
@@ -333,6 +333,17 @@ def studies_page(studies: list[dict], pages: list = ()) -> str:
     cards = []
     for s in studies:
         summary = s['summary']
+        if summary.get('schema') == PERSONA_SCHEMA:
+            from sew.persona.report import TASK_LABELS, ranking_text
+
+            families = ''.join(f'<li>{esc(label)} · {esc(ranking_text(summary["tasks"][task]))}</li>'
+                               for task, label in TASK_LABELS.items())
+            cards.append(
+                f'<article class="study" id="study-{s["name"]}">'
+                f'<p class="eyebrow">{g("study")}Persona research · {report_date(s["name"])}</p>'
+                f'<h2><a href="{s["page"]}">{esc(summary["set"]["title"])}</a></h2><ul>{families}</ul>'
+                f'<p class="actions"><a class="btn" href="{s["page"]}">Open the study</a></p></article>')
+            continue
         rows = ranked(summary)
         scale = max([r['hi'] for r in rows] + [1.0])
         items = []
@@ -396,6 +407,13 @@ def study_page(study: dict, pages: list = ()) -> str:
     summary = study.get('summary') or {}
     title = summary.get('set', {}).get('title', study['name'])
     raw = f"{REPO_URL}/blob/main/reports/{study['name']}/"
+    if summary.get('schema') == PERSONA_SCHEMA:
+        from sew.persona.dashboard import STYLE, dashboard_body
+
+        main = (f'<div class="persona-dashboard"><p><a href="studies.html">All studies</a></p>'
+                f'{dashboard_body(summary, base=raw)}</div>')
+        return _document(f'{title} · Searchlight study', title, study['page'],
+                         main, pages=pages, head=STYLE)
     style = re.search(r'<style>(.*?)</style>', template, re.S).group(1)
     style = re.sub(r'/\* tokens: design/tokens\.css.*?/\* end tokens \*/\n', '', style, flags=re.S)
     style = STUDY_SHELL.sub('', style)

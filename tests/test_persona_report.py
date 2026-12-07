@@ -1,0 +1,288 @@
+"""Offline report, executable recipe, and publication tests using synthetic evidence."""
+
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+import pytest
+import yaml
+from test_persona_grade import (
+    COMMUNITY_A,
+    DAY,
+    JOB_A,
+    PROFILE_A,
+    PROFILE_B,
+    PROFILE_C,
+    BlueskyTransport,
+    PersonaModel,
+    make_cell,
+    make_run,
+    run_grade,
+    study as study,
+)
+
+from sew import cli
+from sew.persona.policy import PersonaError
+from sew.persona.recipe import load_recipe
+from sew.persona.report import render, summarize, write_report
+from sew.persona.run import cell_path, read_json, recipe_executors
+from sew.persona.truth import TruthValue
+from sew.runner import atomic_write_json
+
+ROOT = Path(__file__).resolve().parents[1]
+GOLDEN = ROOT / "tests/fixtures/persona/golden-report.md"
+WITHDRAWN = "https://www.youtube.com/@example-withdrawn-new"
+
+
+class ReportModel(PersonaModel):
+    def __call__(self, payload):
+        reply = super().__call__(payload)
+        if "2,500 followers" in payload.get("page", "") and reply.get("verified"):
+            reply["followers"] = 2500
+        return reply
+
+
+@pytest.fixture
+def graded_run(tmp_path, study):
+    run = tmp_path / "run"
+    arms = ["exa.people", "exa.search", "recipe.default"]
+    refs = [
+        TruthValue(
+            "creator-a",
+            "youtube.followers",
+            15_000,
+            DAY.isoformat(),
+            PROFILE_A,
+            "first_party",
+        ),
+        TruthValue(
+            "example-org",
+            "greenhouse.jobs",
+            [{"id": "42", "url": JOB_A, "title": "Teaching"}],
+            DAY.isoformat(),
+            JOB_A,
+            "first_party",
+        ),
+    ]
+    cells, _ = make_run(run, study, arms, study.task_families, refs)
+    prior = tmp_path / "prior.yaml"
+    prior.write_text(
+        """recipe: persona-default
+from_study: example-prior-study
+observation_date: '2026-12-06'
+tasks:
+  discovery: [exa.people, brave.search]
+  metrics: [firecrawl.structured, exa.people]
+  content: [firecrawl.structured]
+  communities: [exa.search]
+  org_signals: [parallel.task]
+sources:
+  metrics:
+    firecrawl.structured:
+      - recipe: persona-seed-v1
+        from_study: null
+        sha256: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+""",
+        encoding="utf-8",
+    )
+    pin = load_recipe(prior, recipe_executors()).pin()
+    manifest = read_json(run / "manifest.json")
+    manifest.update(schema="sew-persona-run-v1", set_id=study.set_id, recipe=pin)
+    atomic_write_json(run / "manifest.json", manifest)
+    for arm in arms:
+        candidates = (
+            (PROFILE_A, PROFILE_B, WITHDRAWN) if arm != "exa.search" else (PROFILE_C,)
+        )
+        make_cell(
+            run,
+            cells["discovery"],
+            arm,
+            [
+                *(("followers", 15000, url) for url in candidates),
+                ("creator_name", "Example Withdrawn New", WITHDRAWN),
+            ],
+        )
+        make_cell(
+            run,
+            cells["metrics"],
+            arm,
+            [("followers", 15_000 if arm == "recipe.default" else 20_000, PROFILE_A)],
+            traps=("repost", "identity_mismatch", "year_like_count")
+            if arm == "exa.search"
+            else (),
+        )
+        make_cell(
+            run,
+            cells["content"],
+            arm,
+            [("theme", "instrumentation", PROFILE_A), ("format", "video", PROFILE_A)],
+        )
+        make_cell(run, cells["communities"], arm, [("members", 1200, COMMUNITY_A)])
+        make_cell(run, cells["org_signals"], arm, [("role_title", "teaching", JOB_A)])
+    discovery_path = cell_path(run, cells["discovery"], "exa.people")
+    atomic_write_json(
+        discovery_path, {**read_json(discovery_path), "response": "synthetic raw body"}
+    )
+    pages = {
+        PROFILE_A: "public profile 150,000 followers",
+        PROFILE_B: "public profile 2,500 followers",
+        WITHDRAWN: "public profile 15,000 followers",
+        PROFILE_C: "page gone",
+        COMMUNITY_A: "1,200 members",
+    }
+    model = ReportModel([])
+    run_grade(
+        run,
+        study,
+        read_page=pages.__getitem__,
+        transport=BlueskyTransport(),
+        extractor=model,
+        judge=model,
+    )
+    optout = tmp_path / "optout.txt"
+    optout.write_text("name=Example Withdrawn New\n", encoding="utf-8")
+    return run, pin, optout
+
+
+def test_golden_report_renders_byte_identically(graded_run, capsys):
+    run, _, optout = graded_run
+    assert (
+        cli.main(["persona", "report", "--run-dir", str(run), "--optout", str(optout)])
+        == 0
+    )
+    output = run / "report"
+    assert capsys.readouterr().out.strip() == str(output)
+    summary = read_json(output / "summary.json")
+    assert (
+        (output / "REPORT.md").read_bytes()
+        == GOLDEN.read_bytes()
+        == render(summary).encode()
+    )
+    assert summary["discovered_voices"] == [
+        {"voice": "@example-voice (youtube)", "followers": 150000},
+        {"voice": "voice-01", "followers": 2500},
+    ]
+    dashboard = (output / "dashboard.html").read_text()
+    assert dashboard.count('class="persona-card"') == 5
+    assert "width=device-width" in dashboard and 'class="persona-range"' in dashboard
+    assert "Name-alike or mismatched account (1)" in dashboard
+    assert "Leave-one-out consensus coverage" in dashboard
+    assert "synthetic raw body" not in dashboard
+
+
+def test_recipe_carries_hybrid_win_and_deduplicates_discovery_union(graded_run):
+    run, pin, optout = graded_run
+    summary = summarize(run, optout_path=optout)
+    assert summary["tasks"]["metrics"]["ranked"][0] == ["recipe.default"]
+    assert summary["tasks"]["discovery"]["ranked"][0] == [
+        "exa.people",
+        "recipe.default",
+    ]
+    output = write_report(run, optout_path=optout)
+    recipe = load_recipe(output / "recipe.yaml", recipe_executors())
+    assert recipe.tasks["discovery"] == ("exa.people", "brave.search")
+    assert recipe.tasks["metrics"] == ("firecrawl.structured", "exa.people")
+    assert recipe.tasks["org_signals"] == ("parallel.task", "exa.search")
+    assert (
+        recipe.from_study == summary["study"]
+        and recipe.observation_date == DAY.isoformat()
+    )
+    identity = {key: pin[key] for key in ("recipe", "from_study", "sha256")}
+    assert recipe.sources["discovery"]["exa.people"] == [identity]
+    assert recipe.sources["metrics"]["firecrawl.structured"] == [
+        identity,
+        *pin["sources"]["metrics"]["firecrawl.structured"],
+    ]
+
+
+@pytest.mark.parametrize(
+    ("step", "reason"), [("recipe.default", "cyclic"), ("native.example", "unresolved")]
+)
+def test_invalid_pinned_recipe_refused_before_publication(
+    graded_run, tmp_path, step, reason
+):
+    run, pin, _ = graded_run
+    pin["tasks"]["discovery"] = [step]
+    recipe_path = tmp_path / "invalid.yaml"
+    recipe_path.write_text(
+        yaml.safe_dump({key: value for key, value in pin.items() if key != "sha256"})
+    )
+    with pytest.raises(PersonaError, match=reason):
+        load_recipe(recipe_path, recipe_executors())
+    for path in (run / "manifest.json", run / "grading/grading.json"):
+        atomic_write_json(path, {**read_json(path), "recipe": pin})
+    dest = tmp_path / "reports" / "2026-12-07-example-study"
+    with pytest.raises(PersonaError, match=reason):
+        from sew.persona.publish import publish
+
+        publish(run, dest)
+    assert not dest.exists()
+
+
+def test_scripts_discover_published_fixture_by_summary_schema(
+    graded_run, tmp_path, monkeypatch
+):
+    run, _, optout = graded_run
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    for part in ("catalogs", "config", "design", "docs", "reports", "scripts", "site"):
+        shutil.copytree(ROOT / part, checkout / part)
+    for document in ("README.md", "WORKBENCH.md", "RUNBOOK-gap.md"):
+        shutil.copy(ROOT / document, checkout)
+    name = "2026-12-07-example-study"
+    dest = checkout / "reports" / name
+    args = ["persona", "publish", "--run-dir", str(run), "--to", str(dest)]
+    assert cli.main(args) == 0
+    assert "@example-withdrawn-new" in (dest / "REPORT.md").read_text()
+    assert cli.main([*args, "--replace", "--optout", str(optout)]) == 0
+    assert {path.name for path in dest.iterdir()} == {
+        "summary.json",
+        "REPORT.md",
+        "dashboard.html",
+        "recipe.yaml",
+        "methodology.md",
+        "reproduce.md",
+    }
+    for path in dest.iterdir():
+        text = path.read_text()
+        assert not any(
+            value in text.casefold()
+            for value in (
+                "example-speaker.example",
+                "example-withdrawn-new",
+                "example withdrawn new",
+                "synthetic raw body",
+            )
+        )
+    assert (checkout / "reports/README.md").read_text().count(
+        f"]({name}/REPORT.md)"
+    ) == 1
+    for page in ("index.html", "results.html", "studies.html"):
+        assert f'href="study-{name}.html"' in (checkout / "site" / page).read_text()
+    assert (
+        'class="persona-card"' in (checkout / "site" / f"study-{name}.html").read_text()
+    )
+    assert read_json(dest / "summary.json")["recipe"]["from_study"] == name
+    for args in [["check_reports.py"], ["build_site.py", "--check"]]:
+        subprocess.run(
+            [sys.executable, "scripts/" + args[0], *args[1:]],
+            cwd=checkout,
+            check=True,
+            timeout=30,
+        )
+    monkeypatch.setenv("SEW_REPORT_PRIVATE_NAMES", "example-withdrawn-new")
+    dashboard = dest / "dashboard.html"
+    dashboard.write_text(dashboard.read_text() + "\n<!-- example-withdrawn-new -->\n")
+    check = subprocess.run(
+        [sys.executable, "scripts/check_reports.py"],
+        cwd=checkout,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert (
+        check.returncode != 0
+        and f"reports/{name}/dashboard.html: internal identifier" in check.stderr
+    )
+    assert "example-withdrawn-new" not in check.stderr

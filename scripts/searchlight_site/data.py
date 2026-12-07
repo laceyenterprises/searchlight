@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 for _path in (ROOT / 'scripts', ROOT / 'lib' / 'python'):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
-from check_reports import REPORTS, discover  # noqa: E402
+from check_reports import INSIGHT_SCHEMA, PERSONA_SCHEMA, REPORTS, discover  # noqa: E402,F401
 from sew import harnesses  # noqa: E402
 
 REPO_URL = 'https://github.com/laceyenterprises/searchlight'
@@ -611,17 +611,23 @@ def results_language(markup: str) -> str:
                    for i, part in enumerate(re.split(r'(<[^>]*>)', markup)))
 
 
-INSIGHT_SCHEMA = 'sew-insight-summary'
-
-
 ANALYTICS_NOTICE = ('Google Tag Manager loads on every page; analytics cookies are disabled for visitors in the EEA, '
                     'the UK, Switzerland and listed territories. No consent opt-in is offered.')
 
 
 def insight_studies(root: Path = ROOT) -> list[dict]:
-    """Every published insight-bench study: a reports/<name>/ whose summary.json is an insight summary."""
+    """Every published insight-bench study."""
+    return _studies(root, 'insight')
+
+
+def persona_studies(root: Path = ROOT) -> list[dict]:
+    """Every published persona-bench study."""
+    return _studies(root, 'persona')
+
+
+def _studies(root: Path, kind: str) -> list[dict]:
     studies = []
-    for name in discover(root, 'insight'):
+    for name in discover(root, kind):
         path = Path(root) / 'reports' / name / 'summary.json'
         summary = json.loads(path.read_text(encoding='utf-8'))
         dashboard = path.parent / 'dashboard.html'
