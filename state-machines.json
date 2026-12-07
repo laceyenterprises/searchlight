@@ -1381,6 +1381,9 @@
       "CELL_STATUSES = {'graded', 'partial', 'ungraded'}",
       "row['status'] in {'graded', 'partial'}"
     ],
+    "topic/brief.py": [
+      "sources[c['url']]['capture_status'] != 'captured'"
+    ],
     "topic/run.py": [
       "record['status'] == 'blocked_term'"
     ],
