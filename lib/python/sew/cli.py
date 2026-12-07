@@ -906,6 +906,26 @@ def _topic_run(args):
     return 0
 
 
+def _topic_model_factories(args, extractor_model, judge_model):
+    auth = _claude_provider_auth(args, [args.extractor_harness, args.judge_harness])
+
+    def transport(harness, model):
+        return lambda: HarnessJudgeTransport(
+            harness_id=harness,
+            model_id=model,
+            contract="json",
+            harness_auth=auth,
+            claude_broker_provider=args.claude_broker_provider,
+            timeout_seconds=args.judge_timeout_seconds,
+            retry_non_json=False,
+        )
+
+    return (
+        transport(args.extractor_harness, extractor_model),
+        transport(args.judge_harness, judge_model),
+    )
+
+
 def _topic_grade(args):
     from .topic.grade import grade_topic_run, resolve_topic_run
 
@@ -920,23 +940,11 @@ def _topic_grade(args):
         raise SchemaError(
             f"topic grading spawns live extractor and judge models. Set {LIVE_ENV}=1"
         )
-    auth = _claude_provider_auth(args, [args.extractor_harness, args.judge_harness])
-
-    def transport(harness, model):
-        return lambda: HarnessJudgeTransport(
-            harness_id=harness,
-            model_id=model,
-            contract="json",
-            harness_auth=auth,
-            claude_broker_provider=args.claude_broker_provider,
-            timeout_seconds=args.judge_timeout_seconds,
-            retry_non_json=False,
-        )
-
+    extractor, judge = _topic_model_factories(args, extractor_model, judge_model)
     summary = grade_topic_run(
         run_dir,
-        extractor=transport(args.extractor_harness, extractor_model),
-        judge=transport(args.judge_harness, judge_model),
+        extractor=extractor,
+        judge=judge,
         extractor_model=extractor_model,
         seed=args.seed,
         workers=args.workers,
@@ -944,6 +952,36 @@ def _topic_grade(args):
     )
     print(json.dumps(summary, indent=2, sort_keys=True))
     return 1 if summary["errors"] else 0
+
+
+def _topic_brief(args):
+    from .topic.brief import brief_model_ids, brief_topic_run
+    from .topic.grade import resolve_topic_run
+
+    extractor_model, judge_model = brief_model_ids(
+        args.extractor_model, args.judge_model
+    )
+    run_dir = resolve_topic_run(args.run, args.state_root)
+
+    def model(role):
+        if os.environ.get(LIVE_ENV) != "1":
+            raise SchemaError(f"topic briefing spawns live models. Set {LIVE_ENV}=1")
+        return _topic_model_factories(args, extractor_model, judge_model)[role]()
+
+    brief = brief_topic_run(
+        run_dir,
+        extractor=lambda: model(0),
+        judge=lambda: model(1),
+        extractor_model=extractor_model,
+        judge_model=judge_model,
+        max_model_calls=args.max_model_calls,
+        out=args.out,
+    )
+    unanswered = sum(q["strength"] == "unanswered" for q in brief["questions"])
+    print(
+        f"Wrote brief for {len(brief['questions'])} questions ({unanswered} unanswered)"
+    )
+    return 0
 
 
 def _insight_run(args):
@@ -1821,32 +1859,40 @@ def build_parser() -> argparse.ArgumentParser:
     topic_grade = topic_sub.add_parser(
         "grade", help="verify claims and grade sources and agreement"
     )
-    topic_grade.add_argument("--run", required=True, help="topic run id or directory")
-    topic_grade.add_argument("--state-root", help="state root (default: the host's)")
-    for role in ("extractor", "judge"):
-        topic_grade.add_argument(
-            f"--{role}-model", required=True, help="fixed model id"
-        )
-        topic_grade.add_argument(
-            f"--{role}-harness", default="claude-code", choices=("claude-code", "codex")
-        )
-    topic_grade.add_argument("--harness-auth", choices=("broker", "account"))
-    topic_grade.add_argument(
-        "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
+    topic_brief = topic_sub.add_parser(
+        "brief", help="write an answer brief from verified topic claims"
     )
-    topic_grade.add_argument(
-        "--judge-timeout-seconds", type=float, default=DEFAULT_JUDGE_TIMEOUT_SECONDS
-    )
+    for command in (topic_grade, topic_brief):
+        command.add_argument("--run", required=True, help="topic run id or directory")
+        command.add_argument("--state-root", help="state root (default: the host's)")
+        for role in ("extractor", "judge"):
+            command.add_argument(
+                f"--{role}-model", required=True, help="fixed model id"
+            )
+            command.add_argument(
+                f"--{role}-harness",
+                default="claude-code",
+                choices=("claude-code", "codex"),
+            )
+        command.add_argument("--harness-auth", choices=("broker", "account"))
+        command.add_argument(
+            "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
+        )
+        command.add_argument(
+            "--judge-timeout-seconds", type=float, default=DEFAULT_JUDGE_TIMEOUT_SECONDS
+        )
+        command.add_argument(
+            "--max-model-calls",
+            type=int,
+            help="cumulative model-call limit for this pass (default: the run's limit)",
+        )
     topic_grade.add_argument(
         "--seed", type=int, help="blinding shuffle seed (recorded)"
     )
     topic_grade.add_argument("--workers", type=int, default=4)
-    topic_grade.add_argument(
-        "--max-model-calls",
-        type=int,
-        help="cumulative model-call limit for this pass (default: the run's limit)",
-    )
     topic_grade.set_defaults(func=_topic_grade)
+    topic_brief.add_argument("--out", help="output directory (default: <run>/brief)")
+    topic_brief.set_defaults(func=_topic_brief)
     persona = sub.add_parser("persona", help="PRB: persona research bench")
     persona_sub = persona.add_subparsers(dest="persona_command", required=True)
     persona_init = persona_sub.add_parser("init", help="write a persona spec template")

@@ -156,10 +156,10 @@ def _link_from_index(index: Path, to: Path, summary: Mapping[str, Any]) -> None:
 def publish(run_dir: Path, to: Path, *, set_root: Path | None = None) -> dict[str, Any]:
     if not SLUG.fullmatch(to.name) or to.parent.name != "reports":
         raise InsightError(f"publish to reports/<yyyy-mm-dd>-<slug>/, not {to}")
-    manifest_path = run_dir / "manifest.json"
-    if (
-        manifest_path.is_file()
-        and (read_json(manifest_path).get("topic") or {}).get("visibility") == "private"
+    manifest = read_json(run_dir / "manifest.json")
+    if "private" in (
+        manifest.get("visibility"),
+        (manifest.get("topic") or {}).get("visibility"),
     ):
         raise InsightError("private topic runs cannot be published")
     if to.exists() and any(to.iterdir()):
@@ -167,7 +167,6 @@ def publish(run_dir: Path, to: Path, *, set_root: Path | None = None) -> dict[st
         if not (previous.is_file() and read_json(previous).get("schema") == "sew-insight-summary"):
             raise InsightError(f"{to} exists and is not an insight bundle; refusing to overwrite it")
         shutil.rmtree(to)
-    manifest = read_json(manifest_path)
     iset = load_set(manifest["set_id"], set_root)
     if iset.sha256 != manifest["set_sha256"]:
         raise InsightError(f"set {iset.set_id} changed since the run; publish from the run's version")
