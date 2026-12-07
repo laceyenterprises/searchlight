@@ -5,11 +5,11 @@ This proxy sits between the harness and the server on the stdio transport:
 
     harness  <-- stdio -->  sew.mcp_meter  <-- stdio -->  vendor MCP server
 
-The relay passes traffic through by default. Non-baseline Firecrawl launches use
-the pricing manifest to scope discovery and calls. The meter pairs forwarded
-``tools/call`` requests with responses and writes one provider-call record per
-call into the run's ``provider-calls/`` directory. It uses the most direct
-spend evidence available:
+The relay passes traffic through by default. Restricted Brave, Firecrawl and
+Perplexity packages use the pricing manifest to scope discovery and calls.
+The meter pairs forwarded ``tools/call`` requests with responses and writes
+one provider-call record per call into the run's ``provider-calls/`` directory.
+It uses the most direct spend evidence available:
 
 1. **measured**: the vendor response itself reports it (Exa ``costDollars``,
    Perplexity ``usage.cost``, Tavily ``usage.credits``, Firecrawl
@@ -18,8 +18,8 @@ spend evidence available:
    list-price tier or a published credit rule, and the price table prices it;
 3. otherwise nothing, and the call stays unpriced, never guessed.
 
-Writing metering evidence is best effort. The Firecrawl tool restriction
-requires the relay and is enforced even when evidence cannot be written.
+Writing metering evidence is best effort. Tool restrictions require the relay
+and are enforced even when evidence cannot be written.
 
 The transparent relay and pricing helpers are vendored locally for standalone
 runs. The selected host receives best-effort metering calls in addition to the
@@ -39,9 +39,12 @@ import tempfile
 import threading
 from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
+from functools import cache
+from ntpath import basename
 from pathlib import Path
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, BinaryIO
+from urllib.parse import unquote
 
 if TYPE_CHECKING:
     from .harness import TerminalStatus
@@ -56,9 +59,11 @@ OBSERVATION_FAILED = "mcp_meter_snapshot_write_failed"
 OBSERVATION_FAILURE_REF = "artifacts/meter-observation-failed.txt"
 RATE_LIMIT_MARKERS = ("429", "rate limit", "rate-limit", "too many requests")
 BRAVE_WEB_EMPTY_RESULT = "No web results found"
-RESTRICTED_PINS = {
-    "brave": "@brave/brave-search-mcp-server@2.2.0",
-    "perplexity": "@perplexity-ai/mcp-server@1.5.0",
+# Only verified baseline launches of these providers may run without filtering.
+TOOL_FILTER_PACKAGES = {
+    "brave": ("@brave/brave-search-mcp-server", "brave-search-mcp-server"),
+    "firecrawl": ("firecrawl-mcp", "firecrawl-mcp"),
+    "perplexity": ("@perplexity-ai/mcp-server", "perplexity-mcp"),
 }
 # Names of ordinary tool inputs that are safe to describe in a published record.
 # Pricing selectors are added from the checked-in tariff for the called tool.
@@ -808,11 +813,139 @@ def _vendor_environment(core: SimpleNamespace | None) -> dict[str, str]:
     return env
 
 
-def _requires_tool_filter(provider_id: str, command: Any, command_args: Any) -> bool:
-    if provider_id == "firecrawl":
-        return _requires_firecrawl_relay(command, command_args)
-    pin = RESTRICTED_PINS.get(provider_id)
-    return isinstance(command_args, list) and pin is not None and pin in command_args
+def _npm_launch_spec(command: str, args: Sequence[Any], executable: str) -> str | None:
+    """Recognize direct npm launches with one package and its own executable."""
+    # Keep support for absolute Windows paths in shared configurations.
+    if re.match(r"^(?:[A-Za-z]:[\\/]|\\\\)", command):
+        command = basename(command)
+    else:
+        command = os.path.basename(command)
+    if command.lower().endswith(".cmd"):
+        command = command[:-4]
+    if command == "npm" and list(args[:1]) == ["exec"]:
+        args = args[1:]
+    elif command != "npx":
+        return None
+    while args and args[0] in ("-y", "--yes"):
+        args = args[1:]
+
+    match list(args):
+        case ["--", str(spec)]:
+            return spec
+        case [str(spec)] if command == "npx":
+            return spec
+        case ["-p" | "--package", str(spec), run] if command == "npx" and run == executable:
+            return spec
+        case [option, str(spec), "--", run] if run == executable and (
+            option == "--package" or (command == "npx" and option == "-p")
+        ):
+            return spec
+        case [str(option), *tail] if option.startswith("--package=") or (
+            command == "npx" and option.startswith("-p=")
+        ):
+            if tail == ["--", executable] or (command == "npx" and tail == [executable]):
+                return option.split("=", 1)[1]
+    return None
+
+
+@cache
+def _load_arm_manifest(path: Path) -> Mapping[str, Any]:
+    from .schema import load_document
+
+    try:
+        manifest = load_document(path)
+    except UnicodeError as exc:
+        raise ValueError(f"{path}: expected a UTF-8 provider arm manifest") from exc
+    if not isinstance(manifest, Mapping):
+        raise ValueError(f"{path}: expected a provider arm manifest mapping")
+    return manifest
+
+
+def _tool_filter_policy(provider_id: str) -> tuple[str | None, list[str]]:
+    from .catalog import module_root
+
+    path = module_root() / "config/provider-arm-tools.yaml"
+    manifest = _load_arm_manifest(path)
+    baseline_id = f"{provider_id}@baseline"
+    baselines = manifest.get("baseline_providers", {})
+    if not isinstance(baselines, Mapping):
+        raise ValueError(f"{path}: baseline_providers must be a mapping")
+    package, executable = TOOL_FILTER_PACKAGES[provider_id]
+    spec = None
+    if baseline_id in baselines:
+        baseline = baselines[baseline_id]
+        command = baseline.get("command") if isinstance(baseline, Mapping) else None
+        args = baseline.get("args") if isinstance(baseline, Mapping) else None
+        if isinstance(command, str) and isinstance(args, list):
+            spec = _npm_launch_spec(command, args, executable)
+        if not spec or not re.fullmatch(
+            rf"{re.escape(package)}@[0-9]+\.[0-9]+\.[0-9]+", spec
+        ):
+            spec = None
+    providers = manifest.get("providers")
+    arm = providers.get(provider_id) if isinstance(providers, Mapping) else None
+    tools = arm.get("enabled_tools") if isinstance(arm, Mapping) else None
+    if not isinstance(tools, list) or not all(
+        isinstance(tool, str) and tool for tool in tools
+    ):
+        raise ValueError(
+            f"{path}: {provider_id} needs an enabled_tools list of tool names"
+        )
+    arm_command, arm_args = arm.get("command"), arm.get("args")
+    if spec and isinstance(arm_command, str) and isinstance(arm_args, list):
+        if _npm_launch_spec(arm_command, arm_args, executable) == spec:
+            spec = None
+    return spec, tools
+
+
+def _requires_tool_filter(
+    provider_id: str, command: str, command_args: Sequence[Any]
+) -> bool:
+    # Recognize names visible in the launch configuration, including direct
+    # executables, shell command strings, npm aliases and tarball URLs.
+    launch_parts = [unquote(part) for part in (command, *command_args) if isinstance(part, str)]
+    for owner, names in TOOL_FILTER_PACKAGES.items():
+        if provider_id == owner:
+            continue
+        # Dots, hyphens and word characters can extend a package name.
+        alternatives = "|".join(re.escape(name) for name in names)
+        token = re.compile(rf"(?<![\w.@-])(?:{alternatives})(?:\.(?i:cmd|exe))?(?![\w.-])")
+        if any(token.search(part) for part in launch_parts):
+            raise ValueError(f"The {names[0]} package requires the {owner} provider ID")
+
+    if provider_id not in TOOL_FILTER_PACKAGES:
+        return False
+    baseline_spec, _ = _tool_filter_policy(provider_id)
+    _, executable = TOOL_FILTER_PACKAGES[provider_id]
+    return baseline_spec is None or baseline_spec != _npm_launch_spec(
+        command, command_args, executable
+    )
+
+
+def validate_tool_relay(
+    provider_id: str, server_config: Mapping[str, Any], *, check_availability: bool = True
+) -> None:
+    """Validate relay config and, for execution, check that the relay is available."""
+
+    args = server_config.get("args", [])
+    command = server_config.get("command")
+    if provider_id in TOOL_FILTER_PACKAGES:
+        if not isinstance(command, str) or not command or server_config.get("url"):
+            raise ValueError(
+                f"The restricted {provider_id} package requires a stdio command. "
+                "Use command and args from config/provider-arm-tools.yaml in place of url"
+            )
+        if not isinstance(args, list) or not all(isinstance(arg, str) for arg in args):
+            raise ValueError(
+                f"The restricted {provider_id} package requires a stdio args list of strings"
+            )
+    if _requires_tool_filter(
+        provider_id,
+        command if isinstance(command, str) else "",
+        args if isinstance(args, (list, tuple)) else (args,),
+    ):
+        if check_availability and _core() is None:
+            raise RuntimeError(f"The {provider_id} tool restriction requires the MCP relay")
 
 
 class ArmCallMeter(CallMeter):
@@ -821,9 +954,8 @@ class ArmCallMeter(CallMeter):
     policy = True
 
     def __init__(self, *, provider_id: str, **kwargs: Any) -> None:
-        from .pricing_coverage import configured_pricing_tools
-
-        self.allowed_tools = frozenset(configured_pricing_tools(provider_id, {}))
+        _, tools = _tool_filter_policy(provider_id)
+        self.allowed_tools = frozenset(tools)
         super().__init__(provider_id=provider_id, **kwargs)
 
     def admit_line(self, raw: bytes) -> tuple[bytes | None, list[bytes]]:
@@ -892,35 +1024,6 @@ def _json_line(message: Any) -> bytes:
     return json.dumps(message).encode("utf-8") + b"\n"
 
 
-def _matches_firecrawl_launch(arm: Mapping[str, Any], command: Any, args: Any) -> bool:
-    if command != arm.get("command"):
-        return False
-    manifest_args = arm.get("args", [])
-    if args == manifest_args:
-        return True
-    # Recognize equivalent npx syntax only for a complete pinned manifest launch.
-    match command, manifest_args:
-        case "npx", ["-y", str(package)] if package.startswith("firecrawl-mcp@"):
-            return args in (
-                ["-y", f"--package={package}", "firecrawl-mcp"],
-                ["-y", f"-p={package}", "firecrawl-mcp"],
-                ["-y", "--package", package, "firecrawl-mcp"],
-                ["-y", "-p", package, "firecrawl-mcp"],
-            )
-    return False
-
-
-def _requires_firecrawl_relay(command: Any, args: Any) -> bool:
-    """Require the relay unless the launch matches only the manifest baseline."""
-    from .pricing_coverage import load_provider_arm_manifest
-
-    manifest = load_provider_arm_manifest()
-    baseline = manifest.get("baseline_providers", {}).get("firecrawl@baseline", {})
-    return not _matches_firecrawl_launch(baseline, command, args) or _matches_firecrawl_launch(
-        manifest["providers"]["firecrawl"], command, args
-    )
-
-
 def serve(
     command: Sequence[str],
     meter: CallMeter,
@@ -961,7 +1064,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
     if not command:
         parser.error("the vendor MCP server command follows --")
-    restricted = _requires_tool_filter(args.provider, command[0], command[1:])
+    try:
+        restricted = _requires_tool_filter(args.provider, command[0], command[1:])
+    except ValueError as exc:
+        parser.error(str(exc))
     if _core() is None:
         if restricted:
             parser.error(f"the {args.provider} tool restriction requires the MCP relay")
@@ -1080,33 +1186,22 @@ def metered_server_config(
 ) -> dict[str, Any] | None:
     """The MCP server config that runs ``server_config`` behind the meter.
 
-    Only stdio servers (a ``command``) can be wrapped. Other servers and
-    optional metering fall back to the original config. Restricted Brave and
-    Perplexity pins and non-baseline Firecrawl launches require the relay.
+    Only stdio servers (a ``command``) can be wrapped. Optional metering
+    falls back to the original config. Restricted providers require the
+    relay except for recognized launches of their manifest baselines.
     """
 
+    validate_tool_relay(provider_id, server_config)
     record = availability_record(provider_id, run_id)
     command = server_config.get("command")
-    args = server_config.get("args")
-    if args is None or (provider_id != "firecrawl" and not args):
-        args = []
-    stdio = isinstance(command, str) and bool(command) and not server_config.get("url")
-    restricted = (provider_id == "firecrawl" and not stdio) or _requires_tool_filter(
-        provider_id, command, args
-    )
-    if restricted and (not stdio or not isinstance(args, list)):
-        if provider_id == "firecrawl":
-            raise ValueError("Restricted Firecrawl launches require a stdio command and an args list")
-        raise ValueError(f"The restricted {provider_id} pin requires a stdio command")
-    if not stdio:
+    args = server_config.get("args") or []
+    if not isinstance(command, str) or not command or server_config.get("url"):
         record["observation_reason"] = (
             "url_transport" if server_config.get("url") else "wrapper_not_engaged"
         )
         write_availability(call_dir, record)
         return None
     core = _core()
-    if restricted and core is None:
-        raise RuntimeError(f"The {provider_id} tool restriction requires the MCP relay")
     if not isinstance(args, list) or core is None:
         record["observation_reason"] = CORE_UNAVAILABLE if core is None else "wrapper_not_engaged"
         write_availability(call_dir, record)

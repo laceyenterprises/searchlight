@@ -256,8 +256,16 @@ def test_allow_lists_match_pinned_stdio_discovery(arm_id, excluded, unlisted):
         ("perplexity", "perplexity_context", "perplexity_search"),
     ],
 )
-def test_refreshed_stdio_filters_discovery_and_calls(tmp_path, provider, excluded, search):
+@pytest.mark.parametrize(
+    "package_spec",
+    ["{pin}", "--package={pin}", "vendor@npm:{pin}", "{package}@v{version}", "{package}@latest"],
+)
+def test_refreshed_stdio_filters_discovery_and_calls(
+    tmp_path, provider, excluded, search, package_spec
+):
     arm = _manifest()["providers"][provider]
+    pin = arm["args"][1]
+    package, version = pin.rsplit("@", 1)
     allowed = arm["enabled_tools"]
     advertised = MCP_TOOL_LISTS[provider]["tools"]
     vendor = tmp_path / "vendor.py"
@@ -287,7 +295,10 @@ for line in sys.stdin:
         {
             **arm,
             "command": sys.executable,
-            "args": [str(vendor), *arm["args"], json.dumps(advertised)],
+            "args": [
+                str(vendor), "-y", package_spec.format(pin=pin, package=package, version=version),
+                json.dumps(advertised),
+            ],
         },
         provider_id=provider,
         run_id="run-1",
@@ -328,14 +339,18 @@ for line in sys.stdin:
 
 
 @pytest.mark.parametrize("provider", ["brave", "firecrawl", "perplexity"])
-def test_refreshed_stdio_requires_relay_but_baseline_can_fall_back(tmp_path, monkeypatch, provider):
+@pytest.mark.parametrize("prefix", ["", "--package="])
+def test_refreshed_stdio_requires_relay_but_baseline_can_fall_back(
+    tmp_path, monkeypatch, provider, prefix
+):
     from sew import mcp_meter
 
     monkeypatch.setattr(mcp_meter, "_core", lambda: None)
     manifest = _manifest()
+    arm = manifest["providers"][provider]
     with pytest.raises(RuntimeError, match="tool restriction requires the MCP relay"):
         metered_server_config(
-            manifest["providers"][provider],
+            {**arm, "args": ["-y", prefix + arm["args"][1]]},
             provider_id=provider,
             run_id="run-1",
             call_dir=tmp_path,
@@ -346,6 +361,264 @@ def test_refreshed_stdio_requires_relay_but_baseline_can_fall_back(tmp_path, mon
         run_id="run-1",
         call_dir=tmp_path,
     ) is None
+
+
+@pytest.mark.parametrize(
+    "command,args",
+    [
+        ("/opt/homebrew/bin/npx", ["-y", "{pin}"]),
+        (r"C:\Program Files\nodejs\npx.cmd", ["-y", "{pin}"]),
+        (r"C:\Program Files\nodejs\npx.CMD", ["-y", "{pin}"]),
+        ("/opt/homebrew/bin/npm", ["exec", "--yes", "--", "{pin}"]),
+        ("npx", ["-y", "-p", "{pin}", "firecrawl-mcp"]),
+        ("npx", ["-y", "--package={pin}", "firecrawl-mcp"]),
+        ("npm", ["exec", "--yes", "--package={pin}", "--", "firecrawl-mcp"]),
+    ],
+)
+def test_firecrawl_distinguishes_baseline_and_refreshed_npm_launches(
+    tmp_path, monkeypatch, command, args
+):
+    from sew import mcp_meter
+
+    manifest = _manifest()
+    baseline = manifest["baseline_providers"]["firecrawl@baseline"]["args"][1]
+    refreshed = manifest["providers"]["firecrawl"]["args"][1]
+    argv = ["--provider", "firecrawl", "--run-id", "r", "--call-dir", str(tmp_path), "--", command]
+    monkeypatch.setattr(mcp_meter, "serve", lambda _, meter: type(meter))
+    for pin, meter_type in [
+        (baseline, mcp_meter.CallMeter),
+        (refreshed, mcp_meter.ArmCallMeter),
+    ]:
+        assert mcp_meter.main([*argv, *(arg.format(pin=pin) for arg in args)]) is meter_type
+
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    baseline_config = {
+        "command": command,
+        "args": [arg.format(pin=baseline) for arg in args],
+    }
+    assert (
+        metered_server_config(
+            baseline_config, provider_id="firecrawl", run_id="r", call_dir=tmp_path
+        )
+        is None
+    )
+
+
+@pytest.mark.parametrize(
+    "config",
+    [
+        {"command": "npx", "args": ["https://example.test/vendor.tgz"]},
+        {"command": "npx", "args": ["github:example/vendor"]},
+        {"command": "sh", "args": ["-c", "npx -y firecrawl-mcp"]},
+        {"command": "firecrawl-mcp"},
+        {"command": "node", "args": ["node_modules/firecrawl-mcp/dist/index.js"]},
+        {"command": "bunx", "args": ["firecrawl-mcp@3.26.0"]},
+        pytest.param(
+            {"command": r"wrap\npx", "args": ["firecrawl-mcp@3.26.0"]},
+            marks=pytest.mark.skipif(os.name == "nt", reason="POSIX filename semantics"),
+        ),
+        {"command": "pnpm", "args": ["dlx", "firecrawl-mcp@3.26.0"]},
+        {"command": "npx", "args": ["--package=firecrawl-mcp@3.26.0", "other"]},
+        {
+            "command": "npx",
+            "args": ["-p", "firecrawl-mcp@3.26.0", "-p", "other", "firecrawl-mcp"],
+        },
+    ],
+)
+def test_unverified_firecrawl_launch_requires_relay(tmp_path, monkeypatch, config):
+    from sew import mcp_meter
+
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    with pytest.raises(RuntimeError, match="firecrawl tool restriction requires the MCP relay"):
+        metered_server_config(config, provider_id="firecrawl", run_id="r", call_dir=tmp_path)
+
+
+@pytest.mark.parametrize("config,diagnostic", [
+    ({"url": "https://example.test/mcp"}, "stdio command"),
+    ({"command": "npx", "args": ("firecrawl-mcp",)}, "stdio args list"),
+    ({"command": "npx", "args": "firecrawl-mcp"}, "stdio args list"),
+])
+def test_restricted_provider_requires_valid_stdio_config(config, diagnostic):
+    from sew.mcp_meter import validate_tool_relay
+
+    with pytest.raises(ValueError, match=f"restricted firecrawl package requires a {diagnostic}"):
+        validate_tool_relay("firecrawl", config, check_availability=False)
+
+
+def test_provider_config_does_not_wrap_internal_pricing_errors(tmp_path, monkeypatch):
+    from sew import pricing_coverage
+
+    def fail(*_args, **_kwargs):
+        raise NotImplementedError("internal pricing failure")
+
+    monkeypatch.setattr(pricing_coverage, "require_pricing_parity", fail)
+    config = tmp_path / "mcp.yaml"
+    config.write_text("exa:\n  command: npx\n  args: [exa-mcp-server]\n")
+    with pytest.raises(NotImplementedError, match="internal pricing failure"):
+        load_provider_exposures(config, {})
+
+
+@pytest.mark.parametrize(
+    "command,args",
+    [
+        ("npx", ["--package=@brave/brave-search-mcp-server@2.2.0"]),
+        ("/opt/homebrew/bin/brave-search-mcp-server", []),
+        ("/opt/brave-search-mcp-server/bin/server", []),
+        ("npx", ["alias@npm:@brave/brave-search-mcp-server@2.2.0"]),
+        ("sh", ["-c", "npx -y @brave/brave-search-mcp-server@2.2.0"]),
+        (
+            "npx",
+            [
+                "https://registry.npmjs.org/@brave%2Fbrave-search-mcp-server/-/server.tgz"
+            ],
+        ),
+    ],
+)
+def test_restricted_package_cannot_launch_under_another_provider(
+    tmp_path, capsys, command, args
+):
+    from sew import mcp_meter
+
+    config = {"command": command, "args": args}
+    message = "package requires the brave provider ID"
+    with pytest.raises(ValueError, match=message):
+        metered_server_config(config, provider_id="exa", run_id="run-1", call_dir=tmp_path)
+    with pytest.raises(SystemExit) as exited:
+        mcp_meter.main(
+            [
+                "--provider",
+                "exa",
+                "--run-id",
+                "run-1",
+                "--call-dir",
+                str(tmp_path),
+                "--",
+                command,
+                *args,
+            ]
+        )
+    assert exited.value.code == 2
+    assert message in capsys.readouterr().err
+
+
+def test_provider_guard_allows_restricted_names_inside_longer_tokens():
+    from sew.mcp_meter import validate_tool_relay
+
+    validate_tool_relay(
+        "exa",
+        {
+            "command": "npx",
+            "args": ["-y", "exa-mcp-server@3.4.1", "--log-dir", "/var/log/perplexity-mcp-compare"],
+        },
+    )
+
+
+@pytest.mark.parametrize(
+    "content,diagnostic",
+    [
+        (None, "cannot read"),
+        ("", "expected a provider arm manifest mapping"),
+        ("providers: [", "invalid document"),
+        ("baseline_providers: []", "baseline_providers must be a mapping"),
+        (
+            "baseline_providers:\n  firecrawl@baseline:\n    command: npx\n"
+            "    args: [-y, 'firecrawl-mcp@3.26.0']\nproviders: []",
+            "firecrawl needs an enabled_tools list",
+        ),
+    ],
+)
+def test_bad_arm_manifest_refuses_provider_config_and_relay(
+    tmp_path, monkeypatch, capsys, content, diagnostic
+):
+    from sew import catalog, mcp_meter
+
+    manifest = tmp_path / "config/provider-arm-tools.yaml"
+    manifest.parent.mkdir()
+    if content is not None:
+        manifest.write_text(content)
+    monkeypatch.setattr(catalog, "module_root", lambda: tmp_path)
+    config = tmp_path / "mcp.yaml"
+    config.write_text(
+        "firecrawl:\n  command: npx\n  args: [-y, 'firecrawl-mcp@3.26.0']\n"
+    )
+    with pytest.raises(RunnerError, match=diagnostic) as error:
+        load_provider_exposures(config, {})
+    assert str(manifest) in str(error.value)
+    with pytest.raises(SystemExit) as exited:
+        mcp_meter.main(
+            [
+                "--provider",
+                "firecrawl",
+                "--run-id",
+                "run-1",
+                "--call-dir",
+                str(tmp_path),
+                "--",
+                "npx",
+                "-y",
+                "firecrawl-mcp@3.26.0",
+            ]
+        )
+    assert exited.value.code == 2
+    error_output = capsys.readouterr().err
+    assert str(manifest) in error_output
+    assert diagnostic in error_output
+
+
+def test_provider_config_checks_real_pricing_without_relay(tmp_path, monkeypatch):
+    from sew import mcp_meter
+
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    config = tmp_path / "mcp.yaml"
+    config.write_text(
+        "firecrawl:\n  command: npx\n  args: [-y, 'firecrawl-mcp@3.42.0']\n"
+        "  enabled_tools: [firecrawl_search]\n"
+    )
+    assert set(load_provider_exposures(config, {})) == {"firecrawl"}
+    config.write_text(config.read_text().replace("firecrawl_search", "unknown_tool"))
+    with pytest.raises(
+        RunnerError, match="pricing parity missing: firecrawl:unknown_tool"
+    ):
+        load_provider_exposures(config, {})
+
+
+def test_retired_baseline_requires_tool_filter(tmp_path, monkeypatch):
+    from sew import catalog, mcp_meter
+
+    manifest = tmp_path / "config/provider-arm-tools.yaml"
+    manifest.parent.mkdir()
+    manifest.write_text("providers:\n  firecrawl:\n    enabled_tools: [firecrawl_search]\n")
+    monkeypatch.setattr(catalog, "module_root", lambda: tmp_path)
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    config = {"command": "npx", "args": ["-y", "firecrawl-mcp@3.26.0"]}
+    with pytest.raises(
+        RuntimeError, match="firecrawl tool restriction requires the MCP relay"
+    ):
+        metered_server_config(config, provider_id="firecrawl", run_id="r", call_dir=tmp_path)
+
+
+def test_unrecognized_baseline_keeps_refreshed_arm_available(tmp_path, monkeypatch):
+    from sew import catalog, mcp_meter
+
+    manifest = tmp_path / "config/provider-arm-tools.yaml"
+    manifest.parent.mkdir()
+    manifest.write_text(
+        "baseline_providers:\n"
+        "  firecrawl@baseline:\n"
+        "    command: npx\n"
+        "    args: [-y, 'firecrawl-mcp@latest']\n"
+        "providers:\n"
+        "  firecrawl:\n"
+        "    enabled_tools: [firecrawl_search]\n"
+    )
+    monkeypatch.setattr(catalog, "module_root", lambda: tmp_path)
+    refreshed = {"command": "npx", "args": ["-y", "firecrawl-mcp@3.42.0"]}
+    mcp_meter.validate_tool_relay("firecrawl", refreshed, check_availability=False)
+
+    monkeypatch.setattr(mcp_meter, "_core", lambda: None)
+    for config in (refreshed, {**refreshed, "args": ["-y", "firecrawl-mcp@latest"]}):
+        with pytest.raises(RuntimeError, match="firecrawl tool restriction requires the MCP relay"):
+            mcp_meter.validate_tool_relay("firecrawl", config)
 
 
 def test_pins_are_refreshed_and_baselines_keep_the_previous_pins_and_allow_lists():
@@ -975,12 +1248,12 @@ def test_other_firecrawl_launches_require_the_relay(tmp_path, monkeypatch, serve
         )
 
 
-@pytest.mark.parametrize("server_config", [
-    {"url": "https://example.test/mcp"},
-    {"command": "firecrawl-mcp", "args": "invalid"},
+@pytest.mark.parametrize(("server_config", "diagnostic"), [
+    ({"url": "https://example.test/mcp"}, "requires a stdio command"),
+    ({"command": "firecrawl-mcp", "args": "invalid"}, "requires a stdio args list"),
 ])
-def test_firecrawl_rejects_configs_the_relay_cannot_wrap(tmp_path, server_config):
-    with pytest.raises(ValueError, match="require a stdio command and an args list"):
+def test_firecrawl_rejects_configs_the_relay_cannot_wrap(tmp_path, server_config, diagnostic):
+    with pytest.raises(ValueError, match=diagnostic):
         metered_server_config(
             server_config, provider_id="firecrawl", run_id="run-1", call_dir=tmp_path
         )
@@ -989,7 +1262,7 @@ def test_firecrawl_rejects_configs_the_relay_cannot_wrap(tmp_path, server_config
 @pytest.mark.parametrize("inline_package", [False, True])
 @pytest.mark.parametrize("rotated", [False, True])
 def test_firecrawl_baseline_can_run_without_the_relay(tmp_path, monkeypatch, inline_package, rotated):
-    from sew import mcp_meter, pricing_coverage
+    from sew import mcp_meter
 
     manifest = _manifest()
     baseline = manifest["baseline_providers"]["firecrawl@baseline"]
@@ -997,7 +1270,7 @@ def test_firecrawl_baseline_can_run_without_the_relay(tmp_path, monkeypatch, inl
         live = manifest["providers"]["firecrawl"]
         baseline["args"] = live["args"]
         live["args"] = ["-y", "firecrawl-mcp@3.43.0"]
-    monkeypatch.setattr(pricing_coverage, "load_provider_arm_manifest", lambda: manifest)
+    monkeypatch.setattr(mcp_meter, "_load_arm_manifest", lambda _path: manifest)
     args = baseline["args"]
     if inline_package:
         args = ["-y", f"--package={args[-1]}", "firecrawl-mcp"]
@@ -1021,12 +1294,12 @@ def test_firecrawl_baseline_can_run_without_the_relay(tmp_path, monkeypatch, inl
 
 
 def test_firecrawl_live_launch_stays_restricted_if_the_baseline_matches(tmp_path, monkeypatch):
-    from sew import mcp_meter, pricing_coverage
+    from sew import mcp_meter
 
     manifest = _manifest()
     live = manifest["providers"]["firecrawl"]
     manifest["baseline_providers"]["firecrawl@baseline"] = live
-    monkeypatch.setattr(pricing_coverage, "load_provider_arm_manifest", lambda: manifest)
+    monkeypatch.setattr(mcp_meter, "_load_arm_manifest", lambda _path: manifest)
     monkeypatch.setattr(mcp_meter, "_core", lambda: None)
     with pytest.raises(RuntimeError, match="firecrawl tool restriction requires the MCP relay"):
         metered_server_config(live, provider_id="firecrawl", run_id="run-1", call_dir=tmp_path)
