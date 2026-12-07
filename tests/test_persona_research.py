@@ -270,6 +270,7 @@ def test_fixture_pack_uses_recorded_arms_and_preserves_provenance(inputs):
         "places.md",
         "signals.md",
         "recipe.yaml",
+        "measurement.json",
     }
     voices = _rows(pack / "voices.csv")
     assert [(row["voice"], row["tier"], row["profile_url"]) for row in voices] == [
@@ -560,3 +561,220 @@ def test_newest_published_carried_hybrid_and_cyclic_refusal(
     resolved = load_recipe(pack / "recipe.yaml", executors)
     assert resolved.tasks == original.tasks
     assert resolved.sources["metrics"]["exa.people"] == [original.identity()]
+
+
+class RefreshTransport(Transport):
+    def __init__(self, day, *, missing=False, content_fallback=False):
+        super().__init__()
+        self.day = day
+        self.missing = missing
+        self.content_fallback = content_fallback
+        self.followers = 40000
+
+    def request(self, method, url, *, headers, json_body, timeout_seconds):
+        self.calls.append((method, url, dict(headers), json_body))
+        if url == "https://api.exa.ai/search":
+            query = json_body["contents"]["summary"]["query"]
+            assert query.startswith(("Task: metrics.", "Task: content."))
+            assert json_body["query"] == PROFILE
+            results = []
+            if not self.missing and not (
+                self.content_fallback and query.startswith("Task: content.")
+            ):
+                posts = []
+                for idx, (age, reactions) in enumerate(
+                    ((35, 2), (14, 18), (8, 38), (2, 58)), 11
+                ):
+                    posts.append(
+                        {
+                            "source_url": f"{PROFILE}/status/{idx}",
+                            "author_handle": "author_a",
+                            "is_repost": False,
+                            "is_quote": False,
+                            "published_on": str(self.day - timedelta(days=age)),
+                            "format": "video",
+                            "theme": "release testing",
+                            "reactions": reactions,
+                            "comments": 2,
+                        }
+                    )
+                results = [
+                    {
+                        "url": PROFILE,
+                        "summary": {
+                            "profiles": [{"followers": self.followers}],
+                            "posts": posts,
+                        },
+                    }
+                ]
+            return HttpResponse(
+                200, {"results": results, "costDollars": {"total": 0.008}}
+            )
+        if urlsplit(url).netloc == "api.search.brave.com":
+            assert "Find themes, formats" in json_body["q"]
+            if self.missing:
+                return HttpResponse(200, {"grounding": {"generic": []}})
+            assert self.content_fallback
+            return HttpResponse(
+                200,
+                {
+                    "grounding": {
+                        "generic": [
+                            {
+                                "url": f"{PROFILE}/status/13",
+                                "snippets": [
+                                    "Original professional video about release testing."
+                                ],
+                            }
+                        ]
+                    }
+                },
+            )
+        pytest.fail("unexpected call in offline remeasurement fixture")
+
+
+class RefreshModel(ResearchModel):
+    def ask(self, payload, meter):
+        if payload["instructions"] == evidence.EXTRACT:
+            meter.reserve("model", "0.002")
+            meter.record_charge(billing.Cost(Decimal("0.001"), None, "measured"))
+            self.seen.append(payload)
+            return {
+                "claims": [{"field": "theme", "value": "release testing", "source": 1}]
+            }
+        return super().ask(payload, meter)
+
+
+@pytest.fixture
+def refresh(inputs, monkeypatch):
+    from sew.persona import remeasure as refresh_tool
+
+    persona, pack, kwargs = inputs
+    recipe_path = kwargs.pop("recipe_path")
+    recipe = yaml.safe_load(recipe_path.read_text())
+    recipe["tasks"]["content"].append("brave.search")
+    recipe_path.write_text(yaml.safe_dump(recipe))
+    tool.research(persona, pack, recipe_path=recipe_path, **kwargs)
+    day = DAY + timedelta(days=90)
+    for module in (tool, billing, refresh_tool):
+        monkeypatch.setattr(module, "today", lambda: day)
+    kwargs.pop("max_usd")
+    kwargs["transport"] = RefreshTransport(day)
+    kwargs["model"] = RefreshModel([])
+    return pack, day, kwargs
+
+
+def test_remeasurement_diffs_two_captures_through_cli(refresh, monkeypatch):
+    from sew.persona import remeasure as refresh_tool
+
+    pack, day, kwargs = refresh
+    run = refresh_tool.remeasure
+
+    def offline(*args, **options):
+        return run(*args, **options, **kwargs)
+
+    monkeypatch.setattr(refresh_tool, "remeasure", offline)
+    assert cli.main(["persona", "remeasure", "--pack", str(pack)]) == 0
+    output = pack / f"remeasure-{day}"
+    rows = {row["metric"]: row for row in _rows(output / "changes.csv")}
+    assert rows["followers"]["previous"] == "35000"
+    assert rows["followers"]["current"] == "40000"
+    assert float(rows["followers"]["change"]) == pytest.approx(100 / 7)
+    assert Decimal(rows["posts_per_week"]["change"]) == Decimal("0.25")
+    assert float(rows["engagement_rate"]["change"]) == pytest.approx(
+        (40 / 40000 - 21 / 35000) * 100
+    )
+    assert all(
+        row["current_as_of"] == str(day) and row["status"] == "compared"
+        for row in rows.values()
+    )
+    assert "Theme · release testing" in (output / "content.md").read_text()
+    assert "status/14" in (output / "content.md").read_text()
+    assert len(kwargs["transport"].calls) == 2
+    assert cli.main(["persona", "remeasure", "--pack", str(pack)]) == 2
+    assert len(kwargs["transport"].calls) == 2
+
+
+def test_remeasurement_baseline_is_read_only_after_provider_and_model_requests(
+    refresh, monkeypatch
+):
+    from pathlib import Path
+
+    from sew.persona.remeasure import remeasure
+
+    pack, day, kwargs = refresh
+    kwargs["transport"].content_fallback = True
+    baseline = pack.parent / "private-local-baseline.csv"
+    baseline.write_text(
+        "followers,posts_per_week,engagement_rate\n12347,0.1234567,0.0001234567\n"
+    )
+    original = Path.open
+    reads = []
+
+    def timed_open(path, *args, **options):
+        if path == baseline:
+            reads.append((len(kwargs["transport"].calls), len(kwargs["model"].seen)))
+        return original(path, *args, **options)
+
+    monkeypatch.setattr(Path, "open", timed_open)
+    remeasure(pack, baseline_path=baseline, **kwargs)
+    requests = kwargs["transport"].calls
+    payloads = kwargs["model"].seen
+    assert len(requests) == 3 and payloads
+    assert reads == [(len(requests), len(payloads))]
+    for forbidden in (
+        str(baseline),
+        baseline.name,
+        "12347",
+        "0.1234567",
+        "0.0001234567",
+    ):
+        assert forbidden not in json.dumps([requests, payloads])
+    output = pack / f"remeasure-{day}"
+    assert "Theme · release testing" in (output / "content.md").read_text()
+    gaps = {
+        (row["tier"], row["metric"]): row for row in _rows(output / "tier-gaps.csv")
+    }
+    assert gaps["10k_to_100k", "followers"]["tier_minus_baseline"] == "27653"
+    assert gaps["10k_to_100k", "followers"]["sample_size"] == "1"
+    assert gaps["100k_to_1m", "followers"]["tier_minus_baseline"] == ""
+
+
+def test_remeasurement_reports_missing_voice_and_keeps_anonymous_voice(refresh):
+    from sew.persona.remeasure import remeasure
+
+    pack, day, kwargs = refresh
+    # Legacy packs recorded their spend cap in the guide.
+    (pack / "measurement.json").unlink()
+    kwargs["transport"].missing = True
+    result = remeasure(pack, **kwargs)
+    assert result["missing"] == 1 and result["observed"] == 0
+    output = pack / f"remeasure-{day}"
+    assert [
+        (row["voice_id"], row["metrics_status"], row["content_status"])
+        for row in _rows(output / "voices.csv")
+    ] == [
+        ("voice-01", "missing", "missing"),
+        ("voice-02", "anonymous", "anonymous"),
+    ]
+    assert {row["status"] for row in _rows(output / "changes.csv")} == {"missing"}
+    assert len(kwargs["transport"].calls) == 3
+
+
+@pytest.mark.parametrize("opted_out", [False, True])
+def test_remeasurement_withholds_accounts_that_no_longer_qualify(refresh, opted_out):
+    from sew.persona.remeasure import remeasure
+
+    pack, day, kwargs = refresh
+    kwargs["transport"].followers = 9000
+    if opted_out:
+        (pack / "optout.txt").write_text("name=Creator A\n")
+    remeasure(pack, **kwargs)
+    output = pack / f"remeasure-{day}"
+    assert len(kwargs["transport"].calls) == (0 if opted_out else 1)
+    assert all(PROFILE not in path.read_text() for path in output.iterdir())
+    statuses = {
+        row["voice_id"]: row["metrics_status"] for row in _rows(output / "voices.csv")
+    }
+    assert statuses.get("voice-01") == (None if opted_out else "withheld")
+    assert not _rows(output / "changes.csv")

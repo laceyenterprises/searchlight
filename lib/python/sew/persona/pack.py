@@ -3,6 +3,7 @@
 from collections import Counter, defaultdict
 import csv
 from html import escape
+import json
 import re
 from statistics import median
 from urllib.parse import urlsplit
@@ -220,11 +221,8 @@ def _html(path, persona, run_line, cards):
     )
 
 
-def write_pack(directory, persona, runner, voices, places, signals, finished_on):
-    directory.mkdir()
-    day, recipe = runner.plan.day, runner.recipe
-    optouts = runner.plan.optouts
-    private = OptOuts(
+def _private_optouts(optouts, voices):
+    return OptOuts(
         optouts.handles | {voice.account.handle for voice in voices if not voice.named},
         optouts.accounts,
         optouts.names
@@ -236,6 +234,12 @@ def write_pack(directory, persona, runner, voices, places, signals, finished_on)
             if (key := _name_key(name))
         },
     )
+
+
+def write_pack(directory, persona, runner, voices, places, signals, finished_on):
+    directory.mkdir()
+    day, recipe = runner.plan.day, runner.recipe
+    private = _private_optouts(runner.plan.optouts, voices)
 
     def safe(value):
         return not unsafe_text(value, runner.credentials, private)
@@ -301,7 +305,18 @@ def write_pack(directory, persona, runner, voices, places, signals, finished_on)
     }
     for title, (file, groups) in sections.items():
         _markdown(directory / file, title, groups)
-    persona = persona if safe(persona) else "Persona"
+    (directory / "measurement.json").write_text(
+        json.dumps(
+            {
+                "max_usd": str(runner.cap),
+                "themes": [theme for theme in persona.themes if safe(theme)],
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    persona = persona.id if safe(persona.id) else "Persona"
     observed = str(day) if day == finished_on else f"{day} to {finished_on}"
     run_line = f"Observed {observed} UTC · {recipe.name} ({recipe.from_study or 'seed recipe'}) · ${runner.ledger.total():f} committed of ${runner.cap:f}"
     _html(
