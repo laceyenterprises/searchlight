@@ -31,23 +31,27 @@ V4.1-Flash-1017), also read 2026-12-06.
 
 ## Harness floors
 
-| Harness | Old floor | New floor | Verified to exist (public, 2026-12-06) |
+| Harness | Old floor | SLUP-08 floor | Verified to exist (public, 2026-12-06) |
 |---|---|---|---|
 | Hermes Agent | 0.16.0 | 0.23.6 | https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6 (published 2026-12-02) |
 | Opencode | 1.17.3 | 1.19.6 | https://registry.npmjs.org/opencode-ai (`opencode-ai@1.19.6`, published 2026-11-17) |
 | Pi | 0.79.8 | 1.8.0 | https://registry.npmjs.org/@earendil-works%2fpi-coding-agent (`1.8.0`, published 2026-12-03) |
 
-- The code floors (`MIN_VERSION` and the registry field `sew doctor` reads) are raised, and every test that stubs a
-  harness version follows them. `tests/test_oss.py::test_harness_floors_match_their_stubs_and_docs` pins the code
-  floors against the README and WORKBENCH tables.
-- **Pending re-qualification.** The README, WORKBENCH and `docs/opencode.md` tables mark all three floors "pending
-  re-qualification". No live cell was run for this change, so compatibility at the new floors still needs live
-  verification. `sew doctor` reports binaries below all three floors. Hermes and Opencode live setup can launch
-  binaries below their floors. Pi's [`arm_spawn`](../lib/python/sew/pi_live.py) rejects versions below 1.8.0 before
-  launching a cell, as covered by [`test_version_and_model_refused`](../tests/test_pi_live.py).
-  Offline replay still exercises the Hermes Agent 0.16.0 session ledger and Opencode 1.17.3 run events. The
-  [Pi replay fixture](../tests/fixtures/pi-session.jsonl) models the fields Searchlight reads from Pi 0.79.8
-  `message_end` events.
+- `tests/test_oss.py::test_harness_floors_match_their_stubs_and_docs` checks the current version requirements
+  against the README and WORKBENCH tables.
+- **Pending live re-qualification.** SLUP-08 ran no live cells on the new floors. Before qualifying those
+  releases, recheck the Hermes `--help` flags and SQLite session ledger, the Opencode CLI flags and run JSON
+  events, and the Pi CLI flags and `message_end` usage fields.
+- **Current enforcement.** Hermes requires exactly 0.16.0 in `sew doctor` and before a live canary or task. That
+  release keeps the one-shot turn in the cell process group. Hermes 0.23.6 runs the turn through a separate
+  gateway, so any upgrade also needs to verify network isolation and cancellation.
+  While live qualification is pending, keeping Opencode's 1.19.6 floor advisory in `sew doctor` lets live setup
+  still use 1.17.3, the version used to check the adapter's CLI flags and event format. Pi's
+  [`arm_spawn`](../lib/python/sew/pi_live.py) rejects versions below 1.8.0 before launching a cell, as covered
+  by [`test_version_and_model_refused`](../tests/test_pi_live.py).
+- **Offline evidence.** Replay exercises the Hermes Agent 0.16.0 session ledger and Opencode 1.17.3 run events.
+  The [Pi replay fixture](../tests/fixtures/pi-session.jsonl) is a synthetic sample of the fields Searchlight
+  reads from Pi 0.79.8 `message_end` events. It covers parsing and accounting for those fields.
 - Pi: the package name `@earendil-works/pi-coding-agent` is now written beside the floor. The old
   `@mariozechner/pi-coding-agent` stopped at 0.73.1 and is deprecated on npm. The new scope also carries releases
   from 0.74.2, so the scope move predates 1.8.0; the 1.8.0 floor is the major-version jump. 1.8.0 needs Node 22.19
