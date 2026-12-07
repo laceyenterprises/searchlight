@@ -107,6 +107,11 @@ def freeze_topic(path: str | Path, *, reviewed: str | Path | None = None) -> Pat
     selected = topic
     expansion_digest = None
     if reviewed is not None or review_path.exists() or audit_path.exists():
+        if not review_path.is_file():
+            raise TopicError(
+                f"reviewed expansion file is missing at {review_path}. "
+                "Run expand again or pass an existing review via --reviewed"
+            )
         selected, _ = read_topic(review_path)
         if selected.topic != topic.topic:
             raise TopicError("reviewed topic id differs from the source topic")

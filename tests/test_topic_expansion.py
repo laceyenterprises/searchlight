@@ -1,5 +1,6 @@
 import hashlib
 import json
+from copy import deepcopy
 from datetime import date
 from textwrap import dedent
 
@@ -172,7 +173,9 @@ def test_duplicate_drops_include_matches_and_threshold(tmp_path, recorded):
         topic: example-topic
         title: Example rules
         context: Review the invented rules.
-        questions: ["Which permits require renewal?"]
+        questions:
+          - Which permits require renewal online?
+          - Which permits require renewal?
         clusters:
           - {id: dates, label: Dates, description: Timing rules}
           - {id: appeals, label: Appeals, description: Appeal rules}
@@ -181,7 +184,10 @@ def test_duplicate_drops_include_matches_and_threshold(tmp_path, recorded):
     boundary = "Which permits require annual renewal filings?"
     generated = "Who publishes quarterly procedures?"
     later = "Who publishes quarterly procedures online?"
-    model, _ = recorded({"questions": [boundary, generated]}, {"questions": [later]})
+    exact = "WHICH  permits require renewal?"
+    model, _ = recorded(
+        {"questions": [boundary, exact, generated]}, {"questions": [later]}
+    )
     expanded = load_topic(expand_topic(path, model=model, model_id=model.model_id))
     assert [q.text for c in expanded.clusters for q in c.questions] == [generated]
     audit = json.loads(path.with_suffix(".expansion.json").read_bytes())
@@ -192,6 +198,13 @@ def test_duplicate_drops_include_matches_and_threshold(tmp_path, recorded):
             "reason": "near_duplicate",
             "matched_question": "Which permits require renewal?",
             "jaccard": 0.6,
+        },
+        {
+            "cluster": "dates",
+            "text": exact,
+            "reason": "exact_duplicate",
+            "matched_question": "Which permits require renewal?",
+            "jaccard": 1.0,
         },
         {
             "cluster": "appeals",
@@ -263,6 +276,12 @@ def test_freeze_custom_review_and_refuse_stale_expansion(topic_file, recorded):
         model_id=model.model_id,
         out=topic_file.parent / "review.yaml",
     )
+    missing = topic_file.with_suffix(".expanded.yaml")
+    with pytest.raises(TopicError, match="reviewed expansion file is missing") as exc:
+        freeze_topic(topic_file)
+    assert str(missing) in str(exc.value)
+    assert "--reviewed" in str(exc.value)
+    assert not topic_file.with_suffix(".set.json").exists()
     assert (
         cli.main(
             ["topic", "freeze", "--topic", str(topic_file), "--reviewed", str(review)]
@@ -272,6 +291,14 @@ def test_freeze_custom_review_and_refuse_stale_expansion(topic_file, recorded):
     topic_file.write_text(topic_file.read_text() + "\n# edited source\n")
     with pytest.raises(TopicError, match="topic_digest in the expansion audit differs"):
         freeze_topic(topic_file, reviewed=review)
+
+
+def test_freeze_and_load_topic_with_non_slug_filename(topic_file):
+    path = topic_file.rename(topic_file.with_name("My.Topic Draft.yaml"))
+    destination = freeze_topic(path)
+    _, frozen = load_frozen_topic(path)
+    assert destination.name == "My.Topic Draft.set.json"
+    assert frozen.set_id == path.stem
 
 
 @pytest.mark.parametrize("edited_bytes", [b"\n# an edit\n", b"\ninvalid: [\n"])
@@ -311,6 +338,69 @@ def test_freeze_never_send_refusal_hides_term(topic_file, recorded, field, capsy
     assert "never_send term at index 0" in error
     assert "violet beacon" not in error and blocked not in error
     assert not topic_file.with_suffix(".set.json").exists()
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        ("title",),
+        ("context",),
+        ("jurisdiction",),
+        ("keywords", 0),
+        ("clusters", 0, "label"),
+        ("clusters", 0, "description"),
+        ("clusters", 0, "terms", 0),
+        ("clusters", 0, "questions", 0, "text"),
+        ("questions", 0, "text"),
+    ],
+)
+def test_expand_never_send_refuses_source_before_model_or_audit(
+    topic_file, recorded, monkeypatch, capsys, field
+):
+    document = yaml.safe_load(topic_file.read_bytes())
+    value = document
+    for key in field[:-1]:
+        value = value[key]
+    blocked = "ＶＩＯＬＥＴ beacon"
+    value[field[-1]] = f"What is {blocked}?"
+    topic_file.write_text(yaml.safe_dump(document))
+    model, seen = recorded()
+    monkeypatch.setattr(cli, "HarnessJudgeTransport", lambda **kwargs: model)
+
+    assert cli.main(
+        ["topic", "expand", "--topic", str(topic_file), "--extractor-model", "fake-1"]
+    ) == 2
+    error = capsys.readouterr().err
+    assert "never_send term at index 0" in error
+    assert "violet beacon" not in error and blocked not in error
+    assert seen == []
+    assert not topic_file.with_suffix(".expansion.json").exists()
+    assert not topic_file.with_suffix(".expanded.yaml").exists()
+
+
+def test_expand_never_send_retries_without_recording_or_forwarding_replies(
+    topic_file, recorded
+):
+    blocked = "ＶＩＯＬＥＴ beacon"
+    group_reply = deepcopy(GROUP)
+    group_reply["assignments"][1]["description"] = blocked
+    proposal_reply = {"questions": [f"What is {blocked} in Example District?"]}
+    model, seen = recorded(group_reply, GROUP, proposal_reply, DATES, APPEALS)
+
+    review = expand_topic(topic_file, model=model, model_id=model.model_id)
+
+    assert len(seen) == 5
+    assert seen[0] == seen[1]
+    assert seen[2] == seen[3]
+    assert blocked not in json.dumps(seen, ensure_ascii=False)
+    audit = json.loads(topic_file.with_suffix(".expansion.json").read_bytes())
+    for step in audit["steps"][:2]:
+        assert step["attempts"][0] == {
+            "error": "request blocked by never_send term at index 0"
+        }
+    assert blocked not in json.dumps(audit, ensure_ascii=False)
+    # The review retains the source policy, but not the blocked extractor content.
+    assert blocked not in review.read_text()
 
 
 def test_private_review_path_refused_before_model_call(topic_file, recorded):

@@ -24,11 +24,12 @@ from .artifacts import (
     write_artifact,
 )
 from .catalog import Cluster, Question, TopicError
+from .guards import OutboundGuard
 
 DUPLICATE_THRESHOLD = 0.6
 
 
-def _ask(model, payload, step, validate):
+def _ask(model, payload, step, validate, guard):
     step["prompt"] = payload
     step["input_digest"] = f"sha256:{digest(payload)}"
     attempts = step["attempts"] = []
@@ -37,6 +38,7 @@ def _ask(model, payload, step, validate):
         attempts.append(attempt)
         try:
             reply = model(copy.deepcopy(payload))
+            guard.check(reply)
             attempt["raw_output"] = reply
             return validate(reply)
         except (KeyError, TypeError, ValueError) as exc:
@@ -115,18 +117,24 @@ def _proposals(reply, limit: int, jurisdiction: str | None) -> list[str]:
 def _duplicate(
     text: str, tokens: set[str], existing: list[tuple[str, set[str]]]
 ) -> dict | None:
+    normalized = _term_key(text).split()
+    near_match = None
     for prior, prior_tokens in existing:
+        exact = _term_key(prior).split() == normalized
+        if not exact and near_match is not None:
+            continue
         union = tokens | prior_tokens
         score = len(tokens & prior_tokens) / len(union) if union else 0.0
-        if score >= DUPLICATE_THRESHOLD or _term_key(prior) == _term_key(text):
-            return {
-                "reason": "near_duplicate"
-                if score >= DUPLICATE_THRESHOLD
-                else "exact_duplicate",
+        if exact or score >= DUPLICATE_THRESHOLD:
+            match = {
+                "reason": "exact_duplicate" if exact else "near_duplicate",
                 "matched_question": prior,
                 "jaccard": score,
             }
-    return None
+            if exact:
+                return match
+            near_match = match
+    return near_match
 
 
 def _without_none(value):
@@ -142,7 +150,7 @@ def _without_none(value):
 def expand_topic(
     path: str | Path, *, model: Model, model_id: str, out: str | Path | None = None
 ) -> Path:
-    """Write the editable expansion and its audit, including rejected model replies."""
+    """Write the editable expansion and an audit of allowed extractor content."""
     path = Path(path).expanduser()
     topic, topic_digest = read_topic(path)
     source = checked_path(path, topic)
@@ -157,6 +165,21 @@ def expand_topic(
             "topic, review, expansion audit and frozen set require separate paths"
         )
 
+    guard = OutboundGuard(topic.never_send)
+    header = {
+        "title": topic.title,
+        "context": topic.context,
+        "jurisdiction": topic.jurisdiction,
+    }
+    guard.check(
+        [
+            *header.values(),
+            topic.keywords,
+            [asdict(cluster) for cluster in topic.clusters],
+            [q.text for q in topic.questions],
+        ]
+    )
+
     config = json.loads(
         (module_root() / "config/topic/prompts.json").read_text(encoding="utf-8")
     )
@@ -165,11 +188,6 @@ def expand_topic(
         "temperature": config["temperature"],
     }
     audit = {"topic_digest": topic_digest, "steps": [], "drops": []}
-    header = {
-        "title": topic.title,
-        "context": topic.context,
-        "jurisdiction": topic.jurisdiction,
-    }
     all_questions = [
         *topic.questions,
         *(q for cluster in topic.clusters for q in cluster.questions),
@@ -186,11 +204,12 @@ def expand_topic(
             **header,
             **inputs,
         }
+        guard.check(payload)
         step = {"step": stage, **settings}
         if cluster is not None:
             step["cluster"] = cluster
         audit["steps"].append(step)
-        return _ask(model, payload, step, validate)
+        return _ask(model, payload, step, validate, guard)
 
     covered = {_term_key(term) for cluster in topic.clusters for term in cluster.terms}
     loose = {}
