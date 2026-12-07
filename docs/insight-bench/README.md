@@ -13,7 +13,8 @@ INS generalizes the one-off [search API head-to-head](../../reports/2026-09-26-s
 grading with a recorded seed, claims verified on their page, strict per-claim credit, values of 3/2/1/0,
 unique-to-arm counts, cost per new claim, sign tests and bootstraps. Each vendor's request follows
 its own current documentation: see [provider best practices](provider-best-practices.md). To run or
-sponsor a new study, start with the [study kit](STUDY-KIT.md).
+sponsor a new study, start with the [study kit](STUDY-KIT.md). To answer your own questions from verified claims,
+use [topic research](../topic-research/README.md).
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../readme/diagram-insight-tall-dark.svg">
