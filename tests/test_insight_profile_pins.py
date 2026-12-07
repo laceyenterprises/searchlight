@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path
 
 from sew.insight.catalog import PROFILE_DIR, load_profiles, load_set, load_shared, placeholders
+from sew.insight.report import score
 from sew.insight.run import request_body
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,15 +49,24 @@ def test_2026_11_profiles_are_byte_identical_to_the_frozen_originals():
     assert on_disk == FROZEN_SHA256
 
 
-def test_frozen_profiles_still_resolve_the_2026_11_11_comparable_key():
-    manifest = json.loads((REPORT / "data/manifest.json").read_text(encoding="utf-8"))
-    # claude-native.agent was imported, so it has no profile file in the config.
-    arms = [a for a in manifest["profiles"] if (FROZEN / f"{a}.json").exists()]
+def test_frozen_profiles_still_resolve_the_2026_11_11_comparable_key(tmp_path):
+    data_dir = REPORT / "data"
+    manifest = json.loads((data_dir / "manifest.json").read_text(encoding="utf-8"))
+    published = json.loads((REPORT / "summary.json").read_text(encoding="utf-8"))
+    # The published import has no frozen profile. Use its recorded hash.
+    assert manifest["profiles"]["claude-native.agent"]["imported"] is True
+    arms = sorted(manifest["profiles"].keys() - {"claude-native.agent"})
     frozen = load_profiles(arms, directory=FROZEN)
-    assert frozen
+    assert set(frozen) == set(arms)
     for arm_id, profile in frozen.items():
         assert profile.sha256 == manifest["profiles"][arm_id]["sha256"], arm_id
+        manifest["profiles"][arm_id]["sha256"] = profile.sha256
     assert load_shared(FROZEN).sha256 == manifest["shared_sha256"]
+
+    (tmp_path / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    for name in ("grading", "cells", "ledger.json"):
+        (tmp_path / name).symlink_to(data_dir / name)
+    assert score(tmp_path)["run"]["comparable_key"] == published["run"]["comparable_key"]
 
 
 NEW = ("exa.search.lite", "brave.answers", "parallel.research.responses")
@@ -93,14 +103,13 @@ def test_exa_lite_differs_from_the_std_variant_only_in_the_search_type():
     assert "maxAgeHours" not in json.dumps(lite.params) and lite.raw["variant_of"] == "exa.search"
 
 
-def test_brave_answers_is_a_single_search_with_citations_and_research_is_documented_as_a_zero():
+def test_brave_answers_enables_citations_and_research_omits_the_flag():
     profiles = _head_profiles()
     answers, research = profiles["brave.answers"].params, profiles["brave.research"].params
     assert answers["enable_citations"] is True and answers["stream"] is True
     assert answers["enable_research"] is False
     assert research["enable_research"] is True and "enable_citations" not in research
     assert profiles["brave.answers"].credential == profiles["brave.research"].credential
-    assert "citations are not available in research mode" in profiles["brave.research"].raw["structural_zero"]
 
 
 def test_parallel_responses_arm_sits_beside_the_task_api_arm():

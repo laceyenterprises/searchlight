@@ -530,11 +530,12 @@ def run_perplexity_agent(
     same thing; no call has been made with the new name.
     """
     key = _credential("perplexity-agent")
+    effort = cfg["effort"] if "effort" in cfg else cfg["preset"]
     status, body = _post(
         "https://api.perplexity.ai/v1/agent",
         {"Authorization": f"Bearer {key}"},
         {
-            "effort": cfg["effort"],
+            "effort": effort,
             "input": task["prompt"],
             "response_format": {
                 "type": "json_schema",

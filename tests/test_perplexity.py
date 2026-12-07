@@ -122,10 +122,7 @@ def test_search_request_maps_mode_results_and_page_budget() -> None:
         "max_tokens_per_page": 1000,
     }
     assert default == {"query": "q", "search_type": "web", "max_results": 5}
-    # search_context_size is not in the current Search schema, so it no longer
-    # suppresses the page budget: the budget is sent whenever one is given.
-    assert pinned["search_type"] == "web"
-    assert pinned["max_tokens_per_page"] == 1000
+    assert pinned == {"query": "q", "search_type": "web", "max_tokens_per_page": 1000}
 
 
 def test_search_results_normalize_dates() -> None:
@@ -165,10 +162,15 @@ def test_perplexity_agent_is_a_tiered_arm() -> None:
     assert all("preset" not in cfg["perplexity-agent"] for cfg in TIERS.values())
 
 
-def test_agent_request_uses_effort_and_json_schema_without_overriding_tools(captured) -> None:
+@pytest.mark.parametrize("cfg", [
+    TIERS["low"]["perplexity-agent"],
+    {"preset": "medium", "list_price_usd": 0.008},
+    {"effort": "medium", "preset": "low", "list_price_usd": 0.008},
+])
+def test_agent_request_uses_effort_and_json_schema_without_overriding_tools(captured, cfg) -> None:
     calls, _ = captured
 
-    run_perplexity_agent(TASK, TIERS["low"]["perplexity-agent"], 60.0)
+    run_perplexity_agent(TASK, cfg, 60.0)
 
     call = calls[0]
     assert call["url"] == "https://api.perplexity.ai/v1/agent"

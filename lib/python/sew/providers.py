@@ -1765,6 +1765,7 @@ class PerplexityProvider(HttpProvider):
         mode = options.pop("mode", None)
         max_chars = options.pop("max_chars_per_result", None)
         options.pop("content_view", None)
+        options.pop("search_context_size", None)
         body: dict[str, Any] = {
             "query": request.query,
             # `fast` is the documented low-latency search type; anything else

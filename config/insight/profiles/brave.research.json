@@ -45,7 +45,7 @@
     },
     "enable_citations": {
       "unverified": true,
-      "note": "Not set, and it cannot be: the Answers documentation and reference (2026-12-06) say citations are not available in research mode and that the combination returns HTTP 422. The brave-search-skills SKILL.md still describes research mode as including citations in its <answer> tag; that conflict is unresolved, so what research <answer> carries stays recorded as returned."
+      "note": "The Answers reference (2026-12-06) says enable_citations requires streaming and returns HTTP 422 when combined with enable_research. The Brave skills guide describes inline citations in the research <answer> tag. Whether those responses contain URLs the scorer can use is unverified."
     }
   },
   "docs": [
@@ -75,5 +75,5 @@
     "research_* params": "Vendor defaults; no tuning beyond docs."
   },
   "unverified": true,
-  "structural_zero": "This arm earns no credit in a report that counts cited claims, by construction. The Answers reference says citations are not available in research mode (enable_citations requires stream=true and is not supported with enable_research; any other combination returns HTTP 422), so research-mode answers carry no <citation> tags for the extractor to verify. The 2026-11-11 report scored this arm 0 for that reason. brave.answers is the citation-bearing Brave arm."
+  "scoring_observation": "This arm earned zero cited-claim credit in the 2026-11-11 report. Future scores depend on the sources found in returned answers and verified by the scorer. The brave.answers single-search profile explicitly enables citations."
 }

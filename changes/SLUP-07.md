@@ -25,11 +25,11 @@ default run measures the same arms as before.
   `fast`, `low`, `medium` and `xhigh` as defaulting to Fast Search but not `high`, so
   "`high` uses Fast Search" is carried over from the 2026-11-11 read, not re-confirmed.
 - `brave.answers` is a new opt-in single-search profile with `enable_citations: true`
-  and `enable_research: false`. `brave.research` now documents why it scores 0 in a
-  report that counts cited claims: the Answers reference says citations are not
-  available in research mode and the combination returns HTTP 422. The Brave skills
-  file still says research includes citations in its `<answer>` tag; that conflict is
-  unresolved. The `est_cost_usd_per_question` of 0.02 is a reservation assumption, not
+  and `enable_research: false`. `brave.research` earned zero cited-claim credit in
+  the 2026-11-11 report. The Answers reference says combining `enable_citations`
+  with `enable_research` returns HTTP 422. The Brave skills guide describes inline
+  citations in the research `<answer>` tag, and their usability for scoring remains
+  unverified. The `est_cost_usd_per_question` of 0.02 is a reservation assumption, not
   a vendor figure; the per-search and per-token prices are documented.
 - `parallel.research.responses` is a new opt-in variant on `POST /v1/responses`, next
   to the Task API arm. Parallel documents no `web_research` model: `web_research` is
@@ -41,9 +41,10 @@ default run measures the same arms as before.
 
 Perplexity's agent lane sends `effort` instead of `preset`; the vendor calls the
 rename "a naming change only" and still accepts `preset` as a deprecated alias.
-The tier table keys are renamed to match. No call has been made with the new field
-name. `PerplexityProvider` no longer checks for `search_context_size`, which the
-current Search schema does not have, so a per-page budget is sent whenever one is given.
+The tier table uses `effort`, and the helper still accepts `preset` in existing
+configurations. No live call has been made with the new field name.
+`PerplexityProvider` drops the legacy `search_context_size` option and sends the
+per-page budget whenever one is given.
 
 Sources, all accessed 2026-12-06:
 
