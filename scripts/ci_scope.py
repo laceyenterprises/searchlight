@@ -258,7 +258,7 @@ def effective_base(base, head, root, pr_head=None):
     head_commit, *parents = git("rev-list", "--parents", "-n", "1", head)
     if base_commit == head_commit:
         return base_commit
-    if len(parents) == 2 and parents[1] == (pr_head or parents[1]):
+    if pr_head and len(parents) == 2 and parents[1] == pr_head:
         return parents[0]
     return git("merge-base", base, head)[0]
 
@@ -291,8 +291,8 @@ def scope(event, base, head, root=ROOT, pr_head=None):
     return select(paths, root)
 
 
-def full_suite(event, base, head):
-    return scope(event, base, head)["mode"] == "full"
+def full_suite(event, base, head, pr_head=None):
+    return scope(event, base, head, pr_head=pr_head)["mode"] == "full"
 
 
 if __name__ == "__main__":

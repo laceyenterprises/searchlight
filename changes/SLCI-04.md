@@ -14,5 +14,6 @@ never touched.
 - if any git command fails, the full suite runs, as before.
 
 The workflow passes the PR head as `CI_PR_HEAD` so the second-parent check is
-exact; without it the second parent is trusted. `select()`, the path
-classification, the battery logic and the job and step names are unchanged.
+exact. When `CI_PR_HEAD` is absent, the selector uses the merge base.
+`select()`, the path classification, the battery logic and the job and step
+names are unchanged.
