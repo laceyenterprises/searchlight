@@ -553,11 +553,26 @@ class StructuredArms:
                         platform, author, _ = linked
                         if author is not None:
                             result_profile = profile(account_url(platform, author))
-                if result_profile is None:
-                    continue
                 for row in rows(obj(summary).get("profiles")):
                     source_url = row.get("source_url")
-                    if source_url is not None and profile(source_url) != result_profile:
+                    source_profile = profile(source_url)
+                    if result_profile is None:
+                        # An authorless result cannot corroborate the metric,
+                        # even when the extracted citation names the target.
+                        if (
+                            cell.account
+                            and source_profile
+                            and source_profile[:2]
+                            != (
+                                cell.account.platform,
+                                cell.account.handle,
+                            )
+                        ):
+                            result.traps.append(
+                                TrapHit("identity_mismatch", "followers")
+                            )
+                        continue
+                    if source_url is not None and source_profile != result_profile:
                         result.traps.append(TrapHit("identity_mismatch", "followers"))
                         continue
                     result.extend(
@@ -580,7 +595,7 @@ class StructuredArms:
         post_tool = self.firecrawl_tools[platform, "posts"]
         if not post_tool.fields.get("is_quote"):
             raise ArmError("Alexandria posts contract must map is_quote")
-        if post_tool.limit_option is None:
+        if not post_tool.limit_option or not post_tool.limit_option.strip():
             raise ArmError("Alexandria posts contract requires a row limit")
         selected = [
             (kind, tool, tool.call(platform, account_handle))

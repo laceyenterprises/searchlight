@@ -309,6 +309,8 @@ def test_exa_checks_extracted_profile_against_result_url(tmp_path):
         ("https://x.com/example_voice/status/101", "another_voice", False, True),
         ("https://x.com/another_voice/status/101", "example_voice", False, True),
         ("https://x.com/i/status/101", "example_voice", False, False),
+        ("https://x.com/i/status/101", "another_voice", False, True),
+        ("https://x.com/another_voice/status/101", "another_voice", False, True),
         ("https://x.com/example_voice/status/101", None, False, False),
     ],
 )
@@ -566,6 +568,8 @@ def test_alexandria_without_receipt_uses_estimate(tmp_path):
     [
         ({"fields": {"source_url": "url"}}, "must map is_quote"),
         ({"limit_option": None}, "requires a row limit"),
+        ({"limit_option": ""}, "requires a row limit"),
+        ({"limit_option": "  "}, "requires a row limit"),
     ],
 )
 def test_alexandria_validates_post_contract_before_submission(
