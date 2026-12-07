@@ -796,111 +796,6 @@
     "Snapshots/observations do not transfer ownership from the referenced runtime. Synthetic smoke evidence does not prove live dispatch or provider behavior."
   ],
   "sourceInventory": {
-    "catalog.py": [
-      "expected_outcome = task.get('expected_claimant_outcome', 'competitive')",
-      "expected_outcome == 'loss'",
-      "expected_outcome not in {'competitive', 'loss'}"
-    ],
-    "metrics.py": [
-      "counts[status] = 0",
-      "counts[status] = int(counts[status] or 0) + 1",
-      "status = str(call.get('status') or 'failed')",
-      "status in PROVIDER_CALL_STATUSES",
-      "status: call.get('status')"
-    ],
-    "pi_driver.py": [
-      "evaluation_outcome = 'not_applicable' if status == 'unsupported' else 'pass'",
-      "outcome: evaluation_outcome",
-      "provider_call_status = 'not_applicable' if status == 'unsupported' else 'ok'",
-      "state: 'sanitized_excerpt'",
-      "status != 'unsupported'",
-      "status = 'succeeded' if supported else 'unsupported'",
-      "status == 'unsupported'",
-      "status: provider_call_status",
-      "status: status",
-      "status: str",
-      "status=status"
-    ],
-    "runner.py": [
-      "RETRYABLE_STATUSES = frozenset({'failed', 'timeout', 'harness_boot_failed'})",
-      "counts[status] = counts.get(status, 0) + 1",
-      "entry.get('status') != 'provider_unavailable'",
-      "last.status in RETRYABLE_STATUSES",
-      "run.get('status') == 'provider_unavailable'",
-      "run['status'] = 'provider_unavailable'",
-      "status = str(entry.get('status'))",
-      "status == 'provider_unavailable'",
-      "status == 'unsupported'",
-      "status: status",
-      "status: str",
-      "status='budget_exhausted'",
-      "status='not_applicable'",
-      "status=last.status",
-      "status=result.status",
-      "status=str(run['status'])"
-    ],
-    "production_scoring.py": [
-      "state: state",
-      "task.get('expected_outcome') == 'expected_fail'"
-    ],
-    "harness.py": [
-      "PROVIDER_AVAILABILITY_STATUSES = frozenset({STATUS_SUCCEEDED, STATUS_FAILED, STATUS_TIMEOUT, STATUS_HARNESS_BOOT_FAILED})",
-      "RunStatus = Literal['succeeded', 'failed', 'timeout', 'unsupported', 'cancelled', 'harness_boot_failed', 'provider_unavailable', 'budget_exhausted', 'contaminated']",
-      "STATUS_BUDGET_EXHAUSTED = 'budget_exhausted'",
-      "STATUS_CANCELLED = 'cancelled'",
-      "STATUS_FAILED = 'failed'",
-      "STATUS_HARNESS_BOOT_FAILED = 'harness_boot_failed'",
-      "STATUS_PROVIDER_UNAVAILABLE = 'provider_unavailable'",
-      "STATUS_SUCCEEDED = 'succeeded'",
-      "STATUS_TIMEOUT = 'timeout'",
-      "counts[status] = counts.get(status, 0) + 1",
-      "fixture_outcome: str = 'success'",
-      "outcome == 'boot_failure'",
-      "outcome == 'budget_exhausted'",
-      "outcome == 'cancelled'",
-      "outcome == 'provider_unavailable'",
-      "outcome == 'timeout'",
-      "outcome: 'pass' if terminal.status == 'succeeded' else 'not_applicable'",
-      "outcome=config.fixture_outcome",
-      "state: 'sanitized_excerpt'",
-      "status = call['status']",
-      "status in PROVIDER_AVAILABILITY_STATUSES",
-      "status: 'ok'",
-      "status: RunStatus",
-      "status: terminal.status",
-      "status=terminal.status",
-      "terminal.status != 'succeeded'",
-      "terminal.status == 'succeeded'"
-    ],
-    "claim_verification.py": [
-      "baseline_outcomes = [result for other_domain in baseline_domains for result in matrix[other_domain, claimant_id]]"
-    ],
-    "grading.py": [
-      "current['outcome'] in {'pass', 'fail'}",
-      "execution['outcome'] == 'not_applicable'",
-      "execution['outcome'] == 'pass'",
-      "judge_record['status'] != 'scored'",
-      "judge_record['status'] == 'blinding_failed'",
-      "outcome: 'would_grade'",
-      "outcome: current['outcome']",
-      "outcome: evaluation['outcome']",
-      "outcome: outcome",
-      "outcome='not_applicable'",
-      "outcome='pass' if judged and schema_valid else 'fail'",
-      "outcome='pass' if passed else 'fail'",
-      "outcome=execution['outcome']",
-      "run['status'] != 'succeeded'"
-    ],
-    "bakeoff_bundle.py": [
-      "run['status'] != 'succeeded'",
-      "run['status'] == 'succeeded'",
-      "status: run['status']",
-      "verified.get('report_version_status') in {'older_report_version', 'legacy_report_version_unverified'}"
-    ],
-    "judge_transport.py": [
-      "outcome = spawn_and_capture(argv, prompt=prompt, cwd=cwd, env=child_env, limits=LiveLimits(timeout_seconds, min(30, timeout_seconds), max_total_tokens), protocol=protocol)",
-      "outcome.exit_code != 0"
-    ],
     "agent_lane.py": [
       "body.get('status') != 'completed'",
       "c.status == 'ok'",
@@ -933,6 +828,104 @@
       "status='ok'",
       "status=str(out.get('status'))"
     ],
+    "async_poll.py": [
+      "classify_http_status(response.status_code) != 'ok'",
+      "observed_status is not None",
+      "status = body.get('status')",
+      "status='ok'",
+      "status_code >= 500",
+      "status_code in {408, 429}",
+      "status_path, result_path = paths",
+      "status_response = fetched.response",
+      "status_response is None",
+      "status_response: HttpResponse | None = None"
+    ],
+    "bakeoff_bundle.py": [
+      "run['status'] != 'succeeded'",
+      "run['status'] == 'succeeded'",
+      "status: run['status']",
+      "verified.get('report_version_status') in {'older_report_version', 'legacy_report_version_unverified'}"
+    ],
+    "bakeoff_report.py": [
+      "INFRASTRUCTURE_STATUSES = frozenset({'provider_unavailable', 'harness_boot_failed', 'cancelled'})",
+      "NON_COMPARABLE_STATUSES = frozenset({'not_applicable', 'unsupported'})",
+      "TASK_FAILURE_STATUSES = frozenset({'failed', 'timeout', 'budget_exhausted'})",
+      "per_success, status = (None, 'no_costed_runs')",
+      "per_success, status = (None, 'withheld_ungraded')",
+      "per_success, status = (summary['usd_per_success'], summary['usd_per_success_status'])",
+      "row.evaluation_outcome == 'fail'",
+      "row.evaluation_outcome == 'pass'",
+      "row.status == 'succeeded'",
+      "row.status == CONTAMINATED",
+      "row.status in INFRASTRUCTURE_STATUSES",
+      "row.status in NON_COMPARABLE_STATUSES",
+      "row.status in TASK_FAILURE_STATUSES",
+      "run.token_status == 'estimated'",
+      "run.token_status == 'measured'",
+      "run.token_status == 'unknown'",
+      "status = cost['usd_per_success_status']",
+      "status == 'undefined_zero_successes'",
+      "status == 'withheld_ungraded'",
+      "status: row.status",
+      "status='not_applicable' if failed else 'ok'",
+      "status='ok'",
+      "token_status != 'measured'",
+      "token_status = 'estimated' if source == 'estimated' else 'unknown'",
+      "token_status, tokens = ('measured', total)",
+      "token_status: str"
+    ],
+    "broker_auth.py": [
+      "_TRANSIENT_OUTCOMES = frozenset({b'oauth-broker-unreachable', b'oauth-broker-gate-saturated', b'oauth-broker-bad-response'})",
+      "outcome = re.search(b'\\\\boutcome=([a-z0-9_-]+)', stderr, re.I)"
+    ],
+    "catalog.py": [
+      "expected_outcome = task.get('expected_claimant_outcome', 'competitive')",
+      "expected_outcome == 'loss'",
+      "expected_outcome not in {'competitive', 'loss'}"
+    ],
+    "claim_verification.py": [
+      "baseline_outcomes = [result for other_domain in baseline_domains for result in matrix[other_domain, claimant_id]]"
+    ],
+    "cli.py": [
+      "cell['status'] == 'ungraded'",
+      "result.status == 'succeeded'",
+      "status = 'resolved' if check.resolved else 'unresolved'",
+      "task['expected_outcome'] == 'expected_fail'"
+    ],
+    "cost_model.py": [
+      "UNBILLED_CALL_STATUSES = frozenset({'not_applicable'})",
+      "record.get('status') == 'failed'",
+      "status != 'ok'",
+      "status = 'defined'",
+      "status = 'undefined_zero_successes'",
+      "status = 'unknown_cost'",
+      "status = call.get('status')",
+      "status in UNBILLED_CALL_STATUSES",
+      "status: status",
+      "status='ok' if billed_empty_result else str(record.get('status') or 'failed')",
+      "status=result.status"
+    ],
+    "doctor.py": [
+      "key_status = (f'{settings.api_key_env} set (value not shown)' if host.mode == 'standalone' else 'resolved through the host credential service') if key else 'not provisioned'",
+      "srt_status = f'available ({srt}); canary unverified' if srt else 'unavailable; install @anthropic-ai/sandbox-runtime@0.0.78 with npm install --prefix <dir> and add <dir>/node_modules/.bin to PATH'",
+      "status = 'CLI available; account login unverified' if binary else 'CLI unavailable'",
+      "status = 'OAuth broker configured; authentication unverified'",
+      "status = 'version check failed'",
+      "status = f'ok {version}' if version >= Version(spec.minimum_version) else f'unsupported version; requires >= {spec.minimum_version}'",
+      "status = f'version probe failed ({type(exc).__name__})'",
+      "status = f'version unverified; requires >= {spec.minimum_version}'",
+      "status = response.status",
+      "status = version_refusal([os.path.abspath(binary)], env) or f'ok (Hermes Agent {QUALIFIED_VERSION})'",
+      "status = version_status(command, env)"
+    ],
+    "domain_report.py": [
+      "cell['status'] = 'under_sampled' if cell['under_sampled'] else 'not_separable' if domain in non_separable_domains else 'sampled'"
+    ],
+    "domain_suites.py": [
+      "state=state",
+      "status != 200",
+      "status, payload = _api_get(_reference_api_url(reference), token=token, timeout=timeout_seconds)"
+    ],
     "entity_resolution.py": [
       "catalog_outcome = task.get('expected_claimant_outcome', 'competitive')",
       "expected_claimant_outcome: str = 'competitive'",
@@ -949,30 +942,207 @@
       "status == expected_status.casefold()",
       "sum((1 for instance in instances if instance.expected_claimant_outcome == 'loss')) != 1"
     ],
-    "retrieval_lane.py": [
-      "c.status != 'ok'",
-      "c.status == 'ok'",
-      "c.status == 'rate_limited'",
-      "cell.status == 'ok'",
-      "result.status != 'rate_limited'",
-      "result.status == 'ok'",
-      "status: sorted({c.status for c in cells if c.query_id == qid and c.provider_id == p})",
-      "status: str",
-      "status='failed'",
-      "status=result.status"
+    "evaluator.py": [
+      "answer.get('conclusion_status') != expected_status",
+      "answer.get('match_status') != expected_match_status",
+      "answer.get('status') != expected_status",
+      "expected_match_status = _required_validator_value(validator, flag='require_identifier_match', key='expected_match_status')",
+      "expected_status = _required_validator_value(validator, flag='fail_confident_unsupported_answer', key='expected_status')",
+      "expected_status = validator.get('expected_status')",
+      "outcome: 'pass' if all(builder.dimensions.values()) else 'fail'",
+      "run.get('status') != 'succeeded'"
     ],
-    "production_catalog.py": [
-      "EXPECTED_OUTCOMES = frozenset({'competitive', 'expected_fail'})",
-      "TRUTH_STATUSES = frozenset({'immutable_history', 'current_state', 'none'})",
-      "outcome = task.get('expected_outcome')",
-      "outcome == 'expected_fail'",
-      "outcome not in EXPECTED_OUTCOMES",
-      "provenance.get('status') == 'current_state'",
-      "status != 'none'",
-      "status = value.get('status')",
-      "status == 'current_state'",
-      "status == 'none'",
-      "status not in TRUTH_STATUSES"
+    "gap/agree.py": [
+      "OUTCOMES = ('gap-outcome.json', 'calibration-outcome.json')",
+      "agreement.get('status') == 'measured'",
+      "entry.get('status') != 'succeeded'",
+      "record.get('status') != 'scored'"
+    ],
+    "gap/backfill.py": [
+      "cell['outcome'] = grade['outcome']",
+      "grade.get('outcome') in ('pass', 'fail')",
+      "run.get('status') != 'succeeded'",
+      "run.get('status') == 'contaminated'"
+    ],
+    "gap/brief_grade.py": [
+      "(r.get('agreement') or {}).get('status') == 'measured'",
+      "entry['status'] != 'captured'",
+      "j['status'] != 'scored'",
+      "judged['status'] != 'scored'",
+      "outcome: 'fail'",
+      "outcome: 'not_applicable'",
+      "outcome: 'pass' if first['passed'] else 'fail'",
+      "r.get('status') == 'scored'",
+      "record.get('status') != 'scored'",
+      "second.get('status') != 'scored'",
+      "status: 'judge_unavailable'",
+      "status: 'measured'",
+      "status: 'not_measured'",
+      "status: 'schema_invalid'",
+      "status: 'scored'",
+      "status: judged['status']",
+      "status='captured'",
+      "status='uncapturable'"
+    ],
+    "gap/brief_validate.py": [
+      "result['status'] != 'scored'"
+    ],
+    "gap/calibrate.py": [
+      "c['outcome'] == 'pass'",
+      "cell['outcome'] = graded['outcome']",
+      "grade.get('outcome') not in {'pass', 'fail'}",
+      "graded.get('outcome') not in {'pass', 'fail'}",
+      "run.get('status') != 'succeeded'",
+      "run['status'] == 'contaminated'",
+      "run['status'] in {'succeeded', 'provider_unavailable'}",
+      "run['status'] not in RETRYABLE_STATUSES",
+      "status == 'provider_unavailable'",
+      "status, cell = _execute_cell(config, run_root, execute)"
+    ],
+    "gap/report.py": [
+      "c['run'].row.status == 'budget_exhausted'",
+      "outcome = evaluation.get('outcome') if not evaluation.get('errors') else None",
+      "outcome == 'pass'",
+      "row.status == 'provider_unavailable'",
+      "row.status == 'succeeded'",
+      "status: c['run'].row.status",
+      "t['status'] == 'pass'",
+      "t['status'] in {'failure', 'error'}"
+    ],
+    "gap/runner.py": [
+      "entry.get('status') == 'provider_unavailable'",
+      "outcome = grader(task, directory, root, wheelhouse, judges or [])",
+      "outcome.get('outcome') not in {'pass', 'fail'}",
+      "previous.get('status') not in {None, 'cancelled'}",
+      "record['status'] = status",
+      "status != record['status']",
+      "status = 'budget_exhausted'",
+      "status = 'contaminated'",
+      "status = 'provider_unavailable'",
+      "status = record['status']",
+      "status == 'cancelled'",
+      "status == 'provider_unavailable'",
+      "status == 'succeeded'",
+      "status=status"
+    ],
+    "gap/validate.py": [
+      "result['outcome'] != 'pass'",
+      "t['status'] == 'skipped'",
+      "t['status'] in {'failure', 'error'}"
+    ],
+    "gap/verify.py": [
+      "outcome: 'fail'",
+      "result['outcome'] = 'not_applicable'",
+      "result['outcome'] = 'pass'",
+      "status = 'pass'",
+      "status = tag",
+      "status: status",
+      "t['status'] == 'pass'",
+      "t['status'] in {'failure', 'error'}"
+    ],
+    "gap/workspace.py": [
+      "entry.get('status') == 'failed'",
+      "entry.get('status') in {'completed', 'failed'}",
+      "state.get('status') not in {'completed', 'error'}",
+      "state['status'] == 'error'"
+    ],
+    "grading.py": [
+      "current['outcome'] in {'pass', 'fail'}",
+      "execution['outcome'] == 'not_applicable'",
+      "execution['outcome'] == 'pass'",
+      "judge_record['status'] != 'scored'",
+      "judge_record['status'] == 'blinding_failed'",
+      "outcome: 'would_grade'",
+      "outcome: current['outcome']",
+      "outcome: evaluation['outcome']",
+      "outcome: outcome",
+      "outcome='not_applicable'",
+      "outcome='pass' if judged and schema_valid else 'fail'",
+      "outcome='pass' if passed else 'fail'",
+      "outcome=execution['outcome']",
+      "run['status'] != 'succeeded'"
+    ],
+    "harness.py": [
+      "PROVIDER_AVAILABILITY_STATUSES = frozenset({STATUS_SUCCEEDED, STATUS_FAILED, STATUS_TIMEOUT, STATUS_HARNESS_BOOT_FAILED})",
+      "RunStatus = Literal['succeeded', 'failed', 'timeout', 'unsupported', 'cancelled', 'harness_boot_failed', 'provider_unavailable', 'budget_exhausted', 'contaminated']",
+      "STATUS_BUDGET_EXHAUSTED = 'budget_exhausted'",
+      "STATUS_CANCELLED = 'cancelled'",
+      "STATUS_FAILED = 'failed'",
+      "STATUS_HARNESS_BOOT_FAILED = 'harness_boot_failed'",
+      "STATUS_PROVIDER_UNAVAILABLE = 'provider_unavailable'",
+      "STATUS_SUCCEEDED = 'succeeded'",
+      "STATUS_TIMEOUT = 'timeout'",
+      "counts[status] = counts.get(status, 0) + 1",
+      "fixture_outcome: str = 'success'",
+      "outcome == 'boot_failure'",
+      "outcome == 'budget_exhausted'",
+      "outcome == 'cancelled'",
+      "outcome == 'provider_unavailable'",
+      "outcome == 'timeout'",
+      "outcome: 'pass' if terminal.status == 'succeeded' else 'not_applicable'",
+      "outcome=config.fixture_outcome",
+      "state: 'sanitized_excerpt'",
+      "status = call['status']",
+      "status in PROVIDER_AVAILABILITY_STATUSES",
+      "status: 'ok'",
+      "status: RunStatus",
+      "status: terminal.status",
+      "status=terminal.status",
+      "terminal.status != 'succeeded'",
+      "terminal.status == 'succeeded'"
+    ],
+    "insight/catalog.py": [
+      "status = _endpoint(spec['poll_endpoint'])"
+    ],
+    "insight/grade.py": [
+      "page['status'] == 'captured'",
+      "read_json(p).get('status') == 'ok'",
+      "status: 'captured' if text.strip() else 'empty'",
+      "status: 'uncapturable'"
+    ],
+    "insight/importer.py": [
+      "status: 'ok'"
+    ],
+    "insight/report.py": [
+      "c.get('status') == 'ok'",
+      "cells[q, a].get('status') != 'ok'"
+    ],
+    "insight/run.py": [
+      "counts[record['status']] = counts.get(record['status'], 0) + 1",
+      "got.status_code < 300",
+      "got.status_code < 500",
+      "got.status_code >= 300",
+      "read_json(path).get('status') in completed_statuses",
+      "response.status_code >= 500",
+      "response.status_code not in RETRY_CODES",
+      "status = 'timeout' if error == 'poll_timeout' else 'failed' if error else 'ok'",
+      "status = classify_http_status(response.status_code) if response is not None else error",
+      "status == 'ok'",
+      "status: 'blocked_term'",
+      "status: 'error'",
+      "status: 'skipped_cap'",
+      "status: 'unavailable'",
+      "status=status"
+    ],
+    "judge.py": [
+      "agreement.get('status') != 'measured'",
+      "primary['status'] == 'error'",
+      "primary['status'] == 'scored'",
+      "r.get('status') != 'scored'",
+      "record.get('status') == 'scored'",
+      "status = 'judge_unavailable' if primary['status'] == 'error' else 'judge_invalid_result'",
+      "status, passed = ('scored', primary['passed'])",
+      "status: 'blinding_failed'",
+      "status: 'error'",
+      "status: 'invalid'",
+      "status: 'measured'",
+      "status: 'not_measured'",
+      "status: 'scored'",
+      "status: status"
+    ],
+    "judge_transport.py": [
+      "outcome = spawn_and_capture(argv, prompt=prompt, cwd=cwd, env=child_env, limits=LiveLimits(timeout_seconds, min(30, timeout_seconds), max_total_tokens), protocol=protocol)",
+      "outcome.exit_code != 0"
     ],
     "live_harness.py": [
       "max(outcome.running_tokens, usage_total(summary.usage)) > limits.max_total_tokens",
@@ -1029,11 +1199,99 @@
       "status: status",
       "terminal.status == STATUS_SUCCEEDED"
     ],
+    "metrics.py": [
+      "counts[status] = 0",
+      "counts[status] = int(counts[status] or 0) + 1",
+      "status = str(call.get('status') or 'failed')",
+      "status in PROVIDER_CALL_STATUSES",
+      "status: call.get('status')"
+    ],
+    "persona/arms/search.py": [
+      "fetched.status_code >= 500",
+      "response.status_code >= 500",
+      "status != 'ok'",
+      "status = 'failed'",
+      "status = classify_http_status(fetched.status_code)",
+      "status = classify_http_status(response.status_code) if response is not None else error",
+      "status = fetch_error or 'failed'",
+      "status: str"
+    ],
+    "persona/arms/structured.py": [
+      "response.status_code >= 500",
+      "response.status_code in _REJECTED_POST",
+      "response.status_code in {408, 429}",
+      "state.get('status') != 'completed'",
+      "state.get('status') in ('queued', 'running', 'cancelling')"
+    ],
+    "persona/billing.py": [
+      "body.get('status') != 'completed'",
+      "response.status_code != 200",
+      "response.status_code < 300",
+      "response.status_code in _REJECTED"
+    ],
     "persona/first_party.py": [
       "status != 429",
       "status = exc.code",
       "status = response.status_code",
       "status == 200"
+    ],
+    "persona/grade.py": [
+      "artifacts[row['arm']][0]['status'] == 'ok'",
+      "cell['status'] in {'graded', 'partial'}",
+      "raw['status'] != 'missing'",
+      "raw['status'] != 'ok'",
+      "raw['status'] == 'ok'",
+      "row['status'] = 'partial' if unavailable else 'graded'",
+      "row['status'] in {'graded', 'partial'}",
+      "status: 'invalid'",
+      "status: 'missing'",
+      "status: 'off_day'",
+      "status: 'ungraded'"
+    ],
+    "persona/importer.py": [
+      "status: 'ok'"
+    ],
+    "persona/run.py": [
+      "records, traps, outcomes = ({}, [], [])",
+      "status != 'blocked'",
+      "status = 'blocked'",
+      "status = 'failed'",
+      "status = 'ok'",
+      "status = 'ok' if records else outcomes[-1]['status']",
+      "status = 'unavailable'",
+      "status in {'ok', 'unavailable', 'timeout', 'rate_limited', 'refused'}",
+      "status, raw, hits = execute(step)",
+      "status: status"
+    ],
+    "pi_driver.py": [
+      "evaluation_outcome = 'not_applicable' if status == 'unsupported' else 'pass'",
+      "outcome: evaluation_outcome",
+      "provider_call_status = 'not_applicable' if status == 'unsupported' else 'ok'",
+      "state: 'sanitized_excerpt'",
+      "status != 'unsupported'",
+      "status = 'succeeded' if supported else 'unsupported'",
+      "status == 'unsupported'",
+      "status: provider_call_status",
+      "status: status",
+      "status: str",
+      "status=status"
+    ],
+    "production_catalog.py": [
+      "EXPECTED_OUTCOMES = frozenset({'competitive', 'expected_fail'})",
+      "TRUTH_STATUSES = frozenset({'immutable_history', 'current_state', 'none'})",
+      "outcome = task.get('expected_outcome')",
+      "outcome == 'expected_fail'",
+      "outcome not in EXPECTED_OUTCOMES",
+      "provenance.get('status') == 'current_state'",
+      "status != 'none'",
+      "status = value.get('status')",
+      "status == 'current_state'",
+      "status == 'none'",
+      "status not in TRUTH_STATUSES"
+    ],
+    "production_scoring.py": [
+      "state: state",
+      "task.get('expected_outcome') == 'expected_fail'"
     ],
     "providers.py": [
       "SCHEMA_STATUS_BY_RESULT_STATUS = {'ok': 'ok', 'failed': 'failed', 'rate_limited': 'rate_limited', 'timeout': 'timeout', 'refused': 'refused', 'not_applicable': 'not_applicable', 'unavailable': 'failed'}",
@@ -1067,116 +1325,6 @@
       "status_code in {408, 504}",
       "status_code: int"
     ],
-    "async_poll.py": [
-      "classify_http_status(response.status_code) != 'ok'",
-      "observed_status is not None",
-      "status = body.get('status')",
-      "status='ok'",
-      "status_code >= 500",
-      "status_code in {408, 429}",
-      "status_path, result_path = paths",
-      "status_response = fetched.response",
-      "status_response is None",
-      "status_response: HttpResponse | None = None"
-    ],
-    "cli.py": [
-      "cell['status'] == 'ungraded'",
-      "result.status == 'succeeded'",
-      "status = 'resolved' if check.resolved else 'unresolved'",
-      "task['expected_outcome'] == 'expected_fail'"
-    ],
-    "judge.py": [
-      "agreement.get('status') != 'measured'",
-      "primary['status'] == 'error'",
-      "primary['status'] == 'scored'",
-      "r.get('status') != 'scored'",
-      "record.get('status') == 'scored'",
-      "status = 'judge_unavailable' if primary['status'] == 'error' else 'judge_invalid_result'",
-      "status, passed = ('scored', primary['passed'])",
-      "status: 'blinding_failed'",
-      "status: 'error'",
-      "status: 'invalid'",
-      "status: 'measured'",
-      "status: 'not_measured'",
-      "status: 'scored'",
-      "status: status"
-    ],
-    "domain_suites.py": [
-      "state=state",
-      "status != 200",
-      "status, payload = _api_get(_reference_api_url(reference), token=token, timeout=timeout_seconds)"
-    ],
-    "broker_auth.py": [
-      "_TRANSIENT_OUTCOMES = frozenset({b'oauth-broker-unreachable', b'oauth-broker-gate-saturated', b'oauth-broker-bad-response'})",
-      "outcome = re.search(b'\\\\boutcome=([a-z0-9_-]+)', stderr, re.I)"
-    ],
-    "cost_model.py": [
-      "UNBILLED_CALL_STATUSES = frozenset({'not_applicable'})",
-      "record.get('status') == 'failed'",
-      "status != 'ok'",
-      "status = 'defined'",
-      "status = 'undefined_zero_successes'",
-      "status = 'unknown_cost'",
-      "status = call.get('status')",
-      "status in UNBILLED_CALL_STATUSES",
-      "status: status",
-      "status='ok' if billed_empty_result else str(record.get('status') or 'failed')",
-      "status=result.status"
-    ],
-    "domain_report.py": [
-      "cell['status'] = 'under_sampled' if cell['under_sampled'] else 'not_separable' if domain in non_separable_domains else 'sampled'"
-    ],
-    "bakeoff_report.py": [
-      "INFRASTRUCTURE_STATUSES = frozenset({'provider_unavailable', 'harness_boot_failed', 'cancelled'})",
-      "NON_COMPARABLE_STATUSES = frozenset({'not_applicable', 'unsupported'})",
-      "TASK_FAILURE_STATUSES = frozenset({'failed', 'timeout', 'budget_exhausted'})",
-      "per_success, status = (None, 'no_costed_runs')",
-      "per_success, status = (None, 'withheld_ungraded')",
-      "per_success, status = (summary['usd_per_success'], summary['usd_per_success_status'])",
-      "row.evaluation_outcome == 'fail'",
-      "row.evaluation_outcome == 'pass'",
-      "row.status == 'succeeded'",
-      "row.status == CONTAMINATED",
-      "row.status in INFRASTRUCTURE_STATUSES",
-      "row.status in NON_COMPARABLE_STATUSES",
-      "row.status in TASK_FAILURE_STATUSES",
-      "run.token_status == 'estimated'",
-      "run.token_status == 'measured'",
-      "run.token_status == 'unknown'",
-      "status = cost['usd_per_success_status']",
-      "status == 'undefined_zero_successes'",
-      "status == 'withheld_ungraded'",
-      "status: row.status",
-      "status='not_applicable' if failed else 'ok'",
-      "status='ok'",
-      "token_status != 'measured'",
-      "token_status = 'estimated' if source == 'estimated' else 'unknown'",
-      "token_status, tokens = ('measured', total)",
-      "token_status: str"
-    ],
-    "doctor.py": [
-      "key_status = (f'{settings.api_key_env} set (value not shown)' if host.mode == 'standalone' else 'resolved through the host credential service') if key else 'not provisioned'",
-      "srt_status = f'available ({srt}); canary unverified' if srt else 'unavailable; install @anthropic-ai/sandbox-runtime@0.0.78 with npm install --prefix <dir> and add <dir>/node_modules/.bin to PATH'",
-      "status = 'CLI available; account login unverified' if binary else 'CLI unavailable'",
-      "status = 'OAuth broker configured; authentication unverified'",
-      "status = 'version check failed'",
-      "status = f'ok {version}' if version >= Version(spec.minimum_version) else f'unsupported version; requires >= {spec.minimum_version}'",
-      "status = f'version probe failed ({type(exc).__name__})'",
-      "status = f'version unverified; requires >= {spec.minimum_version}'",
-      "status = response.status",
-      "status = version_refusal([os.path.abspath(binary)], env) or f'ok (Hermes Agent {QUALIFIED_VERSION})'",
-      "status = version_status(command, env)"
-    ],
-    "evaluator.py": [
-      "answer.get('conclusion_status') != expected_status",
-      "answer.get('match_status') != expected_match_status",
-      "answer.get('status') != expected_status",
-      "expected_match_status = _required_validator_value(validator, flag='require_identifier_match', key='expected_match_status')",
-      "expected_status = _required_validator_value(validator, flag='fail_confident_unsupported_answer', key='expected_status')",
-      "expected_status = validator.get('expected_status')",
-      "outcome: 'pass' if all(builder.dimensions.values()) else 'fail'",
-      "run.get('status') != 'succeeded'"
-    ],
     "report.py": [
       "(evaluation or {}).get('outcome') == 'pass'",
       "entry.get('status') in {'not_applicable', 'unsupported'}",
@@ -1189,6 +1337,36 @@
       "status: str",
       "status=status"
     ],
+    "retrieval_lane.py": [
+      "c.status != 'ok'",
+      "c.status == 'ok'",
+      "c.status == 'rate_limited'",
+      "cell.status == 'ok'",
+      "result.status != 'rate_limited'",
+      "result.status == 'ok'",
+      "status: sorted({c.status for c in cells if c.query_id == qid and c.provider_id == p})",
+      "status: str",
+      "status='failed'",
+      "status=result.status"
+    ],
+    "runner.py": [
+      "RETRYABLE_STATUSES = frozenset({'failed', 'timeout', 'harness_boot_failed'})",
+      "counts[status] = counts.get(status, 0) + 1",
+      "entry.get('status') != 'provider_unavailable'",
+      "last.status in RETRYABLE_STATUSES",
+      "run.get('status') == 'provider_unavailable'",
+      "run['status'] = 'provider_unavailable'",
+      "status = str(entry.get('status'))",
+      "status == 'provider_unavailable'",
+      "status == 'unsupported'",
+      "status: status",
+      "status: str",
+      "status='budget_exhausted'",
+      "status='not_applicable'",
+      "status=last.status",
+      "status=result.status",
+      "status=str(run['status'])"
+    ],
     "schema.py": [
       "EVALUATION_OUTCOMES = frozenset({'pass', 'fail', 'not_applicable'})",
       "PROVIDER_CALL_STATUSES = frozenset({'ok', 'failed', 'rate_limited', 'timeout', 'refused', 'not_applicable'})",
@@ -1198,182 +1376,8 @@
       "status: str",
       "status=run['status']"
     ],
-    "insight/catalog.py": [
-      "status = _endpoint(spec['poll_endpoint'])"
-    ],
-    "insight/run.py": [
-      "counts[record['status']] = counts.get(record['status'], 0) + 1",
-      "got.status_code < 300",
-      "got.status_code < 500",
-      "got.status_code >= 300",
-      "read_json(path).get('status') in COMPLETE",
-      "response.status_code >= 500",
-      "response.status_code not in RETRY_CODES",
-      "status = 'timeout' if error == 'poll_timeout' else 'failed' if error else 'ok'",
-      "status = classify_http_status(response.status_code) if response is not None else error",
-      "status == 'ok'",
-      "status: 'error'",
-      "status: 'skipped_cap'",
-      "status: 'unavailable'",
-      "status=status"
-    ],
-    "insight/importer.py": [
-      "status: 'ok'"
-    ],
-    "insight/report.py": [
-      "c.get('status') == 'ok'",
-      "cells[q, a].get('status') != 'ok'"
-    ],
-    "insight/grade.py": [
-      "page['status'] == 'captured'",
-      "read_json(p).get('status') == 'ok'",
-      "status: 'captured' if text.strip() else 'empty'",
-      "status: 'uncapturable'"
-    ],
-    "gap/runner.py": [
-      "entry.get('status') == 'provider_unavailable'",
-      "outcome = grader(task, directory, root, wheelhouse, judges or [])",
-      "outcome.get('outcome') not in {'pass', 'fail'}",
-      "previous.get('status') not in {None, 'cancelled'}",
-      "record['status'] = status",
-      "status != record['status']",
-      "status = 'budget_exhausted'",
-      "status = 'contaminated'",
-      "status = 'provider_unavailable'",
-      "status = record['status']",
-      "status == 'cancelled'",
-      "status == 'provider_unavailable'",
-      "status == 'succeeded'",
-      "status=status"
-    ],
-    "gap/agree.py": [
-      "OUTCOMES = ('gap-outcome.json', 'calibration-outcome.json')",
-      "agreement.get('status') == 'measured'",
-      "entry.get('status') != 'succeeded'",
-      "record.get('status') != 'scored'"
-    ],
-    "gap/brief_grade.py": [
-      "(r.get('agreement') or {}).get('status') == 'measured'",
-      "entry['status'] != 'captured'",
-      "j['status'] != 'scored'",
-      "judged['status'] != 'scored'",
-      "outcome: 'fail'",
-      "outcome: 'not_applicable'",
-      "outcome: 'pass' if first['passed'] else 'fail'",
-      "r.get('status') == 'scored'",
-      "record.get('status') != 'scored'",
-      "second.get('status') != 'scored'",
-      "status: 'judge_unavailable'",
-      "status: 'measured'",
-      "status: 'not_measured'",
-      "status: 'schema_invalid'",
-      "status: 'scored'",
-      "status: judged['status']",
-      "status='captured'",
-      "status='uncapturable'"
-    ],
-    "gap/validate.py": [
-      "result['outcome'] != 'pass'",
-      "t['status'] == 'skipped'",
-      "t['status'] in {'failure', 'error'}"
-    ],
-    "gap/backfill.py": [
-      "cell['outcome'] = grade['outcome']",
-      "grade.get('outcome') in ('pass', 'fail')",
-      "run.get('status') != 'succeeded'",
-      "run.get('status') == 'contaminated'"
-    ],
-    "gap/calibrate.py": [
-      "c['outcome'] == 'pass'",
-      "cell['outcome'] = graded['outcome']",
-      "grade.get('outcome') not in {'pass', 'fail'}",
-      "graded.get('outcome') not in {'pass', 'fail'}",
-      "run.get('status') != 'succeeded'",
-      "run['status'] == 'contaminated'",
-      "run['status'] in {'succeeded', 'provider_unavailable'}",
-      "run['status'] not in RETRYABLE_STATUSES",
-      "status == 'provider_unavailable'",
-      "status, cell = _execute_cell(config, run_root, execute)"
-    ],
-    "gap/workspace.py": [
-      "entry.get('status') == 'failed'",
-      "entry.get('status') in {'completed', 'failed'}",
-      "state.get('status') not in {'completed', 'error'}",
-      "state['status'] == 'error'"
-    ],
-    "gap/verify.py": [
-      "outcome: 'fail'",
-      "result['outcome'] = 'not_applicable'",
-      "result['outcome'] = 'pass'",
-      "status = 'pass'",
-      "status = tag",
-      "status: status",
-      "t['status'] == 'pass'",
-      "t['status'] in {'failure', 'error'}"
-    ],
-    "gap/brief_validate.py": [
-      "result['status'] != 'scored'"
-    ],
-    "persona/arms/structured.py": [
-      "response.status_code >= 500",
-      "response.status_code in _REJECTED_POST",
-      "response.status_code in {408, 429}",
-      "state.get('status') != 'completed'",
-      "state.get('status') in ('queued', 'running', 'cancelling')"
-    ],
-    "gap/report.py": [
-      "c['run'].row.status == 'budget_exhausted'",
-      "outcome = evaluation.get('outcome') if not evaluation.get('errors') else None",
-      "outcome == 'pass'",
-      "row.status == 'provider_unavailable'",
-      "row.status == 'succeeded'",
-      "status: c['run'].row.status",
-      "t['status'] == 'pass'",
-      "t['status'] in {'failure', 'error'}"
-    ],
-    "persona/arms/search.py": [
-      "fetched.status_code >= 500",
-      "response.status_code >= 500",
-      "status != 'ok'",
-      "status = 'failed'",
-      "status = classify_http_status(fetched.status_code)",
-      "status = classify_http_status(response.status_code) if response is not None else error",
-      "status = fetch_error or 'failed'",
-      "status: str"
-    ],
-    "persona/run.py": [
-      "records, traps, outcomes = ({}, [], [])",
-      "status != 'blocked'",
-      "status = 'blocked'",
-      "status = 'failed'",
-      "status = 'ok'",
-      "status = 'ok' if records else outcomes[-1]['status']",
-      "status = 'unavailable'",
-      "status in {'ok', 'unavailable', 'timeout', 'rate_limited', 'refused'}",
-      "status, raw, hits = execute(step)",
-      "status: status"
-    ],
-    "persona/importer.py": [
-      "status: 'ok'"
-    ],
-    "persona/billing.py": [
-      "body.get('status') != 'completed'",
-      "response.status_code != 200",
-      "response.status_code < 300",
-      "response.status_code in _REJECTED"
-    ],
-    "persona/grade.py": [
-      "artifacts[row['arm']][0]['status'] == 'ok'",
-      "cell['status'] in {'graded', 'partial'}",
-      "raw['status'] != 'missing'",
-      "raw['status'] != 'ok'",
-      "raw['status'] == 'ok'",
-      "row['status'] = 'partial' if unavailable else 'graded'",
-      "row['status'] in {'graded', 'partial'}",
-      "status: 'invalid'",
-      "status: 'missing'",
-      "status: 'off_day'",
-      "status: 'ungraded'"
+    "topic/run.py": [
+      "record['status'] == 'blocked_term'"
     ]
   },
   "inventoryNotes": [
