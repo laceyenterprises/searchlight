@@ -126,6 +126,8 @@ def _community_labels(url):
         return {subreddit, subreddit.replace("_", " ")}, set()
     if host == "github.com":
         owner, repo = parts[1:3]
+        if owner == "orgs":
+            return {repo}, set()
         return {repo, f"{owner}/{repo}"}, set()
     if host == "x.com" and parts[1] == "hashtag":
         tag = parts[2]

@@ -1,7 +1,7 @@
 """Offline research pack contracts using synthetic provider responses."""
 
 import csv
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 import json
 from urllib.parse import urlsplit
@@ -29,6 +29,7 @@ ALIAS = "https://x.com/withdrawn_alias"
 COMMUNITY = "https://www.reddit.com/r/examplebuilders"
 THREAD = f"{COMMUNITY}/comments/abc123"
 DISCUSSIONS = "https://github.com/example-org/repo/discussions"
+ORG_DISCUSSIONS = "https://github.com/orgs/example-org/discussions"
 HASHTAG = "https://x.com/hashtag/exampletesting"
 JOB = "https://boards.greenhouse.io/example-org/jobs/123"
 CONTACT = "creator-contact@example.test"
@@ -136,6 +137,8 @@ class ResearchTransport(Transport):
                     (f"{THREAD}/release_testing_discussion", "Examplebuilders discussion."),
                     (DISCUSSIONS, "Repo discussions."),
                     (f"{DISCUSSIONS}/42", "Example-org/repo discussion."),
+                    (ORG_DISCUSSIONS, "Example-org organization discussions."),
+                    (f"{ORG_DISCUSSIONS}/23", "Example-org organization discussion."),
                 ]
             else:
                 assert "example-org" in query
@@ -189,6 +192,11 @@ class ResearchModel(FakeModel):
                 ("community_name", "example-org/repo"),
                 ("hashtag", "#42"),
             ],
+            ORG_DISCUSSIONS: [
+                ("community_name", "example-org"),
+                ("community_name", "orgs/example-org"),
+            ],
+            f"{ORG_DISCUSSIONS}/23": [("community_name", "example-org")],
             JOB: [("role_title", "Testing Engineer"), ("recurring_ask", "testing")],
         }
         return {
@@ -299,6 +307,44 @@ def test_fixture_pack_uses_recorded_arms_and_preserves_provenance(inputs):
     assert Decimal("0") < Decimal(result["committed_usd"]) <= Decimal("0.15")
 
 
+def test_research_preserves_paid_work_across_utc_midnight(inputs, monkeypatch):
+    persona, pack, kwargs = inputs
+    transport, model = kwargs["transport"], kwargs["model"]
+    request, ask = transport.request, model.ask
+    next_day = DAY + timedelta(days=1)
+    clock = DAY
+
+    def cross_midnight(*args, **options):
+        nonlocal clock
+        response = request(*args, **options)
+        clock = next_day
+        return response
+
+    def date_job_claims(payload, meter):
+        result = ask(payload, meter)
+        for claim in result.get("claims", ()):
+            if claim["field"] == "role_title":
+                claim["as_of"] = str(clock)
+        return result
+
+    monkeypatch.setattr(tool, "today", lambda: clock)
+    monkeypatch.setattr(billing, "today", lambda: clock)
+    monkeypatch.setattr(transport, "request", cross_midnight)
+    monkeypatch.setattr(model, "ask", date_job_claims)
+    result = tool.research(persona, pack, **kwargs)
+
+    readme = (pack / "README.md").read_text()
+    assert f"Observed {DAY} to {next_day} UTC" in readme
+    assert "Testing Engineer" in (pack / "signals.md").read_text()
+    assert "Creator A" in (pack / "voices.csv").read_text()
+    expected = sum(
+        Decimal("0.008") if urlsplit(call[1]).netloc == "api.exa.ai" else Decimal("0.005")
+        for call in transport.calls
+    ) + Decimal("0.001") * len(model.seen)
+    assert Decimal(result["committed_usd"]) == expected > 0
+    assert f"${result['committed_usd']} committed" in readme
+
+
 def test_guardrails_withhold_anonymous_and_opted_out_identities_and_unsafe_data(inputs):
     persona, pack, kwargs = inputs
     tool.research(persona, pack, **kwargs)
@@ -347,6 +393,8 @@ def test_community_links_use_the_community_identity(inputs):
         ("examplebuilders", THREAD),
         ("repo", DISCUSSIONS),
         ("example-org/repo", f"{DISCUSSIONS}/42"),
+        ("example-org", ORG_DISCUSSIONS),
+        ("example-org", f"{ORG_DISCUSSIONS}/23"),
     ):
         assert f"Community name · {name} · [Source]({url})" in places
         assert f'href="{url}"' in page
@@ -354,6 +402,8 @@ def test_community_links_use_the_community_identity(inputs):
     assert "release_testing_discussion" not in places
     for value in ("#abc123", "#discussions", "#42"):
         assert value not in places and value not in page
+    assert "Community name · orgs/example-org" not in places
+    assert "Community name · orgs/example-org" not in page
 
 
 def test_metrics_name_is_redacted_when_the_voice_is_demoted(inputs, monkeypatch):
@@ -419,6 +469,24 @@ def test_own_profile_is_refused_as_an_input_and_baseline_is_not_a_research_flag(
         tool.research(persona, pack, **kwargs)
     assert not kwargs["transport"].calls and not kwargs["model"].seen
     assert not pack.exists()
+
+
+def test_failed_research_removes_only_directories_it_created(inputs, monkeypatch):
+    persona, pack, kwargs = inputs
+    existing = pack.parent / "existing"
+    existing.mkdir()
+    pack = existing / "new" / "nested" / pack.name
+
+    def fail_validation(*args):
+        assert pack.is_dir()
+        raise PersonaError("fixture validation failed")
+
+    monkeypatch.setattr(tool, "_validate_persona", fail_validation)
+    with pytest.raises(PersonaError, match="fixture validation failed"):
+        tool.research(persona, pack, **kwargs)
+
+    assert existing.is_dir()
+    assert not (existing / "new").exists()
 
 
 def test_spend_cap_blocks_provider_and_model_before_attempt(inputs):

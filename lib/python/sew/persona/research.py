@@ -1,6 +1,7 @@
 """Run a published persona recipe against standalone professional criteria."""
 
 from collections import defaultdict
+from contextlib import suppress
 from dataclasses import dataclass, replace
 from datetime import date
 from decimal import Decimal
@@ -23,7 +24,6 @@ from .billing import (
     JsonModel,
     Meter,
     MODEL_RATES,
-    ObservationEnded,
     search_bounds,
     today,
 )
@@ -186,8 +186,9 @@ class _Research:
             )
 
     def cell(self, cell):
+        plan = replace(self.plan, day=today())
         try:
-            query = _task_request(self.plan, cell, self.credentials)
+            query = _task_request(plan, cell, self.credentials)
         except PersonaError:
             self.outcomes[cell.task].append({"status": "blocked"})
             return []
@@ -230,7 +231,8 @@ class _Research:
                 return "unavailable", [], []
             if prof and not search_bounds(prof):
                 return "blocked", [], []
-            meter = Meter(self.ledger, step, self.cap, self.plan.day)
+            # Research can span UTC dates while retaining one spend cap.
+            meter = Meter(self.ledger, step, self.cap, day=None)
             if prof and prof.needs_writer:
                 if not writer_attempted:
                     writer_attempted = True
@@ -240,7 +242,7 @@ class _Research:
                             [prof],
                             writer=lambda payload: self.model.ask(payload, meter),
                         )
-                    except (CallBlocked, ObservationEnded) as exc:
+                    except CallBlocked as exc:
                         # Query generation retries invalid replies, including ValueError.
                         raise _WriterStopped from exc
                     if candidate and all(
@@ -254,7 +256,7 @@ class _Research:
                 if written is None:
                     return "blocked", [], []
             return _execute_step(
-                self.plan,
+                replace(self.plan, day=plan.day),
                 cell,
                 step,
                 meter,
@@ -277,9 +279,7 @@ class _Research:
             except _WriterStopped as exc:
                 raise exc.__cause__ from None
 
-        records, _, outcomes = collect_steps(
-            self.plan, cell, steps, attempt, self.credentials
-        )
+        records, _, outcomes = collect_steps(plan, cell, steps, attempt, self.credentials)
         self.outcomes[cell.task].extend(outcomes)
         return records
 
@@ -305,6 +305,24 @@ class _Research:
 
 class _WriterStopped(Exception):
     pass
+
+
+def _mkdir_pack(directory, created):
+    missing = []
+    for parent in directory.parents:
+        if parent.is_dir():
+            break
+        missing.append(parent)
+    for parent in reversed(missing):
+        try:
+            parent.mkdir()
+        except FileExistsError:
+            if not parent.is_dir():
+                raise
+        else:
+            created.append(parent)
+    directory.mkdir()
+    created.append(directory)
 
 
 def research(
@@ -335,12 +353,13 @@ def research(
     cap = Decimal(_units(max_usd)) / 10**9
     optouts = _optouts(persona_path, optout_path)
     plan = _Execution(optouts, profiles, tools or {}, extractor_model, today())
-    try:
-        directory.mkdir(parents=True, exist_ok=False)
-    except OSError:
-        raise PersonaError("research requires a new pack directory") from None
+    created = []
     published = False
     try:
+        try:
+            _mkdir_pack(directory, created)
+        except OSError:
+            raise PersonaError("research requires a new pack directory") from None
         credentials = credentials_for(
             resolver if resolver is not None else CredentialResolver(), profiles
         )
@@ -361,7 +380,7 @@ def research(
                 for org in persona.target_orgs
             }
             bundle = Path(work) / "pack"
-            write_pack(bundle, persona.id, runner, voices, places, signals)
+            write_pack(bundle, persona.id, runner, voices, places, signals, today())
             bundle.rename(directory)
             published = True
         return {
@@ -373,7 +392,9 @@ def research(
         raise PersonaError("could not write the persona research pack") from None
     finally:
         if not published:
-            directory.rmdir()
+            for path in reversed(created):
+                with suppress(OSError):
+                    path.rmdir()
 
 
 def _validate_persona(persona, recipe, credentials, optouts):

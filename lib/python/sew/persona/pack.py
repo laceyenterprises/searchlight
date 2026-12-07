@@ -220,7 +220,7 @@ def _html(path, persona, run_line, cards):
     )
 
 
-def write_pack(directory, persona, runner, voices, places, signals):
+def write_pack(directory, persona, runner, voices, places, signals, finished_on):
     directory.mkdir()
     day, recipe = runner.plan.day, runner.recipe
     optouts = runner.plan.optouts
@@ -272,7 +272,7 @@ def write_pack(directory, persona, runner, voices, places, signals):
             voice_rows.append((voice_id, label, tier, platform, handle, url))
             metrics.extend(
                 _metric_data(
-                    voice_id, platform, visible(voice.counts + voice.metrics), day
+                    voice_id, platform, visible(voice.counts + voice.metrics), finished_on
                 )
             )
             content.append((label, _content(visible(voice.content))))
@@ -302,7 +302,8 @@ def write_pack(directory, persona, runner, voices, places, signals):
     for title, (file, groups) in sections.items():
         _markdown(directory / file, title, groups)
     persona = persona if safe(persona) else "Persona"
-    run_line = f"Observed {day} UTC · {recipe.name} ({recipe.from_study or 'seed recipe'}) · ${runner.ledger.total():f} committed of ${runner.cap:f}"
+    observed = str(day) if day == finished_on else f"{day} to {finished_on}"
+    run_line = f"Observed {observed} UTC · {recipe.name} ({recipe.from_study or 'seed recipe'}) · ${runner.ledger.total():f} committed of ${runner.cap:f}"
     _html(
         directory / "pack.html",
         persona,
