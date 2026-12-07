@@ -6,7 +6,6 @@ import tempfile
 from pathlib import Path
 import shutil
 import subprocess
-import re
 from packaging.version import Version, InvalidVersion
 from collections.abc import Mapping
 from . import harnesses as harness_registry
@@ -52,16 +51,10 @@ def doctor(env: Mapping[str, str] | None = None) -> str:
                               else f"unsupported version; requires >= {spec.minimum_version}")
             except (OSError, subprocess.TimeoutExpired, InvalidVersion):
                 status = f"version unverified; requires >= {spec.minimum_version}"
-        if binary and spec.min_version:
-            try:
-                result = subprocess.run([binary, "--version"],
-                                        capture_output=True, text=True, timeout=5, env=dict(env))
-                match = re.search(r"v?(\d+)\.(\d+)\.(\d+)", result.stdout)
-                version = tuple(map(int, match.groups())) if match else ()
-                minimum = ".".join(map(str, spec.min_version))
-                status = f"version {'.'.join(map(str, version))}; minimum {minimum}" if version >= spec.min_version else f"unsupported version; requires >= {minimum}"
-            except (OSError, subprocess.TimeoutExpired):
-                status = "version check failed"
+        if spec.id == "hermes" and binary:
+            from .harnesses.hermes import QUALIFIED_VERSION, version_refusal
+
+            status = version_refusal(os.path.abspath(binary), env) or f"ok (Hermes Agent {QUALIFIED_VERSION})"
         if spec.id == "pi" and binary:
             from .pi_live import version_status
             try:

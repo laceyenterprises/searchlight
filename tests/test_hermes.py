@@ -54,9 +54,12 @@ def test_fake_binary_session_capture(tmp_path, monkeypatch):
     surface = prepare_arm_spawn(config('exa'), tmp_path, {'SEW_OSS_ENABLED': '1'})
     binary = tmp_path / 'hermes'
     binary.write_text('''#!/usr/bin/env python3
-import os, sqlite3, json
+import os, sqlite3, json, sys
 from pathlib import Path
-assert '-z' in __import__('sys').argv
+if sys.argv[1:] == ['--version']:
+    print('Hermes Agent v0.16.0 (2026.6.5)')
+    sys.exit()
+assert '-z' in sys.argv
 p = Path(os.environ['HERMES_HOME']) / 'state.db'
 with sqlite3.connect(p) as db:
  db.execute('CREATE TABLE sessions(id TEXT, input_tokens INTEGER, output_tokens INTEGER, cache_read_tokens INTEGER, reasoning_tokens INTEGER)')
@@ -152,13 +155,18 @@ print('final answer')
     assert not any(e['event'].get('text') == 'final answer' for e in outcome.events)
 
 
-def test_doctor_minimum_version(tmp_path):
+@pytest.mark.parametrize(('version', 'status'), [
+    ('0.16.0 (2026.6.5)', 'ok (Hermes Agent 0.16.0)'),
+    ('0.23.6', 'unsupported version; Hermes Agent 0.16.0 required'),
+    ('0.16.0+canary', 'unsupported version; Hermes Agent 0.16.0 required'),
+])
+def test_doctor_qualified_version(tmp_path, version, status):
     from sew.doctor import doctor
     binary = tmp_path / 'hermes'
-    binary.write_text('#!/bin/sh\necho "Hermes Agent v0.23.5"\n')
+    binary.write_text(f'#!/bin/sh\necho "Hermes Agent v{version}"\n')
     binary.chmod(0o755)
     text = doctor({'PATH': str(tmp_path), 'SEW_HOST': 'standalone', 'SEW_STATE_ROOT': str(tmp_path / 'state')})
-    assert 'hermes: unsupported version; requires >= 0.23.6' in text
+    assert f'hermes: {status}' in text
 
 
 @pytest.mark.parametrize('model, status', [(None, 'unsupported'), ('litellm/glm-5.2', 'not_applicable')])

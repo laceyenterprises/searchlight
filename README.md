@@ -407,8 +407,8 @@ flowchart LR
   Built-in search: WebSearch + WebFetch, not applicable on an OSS model. GAP: yes.
 - **Codex** (`codex`, `SEW_CODEX_BIN`): its own models or a `litellm/<route>`. Built-in search: `--search`, not
   applicable on an OSS model. GAP: yes.
-- **Hermes Agent** (`hermes` 0.23.6 or newer, pending re-qualification; `SEW_HERMES_BIN`): a `litellm/<route>` only. Built-in search: not
-  applicable. GAP: not yet.
+- **Hermes Agent** (`hermes` 0.16.0, `SEW_HERMES_BIN`): a `litellm/<route>` only. Built-in search: not
+  applicable. GAP code cells use the portable sandbox.
 - **Opencode** (`opencode` 1.19.6 or newer, pending re-qualification; `SEW_OPENCODE_BIN`): a `litellm/<route>` only. Built-in search:
   `websearch` + `webfetch`. GAP: not yet.
 - **Pi** (`pi` 1.8.0 or newer, pending re-qualification, from npm `@earendil-works/pi-coding-agent` with Node.js; `SEW_PI_BIN`): a `litellm/<route>` only. Built-in search: not
@@ -509,7 +509,7 @@ space per panel, and expands the finding's height to fit every row.
 
 ### Hermes Agent search cells
 
-Hermes Agent search cells require Hermes >= 0.23.6 (pending re-qualification) and the opt-in OSS
+Hermes Agent cells require Hermes 0.16.0 and the opt-in OSS
 configuration described above. Set `SEW_HERMES_BIN` to override its binary.
 Select an explicit `litellm/<route>` model. Each cell creates a fresh
 `HERMES_HOME/config.yaml`, uses a custom OpenAI-compatible provider with the
@@ -519,9 +519,11 @@ arm is unavailable in this adapter. GAP code cells add the `terminal` and `file`
 toolsets under the bench's portable sandbox; see
 [OSS harness code cells](lib/python/sew/gap/WORKSPACE.md#ohm-08-oss-harness-code-cells).
 
-The adapter uses `hermes -z PROMPT -m ROUTE --provider custom:searchlight
---ignore-rules` (plus `-t SERVER` for provider arms), last verified with 0.16.0
-`hermes --help`; the 0.23.6 floor has not been re-qualified. One-shot stdout contains only final text; the driver polls
+The adapter checks the executable's version before launching a canary or task.
+Hermes 0.16.0 runs the one-shot turn in the cell process group. Hermes 0.23.6
+uses a separate gateway whose loopback port and process lifetime the cell does
+not control. The adapter uses `hermes -z PROMPT -m ROUTE --provider custom:searchlight
+--ignore-rules` (plus `-t SERVER` for provider arms). One-shot stdout contains only final text. The driver polls
 `HERMES_HOME/state.db` for machine-readable messages, tool calls and session
 usage. A separate thread reads stdout; the driver waits at most 50 ms for queued
 stdout before polling the ledger, so silent or partial-line output cannot block
