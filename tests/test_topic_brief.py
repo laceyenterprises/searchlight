@@ -2,8 +2,10 @@
 
 import copy
 import json
+import os
 import re
 from html.parser import HTMLParser
+from stat import S_IMODE
 
 import pytest
 
@@ -14,7 +16,7 @@ from sew.insight.grade import assert_blind
 from sew.insight.publish import publish
 from sew.insight.report import validate
 from sew.insight.run import read_json, write_json
-from sew.topic import brief as brief_module
+from sew.topic import artifacts as topic_artifacts
 from sew.topic.artifacts import sha256
 from sew.topic.brief import WRITE, brief_topic_run, strength
 from sew.topic.catalog import TopicError
@@ -453,14 +455,14 @@ def test_staging_failure_preserves_the_existing_brief(
     _brief(graded_run, writer, judge)
     directory = graded_run / "brief"
     old_outputs = {path.name: path.read_bytes() for path in directory.iterdir()}
-    write_artifact = brief_module.write_artifact
+    write_artifact = topic_artifacts.write_artifact
 
     def fail_staging(path, content):
         if path.name == failed_name:
             raise TopicError("simulated staging failure")
         write_artifact(path, content)
 
-    monkeypatch.setattr(brief_module, "write_artifact", fail_staging)
+    monkeypatch.setattr(topic_artifacts, "write_artifact", fail_staging)
     writer, judge = stub_models(replies=[{**REPLY, "gaps": ["A changed question?"]}])
     with pytest.raises(TopicError, match="simulated staging failure"):
         _brief(graded_run, writer, judge)
@@ -472,10 +474,16 @@ def test_retry_uses_checker_reason_and_writes_validated_brief(
 ):
     writer, judge = stub_models(replies=[{**REPLY, "answer": [CLAIM, ANSWER[1]]}])
     output = tmp_path / "custom-brief"
-    result = _brief(graded_run, writer, judge, out=output)
+    previous_umask = os.umask(0o022)
+    try:
+        result = _brief(graded_run, writer, judge, out=output)
+    finally:
+        os.umask(previous_umask)
+    assert S_IMODE(output.stat().st_mode) == 0o700
     q, empty = result["questions"]
     assert q["strength"] == "contested"  # Overrides the model's label.
     assert len(q["conflicts"]) == 1
+    assert len(q["conflicts"][0]["claim_fingerprints"]) == 2
     assert q["answer"] == ANSWER
     assert q["generated"] is True
     assert "citation marker" in writer.seen[1]["check_failure"]
@@ -497,6 +505,7 @@ def test_retry_uses_checker_reason_and_writes_validated_brief(
 
     persisted = read_json(output / "brief.json")
     assert persisted == result
+    assert read_json(graded_run / "manifest.json")["brief_dir"] == str(output.resolve())
     schema = read_json(module_root() / "config/topic/brief.schema.json")
     assert validate(persisted, schema) == []
     persisted["questions"][0]["strength"] = "model-guessed"

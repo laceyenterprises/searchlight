@@ -266,6 +266,26 @@ def test_topic_brief_consumes_the_grading_outputs(topic_grade_case, insight_help
     assert len(question["answer"]) == 2
 
 
+def test_refresh_uses_verified_grading_before_a_brief_exists(
+    topic_grade_case, tmp_path
+):
+    from datetime import date
+
+    from sew.topic.refresh import plan_topic_refresh
+
+    run_dir, _, _, _, grade = topic_grade_case
+    assert not grade()["errors"]
+    path = run_dir / "grading/sources.json"
+    inventory = read_json(path)
+    inventory["sources"][UNSUPPORTED]["capture_date"] = "2020-01-01"
+    write_json(path, inventory)
+    assert plan_topic_refresh(run_dir, today=date(2027, 11, 11)) is None
+    plan = plan_topic_refresh(
+        run_dir, today=date(2027, 11, 12), profile_dir=tmp_path / "profiles"
+    )
+    assert plan["questions"] == ["hours"]
+
+
 def test_stance_blinds_embedded_urls_and_vendor_names_and_caps_pairs(
     tmp_path, insight_helpers
 ):

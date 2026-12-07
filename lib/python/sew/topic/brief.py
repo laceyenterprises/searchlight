@@ -4,7 +4,6 @@ import os
 from collections.abc import Mapping
 from fcntl import LOCK_EX, flock
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from ..catalog import module_root
 from ..insight.catalog import load_set_file
@@ -12,7 +11,7 @@ from ..insight.grade import load_claims, supported_claims
 from ..insight.report import validate
 from ..insight.run import read_json, write_json
 from ..judge_transport import JudgeTransportError
-from .artifacts import json_bytes, sha256, write_artifact
+from .artifacts import artifact_destinations, json_bytes, sha256, write_artifacts
 from .brief_render import render_html, render_markdown
 from .catalog import TopicError
 from .citations import CitationError, check_answer, check_urls, dotted_terms
@@ -179,7 +178,24 @@ def _question_brief(question, clusters, conflicts, sources, *, writer, checker):
         "attempts": [],
         "citations": citations,
         "sources": urls,
-        "conflicts": conflicts,
+        "conflicts": [
+            {
+                **pair,
+                "claim_fingerprints": sorted(
+                    sha256(
+                        json_bytes(
+                            {
+                                "claims": sorted(
+                                    {" ".join(c["text"].split()) for c in clusters[key]}
+                                )
+                            }
+                        )
+                    )
+                    for key in (pair["a"], pair["b"])
+                ),
+            }
+            for pair in conflicts
+        ],
     }
     if not clusters:
         return result
@@ -248,34 +264,6 @@ def _summaries(questions, evidence, checker):
     return summaries
 
 
-def _destinations(path, private):
-    path = path.expanduser()
-    directory = private_path(path) if private else path.resolve()
-    if directory.exists() and not directory.is_dir():
-        raise TopicError(f"brief output path must be a directory: {directory}")
-    files = [directory / name for name in _OUTPUTS]
-    for target in files:
-        if private:
-            private_path(target)
-        if target.is_symlink() or target.is_dir():
-            raise TopicError(f"brief output must be a regular file at {target}")
-    return files
-
-
-def _write_outputs(destinations, contents, private):
-    directory = destinations[0].parent
-    if private:
-        private_path(directory)
-    directory.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=directory, prefix=".brief-") as staging:
-        staged = [Path(staging) / path.name for path in destinations]
-        for path, content in zip(staged, contents, strict=True):
-            write_artifact(path, content)
-        _destinations(directory, private)
-        for path, target in zip(staged, destinations, strict=True):
-            path.replace(target)
-
-
 def brief_topic_run(
     run_dir: Path,
     *,
@@ -293,7 +281,8 @@ def brief_topic_run(
     try:
         fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
         flock(fd, LOCK_EX)
-        manifest = read_json(run_dir / "manifest.json")
+        manifest_path = run_dir / "manifest.json"
+        manifest = read_json(manifest_path)
         topic = manifest.get("topic")
         if not topic:
             raise TopicError("brief requires a topic run")
@@ -302,8 +291,11 @@ def brief_topic_run(
             raise TopicError("topic manifest requires public or private visibility")
         private = "private" in (manifest.get("visibility"), visibility)
         _check_run_path(run_dir, run_dir.parent, "private" if private else "public")
-        destinations = _destinations(
-            Path(out) if out is not None else run_dir / "brief", private
+        destinations = artifact_destinations(
+            Path(out) if out is not None else run_dir / "brief",
+            _OUTPUTS,
+            private=private,
+            kind="brief",
         )
         if extractor_model != manifest["extractor_model"]:
             raise TopicError(
@@ -406,7 +398,10 @@ def brief_topic_run(
             render_html(brief).encode(),
             json_bytes(brief),
         )
-        _write_outputs(destinations, shown, private)
+        write_artifacts(destinations, shown, private=private)
+        if out is not None or "brief_dir" in manifest:
+            manifest["brief_dir"] = str(destinations[0].parent)
+            write_json(manifest_path, manifest, private=private)
         return brief
     except ModelCallLimit as exc:
         raise TopicError(str(exc)) from None
