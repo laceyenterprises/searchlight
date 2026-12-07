@@ -151,7 +151,9 @@ def _url_identity(url: str) -> tuple[str, set[str]]:
     handles = {part.removeprefix("@") for part in path if part}
     if host == "bsky.app" and len(path) >= 2 and path[0] == "profile":
         if path[1].endswith(_BLUESKY_SUFFIX):
-            handles.add(path[1].removeprefix("@").removesuffix(_BLUESKY_SUFFIX))
+            short = path[1].removeprefix("@").removesuffix(_BLUESKY_SUFFIX)
+            if short:
+                handles.add(short)
     return host, handles
 
 
@@ -204,7 +206,9 @@ def _stated_count(field: str, value: int, text: str) -> bool:
 
 
 def _wrapped_name_lines(lines: Sequence[str], names: frozenset[str]) -> set[int]:
-    wrapped_names = [name for name in names if " " in name]
+    wrapped_names = [
+        parts for name in names if len(parts := _identity_text(name).casefold().split()) > 1
+    ]
     if not wrapped_names or len(lines) < 2:
         return set()
     normalized = [_identity_text(line).casefold() for line in lines]
@@ -212,7 +216,7 @@ def _wrapped_name_lines(lines: Sequence[str], names: frozenset[str]) -> set[int]
     next_line_offsets = list(accumulate(len(line) + 1 for line in normalized))
     excluded = set()
     for name in wrapped_names:
-        pattern = _mention_pattern(r"\s+".join(map(re.escape, name.split())))
+        pattern = _mention_pattern(r"\s+".join(map(re.escape, name)))
         for match in re.finditer(pattern, text, re.I):
             first = bisect_right(next_line_offsets, match.start())
             last = bisect_right(next_line_offsets, match.end() - 1)
@@ -223,15 +227,18 @@ def _wrapped_name_lines(lines: Sequence[str], names: frozenset[str]) -> set[int]
 def _safe_text(text: str, optouts: OptOuts, secret: str) -> str:
     lines = text.splitlines()
     excluded = _wrapped_name_lines(lines, optouts.names)
-    safe = "\n".join(
+    lines = [
         line
         for index, line in enumerate(lines)
         if index not in excluded
         and not _CONTACT.search(line)
         and not (secret and secret in line)
         and not opted_out(line, optouts)
-    ).strip()
+    ]
     # Filtering can bring formerly separated parts of a name together.
+    while excluded := _wrapped_name_lines(lines, optouts.names):
+        lines = [line for index, line in enumerate(lines) if index not in excluded]
+    safe = "\n".join(lines).strip()
     return "" if opted_out(safe, OptOuts(names=optouts.names)) else safe
 
 

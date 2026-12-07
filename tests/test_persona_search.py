@@ -583,6 +583,7 @@ def test_filters_contact_and_optout_entries_before_extraction():
     [
         ("Excluded Creator", "excluded creator"),
         ("Excluded\nCreator", "excluded creator"),
+        ("Excluded\nCreator", "Ｅｘｃｌｕｄｅｄ\tCreator"),
         ("Excluded\nResearch\nCreator", "excluded research creator"),
     ],
 )
@@ -610,8 +611,8 @@ def test_opted_out_name_is_removed_from_answer_and_both_model_passages(
 
 def test_filtering_contact_line_cannot_reassemble_opted_out_name():
     optouts = OptOuts(names=frozenset({"excluded creator"}))
-    text = "Excluded\nContact email@public.example\nCreator"
-    assert not evidence._safe_text(text, optouts, "")
+    text = "Public text\nExcluded\nContact email@public.example\nCreator"
+    assert evidence._safe_text(text, optouts, "") == "Public text"
 
 
 def test_opted_out_creator_is_not_queried():
