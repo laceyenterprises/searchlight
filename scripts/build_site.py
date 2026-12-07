@@ -37,7 +37,7 @@ from searchlight_site.data import (  # noqa: E402,F401
     RECALL_MIN, REPO_URL, REPORT_TITLES, REPORTS, RERUN_NOTE, ROOT, UNSUPPORTED_MAX, WSB_PRIMARY, _catalog_prompt,
     _ceiling, _gap_pct, _gap_range, _point_pct, arm_configs, arm_id, behavior, board_caption, data_rows, discover, esc,
     harness_models, harness_name, head_to_head, heading_anchor, headline, inline, insight_studies, leader,
-    leaderboards, load_reports, markdown, more_boards, parse_count, parse_pct_ci, parse_tally, render_report,
+    leaderboards, load_reports, markdown, more_boards, parse_count, parse_pct_ci, parse_tally, persona_studies, render_report,
     report_title, resolve_link, results_language, slug, table_html, tables, wilson)
 from searchlight_site.design import CSS, FAVICON_ID, JS, LOGO, LOGO_ID, SPRITE, TOKENS, glyphs, vocabulary  # noqa: E402,F401
 from searchlight_site.layout import (  # noqa: E402,F401
@@ -608,6 +608,10 @@ def page(reports: dict, boards: list[dict], configs: list[dict], target: str) ->
     return head, body
 
 
+def published_studies(root: Path) -> list[dict]:
+    return sorted(insight_studies(root) + persona_studies(root), key=lambda s: s['name'], reverse=True)
+
+
 def build(root: Path = ROOT) -> dict[str, str]:
     reports = load_reports(root)
     boards = leaderboards(reports)
@@ -624,7 +628,7 @@ def build(root: Path = ROOT) -> dict[str, str]:
         'boards': [{key: value for key, value in board.items() if key != 'model'} for board in boards + extra],
         'search_api_head_to_head': h2h,
     }
-    studies = insight_studies(root)
+    studies = published_studies(root)
     pages = site_map(reports, studies)
     everything = boards + extra
     return {
@@ -646,7 +650,7 @@ def readme_art(root: Path = ROOT) -> dict[str, str]:
     """The README images, {path under docs/readme/: SVG}, from the same reports as the site."""
     reports = load_reports(root)
     boards = leaderboards(reports)
-    return readme.art(boards, behavior(reports), reports, insight_studies(root))
+    return readme.art(boards, behavior(reports), reports, published_studies(root))
 
 
 def main(argv=None) -> int:

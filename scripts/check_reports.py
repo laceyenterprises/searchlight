@@ -9,17 +9,20 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 INSIGHT_SCHEMA = 'sew-insight-summary'
+PERSONA_SCHEMA = 'sew-persona-summary'
+STUDY_KINDS = {INSIGHT_SCHEMA: 'insight', PERSONA_SCHEMA: 'persona'}
 
 
 def _schema(directory):
-    """The summary schema a report directory declares: 'insight', or 'transcription' for everything else.
+    """The summary schema a report directory declares.
 
     A summary that cannot be read is a transcription, so the gates below still check and report it."""
     try:
         data = json.loads((directory / 'summary.json').read_text(encoding='utf-8'))
     except (OSError, ValueError):
         return 'transcription'
-    return 'insight' if isinstance(data, dict) and data.get('schema') == INSIGHT_SCHEMA else 'transcription'
+    schema = data.get('schema') if isinstance(data, dict) else None
+    return STUDY_KINDS.get(schema, 'transcription') if isinstance(schema, str) else 'transcription'
 
 
 def discover(root=ROOT, kind='transcription'):
@@ -132,6 +135,35 @@ def check_insight(root, name):
     return errors
 
 
+def check_persona(root, name):
+    """Check the complete persona bundle against its public summary."""
+    if str(ROOT / 'lib' / 'python') not in sys.path:
+        sys.path.insert(0, str(ROOT / 'lib' / 'python'))
+    from sew.persona.policy import PersonaError
+    from sew.persona.recipe import load_recipe
+    from sew.persona.report import bundle_files, validate_summary
+
+    directory = Path(root) / 'reports' / name
+    try:
+        summary = json.loads((directory / 'summary.json').read_text(encoding='utf-8'))
+        executors = validate_summary(summary)
+        if summary['study'] != name:
+            return [f'{name}: summary study does not match its directory']
+        expected = bundle_files(summary)
+        errors = []
+        for file, contents in expected.items():
+            path = directory / file
+            if not path.is_file():
+                errors.append(f'{name}: missing {file}')
+            elif path.read_bytes() != contents.encode('utf-8'):
+                errors.append(f'{name}: {file} differs from summary.json rendering')
+        if not errors:
+            load_recipe(directory / 'recipe.yaml', executors)
+        return errors
+    except (OSError, ValueError, KeyError, TypeError, PersonaError):
+        return [f'{name}: invalid persona publication data']
+
+
 def check(root=ROOT, reports=None, studies=None):
     root = Path(root)
     reports = discover(root) if reports is None else reports
@@ -139,6 +171,9 @@ def check(root=ROOT, reports=None, studies=None):
     errors = []
     for name in studies:
         errors.extend(check_insight(root, name))
+    persona = discover(root, 'persona')
+    for name in persona:
+        errors.extend(check_persona(root, name))
     # Optional private input, supplied outside Git; never print its values.
     private_names = frozenset(
         name.strip().casefold()
@@ -176,7 +211,10 @@ def check(root=ROOT, reports=None, studies=None):
         if data['bench'] == 'GAP':
             errors.extend(check_calibration(name, data, calibration))
     for path in (root / 'reports').rglob('*'):
-        if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
+        persona_html = path.suffix.lower() == '.html' and any(
+            parent.name in persona and parent.parent == root / 'reports' for parent in path.parents
+        )
+        if not path.is_file() or (path.suffix.lower() not in TEXT_SUFFIXES and not persona_html):
             continue
         try:
             content = path.read_text(encoding='utf-8')
@@ -220,5 +258,5 @@ if __name__ == '__main__':
     failures = check()
     if failures:
         raise SystemExit('\n'.join(failures))
-    print(f'Reports passed ({len(discover())} reports, {len(discover(kind="insight"))} studies): scrub, summary '
+    print(f'Reports passed ({len(discover())} reports, {len(discover(kind="insight")) + len(discover(kind="persona"))} studies): scrub, summary '
           'rendering, dashboards, calibration, catalog hashes and links')

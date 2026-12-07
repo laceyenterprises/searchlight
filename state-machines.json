@@ -1376,6 +1376,10 @@
       "status: 'off_day'",
       "status: 'ungraded'"
     ],
+    "persona/report.py": [
+      "CELL_STATUSES = {'graded', 'partial', 'ungraded'}",
+      "row['status'] in {'graded', 'partial'}"
+    ],
     "topic/run.py": [
       "record['status'] == 'blocked_term'"
     ]
