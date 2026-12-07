@@ -14,11 +14,11 @@ Source for every row: `https://registry.npmjs.org/<package>` (`time` and `versio
 `https://registry.npmjs.org/<package>/-/<name>-<version>.tgz`, read 2026-12-06. Each from and to version exists.
 Tool names were read from the unpacked tarballs' `registerTool` and `addTool` calls, not by running any server.
 
-**Allow-lists.** Every allow-listed tool exists under the same name at the new pin, so no bump was stopped:
-all 8 Brave tools, `web_search_exa` and `web_fetch_exa`, all 29 Firecrawl tools, all 4 Perplexity tools, and
-Parallel's `web_search` and `web_fetch` (hosted; not checkable from a package, and unchanged). Exa 3.5.1 keeps the
-tariff's assumptions: `auto` search type, 10 results, highlights only. Its new opt-in `DYNAMIC_HIGHLIGHTS` setting is
-off unless set.
+**Allow-lists.** The manifests retain their pricing entries across the pin changes. Default stdio discovery for
+Firecrawl 3.26.0 advertises all 29 listed tools. Firecrawl 3.42.0 no longer advertises `firecrawl_extract`,
+`firecrawl_find_tools`, or `firecrawl_research_search_github`, so its relay exposes 26 listed tools. Exa 3.5.1 keeps
+the tariff's assumptions of `auto` search type, 10 results, and highlights only. Its opt-in `DYNAMIC_HIGHLIGHTS`
+setting is off by default.
 
 **Changed tool descriptions and surfaces.**
 - Brave: `brave_summarizer` is now marked "DEPRECATED ... Prefer brave_answers" but remains available. 2.2.0 adds
@@ -61,3 +61,12 @@ or constructing a live executor. Execution preflight checks relay availability b
 GAP projections can run without loading the provider MCP config.
 The stdio regression tests verify that excluded calls never reach any of the three servers and that ordinary
 search and Firecrawl scrape still work.
+
+Refresh the [default stdio discovery snapshot](../fixtures/pricing/mcp-tool-lists.json) with Python, Node and npm
+from the repository root. The capture initializes the refreshed and baseline Brave, Firecrawl and Perplexity pins
+with placeholder API keys and reads every `tools/list` page.
+
+```sh
+python3 bin/capture-mcp-tool-lists > fixtures/pricing/mcp-tool-lists.tmp &&
+  mv fixtures/pricing/mcp-tool-lists.tmp fixtures/pricing/mcp-tool-lists.json
+```

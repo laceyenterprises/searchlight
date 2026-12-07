@@ -31,6 +31,7 @@ REFRESH_DATE = "2026-12-06"
 PROFILES = MODULE_ROOT / "config/insight/profiles"
 PRICING_FIXTURE_DIR = MODULE_ROOT / "fixtures/pricing"
 FIXTURES = json.loads((PRICING_FIXTURE_DIR / "vendor-calls.json").read_text())
+MCP_TOOL_LISTS = json.loads((PRICING_FIXTURE_DIR / "mcp-tool-lists.json").read_text())
 FIRECRAWL_DATA_TOOLS = {
     "alexandria_library_search",
     "alexandria_library_read",
@@ -215,9 +216,10 @@ def test_firecrawl_data_tools_stay_out_of_the_allow_list():
 
 
 @pytest.mark.parametrize(
-    "provider,excluded,unlisted",
+    "arm_id,excluded,unlisted",
     [
         ("brave", {"brave_answers"}, set()),
+        ("brave@baseline", set(), set()),
         (
             "firecrawl",
             FIRECRAWL_DATA_TOOLS | {
@@ -225,21 +227,21 @@ def test_firecrawl_data_tools_stay_out_of_the_allow_list():
                 "firecrawl_research_lookup_protein",
                 "firecrawl_save_skill",
             },
-            # 3.42.0 hides the two deprecated tools and uses dedicated Alexandria
-            # discovery. The benchmark keeps the same allow-list as the baseline.
+            # 3.26.0 advertises all three. The two pins share a pricing allow-list.
             {"firecrawl_extract", "firecrawl_find_tools", "firecrawl_research_search_github"},
         ),
+        ("firecrawl@baseline", set(), set()),
         ("perplexity", {"perplexity_context"}, set()),
+        ("perplexity@baseline", set(), set()),
     ],
 )
-def test_allow_lists_match_pinned_stdio_discovery(provider, excluded, unlisted):
-    # After MCP initialize, capture every tools/list page from each raw pinned
-    # server with default stdio settings and a placeholder API key. Keep names
-    # only so CI can check discovery without npm, network access or credentials.
-    snapshots = json.loads((PRICING_FIXTURE_DIR / "mcp-tool-lists.json").read_text())
-    snapshot = snapshots[provider]
-    arm = _manifest()["providers"][provider]
+def test_allow_lists_match_pinned_stdio_discovery(arm_id, excluded, unlisted):
+    # Regenerate with bin/capture-mcp-tool-lists as described in changes/SLUP-04.md.
+    manifest = _manifest()
+    snapshot = MCP_TOOL_LISTS[arm_id]
+    arm = (manifest["providers"] | manifest["baseline_providers"])[arm_id]
     assert (snapshot["command"], snapshot["args"]) == (arm["command"], arm["args"])
+    assert not arm.get("env"), "the capture uses default server settings"
     advertised = set(snapshot["tools"])
     enabled = set(arm["enabled_tools"])
     assert enabled - advertised == unlisted
@@ -265,22 +267,23 @@ def test_refreshed_stdio_filters_discovery_and_calls(
     pin = arm["args"][1]
     package, version = pin.rsplit("@", 1)
     allowed = arm["enabled_tools"]
+    advertised = MCP_TOOL_LISTS[provider]["tools"]
     vendor = tmp_path / "vendor.py"
     vendor.write_text(
         """import json
 import sys
 
-allowed, excluded = json.loads(sys.argv[-1])
+advertised = json.loads(sys.argv[-1])
 for line in sys.stdin:
     request = json.loads(line)
     if request["method"] == "tools/list":
         result = {
-            "tools": [{"name": name} for name in [*allowed, excluded]],
+            "tools": [{"name": name} for name in advertised],
             "nextCursor": "page-2",
         }
     else:
         params = request["params"]
-        assert params["name"] in allowed
+        assert params["name"] in advertised
         assert "alexandria" not in params.get("arguments", {})
         result = {"content": [{"type": "text", "text": params["name"]}]}
     print(json.dumps({"jsonrpc": "2.0", "id": request["id"], "result": result}), flush=True)
@@ -294,7 +297,7 @@ for line in sys.stdin:
             "command": sys.executable,
             "args": [
                 str(vendor), "-y", package_spec.format(pin=pin, package=package, version=version),
-                json.dumps([allowed, excluded]),
+                json.dumps(advertised),
             ],
         },
         provider_id=provider,
@@ -322,7 +325,7 @@ for line in sys.stdin:
     assert result.returncode == 0, result.stderr
     responses = {reply["id"]: reply for reply in map(json.loads, result.stdout.splitlines())}
     assert responses[1]["result"] == {
-        "tools": [{"name": name} for name in allowed],
+        "tools": [{"name": name} for name in advertised if name in allowed],
         "nextCursor": "page-2",
     }
     for call_id in blocked:

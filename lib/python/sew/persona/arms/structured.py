@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import math
 import re
 import time
@@ -46,6 +47,7 @@ FIRECRAWL_STRUCTURED = "firecrawl.structured"
 PARALLEL_TASK = "parallel.task"
 STRUCTURED_ARMS = frozenset({EXA_PEOPLE, FIRECRAWL_STRUCTURED, PARALLEL_TASK})
 
+_LOGGER = logging.getLogger(__name__)
 _EXA_MAX_USD = 0.027  # Auto, ten page summaries, with room for an extra content view.
 _PARALLEL_USD = (
     0.025  # Core Task, fixed published tariff. Status and result GETs are free.
@@ -101,8 +103,8 @@ class AlexandriaTool:
 
     `fields` maps persona field names to dotted paths in a provider row. A blank
     `rows_path` means the tool payload itself contains the row or row array.
-    Post tools must map `is_quote`. Map `repost_of` alone only when the provider
-    omits that marker on originals.
+    Post tools must map `is_quote` and configure a provider row limit.
+    Map `repost_of` alone only when the provider omits that marker on originals.
     `max_credits` bounds the selected inputs, including any per-record charges.
     """
 
@@ -238,12 +240,14 @@ def _brief(cell: ArmCell) -> str:
             f"{board.provider} / {board.id}" for board in cell.organization.job_boards
         )
         subject = f"Find matching openings at {cell.organization.name} on these job boards: {boards}. {subject}"
+    elif not subject:
+        subject = f"Subject: {cell.subject}."
     return (
         f"Task: {cell.task}. Observation date: {cell.observed_on.isoformat()}. {_PUBLIC_ONLY} "
         "Cite each profile, original post, community or open job at its own URL. "
         "Report the exact profile and author handles. For a feed, return up to 50 recent posts with their "
         "dates, public engagement counts and media format. Mark reposts, quotes and replies explicitly. "
-        "Set is_repost to false only for an original post. "
+        "Set is_repost and is_quote to false only when the post is neither a repost nor a quote. "
         f"{subject}"
     )
 
@@ -439,9 +443,17 @@ class StructuredArms:
                 if cost.basis == "estimate":
                     cost = replace(cost, basis="tariff")
                 cost = self._cost(reply, cost)
-            return reply, cost
         finally:
             self.ledger.settle(arm, bound, cost.usd, credits=cost.credits)
+            if cost.usd > bound + 1e-9:
+                cost = replace(cost, basis="measured_overrun")
+                _LOGGER.warning(
+                    "%s provider charged $%s against a $%s reservation",
+                    arm,
+                    cost.usd,
+                    bound,
+                )
+        return reply, cost
 
     @staticmethod
     def _cost(
@@ -529,21 +541,45 @@ class StructuredArms:
                     summary = json.loads(summary)
                 except (ValueError, RecursionError):
                     continue
+            if "posts" in groups:
+                posts.extend(rows(obj(summary).get("posts")))
             if "profiles" in groups:
                 result_url = item.get("url")
                 result_profile = profile(result_url)
+                # Metrics may surface a post whose URL identifies its author.
+                if result_profile is None and cell.task == "metrics":
+                    linked = post_link(result_url)
+                    if linked is not None:
+                        platform, author, _ = linked
+                        if author is not None:
+                            result_profile = profile(account_url(platform, author))
                 for row in rows(obj(summary).get("profiles")):
-                    if row.get("source_url") is not None and (
-                        result_profile is None
-                        or profile(row["source_url"]) != result_profile
-                    ):
+                    source_url = row.get("source_url")
+                    source_profile = profile(source_url)
+                    if result_profile is None:
+                        # An authorless result cannot corroborate the metric,
+                        # even when the extracted citation names the target.
+                        if (
+                            cell.account
+                            and source_profile
+                            and source_profile[:2]
+                            != (
+                                cell.account.platform,
+                                cell.account.handle,
+                            )
+                        ):
+                            result.traps.append(
+                                TrapHit("identity_mismatch", "followers")
+                            )
+                        continue
+                    if source_url is not None and source_profile != result_profile:
                         result.traps.append(TrapHit("identity_mismatch", "followers"))
                         continue
                     result.extend(
-                        evidence.profiles([{**row, "source_url": result_url}])
+                        evidence.profiles(
+                            [{**row, "source_url": source_url or result_url}]
+                        )
                     )
-            if "posts" in groups:
-                posts.extend(rows(obj(summary).get("posts")))
         result.extend(evidence.posts(posts))
         return self._without_secret(result, key)
 
@@ -559,6 +595,8 @@ class StructuredArms:
         post_tool = self.firecrawl_tools[platform, "posts"]
         if not post_tool.fields.get("is_quote"):
             raise ArmError("Alexandria posts contract must map is_quote")
+        if not post_tool.limit_option or not post_tool.limit_option.strip():
+            raise ArmError("Alexandria posts contract requires a row limit")
         selected = [
             (kind, tool, tool.call(platform, account_handle))
             for kind, tool in zip(kinds, tools)
@@ -596,7 +634,7 @@ class StructuredArms:
             result.extend(
                 evidence.profiles(candidates)
                 if kind == "profiles"
-                else evidence.posts(candidates)
+                else evidence.posts(candidates, require_quote_flag=False)
             )
         return self._without_secret(result, key)
 

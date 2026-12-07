@@ -664,6 +664,21 @@ def _persona_set_validate(args):
     return 0
 
 
+def _topic_init(args):
+    from .topic.template import init_topic
+
+    print(f"Wrote {init_topic(args.topic)}")
+    return 0
+
+
+def _topic_validate(args):
+    from .topic.catalog import load_topic
+
+    load_topic(args.topic)
+    print("Topic file is valid")
+    return 0
+
+
 def _insight_run(args):
     from .insight.run import dry_run_view, plan_run, run
 
@@ -1470,6 +1485,14 @@ def build_parser() -> argparse.ArgumentParser:
     insight_report.add_argument("--run", required=True, help="run id or run directory")
     insight_report.add_argument("--state-root")
     insight_report.set_defaults(func=_insight_report)
+    topic = sub.add_parser("topic", help="prepare a research topic")
+    topic_sub = topic.add_subparsers(dest="topic_command", required=True)
+    topic_init = topic_sub.add_parser("init", help="write a commented topic template")
+    topic_init.add_argument("--topic", required=True, help="new topic file path")
+    topic_init.set_defaults(func=_topic_init)
+    topic_validate = topic_sub.add_parser("validate", help="check a topic file")
+    topic_validate.add_argument("--topic", required=True, help="topic file path")
+    topic_validate.set_defaults(func=_topic_validate)
     persona = sub.add_parser("persona", help="PRB: persona research bench")
     persona_sub = persona.add_subparsers(dest="persona_command", required=True)
     persona_set = persona_sub.add_parser("set", help="work with frozen study sets")
