@@ -1344,6 +1344,7 @@
     ],
     "persona/run.py": [
       "records, traps, outcomes = ({}, [], [])",
+      "records, traps, outcomes = collect_steps(plan, cell, steps, execute, credentials, benchmark_arm=arm)",
       "status != 'blocked'",
       "status = 'blocked'",
       "status = 'failed'",
@@ -1382,6 +1383,15 @@
     ],
     "topic/run.py": [
       "record['status'] == 'blocked_term'"
+    ],
+    "persona/pack.py": [
+      "status_line = ', '.join((f\"{n} {status.replace('_', ' ')}\" for status, n in sorted(statuses.items())))",
+      "statuses = Counter((outcome['status'] for outcomes in runner.outcomes.values() for outcome in outcomes))"
+    ],
+    "persona/research.py": [
+      "records, _, outcomes = collect_steps(self.plan, cell, steps, attempt, self.credentials)",
+      "self.outcomes = defaultdict(list)",
+      "status: 'blocked'"
     ]
   },
   "inventoryNotes": [
