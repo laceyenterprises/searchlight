@@ -39,6 +39,10 @@ def require_pricing_parity(enabled_tools, tariffs=None, measured_sources=None):
         raise ValueError("pricing parity missing: " + ", ".join(sorted(missing)))
 
 
+def load_provider_arm_manifest():
+    return yaml.safe_load((module_root() / "config/provider-arm-tools.yaml").read_text())
+
+
 def configured_pricing_tools(provider, config):
     """Resolve arm tool selection, falling back to the captured default surface.
 
@@ -47,7 +51,7 @@ def configured_pricing_tools(provider, config):
     """
     from urllib.parse import parse_qs, urlsplit
 
-    manifest = yaml.safe_load((module_root() / "config/provider-arm-tools.yaml").read_text())
+    manifest = load_provider_arm_manifest()
     tools = config.get("enabled_tools")
     if tools is None and provider == "exa":
         env = config.get("env") or {}

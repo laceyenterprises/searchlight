@@ -35,11 +35,11 @@
   "top_k": null,
   "pace_seconds": 1.0,
   "est_cost_usd_per_question": 0.6,
-  "cost_model": "Tokens of the effort's model (high = openai/gpt-6.1-terra) + tool calls: web_search fast $0.001 (presets default to Fast Search), fetch_url $0.0005. Up to 40 steps. Response usage.total_cost is authoritative.",
+  "cost_model": "Tokens of the effort's model (high = openai/gpt-6.1-terra; xhigh = openai/gpt-6.2-sol at $2.00 in / $10.00 out per 1M tokens up to 272k context, read 2026-12-06) + tool calls: web_search fast $0.001, standard $0.0025, fetch_url $0.0005. Up to 40 steps. Response usage.total_cost is authoritative.",
   "unverified_fields": {
     "est_cost_usd_per_question": {
       "unverified": true,
-      "note": "No per-effort price published; gpt-6.1-terra token price not read. Estimate."
+      "note": "No per-effort price published; the Models page (2026-12-06) does not list openai/gpt-6.1-terra, so its token price is still not read. Estimate."
     },
     "freshness_overlay": {
       "unverified": true,
@@ -48,6 +48,10 @@
     "background": {
       "unverified": true,
       "note": "Background mode is documented for long runs (ultra) and Sonar async migration; not explicitly for 'high'."
+    },
+    "search_type": {
+      "unverified": true,
+      "note": "'high = Fast Search' is kept from the 2026-11-11 read. The Web Search page (2026-12-06) lists fast, low, medium and xhigh as defaulting to search_type fast and does not list high. The changelog's high@2026-12-01.0 entry says the model is unchanged, and that earlier search_type values do not apply when a request does not list web_search. This profile does not pin an effort version."
     }
   },
   "docs": [
@@ -80,10 +84,31 @@
       "url": "https://docs.perplexity.ai/docs/resources/changelog.md",
       "read_on": "2026-11-11",
       "supports": "Sep-Nov effort changes, preset->effort rename, ultra"
+    },
+    {
+      "url": "https://docs.perplexity.ai/changelog",
+      "read_on": "2026-12-06",
+      "supports": "high unchanged (gpt-6.1-terra); xhigh@2026-11-18.0 = openai/gpt-6.2-sol; preset deprecated alias of effort"
+    },
+    {
+      "url": "https://docs.perplexity.ai/docs/agent-api/models.md",
+      "read_on": "2026-12-06",
+      "supports": "openai/gpt-6.2-sol token prices; gpt-6.1-terra not listed"
+    },
+    {
+      "url": "https://docs.perplexity.ai/docs/getting-started/pricing.md",
+      "read_on": "2026-12-06",
+      "supports": "web_search $0.0025 standard / $0.001 fast; fetch_url $0.0005"
+    },
+    {
+      "url": "https://docs.perplexity.ai/api-reference/agent-post.md",
+      "read_on": "2026-12-06",
+      "supports": "request schema: effort, no preset or search_context_size"
     }
   ],
   "rationale": {
-    "effort": "Vendor's own recommendation for deep research without code. 'xhigh' (Claude Opus 5.5, 300 steps, sandbox) and 'ultra' (broad coverage) are pre-registered variants; xhigh/ultra run on Anthropic models, which confounds a vendor comparison."
+    "effort": "Vendor's own recommendation for deep research without code. 'xhigh' now runs openai/gpt-6.2-sol (xhigh@2026-11-18.0, no fallback model; it replaced anthropic/claude-opus-5-5 with a GPT-6.1 Sol fallback) with a 300-step limit, and 'ultra' was not re-read on 2026-12-06; both stay pre-registered variants, not shipped profiles. 'high' is unchanged: openai/gpt-6.1-terra.",
+    "request_field": "The request field is `effort`. `preset` is a deprecated alias that the vendor still accepts; the October 2026 changelog calls the rename 'a naming change only'."
   },
   "unverified": true
 }

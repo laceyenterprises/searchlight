@@ -573,7 +573,12 @@ def test_discovery_coverage_requires_observed_matching_identity(tmp_path, change
 # SLUP-01: price-table refresh.
 
 # These research APIs use params.model to select a vendor product or tier.
-VENDOR_MODEL_SELECTORS = {("brave", "research"), ("firecrawl", "research"), ("tavily", "research")}
+VENDOR_MODEL_SELECTORS = {
+    ("brave", "answers"),
+    ("brave", "research"),
+    ("firecrawl", "research"),
+    ("tavily", "research"),
+}
 
 
 def _cli_models(cli, path):
@@ -628,7 +633,8 @@ def _profile_price_needs(directory):
             model = params["model"]
             if not isinstance(model, str):
                 raise InsightError(f"{path}: params.model must be a string")
-            if (arm, operation) not in VENDOR_MODEL_SELECTORS:
+            parallel_responses = (arm, operation, model) == ("parallel", "research", "parallel")
+            if (arm, operation) not in VENDOR_MODEL_SELECTORS and not parallel_responses:
                 models.append(model)
         models.extend(_cli_models(params.get("cli", []), path))
         # Placeholder values resolve from the run configuration.
@@ -649,7 +655,7 @@ def _profile_price_needs(directory):
                 if not isinstance(value, str):
                     raise InsightError(f"{path}: params.{field} must be a string")
                 needs.add((vendor, f"{tariff}:{value}"))
-        if arm == "brave" and path.stem.endswith(".research"):
+        if arm == "brave" and operation in {"answers", "research"}:
             needs.add(("brave-answers", "answers:request"))
         tools = params.get("tools", [])
         if not isinstance(tools, list):
@@ -707,6 +713,8 @@ def test_profile_price_needs_includes_models_with_unfamiliar_ids(tmp_path, arm, 
         ("tavily", "research", {"model": "pro"}, set()),
         ("firecrawl", "research", {"model": "spark-2"}, set()),
         ("brave", "research", {"model": "brave"}, {("brave-answers", "answers:request")}),
+        ("parallel", "research", {"model": "parallel"}, set()),
+        ("brave", "answers", {"model": "brave"}, {("brave-answers", "answers:request")}),
         ("claude-native", "research", {"model": "{{EXTRACTOR_MODEL}}"}, set()),
         ("codex-native", "search", {"cli": ["codex", "exec", "--model", "{{CODEX_MODEL}}"]}, set()),
         ("codex-native", "search", {"cli": ["codex", "exec", "-m", "{{CODEX_MODEL}}"]}, set()),

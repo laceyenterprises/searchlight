@@ -1,0 +1,91 @@
+{
+  "arm": "parallel",
+  "operation": "research",
+  "endpoint": "POST https://api.parallel.ai/v1/responses",
+  "headers": {
+    "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "params": {
+    "model": "parallel",
+    "input": "{{RESEARCH_BRIEF}}",
+    "reasoning": {
+      "effort": "high"
+    }
+  },
+  "freshness_overlay": {
+    "input_suffix": "Only use sources published on or after {{AFTER_DATE}}."
+  },
+  "query_transform": "research_brief",
+  "query_transform_notes": "The same research brief as the Task API arm. The Responses API takes input and instructions up to 20,000 characters together.",
+  "post_steps": [],
+  "async": null,
+  "top_k": null,
+  "pace_seconds": 0.2,
+  "est_cost_usd_per_question": 0.25,
+  "cost_model": "Responses API is billed per request by reasoning.effort tier: high $250 per 1,000 successful requests = $0.25, no token charge (usage is null). Read 2026-12-06.",
+  "unverified_fields": {
+    "freshness_overlay": {
+      "unverified": true,
+      "note": "after_date is documented for the Search API only; the Responses request schema has no source_policy field, and unknown top-level fields are silently dropped. The overlay therefore steers recency in the input text only, as the Brave and Gemini arms do."
+    },
+    "headers": {
+      "unverified": true,
+      "note": "The OpenAPI spec and Source Policy page show x-api-key; the quickstart curl uses Authorization: Bearer. Both are documented; which the server accepts was not tested."
+    },
+    "rate_limit": {
+      "unverified": true,
+      "note": "The rate-limits page has no Responses API row; the limit is not published."
+    },
+    "timeout": {
+      "unverified": true,
+      "note": "The API is synchronous only (background: true returns 422). The quickstart says high can take up to a minute and suggests a 120 s client timeout; no hard server timeout is published. The default 120 s read timeout applies."
+    }
+  },
+  "docs": [
+    {
+      "url": "https://docs.parallel.ai/responses-api/responses-quickstart.md",
+      "read_on": "2026-12-06",
+      "supports": "POST /v1/responses; model parallel; reasoning.effort; synchronous only; high up to a minute, 120 s client timeout"
+    },
+    {
+      "url": "https://docs.parallel.ai/responses-api/openai-compatibility.md",
+      "read_on": "2026-12-06",
+      "supports": "one model id; background: true -> 422, use the Task API; 20,000-character input limit"
+    },
+    {
+      "url": "https://docs.parallel.ai/api-reference/responses-api/create-response.md",
+      "read_on": "2026-12-06",
+      "supports": "request schema, x-api-key auth"
+    },
+    {
+      "url": "https://docs.parallel.ai/responses-api/features/citations.md",
+      "read_on": "2026-12-06",
+      "supports": "sources returned as url_citation annotations on the output text"
+    },
+    {
+      "url": "https://docs.parallel.ai/getting-started/pricing.md",
+      "read_on": "2026-12-06",
+      "supports": "Responses API per 1,000 requests: low $10, medium $50, high $250; per request, not per token"
+    },
+    {
+      "url": "https://docs.parallel.ai/resources/source-policy.md",
+      "read_on": "2026-12-06",
+      "supports": "after_date is Search API only; domain filters via the web_search tool"
+    },
+    {
+      "url": "https://docs.parallel.ai/integrations/mcp/quickstart.md",
+      "read_on": "2026-12-06",
+      "supports": "web_research is a Parallel MCP tool that calls the Responses API"
+    }
+  ],
+  "rationale": {
+    "endpoint": "web_research is the name of Parallel's MCP tool, which calls the Responses API; the API has one model id, parallel, and no web_research value. This profile calls the API directly.",
+    "reasoning.effort": "high is the deepest documented tier ($0.25, ~30-60 s), the Responses counterpart of the Task API arm's deepest-processor choice. low ($10/1k) and medium ($50/1k) are not pre-registered.",
+    "variant": "Opt-in. Reported beside parallel.research (Task API, ultra), never instead of it."
+  },
+  "unverified": true,
+  "variant": "responses",
+  "variant_id": "PAR-R-RESP",
+  "variant_of": "parallel.research",
+  "default_arm": false
+}

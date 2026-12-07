@@ -268,7 +268,7 @@ Engineers from every tested service will read this. These are the limits to keep
 - **One interface per vendor.** Each vendor ran through its own MCP server at the version pinned in
   [`config/provider-arm-tools.yaml`](config/provider-arm-tools.yaml), with default settings. The `enabled_tools`
   lists record pricing coverage. Vendors' MCP servers determine actual tool exposure, with a relay restriction
-  for the refreshed Firecrawl pin described below. In the agent benchmarks, direct APIs, other modes, and vendor features the MCP server does
+  for Firecrawl described below. In the agent benchmarks, direct APIs, other modes, and vendor features the MCP server does
   not expose were not tested. For example, Exa's advanced search tool was not enabled, and Parallel's hosted server ran
   without a pinned mode. The [search API head-to-head](reports/2026-09-26-search-api-head-to-head/REPORT.md) tested the
   APIs directly, with no agent, ran each question once, and was run for a knowledge base about Exa, one of the four;
@@ -315,10 +315,10 @@ measured the previous pins (Brave 2.1.4, Exa 3.4.1, Firecrawl 3.26.0, `mcp-remot
 in the config as `<vendor>@baseline` entries under `baseline_providers` for one battery, so a pin change is its own axis.
 To run one, give its server config to the base provider id in a provider MCP config.
 
-For Brave 2.2.0, Firecrawl 3.42.0 and Perplexity 1.5.0, Searchlight's stdio relay filters tool discovery and
-rejects calls outside the manifest, including `brave_answers`, Firecrawl's new structured-data tools and
-`perplexity_context`. It also rejects `firecrawl_scrape` requests with an `alexandria` argument, which can bill
-by capability. Baseline pins keep their historical launch behavior.
+Searchlight requires its stdio relay for Brave 2.2.0, Perplexity 1.5.0, and Firecrawl launches other than the
+manifest's baseline. It filters discovery and rejects calls outside the manifest, including `brave_answers`,
+Firecrawl's structured-data tools, and `perplexity_context`. It rejects Firecrawl scrape requests with an
+`alexandria` argument, which can bill by capability. Baseline pins keep their historical launch behavior.
 
 ## Quickstart
 

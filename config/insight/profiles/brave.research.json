@@ -45,7 +45,7 @@
     },
     "enable_citations": {
       "unverified": true,
-      "note": "Not set: research mode cannot be combined with enable_citations (SKILL.md). Whether research <answer> carries URLs inline is not documented; record what comes back."
+      "note": "The Answers reference (2026-12-06) says enable_citations requires streaming and returns HTTP 422 when combined with enable_research. The Brave skills guide describes inline citations in the research <answer> tag. Whether those responses contain URLs the scorer can use is unverified."
     }
   },
   "docs": [
@@ -63,11 +63,17 @@
       "url": "https://api-dashboard.search.brave.com/api-reference/summarizer/answers",
       "read_on": "2026-11-11",
       "supports": "research_maximum_number_of_queries 1-50 default 20; results per query default 30"
+    },
+    {
+      "url": "https://api-dashboard.search.brave.com/documentation/services/answers",
+      "read_on": "2026-12-06",
+      "supports": "citations and entities not available in research mode; any other combination returns HTTP 422"
     }
   ],
   "rationale": {
     "enable_research": "Docs: research mode when thoroughness matters more than speed (background tasks).",
     "research_* params": "Vendor defaults; no tuning beyond docs."
   },
-  "unverified": true
+  "unverified": true,
+  "scoring_observation": "This arm earned zero cited-claim credit in the 2026-11-11 report. Future scores depend on the sources found in returned answers and verified by the scorer. The brave.answers single-search profile explicitly enables citations."
 }

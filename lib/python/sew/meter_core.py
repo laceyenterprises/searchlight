@@ -146,13 +146,14 @@ def serve(
     )
     upstream.start()
     try:
+        filter_server_line = getattr(meter, "filter_server_line", None)
         # Serialize server replies and local denials onto the same transport.
         _pump(
             child.stdout,
             stdout if stdout is not None else sys.stdout.buffer,
             meter.server_line,
             before=False,
-            admit=meter.filter_server_line and (lambda line: (meter.filter_server_line(line), [])),
+            admit=(lambda line: (filter_server_line(line), [])) if filter_server_line else None,
             sink_lock=output_lock,
         )
         code = child.wait()

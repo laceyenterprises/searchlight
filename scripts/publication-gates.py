@@ -102,7 +102,9 @@ def findings(data, patterns, *, depth=0, budget=None):
                 continue
             if name == 'credential-assignment' and match.group(1) in {
                     'synthetic-' + 'credential-for-test',
-                    'synthetic-cell-' + 'credential'}:
+                    'synthetic-cell-' + 'credential',
+                    # Pre-rename fixture in the credential migration history.
+                    'SYNTHETIC-' + 'KEY23-secret-842c'}:
                 continue
             matches.append(name)
             break

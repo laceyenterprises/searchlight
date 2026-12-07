@@ -5,7 +5,7 @@ This proxy sits between the harness and the server on the stdio transport:
 
     harness  <-- stdio -->  sew.mcp_meter  <-- stdio -->  vendor MCP server
 
-The relay passes traffic through by default. The refreshed Firecrawl pin uses
+The relay passes traffic through by default. Non-baseline Firecrawl launches use
 the pricing manifest to scope discovery and calls. The meter pairs forwarded
 ``tools/call`` requests with responses and writes one provider-call record per
 call into the run's ``provider-calls/`` directory. It uses the most direct
@@ -58,7 +58,6 @@ RATE_LIMIT_MARKERS = ("429", "rate limit", "rate-limit", "too many requests")
 BRAVE_WEB_EMPTY_RESULT = "No web results found"
 RESTRICTED_PINS = {
     "brave": "@brave/brave-search-mcp-server@2.2.0",
-    "firecrawl": "firecrawl-mcp@3.42.0",
     "perplexity": "@perplexity-ai/mcp-server@1.5.0",
 }
 # Names of ordinary tool inputs that are safe to describe in a published record.
@@ -809,9 +808,11 @@ def _vendor_environment(core: SimpleNamespace | None) -> dict[str, str]:
     return env
 
 
-def _requires_tool_filter(provider_id: str, command_args: Sequence[Any]) -> bool:
+def _requires_tool_filter(provider_id: str, command: Any, command_args: Any) -> bool:
+    if provider_id == "firecrawl":
+        return _requires_firecrawl_relay(command, command_args)
     pin = RESTRICTED_PINS.get(provider_id)
-    return pin is not None and pin in command_args
+    return isinstance(command_args, list) and pin is not None and pin in command_args
 
 
 class ArmCallMeter(CallMeter):
@@ -891,6 +892,35 @@ def _json_line(message: Any) -> bytes:
     return json.dumps(message).encode("utf-8") + b"\n"
 
 
+def _matches_firecrawl_launch(arm: Mapping[str, Any], command: Any, args: Any) -> bool:
+    if command != arm.get("command"):
+        return False
+    manifest_args = arm.get("args", [])
+    if args == manifest_args:
+        return True
+    # Recognize equivalent npx syntax only for a complete pinned manifest launch.
+    match command, manifest_args:
+        case "npx", ["-y", str(package)] if package.startswith("firecrawl-mcp@"):
+            return args in (
+                ["-y", f"--package={package}", "firecrawl-mcp"],
+                ["-y", f"-p={package}", "firecrawl-mcp"],
+                ["-y", "--package", package, "firecrawl-mcp"],
+                ["-y", "-p", package, "firecrawl-mcp"],
+            )
+    return False
+
+
+def _requires_firecrawl_relay(command: Any, args: Any) -> bool:
+    """Require the relay unless the launch matches only the manifest baseline."""
+    from .pricing_coverage import load_provider_arm_manifest
+
+    manifest = load_provider_arm_manifest()
+    baseline = manifest.get("baseline_providers", {}).get("firecrawl@baseline", {})
+    return not _matches_firecrawl_launch(baseline, command, args) or _matches_firecrawl_launch(
+        manifest["providers"]["firecrawl"], command, args
+    )
+
+
 def serve(
     command: Sequence[str],
     meter: CallMeter,
@@ -931,7 +961,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
     if not command:
         parser.error("the vendor MCP server command follows --")
-    restricted = _requires_tool_filter(args.provider, command[1:])
+    restricted = _requires_tool_filter(args.provider, command[0], command[1:])
     if _core() is None:
         if restricted:
             parser.error(f"the {args.provider} tool restriction requires the MCP relay")
@@ -1051,17 +1081,24 @@ def metered_server_config(
     """The MCP server config that runs ``server_config`` behind the meter.
 
     Only stdio servers (a ``command``) can be wrapped. Other servers and
-    optional metering fall back to the original config. Pins with tool
-    restrictions require the relay.
+    optional metering fall back to the original config. Restricted Brave and
+    Perplexity pins and non-baseline Firecrawl launches require the relay.
     """
 
     record = availability_record(provider_id, run_id)
     command = server_config.get("command")
-    args = server_config.get("args") or []
-    restricted = isinstance(args, list) and _requires_tool_filter(provider_id, args)
-    if restricted and (not isinstance(command, str) or not command or server_config.get("url")):
+    args = server_config.get("args")
+    if args is None or (provider_id != "firecrawl" and not args):
+        args = []
+    stdio = isinstance(command, str) and bool(command) and not server_config.get("url")
+    restricted = (provider_id == "firecrawl" and not stdio) or _requires_tool_filter(
+        provider_id, command, args
+    )
+    if restricted and (not stdio or not isinstance(args, list)):
+        if provider_id == "firecrawl":
+            raise ValueError("Restricted Firecrawl launches require a stdio command and an args list")
         raise ValueError(f"The restricted {provider_id} pin requires a stdio command")
-    if not isinstance(command, str) or not command or server_config.get("url"):
+    if not stdio:
         record["observation_reason"] = (
             "url_transport" if server_config.get("url") else "wrapper_not_engaged"
         )

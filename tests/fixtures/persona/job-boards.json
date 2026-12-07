@@ -1,0 +1,17 @@
+{
+  "greenhouse": {
+    "jobs": [
+      {"id": 11223, "title": "Instrumentation Engineer", "absolute_url": "https://job-boards.greenhouse.io/example-org/jobs/11223", "content": "sample-contact@example.test"}
+    ],
+    "meta": {"total": 1}
+  },
+  "ashby": {
+    "jobs": [
+      {"title": "Synthetic Data Lead", "isListed": true, "jobUrl": "https://jobs.ashbyhq.com/example-org/ashby-opening-a", "descriptionPlain": "sample-contact@example.test", "compensation": {"compensationTiers": [{"components": [{"compensationType": "Salary", "currencyCode": "USD", "interval": "Year", "minValue": 120000, "maxValue": 140000}]}]}},
+      {"title": "Unlisted Example", "isListed": false, "jobUrl": "https://jobs.ashbyhq.com/example-org/ashby-opening-b"}
+    ]
+  },
+  "lever": [
+    {"id": "lever-opening-a", "text": "Example Platform Developer", "hostedUrl": "https://jobs.lever.co/example-org/lever-opening-a", "salaryRange": {"currency": "USD", "interval": "per-year", "min": 110000, "max": 135000}, "description": "sample-contact@example.test"}
+  ]
+}

@@ -48,6 +48,9 @@ PROVIDER_CREDENTIALS: Mapping[str, tuple[str, str]] = {
     # plan-scoped, so the Answers endpoint needs the Answers key (1Password
     # "Brave Answers API Key"), not the Search key the `brave` adapter uses.
     "brave-answers": ("SEW_BRAVE_ANSWERS_API_KEY", "SEW_BRAVE_ANSWERS_API_KEY_REF"),
+    "youtube": ("SEW_YOUTUBE_API_KEY", "SEW_YOUTUBE_API_KEY_REF"),
+    "github": ("SEW_GITHUB_API_KEY", "SEW_GITHUB_API_KEY_REF"),
+    "x": ("SEW_X_API_KEY", "SEW_X_API_KEY_REF"),
 }
 LIVE_SMOKE_ENV = "SEW_ALLOW_LIVE_PROVIDER_SMOKE"
 DEFAULT_USER_AGENT = "SearchEvaluationWorkbench/1.0"
@@ -193,6 +196,14 @@ class ProviderResult:
 class UrllibTransport:
     """Small stdlib transport used only when explicit live mode is enabled."""
 
+    def __init__(self, *, follow_redirects: bool = True) -> None:
+        if follow_redirects:
+            self._open = None
+        else:
+            from .evaluator import _NoRedirectHandler
+
+            self._open = urlrequest.build_opener(_NoRedirectHandler()).open
+
     def request(
         self,
         method: str,
@@ -208,7 +219,8 @@ class UrllibTransport:
             headers = {**headers, "Content-Type": "application/json"}
         request_headers = {"User-Agent": DEFAULT_USER_AGENT, **headers}
         req = urlrequest.Request(url, data=data, method=method, headers=request_headers)
-        with urlrequest.urlopen(req, timeout=timeout_seconds) as response:
+        open_request = self._open or urlrequest.urlopen
+        with open_request(req, timeout=timeout_seconds) as response:
             raw = response.read(MAX_HTTP_RESPONSE_BYTES).decode("utf-8", errors="replace")
             try:
                 body: Mapping[str, Any] | list[Any] | str | None = json.loads(raw)
@@ -1727,8 +1739,8 @@ class PerplexityProvider(HttpProvider):
     ``{title, url, snippet, date, last_updated}`` plus a top-level ``id``.
     ``search_type`` is ``web`` (standard) or ``fast`` (lower latency);
     ``max_results`` tops out at 20 for web search. Page content is sized by
-    ``search_context_size`` or, when a per-page budget is given,
-    ``max_tokens_per_page`` -- the docs say not to send both. Billing is a flat
+    ``max_tokens_per_page`` when a per-page budget is given; the current
+    schema has no ``search_context_size``. Billing is a flat
     $5 (web) / $1 (fast) per 1,000 requests with no token charges, but the
     response reports no spend, so none is recorded here.
 
@@ -1765,6 +1777,7 @@ class PerplexityProvider(HttpProvider):
         mode = options.pop("mode", None)
         max_chars = options.pop("max_chars_per_result", None)
         options.pop("content_view", None)
+        options.pop("search_context_size", None)
         body: dict[str, Any] = {
             "query": request.query,
             # `fast` is the documented low-latency search type; anything else
@@ -1774,7 +1787,7 @@ class PerplexityProvider(HttpProvider):
         }
         if num_results is not None:
             body["max_results"] = max(1, min(20, int(num_results)))
-        if max_chars is not None and "search_context_size" not in options:
+        if max_chars is not None:
             body["max_tokens_per_page"] = max(1, int(max_chars) // self.CHARS_PER_TOKEN)
         body.update(options)
         return body
