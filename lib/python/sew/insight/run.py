@@ -43,7 +43,16 @@ from ..providers import (
 )
 from ..state import default_state_root
 from .catalog import _KEY_SLOT, InsightError, InsightSet, Profile, Shared
-from .catalog import check_sponsor, load_profiles, load_set, load_shared, placeholders, render, request_body
+from .catalog import (
+    check_sponsor,
+    load_profiles,
+    load_set,
+    load_set_file,
+    load_shared,
+    placeholders,
+    render,
+    request_body,
+)
 
 RUN_VERSION = "insight-run-v2"
 ITEM_CHARS = 6000  # per-result returned text kept for extraction, the same for every arm
@@ -519,7 +528,7 @@ def _manifest(run_dir, iset: InsightSet, shared: Shared, profiles, qids, run_dat
 
 
 def plan_run(
-    set_id: str,
+    set_id: str | Path,
     *,
     arms: list[str] | None = None,
     question_ids: list[str] | None = None,
@@ -532,8 +541,9 @@ def plan_run(
     set_root: Path | None = None,
     profile_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Everything a run would do, without touching the network or the disk."""
-    iset = load_set(set_id, set_root)
+    """Plan a catalog ID or explicit Path, without any calls or writes."""
+    iset = load_set_file(set_id) if isinstance(set_id, Path) else load_set(set_id, set_root)
+    set_id = iset.set_id
     shared = load_shared(profile_dir)
     every = load_profiles(arms, directory=profile_dir)
     profiles = {k: p for k, p in every.items() if p.runnable}
@@ -577,7 +587,7 @@ def dry_run_view(plan: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def run(
-    plan: Mapping[str, Any],
+    plan: Mapping[str, Any] | Path,
     *,
     writer: Callable[[], Model] | None = None,
     transport: HttpTransport | None = None,
@@ -585,6 +595,9 @@ def run(
     sleep: Callable[[float], None] = time.sleep,
     progress: Callable[[str], None] | None = print,
 ) -> dict[str, Any]:
+    """Execute a prepared plan or plan and execute a set path with defaults."""
+    if isinstance(plan, Path):
+        plan = plan_run(plan)
     run_dir = Path(plan["run_dir"])
     profiles: Mapping[str, Profile] = plan["profiles"]
     iset, shared = plan["set"], plan["shared"]
