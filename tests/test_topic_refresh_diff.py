@@ -1,0 +1,358 @@
+"""Offline topic history fixtures for the refresh and diff commands."""
+
+import json
+import subprocess
+from datetime import date
+from pathlib import Path
+from stat import S_IMODE
+
+import pytest
+import yaml
+from conftest import KEYS, Transport, _profiles
+
+from sew import cli
+from sew.insight.run import read_json, write_json
+from sew.providers import CredentialResolver, HttpResponse
+from sew.topic.artifacts import sha256
+from sew.topic.catalog import TopicError
+from sew.topic.freeze import freeze_topic
+from sew.topic.refresh import plan_topic_refresh
+from sew.topic.run import execute_topic_run, plan_topic_run
+
+TODAY = date(2026, 12, 7)
+OLD = "https://archive.example/hours"
+RECENT = "https://regulator.example.gov/hours"
+NEW = "https://bulletin.example/hours"
+UNVERIFIED = "https://rumor.example/hours"
+
+
+def _question(qid, urls=(), **overrides):
+    return {
+        "id": qid,
+        "question": "When does the fixture garden open?",
+        "cluster": None,
+        "generated": False,
+        "strength": "supported" if urls else "unanswered",
+        "answer": [],
+        "gaps": [],
+        "for_an_expert": [],
+        "unanswered_reason": None,
+        "attempts": [],
+        "citations": {},
+        "sources": list(urls),
+        "conflicts": [],
+        **overrides,
+    }
+
+
+def _manifest(run_dir, run_date, questions, *, visibility="public", **overrides):
+    manifest = {
+        "topic": {"id": "example-topic", "visibility": visibility, "digest": ""},
+        "run_id": run_dir.name,
+        "run_date": run_date,
+        "extractor_model": "fake-1",
+        "max_usd": 1,
+        "max_model_calls": 8,
+        "arms": ["parallel.search"],
+        "questions": questions,
+        **overrides,
+    }
+    write_json(run_dir / "manifest.json", manifest)
+    return manifest
+
+
+def _brief(run_dir, manifest, questions, dates):
+    document = {
+        "schema": "sew-topic-brief",
+        "version": 1,
+        "topic_id": manifest["topic"]["id"],
+        "title": "Fixture garden",
+        "run_id": manifest["run_id"],
+        "run_date": manifest["run_date"],
+        "visibility": manifest["topic"]["visibility"],
+        "extractor_model": "fake-1",
+        "judge_model": "fake-2",
+        "model_calls": 0,
+        "limits": "Verified fixture sources.",
+        "questions": questions,
+        "clusters": [],
+        "sources": {
+            url: {
+                "domain": url.split("/")[2],
+                "capture_status": "captured",
+                "capture_date": capture_date,
+                "tier": "other",
+            }
+            for url, capture_date in dates.items()
+        },
+    }
+    directory = Path(manifest.get("brief_dir", run_dir / "brief"))
+    write_json(directory / "brief.json", document)
+    return directory
+
+
+@pytest.fixture
+def history(tmp_path):
+    document = {
+        "topic": "example-topic",
+        "title": "Fixture garden",
+        "context": "Plan a fixture visit.",
+        "arms": ["parallel.search"],
+        "defaults": {"freshness_days": 30},
+        "questions": [
+            {"id": qid, "text": f"What are the garden hours for {qid}?"}
+            for qid in ("stale", "fresh", "unanswered")
+        ],
+    }
+    topic = tmp_path / "example-topic.yaml"
+    topic.write_text(yaml.safe_dump(document))
+    frozen = freeze_topic(topic)
+    run = tmp_path / "state/topic/runs/example-topic-20261108"
+    manifest = _manifest(
+        run,
+        "2026-11-08",
+        ["stale", "fresh", "unanswered"],
+        visibility="private",
+        set_path=str(frozen),
+        set_digest=sha256(frozen.read_bytes()),
+    )
+    manifest["topic"]["digest"] = sha256(topic.read_bytes())
+    write_json(run / "manifest.json", manifest)
+    _brief(
+        run,
+        manifest,
+        [
+            _question("stale", (OLD, RECENT)),
+            _question("fresh", (RECENT,)),
+            _question("unanswered"),
+        ],
+        {OLD: "2026-11-06", RECENT: "2026-11-07", UNVERIFIED: "2020-01-01"},
+    )
+    return topic, run, manifest
+
+
+def test_refresh_uses_oldest_verified_capture(history):
+    _, run, manifest = history
+    plan = plan_topic_refresh(run, today=TODAY)
+    assert plan["questions"] == ["stale"]
+    assert plan["identity"]["set_digest"] == manifest["set_digest"]
+    assert plan_topic_refresh(run, today=date(2026, 12, 6)) is None
+    assert list(run.parent.iterdir()) == [run]
+
+
+def test_refresh_live_gate_refuses_before_any_writes(history, monkeypatch, capsys):
+    _, run, _ = history
+    monkeypatch.delenv(cli.LIVE_ENV, raising=False)
+    assert cli.main(["topic", "refresh", "--run", str(run), "--all"]) == 2
+    assert cli.LIVE_ENV in capsys.readouterr().err
+    assert list(run.parent.iterdir()) == [run]
+
+
+def test_refresh_all_cli_uses_refrozen_set(history, capsys):
+    topic, run, manifest = history
+    document = yaml.safe_load(topic.read_text())
+    document["questions"] = document["questions"][1:] + [
+        {"id": "new", "text": "Which fixture garden days have tours?"}
+    ]
+    topic.write_text(yaml.safe_dump(document))
+    frozen = freeze_topic(topic)
+    # --all also works before the old run has been graded or briefed.
+    (run / "brief/brief.json").unlink()
+    assert cli.main(["topic", "refresh", "--run", str(run), "--all", "--dry-run"]) == 0
+    plan = json.loads(capsys.readouterr().out)
+    assert plan["questions"] == ["fresh", "unanswered", "new"]
+    assert plan["set_digest"] == sha256(frozen.read_bytes()) != manifest["set_digest"]
+    assert plan["previous_run"] == manifest["run_id"]
+    assert list(run.parent.iterdir()) == [run]
+
+
+def test_private_refresh_executes_only_stale_cells(history, tmp_path, insight_helpers):
+    topic, run, manifest = history
+    profiles = _profiles(tmp_path)
+    plan = plan_topic_refresh(run, today=TODAY, profile_dir=profiles)
+    assert plan["run_id"] != manifest["run_id"]
+
+    class Writer(insight_helpers.model):
+        def __call__(self, payload):
+            self.seen.append(payload)
+            return {
+                "objective": "Find fixture garden hours.",
+                "keyword_queries": ["garden hours"],
+            }
+
+    class GardenTransport(Transport):
+        def request(self, method, url, *, headers, json_body, timeout_seconds):
+            self.calls.append((method, url, headers, json_body))
+            return HttpResponse(
+                200, {"results": [{"url": RECENT, "excerpts": ["Opens at noon."]}]}
+            )
+
+    writer, transport = Writer([]), GardenTransport()
+    result = execute_topic_run(
+        plan,
+        writer=lambda: writer,
+        transport=transport,
+        resolver=CredentialResolver(environ=KEYS),
+        progress=None,
+    )
+    new_run = Path(result["run_dir"])
+    new_manifest = read_json(new_run / "manifest.json")
+    assert new_run.parent == run.parent
+    assert new_manifest["topic"]["visibility"] == "private"
+    assert new_manifest["previous_run"] == manifest["run_id"]
+    assert new_manifest["set_digest"] == manifest["set_digest"]
+    assert new_manifest["questions"] == ["stale"] and len(writer.seen) == 1
+    assert result["status_counts"] == {"ok": 1} and transport.calls
+    assert S_IMODE(new_run.stat().st_mode) == 0o700
+    resumed = plan_topic_run(
+        topic,
+        run_id=new_run.name,
+        extractor_model="fake-1",
+        state_root=plan["state_root"],
+        profile_dir=profiles,
+    )
+    assert resumed["questions"] == ["stale"]
+    _brief(
+        new_run, new_manifest, [_question("stale", (NEW,))], {NEW: TODAY.isoformat()}
+    )
+    assert plan_topic_refresh(new_run, today=date(2026, 12, 8))["questions"] == [
+        "fresh"
+    ]
+    topic.write_text(topic.read_text() + "\nvisibility: public\n")
+    freeze_topic(topic)
+    with pytest.raises(TopicError, match="requires a private topic"):
+        plan_topic_refresh(new_run, all_questions=True)
+
+
+def test_diff_reports_each_change_and_skipped_questions(tmp_path, capsys):
+    old, new, output = (tmp_path / folder for folder in ("old", "new", "custom"))
+    pm = _manifest(old, "2026-11-06", ["hours", "access", "tours"])
+    nm = _manifest(new, "2026-12-07", ["hours", "access"], brief_dir=str(output))
+    prior, current = (
+        _question(
+            "hours",
+            (left, RECENT),
+            strength=label,
+            answer=[f"The garden opens at {hour}. [c:{pair[0]}]"],
+            citations={pair[0]: [left], pair[1]: [RECENT]},
+            conflicts=[
+                {"a": pair[0], "b": pair[1], "label": "conflict", "reason": reason}
+            ],
+        )
+        for left, label, hour, pair, reason in (
+            (OLD, "thin", "noon", ("hours-k1", "hours-k2"), "The schedules differ."),
+            (
+                NEW,
+                "contested",
+                "dusk",
+                ("hours-k1", "hours-k2"),
+                "The revised schedules differ.",
+            ),
+        )
+    )
+    fingerprints = [sha256(b"east gate"), sha256(b"west gate")]
+    access = [
+        _question(
+            "access",
+            (RECENT,),
+            answer=[f"The gate is open. [c:{a}]"],
+            citations={a: [RECENT], b: [RECENT]},
+            conflicts=[
+                {
+                    "a": a,
+                    "b": b,
+                    "label": "conflict",
+                    "reason": reason,
+                    "claim_fingerprints": fingerprints,
+                }
+            ],
+        )
+        for a, b, reason in (
+            ("access-k1", "access-k2", "The entrance schedules differ."),
+            ("access-k3", "access-k4", "Different entrance schedules."),
+        )
+    ]
+    _brief(
+        old,
+        pm,
+        [prior, access[0], _question("tours")],
+        {OLD: "2026-11-06", RECENT: "2026-11-06"},
+    )
+    _brief(new, nm, [current, access[1]], {NEW: "2026-12-07", RECENT: "2026-12-07"})
+
+    assert cli.main(["topic", "diff", "--run", str(new), "--run", str(old)]) == 0
+    assert str(output / "diff.json") in capsys.readouterr().out
+    diff = read_json(output / "diff.json")
+    assert (diff["older_run"], diff["newer_run"]) == ("old", "new")
+    gate, hours, tours = diff["questions"]
+    assert hours["strength"] == {"before": "thin", "after": "contested"}
+    assert hours["new_sources"] == [NEW] and hours["lost_sources"] == [OLD]
+    assert hours["new_conflicts"][0]["reason"] == "The revised schedules differ."
+    assert hours["resolved_conflicts"][0]["reason"] == "The schedules differ."
+    assert hours["answer_changed"] is True
+    assert gate["answer_changed"] is False
+    assert gate["new_conflicts"] == gate["resolved_conflicts"] == []
+    assert tours["answer_changed"] is None
+    md = (output / "DIFF.md").read_text()
+    assert all(
+        text in md
+        for text in (
+            "thin → contested",
+            "New source",
+            "Lost source",
+            "New conflict",
+            "Resolved conflict",
+            "Answer changed",
+            "Answer unchanged",
+        )
+    )
+    assert not (old / "brief/diff.json").exists()
+
+
+@pytest.mark.parametrize("in_git", [True, False])
+def test_private_diff_refuses_output_beside_public_brief(tmp_path, capsys, in_git):
+    older, newer = tmp_path / "private", tmp_path / "public"
+    if in_git:
+        newer.mkdir()
+        subprocess.run(["git", "init", "-q", str(newer)], check=True)
+    old_dir = _brief(
+        older, _manifest(older, "2026-11-06", [], visibility="private"), [], {}
+    )
+    new_dir = _brief(newer, _manifest(newer, "2026-12-07", []), [], {})
+    before = {path.name: path.read_bytes() for path in new_dir.iterdir()}
+    assert cli.main(["topic", "diff", "--run", str(older), "--run", str(newer)]) == 2
+    reason = "inside the git work tree" if in_git else "beside a public run's brief"
+    assert reason in capsys.readouterr().err
+    assert {path.name: path.read_bytes() for path in new_dir.iterdir()} == before
+    assert sorted(path.name for path in old_dir.iterdir()) == ["brief.json"]
+
+
+def test_private_diff_checks_resolved_destinations_before_writing(tmp_path, capsys):
+    older, newer, repo = (tmp_path / folder for folder in ("public", "private", "repo"))
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    public_brief = (
+        _brief(older, _manifest(older, "2026-11-06", []), [], {}) / "brief.json"
+    )
+    out = _brief(
+        newer, _manifest(newer, "2026-12-07", [], visibility="private"), [], {}
+    )
+    link = out / "diff.json"
+    link.symlink_to(repo / "secret-diff.json")
+    args = ["topic", "diff", "--run", str(older), "--run", str(newer)]
+    assert cli.main(args) == 2
+    assert "inside the git work tree" in capsys.readouterr().err
+    assert not (repo / "secret-diff.json").exists() and not (out / "DIFF.md").exists()
+    link.unlink()
+    public_data = public_brief.read_bytes()
+    colocated = public_brief.rename(out / "public-brief.json")
+    public_brief.symlink_to(colocated)
+    assert cli.main(args) == 2
+    assert "beside a public run's brief" in capsys.readouterr().err
+    assert not link.exists() and not (out / "DIFF.md").exists()
+    public_brief.unlink()
+    public_brief.write_bytes(public_data)
+    colocated.unlink()
+    assert cli.main(args) == 0
+    assert read_json(out / "diff.json")["visibility"] == "private"
+    assert S_IMODE((out / "DIFF.md").stat().st_mode) == 0o600

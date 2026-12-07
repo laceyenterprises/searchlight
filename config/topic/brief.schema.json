@@ -80,7 +80,11 @@
         "a": {"$ref": "#/$defs/text"},
         "b": {"$ref": "#/$defs/text"},
         "label": {"type": "string", "enum": ["conflict"]},
-        "reason": {"$ref": "#/$defs/text"}
+        "reason": {"$ref": "#/$defs/text"},
+        "claim_fingerprints": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+        }
       },
       "additionalProperties": false
     },

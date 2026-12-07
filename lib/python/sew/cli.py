@@ -863,7 +863,7 @@ def _topic_freeze(args):
 
 
 def _topic_run(args):
-    from .topic.run import execute_topic_run, plan_topic_run, topic_dry_run
+    from .topic.run import plan_topic_run, topic_dry_run
 
     def ids(value):
         return (
@@ -887,6 +887,12 @@ def _topic_run(args):
     if args.dry_run:
         print(json.dumps(topic_dry_run(plan), indent=2, sort_keys=True))
         return 0
+    return _execute_topic_plan(args, plan)
+
+
+def _execute_topic_plan(args, plan):
+    from .topic.run import execute_topic_run
+
     if os.environ.get(LIVE_ENV) != "1":
         raise SchemaError(
             f"a topic run makes paid provider calls. Set {LIVE_ENV}=1 or use --dry-run"
@@ -903,6 +909,39 @@ def _topic_run(args):
         )
 
     print(json.dumps(execute_topic_run(plan, writer=writer), indent=2, sort_keys=True))
+    return 0
+
+
+def _topic_refresh(args):
+    from .topic.grade import resolve_topic_run
+    from .topic.refresh import plan_topic_refresh
+    from .topic.run import topic_dry_run
+
+    plan = plan_topic_refresh(
+        resolve_topic_run(args.run, args.state_root),
+        all_questions=args.all,
+        topic_path=args.topic,
+        state_root=args.state_root,
+    )
+    if plan is None:
+        print("No questions past freshness. Use --all to refresh the full frozen set.")
+        return 0
+    if args.dry_run:
+        print(json.dumps(topic_dry_run(plan), indent=2, sort_keys=True))
+        return 0
+    return _execute_topic_plan(args, plan)
+
+
+def _topic_diff(args):
+    from .topic.catalog import TopicError
+    from .topic.diff import diff_topic_runs
+    from .topic.grade import resolve_topic_run
+
+    if len(args.run) != 2:
+        raise TopicError("diff requires exactly two --run arguments")
+    first, second = (resolve_topic_run(run, args.state_root) for run in args.run)
+    _, paths = diff_topic_runs(first, second)
+    print(f"Wrote {paths[0]} and {paths[1]}")
     return 0
 
 
@@ -1827,13 +1866,24 @@ def build_parser() -> argparse.ArgumentParser:
     topic_run.add_argument(
         "--extractor-model", required=True, help="fixed extractor model id"
     )
-    topic_run.add_argument(
-        "--extractor-harness", default="claude-code", choices=("claude-code", "codex")
+    topic_refresh = topic_sub.add_parser(
+        "refresh", help="start a new run for questions with stale verified sources"
     )
-    topic_run.add_argument("--harness-auth", choices=("broker", "account"))
-    topic_run.add_argument(
-        "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
-    )
+    for command in (topic_run, topic_refresh):
+        command.add_argument(
+            "--extractor-harness",
+            default="claude-code",
+            choices=("claude-code", "codex"),
+        )
+        command.add_argument("--harness-auth", choices=("broker", "account"))
+        command.add_argument(
+            "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
+        )
+        command.add_argument(
+            "--dry-run",
+            action="store_true",
+            help="print the plan without calls or writes",
+        )
     topic_run.add_argument("--clusters", help="comma-separated cluster IDs")
     topic_run.add_argument("--questions", help="comma-separated question IDs")
     topic_run.add_argument("--run", help="existing topic run ID to resume")
@@ -1852,10 +1902,29 @@ def build_parser() -> argparse.ArgumentParser:
     topic_run.add_argument(
         "--expect-set-digest", help="approved frozen file SHA-256 digest"
     )
-    topic_run.add_argument(
-        "--dry-run", action="store_true", help="print the plan without calls or writes"
-    )
     topic_run.set_defaults(func=_topic_run)
+    topic_refresh.add_argument(
+        "--run", required=True, help="previous topic run id or directory"
+    )
+    topic_refresh.add_argument(
+        "--all", action="store_true", help="refresh every frozen question"
+    )
+    topic_refresh.add_argument(
+        "--topic", help="original topic file path for a moved or legacy topic"
+    )
+    topic_refresh.add_argument(
+        "--state-root", help="state root (default: the previous run's or the host's)"
+    )
+    topic_refresh.set_defaults(func=_topic_refresh)
+    topic_diff = topic_sub.add_parser("diff", help="compare two completed topic briefs")
+    topic_diff.add_argument(
+        "--run",
+        action="append",
+        required=True,
+        help="topic run id or directory, given twice",
+    )
+    topic_diff.add_argument("--state-root", help="state root (default: the host's)")
+    topic_diff.set_defaults(func=_topic_diff)
     topic_grade = topic_sub.add_parser(
         "grade", help="verify claims and grade sources and agreement"
     )

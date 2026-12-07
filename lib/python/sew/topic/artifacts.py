@@ -3,7 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 from .catalog import Topic, TopicError, parse_topic
 from .guards import private_path
@@ -58,3 +58,33 @@ def write_artifact(path: Path, data: bytes) -> None:
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
+
+
+def artifact_destinations(path, names, *, private, kind="topic"):
+    directory = private_path(path) if private else path.expanduser().resolve()
+    if directory.exists() and not directory.is_dir():
+        raise TopicError(f"{kind} output path must be a directory: {directory}")
+    files = [directory / name for name in names]
+    for target in files:
+        if private:
+            private_path(target)
+        if target.is_symlink() or target.is_dir():
+            raise TopicError(f"{kind} output must be a regular file at {target}")
+    return files
+
+
+def write_artifacts(destinations, contents, *, private):
+    """Stage all representations before replacing them in the supplied order."""
+    directory = destinations[0].parent
+    names = [path.name for path in destinations]
+    if private:
+        private_path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=directory, prefix=".topic-") as staging:
+        staged = [Path(staging) / name for name in names]
+        for path, content in zip(staged, contents, strict=True):
+            write_artifact(path, content)
+        if artifact_destinations(directory, names, private=private) != destinations:
+            raise TopicError("topic output directory changed during the write")
+        for path, target in zip(staged, destinations, strict=True):
+            path.replace(target)

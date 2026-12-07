@@ -7,6 +7,7 @@ import os
 from datetime import UTC, date, datetime
 from fcntl import LOCK_EX, flock
 from pathlib import Path
+from uuid import uuid4
 
 from ..catalog import module_root
 from ..insight.catalog import InsightError, placeholders, request_body
@@ -139,7 +140,42 @@ def plan_topic_run(
     )
     if expect_topic_digest is not None and not topic.arms:
         raise TopicError("--expect-topic-digest requires arms in the topic file")
-    arms = list(
+    return _plan_frozen_run(
+        topic_path,
+        topic,
+        frozen,
+        set_digest,
+        extractor_model=extractor_model,
+        run_id=run_id,
+        clusters=clusters,
+        questions=questions,
+        max_usd=max_usd,
+        max_model_calls=max_model_calls,
+        state_root=state_root,
+        profile_dir=profile_dir,
+        today=today,
+    )
+
+
+def _plan_frozen_run(
+    topic_path,
+    topic,
+    frozen,
+    set_digest,
+    *,
+    extractor_model,
+    run_id=None,
+    clusters=None,
+    questions=None,
+    max_usd=None,
+    max_model_calls=None,
+    state_root=None,
+    profile_dir=None,
+    today=None,
+    lineage=None,
+    arms=None,
+):
+    arms = arms or list(
         topic.arms or read_json(module_root() / "config/topic/defaults.json")["arms"]
     )
     extractor_model = extractor_model.strip()
@@ -161,12 +197,26 @@ def plan_topic_run(
     today = today or datetime.now(UTC).date()
     runs = root / "topic" / "runs"
     resume = run_id is not None
-    if resume and (
-        not run_id or Path(run_id).name != run_id or run_id in {".", ".."}
-    ):
+    if resume and (not run_id or Path(run_id).name != run_id or run_id in {".", ".."}):
         raise TopicError("--run must be an existing topic run ID, not a path")
     run_id = run_id if resume else f"{topic.topic}-{today:%Y%m%d}"
+    if lineage:
+        run_id = f"{run_id}-{uuid4().hex[:12]}"
     _check_run_path(runs / run_id, root, topic.visibility)
+    manifest_path = runs / run_id / "manifest.json"
+    if resume and manifest_path.is_file():
+        saved = read_json(manifest_path)
+        if saved.get("previous_run"):
+            lineage = {
+                field: saved[field]
+                for field in ("previous_run", "previous_run_dir")
+                if field in saved
+            }
+            arms = saved["arms"]
+            if questions is None:
+                questions = saved["questions"]
+            elif set(questions) - set(saved["questions"]):
+                raise TopicError("cannot add questions when resuming a topic refresh")
     options = {
         "arms": arms,
         "question_ids": _selected_questions(frozen, clusters, questions),
@@ -184,6 +234,7 @@ def plan_topic_run(
     plan.update(
         options=options,
         topic=topic,
+        topic_path=str(Path(topic_path).expanduser().absolute()),
         state_root=root,
         identity={
             "topic": {
@@ -193,6 +244,7 @@ def plan_topic_run(
             },
             "set_digest": set_digest,
             "arms": list(plan["profiles"]),
+            **(lineage or {}),
         },
         set_path=str(frozen_set_path(topic_path).absolute()),
         max_model_calls=max_model_calls,
@@ -440,6 +492,7 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
             {**plan, "query_writer_questions": []},
             manifest_fields={
                 **plan["identity"],
+                "topic_path": previous.get("topic_path", plan["topic_path"]),
                 "set_path": plan["set_path"],
                 "question_clusters": clusters,
                 "max_usd": previous.get("max_usd", plan["max_usd"]),
@@ -458,6 +511,11 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
             **runner_options,
         )
         held = sum(_ledger(plan).reserved.values())
+        if "previous_run" in plan["identity"]:
+            result.update(
+                previous_run=plan["identity"]["previous_run"],
+                questions=plan["questions"],
+            )
         return {**result, "model_calls_used": queries.calls, "held_usd": round(held, 4)}
     finally:
         os.close(fd)
