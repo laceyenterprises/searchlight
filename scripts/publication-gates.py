@@ -1,6 +1,7 @@
 """Fail closed publication checks for the tracked tree, reachable history and dependencies."""
 import argparse
 import gzip
+import hashlib
 import io
 import json
 import tarfile
@@ -44,6 +45,10 @@ def git(root, *args):
 
 MAX_SCAN_BYTES = 64 * 1024 * 1024
 MAX_ARCHIVE_MEMBERS = 256
+CREDENTIAL_FIXTURE_SHA256 = frozenset({
+    # Historical Parallel harness spawn golden fixture value.
+    '156fc5246e354caa4c2d2d29431cea154f7cb5383079b4ac89baa226d6215cfb',
+})
 
 
 def findings(data, patterns, *, depth=0, budget=None):
@@ -105,6 +110,10 @@ def findings(data, patterns, *, depth=0, budget=None):
                     'synthetic-cell-' + 'credential',
                     # Pre-rename fixture in the credential migration history.
                     'SYNTHETIC-' + 'KEY23-secret-842c'}:
+                continue
+            if name == 'credential-assignment' and (
+                    hashlib.sha256(match.group(1).encode()).hexdigest()
+                    in CREDENTIAL_FIXTURE_SHA256):
                 continue
             matches.append(name)
             break

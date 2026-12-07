@@ -16,6 +16,8 @@ Visibility = Literal["private", "public"]
 Priority = Literal["high", "normal", "low"]
 _TOPIC_ID = re.compile(r"[a-z0-9-]{1,48}")
 _CLUSTER_ID = re.compile(r"[a-z0-9]{1,12}")
+_QUESTION_ID = re.compile(r"[A-Za-z0-9_-]{1,32}")
+_SHA256 = re.compile(r"sha256:[0-9a-f]{64}")
 _DOMAIN_LABEL = r"[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?"
 _DOMAIN = re.compile(rf"{_DOMAIN_LABEL}(?:\.{_DOMAIN_LABEL})*\.?")
 
@@ -28,6 +30,8 @@ class TopicError(SchemaError):
 class Question:
     text: str
     priority: Priority = "normal"
+    id: str | None = None
+    generated: bool = False
 
 
 @dataclass(frozen=True)
@@ -66,6 +70,7 @@ class Topic:
     keywords: tuple[str, ...] = ()
     clusters: tuple[Cluster, ...] = ()
     questions: tuple[Question, ...] = ()
+    expansion_digest: str | None = None
 
 
 class _TopicLoader(yaml.SafeLoader):
@@ -96,6 +101,7 @@ class _TopicLoader(yaml.SafeLoader):
 class _Validator:
     def __init__(self, problems: list[str]) -> None:
         self.problems = problems
+        self.question_ids: set[str] = set()
 
     def mapping(self, value, field: str, keys: str) -> dict:
         if not isinstance(value, dict):
@@ -157,7 +163,7 @@ class _Validator:
             if isinstance(item, str):
                 questions.append(Question(self.text(item, where)))
                 continue
-            doc = self.mapping(item, where, "text priority")
+            doc = self.mapping(item, where, "text priority id generated")
             text = self.text(doc.get("text"), f"{where}.text")
             priority = self.choice(
                 doc.get("priority", "normal"),
@@ -168,7 +174,23 @@ class _Validator:
                     "low",
                 ),
             )
-            questions.append(Question(text, cast(Priority, priority)))
+            qid = (
+                self.text(doc["id"], f"{where}.id", _QUESTION_ID)
+                if "id" in doc
+                else None
+            )
+            if qid in self.question_ids:
+                self.problems.append(f"{where}.id: duplicate question id")
+            if qid:
+                self.question_ids.add(qid)
+            generated = doc.get("generated", False)
+            if not isinstance(generated, bool):
+                self.problems.append(f"{where}.generated: expected a boolean")
+            elif generated and not qid:
+                self.problems.append(f"{where}.id: required for generated questions")
+            questions.append(
+                Question(text, cast(Priority, priority), qid, generated is True)
+            )
         return tuple(questions)
 
     def clusters(self, value) -> tuple[Cluster, ...]:
@@ -212,7 +234,7 @@ class _Validator:
             value,
             "topic file",
             "topic title context visibility jurisdiction defaults sources never_send "
-            "arms max_usd keywords clusters questions",
+            "arms max_usd keywords clusters questions expansion_digest",
         )
         defaults = self.mapping(
             doc.get("defaults", {}), "defaults", "freshness_days questions_per_cluster"
@@ -257,6 +279,11 @@ class _Validator:
             keywords=self.strings(doc.get("keywords", []), "keywords"),
             clusters=self.clusters(doc.get("clusters", [])),
             questions=self.questions(doc.get("questions", []), "questions"),
+            expansion_digest=self.text(
+                doc["expansion_digest"], "expansion_digest", _SHA256
+            )
+            if "expansion_digest" in doc
+            else None,
         )
 
 
@@ -266,6 +293,10 @@ def load_topic(path: str | Path) -> Topic:
         text = Path(path).read_text(encoding="utf-8")
     except (OSError, UnicodeError):
         raise TopicError("cannot read topic file as UTF-8") from None
+    return parse_topic(text)
+
+
+def parse_topic(text: str) -> Topic:
     try:
         loader = _TopicLoader(text)
         try:
