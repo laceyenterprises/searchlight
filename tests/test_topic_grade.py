@@ -1,0 +1,372 @@
+"""Offline coverage of topic verification, source tiers and blind stance."""
+
+import json
+from pathlib import Path
+from stat import S_IMODE
+
+import pytest
+import yaml
+from conftest import KEYS, Transport, _profiles
+
+from sew import cli
+from sew.insight import grade as ins
+from sew.insight.run import read_json, write_json
+from sew.providers import CredentialResolver, HttpResponse
+from sew.topic.catalog import TopicError
+from sew.topic.freeze import freeze_topic
+from sew.topic.grade import (
+    STANCE,
+    _redact_stance_text,
+    _source_location,
+    _stance,
+    grade_topic_run,
+    resolve_topic_run,
+    source_tier,
+)
+from sew.topic.run import execute_topic_run, plan_topic_run
+
+PREFERRED = "https://rules.example.gov/hours"
+TERMS = "https://legal.acorn-garden.example/terms"
+COURT = "https://court.example.gov/rule"
+NEWS = "https://news.example/park"
+UNSUPPORTED = "https://news.example/coverage"
+EMPTY = "https://pages.example/empty"
+FAILED = "https://pages.example/gone"
+SEED = 4004
+QUESTION = "When does Acorn Garden admit visitors?"
+CLAIMS = {
+    PREFERRED: "Garden admits visitors starting at 8 am.",
+    TERMS: "Garden opens for visitors at 8 am.",
+    COURT: "Garden opens for visitors at 9 am.",
+    NEWS: "Garden visitors may borrow umbrellas.",
+    UNSUPPORTED: "Garden visitors may borrow boats.",
+    EMPTY: "Garden visitors get a map.",
+    FAILED: "Garden visitors get a guide.",
+}
+
+
+@pytest.fixture
+def topic_grade_case(tmp_path, insight_helpers, monkeypatch):
+    monkeypatch.setattr(ins, "now", lambda: "2026-11-11T12:00:00Z")
+    path = tmp_path / "example-topic.yaml"
+    path.write_text(
+        yaml.safe_dump(
+            {
+                "topic": "example-topic",
+                "title": "Garden visit",
+                "context": "Plan an outing.",
+                "arms": ["exa.search", "tavily.search"],
+                "sources": {"prefer": ["rules.example.gov"]},
+                "questions": [{"id": "hours", "text": QUESTION}],
+            }
+        )
+    )
+    frozen = freeze_topic(path)
+    seen = []
+
+    class Model(insight_helpers.model):
+        stance_reply = None
+
+        def __call__(self, payload):
+            kind = payload["instructions"]
+            if kind not in (STANCE, ins.EQUIVALENT):
+                return super().__call__(payload)
+            self.seen.append(payload)
+            if kind == ins.EQUIVALENT:
+                return {"same": {pair["p"]: 0 for pair in payload["pairs"]}}
+            if self.stance_reply is not None:
+                return self.stance_reply
+            verdicts = {}
+            for pair in payload["pairs"]:
+                texts = pair["a"] + pair["b"]
+                label = (
+                    "unrelated"
+                    if "umbrellas" in texts
+                    else "conflict"
+                    if "9 am" in texts
+                    else "agree"
+                )
+                verdicts[pair["p"]] = {"label": label, "reason": "Fixture\nreason."}
+            return {"stance": verdicts}
+
+    class GardenTransport(Transport):
+        def request(self, method, url, *, headers, json_body, timeout_seconds):
+            self.calls.append((method, url))
+            if url.endswith("/contents"):
+                return HttpResponse(200, {"results": []})
+            citations = (
+                (PREFERRED, TERMS, COURT)
+                if "exa" in url
+                else (PREFERRED, NEWS, UNSUPPORTED, EMPTY, FAILED)
+            )
+            return HttpResponse(
+                200,
+                {
+                    "results": [
+                        {
+                            "url": source,
+                            "text": CLAIMS[source],
+                            "content": CLAIMS[source],
+                        }
+                        for source in citations
+                    ]
+                },
+            )
+
+    model = Model(seen)
+    transport = GardenTransport()
+    root = tmp_path / "state"
+    plan = plan_topic_run(
+        path,
+        extractor_model=model.model_id,
+        state_root=root,
+        profile_dir=_profiles(tmp_path),
+        max_model_calls=25,
+    )
+    execute_topic_run(
+        plan,
+        transport=transport,
+        resolver=CredentialResolver(environ=KEYS),
+        sleep=lambda _: None,
+        progress=None,
+    )
+    assert len(transport.calls) == 3
+
+    def capture(url):
+        if url == FAILED:
+            raise OSError("fixture capture failed")
+        return {
+            EMPTY: "",
+            UNSUPPORTED: "A fixture that does not support this claim.",
+        }.get(url, CLAIMS[url])
+
+    run_dir = Path(plan["run_dir"])
+
+    def grade(*, stance_reply=None, **options):
+        model.stance_reply = stance_reply
+        return grade_topic_run(
+            run_dir,
+            **{
+                "extractor": lambda: model,
+                "judge": lambda: model,
+                "extractor_model": model.model_id,
+                "capture": capture,
+                "seed": SEED,
+                **options,
+            },
+        )
+
+    return run_dir, root, frozen, seen, grade
+
+
+@pytest.mark.parametrize(
+    ("url", "question", "preferred", "tier"),
+    [
+        (
+            "https://sub.rules.example.gov/rule",
+            QUESTION,
+            ["RULES.EXAMPLE.GOV."],
+            "preferred",
+        ),
+        ("https://regulator.example.gov/rule", QUESTION, [], "official"),
+        ("https://legislature.example.gov/bill", QUESTION, [], "official"),
+        ("https://court.example.gov/opinion", QUESTION, [], "official"),
+        ("https://legal.acorn-garden.example/privacy-policy", QUESTION, [], "official"),
+        (TERMS, "What does acorn-garden.example require?", [], "official"),
+        (TERMS, "Which hours are posted?", [], "other"),
+        (TERMS, "What are the hours of acorn-garden.example.invalid?", [], "other"),
+        ("https://acorn-garden.example/news", QUESTION, [], "other"),
+        ("https://acorn-garden.example/news/terms-explained", QUESTION, [], "other"),
+        ("https://acorn-garden.example/terms-and-conditions", QUESTION, [], "official"),
+        ("https://acorn-garden.other.example/terms", QUESTION, [], "other"),
+        ("https://example.gov.invalid/terms", QUESTION, ["example.gov"], "other"),
+        ("https://news.example/?path=/terms", QUESTION, [], "other"),
+    ],
+)
+def test_source_tier(url, question, preferred, tier):
+    assert source_tier(*_source_location(url), [question], preferred) == tier
+
+
+def test_topic_grades_verified_stances_and_all_cited_sources(topic_grade_case):
+    run_dir, _, _, seen, grade = topic_grade_case
+    result = grade()
+    gdir = run_dir / "grading"
+    assert result["errors"] == []
+    assert result["seed"] == read_json(gdir / "grading.json")["seed"] == SEED
+    assert not (gdir / "judge").exists()
+    assert not any(p["instructions"] == ins.VALUE for p in seen)
+
+    stance = read_json(gdir / "stance/hours.json")
+    assert stance["seed"] == SEED
+    assert {p["label"] for p in stance["pairs"]} == {"agree", "conflict", "unrelated"}
+    assert all(
+        p["a"].startswith("hours-k")
+        and p["b"].startswith("hours-k")
+        and p["reason"] == "Fixture reason."
+        for p in stance["pairs"]
+    )
+    (payload,) = [p for p in seen if p["instructions"] == STANCE]
+    for p in payload["pairs"]:
+        for field in ("a", "b"):
+            assert p[field] in [CLAIMS[url] for url in (PREFERRED, TERMS, COURT, NEWS)]
+    ins.assert_blind(payload, ["exa.search", "tavily.search"])
+
+    sources = read_json(gdir / "sources.json")["sources"]
+    assert set(sources) == set(CLAIMS)
+    assert sources[PREFERRED] == {
+        "domain": "rules.example.gov",
+        "tier": "preferred",
+        "arms": ["exa.search", "tavily.search"],
+        "capture_status": "captured",
+        "capture_date": "2026-11-11",
+    }
+    assert sources[TERMS]["tier"] == sources[COURT]["tier"] == "official"
+    assert sources[NEWS]["tier"] == "other"
+    assert sources[EMPTY]["capture_status"] == "empty"
+    assert sources[FAILED]["capture_status"] == "uncapturable"
+    assert S_IMODE((gdir / "sources.json").stat().st_mode) == 0o600
+    assert grade()["model_calls"] == 0
+    assert read_json(gdir / "stance/hours.json") == stance
+
+
+def test_stance_blinds_embedded_urls_and_vendor_names_and_caps_pairs(
+    tmp_path, insight_helpers
+):
+    arms = ["exa.search", "tavily.search"]
+    redact = _redact_stance_text(arms)
+    claims = [
+        {
+            "id": f"q-k{i}",
+            "text": redact(
+                f"Garden visitor admission rule {i}. TAVILY Exa.SEARCH Grok "
+                "https://source.example/check www.fixture.example."
+            ),
+        }
+        for i in range(15)
+    ]
+    seen = []
+
+    class Model(insight_helpers.model):
+        def __call__(self, payload):
+            self.seen.append(payload)
+            return {
+                "stance": {
+                    p["p"]: {"label": "unrelated", "reason": "Fixture."}
+                    for p in payload["pairs"]
+                }
+            }
+
+    _stance(tmp_path, "q", claims, arms, SEED, Model(seen), private=True)
+    (payload,) = seen
+    ins.assert_blind(payload, arms)
+    text = json.dumps(payload).lower()
+    for leak in (
+        "tavily",
+        "exa",
+        "grok",
+        "https://",
+        "source.example",
+        "fixture.example",
+        "q-k",
+    ):
+        assert leak not in text
+    assert len(payload["pairs"]) == 40
+    assert len(read_json(tmp_path / "stance/q.json")["pairs"]) == 40
+
+
+def test_insight_grade_still_calls_value(tmp_path, insight_helpers):
+    plan, _ = insight_helpers.run(tmp_path, arms=["exa.search"])
+    seen = []
+    summary = ins.grade_run(
+        Path(plan["run_dir"]),
+        extractor=lambda: insight_helpers.model(seen),
+        judge=lambda: insight_helpers.model(seen),
+        capture=insight_helpers.pages.__getitem__,
+        seed=SEED,
+        workers=1,
+        set_root=tmp_path,
+        progress=None,
+    )
+    assert not summary["errors"]
+    assert any(p["instructions"] == ins.VALUE for p in seen)
+    assert read_json(Path(plan["run_dir"]) / "grading/judge/Q1.json")["values"]
+
+
+def test_model_call_limit_counts_previous_calls_and_survives_resume(topic_grade_case):
+    run_dir, _, _, seen, grade = topic_grade_case
+    count_path = run_dir / "model-calls.json"
+    write_json(count_path, {"calls": 24}, private=True)
+    with pytest.raises(
+        TopicError, match=r"reached --max-model-calls \(25 used, limit 25\)"
+    ):
+        grade()
+    assert len(seen) == 1
+    assert read_json(count_path)["calls"] == 25
+    with pytest.raises(TopicError, match="reached --max-model-calls"):
+        grade()
+    assert len(seen) == 1
+    assert not (run_dir / "grading/sources.json").exists()
+    result = grade(max_model_calls=50)
+    assert result["errors"] == []
+    assert result["model_calls_used"] == len(seen) + 24
+
+
+def test_stance_retry_stops_at_the_same_model_call_limit(topic_grade_case):
+    run_dir, _, _, seen, grade = topic_grade_case
+    result = grade()
+    stance_file = run_dir / "grading/stance/hours.json"
+    stance_file.unlink()
+    seen.clear()
+
+    limit = result["model_calls_used"] + 1
+    with pytest.raises(TopicError, match="reached --max-model-calls"):
+        grade(stance_reply={}, max_model_calls=limit)
+    assert len(seen) == 1
+    assert seen[0]["instructions"] == STANCE
+    assert not stance_file.exists()
+
+
+def test_changed_frozen_set_is_refused_before_grading(topic_grade_case):
+    _, _, frozen, seen, grade = topic_grade_case
+    frozen.write_bytes(frozen.read_bytes() + b"\n")
+    with pytest.raises(TopicError, match="frozen set digest changed"):
+        grade()
+    assert seen == []
+
+
+def test_private_grading_refuses_a_run_inside_git(topic_grade_case):
+    run_dir, _, _, seen, grade = topic_grade_case
+    (run_dir.parent / ".git").mkdir()
+    with pytest.raises(
+        TopicError, match="private topic path is inside the git work tree"
+    ):
+        grade()
+    assert seen == []
+    assert not (run_dir / "grading").exists()
+
+
+def test_cli_resolves_a_topic_run_and_requires_live_gate(
+    topic_grade_case, monkeypatch, capsys
+):
+    run_dir, root, _, seen, _ = topic_grade_case
+    assert resolve_topic_run(run_dir.name, root) == run_dir
+    monkeypatch.delenv(cli.LIVE_ENV, raising=False)
+    assert (
+        cli.main(
+            [
+                "topic",
+                "grade",
+                "--run",
+                run_dir.name,
+                "--state-root",
+                str(root),
+                "--extractor-model",
+                "fake-1",
+                "--judge-model",
+                "fake-2",
+            ]
+        )
+        == 2
+    )
+    assert cli.LIVE_ENV in capsys.readouterr().err
+    assert seen == []

@@ -20,11 +20,12 @@ import random
 import re
 import threading
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
 from ..judge import BlindingError
-from .catalog import _STOPWORDS, InsightError, load_set
+from .catalog import _STOPWORDS, InsightError, InsightSet, load_set
 from .run import _skip, now, read_json, write_json
 
 GRADE_VERSION = "insight-grade-v1"
@@ -249,7 +250,12 @@ def candidate_pairs(claims: Sequence[Mapping[str, Any]]) -> list[tuple[int, int,
 
 
 def cluster_claims(
-    model: Model, claims: Sequence[Mapping[str, Any]], *, rng: random.Random, arm_ids: Sequence[str]
+    model: Model,
+    claims: Sequence[Mapping[str, Any]],
+    *,
+    rng: random.Random,
+    arm_ids: Sequence[str],
+    exact_duplicates: bool = False,
 ) -> tuple[list[list[str]], int]:
     """Union-find over exact duplicates and model-confirmed equivalent pairs."""
     parent = list(range(len(claims)))
@@ -262,7 +268,9 @@ def cluster_claims(
 
     seen: dict[str, int] = {}
     for i, c in enumerate(claims):
-        key = " ".join(sorted(content_tokens(c["text"])))
+        # Topic stance needs disagreements that differ only by a number,
+        # quantifier or word order to reach the equivalence judge.
+        key = c["text"] if exact_duplicates else " ".join(sorted(content_tokens(c["text"])))
         if key in seen:
             parent[find(i)] = find(seen[key])
         seen.setdefault(key, i)
@@ -441,12 +449,17 @@ def grade_run(
     workers: int = 4,
     set_root: Path | None = None,
     progress: Callable[[str], None] | None = print,
+    value_arms: bool = True,
+    insight_set: InsightSet | None = None,
+    before_model_call: Callable[[], None] | None = None,
 ) -> dict[str, Any]:
-    """Run the four steps; ``extractor``/``judge`` build one model per worker thread."""
+    """Grade a run. ``extractor`` and ``judge`` build one model per worker thread."""
     manifest = read_json(run_dir / "manifest.json")
-    iset = load_set(manifest["set_id"], set_root)
-    if iset.sha256 != manifest["set_sha256"]:
+    iset = insight_set or load_set(manifest["set_id"], set_root)
+    if iset.set_id != manifest["set_id"] or iset.sha256 != manifest["set_sha256"]:
         raise InsightError(f"set {iset.set_id} changed since this run; grade with the old set")
+    topic = manifest.get("topic", {})
+    save = partial(write_json, private=topic.get("visibility") == "private")
     gdir = run_dir / "grading"
     meta_path = gdir / "grading.json"
     meta = read_json(meta_path) if meta_path.is_file() else {
@@ -464,7 +477,7 @@ def grade_run(
     meta["requests"] = requests
     for kind, instance in initial_models.items():
         meta.setdefault(kind, _describe(instance))
-    write_json(meta_path, meta)
+    save(meta_path, meta)
     local = threading.local()
     lock = threading.Lock()
     arm_ids = sorted(manifest["profiles"])
@@ -477,6 +490,8 @@ def grade_run(
 
         def call(payload):
             instance = getattr(local, kind)
+            if before_model_call is not None:
+                before_model_call()
             with lock:
                 stats["model_calls"] += 1
             try:
@@ -510,7 +525,7 @@ def grade_run(
                 return
             question = iset.question(record["question_id"])["text"]
             claims = extract_cell(model("extractor"), question, record)
-            write_json(out, {"question_id": record["question_id"], "arm_id": record["arm_id"],
+            save(out, {"question_id": record["question_id"], "arm_id": record["arm_id"],
                              "cell_sha": digest, "claims": claims})
 
         cells = [p for p in sorted((run_dir / "cells").glob("*/*.json")) if read_json(p).get("status") == "ok"]
@@ -523,9 +538,11 @@ def grade_run(
             digest = _sha([(c["id"], c["text"]) for c in claims[qid]])
             if out.is_file() and read_json(out).get("digest") == digest:
                 return
-            groups, checked = cluster_claims(model("judge"), claims[qid], rng=rng(qid, "pairs"),
-                                             arm_ids=arm_ids)
-            write_json(out, {"digest": digest, "pairs_checked": checked,
+            groups, checked = cluster_claims(
+                model("judge"), claims[qid], rng=rng(qid, "pairs"), arm_ids=arm_ids,
+                exact_duplicates=bool(topic),
+            )
+            save(out, {"digest": digest, "pairs_checked": checked,
                              "clusters": [{"id": f"{qid}-k{n + 1}", "members": g}
                                           for n, g in enumerate(groups)]})
 
@@ -551,17 +568,17 @@ def grade_run(
                     page = {"url": url, "status": "captured" if text.strip() else "empty", "text": text}
                 except Exception as exc:  # noqa: BLE001 - an unreadable page is evidence, not a crash
                     page = {"url": url, "status": "uncapturable", "text": None, "error": type(exc).__name__}
-                write_json(page_path, page)
+                if topic:
+                    page["capture_date"] = now()[:10]
+                save(page_path, page)
             page = read_json(page_path)
             verdicts = (verify_page(model("judge"), page["text"], texts, rng=rng(key), arm_ids=arm_ids)
                         if page["status"] == "captured" else {t: None for t in texts})
-            write_json(out, {"url": url, "digest": digest, "capture": page["status"], "verdicts": verdicts})
+            save(out, {"url": url, "digest": digest, "capture": page["status"], "verdicts": verdicts})
 
         parallel(verify, sorted(by_url))
 
         # 4. value the clusters that have at least one supported claim
-        support = supported_claims(run_dir, claims)
-
         def value(qid: str) -> None:
             path = gdir / "clusters" / f"{qid}.json"
             if not path.is_file():
@@ -578,12 +595,14 @@ def grade_run(
             values = value_findings(model("judge"), texts, question=iset.question(qid)["text"],
                                     context=iset.context, baseline=iset.baseline,
                                     rng=rng(qid, "value"), arm_ids=arm_ids) if texts else {}
-            write_json(out, {"digest": digest, "values": values})
+            save(out, {"digest": digest, "values": values})
 
-        parallel(value, sorted(claims))
+        if value_arms:
+            support = supported_claims(run_dir, claims)
+            parallel(value, sorted(claims))
     finally:
         meta["updated_at"] = now()
-        write_json(meta_path, meta)
+        save(meta_path, meta)
     summary = {"run_dir": str(run_dir), "seed": meta["seed"], "cells_graded": len(cells),
                "claims": sum(len(v) for v in claims.values()), "pages": len(by_url),
                "model_calls": stats["model_calls"], "errors": errors}

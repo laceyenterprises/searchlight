@@ -860,6 +860,46 @@ def _topic_run(args):
     return 0
 
 
+def _topic_grade(args):
+    from .topic.grade import grade_topic_run, resolve_topic_run
+
+    extractor_model = args.extractor_model.strip()
+    judge_model = args.judge_model.strip()
+    if not extractor_model or not judge_model:
+        raise SchemaError(
+            "pin --extractor-model and --judge-model to non-empty model ids"
+        )
+    run_dir = resolve_topic_run(args.run, args.state_root)
+    if os.environ.get(LIVE_ENV) != "1":
+        raise SchemaError(
+            f"topic grading spawns live extractor and judge models. Set {LIVE_ENV}=1"
+        )
+    auth = _claude_provider_auth(args, [args.extractor_harness, args.judge_harness])
+
+    def transport(harness, model):
+        return lambda: HarnessJudgeTransport(
+            harness_id=harness,
+            model_id=model,
+            contract="json",
+            harness_auth=auth,
+            claude_broker_provider=args.claude_broker_provider,
+            timeout_seconds=args.judge_timeout_seconds,
+            retry_non_json=False,
+        )
+
+    summary = grade_topic_run(
+        run_dir,
+        extractor=transport(args.extractor_harness, extractor_model),
+        judge=transport(args.judge_harness, judge_model),
+        extractor_model=extractor_model,
+        seed=args.seed,
+        workers=args.workers,
+        max_model_calls=args.max_model_calls,
+    )
+    print(json.dumps(summary, indent=2, sort_keys=True))
+    return 1 if summary["errors"] else 0
+
+
 def _insight_run(args):
     from .insight.run import dry_run_view, plan_run, run
 
@@ -1719,7 +1759,7 @@ def build_parser() -> argparse.ArgumentParser:
     topic_run.add_argument(
         "--max-model-calls",
         type=int,
-        help="query writer limit (default: two per question plus one per cell)",
+        help="cumulative limit (default: two per question plus one per cell for query writing)",
     )
     topic_run.add_argument("--state-root", help="state root (default: the host's)")
     topic_run.add_argument(
@@ -1732,6 +1772,35 @@ def build_parser() -> argparse.ArgumentParser:
         "--dry-run", action="store_true", help="print the plan without calls or writes"
     )
     topic_run.set_defaults(func=_topic_run)
+    topic_grade = topic_sub.add_parser(
+        "grade", help="verify claims and grade sources and agreement"
+    )
+    topic_grade.add_argument("--run", required=True, help="topic run id or directory")
+    topic_grade.add_argument("--state-root", help="state root (default: the host's)")
+    for role in ("extractor", "judge"):
+        topic_grade.add_argument(
+            f"--{role}-model", required=True, help="fixed model id"
+        )
+        topic_grade.add_argument(
+            f"--{role}-harness", default="claude-code", choices=("claude-code", "codex")
+        )
+    topic_grade.add_argument("--harness-auth", choices=("broker", "account"))
+    topic_grade.add_argument(
+        "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
+    )
+    topic_grade.add_argument(
+        "--judge-timeout-seconds", type=float, default=DEFAULT_JUDGE_TIMEOUT_SECONDS
+    )
+    topic_grade.add_argument(
+        "--seed", type=int, help="blinding shuffle seed (recorded)"
+    )
+    topic_grade.add_argument("--workers", type=int, default=4)
+    topic_grade.add_argument(
+        "--max-model-calls",
+        type=int,
+        help="cumulative model-call limit for this pass (default: the run's limit)",
+    )
+    topic_grade.set_defaults(func=_topic_grade)
     persona = sub.add_parser("persona", help="PRB: persona research bench")
     persona_sub = persona.add_subparsers(dest="persona_command", required=True)
     persona_set = persona_sub.add_parser("set", help="work with frozen study sets")
