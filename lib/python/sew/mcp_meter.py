@@ -5,7 +5,7 @@ This proxy sits between the harness and the server on the stdio transport:
 
     harness  <-- stdio -->  sew.mcp_meter  <-- stdio -->  vendor MCP server
 
-The relay passes traffic through by default. Non-baseline Firecrawl pins use
+The relay passes traffic through by default. Non-baseline Firecrawl launches use
 the pricing manifest to scope discovery and calls. The meter pairs forwarded
 ``tools/call`` requests with responses and writes one provider-call record per
 call into the run's ``provider-calls/`` directory. It uses the most direct
@@ -56,7 +56,6 @@ OBSERVATION_FAILED = "mcp_meter_snapshot_write_failed"
 OBSERVATION_FAILURE_REF = "artifacts/meter-observation-failed.txt"
 RATE_LIMIT_MARKERS = ("429", "rate limit", "rate-limit", "too many requests")
 BRAVE_WEB_EMPTY_RESULT = "No web results found"
-UNRESTRICTED_FIRECRAWL_BASELINE = "firecrawl-mcp@3.26.0"
 # Names of ordinary tool inputs that are safe to describe in a published record.
 # Pricing selectors are added from the checked-in tariff for the called tool.
 KNOWN_ARGUMENT_KEYS = frozenset({"query", "url", "messages"})
@@ -881,16 +880,35 @@ def _json_line(message: Any) -> bytes:
     return json.dumps(message).encode("utf-8") + b"\n"
 
 
-def _requires_firecrawl_relay(provider_id: str, args: Sequence[Any]) -> bool:
-    """Apply the restriction to versioned Firecrawl packages except the historical baseline."""
+def _matches_firecrawl_launch(arm: Mapping[str, Any], command: Any, args: Any) -> bool:
+    if command != arm.get("command"):
+        return False
+    manifest_args = arm.get("args", [])
+    if args == manifest_args:
+        return True
+    # Recognize equivalent npx syntax only for a complete pinned manifest launch.
+    match command, manifest_args:
+        case "npx", ["-y", str(package)] if package.startswith("firecrawl-mcp@"):
+            return args in (
+                ["-y", f"--package={package}", "firecrawl-mcp"],
+                ["-y", f"-p={package}", "firecrawl-mcp"],
+                ["-y", "--package", package, "firecrawl-mcp"],
+                ["-y", "-p", package, "firecrawl-mcp"],
+            )
+    return False
+
+
+def _requires_firecrawl_relay(provider_id: str, command: Any, args: Any) -> bool:
+    """Require the relay unless the launch matches only the manifest baseline."""
     if provider_id != "firecrawl":
         return False
-    for arg in args:
-        if isinstance(arg, str):
-            package = arg.removeprefix("--package=").removeprefix("-p=")
-            if package.startswith("firecrawl-mcp@") and package != UNRESTRICTED_FIRECRAWL_BASELINE:
-                return True
-    return False
+    from .pricing_coverage import load_provider_arm_manifest
+
+    manifest = load_provider_arm_manifest()
+    baseline = manifest.get("baseline_providers", {}).get("firecrawl@baseline", {})
+    return not _matches_firecrawl_launch(baseline, command, args) or _matches_firecrawl_launch(
+        manifest["providers"]["firecrawl"], command, args
+    )
 
 
 def serve(
@@ -933,7 +951,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
     if not command:
         parser.error("the vendor MCP server command follows --")
-    restricted = _requires_firecrawl_relay(args.provider, command[1:])
+    restricted = _requires_firecrawl_relay(args.provider, command[0], command[1:])
     if _core() is None:
         if restricted:
             parser.error("the Firecrawl tool restriction requires the MCP relay")
@@ -1053,17 +1071,22 @@ def metered_server_config(
     """The MCP server config that runs ``server_config`` behind the meter.
 
     Only stdio servers (a ``command``) can be wrapped. Other servers and
-    optional metering fall back to the original config. Restricted Firecrawl
-    pins require the relay.
+    optional metering fall back to the original config. Non-baseline Firecrawl
+    launches require the relay.
     """
 
     record = availability_record(provider_id, run_id)
     command = server_config.get("command")
-    args = server_config.get("args") or []
-    restricted = isinstance(args, list) and _requires_firecrawl_relay(provider_id, args)
-    if restricted and (not isinstance(command, str) or not command or server_config.get("url")):
-        raise ValueError("The restricted Firecrawl pin requires a stdio command")
-    if not isinstance(command, str) or not command or server_config.get("url"):
+    args = server_config.get("args")
+    if args is None or (provider_id != "firecrawl" and not args):
+        args = []
+    stdio = isinstance(command, str) and bool(command) and not server_config.get("url")
+    restricted = provider_id == "firecrawl" and (
+        not stdio or _requires_firecrawl_relay(provider_id, command, args)
+    )
+    if restricted and (not stdio or not isinstance(args, list)):
+        raise ValueError("Restricted Firecrawl launches require a stdio command and an args list")
+    if not stdio:
         record["observation_reason"] = (
             "url_transport" if server_config.get("url") else "wrapper_not_engaged"
         )
