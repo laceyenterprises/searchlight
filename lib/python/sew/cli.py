@@ -815,6 +815,7 @@ def _topic_run(args):
     plan = plan_topic_run(
         args.topic,
         extractor_model=args.extractor_model,
+        run_id=args.run,
         clusters=ids(args.clusters),
         questions=ids(args.questions),
         max_usd=args.max_usd,
@@ -1697,6 +1698,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     topic_run.add_argument("--clusters", help="comma-separated cluster IDs")
     topic_run.add_argument("--questions", help="comma-separated question IDs")
+    topic_run.add_argument("--run", help="existing topic run ID to resume")
     topic_run.add_argument(
         "--max-usd", type=float, help="spend cap (default: topic cap or $25)"
     )

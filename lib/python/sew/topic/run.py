@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 import os
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from fcntl import LOCK_EX, flock
 from pathlib import Path
 
@@ -108,10 +108,20 @@ def _resume_manifest(plan):
     return manifest
 
 
+def _apply_resume_settings(plan, manifest):
+    if manifest:
+        plan["today"] = date.fromisoformat(manifest["run_date"])
+        if plan["use_saved_spend_cap"]:
+            plan["max_usd"] = manifest["max_usd"]
+        if plan["use_saved_model_cap"]:
+            plan["max_model_calls"] = manifest["max_model_calls"]
+
+
 def plan_topic_run(
     topic_path,
     *,
     extractor_model,
+    run_id=None,
     clusters=None,
     questions=None,
     max_usd=None,
@@ -139,7 +149,8 @@ def plan_topic_run(
     cap = 25.0 if cap is None else cap
     if not math.isfinite(cap) or cap < 0:
         raise TopicError("--max-usd must be finite and non-negative")
-    if max_model_calls is None:
+    use_saved_model_cap = max_model_calls is None
+    if use_saved_model_cap:
         # Two attempts per shared query and one guard rewrite per cell.
         max_model_calls = len(frozen.questions) * (2 + len(set(arms)))
     if max_model_calls < 0:
@@ -149,7 +160,12 @@ def plan_topic_run(
     root = private_path(root) if topic.visibility == "private" else root.resolve()
     today = today or datetime.now(UTC).date()
     runs = root / "topic" / "runs"
-    run_id = f"{topic.topic}-{today:%Y%m%d}"
+    resume = run_id is not None
+    if resume and (
+        not run_id or Path(run_id).name != run_id or run_id in {".", ".."}
+    ):
+        raise TopicError("--run must be an existing topic run ID, not a path")
+    run_id = run_id if resume else f"{topic.topic}-{today:%Y%m%d}"
     _check_run_path(runs / run_id, root, topic.visibility)
     options = {
         "arms": arms,
@@ -180,8 +196,13 @@ def plan_topic_run(
         },
         set_path=str(frozen_set_path(topic_path).absolute()),
         max_model_calls=max_model_calls,
+        use_saved_spend_cap=max_usd is None,
+        use_saved_model_cap=use_saved_model_cap,
     )
-    _resume_manifest(plan)
+    manifest = _resume_manifest(plan)
+    if resume and not manifest:
+        raise TopicError(f"no existing topic run {run_id!r} under {runs}")
+    _apply_resume_settings(plan, manifest)
     return plan
 
 
@@ -196,6 +217,7 @@ class QueryWriter:
             read_json(self.count_path)["calls"] if self.count_path.is_file() else 0
         )
         self.guard = OutboundGuard(plan["topic"].never_send)
+        self.private = plan["topic"].visibility == "private"
         self.writer = writer
         self.model = None
         self.shared_queries = {}
@@ -207,7 +229,7 @@ class QueryWriter:
             self.model = self.writer()
         # Count even failed calls and preserve the bound across resumes.
         self.calls += 1
-        write_json(self.count_path, {"calls": self.calls})
+        write_json(self.count_path, {"calls": self.calls}, private=self.private)
         return self.model(payload)
 
     def _write(self, path, question, *, rewrite=False):
@@ -248,6 +270,7 @@ class QueryWriter:
                         or self.plan["extractor_model"],
                     },
                 },
+                private=self.private,
             )
         return out
 
@@ -299,9 +322,10 @@ class QueryWriter:
             label = f"{qid}/{arm}"
             if cell["done"]:
                 record = read_json(cell_path(Path(self.plan["run_dir"]), qid, arm))
-                covered.append(
-                    {"cell": label, "blocked": record["status"] == "blocked_term"}
-                )
+                entry = {"cell": label, "blocked": record["status"] == "blocked_term"}
+                if record.get("async_run_handle"):
+                    entry["async_followup_error"] = record["error_class"]
+                covered.append(entry)
                 continue
             profile, question = (
                 self.plan["profiles"][arm],
@@ -312,6 +336,8 @@ class QueryWriter:
                 _, hit = self._render(profile, question, read_json(retry), rewrite=True)
             elif profile.needs_writer and base.is_file():
                 _, hit = self._render(profile, question, read_json(base))
+            elif not profile.needs_writer:
+                _, hit = self._render(profile, question, None)
             else:
                 pending.append(label)
                 continue
@@ -325,6 +351,7 @@ def _ledger(plan):
         max_usd=plan["max_usd"],
         arm_caps=plan["arm_caps_usd"],
         persist_reservations=True,
+        private=plan["topic"].visibility == "private",
     )
 
 
@@ -354,7 +381,7 @@ def topic_dry_run(plan):
             "cached_block_count": sum(entry["blocked"] for entry in covered),
             "cached_cells": covered,
             "unchecked_cells": pending,
-            "cached_check_note": "Cached first-request hits are re-asked at run time.",
+            "cached_check_note": "First-request hits on unfinished cells can trigger a rewrite at run time.",
         },
         execution="No calls made. Nothing written.",
     )
@@ -380,18 +407,23 @@ def _check_cap(plan):
 
 def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
     run_dir = Path(plan["run_dir"])
-    _check_run_path(run_dir, plan["state_root"], plan["topic"].visibility)
+    topic = plan["topic"]
+    private = topic.visibility == "private"
+    _check_run_path(run_dir, plan["state_root"], topic.visibility)
     if not run_dir.exists():
         _check_cap(plan)
-    run_dir.mkdir(parents=True, exist_ok=True)
+    run_dir.mkdir(mode=0o700 if private else 0o777, parents=True, exist_ok=True)
     # A single process owns the model counter, spend ledger and cell cache.
     fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         flock(fd, LOCK_EX)
+        if private:
+            os.fchmod(fd, 0o700)
         fresh = plan_run(plan["set"], **plan["options"])
         plan = {**plan, **fresh}
-        _check_cap(plan)
         previous = _resume_manifest(plan)
+        _apply_resume_settings(plan, previous)
+        _check_cap(plan)
         queries = QueryWriter(plan, writer)
         if queries.calls > plan["max_model_calls"]:
             raise TopicError(
@@ -404,15 +436,16 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
                 for qid in plan["questions"]
             },
         }
-        topic = plan["topic"]
         result = run(
             {**plan, "query_writer_questions": []},
             manifest_fields={
                 **plan["identity"],
                 "set_path": plan["set_path"],
                 "question_clusters": clusters,
-                "max_usd": plan["max_usd"],
-                "max_model_calls": plan["max_model_calls"],
+                "max_usd": previous.get("max_usd", plan["max_usd"]),
+                "max_model_calls": previous.get(
+                    "max_model_calls", plan["max_model_calls"]
+                ),
                 "sources": {
                     "prefer": list(topic.sources.prefer),
                     "avoid": list(topic.sources.avoid),
@@ -420,6 +453,7 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
             },
             prepare_cell=queries.prepare,
             avoid_domains=topic.sources.avoid,
+            private=private,
             transport=GuardedTransport(transport or UrllibTransport(), queries.guard),
             **runner_options,
         )

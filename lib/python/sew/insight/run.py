@@ -23,9 +23,11 @@ import time
 import urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime
+from functools import partial
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 from urllib.parse import urlencode, urlsplit
+from uuid import uuid4
 
 from ..async_poll import is_valid_async_run_handle
 from ..backoff import bounded_exponential_delay
@@ -71,12 +73,16 @@ def now() -> str:
     return datetime.now(UTC).isoformat().replace("+00:00", "Z")
 
 
-def write_json(path: Path, data: Any) -> None:
+def write_json(path: Path, data: Any, *, private: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + f".{os.getpid()}.{threading.get_ident()}.tmp")
-    tmp.write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False, default=str),
-                   encoding="utf-8")
-    tmp.replace(path)
+    tmp = path.parent / f".{uuid4().hex}.tmp"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600 if private else 0o666)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            json.dump(data, stream, indent=1, sort_keys=True, ensure_ascii=False, default=str)
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def read_json(path: Path) -> Any:
@@ -119,9 +125,11 @@ class Ledger:
         max_usd: float,
         arm_caps: Mapping[str, float],
         persist_reservations: bool = False,
+        private: bool = False,
     ) -> None:
         self.path, self.max_usd, self.arm_caps = path, float(max_usd), dict(arm_caps)
         self.persist_reservations = persist_reservations
+        self.private = private
         self._lock = threading.Lock()
         data = read_json(path) if path.is_file() else {}
         self.spent: dict[str, float] = {k: float(v) for k, v in data.get("spent", {}).items()}
@@ -140,7 +148,7 @@ class Ledger:
             data["reserved"] = {
                 arm: usd for arm, usd in self.reserved.items() if usd > 1e-9
             }
-        write_json(self.path, data)
+        write_json(self.path, data, private=self.private)
 
     def total(self) -> float:
         return sum(self.spent.values()) + sum(self.reserved.values())
@@ -227,12 +235,20 @@ def _field(body: Any, dotted: str) -> Any:
     return body
 
 
-def _poll(profile, first, transport, headers, deadline, sleep, clock):
+_ASYNC_GUARD_ERRORS = frozenset({
+    "async_status_blocked_term", "async_stop_blocked_term", "async_result_blocked_term",
+})
+
+
+def _run_handle(poll, body):
+    names = dict.fromkeys([poll["id_name"], "id", "run_id", "request_id"])
+    return next((_field(body, name) for name in names if _field(body, name)), None)
+
+
+def _poll(profile, first, handle, transport, headers, deadline, sleep, clock):
     """Poll an accepted run. Returns (final response, error class, stopped at timeout)."""
     poll = profile.poll
     state = _field(first.body, "status")
-    names = list(dict.fromkeys([poll["id_name"], "id", "run_id", "request_id"]))
-    handle = next((_field(first.body, n) for n in names if _field(first.body, n)), None)
     response = first
 
     def url(template: str) -> str:
@@ -257,7 +273,7 @@ def _poll(profile, first, transport, headers, deadline, sleep, clock):
                     sleep=sleep,
                 )
                 if stop_error == "blocked_term":
-                    return response, stop_error, False
+                    return response, "async_stop_blocked_term", False
                 got, error = send_http_request(
                     transport,
                     "GET",
@@ -268,7 +284,7 @@ def _poll(profile, first, transport, headers, deadline, sleep, clock):
                     sleep=sleep,
                 )
                 if error == "blocked_term":
-                    return response, error, True
+                    return response, "async_status_blocked_term", True
                 return (got if got is not None and got.status_code < 300 else response), None, True
             sleep(poll["interval_seconds"])
             got, error = send_http_request(
@@ -281,7 +297,7 @@ def _poll(profile, first, transport, headers, deadline, sleep, clock):
                 sleep=sleep,
             )
             if error == "blocked_term":
-                return response, error, False
+                return response, "async_status_blocked_term", False
             if got is None or got.status_code >= 300:
                 if got is not None and got.status_code < 500:
                     return got, f"poll_http_{got.status_code}", False
@@ -299,6 +315,8 @@ def _poll(profile, first, transport, headers, deadline, sleep, clock):
             timeout=120.0,
             sleep=sleep,
         )
+        if error == "blocked_term":
+            return got or first, "async_result_blocked_term", False
         if got is None or got.status_code >= 300:
             return got or first, error or f"result_http_{getattr(got, 'status_code', 'none')}", False
         return got, None, False
@@ -484,8 +502,11 @@ def execute_cell(
     ))
     accepted, stopped = status == "ok" or uncertain_submission, False
     if status == "ok" and profile.poll:
-        response, error, stopped = _poll(profile, response, transport, headers,
+        handle = _run_handle(profile.poll, response.body)
+        response, error, stopped = _poll(profile, response, handle, transport, headers,
                                          t0 + profile.timeout_seconds, sleep, clock)
+        if error in _ASYNC_GUARD_ERRORS:
+            record["async_run_handle"] = handle
         status = "timeout" if error == "poll_timeout" else ("failed" if error else "ok")
     final = response.body if response is not None else None
     cost_bodies, billed, items = [final], 1, []
@@ -670,8 +691,10 @@ def run(
     ]
     | None = None,
     avoid_domains: tuple[str, ...] | None = None,
+    private: bool = False,
 ) -> dict[str, Any]:
     """Execute a prepared plan or plan and execute a set path with defaults."""
+    save_json = partial(write_json, private=private)
     if isinstance(plan, Path):
         plan = plan_run(plan)
     run_dir = Path(plan["run_dir"])
@@ -688,13 +711,13 @@ def run(
                          plan["extractor_model"])
     if manifest_fields:
         manifest.update(manifest_fields)
-    write_json(run_dir / "manifest.json", manifest)
+    save_json(run_dir / "manifest.json", manifest)
     run_date = date.fromisoformat(manifest["run_date"])
     if plan["query_writer_questions"]:
         model = writer()
         for qid in plan["query_writer_questions"]:
             out = write_queries(model, shared, iset.question(qid))
-            write_json(run_dir / "query-writer" / f"{qid}.json", {
+            save_json(run_dir / "query-writer" / f"{qid}.json", {
                 **out, "question_id": qid, "shared_sha256": shared.sha256,
                 "model": {"harness": getattr(model, "harness_id", None),
                           "model": getattr(model, "model_id", None) or manifest["extractor_model"]}})
@@ -705,13 +728,14 @@ def run(
         max_usd=plan["max_usd"],
         arm_caps=plan["arm_caps_usd"],
         persist_reservations=prepare_cell is not None,
+        private=private,
     )
     lock = threading.Lock()
     counts: dict[str, int] = {}
 
     def save(record):
         arm_id, qid = record["arm_id"], record["question_id"]
-        write_json(cell_path(run_dir, qid, arm_id), record)
+        save_json(cell_path(run_dir, qid, arm_id), record)
         with lock:
             counts[record["status"]] = counts.get(record["status"], 0) + 1
         if progress:

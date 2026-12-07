@@ -1,7 +1,9 @@
 """Offline coverage of the frozen topic run and its request boundary."""
 
 import json
+from datetime import date
 from pathlib import Path
+from stat import S_IMODE
 
 import pytest
 import yaml
@@ -10,13 +12,14 @@ from conftest import KEYS, Transport, _profiles
 from sew import cli
 from sew.insight.grade import extract_cell
 from sew.insight.publish import publish
-from sew.insight.run import Ledger, cell_path, read_json, write_json
+from sew.insight.run import Ledger, cell_path, execute_cell, read_json, write_json
 from sew.judge_transport import HarnessJudgeTransport, JudgeTransportError
 from sew.providers import CredentialResolver
 from sew.topic.artifacts import sha256
 from sew.topic.catalog import TopicError
 from sew.topic.freeze import freeze_topic
-from sew.topic.run import execute_topic_run, plan_topic_run, topic_dry_run
+from sew.topic.guards import OutboundGuard
+from sew.topic.run import GuardedTransport, execute_topic_run, plan_topic_run, topic_dry_run
 
 TERM = "restricted turnip"
 CLEAN = {
@@ -148,7 +151,8 @@ def test_dry_run_cli_defaults_and_wire_coverage(
     assert view["outbound_guard"]["never_send_terms"] == 1
     assert view["outbound_guard"]["static_check"] == "questions and context clean"
     assert view["outbound_guard"]["final_request_block_count"] == "checked at run time"
-    assert view["outbound_guard"]["cached_cells"] == []
+    assert len(view["outbound_guard"]["cached_cells"]) == 8
+    assert view["outbound_guard"]["unchecked_cells"] == []
     assert view["execution"] == "No calls made. Nothing written."
     assert not state.exists() and not transport.calls
     monkeypatch.delenv(cli.LIVE_ENV, raising=False)
@@ -233,6 +237,57 @@ def test_resume_skips_finished_cells_and_keeps_manifest(topic_file, offline):
         execute(plan(path, max_usd=0))
 
 
+def test_explicit_resume_across_utc_midnight(topic_file, offline, capsys, monkeypatch):
+    path, _ = topic_file(arms=["parallel.search", "exa.search"])
+    plan, execute, writer, transport, state = offline
+    first = plan(
+        path, today=date(2026, 12, 6), questions=["hours-01"],
+        max_usd=0.25, max_model_calls=3,
+    )
+    initial = execute(first, CLEAN)
+    next_day = date(2026, 12, 7)
+    assert plan(path, today=next_day)["run_id"] != first["run_id"]
+    resumed = plan(path, today=next_day, run_id=first["run_id"])
+    assert resumed["today"] == first["today"]
+    assert resumed["max_usd"] == 0.25 and resumed["max_model_calls"] == 3
+    assert topic_dry_run(resumed)["cells_done"] == 2
+
+    monkeypatch.setattr("sew.topic.run.plan_topic_run", plan)
+    assert cli.main([
+        "topic", "run", "--topic", str(path), "--run", first["run_id"],
+        "--state-root", str(state), "--extractor-model", writer.model_id, "--dry-run",
+    ]) == 0
+    view = json.loads(capsys.readouterr().out)
+    assert view["run_id"] == initial["run_id"]
+    assert view["spent_usd"] == initial["spent_usd_total"]
+    assert view["model_calls_used"] == 1
+
+    previous_calls = list(transport.calls)
+    assert execute(resumed, CLEAN)["model_calls_used"] == 2
+    assert len(transport.calls) == len(previous_calls) + 4
+    assert len(writer.seen) == 2
+    assert initial["run_dir"] == resumed["run_dir"]
+    narrower = plan(
+        path, today=next_day, run_id=first["run_id"], questions=["access-01"],
+        max_usd=0.5, max_model_calls=5,
+    )
+    assert execute(narrower)["status_counts"] == {}
+    assert len(transport.calls) == len(previous_calls) + 4 and len(writer.seen) == 2
+    manifest = read_json(Path(initial["run_dir"]) / "manifest.json")
+    assert manifest["questions"] == ["access-01", "hours-01"]
+    assert manifest["run_date"] == "2026-12-06"
+    assert manifest["max_usd"] == 0.25 and manifest["max_model_calls"] == 3
+
+
+@pytest.mark.parametrize("run_id", ["../other", "/tmp/other", ".", "", "missing"])
+def test_explicit_resume_rejects_paths_and_unknown_runs(topic_file, offline, run_id):
+    path, _ = topic_file()
+    plan, _, _, _, state = offline
+    with pytest.raises(TopicError, match="existing topic run"):
+        plan(path, run_id=run_id)
+    assert not state.exists()
+
+
 def test_first_guard_hit_gets_one_clean_rewrite(topic_file, offline):
     path, _ = topic_file()
     plan, execute, writer, transport, _ = offline
@@ -294,6 +349,49 @@ def test_forbidden_vendor_result_url_cannot_reach_followup_request(topic_file, o
     assert result["spent_usd_total"] > 0
 
 
+def test_blocked_async_poll_preserves_vendor_handle(topic_file, offline):
+    path, _ = topic_file(arms=["parallel.research"], never_send=["run_1"])
+    plan, execute, _, transport, _ = offline
+    prepared = plan(path, questions=["hours-01"])
+    result = execute(prepared)
+    assert len(transport.calls) == 1
+    record = read_json(
+        cell_path(Path(result["run_dir"]), "hours-01", "parallel.research")
+    )
+    assert record["status"] == "failed"
+    assert record["async_run_handle"] == "run_1"
+    assert record["error_class"] == "async_status_blocked_term"
+    assert result["spent_usd_total"] > 0
+    preview = topic_dry_run(plan(path, questions=["hours-01"]))
+    assert preview["outbound_guard"]["cached_cells"][0]["async_followup_error"] == (
+        "async_status_blocked_term"
+    )
+    assert execute(plan(path, questions=["hours-01"]))["status_counts"] == {}
+    assert len(transport.calls) == 1
+
+
+def test_blocked_async_stop_preserves_vendor_handle(topic_file, offline):
+    path, _ = topic_file(arms=["parallel.research"])
+    plan, _, _, transport, _ = offline
+    prepared = plan(path, questions=["hours-01"])
+    profile = prepared["profiles"]["parallel.research"]
+    profile.poll["stop"] = ("POST", profile.poll["status_url"] + "/stop")
+    time_at_call = iter((0, profile.timeout_seconds, profile.timeout_seconds))
+    record = execute_cell(
+        profile,
+        prepared["set"].question("hours-01"),
+        values={"RESEARCH_BRIEF": "Find published opening hours."},
+        transport=GuardedTransport(transport, OutboundGuard(["run_1"])),
+        resolver=CredentialResolver(environ=KEYS),
+        clock=lambda: next(time_at_call),
+        sleep=lambda _: None,
+    )
+    assert len(transport.calls) == 1
+    assert record["error_class"] == "async_stop_blocked_term"
+    assert record["async_run_handle"] == "run_1"
+    assert not record["stopped_at_timeout"] and record["cost"]["usd"] > 0
+
+
 def test_avoided_answer_citations_are_unavailable_to_extractor(insight_helpers):
     seen = []
     model = insight_helpers.model(seen)
@@ -309,6 +407,7 @@ def test_avoided_answer_citations_are_unavailable_to_extractor(insight_helpers):
     assert [source["url"] for source in seen[0]["sources"]] == [
         "https://keep.example/map"
     ]
+    assert "https://sub.avoid.example/map" in seen[0]["answer"]
 
 
 def test_private_run_refuses_repo_state_root_and_publish(topic_file, offline, tmp_path):
@@ -320,7 +419,14 @@ def test_private_run_refuses_repo_state_root_and_publish(topic_file, offline, tm
     with pytest.raises(TopicError, match="inside the git work tree"):
         plan(path, state_root=git_tree / "state")
     assert not (git_tree / "state").exists() and not writer.seen and not transport.calls
-    result = execute(plan(path, questions=["hours-01"]), HIT, HIT)
+    prepared = plan(path, questions=["hours-01"])
+    run_dir = Path(prepared["run_dir"])
+    run_dir.mkdir(parents=True)
+    run_dir.chmod(0o755)  # A pre-existing private run directory is tightened too.
+    result = execute(prepared, CLEAN)
+    assert S_IMODE(run_dir.stat().st_mode) == 0o700
+    assert S_IMODE((run_dir / "ledger.json").stat().st_mode) == 0o600
+    assert all(S_IMODE(file.stat().st_mode) == 0o600 for file in run_dir.rglob("*.json"))
     out = git_tree / "reports/2026-12-07-example"
     with pytest.raises(ValueError, match="private topic runs cannot be published"):
         publish(Path(result["run_dir"]), out)
@@ -362,6 +468,16 @@ def test_dry_run_reports_cached_hits_and_the_cells_covered(topic_file, offline):
     ]
     assert report["unchecked_cells"] == ["access-01/parallel.search"]
     assert not writer.seen and not transport.calls
+
+
+def test_dry_run_checks_static_rendered_url(topic_file, offline):
+    path, _ = topic_file(arms=["exa.search"], never_send=["api.exa.ai"])
+    plan, _, writer, transport, state = offline
+    prepared = plan(path, questions=["hours-01"])
+    report = topic_dry_run(prepared)["outbound_guard"]
+    assert report["cached_cells"] == [{"cell": "hours-01/exa.search", "blocked": True}]
+    assert report["unchecked_cells"] == []
+    assert not writer.seen and not transport.calls and not state.exists()
 
 
 def test_model_bound_counts_rewrite_attempt_across_resume(topic_file, offline):
