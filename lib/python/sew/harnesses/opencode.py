@@ -1,6 +1,7 @@
-"""Opencode >=1.17.3: isolated LiteLLM search cells and run JSON events.
+"""Opencode >=1.19.6: isolated LiteLLM search cells and run JSON events.
 
-Event vocabulary verified against v1.17.3 packages/opencode/src/cli/cmd/run.ts.
+The floor is pending re-qualification: the event vocabulary was last verified against
+v1.17.3 packages/opencode/src/cli/cmd/run.ts, and no live cell has run on 1.19.6.
 Native webfetch/websearch are client-side tools; provider arms disable both.
 """
 from __future__ import annotations
@@ -10,7 +11,7 @@ import json
 from .registry import HarnessSpec
 
 PROVIDER = "searchlight-litellm"
-MIN_VERSION = "1.17.3"
+MIN_VERSION = "1.19.6"
 # Built-in tools a GAP code cell may use. Search cells keep every one off.
 WORKSPACE_TOOLS = ("bash", "read", "write", "edit", "glob", "grep", "list")
 

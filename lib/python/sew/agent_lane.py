@@ -954,10 +954,16 @@ def aggregate(cells: Sequence[ArmResult], catalog: Mapping[str, Any]) -> dict[st
             "schema_complete_rate": round(len(complete) / len(ok), 4) if ok else None,
             "latency_p50_ms": round(pct(lat, 0.50), 1) if lat else None,
             "latency_p95_ms": round(pct(lat, 0.95), 1) if lat else None,
-            "tokens_est_p50": int(pct([float(t) for t in toks], 0.50)) if toks else None,
+            "tokens_est_p50": int(pct([float(t) for t in toks], 0.50))
+            if toks
+            else None,
             "tokens_est_mean": int(statistics.fmean(toks)) if toks else None,
-            "vendor_cost_mean_usd": round(statistics.fmean(costs), 6) if costs else None,
+            "vendor_cost_priced_n": len(costs),
+            "vendor_cost_mean_usd": round(statistics.fmean(costs), 6)
+            if costs
+            else None,
             "vendor_cost_total_usd": round(sum(costs), 6) if costs else None,
+            "vendor_cost_total_partial": 0 < len(costs) < len(ok),
             "citations_mean": round(statistics.fmean(cites), 2) if cites else None,
         }
 
@@ -1108,8 +1114,8 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         "## Headline",
         "",
         "| arm | n | err | extracted correct (95% CI) | answer available | complete | "
-        "p50 | tokens est | vs DIY | citations | cost |",
-        "| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "p50 | tokens est | vs DIY | citations | mean cost | total cost | priced / successful |",
+        "| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for arm, s in report["by_arm"].items():
         acc = (
@@ -1123,11 +1129,17 @@ def render_markdown(report: Mapping[str, Any]) -> str:
             if s.get("control_tokens_per_vendor_token")
             else "baseline"
         )
-        cost = (
+        mean_cost = (
             f"${s['vendor_cost_mean_usd']:.4f}"
             if s["vendor_cost_mean_usd"] is not None
             else "unreported"
         )
+        total_usd = s.get("vendor_cost_total_usd")
+        total_cost = f"${total_usd:.4f}" if total_usd is not None else "unreported"
+        if s.get("vendor_cost_total_partial"):
+            total_cost += " (partial)"
+        priced_n = s.get("vendor_cost_priced_n")
+        coverage = f"{priced_n}/{s['ok']}" if priced_n is not None else "unreported"
         comp = (
             f"{s['schema_complete_rate'] * 100:.0f}%"
             if s["schema_complete_rate"] is not None
@@ -1142,7 +1154,8 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         )
         lines.append(
             f"| {arm} | {s['n']} | {s['errors']} | {acc} | {avail} | {comp} | {lat} | "
-            f"{s['tokens_est_p50'] or 0:,} | {red} | {cites} | {cost} |"
+            f"{s['tokens_est_p50'] or 0:,} | {red} | {cites} | "
+            f"{mean_cost} | {total_cost} | {coverage} |"
         )
     lines += [
         "",

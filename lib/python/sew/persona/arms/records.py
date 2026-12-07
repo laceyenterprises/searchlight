@@ -262,7 +262,9 @@ class Evidence:
                 result.records.append(self.record("followers", followers, as_of, url))
         return result
 
-    def posts(self, posts: list[Mapping]) -> ArmResult:
+    def posts(
+        self, posts: list[Mapping], *, require_quote_flag: bool = True
+    ) -> ArmResult:
         result = ArmResult()
         if self.account is None:
             return result
@@ -299,6 +301,7 @@ class Evidence:
             if (
                 not (author or url_author or author_profile)
                 or row.get("is_repost") is not False
+                or (require_quote_flag and row.get("is_quote") is not False)
                 or post_id in seen
             ):
                 continue

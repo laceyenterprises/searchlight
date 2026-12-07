@@ -1,15 +1,37 @@
-"""Hermes Agent >= 0.16.0: isolated configuration and SQLite session events.
-
-Verified against 0.16.0 --help and its oneshot/session-store implementation.
-Oneshot stdout is plain final text; state.db is the authoritative tool ledger.
-"""
+"""Hermes Agent 0.16.0: isolated configuration and SQLite session events."""
 from __future__ import annotations
+
+import os
+import re
+import subprocess
+import tempfile
 
 import yaml
 
 from .registry import HarnessSpec
 
-MIN_VERSION = (0, 16, 0)
+QUALIFIED_VERSION = "0.16.0"
+
+
+def version_refusal(binary, env):
+    """Keep launches on the qualified in-process one-shot implementation."""
+    requirement = f"Hermes Agent {QUALIFIED_VERSION} required; set SEW_HERMES_BIN to its executable"
+    try:
+        with tempfile.TemporaryDirectory(prefix="sew-hermes-version-") as home:
+            result = subprocess.run(
+                [binary, "--version"], cwd=home,
+                env={"PATH": env.get("PATH", os.defpath), "HOME": home,
+                     "HERMES_HOME": home, "TMPDIR": home},
+                capture_output=True, encoding="utf-8", errors="replace", timeout=5, check=True,
+            )
+    except (OSError, subprocess.SubprocessError):
+        return f"version check failed; {requirement}"
+    match = re.search(r"^Hermes Agent v(\S+)(?:[ \t]|$)", result.stdout, re.MULTILINE)
+    if match is None:
+        return f"version unverified; {requirement}"
+    if match[1] != QUALIFIED_VERSION:
+        return f"unsupported version; {requirement}"
+    return None
 
 
 def arm_spawn(config, contract, server_config, scratch, source_env, *, harness_auth="account"):
@@ -82,6 +104,6 @@ SPEC = HarnessSpec(
     forbidden_flags=frozenset({"-z", "--oneshot", "-m", "--model", "--provider", "-t", "--toolsets",
                                "--ignore-user-config", "--resume", "-r", "--continue", "-c", "--skills", "-s",
                                "--accept-hooks", "--yolo", "--worktree", "-w", "--tui", "--cli", "--dev"}),
-    native_search=False, oss=True, usage_parser="sew.harnesses.hermes:usage_parser", pricing_key="oss-catalog", min_version=MIN_VERSION,
+    native_search=False, oss=True, usage_parser="sew.harnesses.hermes:usage_parser", pricing_key="oss-catalog",
     code_cell_sandbox="portable",
 )

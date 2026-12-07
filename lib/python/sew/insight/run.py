@@ -173,8 +173,9 @@ def send_http_request(
     return response, error
 
 
-# Persona search still uses the earlier transport helper name.
+# Persona search still uses the original transport helper name.
 _send = send_http_request
+
 
 def _field(body: Any, dotted: str) -> Any:
     for part in dotted.split("."):

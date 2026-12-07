@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from typing import Any, Iterable, Mapping
 from urllib.parse import urlparse
 
-from .schema import PROVIDER_CALL_STATUSES, SchemaError, validate_metrics_record
+from .schema import CACHE_WRITE_TTL_FIELDS, PROVIDER_CALL_STATUSES, SchemaError, validate_metrics_record
 
 TIMESTAMP_KEYS = (
     "queued_at",
@@ -396,7 +396,7 @@ def _normalize_usage_mapping(usage: Mapping[str, Any] | None) -> dict[str, int |
     ):
         normalized["total_billable"] = sum(int(normalized[key] or 0) for key in ("input", "output"))
     # These are subsets of input, not additional disjoint budget buckets.
-    for key in ("cache_write", "cache_write_5m", "cache_write_1h"):
+    for key in ("cache_write", *CACHE_WRITE_TTL_FIELDS):
         if key in usage:
             normalized[key] = _first_int(usage, key)
     return normalized
@@ -418,9 +418,12 @@ def _sum_usage_rows(rows: list[Mapping[str, Any]]) -> dict[str, int] | None:
             value = normalized.get(key)
             if value is not None:
                 totals[key] = totals.get(key, 0) + value
-    for key in ("cache_write", "cache_write_5m", "cache_write_1h"):
-        if normalized_rows and all(isinstance(row.get(key), int) for row in normalized_rows):
-            totals[key] = sum(int(row[key]) for row in normalized_rows)
+    if normalized_rows and all(isinstance(row.get("cache_write"), int) for row in normalized_rows):
+        totals["cache_write"] = sum(int(row["cache_write"]) for row in normalized_rows)
+        for key in CACHE_WRITE_TTL_FIELDS:
+            counts = [int(row[key]) for row in normalized_rows if isinstance(row.get(key), int)]
+            if counts:
+                totals[key] = sum(counts)
     return totals if seen else None
 
 

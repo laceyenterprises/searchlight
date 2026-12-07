@@ -1,0 +1,63 @@
+{
+  "arm": "tavily",
+  "operation": "search",
+  "endpoint": "POST https://api.tavily.com/search",
+  "headers": {
+    "Authorization": "Bearer <TAVILY_API_KEY>"
+  },
+  "params": {
+    "query": "{{QUERY}}",
+    "search_depth": "advanced",
+    "chunks_per_source": 3,
+    "max_results": 10,
+    "topic": "general",
+    "include_answer": false,
+    "include_raw_content": false,
+    "auto_parameters": false,
+    "include_usage": true
+  },
+  "freshness_overlay": {
+    "start_date": "{{AFTER_DATE}}"
+  },
+  "post_steps": [
+    {
+      "op": "fetch",
+      "endpoint": "POST https://api.tavily.com/extract",
+      "params": {
+        "urls": "{{TOP_K_URLS}}",
+        "extract_depth": "advanced",
+        "format": "markdown",
+        "include_usage": true
+      },
+      "top_k": 3,
+      "why": "Best practices: 'For thorough extraction, search first, then pass the URLs to the Extract API.'"
+    }
+  ],
+  "top_k": 10,
+  "pace_seconds": 0.1,
+  "est_cost_usd_per_question": 0.032,
+  "cost_model": "advanced search 2 credits + advanced extract 2 credits per 5 successful URLs (3 URLs) = up to 4 credits; $0.005-$0.008/credit by plan (PAYG $0.008) = $0.020-$0.032. usage.credits is authoritative.",
+  "unverified_fields": {
+    "session_id": {
+      "unverified": true,
+      "note": "Omitted. Best practices mention session tracking, but the Search API reference does not list the field."
+    },
+    "max_results": {
+      "unverified": true,
+      "note": "API reference says default 10 (0-20); the best-practices page says default 5. We pin 10 explicitly, so the conflict does not matter."
+    }
+  },
+  "unverified": true,
+  "docs": [
+    {
+      "url": "https://docs.tavily.com/documentation/best-practices/best-practices-search",
+      "read_on": "2026-11-11",
+      "supports": "query <1500 chars, splitting, depth choice, chunks, raw content vs extract, auto_parameters pitfall"
+    },
+    {
+      "url": "https://docs.tavily.com/documentation/api-reference/endpoint/search",
+      "read_on": "2026-11-11",
+      "supports": "full param table, depth credit costs"
+    }
+  ]
+}
