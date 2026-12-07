@@ -842,14 +842,21 @@ def fake_hermes(tmp_path):
     pytest.param(None, None, "Hermes executable unavailable", id="missing-executable"),
 ])
 def test_live_hermes_refuses_unqualified_binary_before_canary(
-    gap_config, tmp_path, monkeypatch, fake_hermes, version_output, exit_code, refusal
+    gap_config, tmp_path, monkeypatch, version_output, exit_code, refusal
 ):
-    binary = tmp_path / "missing-hermes"
-    if version_output is not None:
-        binary = fake_hermes
+    binary = tmp_path / "configured-hermes"
+    path_bin = tmp_path / "path-bin"
+    path_bin.mkdir()
+    if version_output is None:
+        # A PATH fallback would pass the version check and reach the sandbox guard.
+        fallback = path_bin / "hermes"
+        fallback.write_text('#!/bin/sh\n[ "$1" = --version ] || exit 1\necho "Hermes Agent v0.16.0"\n')
+        fallback.chmod(0o755)
+    else:
         binary.write_text(
             f'#!/bin/sh\n[ "$1" = --version ] || exit 2\necho "{version_output}"\nexit {exit_code}\n'
         )
+        binary.chmod(0o755)
     monkeypatch.setattr(
         gap_workspace, "bench_network_boundary",
         lambda *a, **kw: pytest.fail("refuse the binary before sandbox setup"),
@@ -863,7 +870,7 @@ def test_live_hermes_refuses_unqualified_binary_before_canary(
         "SEW_OSS_ENABLED": "1",
         "SEW_LITELLM_API_KEY": "offline-placeholder",
         "SEW_HERMES_BIN": str(binary),
-        "PATH": os.defpath,
+        "PATH": str(path_bin),
     }
     with pytest.raises(live_harness.LiveHarnessRefused, match=refusal):
         run_live_harness(replace(gap_config, harness_id="hermes"), tmp_path / "runs", environ=environ)
