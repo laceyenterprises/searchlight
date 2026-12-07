@@ -725,6 +725,27 @@ def _persona_run(args):
     return 0
 
 
+def _persona_grade(args):
+    from .persona.catalog import load_set
+    from .persona.grade import grade_run
+    from .persona.run import study_dir
+
+    if os.environ.get(LIVE_ENV) != "1":
+        raise SchemaError(f"persona grading can make paid calls; set {LIVE_ENV}=1")
+    study = load_set(args.set)
+    directory = study_dir(study, args.run_dir)
+    result = grade_run(
+        study,
+        directory,
+        max_usd=args.max_usd,
+        seed=args.seed,
+        judge_model=args.judge_model,
+    )
+    ungraded = sum(cell["status"] == "ungraded" for cell in result["cells"])
+    print(f"Wrote {directory / 'grading' / 'grading.json'} ({ungraded} ungraded cells)")
+    return 0
+
+
 def _persona_import(args):
     from .persona.catalog import load_set
     from .persona.importer import import_arm
@@ -1680,6 +1701,21 @@ def build_parser() -> argparse.ArgumentParser:
         "--approved-plan", type=Path, help="reviewed JSON output from --dry-run"
     )
     persona_run.set_defaults(func=_persona_run)
+    persona_grade = persona_sub.add_parser(
+        "grade", help="score a completed persona run"
+    )
+    persona_grade.add_argument("--set", required=True, help="the frozen study set ID")
+    persona_grade.add_argument("--run-dir", help="existing study directory")
+    persona_grade.add_argument(
+        "--max-usd", required=True, help="approved shared study spend cap"
+    )
+    persona_grade.add_argument(
+        "--seed", type=int, help="recorded seed for blind ordering and intervals"
+    )
+    persona_grade.add_argument(
+        "--judge-model", help="bounded judge model ID (defaults to the run's extractor)"
+    )
+    persona_grade.set_defaults(func=_persona_grade)
     persona_import = persona_sub.add_parser(
         "import", help="add native-harness evidence to a study"
     )

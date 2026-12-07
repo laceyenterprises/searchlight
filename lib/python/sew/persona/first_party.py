@@ -221,6 +221,51 @@ class ReferenceClient:
         number = _count(count)
         return (url, number) if number is not None else None
 
+    def author_posts(self, account: PublicAccount, day) -> list[dict]:
+        """Read a fixed sample of original posts from the exact public account."""
+        if account.platform != "bluesky":
+            return []
+        handle = normalize_handle(account.handle, "account handle")
+        query = urlencode({"actor": handle, "filter": "posts_no_replies", "limit": 30})
+        url = f"https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?{query}"
+        feed = _object(self._get(url, headers={})).get("feed")
+        posts = []
+        seen = set()
+        for entry in feed if isinstance(feed, list) else []:
+            entry = _object(entry)
+            post = _object(entry.get("post"))
+            record = _object(post.get("record"))
+            uri = post.get("uri")
+            if (
+                entry.get("reason")
+                or record.get("reply")
+                or not _matches(_object(post.get("author")).get("handle"), handle)
+                or not isinstance(uri, str)
+                or uri in seen
+            ):
+                continue
+            embed = _object(record.get("embed")).get("$type")
+            media = (
+                {
+                    None: "text",
+                    "app.bsky.embed.images": "image",
+                    "app.bsky.embed.video": "video",
+                    "app.bsky.embed.external": "link",
+                }.get(embed)
+                if isinstance(embed, str) or embed is None
+                else None
+            )
+            if media is None:
+                continue
+            try:
+                published = datetime.fromisoformat(record.get("createdAt")).date()
+            except (TypeError, ValueError):
+                continue
+            if published <= day and isinstance(record.get("text"), str):
+                seen.add(uri)
+                posts.append({"text": record["text"], "format": media})
+        return posts
+
 
 def _matches(value: object, handle: str) -> bool:
     return isinstance(value, str) and value.removeprefix("@").casefold() == handle
@@ -291,6 +336,22 @@ def _pay_ranges(provider: str, row: dict) -> list[dict]:
     return []
 
 
+def _experience_floor(row: dict) -> int | None:
+    # Preserve only an explicit, unambiguous minimum. Job prose can mention
+    # different experience requirements for different skills.
+    description = row.get("descriptionPlain")
+    if not isinstance(description, str):
+        return None
+    floors = re.findall(
+        r"\b(?:at least\s+|minimum(?:\s+of)?\s+)(\d{1,2})\s+years?\b"
+        r"|\b(\d{1,2})\s*\+\s*years?\b",
+        description,
+        re.IGNORECASE,
+    )
+    values = {int(first or second) for first, second in floors}
+    return next(iter(values)) if len(values) == 1 else None
+
+
 def parse_job_board(provider: str, body: object) -> list[dict] | None:
     """Project listed roles, preserving the distinction between empty and unavailable."""
     rows = body if provider == "lever" else _object(body).get("jobs")
@@ -324,5 +385,7 @@ def parse_job_board(provider: str, body: object) -> list[dict] | None:
             job["url"] = url
         if ranges := _pay_ranges(provider, raw):
             job["salary_ranges"] = ranges
+        if (floor := _experience_floor(raw)) is not None:
+            job["experience_years_min"] = floor
         jobs.append(job)
     return jobs
