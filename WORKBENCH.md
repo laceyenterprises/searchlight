@@ -464,7 +464,7 @@ SEW_HARNESS_LIVE=1 modules/search-evaluation-workbench/bin/hq-sew run \
 - **Cost metering.** Each stdio provider server runs behind `sew.mcp_meter`,
   which writes one provider-call record per forwarded `tools/call` request
   into the run's `provider-calls/`. The relay passes messages through by default.
-  The refreshed Firecrawl pin has the restriction described below.
+  Firecrawl has the restriction described below.
   Spend comes from the vendor's response when it reports
   one (Exa `costDollars`, Perplexity `usage.cost`, Tavily and Firecrawl
   credits, including Firecrawl Alexandria's inline `data.creditsCost`). Otherwise
@@ -503,9 +503,10 @@ SEW_HARNESS_LIVE=1 modules/search-evaluation-workbench/bin/hq-sew run \
   missing tool rules, unobserved cells, and unpriced reasons independently of
   model-token accounting. Explicit unpriced rules document gaps rather than
   claiming parity of known dollar amounts.
-  For `firecrawl-mcp@3.42.0`, the stdio relay restricts discovery and calls
-  to the Firecrawl manifest. It rejects `firecrawl_scrape` with an `alexandria`
-  argument before forwarding. A missing relay prevents this pin from launching.
+  Firecrawl launches require the stdio relay, which restricts discovery and calls
+  to the manifest and rejects `firecrawl_scrape` with an `alexandria` argument
+  before forwarding. Launches matching only the manifest's `firecrawl@baseline`
+  configuration keep server-defined tool exposure.
   Exa's text-only MCP responses fall back to the published search/contents
   rates; `costDollars` still wins when present. Its stdio search default is
   `auto`, with `DEFAULT_SEARCH_TYPE` respected. Parallel search prices only an
