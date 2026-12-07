@@ -15,7 +15,7 @@ from conftest import MODULE_ROOT
 from sew import agent_lane
 from sew.arms import PROVIDER_SERVER_NAMES
 from sew.cost_model import load_price_table, vendor_call, vendor_call_cost
-from sew.insight.catalog import slots
+from sew.insight.catalog import InsightError, _read_json, slots
 from sew.mcp_meter import metered_server_config, parallel_search_settings
 from sew.pricing_coverage import (
     configured_pricing_tools,
@@ -573,35 +573,65 @@ def test_discovery_coverage_requires_observed_matching_identity(tmp_path, change
 VENDOR_MODEL_SELECTORS = {("brave", "research"), ("firecrawl", "research"), ("tavily", "research")}
 
 
+def _cli_models(cli, path):
+    if not isinstance(cli, list) or not all(isinstance(arg, str) for arg in cli):
+        raise InsightError(f"{path}: params.cli must be a list of strings")
+    if not cli:
+        return
+    executable = Path(cli[0]).name
+    if executable not in ("claude", "codex"):
+        return
+    args = iter(cli[1:])
+    for arg in args:
+        if arg == "--":
+            break
+        if arg == "--model" or (executable == "codex" and arg == "-m"):
+            model = next(args, "")
+        elif arg.startswith("--model="):
+            model = arg.removeprefix("--model=")
+        elif executable == "codex" and arg.startswith("-m"):
+            model = arg.removeprefix("-m").removeprefix("=")
+        else:
+            continue
+        if not model.strip() or model.startswith("-"):
+            raise InsightError(f"{path}: params.cli option {arg!r} requires a model ID")
+        yield model
+
+
 def _profile_price_needs(directory):
-    """Collect literal model IDs and vendor tariffs from insight profiles."""
+    """Check each insight profile's filename and collect its pricing needs."""
     needs = set()
     for path in sorted(directory.glob("*.json")):
-        if path.name == "_shared.json":
+        if path.name.startswith("_"):
             continue
-        profile = json.loads(path.read_text())
+        identity = path.stem.split(".", 2)[:2]
+        if len(identity) != 2 or not all(identity):
+            raise InsightError(f"{path}: expected a profile filename of <arm>.<operation>[.<variant>].json")
+        profile = _read_json(path)
         arm, operation = profile.get("arm"), profile.get("operation")
-        assert [arm, operation] == path.stem.split(".", 2)[:2], (
-            f"{path}: arm and operation must match the profile filename "
-            f"(got arm={arm!r}, operation={operation!r})"
-        )
-        params = profile["params"]
+        if [arm, operation] != identity:
+            raise InsightError(
+                f"{path}: arm and operation must match the profile filename "
+                f"(got arm={arm!r}, operation={operation!r})"
+            )
+        params = profile.get("params")
+        if not isinstance(params, dict):
+            raise InsightError(f"{path}: params must be an object")
         models = []
         if "model" in params:
             model = params["model"]
-            assert isinstance(model, str), f"{path}: params.model must be a string"
+            if not isinstance(model, str):
+                raise InsightError(f"{path}: params.model must be a string")
             if (arm, operation) not in VENDOR_MODEL_SELECTORS:
                 models.append(model)
-        cli = params.get("cli", [])
-        assert isinstance(cli, list) and all(isinstance(arg, str) for arg in cli), (
-            f"{path}: params.cli must be a list of strings"
-        )
-        models.extend(value for flag, value in zip(cli, cli[1:]) if flag in ("-m", "--model"))
-        models.extend(arg.removeprefix("--model=") for arg in cli if arg.startswith("--model="))
+        models.extend(_cli_models(params.get("cli", []), path))
         # Placeholder values resolve from the run configuration.
         needs.update(("model", model) for model in models if not slots(model))
         if arm == "exa" and "effort" in params:
-            needs.add(("exa", f"agent:{params['effort']}"))
+            effort = params["effort"]
+            if not isinstance(effort, str):
+                raise InsightError(f"{path}: params.effort must be a string")
+            needs.add(("exa", f"agent:{effort}"))
         if arm == "exa" and "type" in params:
             needs.add(("exa", f"search:{params['type']}"))
         if arm == "parallel" and "processor" in params:
@@ -644,6 +674,7 @@ def test_every_model_and_tool_a_profile_names_has_a_price_row():
         ("new-provider", "research", {"model": "mistral/example-model"}),
         ("codex-native", "search", {"cli": ["codex", "exec", "--model", "mistral/example-model"]}),
         ("codex-native", "search", {"cli": ["codex", "exec", "-m", "mistral/example-model"]}),
+        ("codex-native", "search", {"cli": ["codex", "exec", "-mmistral/example-model"]}),
         ("claude-native", "search", {"cli": ["claude", "--model=mistral/example-model"]}),
         ("tavily", "search", {"model": "mistral/example-model"}),
     ],
@@ -664,6 +695,9 @@ def test_profile_price_needs_includes_models_with_unfamiliar_ids(tmp_path, arm, 
         ("codex-native", "search", {"cli": ["codex", "exec", "--model", "{{CODEX_MODEL}}"]}, set()),
         ("codex-native", "search", {"cli": ["codex", "exec", "-m", "{{CODEX_MODEL}}"]}, set()),
         ("claude-native", "search", {"cli": ["claude", "--model={{EXTRACTOR_MODEL}}"]}, set()),
+        ("new-provider", "search", {"cli": ["python", "-m", "searchlight.runner"]}, set()),
+        ("new-provider", "search", {"cli": ["uv", "run", "-m", "searchlight.runner"]}, set()),
+        ("codex-native", "search", {"cli": ["codex", "exec", "--", "--model=prompt"]}, set()),
     ],
 )
 def test_profile_price_needs_exempts_vendor_selectors_and_placeholders(
@@ -679,7 +713,7 @@ def test_profile_price_needs_rejects_non_string_models(tmp_path, model):
     path = tmp_path / "claude-native.research.json"
     profile = {"arm": "claude-native", "operation": "research", "params": {"model": model}}
     path.write_text(json.dumps(profile))
-    with pytest.raises(AssertionError, match=r"params\.model must be a string") as exc:
+    with pytest.raises(InsightError, match=r"params\.model must be a string") as exc:
         _profile_price_needs(tmp_path)
     assert str(path) in str(exc.value)
 
@@ -697,7 +731,39 @@ def test_profile_price_needs_rejects_non_string_models(tmp_path, model):
 def test_profile_price_needs_rejects_invalid_identity(tmp_path, identity):
     path = tmp_path / "exa.research.xhigh.json"
     path.write_text(json.dumps({**identity, "params": {"effort": "xhigh"}}))
-    with pytest.raises(AssertionError, match="must match the profile filename") as exc:
+    with pytest.raises(InsightError, match="must match the profile filename") as exc:
+        _profile_price_needs(tmp_path)
+    assert str(path) in str(exc.value)
+
+
+@pytest.mark.parametrize("args", [["--model"], ["-m"], ["--model="], ["-m", "--quiet"]])
+def test_profile_price_needs_rejects_missing_cli_model(tmp_path, args):
+    path = tmp_path / "codex-native.search.json"
+    path.write_text(json.dumps({
+        "arm": "codex-native", "operation": "search", "params": {"cli": ["codex", "exec", *args]},
+    }))
+    with pytest.raises(InsightError, match="requires a model ID") as exc:
+        _profile_price_needs(tmp_path)
+    assert str(path) in str(exc.value)
+
+
+@pytest.mark.parametrize(
+    "filename,text,message",
+    [
+        ("exa.json", '{"arm": "exa", "operation": "research", "params": {}}', "filename"),
+        ("exa.research.json", "[]", "JSON object"),
+        ("exa.research.json", "{", "cannot load"),
+        (
+            "exa.research.json",
+            '{"arm": "exa", "operation": "research", "params": {"effort": 2}}',
+            r"params\.effort must be a string",
+        ),
+    ],
+)
+def test_profile_price_needs_reports_invalid_profile_path(tmp_path, filename, text, message):
+    path = tmp_path / filename
+    path.write_text(text)
+    with pytest.raises(InsightError, match=message) as exc:
         _profile_price_needs(tmp_path)
     assert str(path) in str(exc.value)
 
