@@ -25,6 +25,22 @@ def is_private(manifest):
     return "private" in (manifest["topic"]["visibility"], manifest.get("visibility"))
 
 
+def read_previous_run(run_dir, manifest):
+    previous = manifest["previous_run"]
+    if Path(previous).name != previous or previous in {".", ".."}:
+        raise TopicError("invalid previous_run in topic history")
+    sibling = run_dir.parent / previous
+    location = manifest.get("previous_run_dir")
+    directory = Path(location) if location and not sibling.is_dir() else sibling
+    earlier = read_manifest(directory)
+    if (
+        earlier["topic"]["id"] != manifest["topic"]["id"]
+        or earlier["run_id"] != previous
+    ):
+        raise TopicError("previous_run points to a different topic run")
+    return directory, earlier
+
+
 def brief_path(run_dir, manifest):
     directory = manifest.get("brief_dir")
     return (Path(directory) if directory else run_dir / "brief") / "brief.json"

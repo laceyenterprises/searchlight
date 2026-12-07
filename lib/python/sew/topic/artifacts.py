@@ -79,7 +79,7 @@ def write_artifacts(destinations, contents, *, private):
     names = [path.name for path in destinations]
     if private:
         private_path(directory)
-    directory.mkdir(parents=True, exist_ok=True)
+    directory.mkdir(mode=0o700 if private else 0o777, parents=True, exist_ok=True)
     with TemporaryDirectory(dir=directory, prefix=".topic-") as staging:
         staged = [Path(staging) / name for name in names]
         for path, content in zip(staged, contents, strict=True):

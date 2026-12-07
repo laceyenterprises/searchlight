@@ -8,7 +8,7 @@ from .brief import _evidence
 from .catalog import TopicError
 from .freeze import frozen_set_path, read_frozen_topic
 from .guards import private_path
-from .history import brief_path, is_private, read_brief, read_manifest
+from .history import brief_path, is_private, read_brief, read_manifest, read_previous_run
 from .run import _plan_frozen_run
 
 
@@ -38,9 +38,19 @@ def _topic_path(manifest, override):
 
 
 def _verified_sources(run_dir, manifest, ids):
-    path = brief_path(run_dir, manifest)
-    if path.is_file():
-        brief = read_brief(path, manifest)
+    local = run_dir / "brief/brief.json"
+    preferred = brief_path(run_dir, manifest)
+    paths = (local,) if preferred == local else (preferred, local)
+    for path in paths:
+        if not path.is_file():
+            continue
+        try:
+            brief = read_brief(path, manifest)
+        except TopicError:
+            if preferred == local:
+                raise
+            # A shared --out directory may now contain another run's brief.
+            continue
         by_question = {q["id"]: q["sources"] for q in brief["questions"]}
         if ids <= by_question.keys():
             return brief["sources"], {qid: by_question[qid] for qid in ids}
@@ -86,21 +96,9 @@ def _stale_questions(run_dir, manifest, frozen, freshness_days, today):
                 del remaining[qid]
         # A partial refresh omits fresh questions. Use their latest evidence in
         # this lineage so they can become stale on a subsequent refresh.
-        previous = manifest.get("previous_run")
-        if not previous or not remaining:
+        if not manifest.get("previous_run") or not remaining:
             break
-        if Path(previous).name != previous or previous in {".", ".."}:
-            raise TopicError("invalid previous_run in topic refresh history")
-        sibling = run_dir.parent / previous
-        location = manifest.get("previous_run_dir")
-        run_dir = Path(location) if location and not sibling.is_dir() else sibling
-        earlier = read_manifest(run_dir)
-        if (
-            earlier["topic"]["id"] != manifest["topic"]["id"]
-            or earlier["run_id"] != previous
-        ):
-            raise TopicError("previous_run points to a different topic run")
-        manifest = earlier
+        run_dir, manifest = read_previous_run(run_dir, manifest)
     return stale
 
 

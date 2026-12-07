@@ -13,6 +13,7 @@ from conftest import KEYS, Transport, _profiles
 from sew import cli
 from sew.insight.run import read_json, write_json
 from sew.providers import CredentialResolver, HttpResponse
+from sew.topic import run as topic_runner
 from sew.topic.artifacts import sha256
 from sew.topic.catalog import TopicError
 from sew.topic.freeze import freeze_topic
@@ -166,6 +167,100 @@ def test_refresh_all_cli_uses_refrozen_set(history, capsys):
     assert list(run.parent.iterdir()) == [run]
 
 
+def test_refresh_live_cli_passes_writer_options(history, monkeypatch, capsys):
+    _, run, _ = history
+    transport_options = {}
+
+    def writer_transport(**options):
+        transport_options.update(options)
+
+    def execute(plan, *, writer):
+        writer()
+        return {"questions": plan["questions"]}
+
+    monkeypatch.setenv(cli.LIVE_ENV, "1")
+    monkeypatch.setattr(cli, "HarnessJudgeTransport", writer_transport)
+    monkeypatch.setattr(topic_runner, "execute_topic_run", execute)
+    args = [
+        "topic",
+        "refresh",
+        "--run",
+        str(run),
+        "--all",
+        "--extractor-harness",
+        "codex",
+        "--harness-auth",
+        "account",
+    ]
+    assert cli.main(args) == 0
+    assert json.loads(capsys.readouterr().out)["questions"] == [
+        "stale",
+        "fresh",
+        "unanswered",
+    ]
+    assert transport_options["model_id"] == "fake-1"
+    assert transport_options["harness_id"] == "codex"
+    assert transport_options["harness_auth"] == "account"
+    assert transport_options["claude_broker_provider"] is None
+
+
+@pytest.mark.parametrize("keep_local_brief", [False, True])
+def test_refresh_recovers_lineage_after_shared_brief_is_replaced(
+    history, tmp_path, keep_local_brief
+):
+    _, run, manifest = history
+    output = tmp_path / "shared"
+    original = run / "brief/brief.json"
+    brief = read_json(original)
+    manifest["brief_dir"] = str(output)
+    write_json(run / "manifest.json", manifest)
+    write_json(output / "brief.json", brief)
+    if not keep_local_brief:
+        original.unlink()
+        grading = run / "grading"
+        claim = "The garden opens at noon."
+        write_json(grading / "sources.json", {"sources": brief["sources"]})
+        write_json(
+            grading / "extract/fresh/parallel.search.json",
+            {
+                "arm_id": "parallel.search",
+                "question_id": "fresh",
+                "claims": [{"url": RECENT, "text": claim}],
+            },
+        )
+        write_json(
+            grading / "verify/regulator.json", {"url": RECENT, "verdicts": {claim: 1}}
+        )
+        write_json(
+            grading / "clusters/fresh.json",
+            {"clusters": [{"id": "fresh-k1", "members": ["parallel.search#1"]}]},
+        )
+        for qid in ("fresh", "unanswered"):
+            write_json(grading / "stance" / f"{qid}.json", {"pairs": []})
+
+    plan = plan_topic_refresh(run, today=TODAY)
+    assert plan["questions"] == ["stale"]
+    refreshed = Path(plan["run_dir"])
+    refreshed_manifest = {
+        **manifest,
+        "run_id": plan["run_id"],
+        "run_date": TODAY.isoformat(),
+        "previous_run": manifest["run_id"],
+        "questions": plan["questions"],
+    }
+    write_json(refreshed / "manifest.json", refreshed_manifest)
+    _brief(
+        refreshed,
+        refreshed_manifest,
+        [_question("stale", (NEW,))],
+        {NEW: TODAY.isoformat()},
+    )
+
+    assert plan_topic_refresh(refreshed, today=date(2026, 12, 8))["questions"] == [
+        "fresh"
+    ]
+
+
 def test_private_refresh_executes_only_stale_cells(history, tmp_path, insight_helpers):
     topic, run, manifest = history
     profiles = _profiles(tmp_path)
@@ -307,6 +402,36 @@ def test_diff_reports_each_change_and_skipped_questions(tmp_path, capsys):
         )
     )
     assert not (old / "brief/diff.json").exists()
+
+
+def test_same_day_diff_uses_lineage_when_timestamps_tie(tmp_path):
+    older, middle, newer = (tmp_path / name for name in ("older", "middle", "newer"))
+    run_date = TODAY.isoformat()
+    timestamp = f"{run_date}T12:00:00Z"
+    old_manifest = _manifest(older, run_date, [], created_at=timestamp)
+    _manifest(middle, run_date, [], previous_run=older.name)
+    new_manifest = _manifest(
+        newer, run_date, [], created_at=timestamp, previous_run=middle.name
+    )
+    old_output = _brief(older, old_manifest, [], {})
+    new_output = _brief(newer, new_manifest, [], {})
+
+    assert cli.main(["topic", "diff", "--run", str(newer), "--run", str(older)]) == 0
+    diff = read_json(new_output / "diff.json")
+    assert (diff["older_run"], diff["newer_run"]) == (older.name, newer.name)
+    assert not (old_output / "diff.json").exists()
+
+
+def test_same_day_diff_refuses_ambiguous_order(tmp_path, capsys):
+    first, second = (tmp_path / name for name in ("first", "second"))
+    outputs = [
+        _brief(run, _manifest(run, TODAY.isoformat(), []), [], {})
+        for run in (first, second)
+    ]
+
+    assert cli.main(["topic", "diff", "--run", str(first), "--run", str(second)]) == 2
+    assert "cannot order same-day topic runs" in capsys.readouterr().err
+    assert all(not (output / "diff.json").exists() for output in outputs)
 
 
 @pytest.mark.parametrize("in_git", [True, False])

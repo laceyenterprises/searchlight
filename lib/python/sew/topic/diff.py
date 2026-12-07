@@ -5,7 +5,7 @@ from .brief_render import _md
 from .catalog import TopicError
 from .citations import MARKER
 from .guards import private_path
-from .history import brief_path, is_private, read_brief, read_manifest
+from .history import brief_path, is_private, read_brief, read_manifest, read_previous_run
 
 
 def _answer(question):
@@ -115,13 +115,44 @@ def _check_private_destination(path, *, private, newer_private):
             raise TopicError("cannot write a private diff beside a public run's brief")
 
 
+def _follows(run, earlier):
+    directory, manifest = run
+    seen = {manifest["run_id"]}
+    while manifest.get("previous_run"):
+        directory, manifest = read_previous_run(directory, manifest)
+        run_id = manifest["run_id"]
+        if run_id in seen:
+            raise TopicError("cycle in topic diff history")
+        if run_id == earlier["run_id"]:
+            return True
+        seen.add(run_id)
+    return False
+
+
+def _ordered_runs(first, second):
+    _, left = first
+    _, right = second
+    if left["run_date"] != right["run_date"]:
+        return sorted((first, second), key=lambda run: run[1]["run_date"])
+    left_at, right_at = left.get("created_at"), right.get("created_at")
+    if left_at and right_at and left_at != right_at:
+        return (first, second) if left_at < right_at else (second, first)
+    left_follows_right = _follows(first, right)
+    right_follows_left = _follows(second, left)
+    if left_follows_right != right_follows_left:
+        return (second, first) if left_follows_right else (first, second)
+    raise TopicError(
+        "cannot order same-day topic runs without distinct timestamps or lineage"
+    )
+
+
 def diff_topic_runs(first, second):
     runs = [(directory, read_manifest(directory)) for directory in (first, second)]
     if runs[0][1]["topic"]["id"] != runs[1][1]["topic"]["id"]:
         raise TopicError("diff requires two runs of the same topic")
     if first.resolve() == second.resolve():
         raise TopicError("diff requires two different topic runs")
-    runs.sort(key=lambda run: (run[1]["run_date"], run[1].get("created_at", "")))
+    runs = _ordered_runs(*runs)
     paths = [brief_path(directory, manifest) for directory, manifest in runs]
     private_runs = [is_private(manifest) for _, manifest in runs]
     _check_private_destination(

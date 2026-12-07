@@ -2,8 +2,10 @@
 
 import copy
 import json
+import os
 import re
 from html.parser import HTMLParser
+from stat import S_IMODE
 
 import pytest
 
@@ -472,7 +474,12 @@ def test_retry_uses_checker_reason_and_writes_validated_brief(
 ):
     writer, judge = stub_models(replies=[{**REPLY, "answer": [CLAIM, ANSWER[1]]}])
     output = tmp_path / "custom-brief"
-    result = _brief(graded_run, writer, judge, out=output)
+    previous_umask = os.umask(0o022)
+    try:
+        result = _brief(graded_run, writer, judge, out=output)
+    finally:
+        os.umask(previous_umask)
+    assert S_IMODE(output.stat().st_mode) == 0o700
     q, empty = result["questions"]
     assert q["strength"] == "contested"  # Overrides the model's label.
     assert len(q["conflicts"]) == 1
