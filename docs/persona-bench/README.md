@@ -57,8 +57,10 @@ sew persona remeasure --pack ./persona-pack --baseline me.csv   # months later: 
 - **Your own profile stays local.** Put your own handles in `optout.txt` beside the persona spec, or pass `--optout`.
   The persona spec may not name a handle or a URL. `--baseline` is read on your machine after every provider call has
   finished, and it is never sent anywhere. If the CSV is malformed, the dated refresh is still saved with its
-  spend and public observations. Refresh queries reuse the pack's saved themes. They omit the original persona
-  description, skills, audiences, platforms and exclusions, so those criteria can affect comparability.
+  spend and public observations. The refresh README counts withheld voices. If writing the refresh fails after
+  the ledger is initialized, the error reports committed spend. Refresh queries reuse the pack's saved themes.
+  They omit the original persona description, skills, audiences, platforms and exclusions, so those criteria can
+  affect comparability.
 - **The pack.** It holds `voices.csv` (with follower tiers), `metrics.csv` (each value with its source, date and truth
   tier, or `unverified`), `content.md`, `places.md`, `signals.md`, a phone-first `pack.html`, a README and the
   resolved recipe. `--max-usd` is a hard cap that includes extraction.

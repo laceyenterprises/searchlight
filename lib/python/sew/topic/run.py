@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import os
 from datetime import UTC, date, datetime
+from errno import ELOOP
 from fcntl import LOCK_EX, flock
 from pathlib import Path
 from uuid import uuid4
@@ -465,7 +466,16 @@ def release_topic_hold(plan, release):
         raise TopicError("--release-confirmed-hold requires ARM=USD") from None
     run_dir = Path(plan["run_dir"])
     _check_run_path(run_dir, plan["state_root"], plan["topic"].visibility)
-    fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    except (FileNotFoundError, NotADirectoryError):
+        raise TopicError("releasing a hold requires an existing topic run") from None
+    except OSError as exc:
+        if exc.errno == ELOOP:
+            raise TopicError(
+                "releasing a hold requires a topic run without symbolic links"
+            ) from None
+        raise
     try:
         flock(fd, LOCK_EX)
         previous = _resume_manifest(plan)

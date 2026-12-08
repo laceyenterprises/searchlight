@@ -145,10 +145,10 @@ def topic_grade_case(tmp_path, insight_helpers, monkeypatch):
 
     run_dir = Path(plan["run_dir"])
 
-    def grade(*, stance_reply=None, **options):
+    def grade(*, stance_reply=None, path=run_dir, **options):
         model.stance_reply = stance_reply
         return grade_topic_run(
-            run_dir,
+            path,
             **{
                 "extractor": lambda: model,
                 "judge": lambda: model,
@@ -422,6 +422,29 @@ def test_grading_refuses_a_run_outside_state_root(topic_grade_case, tmp_path):
     with pytest.raises(TopicError, match="under the configured state root"):
         grade(state_root=tmp_path / "other-state")
     assert seen == []
+
+
+def test_grading_accepts_a_symlinked_state_root(topic_grade_case, tmp_path):
+    run_dir, root, _, _, grade = topic_grade_case
+    alias = tmp_path / "state-alias"
+    alias.symlink_to(root, target_is_directory=True)
+    result = grade(state_root=alias, path=alias / run_dir.relative_to(root))
+    assert result["errors"] == []
+    assert (run_dir / "grading/sources.json").is_file()
+
+
+def test_grading_keeps_inventory_after_a_clustering_error(topic_grade_case, monkeypatch):
+    run_dir, _, _, seen, grade = topic_grade_case
+
+    def fail(*args, **kwargs):
+        raise ins.InsightError("fixture cluster failure")
+
+    monkeypatch.setattr(ins, "cluster_claims", fail)
+    result = grade()
+    assert result["errors"] == ["hours: fixture cluster failure"]
+    assert (run_dir / "grading/sources.json").is_file()
+    assert not (run_dir / "grading/clusters/hours.json").exists()
+    assert all(payload["instructions"] != STANCE for payload in seen)
 
 
 def test_changed_frozen_set_is_refused_before_grading(topic_grade_case):

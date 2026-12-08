@@ -146,10 +146,10 @@ Quote YAML values that could read as a number, date or boolean, such as `"NO"` f
    service call, when the topic file or frozen set is not the approved one; with them, the topic must declare `arms`.
 7. **Grade.** `sew topic grade --run R --extractor-model M --judge-model J` extracts claims, clusters them per question
    and checks each claim on the page it cites, using the INS grader without its value step. It then writes:
-   - `grading/sources.json`: every cited URL with its domain, capture status and date, the arms that cited it, and
-     its tier. Tiers come from rules, never from a model: `preferred` is a domain in `sources.prefer`; `official` is
-     a government, legislature or court host, or a publisher's own terms or policy page when the question names that
-     publisher; `other` is everything else.
+   - `grading/sources.json` lists cited URLs with capture records, including each domain, capture status and date,
+     citing arms and tier. Questions with absent capture records appear in `questions_with_missing_captures`.
+     A domain in `sources.prefer` is `preferred`. A government, legislature or court host is `official`, as is
+     a publisher's own terms or policy page when the question names that publisher. Everything else is `other`.
    - `grading/stance/<question>.json`: for pairs of verified claim clusters that share content words, at most 40 per
      question, the judge's label (`agree`, `conflict` or `unrelated`) and a one-line reason. The judge sees claim
      texts only, with no arm ids and no URLs.
@@ -220,7 +220,7 @@ right for you.
   A resumed run keeps the cap it started with unless you pass `--max-usd` again. Requests still open when a run was
   interrupted stay held against the cap. After confirming a request was unbilled with the provider, invoke
   `sew topic run` with the usual `--topic`, `--extractor-model` and `--run` plus `--release-confirmed-hold ARM=USD`.
-  This updates the ledger without making calls.
+  This updates the ledger without making calls. An empty or malformed release amount fails without making calls.
 - **Model-call bound.** Every model call for a run, failed ones included, is counted in `<run>/model-calls.json`,
   across `run`, `grade` and `brief` and across resumes. Each command stops with a clear message when the count
   reaches its `--max-model-calls`. The run's default is the number of questions × (2 + the number of arms): two
@@ -233,9 +233,10 @@ right for you.
 
 ## Refresh and diff
 
-- **Refresh.** `sew topic refresh --run R` starts a new run for the questions whose oldest verified source is older
-  than `freshness_days`, or for every question with `--all`. The new run records `previous_run`, reuses the frozen
-  set unless the topic was re-frozen, and keeps the previous extractor, cap and model-call bound. A topic cap that is
+- **Refresh.** `sew topic refresh --run R` starts a new run for questions whose oldest verified source is older
+  than `freshness_days` or whose grading inventory records missing captures. Pass `--all` to refresh every question.
+  The new run records `previous_run`, reuses the frozen set unless the topic was re-frozen, and keeps the previous
+  extractor, cap and model-call bound. A topic cap that is
   now lower takes precedence. `--dry-run` previews the selection, and a live refresh needs `SEW_HARNESS_LIVE=1`. A
   refresh of a private run stays private. Grade and brief the new run as before.
 - **Diff.** `sew topic diff --run A --run B` compares two briefs. For each question it reports the strength change,

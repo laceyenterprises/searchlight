@@ -884,7 +884,7 @@ def _topic_run(args):
         expect_topic_digest=args.expect_topic_digest,
         expect_set_digest=args.expect_set_digest,
     )
-    if args.release_confirmed_hold:
+    if args.release_confirmed_hold is not None:
         if not args.run or args.dry_run:
             raise SchemaError("--release-confirmed-hold requires --run without --dry-run")
         print(json.dumps(release_topic_hold(plan, args.release_confirmed_hold), indent=2))

@@ -1392,14 +1392,15 @@
       "statuses = Counter((outcome['status'] for outcomes in runner.outcomes.values() for outcome in outcomes))"
     ],
     "persona/research.py": [
-      "records, _, outcomes = collect_steps(plan, cell, steps, attempt, self.credentials)",
+      "records, _, outcomes = collect_steps(plan, cell, steps, attempt, self.credentials, current_day=today)",
       "self.outcomes = defaultdict(list)",
       "status: 'blocked'"
     ],
     "persona/remeasure.py": [
       "delta, unit, status = _change(before, after, field)",
       "status == 'missing'",
-      "status == 'observed'"
+      "status == 'observed'",
+      "status == 'withheld'"
     ]
   },
   "inventoryNotes": [

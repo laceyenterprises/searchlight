@@ -329,12 +329,14 @@ def _write_diff(directory, day, runner, voices, previous, captured, baseline):
         )
     missing = sum(status == "missing" for _, _, status, _ in voice_rows)
     observed = sum(status == "observed" for _, _, status, _ in voice_rows)
+    withheld = sum(status == "withheld" for _, _, status, _ in voice_rows)
     started = runner.plan.day
     window = f"on {day}" if started == day else f"from {started} to {day}"
     (directory / "README.md").write_text(
         f"# Persona remeasurement\n\nRefreshed {window} UTC. "
         f"${runner.ledger.total():f} committed of ${runner.cap:f}. "
-        f"{observed} voices with current metrics, {missing} missing metrics, {excluded} excluded.\n\n"
+        f"{observed} voices with current metrics, {missing} missing metrics, "
+        f"{withheld} withheld, {excluded} excluded.\n\n"
         "[Voice statuses](voices.csv) use the original pack's IDs and follower tiers. "
         "Anonymous voices have no saved identity. Withheld voices no longer qualify for named output.\n\n"
         "[Metric changes](changes.csv) require a later dated observation. "
@@ -421,6 +423,7 @@ def remeasure(
 
     # Serialize paid refreshes, with a lock the OS releases if a process dies.
     fd = None
+    ledger = None
     try:
         fd = os.open(pack, os.O_RDONLY | os.O_DIRECTORY)
         flock(fd, LOCK_EX)
@@ -452,7 +455,8 @@ def remeasure(
         if baseline_error is not None:
             raise PersonaError(f"{baseline_error}. Refresh saved to {directory}") from None
     except OSError:
-        raise PersonaError("could not write the remeasurement") from None
+        spend = f" (${ledger.total():f} committed)" if ledger is not None else ""
+        raise PersonaError(f"could not write the remeasurement{spend}") from None
     finally:
         if fd is not None:
             os.close(fd)

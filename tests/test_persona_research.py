@@ -759,9 +759,11 @@ def test_remeasurement_withholds_voice_without_current_count(refresh):
     ]
     assert _rows(output / "changes.csv") == []
     assert len(kwargs["transport"].calls) == 1
+    assert "1 withheld" in (output / "README.md").read_text()
 
 
-def test_remeasurement_keeps_results_when_baseline_is_malformed(refresh):
+@pytest.mark.parametrize("data", [b"followers\n12.5\n", b"followers\n\xff\n"])
+def test_remeasurement_keeps_results_when_baseline_is_malformed(refresh, data):
     from sew.persona.remeasure import remeasure
 
     pack, day, kwargs = refresh
@@ -771,12 +773,26 @@ def test_remeasurement_keeps_results_when_baseline_is_malformed(refresh):
     with pytest.raises(PersonaError, match="baseline CSV must be a readable file"):
         remeasure(pack, baseline_path=baseline, **kwargs)
     assert kwargs["transport"].calls == []
-    baseline.write_text("followers\n12.5\n")
+    baseline.write_bytes(data)
     with pytest.raises(PersonaError, match="Refresh saved to"):
         remeasure(pack, baseline_path=baseline, **kwargs)
     assert (output / "metrics.csv").is_file()
     assert f"Refreshed on {day} UTC" in (output / "README.md").read_text()
     assert not (output / "tier-gaps.csv").exists()
+
+
+def test_remeasurement_reports_committed_spend_when_write_fails(refresh, monkeypatch):
+    from sew.persona import remeasure as remeasurement
+
+    def fail(*args):
+        raise OSError("fixture disk error")
+
+    pack, day, kwargs = refresh
+    monkeypatch.setattr(remeasurement, "_write_diff", fail)
+    with pytest.raises(PersonaError, match=r"remeasurement \(\$0\.[0-9]+ committed\)"):
+        remeasurement.remeasure(pack, **kwargs)
+    assert kwargs["transport"].calls
+    assert not (pack / f"remeasure-{day}").exists()
 
 
 def test_research_reports_committed_spend_when_pack_write_fails(inputs, monkeypatch):

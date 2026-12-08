@@ -279,6 +279,14 @@ def test_private_name_matches_whole_tokens(publication, monkeypatch):
     assert reports.check(publication) == []
 
 
+@pytest.mark.parametrize(('content', 'name'), [
+    ('Synthetic\nDisplay   Name', 'SYNTHETIC Display Name'),
+    ('https://www.fixture.bsky.social/', '@Fixture.Bsky.Social'),
+])
+def test_private_name_normalizes_case_and_wrapped_text(content, name):
+    assert reports.has_private_name(content, [name])
+
+
 @pytest.mark.parametrize('damage', ['missing', 'render'])
 def test_earlier_errors_do_not_skip_later_report(publication, damage):
     first = publication / 'reports' / reports.REPORTS[0] / 'REPORT.md'

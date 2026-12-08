@@ -82,7 +82,7 @@ def _stage_artifacts(directory, names, locked_run):
     fd = None
     try:
         if locked_run is not None:
-            if directory != locked_run:
+            if not os.path.samefile(directory, locked_run):
                 fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
                 try:
                     flock(fd, LOCK_EX | LOCK_NB)

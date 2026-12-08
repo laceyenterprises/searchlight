@@ -272,19 +272,25 @@ def grade_topic_run(
 ):
     """Grade a frozen topic run using its cumulative model-call counter."""
     root = Path(state_root or default_state_root()).expanduser().resolve()
-    run_dir = run_dir.absolute()
-    if not run_dir.is_relative_to(root / "topic" / "runs"):
+    runs_root = root / "topic" / "runs"
+    run_dir = run_dir.expanduser()
+    if run_dir.name in {"", ".", ".."}:
         raise TopicError("topic grading requires a run under the configured state root")
-    manifest_path = run_dir / "manifest.json"
-    topic = read_json(manifest_path).get("topic")
-    if not topic:
-        raise TopicError("grading requires a topic run")
-    private = topic["visibility"] == "private"
-    _check_run_path(run_dir, root / "topic" / "runs", topic["visibility"])
+    # Resolve aliases in the parent while keeping the run itself subject to NOFOLLOW.
+    run_dir = run_dir.parent.resolve() / run_dir.name
+    if not run_dir.is_relative_to(runs_root):
+        raise TopicError("topic grading requires a run under the configured state root")
+    _check_run_path(run_dir, runs_root, "public")
     fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         flock(fd, LOCK_EX)
-        manifest = read_json(manifest_path)
+        manifest = read_json(run_dir / "manifest.json")
+        topic = manifest.get("topic")
+        if not topic:
+            raise TopicError("grading requires a topic run")
+        private = topic["visibility"] == "private"
+        if private:
+            _check_run_path(run_dir, runs_root, topic["visibility"])
         if extractor_model != manifest["extractor_model"]:
             raise TopicError("grade with the extractor model pinned by the topic run")
         path = Path(manifest["set_path"])

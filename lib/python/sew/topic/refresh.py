@@ -3,6 +3,7 @@
 from datetime import UTC, date, datetime
 from pathlib import Path
 
+from ..insight.run import read_json
 from .artifacts import sha256, topic_bytes
 from .brief import _evidence
 from .catalog import TopicError
@@ -65,6 +66,17 @@ def _verified_sources(run_dir, manifest, ids):
         ) from None
 
 
+def _missing_captures(run_dir):
+    try:
+        inventory = read_json(run_dir / "grading/sources.json")
+    except (OSError, ValueError):
+        # Older runs may have only a brief, which can still supply dated evidence.
+        return ()
+    if not isinstance(inventory, dict):
+        return ()
+    return inventory.get("questions_with_missing_captures", ())
+
+
 def _stale_questions(run_dir, manifest, frozen, freshness_days, today):
     remaining = {
         q["id"]: q.get("freshness_days", freshness_days) for q in frozen.questions
@@ -77,6 +89,12 @@ def _stale_questions(run_dir, manifest, frozen, freshness_days, today):
             raise TopicError("cycle in topic refresh history")
         seen.add(run_id)
         ids = remaining.keys() & set(manifest["questions"])
+        if ids:
+            incomplete = ids.intersection(_missing_captures(run_dir))
+            stale.extend(sorted(incomplete))
+            for qid in incomplete:
+                del remaining[qid]
+            ids -= incomplete
         if ids:
             sources, by_question = _verified_sources(run_dir, manifest, ids)
             for qid, urls in by_question.items():

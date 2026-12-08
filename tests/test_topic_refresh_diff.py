@@ -141,6 +141,16 @@ def test_refresh_uses_oldest_verified_capture(history):
     assert list(run.parent.iterdir()) == [run]
 
 
+def test_refresh_selects_questions_with_missing_captures_even_with_cached_brief(history):
+    _, run, _ = history
+    write_json(
+        run / "grading/sources.json",
+        {"sources": {}, "questions_with_missing_captures": ["fresh", "unanswered"]},
+    )
+    plan = plan_topic_refresh(run, today=date(2026, 12, 6))
+    assert plan["questions"] == ["fresh", "unanswered"]
+
+
 def test_refresh_live_gate_refuses_before_any_writes(history, monkeypatch, capsys):
     _, run, _ = history
     monkeypatch.delenv(cli.LIVE_ENV, raising=False)
