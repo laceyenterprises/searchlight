@@ -175,8 +175,8 @@ python3 scripts/check_reports.py && python3 scripts/build_site.py
   - opt-outs removed (`--optout` adds a local list);
   - creators below the floor shown as `voice-NN`.
 - **Discovery.** The reports gates and the site find the study by its summary's `schema`, the way they find insight
-  studies. Rebuilding the site adds it to the reports index and the studies and results pages. There is no list to
-  edit.
+  studies. `sew persona publish` updates `reports/README.md`. The site builder lists the study on the studies page
+  and in the report list on the results page.
 - **Late opt-outs.** `--replace` refreshes the same bundle after an opt-out.
 
 ## 9. Fairness and disclosure rules

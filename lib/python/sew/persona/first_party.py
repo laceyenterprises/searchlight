@@ -258,8 +258,11 @@ class ReferenceClient:
             if media is None:
                 continue
             try:
-                published = datetime.fromisoformat(record.get("createdAt")).date()
-            except (TypeError, ValueError):
+                timestamp = datetime.fromisoformat(record.get("createdAt"))
+                if timestamp.tzinfo is None:
+                    continue
+                published = timestamp.astimezone(UTC).date()
+            except (TypeError, ValueError, OverflowError):
                 continue
             if published <= day and isinstance(record.get("text"), str):
                 seen.add(uri)

@@ -58,7 +58,19 @@ UNRESOLVED_TEMPLATE = re.compile(r'\{\s*\w+\s*\[[^{}]+\]\s*\}')
 
 
 def has_private_name(content, private_names):
-    return any(word.casefold() in private_names for word in re.findall(r"[\w-]+", content))
+    folded = content.casefold()
+    for name in private_names:
+        literal = name.casefold().removeprefix('@').split()
+        if not literal:
+            continue
+        escaped = r"\s+".join(map(re.escape, literal))
+        if len(literal) == 1 and "." in literal[0]:
+            pattern = rf"(?<![\w-])(?<![\w-]\.)(?:www\.)?{escaped}(?![\w-]|\.\w)"
+        else:
+            pattern = rf"(?<![\w-]){escaped}(?![\w-])"
+        if re.search(pattern, folded):
+            return True
+    return False
 
 
 def render(summary):
@@ -176,7 +188,7 @@ def check(root=ROOT, reports=None, studies=None):
         errors.extend(check_persona(root, name))
     # Optional private input, supplied outside Git; never print its values.
     private_names = frozenset(
-        name.strip().casefold()
+        name.strip()
         for name in os.environ.get('SEW_REPORT_PRIVATE_NAMES', '').splitlines()
         if name.strip()
     )

@@ -75,6 +75,8 @@ def topic_grade_case(tmp_path, insight_helpers, monkeypatch):
             self.seen.append(payload)
             if kind == ins.EQUIVALENT:
                 return {"same": {pair["p"]: 0 for pair in payload["pairs"]}}
+            if callable(self.stance_reply):
+                return self.stance_reply(payload)
             if self.stance_reply is not None:
                 return self.stance_reply
             verdicts = {}
@@ -143,14 +145,15 @@ def topic_grade_case(tmp_path, insight_helpers, monkeypatch):
 
     run_dir = Path(plan["run_dir"])
 
-    def grade(*, stance_reply=None, **options):
+    def grade(*, stance_reply=None, path=run_dir, **options):
         model.stance_reply = stance_reply
         return grade_topic_run(
-            run_dir,
+            path,
             **{
                 "extractor": lambda: model,
                 "judge": lambda: model,
                 "extractor_model": model.model_id,
+                "state_root": root,
                 "capture": capture,
                 "seed": SEED,
                 **options,
@@ -182,6 +185,9 @@ def topic_grade_case(tmp_path, insight_helpers, monkeypatch):
         ("https://acorn-garden.other.example/terms", QUESTION, [], "other"),
         ("https://example.gov.invalid/terms", QUESTION, ["example.gov"], "other"),
         ("https://news.example/?path=/terms", QUESTION, [], "other"),
+        ("https://github.com/example/terms", "What does GitHub say?", [], "other"),
+        ("https://example.gov.example/policy", "What does the policy say?", [], "other"),
+        ("https://agency.gov.uk/rule", QUESTION, [], "official"),
     ],
 )
 def test_source_tier(url, question, preferred, tier):
@@ -275,6 +281,8 @@ def test_refresh_uses_verified_grading_before_a_brief_exists(
 
     run_dir, _, _, _, grade = topic_grade_case
     assert not grade()["errors"]
+    (run_dir / "brief").mkdir()
+    (run_dir / "brief/brief.json").write_text("not JSON")
     path = run_dir / "grading/sources.json"
     inventory = read_json(path)
     inventory["sources"][UNSUPPORTED]["capture_date"] = "2020-01-01"
@@ -381,6 +389,62 @@ def test_stance_retry_stops_at_the_same_model_call_limit(topic_grade_case):
     assert len(seen) == 1
     assert seen[0]["instructions"] == STANCE
     assert not stance_file.exists()
+
+
+def test_stance_retries_invalid_labels_and_keeps_inventory(topic_grade_case):
+    run_dir, _, _, _, grade = topic_grade_case
+    attempts = []
+
+    def reply(payload):
+        attempts.append(payload)
+        label = "Conflict" if len(attempts) == 1 else "conflict"
+        return {"stance": {p["p"]: {"label": label, "reason": "Fixture."} for p in payload["pairs"]}}
+
+    result = grade(stance_reply=reply)
+    assert not result["errors"] and len(attempts) == 2
+    (run_dir / "grading/stance/hours.json").unlink()
+    result = grade(stance_reply={"stance": {}}, max_model_calls=50)
+    assert any(error.startswith("stance/hours:") for error in result["errors"])
+    assert (run_dir / "grading/sources.json").is_file()
+
+
+def test_stance_keeps_question_subjects_distinct():
+    redact = _redact_stance_text(
+        ["codex-native.search"], question="How long do OpenAI and Anthropic retain API data?"
+    )
+    assert redact("OpenAI retains data for 30 days") != redact("Anthropic retains data for 30 days")
+    assert redact("OPENAI retains data for 30 days") == redact("OpenAI retains data for 30 days")
+    assert "OpenAI" not in redact("OpenAI retains data for 30 days")
+
+
+def test_grading_refuses_a_run_outside_state_root(topic_grade_case, tmp_path):
+    _, _, _, seen, grade = topic_grade_case
+    with pytest.raises(TopicError, match="under the configured state root"):
+        grade(state_root=tmp_path / "other-state")
+    assert seen == []
+
+
+def test_grading_accepts_a_symlinked_state_root(topic_grade_case, tmp_path):
+    run_dir, root, _, _, grade = topic_grade_case
+    alias = tmp_path / "state-alias"
+    alias.symlink_to(root, target_is_directory=True)
+    result = grade(state_root=alias, path=alias / run_dir.relative_to(root))
+    assert result["errors"] == []
+    assert (run_dir / "grading/sources.json").is_file()
+
+
+def test_grading_keeps_inventory_after_a_clustering_error(topic_grade_case, monkeypatch):
+    run_dir, _, _, seen, grade = topic_grade_case
+
+    def fail(*args, **kwargs):
+        raise ins.InsightError("fixture cluster failure")
+
+    monkeypatch.setattr(ins, "cluster_claims", fail)
+    result = grade()
+    assert result["errors"] == ["hours: fixture cluster failure"]
+    assert (run_dir / "grading/sources.json").is_file()
+    assert not (run_dir / "grading/clusters/hours.json").exists()
+    assert all(payload["instructions"] != STANCE for payload in seen)
 
 
 def test_changed_frozen_set_is_refused_before_grading(topic_grade_case):

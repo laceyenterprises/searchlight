@@ -512,6 +512,7 @@ def _execute_step(
     sleep,
     *,
     writer_blocked,
+    current_day=None,
     source_allowed=None,
     source_text_allowed=None,
     on_withdrawn=None,
@@ -530,6 +531,7 @@ def _execute_step(
             prof,
             query,
             run_date=plan.day,
+            current_day=current_day,
             extractor_model=plan.extractor_model,
             extractor=lambda payload: model.ask(payload, meter),
             transport=SearchTransport(transport, prof, meter),
@@ -592,7 +594,7 @@ def _execute_step(
     return status, records, traps
 
 
-def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None):
+def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None, current_day=None):
     """Union discovery evidence and stop at the first usable result for other tasks."""
     records, traps, outcomes = {}, [], []
     for step in steps:
@@ -604,7 +606,7 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
                     row,
                     cell,
                     benchmark_arm or step,
-                    plan.day,
+                    current_day() if current_day else plan.day,
                     credentials,
                     plan.optouts,
                     metrics_names=benchmark_arm is None,

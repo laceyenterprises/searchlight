@@ -517,6 +517,9 @@ def test_pr_scope_checks_the_second_parent_against_the_pr_head(tmp_path):
     base, head, pr_head = _stale_pr_repo(tmp_path, "docs/note.md")
     exact = ci_scope.scope("pull_request", base, head, tmp_path, pr_head=pr_head)
     assert exact["mode"] == "content-only", exact
+    _git(tmp_path, "branch", "pr-head", pr_head)
+    for ref in (pr_head[:8], "pr-head"):
+        assert ci_scope.scope("pull_request", base, head, tmp_path, pr_head=ref) == exact
     # A merge commit that is not the checkout merge falls back to the merge-base,
     # which here is the stale base, so main's own change shows up.
     other = ci_scope.scope("pull_request", base, head, tmp_path, pr_head=base)

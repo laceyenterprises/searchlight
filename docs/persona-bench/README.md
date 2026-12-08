@@ -56,7 +56,11 @@ sew persona remeasure --pack ./persona-pack --baseline me.csv   # months later: 
   provider contracts (`--firecrawl-tools`).
 - **Your own profile stays local.** Put your own handles in `optout.txt` beside the persona spec, or pass `--optout`.
   The persona spec may not name a handle or a URL. `--baseline` is read on your machine after every provider call has
-  finished, and it is never sent anywhere.
+  finished, and it is never sent anywhere. If the CSV is malformed, the dated refresh is still saved with its
+  spend and public observations. The refresh README counts withheld voices. If writing the refresh fails after
+  the ledger is initialized, the error reports committed spend. Refresh queries reuse the pack's saved themes.
+  They omit the original persona description, skills, audiences, platforms and exclusions, so those criteria can
+  affect comparability.
 - **The pack.** It holds `voices.csv` (with follower tiers), `metrics.csv` (each value with its source, date and truth
   tier, or `unverified`), `content.md`, `places.md`, `signals.md`, a phone-first `pack.html`, a README and the
   resolved recipe. `--max-usd` is a hard cap that includes extraction.
@@ -169,9 +173,8 @@ arm's own source supports it.
 | `recipe.yaml` | The recipe the tool runs next |
 | `methodology.md`, `reproduce.md` | How the study was run and how to run it again |
 
-The reports gates and the site find a study by its summary's `schema`, the way they find insight studies. Publishing
-a directory under `reports/` and rebuilding the site adds the study to the reports index, the studies page and the
-results page, with no list to edit. `scripts/check_reports.py` and `scripts/build_site.py --check` must pass before a
+The reports gates and the site find a study by its summary's `schema`, the way they find insight studies. `sew persona publish` updates
+`reports/README.md`. The site builder adds the study to the studies page and the report list on the results page. `scripts/check_reports.py` and `scripts/build_site.py --check` must pass before a
 study merges.
 
 ## Layout

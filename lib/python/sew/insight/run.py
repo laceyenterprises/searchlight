@@ -165,6 +165,14 @@ class Ledger:
                 self._save()
             return True
 
+    def release_confirmed_hold(self, arm: str, usd: float) -> None:
+        with self._lock:
+            held = self.reserved.get(arm, 0.0)
+            if not 0 < usd <= held + 1e-9 or not held:
+                raise InsightError(f"release amount must be positive and at most ${held:g} held for {arm}")
+            self.reserved[arm] = max(0.0, held - usd)
+            self._save()
+
     def settle(self, arm: str, reserved: float, usd: float, *, credits: float | None = None) -> None:
         with self._lock:
             self.reserved[arm] = max(0.0, self.reserved.get(arm, 0.0) - reserved)

@@ -165,6 +165,7 @@ def run_search_arm(
     task: SearchTask,
     *,
     run_date: date,
+    current_day: Callable[[], date] | None = None,
     extractor_model: str,
     extractor: insight.Model,
     transport: HttpTransport,
@@ -306,6 +307,7 @@ def run_search_arm(
                     secret=secret,
                     source_text_allowed=source_text_allowed,
                     on_withdrawn=on_withdrawn,
+                    current_day=current_day,
                 )
             except InvalidExtractorClaims:
                 status = "failed"

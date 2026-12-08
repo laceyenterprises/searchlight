@@ -19,7 +19,13 @@ from sew.topic.artifacts import sha256
 from sew.topic.catalog import TopicError
 from sew.topic.freeze import freeze_topic
 from sew.topic.guards import OutboundGuard
-from sew.topic.run import GuardedTransport, execute_topic_run, plan_topic_run, topic_dry_run
+from sew.topic.run import (
+    GuardedTransport,
+    execute_topic_run,
+    plan_topic_run,
+    release_topic_hold,
+    topic_dry_run,
+)
 
 TERM = "restricted turnip"
 CLEAN = {
@@ -202,6 +208,55 @@ def test_interrupted_reservation_still_counts_against_cap(topic_file, offline):
     with pytest.raises(TopicError, match="held for interrupted requests"):
         execute(prepared)
     assert not writer.seen and not transport.calls
+
+
+def test_confirmed_hold_can_be_released_without_paid_calls(topic_file, offline, monkeypatch, capsys):
+    path, _ = topic_file()
+    plan, execute, writer, transport, state = offline
+    prepared = plan(path, questions=["hours-01"])
+    execute(prepared, CLEAN)
+    run_dir = Path(prepared["run_dir"])
+    ledger = Ledger(run_dir / "ledger.json", max_usd=10, arm_caps={}, persist_reservations=True)
+    assert ledger.reserve("parallel.search", 0.005)
+    before = len(transport.calls), len(writer.seen)
+    monkeypatch.setattr("sew.topic.run.plan_topic_run", plan)
+    assert cli.main([
+        "topic", "run", "--topic", str(path), "--run", prepared["run_id"],
+        "--state-root", str(state), "--extractor-model", writer.model_id,
+        "--release-confirmed-hold", "parallel.search=0.005",
+    ]) == 0
+    assert json.loads(capsys.readouterr().out)["held_usd"] == 0
+    assert (len(transport.calls), len(writer.seen)) == before
+    updated = read_json(run_dir / "ledger.json")
+    assert updated["reserved"] == {} and updated["spent"] == ledger.spent
+
+
+def test_empty_hold_release_refuses_before_run_execution(topic_file, offline, monkeypatch, capsys):
+    path, _ = topic_file()
+    plan, execute, writer, _, state = offline
+    prepared = plan(path, questions=["hours-01"])
+    execute(prepared, CLEAN)
+    monkeypatch.setattr("sew.topic.run.plan_topic_run", plan)
+    monkeypatch.setenv(cli.LIVE_ENV, "1")
+
+    def fail(*args):
+        pytest.fail("hold release reached topic run execution")
+
+    monkeypatch.setattr(cli, "_execute_topic_plan", fail)
+    assert cli.main([
+        "topic", "run", "--topic", str(path), "--run", prepared["run_id"],
+        "--state-root", str(state), "--extractor-model", writer.model_id,
+        "--release-confirmed-hold", "",
+    ]) == 2
+    assert "--release-confirmed-hold requires ARM=USD" in capsys.readouterr().err
+
+
+def test_hold_release_reports_a_missing_run_directory(topic_file, offline):
+    path, _ = topic_file()
+    plan, _, _, _, _ = offline
+    prepared = plan(path, questions=["hours-01"])
+    with pytest.raises(TopicError, match="releasing a hold requires an existing topic run"):
+        release_topic_hold(prepared, "parallel.search=0.005")
 
 
 def test_resume_skips_finished_cells_and_keeps_manifest(topic_file, offline):

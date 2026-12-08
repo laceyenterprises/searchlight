@@ -283,6 +283,26 @@ def test_recipe_consensus_without_provenance_is_unavailable(tmp_path, study):
     assert scores(result, "metrics", "recipe.default")["consensus_coverage"] == 0
 
 
+@pytest.mark.parametrize("null_records", [False, True])
+def test_non_ok_nominations_preserve_status_and_do_not_affect_uniqueness(tmp_path, study, null_records):
+    arms = ["exa.search", "brave.search"]
+    cells, _ = make_run(tmp_path, study, arms, {"discovery"})
+    cell = cells["discovery"]
+    for arm in arms:
+        make_cell(tmp_path, cell, arm, [("followers", 150000, PROFILE_A)])
+    path = cell_path(tmp_path, cell, arms[1])
+    artifact = json.loads(path.read_text())
+    artifact["status"] = "blocked"
+    if null_records:
+        artifact["records"] = None
+    atomic_write_json(path, artifact)
+
+    result, _ = run_grade(tmp_path, study, read_page=lambda _: "public profile and 150,000 followers")
+    assert scores(result, "discovery", arms[0])["unique_verified_voices"] == 1
+    blocked = next(row for row in result["cells"] if row["arm"] == arms[1])
+    assert blocked["reason"] == "run_cell_blocked"
+
+
 def test_discovery_verified_unique_tiers_seed_and_blinding(tmp_path, study):
     arms = ["exa.search", "brave.search", "native.exampleengine", "recipe.default"]
     spec = replace(

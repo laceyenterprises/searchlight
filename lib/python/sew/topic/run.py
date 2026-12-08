@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import os
 from datetime import UTC, date, datetime
+from errno import ELOOP
 from fcntl import LOCK_EX, flock
 from pathlib import Path
 from uuid import uuid4
@@ -455,6 +456,36 @@ def _check_cap(plan):
             f"exceeds --max-usd ${cap:.2f}. "
             "Drop generated questions first, then low-priority questions using --questions."
         )
+
+
+def release_topic_hold(plan, release):
+    arm, _, amount = release.partition("=")
+    try:
+        usd = float(amount)
+    except ValueError:
+        raise TopicError("--release-confirmed-hold requires ARM=USD") from None
+    run_dir = Path(plan["run_dir"])
+    _check_run_path(run_dir, plan["state_root"], plan["topic"].visibility)
+    try:
+        fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    except (FileNotFoundError, NotADirectoryError):
+        raise TopicError("releasing a hold requires an existing topic run") from None
+    except OSError as exc:
+        if exc.errno == ELOOP:
+            raise TopicError(
+                "releasing a hold requires a topic run without symbolic links"
+            ) from None
+        raise
+    try:
+        flock(fd, LOCK_EX)
+        previous = _resume_manifest(plan)
+        if not previous:
+            raise TopicError("releasing a hold requires an existing topic run")
+        ledger = _ledger({**plan, "max_usd": previous["max_usd"]})
+        ledger.release_confirmed_hold(arm, usd)
+        return {"run_id": plan["run_id"], "held_usd": ledger.reserved[arm]}
+    finally:
+        os.close(fd)
 
 
 def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):

@@ -522,8 +522,8 @@ def _unique(cell_rows, task, artifacts):
     }
     # Once the neutral check verifies a citation, a competing nomination of
     # that same citation defeats exclusivity even if its own judge was blocked.
-    for arm, (_, records) in artifacts.items():
-        if arm.startswith("recipe."):
+    for arm, (raw, records) in artifacts.items():
+        if raw["status"] != "ok" or arm.startswith("recipe."):
             continue
         for record in records:
             if record["source_url"] in verified:
@@ -758,6 +758,9 @@ def _grade_run(
             ):
                 raw = {"status": "off_day"}
             records = []
+            if raw["status"] != "ok":
+                artifacts[arm] = raw, records
+                continue
             try:
                 sources = raw.get("records", [])
                 if not isinstance(sources, list):

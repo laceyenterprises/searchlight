@@ -26,7 +26,7 @@ for the model ids you pin; the judge must differ from the extractor.
 ```sh
 mkdir -p ~/topics && cp examples/topic/gpai-obligations.yaml ~/topics/
 sew topic validate --topic ~/topics/gpai-obligations.yaml   # prints every problem, or "Topic file is valid"
-sew topic expand --topic ~/topics/gpai-obligations.yaml --extractor-model MODEL_ID   # writes gpai-obligations.expanded.yaml
+SEW_HARNESS_LIVE=1 sew topic expand --topic ~/topics/gpai-obligations.yaml --extractor-model MODEL_ID   # writes gpai-obligations.expanded.yaml
 sew topic freeze --topic ~/topics/gpai-obligations.yaml     # after you edit the expanded file; writes gpai-obligations.set.json
 sew topic run --topic ~/topics/gpai-obligations.yaml --extractor-model MODEL_ID --dry-run   # the plan; no calls
 SEW_HARNESS_LIVE=1 sew topic run --topic ~/topics/gpai-obligations.yaml --extractor-model MODEL_ID
@@ -39,8 +39,11 @@ open ~/.local/share/sew/topic/runs/gpai-obligations-2026-12-20261208/brief/brief
 
 A run is named `<topic>-<yyyymmdd>` after the day it started. The `open` path assumes the default state root
 (`$SEW_STATE_ROOT`, else `$XDG_STATE_HOME/sew`, else `~/.local/share/sew`; `--state-root` overrides it); the dry run
-prints the real `run_dir`. To start your own topic, write a commented template with
-`sew topic init --topic ~/topics/my-topic.yaml` instead of copying the example.
+prints the real `run_dir`. To start your own topic, write a commented template.
+
+```sh
+sew topic init --topic ~/topics/my-topic.yaml
+```
 
 ## The topic file
 
@@ -87,7 +90,7 @@ clusters:
 | `defaults.freshness_days` | no | How old, in days, a question's oldest verified source may get before `sew topic refresh` re-runs it. Default 365. |
 | `defaults.questions_per_cluster` | no | The most questions `expand` proposes per cluster. Default 3; 0 means only your explicit questions. |
 | `sources.prefer` | no | Domains whose pages count as `preferred` sources. Subdomains match. |
-| `sources.avoid` | no | Domains whose results the run skips. |
+| `sources.avoid` | no | Domains whose result items and citations the run skips. For answer profiles, the provider’s answer text is retained. |
 | `never_send` | no | Terms that must never reach a research service. See [Private topics](#private-topics). |
 | `arms` | no | The INS profiles to run, by exact id. Default: [`config/topic/defaults.json`](../../config/topic/defaults.json). |
 | `max_usd` | no | The spend cap in US dollars. Default $25. `--max-usd` overrides it. |
@@ -116,19 +119,19 @@ Quote YAML values that could read as a number, date or boolean, such as `"NO"` f
 
 1. **Validate.** `sew topic validate --topic F` checks the file and prints every problem. For a private topic it also
    checks that the file is outside every git work tree.
-2. **Expand.** `sew topic expand --topic F --extractor-model M` works in two steps with one fixed model at temperature
-   0, using the prompts in [`config/topic/prompts.json`](../../config/topic/prompts.json):
+2. **Expand.** `sew topic expand --topic F --extractor-model M` requires `SEW_HARNESS_LIVE=1` and uses one fixed
+   model at temperature 0 in two steps, using the prompts in [`config/topic/prompts.json`](../../config/topic/prompts.json):
    - **grouping**: keywords that no cluster names are placed in an existing cluster or a new one with a label and a
      description;
    - **expansion**: for each cluster, up to `questions_per_cluster` questions that each ask one thing, can be
      answered from public sources, name the jurisdiction when one is set, and do not repeat an explicit question.
 
    A proposal whose token Jaccard similarity to an existing question is 0.6 or more is dropped as a near-duplicate,
-   and the drop is recorded with its reason. Expand writes `<topic>.expanded.yaml` beside the topic file (or to
-   `--out`) and records the prompts, the model, the input digest and the raw replies in `<topic>.expansion.json`. Ids
+   and the drop is recorded with its reason. Expand writes `<stem>.expanded.yaml` beside the topic file, using the topic filename without its extension
+   as `<stem>` (or to `--out`) and records the prompts, the model, the input digest and the raw replies in `<stem>.expansion.json`. Ids
    are stable when you expand the same input again. Expansion makes no call to a research service.
-3. **Review.** Edit `<topic>.expanded.yaml`: reword, delete or add questions, and change priorities.
-4. **Freeze.** `sew topic freeze --topic F` writes `<topic>.set.json`, an INS question set. Each question keeps its
+3. **Review.** Edit `<stem>.expanded.yaml`: reword, delete or add questions, and change priorities.
+4. **Freeze.** `sew topic freeze --topic F` writes `<stem>.set.json`, an INS question set. Each question keeps its
    `cluster`, `generated` and `priority`; the set records `frozen_on`, the topic file's digest and the expansion
    digest. Pass `--reviewed` if the edited file is not at the default path. A topic with only explicit questions can
    be frozen without expanding.
@@ -143,10 +146,10 @@ Quote YAML values that could read as a number, date or boolean, such as `"NO"` f
    service call, when the topic file or frozen set is not the approved one; with them, the topic must declare `arms`.
 7. **Grade.** `sew topic grade --run R --extractor-model M --judge-model J` extracts claims, clusters them per question
    and checks each claim on the page it cites, using the INS grader without its value step. It then writes:
-   - `grading/sources.json`: every cited URL with its domain, capture status and date, the arms that cited it, and
-     its tier. Tiers come from rules, never from a model: `preferred` is a domain in `sources.prefer`; `official` is
-     a government, legislature or court host, or a publisher's own terms or policy page when the question names that
-     publisher; `other` is everything else.
+   - `grading/sources.json` lists cited URLs with capture records, including each domain, capture status and date,
+     citing arms and tier. Questions with absent capture records appear in `questions_with_missing_captures`.
+     A domain in `sources.prefer` is `preferred`. A government, legislature or court host is `official`, as is
+     a publisher's own terms or policy page when the question names that publisher. Everything else is `other`.
    - `grading/stance/<question>.json`: for pairs of verified claim clusters that share content words, at most 40 per
      question, the judge's label (`agree`, `conflict` or `unrelated`) and a one-line reason. The judge sees claim
      texts only, with no arm ids and no URLs.
@@ -215,19 +218,25 @@ right for you.
   with each profile's own per-arm cap. A live run refuses to start when its estimate plus what the run has already
   spent exceeds the cap, and suggests dropping generated questions first, then low-priority ones with `--questions`.
   A resumed run keeps the cap it started with unless you pass `--max-usd` again. Requests still open when a run was
-  interrupted stay held against the cap.
+  interrupted stay held against the cap. After confirming a request was unbilled with the provider, invoke
+  `sew topic run` with the usual `--topic`, `--extractor-model` and `--run` plus `--release-confirmed-hold ARM=USD`.
+  This updates the ledger without making calls. An empty or malformed release amount fails without making calls.
 - **Model-call bound.** Every model call for a run, failed ones included, is counted in `<run>/model-calls.json`,
   across `run`, `grade` and `brief` and across resumes. Each command stops with a clear message when the count
   reaches its `--max-model-calls`. The run's default is the number of questions × (2 + the number of arms): two
   attempts at the shared query per question and one guard rewrite per cell. `grade` and `brief` default to the run's
   limit, which leaves no room for extraction, clustering, stance and writing, so give them a larger cumulative
-  `--max-model-calls`. The dry run prints the run's bound and the calls already used.
+  `--max-model-calls`. A grade or brief override applies to that invocation. When resuming `topic run`, pass a
+  limit that covers the cumulative calls already made if they exceed the run’s original bound. The dry run prints
+  the run's bound and the calls already used. A brief with no verified evidence can be written offline.
+  `SEW_HARNESS_LIVE=1` is required when briefing needs a model call.
 
 ## Refresh and diff
 
-- **Refresh.** `sew topic refresh --run R` starts a new run for the questions whose oldest verified source is older
-  than `freshness_days`, or for every question with `--all`. The new run records `previous_run`, reuses the frozen
-  set unless the topic was re-frozen, and keeps the previous extractor, cap and model-call bound. A topic cap that is
+- **Refresh.** `sew topic refresh --run R` starts a new run for questions whose oldest verified source is older
+  than `freshness_days` or whose grading inventory records missing captures. Pass `--all` to refresh every question.
+  The new run records `previous_run`, reuses the frozen set unless the topic was re-frozen, and keeps the previous
+  extractor, cap and model-call bound. A topic cap that is
   now lower takes precedence. `--dry-run` previews the selection, and a live refresh needs `SEW_HARNESS_LIVE=1`. A
   refresh of a private run stays private. Grade and brief the new run as before.
 - **Diff.** `sew topic diff --run A --run B` compares two briefs. For each question it reports the strength change,
@@ -240,7 +249,7 @@ SEW_HARNESS_LIVE=1 sew topic refresh --run gpai-obligations-2026-12-20261208
 sew topic diff --run gpai-obligations-2026-12-20261208 --run gpai-obligations-2026-12-20270310-0123456789ab
 ```
 
-A refresh run's id adds a short random suffix to `<topic>-<yyyymmdd>`; the refresh output names it.
+A refresh run's id adds a short random suffix to `<topic>-<yyyymmdd>`. The dry-run ID is provisional. Use the ID from the live refresh to resume or diff.
 
 ## Limits
 

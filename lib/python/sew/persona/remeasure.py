@@ -5,7 +5,9 @@ from contextlib import suppress
 import csv
 from datetime import date
 from decimal import Decimal, InvalidOperation
+from fcntl import LOCK_EX, flock
 import json
+import os
 from pathlib import Path
 import re
 from statistics import median
@@ -27,10 +29,20 @@ from .pack import (
     _private_optouts,
     _write_csv,
 )
-from .policy import FOLLOWER_FLOOR, Creator, PersonaError, PublicAccount
+from .policy import Creator, PersonaError, PublicAccount
 from .recipe import load_recipe
-from .research import DEFAULT_MODEL, Voice, _Execution, _PackLedger, _Research
-from .research import _optout_files, _optouts, _validate_persona, load_search_profiles
+from .research import (
+    DEFAULT_MODEL,
+    Voice,
+    _eligible_to_name,
+    _Execution,
+    _optout_files,
+    _optouts,
+    _PackLedger,
+    _Research,
+    _validate_persona,
+    load_search_profiles,
+)
 from .run import Cell, credentials_for, load_tools, recipe_executors
 from .spend import _units
 
@@ -82,8 +94,12 @@ def _history(pack):
         accounts = set()
         for row in _csv(pack / "voices.csv", _HEADERS):
             key = row["voice_id"]
-            # The pack's CSV writer quotes handles that could be spreadsheet formulas.
-            row["handle"] = row["handle"].removeprefix("'")
+            # Undo the pack writer's spreadsheet escaping before identity checks.
+            for field, value in row.items():
+                if value.startswith("'") and value[1:].lstrip().startswith(
+                    ("=", "+", "-", "@")
+                ):
+                    row[field] = value[1:]
             identity = (row["platform"], row["handle"], row["profile_url"])
             if (
                 not re.fullmatch(r"voice-[0-9]{2,}", key)
@@ -178,7 +194,7 @@ def _capture(runner, persona, voices):
         creator = Creator(key, f"@{handle}", True, (account,))
         metrics = runner.cell(Cell("metrics", key, (persona,), creator=creator))
         counts = [record for record in metrics if record["field"] == "followers"]
-        named = all(record["value"] >= FOLLOWER_FLOOR for record in counts)
+        named = _eligible_to_name(counts)
         content = []
         if named and not unsafe_text(url, runner.credentials, runner.plan.optouts):
             content = runner.cell(Cell("content", key, (persona,), creator=creator))
@@ -215,7 +231,7 @@ def _change(before, after, field):
     return (new - old) * (100 if field == "engagement_rate" else 1), unit, "compared"
 
 
-def _write_diff(directory, day, runner, voices, previous, captured, baseline_path):
+def _write_diff(directory, day, runner, voices, previous, captured, baseline):
     private = _private_optouts(runner.plan.optouts, captured.values())
 
     def visible(records):
@@ -282,8 +298,7 @@ def _write_diff(directory, day, runner, voices, previous, captured, baseline_pat
     _write_csv(directory / "metrics.csv", _METRICS, metrics)
     _write_csv(directory / "changes.csv", _CHANGE_HEADERS, changes)
     _markdown(directory / "content.md", "Refreshed content", content)
-    if baseline_path is not None:
-        baseline = _baseline(baseline_path)
+    if baseline is not None:
         gaps = []
         for tier in FOLLOWER_LABELS:
             for field, own in baseline.items():
@@ -314,10 +329,14 @@ def _write_diff(directory, day, runner, voices, previous, captured, baseline_pat
         )
     missing = sum(status == "missing" for _, _, status, _ in voice_rows)
     observed = sum(status == "observed" for _, _, status, _ in voice_rows)
+    withheld = sum(status == "withheld" for _, _, status, _ in voice_rows)
+    started = runner.plan.day
+    window = f"on {day}" if started == day else f"from {started} to {day}"
     (directory / "README.md").write_text(
-        f"# Persona remeasurement\n\nObserved {runner.plan.day} to {day} UTC. "
+        f"# Persona remeasurement\n\nRefreshed {window} UTC. "
         f"${runner.ledger.total():f} committed of ${runner.cap:f}. "
-        f"{observed} voices with current metrics, {missing} missing metrics, {excluded} excluded.\n\n"
+        f"{observed} voices with current metrics, {missing} missing metrics, "
+        f"{withheld} withheld, {excluded} excluded.\n\n"
         "[Voice statuses](voices.csv) use the original pack's IDs and follower tiers. "
         "Anonymous voices have no saved identity. Withheld voices no longer qualify for named output.\n\n"
         "[Metric changes](changes.csv) require a later dated observation. "
@@ -326,7 +345,7 @@ def _write_diff(directory, day, runner, voices, previous, captured, baseline_pat
         + (
             "\n[Local tier gaps](tier-gaps.csv) show the tier median minus your baseline using newly dated current observations. "
             "Empty cells indicate no eligible observations. These gaps are private to your comparison.\n"
-            if baseline_path is not None
+            if baseline is not None
             else ""
         ),
         encoding="utf-8",
@@ -357,6 +376,8 @@ def remeasure(
     adjacent_optout = pack.parent / "optout.txt"
     extras = (adjacent_optout if adjacent_optout.is_file() else None, optout_path)
     if baseline_path is not None:
+        if not baseline_path.is_file() or not os.access(baseline_path, os.R_OK):
+            raise PersonaError("baseline CSV must be a readable file")
         # Refuse aliases of any input that would be read before the local diff.
         for path in (
             recipe_path,
@@ -400,31 +421,43 @@ def remeasure(
     if model is None:
         model = JsonModel(extractor_model, transport, credentials)
 
+    # Serialize paid refreshes, with a lock the OS releases if a process dies.
+    fd = None
+    ledger = None
     try:
-        directory.mkdir(mode=0o700)
-    except OSError:
-        raise PersonaError(
-            "remeasure requires a new dated directory inside the pack"
-        ) from None
-    published = False
-    try:
+        fd = os.open(pack, os.O_RDONLY | os.O_DIRECTORY)
+        flock(fd, LOCK_EX)
+        if directory.is_symlink() or directory.exists():
+            try:
+                directory.rmdir()  # An older interrupted refresh may leave this empty.
+            except OSError:
+                raise PersonaError(
+                    "remeasure requires a new dated directory inside the pack"
+                ) from None
         with TemporaryDirectory(dir=pack, prefix=".persona-remeasure-") as work:
             ledger = _PackLedger(Path(work) / "ledger.json", cap)
             runner = _Research(
                 plan, recipe, ledger, cap, credentials, transport, model, sleep
             )
             captured = _capture(runner, persona, voices)
+            baseline, baseline_error = None, None
+            if baseline_path is not None:
+                try:
+                    baseline = _baseline(baseline_path)
+                except PersonaError as exc:
+                    baseline_error = exc
             output = Path(work) / "capture"
             output.mkdir(mode=0o700)
             observed, missing = _write_diff(
-                output, today(), runner, voices, previous, captured, baseline_path
+                output, today(), runner, voices, previous, captured, baseline
             )
             output.rename(directory)
-            published = True
+        if baseline_error is not None:
+            raise PersonaError(f"{baseline_error}. Refresh saved to {directory}") from None
     except OSError:
-        raise PersonaError("could not write the remeasurement") from None
+        spend = f" (${ledger.total():f} committed)" if ledger is not None else ""
+        raise PersonaError(f"could not write the remeasurement{spend}") from None
     finally:
-        if not published:
-            with suppress(OSError):
-                directory.rmdir()
+        if fd is not None:
+            os.close(fd)
     return {"directory": str(directory), "observed": observed, "missing": missing}

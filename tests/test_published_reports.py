@@ -251,14 +251,14 @@ def test_missing_or_abbreviated_historical_hash_rejected(publication, digest):
     assert any('incomplete historical catalog hash' in error for error in reports.check(publication))
 
 
-def test_private_name_check_from_private_environment(publication, monkeypatch):
-    name = 'example-private-operator'
+@pytest.mark.parametrize('name', ['example-private-operator', 'Synthetic Display Name', '@fixture.bsky.social'])
+def test_private_name_check_from_private_environment(publication, monkeypatch, name):
     monkeypatch.setenv('SEW_REPORT_PRIVATE_NAMES', '\n unused-private-token \n' + name + '\n')
     path = publication / 'reports' / 'README.md'
-    path.write_text(path.read_text() + '\n' + name.upper())
+    path.write_text(path.read_text() + '\n' + name.removeprefix('@').upper())
     errors = reports.check(publication)
     assert any('internal identifier' in error for error in errors)
-    assert all(name not in error.lower() for error in errors)
+    assert all(name.casefold() not in error.lower() for error in errors)
 
 
 @pytest.mark.parametrize('value', [None, ''])
@@ -277,6 +277,14 @@ def test_private_name_matches_whole_tokens(publication, monkeypatch):
     path = publication / 'reports' / 'README.md'
     path.write_text(path.read_text() + '\nexample-private-operator-extra\n')
     assert reports.check(publication) == []
+
+
+@pytest.mark.parametrize(('content', 'name'), [
+    ('Synthetic\nDisplay   Name', 'SYNTHETIC Display Name'),
+    ('https://www.fixture.bsky.social/', '@Fixture.Bsky.Social'),
+])
+def test_private_name_normalizes_case_and_wrapped_text(content, name):
+    assert reports.has_private_name(content, [name])
 
 
 @pytest.mark.parametrize('damage', ['missing', 'render'])

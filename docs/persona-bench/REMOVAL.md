@@ -39,14 +39,15 @@ request made on a creator's behalf.
 |---|---|
 | Within 2 business days | The request is acknowledged on the issue or the private report |
 | Within 7 days | The removal is merged and the site is rebuilt from it. Every published persona study is republished without the creator |
-| From then on | Every future study, run and research pack built from this repository leaves the creator out |
+| From then on | Maintainers exclude the creator according to the public or private scope below |
 
 ## What removal does
 
 1. **The opt-out list.** The handle goes into [`catalogs/persona/optout.txt`](../../catalogs/persona/optout.txt).
    It matches on every platform, or on one platform when written as `platform:@handle`; `name=Display Name` matches
    an exact display name. If you asked for a private removal, the handle goes into a list kept outside the
-   repository instead. That list is applied with `--optout` at every publication.
+   repository instead. Maintainers omit the creator from study sets before truth capture and runs, and pass the
+   private list with `--optout` when reporting, publishing, researching or remeasuring.
 2. **Published studies.** Every published persona study that names the creator is refreshed with
    `sew persona publish --replace`. The creator's rows leave `summary.json`, `REPORT.md`, `dashboard.html` and the
    other files in the bundle. To confirm, the maintainer runs `scripts/check_reports.py` with the removed handles and
@@ -54,9 +55,9 @@ request made on a creator's behalf.
    it never prints them. The names come from the environment, so a private removal is never committed.
 3. **The site.** It is rebuilt from the refreshed reports, so the study pages stop naming the creator once the change
    is merged and deployed.
-4. **Every later stage.** The opt-out list is applied when a study set loads, to discovery output, to research packs
-   and at publication. A handle on the list is never queried, and it is dropped from any service's results before
-   anything is written.
+4. **Later stages.** Study sets load their adjacent opt-out list. Research and remeasurement also read the shipped
+   list and an optional private list. Maintainers use the private list when preparing study inputs and remove
+   matching names and accounts at publication.
 
 **What stays.** The aggregate scores of each service stay as recorded at grading time. They describe how well a
 service did, not the creator.
@@ -66,8 +67,8 @@ service did, not the creator.
 - **Git history.** Earlier commits still contain the published study as it was. Rewriting the public history would
   break every clone and fork. A request to also remove the history is handled case by case.
 - **Copies made by others.** Forks, mirrors, search engine caches and research packs that other people built on their
-  own machines are beyond the project's control. Those packs leave the creator out the next time they are rebuilt from
-  an updated checkout.
+  own machines are beyond the project's control. An updated checkout includes public opt-outs. Private opt-outs
+  stay with the maintainers, so other people's runs and packs do not receive them.
 
 ## If you run the tool yourself
 

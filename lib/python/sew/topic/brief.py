@@ -398,7 +398,7 @@ def brief_topic_run(
             render_html(brief).encode(),
             json_bytes(brief),
         )
-        write_artifacts(destinations, shown, private=private)
+        write_artifacts(destinations, shown, private=private, locked_run=run_dir)
         if out is not None or "brief_dir" in manifest:
             manifest["brief_dir"] = str(destinations[0].parent)
             write_json(manifest_path, manifest, private=private)

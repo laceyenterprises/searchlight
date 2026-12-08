@@ -130,7 +130,8 @@ def test_docs_cover_every_subcommand_in_the_help(capsys):
 
 
 def _documented_fields(doc):
-    return set(re.findall(r"^\| `([a-z_.\[\]]+)` \|", doc, re.M))
+    fields_section = doc.split("## The topic file\n", 1)[1].split("\n## ", 1)[0]
+    return set(re.findall(r"^\| `([a-z_.\[\]]+)` \|", fields_section, re.M))
 
 
 def test_docs_describe_every_topic_field():
@@ -140,7 +141,7 @@ def test_docs_describe_every_topic_field():
     fields |= {f"sources.{f.name}" for f in dataclasses.fields(Sources)}
     fields |= {f"clusters[].{f.name}" for f in dataclasses.fields(Cluster)}
     fields |= {f.name for f in dataclasses.fields(Question)} | {"text"}
-    assert fields <= documented, fields - documented
+    assert fields == documented
 
 
 def test_strength_labels_match_the_brief_schema_and_its_order():

@@ -24,17 +24,18 @@ STANCE = (
     "Compare each pair of verified claim texts. Use conflict when they make "
     "incompatible assertions about the same subject under the same conditions, "
     "agree when they support the same assertion, and unrelated otherwise. "
-    "Use only the claim texts and give one line explaining each label."
+    "Use only the claim texts and give one line explaining each label. "
+    "Different numbered subject markers identify distinct subjects."
 )
 MAX_STANCE_PAIRS = 40
 _LABELS = ("agree", "conflict", "unrelated")
 _OFFICIAL_HOST = re.compile(
-    r"(?:^|\.)(?:gov|mil|gov\.[a-z]{2}|state\.[a-z]{2}\.us|gouv\.fr|gc\.ca"
+    r"(?:^|\.)(?:gov|mil|gov\.(?:au|br|hk|il|in|sg|uk|za)|state\.[a-z]{2}\.us|gouv\.fr|gc\.ca"
     r"|go\.jp|govt\.nz|europa\.eu|parliament\.uk|parliament\.scot|senedd\.wales"
     r"|parl\.ca|scc-csc\.ca)$"
 )
 _POLICY_PATH = re.compile(
-    r"(?:^|/)(?:terms(?:[-_]?(?:of[-_]?(?:use|service)|and[-_]?conditions))?"
+    r"^/(?:legal/)?(?:terms(?:[-_]?(?:of[-_]?(?:use|service)|and[-_]?conditions))?"
     r"|tos|polic(?:y|ies)|privacy(?:[-_]?policy)?"
     r"|(?:cookie|content|data|refund|return|security)[-_]policy)(?:\.html?)?(?:/|$)",
     re.IGNORECASE,
@@ -135,9 +136,14 @@ def _source_inventory(gdir, claims, iset, preferred):
                 qids.add(qid)
 
     sources = {}
+    skipped = set()
     for url, (arms, qids) in citations.items():
         key = hashlib.sha256(url.encode()).hexdigest()[:20]
-        page = read_json(gdir / "pages" / f"{key}.json")
+        page_path = gdir / "pages" / f"{key}.json"
+        if not page_path.is_file():
+            skipped.update(qids)
+            continue
+        page = read_json(page_path)
         domain, path = _source_location(url)
         sources[url] = {
             "domain": domain,
@@ -148,18 +154,36 @@ def _source_inventory(gdir, claims, iset, preferred):
                 domain, path, [iset.question(qid)["text"] for qid in qids], preferred
             ),
         }
-    return {"sources": sources}
+    return {"sources": sources, "questions_with_missing_captures": sorted(skipped)}
 
 
-def _redact_stance_text(arm_ids):
+def _redact_stance_text(arm_ids, *, question=""):
     names = set(arm_ids) | set(ins.BRANDS) | _NATIVE_VENDOR_ALIASES
     names.update(a.split(".")[0] for a in arm_ids)
     names.update(brand for aliases in ins.BRANDS.values() for brand in aliases)
     alternatives = "|".join(map(re.escape, sorted(names, key=lambda n: (-len(n), n))))
     vendors = re.compile(rf"(?<![\w])(?:{alternatives})(?![\w])", re.IGNORECASE)
 
+    # Keep distinct subjects named by the question while hiding vendor names.
+    subjects = {
+        name: f" [subject {index}] "
+        for index, name in enumerate(
+            dict.fromkeys(match.group().casefold() for match in vendors.finditer(question)), 1
+        )
+    }
+    question_terms = {match.group().casefold() for match in _LINK.finditer(question)}
+
+    def redact_link(match):
+        term = match.group()
+        if term.casefold() in question_terms and not any(char in term for char in "/:?#"):
+            return term
+        return " […] "
+
     def redact(text):
-        return vendors.sub(" […] ", _LINK.sub(" […] ", text))
+        return vendors.sub(
+            lambda match: subjects.get(match.group().casefold(), " […] "),
+            _LINK.sub(redact_link, text),
+        )
 
     return redact
 
@@ -212,7 +236,7 @@ def _stance(gdir, qid, findings, arm_ids, seed, judge, *, private):
                 or not isinstance(reason, str)
                 or not reason.strip()
             ):
-                raise TopicError("stance requires a valid label and a non-empty reason")
+                raise ins.InsightError("stance requires a valid label and a non-empty reason")
             findings_by_pair.append(
                 {
                     "a": findings[i]["id"],
@@ -244,18 +268,29 @@ def grade_topic_run(
     seed=None,
     workers=4,
     max_model_calls=None,
+    state_root=None,
 ):
     """Grade a frozen topic run using its cumulative model-call counter."""
-    manifest_path = run_dir / "manifest.json"
-    topic = read_json(manifest_path).get("topic")
-    if not topic:
-        raise TopicError("grading requires a topic run")
-    private = topic["visibility"] == "private"
-    _check_run_path(run_dir, run_dir.parent, topic["visibility"])
+    root = Path(state_root or default_state_root()).expanduser().resolve()
+    runs_root = root / "topic" / "runs"
+    run_dir = run_dir.expanduser()
+    if run_dir.name in {"", ".", ".."}:
+        raise TopicError("topic grading requires a run under the configured state root")
+    # Resolve aliases in the parent while keeping the run itself subject to NOFOLLOW.
+    run_dir = run_dir.parent.resolve() / run_dir.name
+    if not run_dir.is_relative_to(runs_root):
+        raise TopicError("topic grading requires a run under the configured state root")
+    _check_run_path(run_dir, runs_root, "public")
     fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         flock(fd, LOCK_EX)
-        manifest = read_json(manifest_path)
+        manifest = read_json(run_dir / "manifest.json")
+        topic = manifest.get("topic")
+        if not topic:
+            raise TopicError("grading requires a topic run")
+        private = topic["visibility"] == "private"
+        if private:
+            _check_run_path(run_dir, runs_root, topic["visibility"])
         if extractor_model != manifest["extractor_model"]:
             raise TopicError("grade with the extractor model pinned by the topic run")
         path = Path(manifest["set_path"])
@@ -302,42 +337,36 @@ def grade_topic_run(
             before_model_call=count_call,
             progress=None,
         )
-        if not summary["errors"]:
-            gdir = run_dir / "grading"
-            claims = ins.load_claims(run_dir)
-            support = ins.supported_claims(run_dir, claims)
-            arm_ids = sorted(manifest["profiles"])
-            redact = _redact_stance_text(arm_ids)
-            stance_model = None
+        gdir = run_dir / "grading"
+        claims = ins.load_claims(run_dir)
+        sources = _source_inventory(gdir, claims, iset, manifest["sources"]["prefer"])
+        write_json(gdir / "sources.json", sources, private=private)
+        support = ins.supported_claims(run_dir, claims)
+        arm_ids = sorted(manifest["profiles"])
+        stance_model = None
 
-            def judge_stance(payload):
-                nonlocal stance_model
-                if stance_model is None:
-                    stance_model = judge()
-                count_call()
-                return stance_model(payload)
+        def judge_stance(payload):
+            nonlocal stance_model
+            if stance_model is None:
+                stance_model = judge()
+            count_call()
+            return stance_model(payload)
 
-            for qid in manifest["questions"]:
-                findings = _verified_texts(
-                    gdir / "clusters" / f"{qid}.json",
-                    qid,
-                    claims.get(qid, []),
-                    support,
-                    redact,
-                )
+        for qid in manifest["questions"]:
+            findings = _verified_texts(
+                gdir / "clusters" / f"{qid}.json",
+                qid,
+                claims.get(qid, []),
+                support,
+                _redact_stance_text(arm_ids, question=iset.question(qid)["text"]),
+            )
+            try:
                 _stance(
-                    gdir,
-                    qid,
-                    findings,
-                    arm_ids,
-                    summary["seed"],
-                    judge_stance,
+                    gdir, qid, findings, arm_ids, summary["seed"], judge_stance,
                     private=private,
                 )
-            sources = _source_inventory(
-                gdir, claims, iset, manifest["sources"]["prefer"]
-            )
-            write_json(gdir / "sources.json", sources, private=private)
+            except (ins.InsightError, ins.BlindingError) as exc:
+                summary["errors"].append(f"stance/{qid}: {exc}")
         return {
             **summary,
             "model_calls": calls - started,
