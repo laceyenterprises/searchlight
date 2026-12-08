@@ -119,7 +119,10 @@ def _follows(run, earlier):
     directory, manifest = run
     seen = {manifest["run_id"]}
     while manifest.get("previous_run"):
-        directory, manifest = read_previous_run(directory, manifest)
+        previous = read_previous_run(directory, manifest, missing_ok=True)
+        if previous is None:
+            return False
+        directory, manifest = previous
         run_id = manifest["run_id"]
         if run_id in seen:
             raise TopicError("cycle in topic diff history")

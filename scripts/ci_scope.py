@@ -258,8 +258,14 @@ def effective_base(base, head, root, pr_head=None):
     head_commit, *parents = git("rev-list", "--parents", "-n", "1", head)
     if base_commit == head_commit:
         return base_commit
-    if pr_head and len(parents) == 2 and parents[1] == pr_head:
-        return parents[0]
+    if pr_head and len(parents) == 2:
+        try:
+            [pr_commit] = git("rev-parse", "--verify", "--quiet", "--end-of-options", f"{pr_head}^{{commit}}")
+        except subprocess.CalledProcessError:
+            pass
+        else:
+            if parents[1] == pr_commit:
+                return parents[0]
     return git("merge-base", base, head)[0]
 
 

@@ -324,7 +324,7 @@ def test_research_preserves_paid_work_across_utc_midnight(inputs, monkeypatch):
     def date_job_claims(payload, meter):
         result = ask(payload, meter)
         for claim in result.get("claims", ()):
-            if claim["field"] == "role_title":
+            if claim["field"] in {"role_title", "followers"}:
                 claim["as_of"] = str(clock)
         return result
 
@@ -740,7 +740,7 @@ def test_remeasurement_baseline_is_read_only_after_provider_and_model_requests(
     assert gaps["100k_to_1m", "followers"]["tier_minus_baseline"] == ""
 
 
-def test_remeasurement_reports_missing_voice_and_keeps_anonymous_voice(refresh):
+def test_remeasurement_withholds_voice_without_current_count(refresh):
     from sew.persona.remeasure import remeasure
 
     pack, day, kwargs = refresh
@@ -748,17 +748,48 @@ def test_remeasurement_reports_missing_voice_and_keeps_anonymous_voice(refresh):
     (pack / "measurement.json").unlink()
     kwargs["transport"].missing = True
     result = remeasure(pack, **kwargs)
-    assert result["missing"] == 1 and result["observed"] == 0
+    assert result["observed"] == 0
     output = pack / f"remeasure-{day}"
     assert [
         (row["voice_id"], row["metrics_status"], row["content_status"])
         for row in _rows(output / "voices.csv")
     ] == [
-        ("voice-01", "missing", "missing"),
+        ("voice-01", "withheld", "withheld"),
         ("voice-02", "anonymous", "anonymous"),
     ]
-    assert {row["status"] for row in _rows(output / "changes.csv")} == {"missing"}
-    assert len(kwargs["transport"].calls) == 3
+    assert _rows(output / "changes.csv") == []
+    assert len(kwargs["transport"].calls) == 1
+
+
+def test_remeasurement_keeps_results_when_baseline_is_malformed(refresh):
+    from sew.persona.remeasure import remeasure
+
+    pack, day, kwargs = refresh
+    output = pack / f"remeasure-{day}"
+    output.mkdir()  # Placeholder from an interrupted older refresh.
+    baseline = pack.parent / "bad-baseline.csv"
+    with pytest.raises(PersonaError, match="baseline CSV must be a readable file"):
+        remeasure(pack, baseline_path=baseline, **kwargs)
+    assert kwargs["transport"].calls == []
+    baseline.write_text("followers\n12.5\n")
+    with pytest.raises(PersonaError, match="Refresh saved to"):
+        remeasure(pack, baseline_path=baseline, **kwargs)
+    assert (output / "metrics.csv").is_file()
+    assert f"Refreshed on {day} UTC" in (output / "README.md").read_text()
+    assert not (output / "tier-gaps.csv").exists()
+
+
+def test_research_reports_committed_spend_when_pack_write_fails(inputs, monkeypatch):
+    from sew.persona import pack as pack_module
+
+    def fail(*args):
+        raise OSError("fixture disk error")
+
+    persona, output, kwargs = inputs
+    monkeypatch.setattr(pack_module, "write_pack", fail)
+    with pytest.raises(PersonaError, match=r"research pack \(\$0\.[0-9]+ committed\)"):
+        tool.research(persona, output, **kwargs)
+    assert kwargs["transport"].calls and not output.exists()
 
 
 @pytest.mark.parametrize("opted_out", [False, True])
@@ -778,3 +809,14 @@ def test_remeasurement_withholds_accounts_that_no_longer_qualify(refresh, opted_
     }
     assert statuses.get("voice-01") == (None if opted_out else "withheld")
     assert not _rows(output / "changes.csv")
+
+
+def test_remeasurement_unescapes_voice_names_for_optouts(refresh):
+    from sew.persona.remeasure import remeasure
+
+    pack, _, kwargs = refresh
+    voices = pack / "voices.csv"
+    voices.write_text(voices.read_text().replace("Creator A", "'+Creator A"))
+    (pack / "optout.txt").write_text("name=+Creator A\n")
+    remeasure(pack, **kwargs)
+    assert kwargs["transport"].calls == []

@@ -307,7 +307,7 @@ ids you pin):
 
 ```sh
 mkdir -p ~/topics && cp examples/topic/gpai-obligations.yaml ~/topics/   # or: sew topic init --topic ~/topics/my-topic.yaml
-sew topic expand --topic ~/topics/gpai-obligations.yaml --extractor-model MODEL_ID   # then review gpai-obligations.expanded.yaml
+SEW_HARNESS_LIVE=1 sew topic expand --topic ~/topics/gpai-obligations.yaml --extractor-model MODEL_ID   # then review gpai-obligations.expanded.yaml
 sew topic freeze --topic ~/topics/gpai-obligations.yaml
 sew topic run --topic ~/topics/gpai-obligations.yaml --extractor-model MODEL_ID --dry-run   # cells, spend, model calls; no calls
 SEW_HARNESS_LIVE=1 sew topic run --topic ~/topics/gpai-obligations.yaml --extractor-model MODEL_ID

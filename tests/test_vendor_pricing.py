@@ -861,7 +861,16 @@ def _cli_models(cli, path):
     if not cli:
         return
     executable = Path(cli[0]).name
-    args = iter(cli[1:])
+    command = cli[1:]
+    if executable in {"env", "npx", "uv"}:
+        for index, part in enumerate(command):
+            if part == "--":
+                break
+            if Path(part).name == "codex":
+                executable = "codex"
+                command = command[index + 1:]
+                break
+    args = iter(command)
     for arg in args:
         if arg == "--":
             break
@@ -871,6 +880,18 @@ def _cli_models(cli, path):
             model = arg.removeprefix("--model=")
         elif executable == "codex" and arg.startswith("-m"):
             model = arg.removeprefix("-m").removeprefix("=")
+        elif executable == "codex" and (
+            arg in {"-c", "--config"} or arg.startswith(("--config=", "-cmodel="))
+        ):
+            override = next(args, "") if arg in {"-c", "--config"} else (
+                arg.removeprefix("--config=") if arg.startswith("--config=") else arg[2:]
+            )
+            key, _, value = override.partition("=")
+            if key.strip() != "model":
+                continue
+            model = value.strip()
+            if len(model) >= 2 and model[0] == model[-1] and model[0] in "\"'":
+                model = model[1:-1]
         else:
             continue
         if not model.strip() or model.startswith("-"):
@@ -931,16 +952,16 @@ def _profile_price_needs(directory):
                 needs.add((vendor, f"{tariff}:{value}"))
         if arm == "brave" and operation in {"answers", "research"}:
             needs.add(("brave-answers", "answers:request"))
+        tool_vendor = {"xai-grok": "xai", "gemini-grounding": "gemini"}.get(arm)
+        if tool_vendor is None:
+            continue
         tools = params.get("tools", [])
         if not isinstance(tools, list):
             raise InsightError(f"{path}: params.tools must be a list")
         for index, tool in enumerate(tools):
             if not isinstance(tool, dict) or not isinstance(tool.get("type"), str):
                 raise InsightError(f"{path}: params.tools[{index}] must be an object with a string type")
-            if arm == "xai-grok":
-                needs.add(("xai", tool["type"]))
-            if arm == "gemini-grounding":
-                needs.add(("gemini", tool["type"]))
+            needs.add((tool_vendor, tool["type"]))
     return needs
 
 
@@ -972,6 +993,9 @@ def test_every_model_and_tool_a_profile_names_has_a_price_row():
         ("claude-native", "search", {"cli": ["claude", "--model=mistral/example-model"]}),
         ("new-provider", "search", {"cli": ["gemini", "--model", "mistral/example-model"]}),
         ("new-provider", "search", {"cli": ["env", "codex", "exec", "--model=mistral/example-model"]}),
+        ("codex-native", "search", {"cli": ["env", "codex", "exec", "-m", "mistral/example-model"]}),
+        ("codex-native", "search", {"cli": ["codex", "exec", "-c", 'model="mistral/example-model"']}),
+        ("codex-native", "search", {"cli": ["codex", "exec", "--config=model='mistral/example-model'"]}),
         ("tavily", "search", {"model": "mistral/example-model"}),
     ],
 )
@@ -985,6 +1009,7 @@ def test_profile_price_needs_includes_models_with_unfamiliar_ids(tmp_path, arm, 
     "arm,operation,params,expected",
     [
         ("tavily", "research", {"model": "pro"}, set()),
+        ("new-provider", "search", {"tools": ["web_search"]}, set()),
         ("firecrawl", "research", {"model": "spark-2"}, set()),
         ("brave", "research", {"model": "brave"}, {("brave-answers", "answers:request")}),
         ("parallel", "research", {"model": "parallel"}, set()),

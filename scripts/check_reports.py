@@ -58,7 +58,16 @@ UNRESOLVED_TEMPLATE = re.compile(r'\{\s*\w+\s*\[[^{}]+\]\s*\}')
 
 
 def has_private_name(content, private_names):
-    return any(word.casefold() in private_names for word in re.findall(r"[\w-]+", content))
+    folded = content.casefold()
+    for name in private_names:
+        literal = name.removeprefix('@')
+        if "." in literal:
+            pattern = rf"(?<![\w-])(?<![\w-]\.){re.escape(literal)}(?![\w-]|\.\w)"
+        else:
+            pattern = rf"(?<![\w-]){re.escape(literal)}(?![\w-])"
+        if literal and re.search(pattern, folded):
+            return True
+    return False
 
 
 def render(summary):

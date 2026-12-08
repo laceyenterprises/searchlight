@@ -47,9 +47,7 @@ def _verified_sources(run_dir, manifest, ids):
         try:
             brief = read_brief(path, manifest)
         except TopicError:
-            if preferred == local:
-                raise
-            # A shared --out directory may now contain another run's brief.
+            # A cached brief may be damaged or a shared output may contain another run.
             continue
         by_question = {q["id"]: q["sources"] for q in brief["questions"]}
         if ids <= by_question.keys():

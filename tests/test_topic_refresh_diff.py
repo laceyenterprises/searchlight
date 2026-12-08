@@ -162,6 +162,7 @@ def test_refresh_all_cli_uses_refrozen_set(history, capsys):
     assert cli.main(["topic", "refresh", "--run", str(run), "--all", "--dry-run"]) == 0
     plan = json.loads(capsys.readouterr().out)
     assert plan["questions"] == ["fresh", "unanswered", "new"]
+    assert plan["run_id_provisional"] is True
     assert plan["set_digest"] == sha256(frozen.read_bytes()) != manifest["set_digest"]
     assert plan["previous_run"] == manifest["run_id"]
     assert list(run.parent.iterdir()) == [run]
@@ -408,7 +409,7 @@ def test_same_day_diff_uses_lineage_when_timestamps_tie(tmp_path):
     older, middle, newer = (tmp_path / name for name in ("older", "middle", "newer"))
     run_date = TODAY.isoformat()
     timestamp = f"{run_date}T12:00:00Z"
-    old_manifest = _manifest(older, run_date, [], created_at=timestamp)
+    old_manifest = _manifest(older, run_date, [], created_at=timestamp, previous_run="removed")
     _manifest(middle, run_date, [], previous_run=older.name)
     new_manifest = _manifest(
         newer, run_date, [], created_at=timestamp, previous_run=middle.name

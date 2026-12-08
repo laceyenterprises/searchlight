@@ -204,6 +204,27 @@ def test_interrupted_reservation_still_counts_against_cap(topic_file, offline):
     assert not writer.seen and not transport.calls
 
 
+def test_confirmed_hold_can_be_released_without_paid_calls(topic_file, offline, monkeypatch, capsys):
+    path, _ = topic_file()
+    plan, execute, writer, transport, state = offline
+    prepared = plan(path, questions=["hours-01"])
+    execute(prepared, CLEAN)
+    run_dir = Path(prepared["run_dir"])
+    ledger = Ledger(run_dir / "ledger.json", max_usd=10, arm_caps={}, persist_reservations=True)
+    assert ledger.reserve("parallel.search", 0.005)
+    before = len(transport.calls), len(writer.seen)
+    monkeypatch.setattr("sew.topic.run.plan_topic_run", plan)
+    assert cli.main([
+        "topic", "run", "--topic", str(path), "--run", prepared["run_id"],
+        "--state-root", str(state), "--extractor-model", writer.model_id,
+        "--release-confirmed-hold", "parallel.search=0.005",
+    ]) == 0
+    assert json.loads(capsys.readouterr().out)["held_usd"] == 0
+    assert (len(transport.calls), len(writer.seen)) == before
+    updated = read_json(run_dir / "ledger.json")
+    assert updated["reserved"] == {} and updated["spent"] == ledger.spent
+
+
 def test_resume_skips_finished_cells_and_keeps_manifest(topic_file, offline):
     path, frozen = topic_file()
     plan, execute, writer, transport, _ = offline

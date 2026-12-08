@@ -469,6 +469,29 @@ def test_staging_failure_preserves_the_existing_brief(
     assert {path.name: path.read_bytes() for path in directory.iterdir()} == old_outputs
 
 
+@pytest.mark.parametrize("in_run_root", [False, True])
+def test_next_brief_removes_interrupted_staging(graded_run, stub_models, in_run_root):
+    directory = graded_run if in_run_root else graded_run / "brief"
+    orphan = directory / ".searchlight-brief-stage-fixture"
+    orphan.mkdir(parents=True)
+    (orphan / "BRIEF.md").write_text("interrupted")
+    (orphan / ".write-fixture").write_text("partial")
+    _brief(graded_run, *stub_models(), out=directory)
+    assert not orphan.exists()
+    assert (directory / "brief.json").is_file()
+
+
+def test_bare_dotted_citation_terms_match_case_insensitively():
+    from sew.topic.citations import _blind_evidence, _sentence, CitationError
+
+    clusters = {"c1": [{"text": "Configure Node.js", "url": "https://docs.example/Guide"}]}
+    body, claims, allowed = _sentence("Configure node.js [c:c1].", clusters)
+    blind = _blind_evidence(body, claims, allowed, lambda text: text)
+    assert blind["claims"] == [blind["sentence"]]
+    with pytest.raises(CitationError, match="absent"):
+        _sentence("See https://docs.example/guide [c:c1].", clusters)
+
+
 def test_retry_uses_checker_reason_and_writes_validated_brief(
     graded_run, stub_models, tmp_path
 ):

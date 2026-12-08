@@ -70,12 +70,17 @@ def dotted_terms(texts):
     return terms
 
 
+def _link_key(token):
+    return token if any(char in token for char in "/:?#") else token.casefold()
+
+
 def check_urls(text, allowed):
+    allowed_keys = {_link_key(token) for token in allowed}
     for candidate in _link_tokens(text):
         # A known URL may itself end in punctuation. Prefer the exact match.
         if (
-            candidate not in allowed
-            and candidate.rstrip(_URL_PUNCTUATION) not in allowed
+            _link_key(candidate) not in allowed_keys
+            and _link_key(candidate.rstrip(_URL_PUNCTUATION)) not in allowed_keys
         ):
             raise CitationError("a URL or dotted term is absent from the allowed evidence")
 
@@ -132,14 +137,15 @@ def _sentence(text, clusters):
 
 def _blind_evidence(body, claims, allowed, redact):
     aliases = {}
+    allowed_keys = {_link_key(token) for token in allowed}
 
     def replace_link(match):
         candidate = match.group()
         # Reserve the opening delimiter for tokens generated here.
         if candidate == "⟦":
             return "["
-        token = candidate if candidate in allowed else candidate.rstrip(_URL_PUNCTUATION)
-        alias = aliases.setdefault(token, f"⟦{len(aliases) + 1}⟧")
+        token = candidate if _link_key(candidate) in allowed_keys else candidate.rstrip(_URL_PUNCTUATION)
+        alias = aliases.setdefault(_link_key(token), f"⟦{len(aliases) + 1}⟧")
         return alias + candidate[len(token) :]
 
     def blind(text):
@@ -148,7 +154,7 @@ def _blind_evidence(body, claims, allowed, redact):
 
     result = {"claims": [blind(claim) for claim in claims], "sentence": blind(body)}
     source_tokens = [
-        sorted(aliases[source] for source in sources if source in aliases)
+        sorted({aliases[key] for source in sources if (key := _link_key(source)) in aliases})
         for sources in claims.values()
     ]
     if any(source_tokens):

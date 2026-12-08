@@ -270,6 +270,7 @@ class _Research:
                 written,
                 self.sleep,
                 writer_blocked=False,
+                current_day=today,
                 source_allowed=source_allowed,
                 source_text_allowed=safe,
                 on_withdrawn=self.withdraw,
@@ -282,7 +283,9 @@ class _Research:
             except _WriterStopped as exc:
                 raise exc.__cause__ from None
 
-        records, _, outcomes = collect_steps(plan, cell, steps, attempt, self.credentials)
+        records, _, outcomes = collect_steps(
+            plan, cell, steps, attempt, self.credentials, current_day=today
+        )
         self.outcomes[cell.task].extend(outcomes)
         return records
 
@@ -358,6 +361,7 @@ def research(
     plan = _Execution(optouts, profiles, tools or {}, extractor_model, today())
     created = []
     published = False
+    ledger = None
     try:
         try:
             _mkdir_pack(directory, created)
@@ -392,7 +396,8 @@ def research(
             "cap_usd": str(cap),
         }
     except OSError:
-        raise PersonaError("could not write the persona research pack") from None
+        spend = f" (${ledger.total():f} committed)" if ledger is not None else ""
+        raise PersonaError(f"could not write the persona research pack{spend}") from None
     finally:
         if not published:
             for path in reversed(created):
@@ -430,6 +435,12 @@ def _target(org):
     )
 
 
+def _eligible_to_name(counts):
+    return any(row["as_of"] for row in counts) and all(
+        row["value"] >= FOLLOWER_FLOOR for row in counts
+    )
+
+
 def _voices(runner, persona):
     voices = []
     for index, ((platform, handle, url), discovery) in enumerate(
@@ -438,16 +449,14 @@ def _voices(runner, persona):
         subject = f"account-{index:02d}"
         names = {row["value"] for row in discovery if row["field"] == "creator_name"}
         counts = [row for row in discovery if row["field"] == "followers"]
-        can_name = any(row["as_of"] for row in counts) and all(
-            row["value"] >= FOLLOWER_FLOOR for row in counts
-        )
+        can_name = _eligible_to_name(counts)
         account = PublicAccount(platform, handle, public_url=url)
         metrics, content = [], []
         if can_name:
             creator = Creator(subject, f"@{handle}", True, (account,))
             metrics = runner.cell(Cell("metrics", subject, (persona,), creator=creator))
             counts.extend(row for row in metrics if row["field"] == "followers")
-            can_name = all(row["value"] >= FOLLOWER_FLOOR for row in counts)
+            can_name = _eligible_to_name(counts)
             if can_name:
                 content = runner.cell(
                     Cell("content", subject, (persona,), creator=creator)

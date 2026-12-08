@@ -457,6 +457,27 @@ def _check_cap(plan):
         )
 
 
+def release_topic_hold(plan, release):
+    arm, _, amount = release.partition("=")
+    try:
+        usd = float(amount)
+    except ValueError:
+        raise TopicError("--release-confirmed-hold requires ARM=USD") from None
+    run_dir = Path(plan["run_dir"])
+    _check_run_path(run_dir, plan["state_root"], plan["topic"].visibility)
+    fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        flock(fd, LOCK_EX)
+        previous = _resume_manifest(plan)
+        if not previous:
+            raise TopicError("releasing a hold requires an existing topic run")
+        ledger = _ledger({**plan, "max_usd": previous["max_usd"]})
+        ledger.release_confirmed_hold(arm, usd)
+        return {"run_id": plan["run_id"], "held_usd": ledger.reserved[arm]}
+    finally:
+        os.close(fd)
+
+
 def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
     run_dir = Path(plan["run_dir"])
     topic = plan["topic"]

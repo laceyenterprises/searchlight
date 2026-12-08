@@ -320,6 +320,7 @@ def extract_records(
     secret: str,
     source_text_allowed=None,
     on_withdrawn=None,
+    current_day=None,
 ) -> Evidence:
     safe_pages = []
     for page in pages.values():
@@ -346,7 +347,7 @@ def extract_records(
             "instructions": EXTRACT,
             "question": task.query,
             "fields": list(fields),
-            "run_date": today.isoformat(),
+            "run_date": (current_day() if current_day else today).isoformat(),
             "answer": answer,
             "sources": [
                 {"n": n, "url": page.url, "text": page.text}
@@ -375,7 +376,7 @@ def extract_records(
             task=task,
             fields=fields,
             arm=arm,
-            today=today,
+            today=current_day() if current_day else today,
             pages=safe_pages,
             optouts=optouts,
             secret=secret,

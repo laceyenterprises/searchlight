@@ -418,6 +418,24 @@ def test_billable_transport_backoff_precedes_retry_reservation(
     assert len(http.calls) == ledger.total() == 2
 
 
+def test_bluesky_author_feed_uses_utc_observation_date(tmp_path, monkeypatch):
+    account = PublicAccount("bluesky", "example-voice.example")
+    feed = [
+        {"post": {
+            "uri": f"at://example/{i}", "author": {"handle": account.handle},
+            "record": {"text": label, "createdAt": timestamp},
+        }}
+        for i, (label, timestamp) in enumerate([
+            ("late", "2026-12-06T22:00:00-05:00"),
+            ("on day", "2026-12-07T01:00:00+05:00"),
+            ("naive", "2026-12-06T12:00:00"),
+        ])
+    ]
+    client = ReferenceClient(ReferenceTransport({}), CredentialResolver(environ={}), StudyLedger(tmp_path, max_usd=0))
+    monkeypatch.setattr(client, "_get", lambda url, headers: {"feed": feed})
+    assert client.author_posts(account, DAY) == [{"text": "on day", "format": "text"}]
+
+
 def test_first_party_credential_and_x_cost_bound_are_required(tmp_path):
     ledger = StudyLedger(tmp_path, max_usd=3)
     http = ReferenceTransport({})

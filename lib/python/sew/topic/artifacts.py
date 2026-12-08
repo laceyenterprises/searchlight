@@ -1,7 +1,10 @@
 """Paths and byte digests for local topic artifacts."""
 
+from contextlib import contextmanager
+from fcntl import LOCK_EX, LOCK_NB, flock
 import hashlib
 import json
+import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 
@@ -49,7 +52,7 @@ def write_artifact(path: Path, data: bytes) -> None:
     temporary = None
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        with NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+        with NamedTemporaryFile(dir=path.parent, prefix=".write-", delete=False) as handle:
             temporary = Path(handle.name)
             handle.write(data)
         temporary.replace(path)
@@ -73,15 +76,46 @@ def artifact_destinations(path, names, *, private, kind="topic"):
     return files
 
 
-def write_artifacts(destinations, contents, *, private):
+@contextmanager
+def _stage_artifacts(directory, names, locked_run):
+    prefix = ".searchlight-brief-stage-" if locked_run is not None else ".topic-"
+    fd = None
+    try:
+        if locked_run is not None:
+            if directory != locked_run:
+                fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+                try:
+                    flock(fd, LOCK_EX | LOCK_NB)
+                except BlockingIOError:
+                    raise TopicError("brief output directory is in use") from None
+            for orphan in directory.glob(f"{prefix}*"):
+                if orphan.is_symlink() or not orphan.is_dir():
+                    continue
+                files = list(orphan.iterdir())
+                if all(
+                    (path.name in names or path.name.startswith(".write-"))
+                    and not path.is_symlink() and path.is_file()
+                    for path in files
+                ):
+                    for path in files:
+                        path.unlink()
+                    orphan.rmdir()
+        with TemporaryDirectory(dir=directory, prefix=prefix) as staging:
+            yield Path(staging)
+    finally:
+        if fd is not None:
+            os.close(fd)
+
+
+def write_artifacts(destinations, contents, *, private, locked_run=None):
     """Stage all representations before replacing them in the supplied order."""
     directory = destinations[0].parent
     names = [path.name for path in destinations]
     if private:
         private_path(directory)
     directory.mkdir(mode=0o700 if private else 0o777, parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=directory, prefix=".topic-") as staging:
-        staged = [Path(staging) / name for name in names]
+    with _stage_artifacts(directory, names, locked_run) as staging:
+        staged = [staging / name for name in names]
         for path, content in zip(staged, contents, strict=True):
             write_artifact(path, content)
         if artifact_destinations(directory, names, private=private) != destinations:

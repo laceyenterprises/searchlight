@@ -863,7 +863,7 @@ def _topic_freeze(args):
 
 
 def _topic_run(args):
-    from .topic.run import plan_topic_run, topic_dry_run
+    from .topic.run import plan_topic_run, release_topic_hold, topic_dry_run
 
     def ids(value):
         return (
@@ -884,6 +884,11 @@ def _topic_run(args):
         expect_topic_digest=args.expect_topic_digest,
         expect_set_digest=args.expect_set_digest,
     )
+    if args.release_confirmed_hold:
+        if not args.run or args.dry_run:
+            raise SchemaError("--release-confirmed-hold requires --run without --dry-run")
+        print(json.dumps(release_topic_hold(plan, args.release_confirmed_hold), indent=2))
+        return 0
     if args.dry_run:
         print(json.dumps(topic_dry_run(plan), indent=2, sort_keys=True))
         return 0
@@ -927,7 +932,9 @@ def _topic_refresh(args):
         print("No questions past freshness. Use --all to refresh the full frozen set.")
         return 0
     if args.dry_run:
-        print(json.dumps(topic_dry_run(plan), indent=2, sort_keys=True))
+        preview = topic_dry_run(plan)
+        preview["run_id_provisional"] = True
+        print(json.dumps(preview, indent=2, sort_keys=True))
         return 0
     return _execute_topic_plan(args, plan)
 
@@ -988,6 +995,7 @@ def _topic_grade(args):
         seed=args.seed,
         workers=args.workers,
         max_model_calls=args.max_model_calls,
+        state_root=args.state_root,
     )
     print(json.dumps(summary, indent=2, sort_keys=True))
     return 1 if summary["errors"] else 0
@@ -1887,6 +1895,10 @@ def build_parser() -> argparse.ArgumentParser:
     topic_run.add_argument("--clusters", help="comma-separated cluster IDs")
     topic_run.add_argument("--questions", help="comma-separated question IDs")
     topic_run.add_argument("--run", help="existing topic run ID to resume")
+    topic_run.add_argument(
+        "--release-confirmed-hold", metavar="ARM=USD",
+        help="release a hold confirmed unbilled by the provider, without making calls",
+    )
     topic_run.add_argument(
         "--max-usd", type=float, help="spend cap (default: topic cap or $25)"
     )
