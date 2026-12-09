@@ -423,20 +423,32 @@ def _request_identity(model: Model) -> dict[str, Any]:
     return descriptor
 
 
-def load_claims(run_dir: Path) -> dict[str, list[dict[str, Any]]]:
+def load_claims(
+    run_dir: Path, *, question_id: str | None = None
+) -> dict[str, list[dict[str, Any]]]:
     """Extracted claims per question, each with a stable id ``<arm_id>#<n>``.
 
     Ids are unique only within a question; anything keyed across questions must use
     ``(question_id, id)``.
     """
     out: dict[str, list[dict[str, Any]]] = {}
-    for path in sorted((run_dir / "grading" / "extract").glob("*/*.json")):
+    extracts = run_dir / "grading" / "extract"
+    paths = (
+        extracts.glob("*/*.json")
+        if question_id is None
+        else (extracts / question_id).glob("*.json")
+    )
+    for path in sorted(paths):
         doc = read_json(path)
         out.setdefault(doc["question_id"], []).extend(
             {"id": f"{doc['arm_id']}#{n + 1}", "arm_id": doc["arm_id"], "question_id": doc["question_id"], **c}
             for n, c in enumerate(doc["claims"])
         )
     return out
+
+
+def _cluster_digest(claims):
+    return _sha([(claim["id"], claim["text"]) for claim in claims])
 
 
 def grade_run(
@@ -546,7 +558,7 @@ def grade_run(
         # 2. cluster
         def cluster(qid: str) -> None:
             out = gdir / "clusters" / f"{qid}.json"
-            digest = _sha([(c["id"], c["text"]) for c in claims[qid]])
+            digest = _cluster_digest(claims[qid])
             if out.is_file() and read_json(out).get("digest") == digest:
                 return
             groups, checked = cluster_claims(

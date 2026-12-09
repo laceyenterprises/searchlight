@@ -1,8 +1,10 @@
 """Offline topic history fixtures for the refresh and diff commands."""
 
 import json
+import os
 import subprocess
 from datetime import date
+from fcntl import LOCK_EX, flock
 from pathlib import Path
 from stat import S_IMODE
 
@@ -11,12 +13,14 @@ import yaml
 from conftest import KEYS, Transport, _profiles
 
 from sew import cli
+from sew.insight.grade import _cluster_digest
 from sew.insight.run import read_json, write_json
 from sew.providers import CredentialResolver, HttpResponse
 from sew.topic import run as topic_runner
 from sew.topic.artifacts import sha256
 from sew.topic.catalog import TopicError
 from sew.topic.freeze import freeze_topic
+from sew.topic.grade import incomplete_questions
 from sew.topic.refresh import _missing_captures, plan_topic_refresh
 from sew.topic.run import execute_topic_run, plan_topic_run
 
@@ -159,11 +163,60 @@ def test_refresh_ignores_malformed_missing_capture_ids(history, value):
     assert plan_topic_refresh(run, today=date(2026, 12, 6)) is None
 
 
-def test_refresh_selects_only_incompletely_graded_question_with_cached_brief(history):
+def test_refresh_selects_only_incompletely_graded_question_with_cached_brief(history, caplog):
     _, run, _ = history
     write_json(run / "grading/completion.json", {"incomplete_questions": ["fresh"]})
     plan = plan_topic_refresh(run, today=date(2026, 12, 6))
     assert plan["questions"] == ["fresh"]
+    assert f"Refresh selected fresh from {run.name}" in caplog.text
+    assert "Rerun sew topic grade" in caplog.text
+
+
+@pytest.mark.parametrize("record", ["{", '{"incomplete_questions": [1]}'])
+def test_refresh_recovers_from_damaged_ancestor_completion(history, record):
+    _, run, manifest = history
+    plan = plan_topic_refresh(run, today=TODAY)
+    refreshed = Path(plan["run_dir"])
+    refreshed_manifest = {
+        **manifest,
+        "run_id": plan["run_id"],
+        "run_date": TODAY.isoformat(),
+        "previous_run": manifest["run_id"],
+        "questions": ["stale"],
+    }
+    write_json(refreshed / "manifest.json", refreshed_manifest)
+    _brief(
+        refreshed,
+        refreshed_manifest,
+        [_question("stale", (NEW,))],
+        {NEW: TODAY.isoformat()},
+    )
+    completion = run / "grading/completion.json"
+    completion.parent.mkdir()
+    completion.write_text(record)
+
+    with pytest.raises(TopicError, match="invalid topic grading completion record"):
+        incomplete_questions(run, manifest["questions"])
+    assert plan_topic_refresh(refreshed, today=TODAY)["questions"] == [
+        "fresh",
+        "unanswered",
+    ]
+
+
+def test_refresh_refuses_to_read_grading_while_run_is_locked(history):
+    _, run, manifest = history
+    fd = os.open(run, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        flock(fd, LOCK_EX)
+        write_json(
+            run / "grading/completion.json",
+            {"incomplete_questions": manifest["questions"]},
+        )
+        with pytest.raises(TopicError, match=f"{run.name} is in use"):
+            plan_topic_refresh(run, today=TODAY)
+        assert plan_topic_refresh(run, all_questions=True, today=TODAY)
+    finally:
+        os.close(fd)
 
 
 def test_refresh_live_gate_refuses_before_any_writes(history, monkeypatch, capsys):
@@ -259,7 +312,10 @@ def test_refresh_recovers_lineage_after_shared_brief_is_replaced(
         )
         write_json(
             grading / "clusters/fresh.json",
-            {"clusters": [{"id": "fresh-k1", "members": ["parallel.search#1"]}]},
+            {
+                "digest": _cluster_digest([{"id": "parallel.search#1", "text": claim}]),
+                "clusters": [{"id": "fresh-k1", "members": ["parallel.search#1"]}],
+            },
         )
         for qid in ("fresh", "unanswered"):
             write_json(grading / "stance" / f"{qid}.json", {"pairs": []})

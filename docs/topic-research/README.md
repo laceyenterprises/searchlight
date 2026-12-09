@@ -159,6 +159,8 @@ Quote YAML values that could read as a number, date or boolean, such as `"NO"` f
      texts only, with no arm ids and no URLs.
    - `grading/completion.json` records questions with incomplete grading. An interrupted pass leaves all
      questions from that pass marked incomplete. If any are incomplete, `brief` asks you to rerun `grade`.
+     For older grades without this record, the fallback checks cell extracts and cluster digests. Verification
+     or stance failures in those grades can go undetected.
 8. **Brief.** `sew topic brief --run R --extractor-model M --judge-model J` writes, for each question, an answer of 2
    to 6 sentences from that question's verified claim clusters only, plus its `gaps` (what no verified claim answers)
    and `for_an_expert` (what needs judgement or your own facts). A deterministic checker accepts an answer only when:
@@ -246,6 +248,12 @@ right for you.
   extractor, cap and model-call bound. A topic cap that is
   now lower takes precedence. `--dry-run` previews the selection, and a live refresh needs `SEW_HARNESS_LIVE=1`. A
   refresh of a private run stays private. Grade and brief the new run as before.
+
+  A damaged grading completion record makes refresh select the affected run's questions that still need
+  evidence from that run. When grading is incomplete, refresh identifies the run and questions on stderr,
+  including in dry runs. Rerun `sew topic grade` on that run first to reuse its search results. Proceeding with
+  live refresh starts a new search. If a grade or brief holds the run lock during selection, retry refresh
+  once that command finishes.
 - **Diff.** `sew topic diff --run A --run B` compares two briefs. For each question it reports the strength change,
   new and lost sources, new and resolved conflicts, and whether the answer's wording changed. It writes `diff.json`
   and `DIFF.md` beside the newer run's brief. A diff is private when either run is private: it refuses a destination

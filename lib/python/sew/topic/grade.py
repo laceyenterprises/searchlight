@@ -80,34 +80,55 @@ def resolve_topic_run(run: str, state_root: str | Path | None = None) -> Path:
     return path.absolute()
 
 
-def incomplete_questions(run_dir: Path, question_ids: Collection[str]) -> set[str]:
+def _legacy_question_incomplete(run_dir: Path, qid: str) -> bool:
+    grading = run_dir / "grading"
+    try:
+        for path in (run_dir / "cells" / qid).glob("*.json"):
+            cell = read_json(path)
+            if not isinstance(cell, dict):
+                return True
+            if cell.get("status") != "ok":
+                continue
+            extract = read_json(grading / "extract" / qid / path.name)
+            if not isinstance(extract, dict) or extract.get("cell_sha") != ins._sha(cell):
+                return True
+        claims = ins.load_claims(run_dir, question_id=qid)
+        if qid in claims:
+            cluster = read_json(grading / "clusters" / f"{qid}.json")
+            return (
+                not isinstance(cluster, dict)
+                or not isinstance(cluster.get("clusters"), list)
+                or cluster.get("digest") != ins._cluster_digest(claims[qid])
+            )
+    except (OSError, ValueError, KeyError, TypeError):
+        return True
+    return False
+
+
+def incomplete_questions(
+    run_dir: Path,
+    question_ids: Collection[str],
+    *,
+    invalid_as_incomplete: bool = False,
+) -> set[str]:
     """Find questions whose grading cannot supply complete evidence."""
     grading = run_dir / "grading"
     try:
         completion = read_json(grading / "completion.json")
     except FileNotFoundError:
-        # Grades written before the completion record may have omitted failed cells.
-        incomplete = set()
-        if (grading / "sources.json").is_file():
-            for qid in question_ids:
-                for path in (run_dir / "cells" / qid).glob("*.json"):
-                    cell = read_json(path)
-                    if cell.get("status") != "ok":
-                        continue
-                    extract = grading / "extract" / qid / path.name
-                    if (
-                        not extract.is_file()
-                        or read_json(extract).get("cell_sha") != ins._sha(cell)
-                    ):
-                        incomplete.add(qid)
-                        break
-        return incomplete
-    except ValueError:
+        if not (grading / "sources.json").is_file():
+            return set()
+        return {
+            qid for qid in question_ids if _legacy_question_incomplete(run_dir, qid)
+        }
+    except (OSError, ValueError):
         completion = None
     ids = (
         completion.get("incomplete_questions") if isinstance(completion, dict) else None
     )
     if not isinstance(ids, list) or any(not isinstance(qid, str) for qid in ids):
+        if invalid_as_incomplete:
+            return set(question_ids)
         raise TopicError("invalid topic grading completion record; run sew topic grade")
     return set(ids).intersection(question_ids)
 

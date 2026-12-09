@@ -22,6 +22,7 @@ from sew.topic.grade import (
     _source_location,
     _stance,
     grade_topic_run,
+    incomplete_questions,
     resolve_topic_run,
     source_tier,
 )
@@ -339,6 +340,27 @@ def test_refresh_uses_verified_grading_before_a_brief_exists(
         run_dir, today=date(2027, 11, 12), profile_dir=tmp_path / "profiles"
     )
     assert plan["questions"] == ["hours"]
+
+
+@pytest.mark.parametrize("damage", ["missing_cluster", "stale_cluster", "invalid_cell"])
+def test_legacy_grading_detects_damaged_artifacts(topic_grade_case, damage):
+    run_dir, _, _, _, grade = topic_grade_case
+    assert not grade()["errors"]
+    (run_dir / "grading/completion.json").unlink()
+    assert incomplete_questions(run_dir, ["hours"]) == set()
+
+    cluster = run_dir / "grading/clusters/hours.json"
+    if damage == "missing_cluster":
+        cluster.unlink()
+    elif damage == "stale_cluster":
+        write_json(cluster, {**read_json(cluster), "digest": "stale"})
+    else:
+        next((run_dir / "cells/hours").glob("*.json")).write_text("{")
+
+    assert incomplete_questions(run_dir, ["hours"]) == {"hours"}
+    assert plan_topic_refresh(run_dir, today=date(2026, 11, 11))["questions"] == [
+        "hours"
+    ]
 
 
 def test_stance_blinds_embedded_urls_and_vendor_names_and_caps_pairs(
