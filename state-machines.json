@@ -1384,6 +1384,9 @@
     "topic/brief.py": [
       "sources[c['url']]['capture_status'] != 'captured'"
     ],
+    "topic/grade.py": [
+      "cell.get('status') != 'ok'"
+    ],
     "topic/run.py": [
       "record['status'] == 'blocked_term'"
     ],

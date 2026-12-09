@@ -1,6 +1,10 @@
 """Plan a fresh topic run from the verified evidence in earlier runs."""
 
+import logging
+import os
+from contextlib import contextmanager
 from datetime import UTC, date, datetime
+from fcntl import LOCK_NB, LOCK_SH, flock
 from pathlib import Path
 
 from ..insight.run import read_json
@@ -8,9 +12,12 @@ from .artifacts import sha256, topic_bytes
 from .brief import _evidence
 from .catalog import TopicError
 from .freeze import frozen_set_path, read_frozen_topic
+from .grade import incomplete_questions
 from .guards import private_path
 from .history import brief_path, is_private, read_brief, read_manifest, read_previous_run
 from .run import _plan_frozen_run
+
+log = logging.getLogger(__name__)
 
 
 def _topic_path(manifest, override):
@@ -74,7 +81,23 @@ def _missing_captures(run_dir):
         return ()
     if not isinstance(inventory, dict):
         return ()
-    return inventory.get("questions_with_missing_captures", ())
+    ids = inventory.get("questions_with_missing_captures")
+    if not isinstance(ids, list) or any(not isinstance(qid, str) for qid in ids):
+        return ()
+    return ids
+
+
+@contextmanager
+def _lock_evidence(run_dir, run_id):
+    fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        try:
+            flock(fd, LOCK_SH | LOCK_NB)
+        except BlockingIOError:
+            raise TopicError(f"{run_id} is in use; retry refresh after it finishes") from None
+        yield
+    finally:
+        os.close(fd)
 
 
 def _stale_questions(run_dir, manifest, frozen, freshness_days, today):
@@ -90,13 +113,25 @@ def _stale_questions(run_dir, manifest, frozen, freshness_days, today):
         seen.add(run_id)
         ids = remaining.keys() & set(manifest["questions"])
         if ids:
-            incomplete = ids.intersection(_missing_captures(run_dir))
+            with _lock_evidence(run_dir, run_id):
+                ungraded = incomplete_questions(run_dir, ids, invalid_as_incomplete=True)
+                incomplete = ids.intersection(_missing_captures(run_dir)) | ungraded
+                if ids - incomplete:
+                    sources, by_question = _verified_sources(
+                        run_dir, manifest, ids - incomplete
+                    )
+                else:
+                    by_question = {}
+            if ungraded:
+                log.warning(
+                    "Refresh selected %s from %s because grading is incomplete. "
+                    "Rerun sew topic grade on that run first to reuse its search results.",
+                    ", ".join(sorted(ungraded)),
+                    run_id,
+                )
             stale.extend(sorted(incomplete))
             for qid in incomplete:
                 del remaining[qid]
-            ids -= incomplete
-        if ids:
-            sources, by_question = _verified_sources(run_dir, manifest, ids)
             for qid, urls in by_question.items():
                 captures = [sources[url]["capture_date"] for url in urls]
                 try:

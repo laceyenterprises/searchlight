@@ -1,6 +1,7 @@
 """Offline coverage of topic verification, source tiers and blind stance."""
 
 import json
+from datetime import date
 from pathlib import Path
 from stat import S_IMODE
 
@@ -21,9 +22,11 @@ from sew.topic.grade import (
     _source_location,
     _stance,
     grade_topic_run,
+    incomplete_questions,
     resolve_topic_run,
     source_tier,
 )
+from sew.topic.refresh import plan_topic_refresh
 from sew.topic.run import execute_topic_run, plan_topic_run
 
 PREFERRED = "https://rules.example.gov/hours"
@@ -188,6 +191,11 @@ def topic_grade_case(tmp_path, insight_helpers, monkeypatch):
         ("https://github.com/example/terms", "What does GitHub say?", [], "other"),
         ("https://example.gov.example/policy", "What does the policy say?", [], "other"),
         ("https://agency.gov.uk/rule", QUESTION, [], "official"),
+        ("https://www.gov.ie/rule", QUESTION, [], "official"),
+        ("https://www.gov.pl/rule", QUESTION, [], "official"),
+        ("https://agency.gov.it/rule", QUESTION, [], "official"),
+        ("https://agency.gov.gr/rule", QUESTION, [], "official"),
+        ("https://agency.gov.io/rule", QUESTION, [], "other"),
     ],
 )
 def test_source_tier(url, question, preferred, tier):
@@ -272,13 +280,53 @@ def test_topic_brief_consumes_the_grading_outputs(topic_grade_case, insight_help
     assert len(question["answer"]) == 2
 
 
+@pytest.mark.parametrize("fail_both_arms", [False, True])
+def test_extraction_failure_blocks_brief_and_selects_refresh(
+    topic_grade_case, monkeypatch, tmp_path, fail_both_arms
+):
+    run_dir, _, _, _, grade = topic_grade_case
+    original = ins.extract_cell
+
+    def extract(model, question, record):
+        if fail_both_arms or record["arm_id"] == "exa.search":
+            raise ins.InsightError("fixture extraction failure")
+        return original(model, question, record)
+
+    def no_model():
+        pytest.fail("brief asked for a model despite incomplete grading")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(ins, "extract_cell", extract)
+        result = grade()
+    assert len(result["errors"]) == (2 if fail_both_arms else 1)
+
+    def assert_incomplete():
+        with pytest.raises(TopicError, match="incomplete.*hours"):
+            brief_topic_run(
+                run_dir,
+                extractor=no_model,
+                judge=no_model,
+                extractor_model="fake-1",
+                judge_model="fake-2",
+            )
+        assert not (run_dir / "brief/brief.json").exists()
+        plan = plan_topic_refresh(
+            run_dir, today=date(2026, 11, 11), profile_dir=tmp_path / "profiles"
+        )
+        assert plan["questions"] == ["hours"]
+
+    assert_incomplete()
+    # Earlier grades have no completion record and can already be incomplete.
+    (run_dir / "grading/completion.json").unlink()
+    assert_incomplete()
+
+    assert not grade(max_model_calls=50)["errors"]
+    assert plan_topic_refresh(run_dir, today=date(2026, 11, 11)) is None
+
+
 def test_refresh_uses_verified_grading_before_a_brief_exists(
     topic_grade_case, tmp_path
 ):
-    from datetime import date
-
-    from sew.topic.refresh import plan_topic_refresh
-
     run_dir, _, _, _, grade = topic_grade_case
     assert not grade()["errors"]
     (run_dir / "brief").mkdir()
@@ -292,6 +340,27 @@ def test_refresh_uses_verified_grading_before_a_brief_exists(
         run_dir, today=date(2027, 11, 12), profile_dir=tmp_path / "profiles"
     )
     assert plan["questions"] == ["hours"]
+
+
+@pytest.mark.parametrize("damage", ["missing_cluster", "stale_cluster", "invalid_cell"])
+def test_legacy_grading_detects_damaged_artifacts(topic_grade_case, damage):
+    run_dir, _, _, _, grade = topic_grade_case
+    assert not grade()["errors"]
+    (run_dir / "grading/completion.json").unlink()
+    assert incomplete_questions(run_dir, ["hours"]) == set()
+
+    cluster = run_dir / "grading/clusters/hours.json"
+    if damage == "missing_cluster":
+        cluster.unlink()
+    elif damage == "stale_cluster":
+        write_json(cluster, {**read_json(cluster), "digest": "stale"})
+    else:
+        next((run_dir / "cells/hours").glob("*.json")).write_text("{")
+
+    assert incomplete_questions(run_dir, ["hours"]) == {"hours"}
+    assert plan_topic_refresh(run_dir, today=date(2026, 11, 11))["questions"] == [
+        "hours"
+    ]
 
 
 def test_stance_blinds_embedded_urls_and_vendor_names_and_caps_pairs(
@@ -376,6 +445,15 @@ def test_model_call_limit_counts_previous_calls_and_survives_resume(topic_grade_
     assert result["model_calls_used"] == len(seen) + 24
 
 
+def test_rejected_regrade_preserves_completed_grade(topic_grade_case):
+    run_dir, _, _, _, grade = topic_grade_case
+    assert not grade()["errors"]
+    with pytest.raises(ins.InsightError, match="run was graded with seed"):
+        grade(seed=SEED + 1)
+    assert read_json(run_dir / "grading/completion.json")["incomplete_questions"] == []
+    assert plan_topic_refresh(run_dir, today=date(2026, 11, 11)) is None
+
+
 def test_stance_retry_stops_at_the_same_model_call_limit(topic_grade_case):
     run_dir, _, _, seen, grade = topic_grade_case
     result = grade()
@@ -389,6 +467,9 @@ def test_stance_retry_stops_at_the_same_model_call_limit(topic_grade_case):
     assert len(seen) == 1
     assert seen[0]["instructions"] == STANCE
     assert not stance_file.exists()
+    assert read_json(run_dir / "grading/completion.json")["incomplete_questions"] == [
+        "hours"
+    ]
 
 
 def test_stance_retries_invalid_labels_and_keeps_inventory(topic_grade_case):
@@ -405,6 +486,7 @@ def test_stance_retries_invalid_labels_and_keeps_inventory(topic_grade_case):
     (run_dir / "grading/stance/hours.json").unlink()
     result = grade(stance_reply={"stance": {}}, max_model_calls=50)
     assert any(error.startswith("stance/hours:") for error in result["errors"])
+    assert result["incomplete_questions"] == ["hours"]
     assert (run_dir / "grading/sources.json").is_file()
 
 
@@ -419,7 +501,7 @@ def test_stance_keeps_question_subjects_distinct():
 
 def test_grading_refuses_a_run_outside_state_root(topic_grade_case, tmp_path):
     _, _, _, seen, grade = topic_grade_case
-    with pytest.raises(TopicError, match="under the configured state root"):
+    with pytest.raises(TopicError, match="under the configured state root.*--state-root"):
         grade(state_root=tmp_path / "other-state")
     assert seen == []
 
@@ -442,6 +524,7 @@ def test_grading_keeps_inventory_after_a_clustering_error(topic_grade_case, monk
     monkeypatch.setattr(ins, "cluster_claims", fail)
     result = grade()
     assert result["errors"] == ["hours: fixture cluster failure"]
+    assert result["incomplete_questions"] == ["hours"]
     assert (run_dir / "grading/sources.json").is_file()
     assert not (run_dir / "grading/clusters/hours.json").exists()
     assert all(payload["instructions"] != STANCE for payload in seen)

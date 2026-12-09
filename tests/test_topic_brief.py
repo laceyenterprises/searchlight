@@ -315,6 +315,7 @@ clusters:
         },
     )
     write_json(gdir / "stance/garden-02.json", {"pairs": []})
+    write_json(gdir / "completion.json", {"incomplete_questions": []})
     return run_dir
 
 
@@ -325,6 +326,18 @@ def _brief(run, writer, judge, **options):
         judge=lambda: judge,
         **{"extractor_model": "fake-1", "judge_model": "fake-2", **options},
     )
+
+
+def test_incomplete_grading_blocks_brief_with_existing_evidence(graded_run, stub_models):
+    write_json(
+        graded_run / "grading/completion.json",
+        {"incomplete_questions": ["garden-01"]},
+    )
+    writer, judge = stub_models()
+    with pytest.raises(TopicError, match=r"incomplete for garden-01"):
+        _brief(graded_run, writer, judge)
+    assert writer.seen == judge.seen == []
+    assert not (graded_run / "brief/brief.json").exists()
 
 
 def _add_visitor_evidence(run, *, cluster_id="garden-02-k1", verdict=1, status="captured"):

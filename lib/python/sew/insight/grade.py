@@ -423,20 +423,32 @@ def _request_identity(model: Model) -> dict[str, Any]:
     return descriptor
 
 
-def load_claims(run_dir: Path) -> dict[str, list[dict[str, Any]]]:
+def load_claims(
+    run_dir: Path, *, question_id: str | None = None
+) -> dict[str, list[dict[str, Any]]]:
     """Extracted claims per question, each with a stable id ``<arm_id>#<n>``.
 
     Ids are unique only within a question; anything keyed across questions must use
     ``(question_id, id)``.
     """
     out: dict[str, list[dict[str, Any]]] = {}
-    for path in sorted((run_dir / "grading" / "extract").glob("*/*.json")):
+    extracts = run_dir / "grading" / "extract"
+    paths = (
+        extracts.glob("*/*.json")
+        if question_id is None
+        else (extracts / question_id).glob("*.json")
+    )
+    for path in sorted(paths):
         doc = read_json(path)
         out.setdefault(doc["question_id"], []).extend(
             {"id": f"{doc['arm_id']}#{n + 1}", "arm_id": doc["arm_id"], "question_id": doc["question_id"], **c}
             for n, c in enumerate(doc["claims"])
         )
     return out
+
+
+def _cluster_digest(claims):
+    return _sha([(claim["id"], claim["text"]) for claim in claims])
 
 
 def grade_run(
@@ -451,6 +463,7 @@ def grade_run(
     progress: Callable[[str], None] | None = print,
     value_arms: bool = True,
     insight_set: InsightSet | None = None,
+    before_grading: Callable[[], None] | None = None,
     before_model_call: Callable[[], None] | None = None,
 ) -> dict[str, Any]:
     """Grade a run. ``extractor`` and ``judge`` build one model per worker thread."""
@@ -477,11 +490,14 @@ def grade_run(
     meta["requests"] = requests
     for kind, instance in initial_models.items():
         meta.setdefault(kind, _describe(instance))
+    if before_grading is not None:
+        before_grading()
     save(meta_path, meta)
     local = threading.local()
     lock = threading.Lock()
     arm_ids = sorted(manifest["profiles"])
     errors: list[str] = []
+    failed_questions: set[str] = set()
     stats = {"model_calls": 0}
 
     def model(kind: str) -> Model:
@@ -505,13 +521,20 @@ def grade_run(
     def rng(*parts: str) -> random.Random:
         return random.Random(f"{meta['seed']}:" + ":".join(parts))
 
-    def parallel(fn: Callable[[Any], None], jobs: Sequence[Any]) -> None:
+    def parallel(
+        fn: Callable[[Any], None],
+        jobs: Sequence[Any],
+        questions_for_job: Callable[[Any], Iterable[str]],
+    ) -> None:
         def safe(job: Any) -> None:
             try:
                 fn(job)
             except (InsightError, BlindingError) as exc:
                 label = job if isinstance(job, str) else f"{job.parent.name}/{job.stem}"
-                errors.append(f"{label}: {exc}")
+                with lock:
+                    errors.append(f"{label}: {exc}")
+                    if topic:
+                        failed_questions.update(questions_for_job(job))
         with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
             list(pool.map(safe, jobs))
 
@@ -529,13 +552,13 @@ def grade_run(
                              "cell_sha": digest, "claims": claims})
 
         cells = [p for p in sorted((run_dir / "cells").glob("*/*.json")) if read_json(p).get("status") == "ok"]
-        parallel(extract, cells)
+        parallel(extract, cells, lambda path: (path.parent.name,))
         claims = load_claims(run_dir)
 
         # 2. cluster
         def cluster(qid: str) -> None:
             out = gdir / "clusters" / f"{qid}.json"
-            digest = _sha([(c["id"], c["text"]) for c in claims[qid]])
+            digest = _cluster_digest(claims[qid])
             if out.is_file() and read_json(out).get("digest") == digest:
                 return
             groups, checked = cluster_claims(
@@ -546,14 +569,17 @@ def grade_run(
                              "clusters": [{"id": f"{qid}-k{n + 1}", "members": g}
                                           for n, g in enumerate(groups)]})
 
-        parallel(cluster, sorted(claims))
+        parallel(cluster, sorted(claims), lambda qid: (qid,))
 
         # 3. verify, once per cited page
         by_url: dict[str, set[str]] = {}
-        for qclaims in claims.values():
+        questions_by_url: dict[str, set[str]] = {}
+        for qid, qclaims in claims.items():
             for c in qclaims:
                 if c.get("url"):
                     by_url.setdefault(c["url"], set()).add(c["text"])
+                    if topic:
+                        questions_by_url.setdefault(c["url"], set()).add(qid)
 
         def verify(url: str) -> None:
             key = hashlib.sha256(url.encode()).hexdigest()[:20]
@@ -576,7 +602,7 @@ def grade_run(
                         if page["status"] == "captured" else {t: None for t in texts})
             save(out, {"url": url, "digest": digest, "capture": page["status"], "verdicts": verdicts})
 
-        parallel(verify, sorted(by_url))
+        parallel(verify, sorted(by_url), questions_by_url.__getitem__)
 
         # 4. value the clusters that have at least one supported claim
         def value(qid: str) -> None:
@@ -599,13 +625,15 @@ def grade_run(
 
         if value_arms:
             support = supported_claims(run_dir, claims)
-            parallel(value, sorted(claims))
+            parallel(value, sorted(claims), lambda qid: (qid,))
     finally:
         meta["updated_at"] = now()
         save(meta_path, meta)
     summary = {"run_dir": str(run_dir), "seed": meta["seed"], "cells_graded": len(cells),
                "claims": sum(len(v) for v in claims.values()), "pages": len(by_url),
                "model_calls": stats["model_calls"], "errors": errors}
+    if topic:
+        summary["incomplete_questions"] = sorted(failed_questions)
     if progress:
         progress(json.dumps(summary, indent=2))
     return summary
