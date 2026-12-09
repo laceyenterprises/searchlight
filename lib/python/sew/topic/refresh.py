@@ -8,6 +8,7 @@ from .artifacts import sha256, topic_bytes
 from .brief import _evidence
 from .catalog import TopicError
 from .freeze import frozen_set_path, read_frozen_topic
+from .grade import incomplete_questions
 from .guards import private_path
 from .history import brief_path, is_private, read_brief, read_manifest, read_previous_run
 from .run import _plan_frozen_run
@@ -74,7 +75,10 @@ def _missing_captures(run_dir):
         return ()
     if not isinstance(inventory, dict):
         return ()
-    return inventory.get("questions_with_missing_captures", ())
+    ids = inventory.get("questions_with_missing_captures")
+    if not isinstance(ids, list) or any(not isinstance(qid, str) for qid in ids):
+        return ()
+    return ids
 
 
 def _stale_questions(run_dir, manifest, frozen, freshness_days, today):
@@ -91,6 +95,7 @@ def _stale_questions(run_dir, manifest, frozen, freshness_days, today):
         ids = remaining.keys() & set(manifest["questions"])
         if ids:
             incomplete = ids.intersection(_missing_captures(run_dir))
+            incomplete.update(incomplete_questions(run_dir, ids))
             stale.extend(sorted(incomplete))
             for qid in incomplete:
                 del remaining[qid]

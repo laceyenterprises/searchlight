@@ -145,14 +145,20 @@ Quote YAML values that could read as a number, date or boolean, such as `"NO"` f
    `--expect-topic-digest` and `--expect-set-digest` (each `sha256:<hex>`) make the run refuse, before any model or
    service call, when the topic file or frozen set is not the approved one; with them, the topic must declare `arms`.
 7. **Grade.** `sew topic grade --run R --extractor-model M --judge-model J` extracts claims, clusters them per question
-   and checks each claim on the page it cites, using the INS grader without its value step. It then writes:
+   and checks each claim on the page it cites, using the INS grader without its value step. For a run created with
+   a custom `--state-root`, pass that same option to `grade`, even when `--run` is an absolute path. The grader writes:
    - `grading/sources.json` lists cited URLs with capture records, including each domain, capture status and date,
      citing arms and tier. Questions with absent capture records appear in `questions_with_missing_captures`.
-     A domain in `sources.prefer` is `preferred`. A government, legislature or court host is `official`, as is
-     a publisher's own terms or policy page when the question names that publisher. Everything else is `other`.
+     A domain in `sources.prefer` is `preferred`. The `official` tier recognizes `.gov`, `.mil`, `state.xx.us`,
+     `gouv.fr`, `gc.ca`, `go.jp`, `govt.nz`, `europa.eu`, `parliament.uk`, `parliament.scot`, `senedd.wales`,
+     `parl.ca`, `scc-csc.ca` and `gov.` followed by one of `au`, `br`, `gr`, `hk`, `ie`, `il`, `in`,
+     `it`, `pl`, `sg`, `uk` or `za`. A publisher's own terms or policy page also qualifies when the question
+     names that publisher. Everything else is `other`.
    - `grading/stance/<question>.json`: for pairs of verified claim clusters that share content words, at most 40 per
      question, the judge's label (`agree`, `conflict` or `unrelated`) and a one-line reason. The judge sees claim
      texts only, with no arm ids and no URLs.
+   - `grading/completion.json` records questions with incomplete grading. An interrupted pass leaves all
+     questions from that pass marked incomplete. If any are incomplete, `brief` asks you to rerun `grade`.
 8. **Brief.** `sew topic brief --run R --extractor-model M --judge-model J` writes, for each question, an answer of 2
    to 6 sentences from that question's verified claim clusters only, plus its `gaps` (what no verified claim answers)
    and `for_an_expert` (what needs judgement or your own facts). A deterministic checker accepts an answer only when:
@@ -234,7 +240,8 @@ right for you.
 ## Refresh and diff
 
 - **Refresh.** `sew topic refresh --run R` starts a new run for questions whose oldest verified source is older
-  than `freshness_days` or whose grading inventory records missing captures. Pass `--all` to refresh every question.
+  than `freshness_days`, whose grading inventory records missing captures, or whose grading is incomplete.
+  Pass `--all` to refresh every question.
   The new run records `previous_run`, reuses the frozen set unless the topic was re-frozen, and keeps the previous
   extractor, cap and model-call bound. A topic cap that is
   now lower takes precedence. `--dry-run` previews the selection, and a live refresh needs `SEW_HARNESS_LIVE=1`. A
@@ -280,6 +287,7 @@ A refresh run's id adds a short random suffix to `<topic>-<yyyymmdd>`. The dry-r
 ├── query-writer/                               shared queries and guard rewrites
 ├── cells/                                      one record per question × arm: request, response, cost, status
 ├── grading/sources.json                        cited URLs with tiers
+├── grading/completion.json                     questions with incomplete grading
 ├── grading/stance/<question>.json              agree, conflict and unrelated pairs
 └── brief/                                      brief.json, BRIEF.md, brief.html, and diff.json, DIFF.md
 ```

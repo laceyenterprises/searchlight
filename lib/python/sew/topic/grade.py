@@ -7,6 +7,7 @@ import os
 import random
 import re
 import threading
+from collections.abc import Collection
 from fcntl import LOCK_EX, flock
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -30,7 +31,8 @@ STANCE = (
 MAX_STANCE_PAIRS = 40
 _LABELS = ("agree", "conflict", "unrelated")
 _OFFICIAL_HOST = re.compile(
-    r"(?:^|\.)(?:gov|mil|gov\.(?:au|br|hk|il|in|sg|uk|za)|state\.[a-z]{2}\.us|gouv\.fr|gc\.ca"
+    r"(?:^|\.)(?:gov|mil|gov\.(?:au|br|gr|hk|ie|il|in|it|pl|sg|uk|za)"
+    r"|state\.[a-z]{2}\.us|gouv\.fr|gc\.ca"
     r"|go\.jp|govt\.nz|europa\.eu|parliament\.uk|parliament\.scot|senedd\.wales"
     r"|parl\.ca|scc-csc\.ca)$"
 )
@@ -76,6 +78,38 @@ def resolve_topic_run(run: str, state_root: str | Path | None = None) -> Path:
     if not (path / "manifest.json").is_file():
         raise TopicError(f"no topic run {run!r} at {path}")
     return path.absolute()
+
+
+def incomplete_questions(run_dir: Path, question_ids: Collection[str]) -> set[str]:
+    """Find questions whose grading cannot supply complete evidence."""
+    grading = run_dir / "grading"
+    try:
+        completion = read_json(grading / "completion.json")
+    except FileNotFoundError:
+        # Grades written before the completion record may have omitted failed cells.
+        incomplete = set()
+        if (grading / "sources.json").is_file():
+            for qid in question_ids:
+                for path in (run_dir / "cells" / qid).glob("*.json"):
+                    cell = read_json(path)
+                    if cell.get("status") != "ok":
+                        continue
+                    extract = grading / "extract" / qid / path.name
+                    if (
+                        not extract.is_file()
+                        or read_json(extract).get("cell_sha") != ins._sha(cell)
+                    ):
+                        incomplete.add(qid)
+                        break
+        return incomplete
+    except ValueError:
+        completion = None
+    ids = (
+        completion.get("incomplete_questions") if isinstance(completion, dict) else None
+    )
+    if not isinstance(ids, list) or any(not isinstance(qid, str) for qid in ids):
+        raise TopicError("invalid topic grading completion record; run sew topic grade")
+    return set(ids).intersection(question_ids)
 
 
 def _source_location(url: str) -> tuple[str, str]:
@@ -279,7 +313,10 @@ def grade_topic_run(
     # Resolve aliases in the parent while keeping the run itself subject to NOFOLLOW.
     run_dir = run_dir.parent.resolve() / run_dir.name
     if not run_dir.is_relative_to(runs_root):
-        raise TopicError("topic grading requires a run under the configured state root")
+        raise TopicError(
+            "topic grading requires a run under the configured state root; "
+            "pass --state-root with the root used to create the run"
+        )
     _check_run_path(run_dir, runs_root, "public")
     fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
@@ -325,6 +362,17 @@ def grade_topic_run(
                 calls += 1
 
         started = calls
+        gdir = run_dir / "grading"
+        completion = gdir / "completion.json"
+
+        def mark_in_progress():
+            # Until the pass finishes, old grading artifacts may describe earlier inputs.
+            write_json(
+                completion,
+                {"incomplete_questions": manifest["questions"]},
+                private=private,
+            )
+
         summary = ins.grade_run(
             run_dir,
             extractor=extractor,
@@ -334,10 +382,11 @@ def grade_topic_run(
             workers=workers,
             insight_set=iset,
             value_arms=False,
+            before_grading=mark_in_progress,
             before_model_call=count_call,
             progress=None,
         )
-        gdir = run_dir / "grading"
+        incomplete = set(summary["incomplete_questions"])
         claims = ins.load_claims(run_dir)
         sources = _source_inventory(gdir, claims, iset, manifest["sources"]["prefer"])
         write_json(gdir / "sources.json", sources, private=private)
@@ -353,6 +402,8 @@ def grade_topic_run(
             return stance_model(payload)
 
         for qid in manifest["questions"]:
+            if qid in incomplete:
+                continue
             findings = _verified_texts(
                 gdir / "clusters" / f"{qid}.json",
                 qid,
@@ -367,6 +418,13 @@ def grade_topic_run(
                 )
             except (ins.InsightError, ins.BlindingError) as exc:
                 summary["errors"].append(f"stance/{qid}: {exc}")
+                incomplete.add(qid)
+        summary["incomplete_questions"] = sorted(incomplete)
+        write_json(
+            completion,
+            {"incomplete_questions": summary["incomplete_questions"]},
+            private=private,
+        )
         return {
             **summary,
             "model_calls": calls - started,

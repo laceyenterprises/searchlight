@@ -17,7 +17,7 @@ from sew.topic import run as topic_runner
 from sew.topic.artifacts import sha256
 from sew.topic.catalog import TopicError
 from sew.topic.freeze import freeze_topic
-from sew.topic.refresh import plan_topic_refresh
+from sew.topic.refresh import _missing_captures, plan_topic_refresh
 from sew.topic.run import execute_topic_run, plan_topic_run
 
 TODAY = date(2026, 12, 7)
@@ -149,6 +149,21 @@ def test_refresh_selects_questions_with_missing_captures_even_with_cached_brief(
     )
     plan = plan_topic_refresh(run, today=date(2026, 12, 6))
     assert plan["questions"] == ["fresh", "unanswered"]
+
+
+@pytest.mark.parametrize("value", ["fresh", {"fresh": True}, ["fresh", 1], 1, None])
+def test_refresh_ignores_malformed_missing_capture_ids(history, value):
+    _, run, _ = history
+    write_json(run / "grading/sources.json", {"questions_with_missing_captures": value})
+    assert _missing_captures(run) == ()
+    assert plan_topic_refresh(run, today=date(2026, 12, 6)) is None
+
+
+def test_refresh_selects_only_incompletely_graded_question_with_cached_brief(history):
+    _, run, _ = history
+    write_json(run / "grading/completion.json", {"incomplete_questions": ["fresh"]})
+    plan = plan_topic_refresh(run, today=date(2026, 12, 6))
+    assert plan["questions"] == ["fresh"]
 
 
 def test_refresh_live_gate_refuses_before_any_writes(history, monkeypatch, capsys):

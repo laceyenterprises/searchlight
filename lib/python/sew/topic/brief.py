@@ -15,6 +15,7 @@ from .artifacts import artifact_destinations, json_bytes, sha256, write_artifact
 from .brief_render import render_html, render_markdown
 from .catalog import TopicError
 from .citations import CitationError, check_answer, check_urls, dotted_terms
+from .grade import incomplete_questions
 from .guards import private_path
 from .run import ModelCallLimit, _check_run_path
 
@@ -76,6 +77,12 @@ def strength(sources, conflicts):
 
 
 def _evidence(run_dir, question_ids):
+    incomplete = incomplete_questions(run_dir, question_ids)
+    if incomplete:
+        raise TopicError(
+            f"topic grading is incomplete for {', '.join(sorted(incomplete))}; "
+            "run sew topic grade"
+        )
     grading = run_dir / "grading"
     sources = read_json(grading / "sources.json")["sources"]
     claims = load_claims(run_dir)
