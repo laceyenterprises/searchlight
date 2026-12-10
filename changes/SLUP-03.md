@@ -15,6 +15,8 @@ both arms.
   variables from commands while the native MCP client retains access.
   An unset variable refuses the cell. Codex filters tools using `enabled_tools`.
   Claude Code pre-approves the named tools.
+  `enabled_tools` entries must be MCP identifiers made of ASCII letters,
+  digits, underscores, dots and hyphens before either harness renders them.
   `sew_parallel_web_v2_*` fixture tool names are no longer read as the baseline's.
   `lib/python/sew/runner.py` keeps header references on a `url` server instead of
   resolving them; `lib/python/sew/live_harness.py` scrubs the variable's value.

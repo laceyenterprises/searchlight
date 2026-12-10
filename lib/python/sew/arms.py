@@ -257,6 +257,11 @@ def _enabled_tools(server_config: Mapping[str, Any]) -> list[str] | None:
         return None
     if not isinstance(tools, list) or not all(isinstance(t, str) and t for t in tools):
         raise SchemaError("MCP enabled_tools must be a list of tool names")
+    # Claude Code joins these identifiers into a permission-rule list.
+    if any(re.fullmatch(r"[A-Za-z0-9_.-]+", tool) is None for tool in tools):
+        raise SchemaError(
+            "MCP enabled_tools names may contain only ASCII letters, digits, underscores, dots and hyphens"
+        )
     return tools
 
 

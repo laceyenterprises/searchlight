@@ -749,6 +749,15 @@ def test_v2_claude_code_shape_renders_an_http_server_with_the_key_as_a_reference
     assert SYNTHETIC_KEY not in " ".join(args)
 
 
+@pytest.mark.parametrize("tool_name", ["web_fetch,", "web*", "web search", "web_fetch()"])
+def test_v2_claude_code_refuses_malformed_tool_names(tmp_path: Path, tool_name: str) -> None:
+    config = _v2_config(tmp_path, "claude-code")
+    config.external_provider.mcp_server_config["enabled_tools"] = [tool_name]
+
+    with pytest.raises(SchemaError, match="MCP enabled_tools names"):
+        prepare_arm_spawn(config, tmp_path, {KEY_VAR: SYNTHETIC_KEY})
+
+
 def test_v2_codex_shape_renders_an_http_server_with_the_key_as_a_reference(
     tmp_path: Path,
 ) -> None:
