@@ -649,6 +649,79 @@ must match the explicitly selected harness. Repeated completed Codex calls
 are refused (duplicate deliveries with the same item ID are deduplicated).
 Every nonempty sandbox violation line must use recognized wording; CRLF is accepted.
 
+## Parallel: the baseline arm and the MCP 2.0 arm (SLUP-03)
+
+Two Parallel arms exist so one battery can run both and compare them.
+
+| Arm | Server | Transport | Credential |
+|---|---|---|---|
+| `parallel-web` (baseline) | `search.parallel.ai/mcp-oauth` | stdio, through `mcp-remote@0.17.4` | `header_from_env` file, as above |
+| `parallel-web-v2` | `mcp.parallel.ai/mcp?tools=web_fetch,web_search` | native HTTP, no `mcp-remote` | `Authorization: Bearer ${SEW_PARALLEL_WEB_API_KEY}` header reference |
+
+The baseline's configuration, rendered spawn files and metering are unchanged;
+historical bundles keep measuring what they measured. Do not edit it to chase
+the new server. Compare the arms in one battery, one axis at a time.
+
+```yaml
+parallel-web-v2:
+  url: https://mcp.parallel.ai/mcp?tools=web_fetch,web_search
+  headers:
+    Authorization: "Bearer ${SEW_PARALLEL_WEB_API_KEY}"
+  enabled_tools: [web_fetch, web_search]
+```
+
+- **Credential handling.** Config load refuses an unset
+  variable but keeps `${SEW_PARALLEL_WEB_API_KEY}` in the config. Claude Code
+  receives `{"type": "http", "url": ..., "headers": {...}}` with the reference
+  intact. Codex receives `bearer_token_env_var = "SEW_PARALLEL_WEB_API_KEY"`.
+  The native MCP client expands the reference from its harness environment.
+  Workspace cells drop the referenced variables from shell commands using
+  Claude Code's `sandbox.credentials.envVars` deny rules or Codex's
+  `shell_environment_policy.exclude`. Output capture scrubs the key value.
+- **Tool selection.** The endpoint's `tools` query parameter selects
+  `web_fetch` and `web_search` at the server. Keep `enabled_tools` in sync.
+  Codex uses it to filter tools, and Claude Code uses it to pre-approve them.
+- **Headless verification.** Claude Code 2.1.282 authenticated to a controlled
+  MCP endpoint with a synthetic bearer key, discovered both configured tools,
+  and returned an authenticated `web_search` result. The workspace variant
+  also checks that Bash reports the key variable absent. Run both variants
+  on a macOS host that can start Seatbelt, with `srt` 0.0.78 on `PATH`.
+  The remediation worker passed the search variant and Seatbelt refused
+  workspace qualification before the harness launch.
+
+  ```sh
+  SEW_TEST_CLAUDE_CODE_BIN=/path/to/claude \
+    python3 -m pytest -q tests/test_harness_spawn_golden.py \
+    -k claude_parallel_v2_authentication
+  ```
+
+- **Mode.** The v2 `web_search` has no `mode` argument; the server default is
+  `fast`. The arm sets no override, so the tariff is fixed at fast mode.
+- **Metering.** `sew.mcp_meter` reads each call's spend from
+  `_meta["parallel/usage"].cost_usd` (one object, or one entry per SKU, summed).
+  That is measured spend and is recorded as such. When the receipt is absent or
+  unusable it falls back to `parallel-web-v2` in `config/mcp-meter-tariffs.yaml`:
+  `$1 per 1,000` fast-mode searches and `$1 per 1,000` extracted URLs
+  (`config/price-table.yaml`, source and date recorded there).
+  **Known limit:** the meter wraps stdio servers only. A native HTTP arm is
+  reported as `url_transport`: it is not wrapped, no per-call record is written,
+  and transcript evidence cannot recover its spend (see WORKBENCH). Until a
+  stdio bridge sits in front of the v2 server, a live v2 cell reports its vendor
+  cost as unknown; the receipt reader and tariff apply to any record that does
+  pass through `CallMeter`.
+- **Receipt verification.** Parallel documents the fields in
+  `_meta["parallel/usage"]`. The exact JSON shape has synthetic test coverage
+  and remains unverified against a live authenticated receipt. Check one
+  metered v2 call before relying on the numbers.
+
+**When to retire the baseline.** Keep `parallel-web` until a battery that ran
+both arms on the same suite has published with both rows. After that, retire it
+only when one of these holds: Parallel withdraws `search.parallel.ai`, or the
+comparison shows the arms measure the same thing and the operator wants one
+Parallel row. Retiring means removing it from new batteries' `--arms`; do not
+delete its entry, price row or tariff, because the published bundles that used
+it still resolve against them, and say so in the report that drops it.
+
 ## Historical cost recovery (VENDORPRICE-01)
 
 The 2026-10-03 battery and 2026-10-04 metered GAPMCP rerun's published cost

@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import json
+import tomllib
 from pathlib import Path
 
 import pytest
 
+from conftest import MODULE_ROOT
 from sew.arms import (
     CODEX_DISABLED_FEATURES,
     PROVIDER_SERVER_NAMES,
@@ -19,7 +21,7 @@ from sew.schema import SchemaError
 
 
 def _provider_config(harness_id: str, provider_id: str) -> HarnessRunConfig:
-    server = "parallel" if provider_id == "parallel-web" else provider_id
+    server = PROVIDER_SERVER_NAMES[provider_id]
     return HarnessRunConfig(
         harness_id=harness_id,  # type: ignore[arg-type]
         provider_id=provider_id,
@@ -42,11 +44,13 @@ def test_provider_spawn_surface_contains_exactly_its_declared_mcp(
 ) -> None:
     config = _provider_config(harness_id, provider_id)
     surface = prepare_arm_spawn(config, tmp_path, {})
-    server = "parallel" if provider_id == "parallel-web" else provider_id
+    server = PROVIDER_SERVER_NAMES[provider_id]
 
     assert surface.contract.allowed_mcp_servers == (server,)
     text = surface.mcp_config_path.read_text(encoding="utf-8")
     for candidate in PROVIDER_SERVER_NAMES.values():
+        if candidate != server and candidate in server:
+            continue  # "parallel" is a prefix of the "parallel-v2" server name
         assert (candidate in text) == (candidate == server)
     assert surface.contract.native_search is False
     if harness_id == "codex":
@@ -669,3 +673,182 @@ def test_tool_call_projection_preserves_golden_transcript_counts(fixture):
     names = _tool_calls(transcript)
     assert names == [name for _, name in _tool_call_entries(transcript)]
     assert audit_transcript(contract_for(_provider_config("codex", "exa")), transcript).observed_tool_calls == tuple(names)
+
+
+# ── Parallel MCP 2.0 (native HTTP) beside the unchanged baseline ─────────────
+
+KEY_VAR = "SEW_PARALLEL_WEB_API_KEY"
+SYNTHETIC_KEY = "synthetic-parallel-key-0000"
+
+
+def _v2_config(tmp_path: Path, harness_id: str) -> HarnessRunConfig:
+    import yaml
+
+    from sew.runner import load_provider_exposures
+
+    manifest = yaml.safe_load((MODULE_ROOT / "config/provider-arm-tools.yaml").read_text())
+    path = tmp_path / "provider-mcp.yaml"
+    path.write_text(yaml.safe_dump({"parallel-web-v2": manifest["providers"]["parallel-web-v2"]}))
+    exposure = load_provider_exposures(path, {KEY_VAR: SYNTHETIC_KEY})["parallel-web-v2"]
+    return HarnessRunConfig(
+        harness_id=harness_id,  # type: ignore[arg-type]
+        provider_id="parallel-web-v2",
+        task_id="current-fact-lookup-v1",
+        mode="live",
+        native_search_available=False,
+        external_provider=exposure,
+    )
+
+
+def test_v2_arm_entry_uses_the_baseline_tools_at_the_http_endpoint() -> None:
+    import yaml
+
+    entry = yaml.safe_load((MODULE_ROOT / "config/provider-arm-tools.yaml").read_text())[
+        "providers"
+    ]["parallel-web-v2"]
+    assert entry["url"] == "https://mcp.parallel.ai/mcp?tools=" + ",".join(entry["enabled_tools"])
+    assert entry["headers"] == {"Authorization": "Bearer ${" + KEY_VAR + "}"}
+    assert "command" not in entry and "args" not in entry  # no mcp-remote
+    assert entry["enabled_tools"] == ["web_fetch", "web_search"]
+    baseline = yaml.safe_load((MODULE_ROOT / "config/provider-arm-tools.yaml").read_text())[
+        "providers"
+    ]["parallel-web"]
+    assert entry["enabled_tools"] == baseline["enabled_tools"]  # tool parity
+
+
+def test_v2_claude_code_shape_renders_an_http_server_with_the_key_as_a_reference(
+    tmp_path: Path,
+) -> None:
+    config = _v2_config(tmp_path, "claude-code")
+    assert config.external_provider.mcp_server_config["headers"] == {
+        "Authorization": "Bearer ${" + KEY_VAR + "}"
+    }  # the loader checked the variable is set but kept the reference
+    scratch = tmp_path / "cell"
+    scratch.mkdir()
+    surface = prepare_arm_spawn(config, scratch, {KEY_VAR: SYNTHETIC_KEY})
+
+    text = surface.mcp_config_path.read_text(encoding="utf-8")
+    assert SYNTHETIC_KEY not in text
+    assert json.loads(text) == {
+        "mcpServers": {
+            "parallel-v2": {
+                "type": "http",
+                "url": "https://mcp.parallel.ai/mcp?tools=web_fetch,web_search",
+                "headers": {"Authorization": "Bearer ${" + KEY_VAR + "}"},
+            }
+        }
+    }
+    assert "mcp-remote" not in text
+    assert surface.contract.allowed_mcp_servers == ("parallel-v2",)
+    # Only the two allow-listed tools are pre-approved; the child inherits the key by variable.
+    args = list(surface.harness_args)
+    assert args[args.index("--allowedTools") + 1] == (
+        "mcp__parallel-v2__web_fetch,mcp__parallel-v2__web_search"
+    )
+    assert surface.env == {KEY_VAR: SYNTHETIC_KEY}
+    assert SYNTHETIC_KEY not in " ".join(args)
+
+
+@pytest.mark.parametrize("tool_name", ["web_fetch,", "web*", "web search", "web_fetch()"])
+def test_v2_claude_code_refuses_malformed_tool_names(tmp_path: Path, tool_name: str) -> None:
+    config = _v2_config(tmp_path, "claude-code")
+    config.external_provider.mcp_server_config["enabled_tools"] = [tool_name]
+
+    with pytest.raises(SchemaError, match="MCP enabled_tools names"):
+        prepare_arm_spawn(config, tmp_path, {KEY_VAR: SYNTHETIC_KEY})
+
+
+def test_v2_codex_shape_renders_an_http_server_with_the_key_as_a_reference(
+    tmp_path: Path,
+) -> None:
+    config = _v2_config(tmp_path, "codex")
+    scratch = tmp_path / "cell"
+    scratch.mkdir()
+    surface = prepare_arm_spawn(config, scratch, {KEY_VAR: SYNTHETIC_KEY})
+
+    text = surface.mcp_config_path.read_text(encoding="utf-8")
+    assert SYNTHETIC_KEY not in text
+    server = tomllib.loads(text)["mcp_servers"]["parallel-v2"]
+    assert server["url"] == "https://mcp.parallel.ai/mcp?tools=web_fetch,web_search"
+    assert server["bearer_token_env_var"] == KEY_VAR
+    assert server["enabled_tools"] == ["web_fetch", "web_search"]
+    assert server["required"] is True
+    assert "command" not in server and "args" not in server and "headers" not in server
+    assert surface.env[KEY_VAR] == SYNTHETIC_KEY
+
+
+@pytest.mark.parametrize("harness_id", ["claude-code", "codex"])
+def test_v2_arm_refuses_to_run_without_its_key(tmp_path: Path, harness_id: str) -> None:
+    config = _v2_config(tmp_path, harness_id)
+    with pytest.raises(SchemaError, match=KEY_VAR):
+        prepare_arm_spawn(config, tmp_path, {})
+
+
+def test_v2_codex_shape_refuses_a_header_reference_it_cannot_pass_by_variable(
+    tmp_path: Path,
+) -> None:
+    config = _v2_config(tmp_path, "codex")
+    exposure = config.external_provider
+    odd = ProviderExposure(
+        provider_id=exposure.provider_id,
+        tool_name=exposure.tool_name,
+        mcp_server_name=exposure.mcp_server_name,
+        mcp_server_config={**exposure.mcp_server_config, "headers": {"X-Custom": "${" + KEY_VAR + "}"}},
+    )
+    from dataclasses import replace
+
+    with pytest.raises(SchemaError, match="Authorization: Bearer"):
+        prepare_arm_spawn(
+            replace(config, external_provider=odd), tmp_path, {KEY_VAR: SYNTHETIC_KEY}
+        )
+
+
+def test_v2_tools_never_read_as_the_baseline_arm_in_a_mixed_battery() -> None:
+    v2 = contract_for(_provider_config("claude-code", "parallel-web-v2"))
+    baseline = contract_for(_provider_config("claude-code", "parallel-web"))
+    for name in ("mcp__parallel-v2__web_search", "parallel-v2.web_search", "sew_parallel_web_v2_search"):
+        assert not audit_transcript(v2, [{"type": "tool_use", "name": name}]).contaminated, name
+        assert audit_transcript(baseline, [{"type": "tool_use", "name": name}]).contaminated, name
+    for name in ("mcp__parallel__web_search", "parallel.web_search", "sew_parallel_web_search"):
+        assert not audit_transcript(baseline, [{"type": "tool_use", "name": name}]).contaminated, name
+        assert audit_transcript(v2, [{"type": "tool_use", "name": name}]).contaminated, name
+
+
+@pytest.mark.parametrize("harness_id", ["claude-code", "codex"])
+def test_baseline_parallel_arm_renders_byte_identically_to_before(
+    tmp_path: Path, harness_id: str
+) -> None:
+    """The fixture was rendered from the code as it stood before the v2 arm existed."""
+
+    golden = json.loads(
+        (MODULE_ROOT / "tests/fixtures/parallel-baseline-arm-config.json").read_text()
+    )[harness_id]
+    config = HarnessRunConfig(
+        harness_id=harness_id,  # type: ignore[arg-type]
+        provider_id="parallel-web",
+        task_id="current-fact-lookup-v1",
+        mode="live",
+        native_search_available=False,
+        external_provider=ProviderExposure(
+            provider_id="parallel-web",
+            tool_name="mcp__parallel__*",
+            mcp_server_name="parallel",
+            mcp_server_config={
+                "command": "npx",
+                "args": ["-y", "mcp-remote@0.14.3", "https://search.parallel.ai/mcp-oauth"],
+                "header_from_env": {"name": "Authorization", "value": "Bearer synthetic-key"},
+            },
+        ),
+    )
+    surface = prepare_arm_spawn(config, tmp_path, {})
+    scratch = str(tmp_path.resolve())
+
+    def norm(value: str) -> str:
+        return value.replace(scratch, "<scratch>").replace(str(tmp_path), "<scratch>")
+
+    assert surface.mcp_config_path.name == golden["config_file"]
+    assert norm(surface.mcp_config_path.read_text()) == golden["config_text"]
+    assert [norm(a) for a in surface.harness_args] == golden["harness_args"]
+    assert {k: norm(v) for k, v in surface.env.items()} == golden["env"]
+    header = (tmp_path / ".secrets" / "provider-header.txt").read_text()
+    assert header == golden["header_file_text"]

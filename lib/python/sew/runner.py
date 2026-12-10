@@ -60,7 +60,7 @@ from .state import default_state_root
 from .task_resolution import resolve_task
 
 EXTERNAL_PROVIDERS = frozenset(
-    {"exa", "parallel-web", "firecrawl", "brave", "tavily", "perplexity"}
+    {"exa", "parallel-web", "parallel-web-v2", "firecrawl", "brave", "tavily", "perplexity"}
 )
 # The harnesses sew.live_harness spawns for real, read live from the registry.
 HOSTED_HARNESSES = harnesses.ids(live=True)
@@ -534,7 +534,13 @@ def load_provider_exposures(
         if not isinstance(server_config, Mapping) or not server_config:
             raise RunnerError(f"{path}: {provider_id} needs a non-empty MCP server config")
         server = PROVIDER_SERVER_NAMES[provider_id]
-        resolved_config = _resolve_env_refs(server_config, source, f"{path}: {provider_id}")
+        where = f"{path}: {provider_id}"
+        resolved_config = _resolve_env_refs(server_config, source, where)
+        if server_config.get("url") and isinstance(server_config.get("headers"), Mapping):
+            # A native HTTP server keeps its header references (checked set
+            # above): the harness resolves them from its own environment, so
+            # the rendered arm config never holds the key.
+            resolved_config["headers"] = dict(server_config["headers"])
         try:
             validate_tool_relay(provider_id, resolved_config, check_availability=False)
             # Pricing parity uses the vendored registry independently of relay availability.

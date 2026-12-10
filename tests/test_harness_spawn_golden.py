@@ -3,9 +3,9 @@
 The harness registry moved every per-harness spawn decision behind one lookup.
 This test pins what Claude Code and Codex are actually launched with on every
 arm: the argv, the arm's spawn env, the child environment, every config file
-the arm writes, and which harness arguments the arm refuses. The golden file was
-generated from searchlight e02eaa1, before the registry existed, so any byte of
-drift in a frontier spawn fails here.
+the arm writes, and which harness arguments the arm refuses. The original
+surfaces date to searchlight e02eaa1, before the registry existed. New arms add
+their own surfaces to the fixture.
 
 Regenerate only when a spawn change is intended and reviewed:
 
@@ -18,8 +18,11 @@ import hashlib
 import json
 import os
 import shutil
+import subprocess
 import sys
+import threading
 from dataclasses import replace
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
@@ -32,7 +35,13 @@ if str(ROOT / "lib" / "python") not in sys.path:
 
 from sew.arms import PROVIDER_SERVER_NAMES, prepare_arm_spawn  # noqa: E402
 from sew.harness import HarnessRunConfig, ProviderExposure  # noqa: E402
-from sew.live_harness import PROTOCOLS, child_environment, resolve_binary  # noqa: E402
+from sew.live_harness import (  # noqa: E402
+    PROTOCOLS,
+    child_environment,
+    resolve_binary,
+    run_live_harness,
+)
+from sew.runner import load_provider_exposures  # noqa: E402
 from sew.schema import SchemaError  # noqa: E402
 
 GOLDEN_PATH = Path(__file__).parent / "fixtures" / "harness-spawn-golden.json"
@@ -40,6 +49,9 @@ GAP_FIXTURE = Path(__file__).parent / "fixtures" / "gap"
 HOSTED = ("claude-code", "codex")
 SEARCH_ARMS = ("native", "no-search", *sorted(PROVIDER_SERVER_NAMES))
 CODE_ARMS = ("no-search", "floor", "ceiling", "native", *sorted(PROVIDER_SERVER_NAMES))
+V2_ARM = "parallel-web-v2"
+V2_ENV = {"SEW_PARALLEL_WEB_API_KEY": "synthetic-credential-for-test"}
+
 # Every option either harness's arm contract refuses today, plus options it must
 # keep accepting. Probing the union pins the refusal set exactly.
 FLAG_PROBES = (
@@ -126,6 +138,10 @@ def _exposure(arm: str, *, header: bool = False) -> ProviderExposure | None:
 
 def _cases(base: Path) -> list[tuple[str, HarnessRunConfig, str]]:
     gap_root, wheelhouse, gap_task = _gap_root(base)
+    manifest = yaml.safe_load((ROOT / "config" / "provider-arm-tools.yaml").read_text(encoding="utf-8"))
+    v2_config = base / "v2-provider.yaml"
+    v2_config.write_text(yaml.safe_dump({V2_ARM: manifest["providers"][V2_ARM]}), encoding="utf-8")
+    v2_exposure = load_provider_exposures(v2_config, V2_ENV)[V2_ARM]
     cases = []
     for harness in HOSTED:
         search = HarnessRunConfig(
@@ -144,7 +160,7 @@ def _cases(base: Path) -> list[tuple[str, HarnessRunConfig, str]]:
                         search,
                         provider_id=arm,
                         native_search_available=arm == "native",
-                        external_provider=_exposure(arm),
+                        external_provider=v2_exposure if arm == V2_ARM else _exposure(arm),
                     ),
                     "account",
                 )
@@ -187,7 +203,7 @@ def _cases(base: Path) -> list[tuple[str, HarnessRunConfig, str]]:
                         code,
                         provider_id=arm,
                         native_search_available=arm == "native",
-                        external_provider=_exposure(arm),
+                        external_provider=v2_exposure if arm == V2_ARM else _exposure(arm),
                     ),
                     "account",
                 )
@@ -233,6 +249,8 @@ def _surface(base: Path, key: str, config: HarnessRunConfig, auth: str) -> dict[
     scratch = base / "cells" / key.replace("/", "__")
     scratch.mkdir(parents=True)
     source_env = _source_env(scratch.parent / (scratch.name + "-env"))
+    if config.provider_id == V2_ARM:
+        source_env.update(V2_ENV)
     normalize = _normalizer(
         (scratch, "<SCRATCH>"),
         (Path(source_env["CODEX_HOME"]), "<SOURCE_CODEX_HOME>"),
@@ -328,7 +346,7 @@ def test_golden_covers_every_hosted_harness_and_arm(golden: dict[str, Any]) -> N
         assert {f"{harness}/code/{arm}" for arm in CODE_ARMS} <= keys
 
 
-def test_hosted_spawn_surfaces_are_byte_identical_to_e02eaa1(
+def test_hosted_spawn_surfaces_match_golden(
     actual: dict[str, Any], golden: dict[str, Any]
 ) -> None:
     assert sorted(actual["surfaces"]) == sorted(golden["surfaces"])
@@ -345,6 +363,248 @@ def test_hosted_refused_harness_args_are_unchanged(
 ) -> None:
     assert actual["refused_harness_args"] == golden["refused_harness_args"]
 
+
+def _stream_model_reply(model, block):
+    """Encode one Anthropic Messages response without calling a model service."""
+    tool_use = block["type"] == "tool_use"
+    if tool_use:
+        initial = {**block, "input": {}}
+        delta = {"type": "input_json_delta", "partial_json": json.dumps(block["input"])}
+    else:
+        initial = {"type": "text", "text": ""}
+        delta = {"type": "text_delta", "text": block["text"]}
+    events = [
+        (
+            "message_start",
+            {
+                "message": {
+                    "id": "msg_probe",
+                    "type": "message",
+                    "role": "assistant",
+                    "model": model,
+                    "content": [],
+                    "stop_reason": None,
+                    "usage": {"input_tokens": 1, "output_tokens": 0},
+                }
+            },
+        ),
+        ("content_block_start", {"index": 0, "content_block": initial}),
+        ("content_block_delta", {"index": 0, "delta": delta}),
+        ("content_block_stop", {"index": 0}),
+        (
+            "message_delta",
+            {
+                "delta": {"stop_reason": "tool_use" if tool_use else "end_turn"},
+                "usage": {"output_tokens": 1},
+            },
+        ),
+        ("message_stop", {}),
+    ]
+    return "".join(
+        f"event: {kind}\ndata: {json.dumps({'type': kind, **payload})}\n\n"
+        for kind, payload in events
+    ).encode()
+
+
+@pytest.mark.skipif(
+    not os.environ.get("SEW_TEST_CLAUDE_CODE_BIN") or sys.platform != "darwin",
+    reason="requires an opt-in macOS Claude Code 2.1.282 installation",
+)
+@pytest.mark.parametrize("workspace", [False, True], ids=["search", "workspace"])
+def test_claude_parallel_v2_authentication(tmp_path, workspace):
+    """Run real Claude Code against authenticated MCP and scripted Messages endpoints."""
+    binary = Path(os.environ["SEW_TEST_CLAUDE_CODE_BIN"]).absolute()
+    assert subprocess.check_output([binary, "--version"], text=True, timeout=10).strip() == (
+        "2.1.282 (Claude Code)"
+    )
+    key_var, expected_key = next(iter(V2_ENV.items()))
+    tool = "mcp__parallel-v2__web_search"
+    observed = []
+    shell_output = []
+    mcp_output = []
+    advertised_tools = set()
+
+    class Endpoint(BaseHTTPRequestHandler):
+        def log_message(self, *_):
+            pass
+
+        def send_body(self, status, body=b"", content_type="application/json"):
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self):
+            self.send_body(405)
+
+        def do_POST(self):
+            request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            if self.path.startswith("/v1/messages"):
+                self.model_reply(request)
+                return
+            if self.path != "/mcp?tools=web_fetch,web_search":
+                self.send_body(404)
+                return
+            method = request["method"]
+            authorized = self.headers.get("Authorization") == f"Bearer {expected_key}"
+            observed.append((method, authorized))
+            if not authorized:
+                self.send_body(401)
+                return
+            if "id" not in request:
+                self.send_body(202)
+                return
+            if method == "initialize":
+                result = {
+                    "protocolVersion": request["params"]["protocolVersion"],
+                    "capabilities": {"tools": {}},
+                    "serverInfo": {"name": "synthetic-parallel", "version": "1"},
+                }
+            elif method == "tools/list":
+                result = {
+                    "tools": [
+                        {"name": name, "inputSchema": {"type": "object"}}
+                        for name in ("web_fetch", "web_search")
+                    ]
+                }
+            elif method == "tools/call" and request["params"]["name"] == "web_search":
+                result = {
+                    "content": [{"type": "text", "text": "authenticated-search-result"}]
+                }
+            else:
+                self.send_body(400)
+                return
+            self.send_body(
+                200,
+                json.dumps(
+                    {
+                        "jsonrpc": "2.0",
+                        "id": request["id"],
+                        "result": result,
+                    }
+                ).encode(),
+            )
+
+        def model_reply(self, request):
+            results = {
+                block["tool_use_id"]: block.get("content")
+                for message in request["messages"]
+                if isinstance(message["content"], list)
+                for block in message["content"]
+                if block["type"] == "tool_result"
+            }
+            tools = {item["name"]: item for item in request.get("tools", [])}
+            advertised_tools.update(name for name in tools if name.startswith("mcp__"))
+            if workspace and "bash_probe" not in results:
+                command = (
+                    "python -c 'import os; "
+                    f'print("credential-present" if "{key_var}" in os.environ '
+                    'else "credential-absent")\''
+                )
+                block = {
+                    "type": "tool_use",
+                    "id": "bash_probe",
+                    "name": "Bash",
+                    "input": {"command": command},
+                }
+            elif "mcp_probe" in results:
+                mcp_output.append(results["mcp_probe"])
+                block = {"type": "text", "text": "probe-complete"}
+            else:
+                if workspace:
+                    shell_output.append(results["bash_probe"])
+                if (
+                    tools.get(tool, {}).get("defer_loading")
+                    and "discover" not in results
+                ):
+                    block = {
+                        "type": "tool_use",
+                        "id": "discover",
+                        "name": "ToolSearch",
+                        "input": {"query": f"select:{tool}"},
+                    }
+                else:
+                    block = {
+                        "type": "tool_use",
+                        "id": "mcp_probe",
+                        "name": tool,
+                        "input": {},
+                    }
+            self.send_body(
+                200, _stream_model_reply(request["model"], block), "text/event-stream"
+            )
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Endpoint) as server:
+        thread = threading.Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            endpoint = f"http://127.0.0.1:{server.server_port}"
+            home = tmp_path / "home"
+            home.mkdir()
+            profile = "code" if workspace else "search"
+            config = {key: cfg for key, cfg, _ in _cases(tmp_path)}[
+                f"claude-code/{profile}/parallel-web-v2"
+            ]
+            if workspace:
+                catalog = config.gap_module_root / "catalogs" / "gap" / "tasks.yaml"
+                manifest = yaml.safe_load(catalog.read_text())
+                task = manifest["tasks"][0]
+                task.update(
+                    kind="control",
+                    family="control",
+                    packages=[],
+                    third_party_packages=[],
+                )
+                catalog.write_text(yaml.safe_dump(manifest))
+            exposure = config.external_provider
+            config = replace(
+                config,
+                wheelhouse=None,
+                env={},
+                harness_auth="account",
+                model_id="claude-sonnet-4-6",
+                external_provider=replace(
+                    exposure,
+                    mcp_server_config={
+                        **exposure.mcp_server_config,
+                        "url": f"{endpoint}/mcp?tools=web_fetch,web_search",
+                    },
+                ),
+            )
+            result = run_live_harness(
+                config,
+                tmp_path / "runs",
+                environ={
+                    **V2_ENV,
+                    "PATH": os.environ["PATH"],
+                    "HOME": str(home),
+                    "SEW_MODE": "standalone",
+                    "SEW_HARNESS_LIVE": "1",
+                    "SEW_CLAUDE_CODE_BIN": str(binary),
+                    "ANTHROPIC_BASE_URL": endpoint,
+                    "ANTHROPIC_API_KEY": "synthetic-model-key",
+                },
+            )
+        finally:
+            server.shutdown()
+            thread.join()
+
+    assert ("initialize", True) in observed
+    assert ("tools/list", True) in observed
+    assert ("tools/call", True) in observed
+    assert all(authorized for _, authorized in observed)
+    assert advertised_tools == {tool, "mcp__parallel-v2__web_fetch"}
+    assert "authenticated-search-result" in json.dumps(mcp_output)
+    if workspace:
+        assert shell_output
+        for output in shell_output:
+            if isinstance(output, list):
+                output = "\n".join(
+                    block["text"] for block in output if block["type"] == "text"
+                )
+            assert output.strip() == "credential-absent"
+    assert result.status == "succeeded", result.failure_category
 
 if __name__ == "__main__":
     import tempfile

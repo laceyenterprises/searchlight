@@ -149,3 +149,21 @@ providers:
     web_fetch:
       pricing_tier: "extract:page"
       request_count_arg: urls
+
+  # Parallel MCP 2.0 (https://mcp.parallel.ai/mcp, native HTTP). A call reports
+  # its own spend in `_meta["parallel/usage"].cost_usd`, which the meter reads
+  # first. These rules are the fallback when that receipt is absent. web_search
+  # runs the Search API in `fast` mode unless an override sets another, and the
+  # tool has no mode argument, so the tier is fixed: $1 per 1,000 requests, 10
+  # results included. web_fetch runs Extract at $1 per 1,000 URLs.
+  # https://docs.parallel.ai/getting-started/pricing and
+  # https://docs.parallel.ai/integrations/mcp/quickstart (read 2026-12-06).
+  parallel-web-v2:
+    web_search:
+      pricing_tier: "search:fast"
+      included_results: 10
+      result_limit_arg: max_results
+      default_result_limit: 10
+    web_fetch:
+      pricing_tier: "extract:page"
+      request_count_arg: urls

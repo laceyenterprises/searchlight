@@ -198,7 +198,11 @@ def test_every_configured_provider_arm_tool_has_a_pricing_contract():
     manifest = yaml.safe_load((MODULE_ROOT / "config/provider-arm-tools.yaml").read_text())
     providers = manifest["providers"]
     assert set(providers) == set(PROVIDER_SERVER_NAMES)
-    assert all(p["command"] and p["args"] and p["enabled_tools"] for p in providers.values())
+    # A stdio server names a command and args; a native HTTP server names a URL.
+    assert all(
+        (p.get("url") or (p.get("command") and p.get("args"))) and p["enabled_tools"]
+        for p in providers.values()
+    )
     require_pricing_parity({p: c["enabled_tools"] for p, c in providers.items()})
 
 

@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -65,6 +66,8 @@ TOOL_FILTER_PACKAGES = {
     "firecrawl": ("firecrawl-mcp", "firecrawl-mcp"),
     "perplexity": ("@perplexity-ai/mcp-server", "perplexity-mcp"),
 }
+
+PARALLEL_USAGE_META_KEY = "parallel/usage"
 # Names of ordinary tool inputs that are safe to describe in a published record.
 # Pricing selectors are added from the checked-in tariff for the called tool.
 KNOWN_ARGUMENT_KEYS = frozenset({"query", "url", "messages"})
@@ -98,6 +101,35 @@ def _core() -> SimpleNamespace | None:
                 )
             )
     return _core_cache[0]
+
+
+def parallel_usage_cost(result: Any) -> dict[str, Any]:
+    """Spend Parallel MCP 2.0 reports on a tool result, else ``{}``.
+
+    ``_meta["parallel/usage"]`` carries ``cost_usd``: one object, or one entry
+    per SKU (a list, or an object keyed by SKU) that is summed. The tariff
+    applies if any entry is unusable or the total is non-finite.
+    """
+
+    meta = result.get("_meta") if isinstance(result, Mapping) else None
+    usage = meta.get(PARALLEL_USAGE_META_KEY) if isinstance(meta, Mapping) else None
+    if isinstance(usage, Mapping) and "cost_usd" not in usage:
+        usage = list(usage.values())
+    entries = [usage] if isinstance(usage, Mapping) else usage
+    if not isinstance(entries, list | tuple) or not entries:
+        return {}
+    total = 0.0
+    for entry in entries:
+        cost = entry.get("cost_usd") if isinstance(entry, Mapping) else None
+        if isinstance(cost, bool) or not isinstance(cost, int | float) or not 0 <= cost < math.inf:
+            return {}
+        try:
+            total += cost
+        except OverflowError:
+            return {}
+    if not math.isfinite(total):
+        return {}
+    return {"provider_cost": {"currency": "USD", "total": total}}
 
 
 def default_tariffs_path() -> Path:
@@ -459,6 +491,9 @@ class CallMeter:
             if status == "ok" and core
             else {}
         )
+        if not spend and status == "ok" and self.provider_id == "parallel-web-v2":
+            # Parallel MCP 2.0 reports its own per-call cost; measured, not inferred.
+            spend = parallel_usage_cost(result)
         if spend:
             meter["basis"] = "response"
         elif status == "ok" or billed_empty_result:

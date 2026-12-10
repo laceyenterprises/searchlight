@@ -72,6 +72,17 @@ providers:
     enabled_tools:
     - web_fetch
     - web_search
+  # Parallel MCP 2.0: native HTTP, no mcp-remote. The key is an environment
+  # reference, so no value is stored here. The URL selects the baseline's
+  # two tools at the server. Keep enabled_tools in sync for the harnesses.
+  # https://docs.parallel.ai/integrations/mcp/quickstart (read 2026-12-06).
+  parallel-web-v2:
+    url: https://mcp.parallel.ai/mcp?tools=web_fetch,web_search
+    headers:
+      Authorization: Bearer ${SEW_PARALLEL_WEB_API_KEY}
+    enabled_tools:
+    - web_fetch
+    - web_search
   # The stdio relay enforces this pin's enabled_tools list, excluding perplexity_context.
   perplexity:
     command: npx

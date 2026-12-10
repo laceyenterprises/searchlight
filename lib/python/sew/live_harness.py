@@ -77,7 +77,13 @@ from .mcp_meter import metered_server_config, provider_available
 from .metrics import normalize_run_metrics
 from .schema import SchemaError, load_task_manifest, validate_fixture_run, validate_provider_call
 from .task_resolution import resolve_task
-from .arms import ArmContract, audit_transcript, prepare_arm_spawn, provider_tool_calls
+from .arms import (
+    ArmContract,
+    audit_transcript,
+    header_env_refs,
+    prepare_arm_spawn,
+    provider_tool_calls,
+)
 from . import broker_auth, harnesses
 
 LIVE_ENV = "SEW_HARNESS_LIVE"
@@ -744,6 +750,12 @@ def run_live_harness(
         parts = header["value"].split(None, 1)
         if len(parts) == 2 and parts[1].strip():
             broker_tokens.append(parts[1].strip())
+    for name in header_env_refs(exposure.mcp_server_config or {}) if exposure else ():
+        # A native HTTP arm passes its key through the environment; scrub it
+        # (and a bearer credential's second word) from captured output.
+        value = source_env.get(name) or ""
+        if value:
+            broker_tokens.append(value)
     child_env: dict[str, str] = {}
     broker_log_dir = run_dir / "logs"
     with tempfile.TemporaryDirectory(prefix="sew-live-") as scratch, ExitStack() as boundaries:
