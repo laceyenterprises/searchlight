@@ -22,6 +22,7 @@ import pytest
 
 from sew.harness import (
     HarnessRunConfig,
+    ProviderExposure,
     fixture_provider_exposure,
     run_acceptance_fixture_matrix,
     run_fixture_harness,
@@ -103,6 +104,12 @@ if mode == "success":
     answer(json.dumps({"answer": "Release 3.2", "prompt_echo": prompt,
                        "env_names": names,
                        "citation_urls": ["https://fixture.example/releases/current"]}))
+    sys.exit(0)
+if mode == "echo_header_token":
+    ready()
+    token = os.environ["TEST_MCP_AUTHORIZATION"].split(None, 1)[1]
+    sys.stderr.write(f"observed {token}\n")
+    answer(f"observed {token}")
     sys.exit(0)
 if mode == "contaminated":
     ready()
@@ -282,6 +289,32 @@ def _bundle_text(run_dir: Path) -> str:
 def test_every_terminal_status_is_a_valid_run_status() -> None:
     assert TERMINAL_STATUSES <= RUN_STATUSES
 
+
+def test_native_http_header_env_redacts_bare_token(fake_harness, tmp_path):
+    exposure = ProviderExposure(
+        provider_id="parallel-web-v2",
+        tool_name="web_search",
+        mcp_server_name="parallel-v2",
+        mcp_server_config={
+            "url": "https://fixture.example/mcp",
+            "headers": {"Authorization": "${TEST_MCP_AUTHORIZATION}"},
+        },
+    )
+    config = _config(
+        fake_harness, "echo_header_token", provider_id=exposure.provider_id,
+        native_search_available=False, external_provider=exposure,
+    )
+    token = "synthetic-bare-token"
+    result = run_live_harness(
+        config, tmp_path / "runs",
+        environ=_live_env(TEST_MCP_AUTHORIZATION=f"Bearer {token}"),
+    )
+    assert result.status == "succeeded"
+    assert token not in _bundle_text(result.bundle_dir)
+    for artifact in ("transcript.json", "harness-stderr.txt"):
+        assert "observed <redacted:broker-token>" in (
+            result.bundle_dir / "artifacts" / artifact
+        ).read_text()
 
 def test_live_mode_config_no_longer_raises_but_unknown_mode_does() -> None:
     config = HarnessRunConfig(

@@ -284,7 +284,7 @@ def test_topic_brief_consumes_the_grading_outputs(topic_grade_case, insight_help
 def test_extraction_failure_blocks_brief_and_selects_refresh(
     topic_grade_case, monkeypatch, tmp_path, fail_both_arms
 ):
-    run_dir, _, _, _, grade = topic_grade_case
+    run_dir, _, _, seen, grade = topic_grade_case
     original = ins.extract_cell
 
     def extract(model, question, record):
@@ -299,6 +299,8 @@ def test_extraction_failure_blocks_brief_and_selects_refresh(
         patch.setattr(ins, "extract_cell", extract)
         result = grade()
     assert len(result["errors"]) == (2 if fail_both_arms else 1)
+    assert not any(payload["instructions"] == ins.EQUIVALENT for payload in seen)
+    assert not (run_dir / "grading/clusters/hours.json").exists()
 
     def assert_incomplete():
         with pytest.raises(TopicError, match="incomplete.*hours"):
@@ -321,6 +323,7 @@ def test_extraction_failure_blocks_brief_and_selects_refresh(
     assert_incomplete()
 
     assert not grade(max_model_calls=50)["errors"]
+    assert (run_dir / "grading/clusters/hours.json").is_file()
     assert plan_topic_refresh(run_dir, today=date(2026, 11, 11)) is None
 
 
@@ -361,6 +364,21 @@ def test_legacy_grading_detects_damaged_artifacts(topic_grade_case, damage):
     assert plan_topic_refresh(run_dir, today=date(2026, 11, 11))["questions"] == [
         "hours"
     ]
+
+
+def test_legacy_grading_detects_mismatched_extract_ids_and_regrades(topic_grade_case):
+    run_dir, _, _, _, grade = topic_grade_case
+    assert not grade()["errors"]
+    (run_dir / "grading/completion.json").unlink()
+    for path in (run_dir / "grading/extract/hours").glob("*.json"):
+        write_json(path, {**read_json(path), "question_id": "other"})
+    (run_dir / "grading/clusters/hours.json").unlink()
+
+    assert incomplete_questions(run_dir, ["hours"]) == {"hours"}
+    assert not grade(max_model_calls=50)["errors"]
+    assert set(ins.load_claims(run_dir)) == {"hours"}
+    assert (run_dir / "grading/clusters/hours.json").is_file()
+    assert incomplete_questions(run_dir, ["hours"]) == set()
 
 
 def test_stance_blinds_embedded_urls_and_vendor_names_and_caps_pairs(

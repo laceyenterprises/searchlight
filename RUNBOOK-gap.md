@@ -675,24 +675,27 @@ parallel-web-v2:
   receives `{"type": "http", "url": ..., "headers": {...}}` with the reference
   intact. Codex receives `bearer_token_env_var = "SEW_PARALLEL_WEB_API_KEY"`.
   The native MCP client expands the reference from its harness environment.
-  Workspace cells drop the referenced variables from shell commands using
+  Workspace cells configure shell commands to exclude the referenced variables using
   Claude Code's `sandbox.credentials.envVars` deny rules or Codex's
   `shell_environment_policy.exclude`. Output capture scrubs the key value.
 - **Tool selection.** The endpoint's `tools` query parameter selects
   `web_fetch` and `web_search` at the server. Keep `enabled_tools` in sync.
   Codex uses it to filter tools, and Claude Code uses it to pre-approve them.
-- **Headless verification.** Claude Code 2.1.282 authenticated to a controlled
-  MCP endpoint with a synthetic bearer key, discovered both configured tools,
-  and returned an authenticated `web_search` result. The workspace variant
-  also checks that Bash reports the key variable absent. Run both variants
-  on a macOS host that can start Seatbelt, with `srt` 0.0.78 on `PATH`.
-  The remediation worker passed the search variant and Seatbelt refused
-  workspace qualification before the harness launch.
+- **Headless verification.** The opt-in probes use a local MCP endpoint, a
+  synthetic bearer key and scripted model responses. Claude Code 2.1.282 and
+  Codex 0.157.0 both authenticated and returned a `web_search` result in the
+  search profile. The workspace probes also require a shell command to report
+  the variable absent. Codex exercises its native `workspace-write` sandbox with
+  the rendered Searchlight arm config. On the remediation worker, Seatbelt
+  refused to start the workspace shell, leaving runtime isolation unverified.
+  Run the workspace variants on a macOS host that can start Seatbelt, with
+  `srt` 0.0.78 on `PATH` for Claude Code.
 
   ```sh
   SEW_TEST_CLAUDE_CODE_BIN=/path/to/claude \
+    SEW_TEST_CODEX_BIN=/path/to/codex \
     python3 -m pytest -q tests/test_harness_spawn_golden.py \
-    -k claude_parallel_v2_authentication
+    -k parallel_v2_authentication
   ```
 
 - **Mode.** The v2 `web_search` has no `mode` argument; the server default is

@@ -544,8 +544,13 @@ def grade_run(
             record = read_json(path)
             out = gdir / "extract" / record["question_id"] / f"{record['arm_id']}.json"
             digest = _sha(record)
-            if out.is_file() and read_json(out).get("cell_sha") == digest:
-                return
+            if out.is_file():
+                cached = read_json(out)
+                if (
+                    cached.get("cell_sha") == digest
+                    and cached.get("question_id") == record["question_id"]
+                ):
+                    return
             question = iset.question(record["question_id"])["text"]
             claims = extract_cell(model("extractor"), question, record)
             save(out, {"question_id": record["question_id"], "arm_id": record["arm_id"],
@@ -569,7 +574,7 @@ def grade_run(
                              "clusters": [{"id": f"{qid}-k{n + 1}", "members": g}
                                           for n, g in enumerate(groups)]})
 
-        parallel(cluster, sorted(claims), lambda qid: (qid,))
+        parallel(cluster, sorted(claims.keys() - failed_questions), lambda qid: (qid,))
 
         # 3. verify, once per cited page
         by_url: dict[str, set[str]] = {}

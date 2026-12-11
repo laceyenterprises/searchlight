@@ -90,7 +90,11 @@ def _legacy_question_incomplete(run_dir: Path, qid: str) -> bool:
             if cell.get("status") != "ok":
                 continue
             extract = read_json(grading / "extract" / qid / path.name)
-            if not isinstance(extract, dict) or extract.get("cell_sha") != ins._sha(cell):
+            if (
+                not isinstance(extract, dict)
+                or extract.get("question_id") != qid
+                or extract.get("cell_sha") != ins._sha(cell)
+            ):
                 return True
         claims = ins.load_claims(run_dir, question_id=qid)
         if qid in claims:
