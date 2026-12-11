@@ -21,10 +21,12 @@ import shutil
 import subprocess
 import sys
 import threading
+from contextlib import contextmanager
 from dataclasses import replace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import pytest
 import yaml
@@ -364,6 +366,39 @@ def test_hosted_refused_harness_args_are_unchanged(
     assert actual["refused_harness_args"] == golden["refused_harness_args"]
 
 
+def test_claude_stdio_enabled_tools_are_only_used_for_permissions(tmp_path):
+    exposure = _exposure("exa")
+    server = {**exposure.mcp_server_config, "enabled_tools": ["fixture_search"]}
+    config = HarnessRunConfig(
+        harness_id="claude-code",
+        provider_id="exa",
+        task_id="current-fact-lookup-v1",
+        mode="live",
+        native_search_available=False,
+        external_provider=replace(exposure, mcp_server_config=server),
+    )
+    surface = prepare_arm_spawn(config, tmp_path, {})
+    assert json.loads(surface.mcp_config_path.read_text())["mcpServers"] == {
+        exposure.mcp_server_name: exposure.mcp_server_config
+    }
+    allowed = surface.harness_args.index("--allowedTools")
+    assert surface.harness_args[allowed + 1] == f"mcp__{exposure.mcp_server_name}__fixture_search"
+
+
+def _credential_probe_command(name):
+    return f'test -z "${{{name}+x}}" && echo credential-absent || echo credential-present'
+
+
+@pytest.mark.parametrize(
+    "env, expected", [({}, "credential-absent"), ({"KEY": ""}, "credential-present")]
+)
+def test_credential_probe_checks_variable_presence_without_python(env, expected):
+    output = subprocess.check_output(
+        ["/bin/sh", "-c", _credential_probe_command("KEY")], text=True, env=env
+    )
+    assert output.strip() == expected
+
+
 def _stream_model_reply(model, block):
     """Encode one Anthropic Messages response without calling a model service."""
     tool_use = block["type"] == "tool_use"
@@ -406,6 +441,84 @@ def _stream_model_reply(model, block):
     ).encode()
 
 
+class _ProbeEndpoint(BaseHTTPRequestHandler):
+    model_path: str
+    def log_message(self, *_):
+        pass
+
+    def send_body(self, status, body=b"", content_type="application/json"):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        self.send_body(405)
+
+    def do_POST(self):
+        request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if urlsplit(self.path).path == self.model_path:
+            self.model_reply(request)
+            return
+        if self.path != "/mcp?tools=web_fetch,web_search":
+            self.send_body(404)
+            return
+        method = request["method"]
+        authorized = self.headers.get("Authorization") == f"Bearer {next(iter(V2_ENV.values()))}"
+        self.server.observed.append((method, authorized))
+        if not authorized:
+            self.send_body(401)
+            return
+        if "id" not in request:
+            self.send_body(202)
+            return
+        if method == "initialize":
+            result = {
+                "protocolVersion": request["params"]["protocolVersion"],
+                "capabilities": {"tools": {}},
+                "serverInfo": {"name": "synthetic-parallel", "version": "1"},
+            }
+        elif method == "tools/list":
+            result = {
+                "tools": [
+                    {"name": name, "inputSchema": {"type": "object"}}
+                    for name in ("web_fetch", "web_search")
+                ]
+            }
+        elif method == "tools/call" and request["params"]["name"] == "web_search":
+            result = {
+                "content": [{"type": "text", "text": "authenticated-search-result"}]
+            }
+        else:
+            self.send_body(400)
+            return
+        self.send_body(
+            200,
+            json.dumps(
+                {
+                    "jsonrpc": "2.0",
+                    "id": request["id"],
+                    "result": result,
+                }
+            ).encode(),
+        )
+
+
+
+@contextmanager
+def _probe_server(handler, observed):
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        server.observed = observed
+        thread = threading.Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}"
+        finally:
+            server.shutdown()
+            thread.join()
+
+
 @pytest.mark.skipif(
     not os.environ.get("SEW_TEST_CLAUDE_CODE_BIN") or sys.platform != "darwin",
     reason="requires an opt-in macOS Claude Code 2.1.282 installation",
@@ -417,74 +530,15 @@ def test_claude_parallel_v2_authentication(tmp_path, workspace):
     assert subprocess.check_output([binary, "--version"], text=True, timeout=10).strip() == (
         "2.1.282 (Claude Code)"
     )
-    key_var, expected_key = next(iter(V2_ENV.items()))
+    key_var = next(iter(V2_ENV))
     tool = "mcp__parallel-v2__web_search"
     observed = []
     shell_output = []
     mcp_output = []
     advertised_tools = set()
 
-    class Endpoint(BaseHTTPRequestHandler):
-        def log_message(self, *_):
-            pass
-
-        def send_body(self, status, body=b"", content_type="application/json"):
-            self.send_response(status)
-            self.send_header("Content-Type", content_type)
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-
-        def do_GET(self):
-            self.send_body(405)
-
-        def do_POST(self):
-            request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            if self.path.startswith("/v1/messages"):
-                self.model_reply(request)
-                return
-            if self.path != "/mcp?tools=web_fetch,web_search":
-                self.send_body(404)
-                return
-            method = request["method"]
-            authorized = self.headers.get("Authorization") == f"Bearer {expected_key}"
-            observed.append((method, authorized))
-            if not authorized:
-                self.send_body(401)
-                return
-            if "id" not in request:
-                self.send_body(202)
-                return
-            if method == "initialize":
-                result = {
-                    "protocolVersion": request["params"]["protocolVersion"],
-                    "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "synthetic-parallel", "version": "1"},
-                }
-            elif method == "tools/list":
-                result = {
-                    "tools": [
-                        {"name": name, "inputSchema": {"type": "object"}}
-                        for name in ("web_fetch", "web_search")
-                    ]
-                }
-            elif method == "tools/call" and request["params"]["name"] == "web_search":
-                result = {
-                    "content": [{"type": "text", "text": "authenticated-search-result"}]
-                }
-            else:
-                self.send_body(400)
-                return
-            self.send_body(
-                200,
-                json.dumps(
-                    {
-                        "jsonrpc": "2.0",
-                        "id": request["id"],
-                        "result": result,
-                    }
-                ).encode(),
-            )
+    class Endpoint(_ProbeEndpoint):
+        model_path = "/v1/messages"
 
         def model_reply(self, request):
             results = {
@@ -497,16 +551,11 @@ def test_claude_parallel_v2_authentication(tmp_path, workspace):
             tools = {item["name"]: item for item in request.get("tools", [])}
             advertised_tools.update(name for name in tools if name.startswith("mcp__"))
             if workspace and "bash_probe" not in results:
-                command = (
-                    "python -c 'import os; "
-                    f'print("credential-present" if "{key_var}" in os.environ '
-                    'else "credential-absent")\''
-                )
                 block = {
                     "type": "tool_use",
                     "id": "bash_probe",
                     "name": "Bash",
-                    "input": {"command": command},
+                    "input": {"command": _credential_probe_command(key_var)},
                 }
             elif "mcp_probe" in results:
                 mcp_output.append(results["mcp_probe"])
@@ -535,60 +584,53 @@ def test_claude_parallel_v2_authentication(tmp_path, workspace):
                 200, _stream_model_reply(request["model"], block), "text/event-stream"
             )
 
-    with ThreadingHTTPServer(("127.0.0.1", 0), Endpoint) as server:
-        thread = threading.Thread(target=server.serve_forever)
-        thread.start()
-        try:
-            endpoint = f"http://127.0.0.1:{server.server_port}"
-            home = tmp_path / "home"
-            home.mkdir()
-            profile = "code" if workspace else "search"
-            config = {key: cfg for key, cfg, _ in _cases(tmp_path)}[
-                f"claude-code/{profile}/parallel-web-v2"
-            ]
-            if workspace:
-                catalog = config.gap_module_root / "catalogs" / "gap" / "tasks.yaml"
-                manifest = yaml.safe_load(catalog.read_text())
-                task = manifest["tasks"][0]
-                task.update(
-                    kind="control",
-                    family="control",
-                    packages=[],
-                    third_party_packages=[],
-                )
-                catalog.write_text(yaml.safe_dump(manifest))
-            exposure = config.external_provider
-            config = replace(
-                config,
-                wheelhouse=None,
-                env={},
-                harness_auth="account",
-                model_id="claude-sonnet-4-6",
-                external_provider=replace(
-                    exposure,
-                    mcp_server_config={
-                        **exposure.mcp_server_config,
-                        "url": f"{endpoint}/mcp?tools=web_fetch,web_search",
-                    },
-                ),
+    with _probe_server(Endpoint, observed) as endpoint:
+        home = tmp_path / "home"
+        home.mkdir()
+        profile = "code" if workspace else "search"
+        config = {key: cfg for key, cfg, _ in _cases(tmp_path)}[
+            f"claude-code/{profile}/parallel-web-v2"
+        ]
+        if workspace:
+            catalog = config.gap_module_root / "catalogs" / "gap" / "tasks.yaml"
+            manifest = yaml.safe_load(catalog.read_text())
+            task = manifest["tasks"][0]
+            task.update(
+                kind="control",
+                family="control",
+                packages=[],
+                third_party_packages=[],
             )
-            result = run_live_harness(
-                config,
-                tmp_path / "runs",
-                environ={
-                    **V2_ENV,
-                    "PATH": os.environ["PATH"],
-                    "HOME": str(home),
-                    "SEW_MODE": "standalone",
-                    "SEW_HARNESS_LIVE": "1",
-                    "SEW_CLAUDE_CODE_BIN": str(binary),
-                    "ANTHROPIC_BASE_URL": endpoint,
-                    "ANTHROPIC_API_KEY": "synthetic-model-key",
+            catalog.write_text(yaml.safe_dump(manifest))
+        exposure = config.external_provider
+        config = replace(
+            config,
+            wheelhouse=None,
+            env={},
+            harness_auth="account",
+            model_id="claude-sonnet-4-6",
+            external_provider=replace(
+                exposure,
+                mcp_server_config={
+                    **exposure.mcp_server_config,
+                    "url": f"{endpoint}/mcp?tools=web_fetch,web_search",
                 },
-            )
-        finally:
-            server.shutdown()
-            thread.join()
+            ),
+        )
+        result = run_live_harness(
+            config,
+            tmp_path / "runs",
+            environ={
+                **V2_ENV,
+                "PATH": os.environ["PATH"],
+                "HOME": str(home),
+                "SEW_MODE": "standalone",
+                "SEW_HARNESS_LIVE": "1",
+                "SEW_CLAUDE_CODE_BIN": str(binary),
+                "ANTHROPIC_BASE_URL": endpoint,
+                "ANTHROPIC_API_KEY": "synthetic-model-key",
+            },
+        )
 
     assert ("initialize", True) in observed
     assert ("tools/list", True) in observed
@@ -605,6 +647,152 @@ def test_claude_parallel_v2_authentication(tmp_path, workspace):
                 )
             assert output.strip() == "credential-absent"
     assert result.status == "succeeded", result.failure_category
+
+
+def _stream_responses_reply(model, item, turn):
+    """Encode a Responses API turn for Codex without calling a model service."""
+    item = {**item, "id": f"item_{turn}", "status": "completed"}
+    response = {"id": f"resp_{turn}", "object": "response", "model": model}
+    messages = [
+        ("response.created", {"response": {**response, "status": "in_progress", "output": []}}),
+        ("response.output_item.added", {"output_index": 0, "item": item}),
+        ("response.output_item.done", {"output_index": 0, "item": item}),
+        ("response.completed", {"response": {
+            **response, "status": "completed", "output": [item],
+            "usage": {"input_tokens": 1, "output_tokens": 1, "total_tokens": 2},
+        }}),
+    ]
+    return "".join(
+        f"event: {kind}\ndata: {json.dumps({'type': kind, 'sequence_number': seq, **payload})}\n\n"
+        for seq, (kind, payload) in enumerate(messages)
+    ).encode()
+
+
+def _codex_probe_search(tools, functions, discovered):
+    call = {"type": "function_call", "call_id": "mcp_probe", "arguments": "{}"}
+    tool_name = next((name for name in functions if name.endswith("__web_search")), None)
+    if tool_name:
+        return {**call, "name": tool_name}
+    for spec in tools:
+        if spec["type"] == "namespace" and spec["name"].startswith("mcp__"):
+            if any(tool["name"] == "web_search" for tool in spec["tools"]):
+                return {**call, "name": "web_search", "namespace": spec["name"]}
+    assert not discovered and any(spec["type"] == "tool_search" for spec in tools)
+    return {
+        "type": "tool_search_call", "call_id": "discover", "execution": "client",
+        "arguments": {"query": "parallel web_search"},
+    }
+
+
+@pytest.mark.skipif(
+    not os.environ.get("SEW_TEST_CODEX_BIN") or sys.platform != "darwin",
+    reason="requires an opt-in macOS Codex installation",
+)
+@pytest.mark.parametrize("workspace", [False, True], ids=["search", "workspace"])
+def test_codex_parallel_v2_authentication(tmp_path, workspace):
+    """Exercise Codex's real MCP client and its native workspace shell policy."""
+    binary = str(Path(os.environ["SEW_TEST_CODEX_BIN"]).absolute())
+    key_var = next(iter(V2_ENV))
+    observed = []
+    outputs = {}
+
+    class Endpoint(_ProbeEndpoint):
+        model_path = "/v1/responses"
+
+        def model_reply(self, request):
+            inputs = request["input"]
+            outputs.update({
+                item["call_id"]: item["output"]
+                for item in inputs
+                if item["type"] == "function_call_output"
+            })
+            discovered = [
+                tool
+                for item in inputs
+                if item["type"] == "tool_search_output"
+                for tool in item["tools"]
+            ]
+            tools = [*request["tools"], *discovered]
+            functions = {item["name"] for item in tools if item["type"] == "function"}
+            if workspace and "shell_probe" not in outputs:
+                if "exec_command" in functions:
+                    shell = "exec_command"
+                    args = {"cmd": _credential_probe_command(key_var), "login": False}
+                else:
+                    shell = "shell_command"
+                    args = {"command": _credential_probe_command(key_var), "login": False}
+                item = {"type": "function_call", "name": shell, "call_id": "shell_probe",
+                        "arguments": json.dumps(args)}
+            elif "mcp_probe" not in outputs:
+                item = _codex_probe_search(tools, functions, discovered)
+            else:
+                item = {"type": "message", "role": "assistant", "content": [
+                    {"type": "output_text", "text": "probe-complete", "annotations": []},
+                ]}
+            self.send_body(
+                200, _stream_responses_reply(
+                    request["model"], item, len(outputs) + bool(discovered)
+                ),
+                "text/event-stream",
+            )
+
+    with _probe_server(Endpoint, observed) as endpoint:
+        home = tmp_path / "home"
+        home.mkdir()
+        scratch = tmp_path / "cell"
+        scratch.mkdir()
+        profile = "code" if workspace else "search"
+        config = {key: cfg for key, cfg, _ in _cases(tmp_path)}[
+            f"codex/{profile}/parallel-web-v2"
+        ]
+        exposure = config.external_provider
+        config = replace(
+            config, env={}, model_id="litellm/gpt-5.4", harness_auth="litellm",
+            external_provider=replace(
+                exposure,
+                mcp_server_config={
+                    **exposure.mcp_server_config,
+                    "url": f"{endpoint}/mcp?tools=web_fetch,web_search",
+                },
+            ),
+        )
+        source_env = {
+            **V2_ENV,
+            "PATH": os.environ["PATH"],
+            "HOME": str(home),
+            "SEW_OSS_ENABLED": "1",
+            "SEW_LITELLM_BASE_URL": endpoint,
+            "SEW_LITELLM_API_KEY": "synthetic-model-key",
+        }
+        surface = prepare_arm_spawn(config, scratch, source_env, harness_auth=config.harness_auth)
+        spawn = replace(config, harness_args=surface.harness_args, env={
+            **surface.env, "SEW_LITELLM_API_KEY": source_env["SEW_LITELLM_API_KEY"],
+        })
+        last_message = scratch / "last-message.txt"
+        try:
+            result = subprocess.run(
+                PROTOCOLS["codex"].argv(binary, spawn, last_message),
+                cwd=scratch, env=child_environment(spawn, source_env),
+                input="Run the authentication probe.", capture_output=True, text=True, timeout=45,
+            )
+        except subprocess.TimeoutExpired as exc:
+            pytest.fail(
+                f"Codex probe timed out with MCP requests {observed}: "
+                f"{exc.stdout!r} {exc.stderr!r}"
+            )
+
+    assert result.returncode == 0, (result.stdout, result.stderr)
+    assert ("initialize", True) in observed
+    assert ("tools/list", True) in observed
+    assert ("tools/call", True) in observed
+    assert all(authorized for _, authorized in observed)
+    assert "authenticated-search-result" in json.dumps(outputs["mcp_probe"])
+    if workspace:
+        shell_output = json.dumps(outputs["shell_probe"])
+        assert "credential-absent" in shell_output
+        assert "credential-present" not in shell_output
+    assert last_message.read_text().strip() == "probe-complete"
+
 
 if __name__ == "__main__":
     import tempfile

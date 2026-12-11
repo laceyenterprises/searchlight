@@ -742,20 +742,20 @@ def run_live_harness(
     auth_source = broker_auth.auth_source(config.harness_auth, source_env, model_id=config.model_id)
     auth_metadata: dict[str, str] = {"source": auth_source}
     broker_tokens: list[str] = []
+
+    def record_header_secrets(value: str) -> None:
+        if value:
+            broker_tokens.append(value)
+        parts = value.split(None, 1)
+        if len(parts) == 2 and parts[1].strip():
+            broker_tokens.append(parts[1].strip())
+
     exposure = config.external_provider
     header = (exposure.mcp_server_config or {}).get("header_from_env") if exposure else None
     if isinstance(header, Mapping) and isinstance(header.get("value"), str):
-        if header["value"]:
-            broker_tokens.append(header["value"])
-        parts = header["value"].split(None, 1)
-        if len(parts) == 2 and parts[1].strip():
-            broker_tokens.append(parts[1].strip())
+        record_header_secrets(header["value"])
     for name in header_env_refs(exposure.mcp_server_config or {}) if exposure else ():
-        # A native HTTP arm passes its key through the environment; scrub it
-        # (and a bearer credential's second word) from captured output.
-        value = source_env.get(name) or ""
-        if value:
-            broker_tokens.append(value)
+        record_header_secrets(source_env.get(name) or "")
     child_env: dict[str, str] = {}
     broker_log_dir = run_dir / "logs"
     with tempfile.TemporaryDirectory(prefix="sew-live-") as scratch, ExitStack() as boundaries:

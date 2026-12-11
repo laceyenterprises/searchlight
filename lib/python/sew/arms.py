@@ -280,12 +280,12 @@ def claude_code_arm_spawn(
     path = scratch / "claude-mcp.json"
     enabled_tools = _enabled_tools(server_config) if contract.kind == "provider" else None
     header_env = _header_env(server_config, source_env) if contract.kind == "provider" else {}
-    if contract.kind == "provider" and server_config.get("url") and not server_config.get("command"):
-        # Pass header references through for the HTTP client to resolve.
-        server_config = {
-            "type": "http",
-            **{k: v for k, v in server_config.items() if k != "enabled_tools"},
-        }
+    if contract.kind == "provider":
+        # Tool permissions belong in --allowedTools for either transport.
+        server_config = {k: v for k, v in server_config.items() if k != "enabled_tools"}
+        if server_config.get("url") and not server_config.get("command"):
+            # Pass header references through for the HTTP client to resolve.
+            server_config = {"type": "http", **server_config}
     servers = {contract.mcp_server_name: server_config} if contract.kind == "provider" else {}
     path.write_text(
         json.dumps({"mcpServers": servers}, sort_keys=True) + "\n", encoding="utf-8"
