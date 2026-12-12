@@ -48,7 +48,11 @@ PROVIDER_CREDENTIALS: Mapping[str, tuple[str, str]] = {
     # plan-scoped, so the Answers endpoint needs the Answers key (1Password
     # "Brave Answers API Key"), not the Search key the `brave` adapter uses.
     "brave-answers": ("SEW_BRAVE_ANSWERS_API_KEY", "SEW_BRAVE_ANSWERS_API_KEY_REF"),
+    "anthropic": ("SEW_ANTHROPIC_API_KEY", "SEW_ANTHROPIC_API_KEY_REF"),
     "openai": ("SEW_OPENAI_API_KEY", "SEW_OPENAI_API_KEY_REF"),
+    "xai": ("SEW_XAI_API_KEY", "SEW_XAI_API_KEY_REF"),
+    "gemini": ("SEW_GEMINI_API_KEY", "SEW_GEMINI_API_KEY_REF"),
+    "gemini-platform": ("SEW_GEMINI_PLATFORM_ACCESS_TOKEN", "SEW_GEMINI_PLATFORM_ACCESS_TOKEN_REF"),
     "youtube": ("SEW_YOUTUBE_API_KEY", "SEW_YOUTUBE_API_KEY_REF"),
     "github": ("SEW_GITHUB_API_KEY", "SEW_GITHUB_API_KEY_REF"),
     "x": ("SEW_X_API_KEY", "SEW_X_API_KEY_REF"),

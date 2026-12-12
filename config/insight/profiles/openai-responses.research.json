@@ -1,0 +1,34 @@
+{
+  "arm": "openai-responses",
+  "operation": "research",
+  "optional": true,
+  "endpoint": "POST https://api.openai.com/v1/responses",
+  "headers": {"Authorization": "Bearer <OPENAI_API_KEY>"},
+  "params": {
+    "model": "gpt-6.3-astra",
+    "input": "{{RESEARCH_BRIEF}}",
+    "reasoning": {"effort": "xhigh"},
+    "tools": [{"type": "web_search", "search_context_size": "high"}],
+    "tool_choice": "required",
+    "max_tool_calls": 30,
+    "include": ["web_search_call.action.sources"],
+    "background": true
+  },
+  "freshness_overlay": {"input_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
+  "query_transform": "research_brief",
+  "async": {
+    "poll_endpoint": "GET https://api.openai.com/v1/responses/{id}",
+    "terminal_states": ["completed", "failed", "cancelled", "incomplete"],
+    "interval_s": 10,
+    "timeout_s": 1200
+  },
+  "est_cost_usd_per_question": 6.0,
+  "cost_model": "Published model token rates and $0.01 per web search. Background submission uses one attempt.",
+  "unverified_fields": {
+    "est_cost_usd_per_question": {"unverified": true, "note": "Search volume, token usage and cost are unmeasured on this workload."}
+  },
+  "docs": [
+    {"url": "https://developers.openai.com/api/docs/guides/tools-web-search", "read_on": "2026-12-11", "supports": "Reasoning model, search context, tool budget, sources and response citations"},
+    {"url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra", "read_on": "2026-12-11", "supports": "Recommended reasoning model for multi-source web research"}
+  ]
+}

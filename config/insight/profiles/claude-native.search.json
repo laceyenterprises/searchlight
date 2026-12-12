@@ -3,61 +3,35 @@
   "operation": "search",
   "endpoint": "claude -p (Claude Code headless) with built-in WebSearch + WebFetch",
   "params": {
-    "cli": [
-      "claude",
-      "-p",
-      "{{EXTRACTOR_BRIEF}}",
-      "--model",
-      "{{EXTRACTOR_MODEL}}",
-      "--allowedTools",
-      "WebSearch,WebFetch",
-      "--output-format",
-      "json"
-    ],
-    "env": {
-      "CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION": "10"
-    }
+    "model": "claude-sonnet-5-5",
+    "brief": "{{EXTRACTOR_BRIEF}}",
+    "max_turns": 40,
+    "max_budget_usd": 2.0,
+    "max_searches": 20
   },
-  "freshness_overlay": {
-    "brief_suffix": "Only use sources published on or after {{AFTER_DATE}}."
-  },
+  "freshness_overlay": {"brief_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
   "query_transform": "harness-model-writes-queries",
   "query_transform_notes": "The harness model writes its own queries; the brief is the shared extractor brief. WebSearch returns titles+URLs only (up to 8 backend searches per call); WebFetch runs a small-model extraction over the page (lossy by design).",
   "post_steps": [],
-  "async": null,
+  "async": {"timeout_s": 1200},
   "top_k": 10,
   "pace_seconds": 0,
   "est_cost_usd_per_question": 0.8,
-  "cost_model": "$10/1k searches + extractor-model tokens (WebFetch adds no tool fee). Searches capped at 10 per run via env cap; tokens dominate.",
+  "cost_model": "Use total_cost_usd and usage from the Claude Code JSON result.",
   "unverified_fields": {
-    "env.CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION": {
-      "unverified": true,
-      "note": "Documented as a cap that 'can be raised'; lowering it below 200 is not documented as supported. Alternative: cap in the brief and audit the transcript."
-    },
-    "billing per backend search": {
-      "unverified": true,
-      "note": "Docs: WebSearch 'may issue up to eight backend searches per call'; whether each is billed as one search is not stated."
-    },
-    "top_k": {
-      "unverified": true,
-      "note": "Native harness has no top-k control; 10 is enforced by the brief ('read at most 10 pages') and audited."
-    }
+    "WebFetch reader": {"unverified": true, "note": "The background reader may be a separate small model. Its actual model is unverified."},
+    "top_k": {"unverified": true, "note": "The shared extractor brief asks for at most 10 pages. There is no CLI top-k control."}
   },
   "docs": [
-    {
-      "url": "https://code.claude.com/docs/en/tools-reference",
-      "read_on": "2026-11-11",
-      "supports": "WebSearch/WebFetch behavior, 200-search session cap, env vars, WebFetch 100k chars, 15-min cache"
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool",
-      "read_on": "2026-11-11",
-      "supports": "$10/1k searches"
-    }
+    {"url": "https://code.claude.com/docs/en/headless", "read_on": "2026-12-11", "supports": "Print mode, JSON result and cost"},
+    {"url": "https://code.claude.com/docs/en/cli-reference", "read_on": "2026-12-11", "supports": "Bare mode, tool allowlist, maximum turns and budget"},
+    {"url": "https://code.claude.com/docs/en/env-vars", "read_on": "2026-12-11", "supports": "Per-turn WebSearch cap for non-interactive runs"}
   ],
   "rationale": {
-    "model": "Pin the fixed extractor model so the reader is the same as other search arms (only possible when the extractor is a Claude model).",
-    "tools": "Only WebSearch+WebFetch: the native retrieval surface; no MCP search."
+    "model": "Use Sonnet as the harness model. WebFetch can use a separate reader.",
+    "tools": "Limit the built-in tool set to WebSearch and WebFetch."
   },
-  "unverified": true
+  "unverified": true,
+  "kind": "answer",
+  "harness": "claude-code"
 }

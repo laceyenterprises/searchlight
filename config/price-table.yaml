@@ -160,6 +160,14 @@ vendors:
     as_of: "2026-12-06"
     usd_per_request:
       web_search: 0.005
+  openai:
+    # Published API fee, used also as the proxy for hosted Codex search in INS.
+    meter: requests
+    rate_basis: published_list_price
+    source: https://developers.openai.com/api/docs/pricing
+    as_of: "2026-12-11"
+    usd_per_request:
+      web_search: 0.01
   gemini:
     # Grounding with Google Search bills per search query the model runs, on
     # top of token charges, after 5,000 free queries a month shared across the
@@ -171,6 +179,7 @@ vendors:
     as_of: "2026-12-06"
     usd_per_request:
       google_search: 0.014
+      url_context: 0.0  # Fetched material is billed as input tokens.
   claude-code-native:
     # Claude WebSearch bills $10/1,000 successful searches. WebFetch adds
     # no tool fee; both still incur model token charges.
@@ -266,6 +275,14 @@ models:
     rate_basis: published_list_price
     source: https://developers.openai.com/api/docs/models/gpt-6.2-astra
     as_of: "2026-12-06"
+  gpt-6.3-astra:
+    max_short_context_input_tokens: 272000
+    input_usd_per_mtok: 8.00
+    cached_input_usd_per_mtok: 0.40
+    output_usd_per_mtok: 40.00
+    rate_basis: published_list_price
+    source: https://developers.openai.com/api/docs/models/gpt-6.3-astra
+    as_of: "2026-12-11"
   gpt-6.1-terra:
     max_short_context_input_tokens: 272000
     input_usd_per_mtok: 1.00
@@ -432,3 +449,18 @@ models:
     rate_basis: published_list_price
     source: https://aistudio.google.com/docs/pricing
     as_of: "2026-12-06"
+  gemini-4-carbon:
+    input_usd_per_mtok: 4.00
+    cached_input_usd_per_mtok: 0.20
+    output_usd_per_mtok: 20.00
+    rate_basis: published_list_price
+    source: https://aistudio.google.com/docs/pricing
+    as_of: "2026-12-11"
+  gemini-3.8-flash:
+    # Introductory rate through 2026-12-31. INS switches rates by run date.
+    input_usd_per_mtok: 0.75
+    output_usd_per_mtok: 3.75
+    effective_rates: {date: "2027-01-01", input: 1.50, output: 7.50}
+    rate_basis: published_list_price
+    source: https://aistudio.google.com/docs/pricing
+    as_of: "2026-12-11"

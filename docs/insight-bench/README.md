@@ -43,7 +43,7 @@ affected scores, what each vendor could improve, and why the proposed Google arm
 sew insight run --set software-factories-2026-11 --extractor-model MODEL_ID --dry-run
 
 # 2. Run every default arm on every question. The run refuses to start if the estimate exceeds --max-usd.
-SEW_HARNESS_LIVE=1 sew insight run --set software-factories-2026-11 --extractor-model MODEL_ID --max-usd 110
+SEW_HARNESS_LIVE=1 sew insight run --set software-factories-2026-11 --extractor-model MODEL_ID --max-usd 200
 
 # 3. Extract, cluster, verify and value, with the extractor pinned by the run.
 SEW_HARNESS_LIVE=1 sew insight grade --run software-factories-2026-11-20261111 --judge-model MODEL_ID
@@ -61,8 +61,8 @@ sew insight publish --run software-factories-2026-11-20261111 --to reports/2026-
     `parallel.research.pro`).
   - `--questions Q01,Q24` limits the questions.
   - `--arm-max-usd` caps each arm; the default cap is twice the arm's estimate.
-  - Start with one question across every arm (`--questions Q01`). It confirms the `unverified`
-    fields for about $5.
+  - Start with one question across the selected arms (`--questions Q01`). The dry run shows its
+    estimated cost and lists the unverified fields to check.
 - **The extractor model** (`--extractor-model`) is fixed for the whole run. It is recorded in the
   manifest, writes the shared queries, fills Parallel's `client_model`, and extracts claims.
   `grade` refuses a different extractor.
@@ -76,8 +76,8 @@ sew insight publish --run software-factories-2026-11-20261111 --to reports/2026-
   - **Agent OS:** set the matching `*_API_KEY_REF` variables, and the host resolves them through
     the broker.
   - `brave.research` uses the plan-scoped Answers key (`brave-answers`).
-- **Model calls** (the query-writer, extraction and judging) use the same harness auth as every
-  other Searchlight judge (`--harness-auth broker` or `account`). No model API keys are used.
+- **Query writing, extraction and judging** use judge harness auth (`--harness-auth broker` or `account`).
+  The per-question native arms use their provider keys.
 
 ## Import an external arm
 
@@ -112,8 +112,9 @@ enforces these rules:
 1. **Same day, frozen parameters.**
    - The run id defaults to `<set>-<UTC date>`, so re-running the same command on the same day
      resumes that run.
-   - The manifest freezes the hashes of the set, of `_shared.json` and of every profile, along with
-     the extractor model. A resume refuses any change; start a new run instead.
+   - The manifest freezes the hashes of the set, `_shared.json` and runnable profiles, along with
+     the extractor model. Pending terms records can refresh on resume. An arm recorded as pending
+     can start running only in a new run.
    - Arms run side by side, each walking the questions in set order. The report lists any cell that
      ran on a different day from the run date.
 2. **Each vendor at its best.**
@@ -363,12 +364,15 @@ a different set through the `profile_dir` argument of `sew.insight.run.plan_run`
 | Field | Meaning |
 |---|---|
 | `arm`, `operation`, `variant` | the vendor, the product and an optional pre-registered variant; together they form the arm id and the file name |
-| `endpoint` | `"POST https://..."` or `"GET https://..."`. Anything else (a CLI, an SDK) loads as **not runnable** |
+| `endpoint` | HTTPS method and URL, or the documented CLI surface when `harness` is set |
+| `harness` | `claude-code` or `codex` for a supported native CLI arm. Its `kind` is `answer` and `params` pin the brief, model, and run settings |
 | `headers` | the exact headers. A key slot `<EXA_API_KEY>` names the `CredentialResolver` id; a profile whose slot no id serves is not runnable |
-| `params` | the exact body, using `{{QUERY}}`, `{{RESEARCH_BRIEF}}`, `{{OBJECTIVE}}`, `{{KEYWORD_QUERIES}}` (a list, or spread with `{{KEYWORD_QUERIES...}}`), `{{EXTRACTOR_MODEL}}`, `{{SESSION_ID}}` and the date slots |
+| `params` | the request body or CLI settings, using the question, model and date slots in `_shared.json`. Harness answer arms can use `{{EXTRACTOR_BRIEF}}` |
 | `freshness_overlay` | applied when a question has `freshness_days`. A dotted key (`advanced_settings.source_policy`) sets or merges; `<path>_suffix` (`query_suffix`, `messages[0].content_suffix`) appends text |
 | `post_steps` | `[{op: fetch, endpoint, params with {{TOP_K_URLS}} (one batch call) or {{URL}} (one call per page), top_k}]` |
-| `async` | `poll_endpoint` with an `{id}`-style slot, optional `result_endpoint`, `interval_s`, `timeout_s`, `terminal_states`, and `on_timeout` (a stop endpoint) |
+| `async` | `timeout_s` sets the request timeout for synchronous profiles. Polled profiles also use `poll_endpoint` with an `{id}`-style slot and may set `result_endpoint`, `interval_s`, `terminal_states`, and `on_timeout` (a stop endpoint) |
+| `terms_gate` | Pending terms appear as `not run: vendor terms` in the plan, dry run, manifest and report. The dry run emits `not_run` only when it contains pending arms. Record the requirements, source URL and any permission in the profile |
+| `platform` | Gemini uses the Developer API by default. After permission, `gemini-platform` selects the Cloud endpoint in `gemini_platform` |
 | `top_k`, `pace_seconds`, `concurrency` | results kept, the courtesy gap after each call, and parallel runs per arm (default 4 for async arms, otherwise 1) |
 | `est_cost_usd_per_question`, `cost_model` | the reservation and dry-run estimate. Measured spend always wins; reported credits are priced at `cost_model.usd_per_credit`, or at the bench's upper-bound rate |
 | `unverified_fields`, `unverified` | fields the docs did not confirm, shown by `--dry-run` and in the report |
@@ -378,26 +382,45 @@ a different set through the `profile_dir` argument of `sew.insight.run.plan_run`
 ## Cost
 
 At the frozen estimates, the 24-question software-factories set costs about **$108** for the twelve
-default arms. Per question:
+arms that ran. Per question:
 - **Search arms:** $0.005 to $0.036.
 - **Research arms:** $0.30 (Parallel ultra), $0.50 (Exa high, Brave research), $0.60 (Perplexity
   high), $1.00 (Tavily pro) and $1.50 (Firecrawl, 1,000-credit cap).
 
-`--dry-run` prints the exact figure. Measured spend replaces each estimate as cells finish. Grading
+`--dry-run` prints the estimates for the live profiles and selected questions. Measured spend or
+list-price calculations replace those estimates when the response contains enough data. Grading
 runs on harness auth: about one model call per cell to extract, one per question per 50 candidate
 pairs to cluster, one per cited page to verify, and one per question to value.
 
+## Native and Gemini arms
+
+The insight bench can send one question per cell to Anthropic Messages, OpenAI Responses or xAI
+Responses. These research arms use the same brief and freshness suffix. Claude Code and Codex
+run with isolated configuration and the shared extractor brief. Their cells are labelled harness
+arms. `sew insight import` records freeform native-agent evidence with its own provenance.
+The native CLI arms use the corresponding `SEW_ANTHROPIC_API_KEY` or `SEW_OPENAI_API_KEY`.
+
+Native HTTP POST submissions are sent once per attempt. If the transport fails or returns a
+5xx, the ledger charges the profile estimate when no measured cost is available. The synchronous
+xAI, Gemini Carbon and Gemini Flash profiles have a 1200-second request timeout.
+
+Gemini Deep Research, Deep Research Max, Carbon grounding and the Flash harness are pending written
+permission covering raw storage, automated grading and citation fetches, and publication. The Gemini
+platform option takes `GOOGLE_CLOUD_PROJECT` and a short-lived OAuth bearer token from
+`SEW_GEMINI_PLATFORM_ACCESS_TOKEN` or its `_REF`. The Cloud Interactions route for Deep Research
+still needs confirmation. Gemini list-price accounting counts distinct observed grounding queries
+at the published rate and ignores the free allowance. Deep Research uses the profile estimate when
+the serving model and its token rates are unavailable.
+
+Google's self-serve Custom Search API is closed to new customers and ends on January 1, 2027.
+Web Search Service requires a negotiated partner ID and a human end user's IP. Scraper-based
+services offer no first-party Google API contract for a repeatable study. The benchmark uses
+Gemini's grounded answer surface subject to its terms gate. [Custom Search](https://developers.google.com/custom-search/v1/overview) ·
+[Web Search Service](https://developers.google.com/web-search-service) ·
+[Grounding terms](https://aistudio.google.com/docs/terms#grounding-with-google-search)
+
 ## Deviations and deferred work
 
-- **Native and optional arms do not run yet.** A native run done elsewhere can join through
-  `sew insight import`, with its caveat recorded.
-  - Covered: `claude-native.search`, `codex-native.search` and `claude-native.research`, which needs
-    an Anthropic API key that no `CredentialResolver` id serves, plus the optional `gemini-grounding`
-    and `xai-grok`.
-  - They load, appear in `--dry-run` as not runnable, and are documented in the best-practices
-    page.
-  - The harness layer has no one-question research spawn that returns a cited answer with metered
-    cost. Adding one is a small `HarnessSpec` capability, plus a runner for harness profiles.
 - **Query-writer temperature.** Harness transports cannot set temperature 0. The writer runs once
   per question and its output is stored, so every arm and every resume sees the same text.
 - **Brave.**

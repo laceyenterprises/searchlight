@@ -69,7 +69,11 @@ def test_frozen_profiles_still_resolve_the_2026_11_11_comparable_key(tmp_path):
     assert score(tmp_path)["run"]["comparable_key"] == published["run"]["comparable_key"]
 
 
-NEW = ("exa.search.lite", "brave.answers", "parallel.research.responses")
+NEW = (
+    "exa.search.lite", "brave.answers", "parallel.research.responses",
+    "claude-native.research.sonnet", "openai-responses.research", "gemini.research",
+    "gemini.research.max", "gemini.research.grounding", "gemini.search",
+)
 
 
 def _head_profiles():
@@ -81,7 +85,7 @@ def test_2026_12_profiles_validate_and_render_every_request():
     iset, shared = load_set("software-factories-2026-11"), load_shared(HEAD)
     profiles = _head_profiles()
     assert set(NEW) <= set(profiles)
-    for profile in (p for p in profiles.values() if p.runnable):  # harness and SDK arms have no body
+    for profile in (p for p in profiles.values() if p.runnable or p.terms_pending):
         for question in (iset.questions[0], iset.questions[-1]):
             values = placeholders(question, profile, shared, date(2026, 12, 6),
                                   writer={"objective": "o", "keyword_queries": ["a", "b"]},
@@ -121,10 +125,10 @@ def test_parallel_responses_arm_sits_beside_the_task_api_arm():
     assert task.sha256 == load_profiles(["parallel.research"], directory=FROZEN)["parallel.research"].sha256
 
 
-def test_gemini_grounding_records_the_argon_price_and_perplexity_keeps_high():
+def test_gemini_grounding_records_the_carbon_price_and_perplexity_keeps_high():
     profiles = _head_profiles()
-    gemini = profiles["gemini-grounding.research"]
-    assert gemini.raw["params"]["model"] == "gemini-4-argon"
+    gemini = profiles["gemini.research.grounding"]
+    assert gemini.raw["params"]["model"] == "gemini-4-carbon"
     assert gemini.raw["model_price_usd_per_1m_tokens"]["input"] == 4.0
     assert gemini.raw["model_price_usd_per_1m_tokens"]["output"] == 20.0
     perplexity = profiles["perplexity.research"]

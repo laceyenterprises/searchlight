@@ -6,9 +6,8 @@ one vendor operation receives, with ``{{PLACEHOLDER}}`` slots for the question,
 and ``_shared.json`` holds the shared research brief and query-writer prompt.
 Everything is hashed into the run manifest, so a resumed run refuses a change.
 
-Profiles are data: a new vendor product is a new file. A profile whose
-endpoint is not an HTTPS API (a native harness arm) or whose key slot no
-``CredentialResolver`` id serves loads as documented but not runnable.
+Profiles name an HTTPS API or a supported native harness. A profile with
+pending vendor terms or an unsupported execution surface cannot run.
 """
 
 from __future__ import annotations
@@ -36,7 +35,15 @@ KEY_SLOTS = {
     "BRAVE_ANSWERS_KEY": "brave-answers",
     "FIRECRAWL_API_KEY": "firecrawl",
     "PERPLEXITY_API_KEY": "perplexity",
+    "ANTHROPIC_API_KEY": "anthropic",
+    "OPENAI_API_KEY": "openai",
+    "XAI_API_KEY": "xai",
+    "GEMINI_API_KEY": "gemini",
+    "GEMINI_PLATFORM_ACCESS_TOKEN": "gemini-platform",
 }
+NATIVE_HARNESSES = {"claude-native": "claude-code", "codex-native": "codex"}
+VENDOR_TERMS_STATUS = "not run: vendor terms"
+_GEMINI_PLATFORM_TOOLS = {"google_search": "googleSearch", "url_context": "urlContext"}
 # USD per reported credit when a profile's cost_model gives none: Tavily
 # pay-as-you-go, Firecrawl at its highest plan rate (an upper bound).
 CREDIT_USD = {"tavily": 0.008, "firecrawl": 0.005}
@@ -109,10 +116,18 @@ class Profile:
     concurrency: int = 1
     default_arm: bool = True
     variant: str | None = None
+    harness: str | None = None
+    max_resumes: int | None = None
 
     @property
     def headers(self) -> Mapping[str, str]:
+        if self.credential == "gemini-platform":
+            return {"Authorization": "Bearer <GEMINI_PLATFORM_ACCESS_TOKEN>"}
         return dict(self.raw.get("headers") or {})
+
+    @property
+    def terms_pending(self) -> bool:
+        return (self.raw.get("terms_gate") or {}).get("status") == "pending"
 
     @property
     def usd_per_credit(self) -> float | None:
@@ -247,15 +262,15 @@ def _poll(spec: Any, where: str) -> tuple[dict[str, Any] | None, float | None]:
     if not spec.get("poll_endpoint"):
         return None, timeout  # synchronous or one streamed response: read whole
     status = _endpoint(spec["poll_endpoint"])
-    name = re.search(r"\{(\w+)\}", status[1]) if status else None
-    if not name:
+    names = re.findall(r"\{(\w+)\}", status[1]) if status else []
+    if not names:
         raise InsightError(f"{where}: async.poll_endpoint must be an https URL with an {{id}} slot")
     terminal = list(spec.get("terminal_states") or ("completed", "failed", "cancelled"))
     done = [s for s in terminal if s in SUCCESS_STATES] or ["completed"]
     result = _endpoint(spec.get("result_endpoint"))
     stop = _endpoint(str(spec.get("on_timeout") or "").split(" (")[0])
     return {
-        "status_url": status[1], "id_name": name.group(1),
+        "status_url": status[1], "id_name": names[-1],
         "result_url": result[1] if result else None,
         "stop": stop, "interval_seconds": float(spec.get("interval_s") or 10),
         "done": done, "failed": [s for s in terminal if s not in done] or ["failed", "cancelled"],
@@ -283,26 +298,67 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
         variant=variant,
         default_arm=doc.get("default_arm", not doc.get("optional") and variant is None) is not False,
     )
-    endpoint = _endpoint(doc.get("endpoint"))
+    gate = doc.get("terms_gate")
+    if "terms_gate" in doc and (
+        not isinstance(gate, Mapping) or gate.get("status") not in ("allowed", "granted", "pending")
+    ):
+        raise InsightError(f"{where}: terms_gate.status must be allowed, granted or pending")
+    if gate and gate["status"] == "pending":
+        requirements = gate.get("requires")
+        if not isinstance(requirements, list) or not requirements or not all(
+            isinstance(item, str) and item.strip() for item in requirements
+        ):
+            raise InsightError(f"{where}: pending terms_gate requires a nonempty list of requirements")
+        base.update(runnable=False, not_runnable="terms gate: " + ", ".join(requirements))
+    harness = doc.get("harness")
+    if harness is not None and (
+        kind != "answer" or operation != "search" or NATIVE_HARNESSES.get(arm) != harness
+    ):
+        raise InsightError(f"{where}: unsupported native harness {harness!r}")
+    platform = doc.get("platform", "developer")
+    if arm == "gemini" and platform not in ("developer", "gemini-platform"):
+        raise InsightError(f"{where}: platform must be developer or gemini-platform")
+    cloud = arm == "gemini" and platform == "gemini-platform"
+    surface = doc.get("gemini_platform") if cloud else doc
+    if not isinstance(surface, Mapping):
+        raise InsightError(f"{where}: gemini_platform must describe the Cloud request")
+    endpoint = _endpoint(surface.get("endpoint"))
     key_slots = {m for v in (doc.get("headers") or {}).values() for m in _KEY_SLOT.findall(str(v))}
-    credential = next((KEY_SLOTS[s] for s in sorted(key_slots) if s in KEY_SLOTS), None)
-    if endpoint is None:
-        return Profile(**base, runnable=False, not_runnable="not an HTTPS API (harness or SDK arm)")
-    if credential is None:
-        return Profile(**base, runnable=False,
-                       not_runnable=f"no CredentialResolver id for key slot(s) {sorted(key_slots)}")
+    credential = {
+        "claude-code": "anthropic", "codex": "openai",
+    }.get(harness) if harness else (
+        "gemini-platform" if cloud else next((KEY_SLOTS[s] for s in sorted(key_slots) if s in KEY_SLOTS), None)
+    )
+    if (endpoint is None and harness is None) or credential is None:
+        reason = (
+            "not an HTTPS API (harness or SDK arm)" if endpoint is None
+            else f"no CredentialResolver id for key slot(s) {sorted(key_slots)}"
+        )
+        return Profile(**{"runnable": False, "not_runnable": reason, **base})
     params = doc.get("params")
-    if not isinstance(params, dict) or not slots(params) & {"QUERY", "RESEARCH_BRIEF", "OBJECTIVE"}:
-        raise InsightError(f"{where}: params must carry {{{{QUERY}}}} or {{{{RESEARCH_BRIEF}}}}")
+    input_slots = {"QUERY", "RESEARCH_BRIEF", "OBJECTIVE"}
+    if kind == "answer" and doc.get("query_transform") == "harness-model-writes-queries":
+        input_slots.add("EXTRACTOR_BRIEF")
+    if not isinstance(params, dict) or not slots(params) & input_slots:
+        raise InsightError(f"{where}: params must carry a question or brief placeholder")
     steps = doc.get("post_steps") or []
     for step in steps:
         if not isinstance(step, dict) or step.get("op") != "fetch" or not _endpoint(step.get("endpoint")):
             raise InsightError(f"{where}: post_steps support only {{op: fetch, endpoint: https URL}}")
         if not slots(step.get("params")) & {"TOP_K_URLS", "URL"}:
             raise InsightError(f"{where}: a fetch post_step needs {{{{TOP_K_URLS}}}} or {{{{URL}}}}")
-    poll, timeout = _poll(doc.get("async"), where)
+    async_spec = surface.get("async")
+    poll, timeout = _poll(async_spec, where)
+    resumes = async_spec.get("max_resumes") if isinstance(async_spec, Mapping) else None
+    if resumes is not None and (
+        credential != "anthropic" or params.get("stream") is not True or poll
+        or type(resumes) is not int or not 0 <= resumes <= 5
+    ):
+        raise InsightError(f"{where}: max_resumes must be 0 to 5 for streamed Anthropic Messages")
+    method, url = endpoint or ("CLI", str(doc.get("endpoint") or harness))
     return Profile(
-        **base, method=endpoint[0], endpoint=endpoint[1], credential=credential, params=params,
+        **base, method=method, endpoint=url, credential=credential, params=params,
+        harness=harness, max_resumes=resumes,
         post_steps=tuple(steps), poll=poll,
         top_k=int(doc.get("top_k") or 10), pace_seconds=float(doc.get("pace_seconds") or 0.0),
         timeout_seconds=timeout or (1800.0 if poll else 120.0),
@@ -310,7 +366,8 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
     )
 
 
-def load_profiles(arms: list[str] | None = None, *, directory: Path | None = None) -> dict[str, Profile]:
+def load_profiles(arms: list[str] | None = None, *, directory: Path | None = None,
+                  include_pending: bool = False) -> dict[str, Profile]:
     """Every default arm, or the named arm ids (``exa.search``) or vendors (``exa``)."""
     folder = directory or module_root() / PROFILE_DIR
     profiles: dict[str, Profile] = {}
@@ -321,12 +378,13 @@ def load_profiles(arms: list[str] | None = None, *, directory: Path | None = Non
         if path.name != f"{profile.arm_id}.json":
             raise InsightError(f"{path}: file name must be {profile.arm_id}.json")
         profiles[profile.arm_id] = profile
+    defaults = {k: p for k, p in profiles.items() if p.default_arm or (include_pending and p.terms_pending)}
     if not arms:
-        return {k: p for k, p in profiles.items() if p.default_arm}
+        return defaults
     chosen: dict[str, Profile] = {}
     for name in arms:
         exact = {k: p for k, p in profiles.items() if k == name}
-        vendor = {k: p for k, p in profiles.items() if p.arm == name and p.default_arm}
+        vendor = {k: p for k, p in defaults.items() if p.arm == name}
         if not (exact or vendor):
             raise InsightError(f"no profile for arm {name!r}; known: {', '.join(sorted(profiles))}")
         chosen.update(exact or vendor)
@@ -416,6 +474,11 @@ def request_body(profile: Profile, question: Mapping[str, Any], values: Mapping[
     left = slots(body)
     if left:
         raise InsightError(f"{profile.arm_id}: unresolved placeholder(s) {sorted(left)}")
+    if profile.credential == "gemini-platform" and "model" in body:
+        return {
+            "contents": [{"role": "user", "parts": [{"text": body["input"]}]}],
+            "tools": [{_GEMINI_PLATFORM_TOOLS[tool["type"]]: {}} for tool in body["tools"]],
+        }
     return body
 
 

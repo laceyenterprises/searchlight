@@ -1,0 +1,62 @@
+{
+  "arm": "gemini",
+  "operation": "research",
+  "optional": true,
+  "platform": "developer",
+  "endpoint": "POST https://generativelanguage.googleapis.com/v1beta/interactions",
+  "headers": {"x-goog-api-key": "<GEMINI_API_KEY>", "Api-Revision": "2026-05-20"},
+  "freshness_overlay": {"input_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
+  "query_transform": "research_brief",
+  "pace_seconds": 1.0,
+  "cost_model": {
+    "basis": "computed_list",
+    "source": "https://aistudio.google.com/docs/pricing",
+    "grounding_usd_per_query": 0.014,
+    "free_allowance_applied": false,
+    "note": "Standard model token rates plus unique search queries. Google estimates $1–$3 per task. The agent model is undisclosed, so per-cell token pricing requires the response to identify a priced model."
+  },
+  "terms_gate": {
+    "status": "pending",
+    "terms_url": "https://aistudio.google.com/docs/terms#grounding-with-google-search",
+    "requires": ["written permission to retain raw responses", "automated extraction and grading", "one automated fetch per cited link", "publication of derived claims, metrics and replication data"],
+    "note": "Gemini API Additional Terms, Grounding with Google Search. Google Cloud service terms §20(k)(i)(2)–(3) impose corresponding restrictions. https://cloud.google.com/terms/service-terms"
+  },
+  "unverified_fields": {
+    "headers.Api-Revision": {"unverified": true, "note": "The revision appears in guide examples and is omitted by the REST reference example."},
+    "agent_config.visualization": {"unverified": true, "note": "The audit did not confirm the value off."},
+    "async.terminal_states.cancelled": {"unverified": true, "note": "Assumed from the Interactions status enum."},
+    "underlying model": {"unverified": true, "note": "The agent guide does not name its serving model."},
+    "citations": {"unverified": true, "note": "Deep Research can return opaque redirect URLs with no titles."},
+    "gemini_platform": {"unverified": true, "note": "Cloud supports Deep Research. Confirm the Cloud Interactions route and agent IDs before selecting this endpoint."}
+  },
+  "docs": [
+    {"url": "https://aistudio.google.com/docs/terms#grounding-with-google-search", "read_on": "2026-12-11", "supports": "Limits on storage, analysis, automated link access and display"},
+    {"url": "https://cloud.google.com/terms/service-terms", "read_on": "2026-12-11", "supports": "General benchmarking terms §7 and grounding-specific restrictions §20(k)"},
+    {"url": "https://aistudio.google.com/docs/pricing", "read_on": "2026-12-11", "supports": "Model token prices and per-query Google Search grounding fee"},
+    {"url": "https://aistudio.google.com/docs/deep-research", "read_on": "2026-12-11", "supports": "Developer API agent IDs, background and store, default tools, timeout and estimates"},
+    {"url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/use-deep-research", "read_on": "2026-12-11", "supports": "Deep Research on Google Cloud"}
+  ],
+  "params": {
+    "agent": "deep-research-preview-04-2026",
+    "input": "{{RESEARCH_BRIEF}}",
+    "background": true,
+    "store": true,
+    "agent_config": {"type": "deep-research", "collaborative_planning": false, "visualization": "off"}
+  },
+  "async": {
+    "poll_endpoint": "GET https://generativelanguage.googleapis.com/v1beta/interactions/{id}",
+    "interval_s": 15,
+    "timeout_s": 3900,
+    "terminal_states": ["completed", "failed", "cancelled"]
+  },
+  "gemini_platform": {
+    "endpoint": "POST https://aiplatform.googleapis.com/v1beta1/projects/{project}/locations/global/interactions",
+    "async": {
+      "poll_endpoint": "GET https://aiplatform.googleapis.com/v1beta1/projects/{project}/locations/global/interactions/{id}",
+      "interval_s": 15,
+      "timeout_s": 3900,
+      "terminal_states": ["completed", "failed", "cancelled"]
+    }
+  },
+  "est_cost_usd_per_question": 2.0
+}

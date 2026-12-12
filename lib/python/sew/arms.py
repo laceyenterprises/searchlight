@@ -305,13 +305,12 @@ def claude_code_arm_spawn(
     # tells the model to Read it; without Read a large crawl or extract is
     # unreadable (live probe, 2026-09-27: CONTENT_UNREADABLE without Read,
     # the right answer with it), which would bias the arm comparison.
-    tools = (
-        "WebSearch,WebFetch,Read"
-        if contract.kind == "native"
-        else "ToolSearch,Read"
-        if contract.kind == "provider"
-        else ""
-    )
+    if contract.kind == "native":
+        tools = "WebSearch,WebFetch"
+        if getattr(config, "claude_native_read", True):
+            tools += ",Read"
+    else:
+        tools = "ToolSearch,Read" if contract.kind == "provider" else ""
     # Every built-in an arm may use must also be pre-approved: in headless
     # `--print` mode an unapproved tool is refused with "Claude requested
     # permissions to use WebFetch, but you haven't granted it yet". The
@@ -454,6 +453,12 @@ def codex_arm_spawn(
     lines: list[str] = [
         'web_search = "live"' if contract.kind == "native" else 'web_search = "disabled"'
     ]
+    context_size = getattr(config, "web_search_context_size", None)
+    effort = getattr(config, "native_reasoning_effort", None)
+    if contract.native_search and effort is not None:
+        if effort not in ("low", "medium", "high", "xhigh"):
+            raise SchemaError("invalid native model reasoning effort")
+        lines.append(f"model_reasoning_effort = {json.dumps(effort)}")
     if harness_auth == "litellm":
         from .oss import configuration
 
@@ -488,6 +493,10 @@ def codex_arm_spawn(
         lines.extend(provider_lines)
     if contract.kind == "provider":
         lines.extend(_toml_mcp_server(contract.mcp_server_name or "", server_config))
+    if contract.native_search and context_size is not None:
+        if context_size not in ("low", "medium", "high"):
+            raise SchemaError("invalid web search context size")
+        lines.extend(["[tools.web_search]", f"context_size = {json.dumps(context_size)}"])
     path.write_text("\n".join(lines), encoding="utf-8")
     path.chmod(0o600)
     isolation_args = tuple(
