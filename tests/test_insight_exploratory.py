@@ -3,6 +3,7 @@
 import json
 from dataclasses import replace
 from pathlib import Path
+from time import monotonic
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
@@ -45,7 +46,7 @@ def profile(arm):
     return load_profiles([arm])[arm]
 
 
-def cell(arm, *responses, sleep=lambda _: None):
+def cell(arm, *responses, sleep=lambda _: None, clock=monotonic):
     p = profile(arm) if isinstance(arm, str) else arm
     transport = ScriptedTransport(*responses)
     record = execute_cell(
@@ -63,6 +64,7 @@ def cell(arm, *responses, sleep=lambda _: None):
             }
         ),
         sleep=sleep,
+        clock=clock,
     )
     assert record["http_receipt_version"] == "insight-http-v1"
     assert record["version"] == "insight-run-v5"
@@ -212,7 +214,7 @@ def test_structured_profiles_render_row_citations(
             {
                 "output": {
                     "structured": "{broken json",
-                    "text": f"Prose [source]({SOURCE}).",
+                    "text": f"[Source]({SOURCE}) confirms the capacity.",
                 }
             },
             "invalid_json",
@@ -222,7 +224,7 @@ def test_structured_profiles_render_row_citations(
             {
                 "output": {
                     "type": "text",
-                    "content": "Prose.",
+                    "content": "[1] The source confirms the capacity.",
                     "basis": [{"field": "output", "citations": [{"url": SOURCE}]}],
                 }
             },
@@ -232,10 +234,18 @@ def test_structured_profiles_render_row_citations(
             "tavily",
             {
                 "content": {"findings": "invalid"},
-                "answer": "Prose. [1]",
+                "answer": "[Note] The source confirms the capacity. [1]",
                 "sources": [{"url": SOURCE}],
             },
             "invalid_schema",
+        ),
+        (
+            "tavily",
+            {
+                "content": "[1] The source confirms the capacity.",
+                "sources": [{"url": SOURCE}],
+            },
+            "text_output",
         ),
     ],
 )
@@ -248,13 +258,39 @@ def test_unparseable_structured_output_records_reason_and_uses_prose(
         replies.insert(0, {"run_id": "task-1", "status": "completed"})
     record, _ = cell(f"{vendor}.research.structured", *replies)
     rendered = answers.render(record)
-    assert record["status"] == "ok" and rendered.answer_text.startswith("Prose")
+    assert record["status"] == "ok"
+    assert "confirms the capacity." in rendered.answer_text
     assert rendered.sources[0]["url"] == SOURCE
     assert record["structured_output"] == {
         "version": "structured-research-v1",
         "format": "text",
         "reason": reason,
     }
+
+
+def test_timed_out_structured_cell_keeps_fallback_receipt():
+    ticks = iter((0, 1200, 1200))
+    record, _ = cell(
+        "tavily.research.structured",
+        {
+            "request_id": "task-1",
+            "status": "pending",
+            "content": "{unfinished",
+            "answer": "Partial answer. [1]",
+            "sources": [{"url": SOURCE}],
+        },
+        clock=lambda: next(ticks),
+    )
+    assert record["status"] == "timeout"
+    assert record["error_class"] == "poll_timeout"
+    assert record["structured_output"] == {
+        "version": "structured-research-v1",
+        "format": "text",
+        "reason": "invalid_json",
+    }
+    rendered = answers.render(record)
+    assert rendered.answer_text == "Partial answer. [1]"
+    assert rendered.sources[0]["url"] == SOURCE
 
 
 def test_exa_metered_auto_uses_budget_and_vendor_receipt():
@@ -276,6 +312,26 @@ def test_exa_metered_auto_uses_budget_and_vendor_receipt():
         "reason": "cost_limit_reached",
         "status": "completed",
     }
+
+
+def test_exa_metered_auto_stops_at_timeout_and_keeps_partial_output():
+    ticks = iter((0, 1800, 1800))
+    record, calls = cell(
+        "exa.research.auto",
+        {"id": "agent-1", "status": "running"},
+        {},
+        {
+            "status": "stopped",
+            "output": {"text": "Partial buffer evidence."},
+            "costDollars": {"total": 0.43},
+        },
+        clock=lambda: next(ticks),
+    )
+    url = "https://api.exa.ai/agent/runs/agent-1"
+    assert [call[:2] for call in calls[1:]] == [("POST", url + "/stop"), ("GET", url)]
+    assert record["stopped_at_timeout"] and record["status"] == "ok"
+    assert answers.render(record).answer_text == "Partial buffer evidence."
+    assert record["cost"]["usd"] == 0.43
 
 
 @pytest.mark.parametrize("variant", ["auto", "filtered"])
@@ -378,6 +434,20 @@ def test_streaming_brave_keeps_finish_reason_and_progress():
         "iterations_limit": 5,
     }
     assert record["warnings"] == ["Length limit"]
+
+
+def test_streaming_brave_uses_the_last_finish_reason_even_when_repeated():
+    frames = [{"choices": [{"delta": {"content": "<answer>Evidence.</answer>"}}]}]
+    frames.extend(
+        {"choices": [{"finish_reason": reason}]}
+        for reason in ("tool_calls", "stop", "length", "stop")
+    )
+    stream = "\n\n".join(f"data: {json.dumps(frame)}" for frame in frames)
+    record, _ = cell("brave.research", stream)
+    assert record["vendor_stop"] == {
+        "reason": "stop",
+        "finish_reasons": ["tool_calls", "stop", "length"],
+    }
 
 
 def test_firecrawl_budget_message_and_warning_are_receipted():

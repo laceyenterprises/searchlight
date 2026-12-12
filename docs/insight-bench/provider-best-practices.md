@@ -779,7 +779,8 @@ Select these profiles explicitly with `--arms` in a separate exploratory run.
   page count of Tavily's focused fetch and Exa's inline text. The common text caps still apply.
 - `parallel.research.structured`, `exa.research.structured`, and `tavily.research.structured` use
   the shared research brief with structured findings. The usual cited-page verification applies.
-- `exa.research.auto` caps metered Auto at $1 per question. `tavily.research.auto` requests Auto
+- `exa.research.auto` caps metered Auto at $1 per question and calls `/stop` at the
+  30-minute timeout to retrieve partial results. `tavily.research.auto` requests Auto
   with the standard output length. `tavily.research.filtered` tries Tavily's hard research source
   filter at the Pro tier. Treat it as a vendor-specific comparison against Pro.
 - `exa.search.filtered`, `parallel.search.filtered`, `tavily.search.filtered`, `brave.search.filtered`,

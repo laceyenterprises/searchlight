@@ -1578,9 +1578,11 @@ def execute_cell(
             if not any(i.get("text") or i.get("page_text") for i in items):
                 status = "refused" if _answer_status(final) == "refused" else "empty"
                 error = status
-    elif status == "ok" and not legacy_content:
+    elif not legacy_content:
         answer = final
-        if profile.raw.get("structured_answer"):
+        if profile.raw.get("structured_answer") and (
+            final is not None or status == "ok"
+        ):
             from .answers import render as render_answer
 
             rendered = render_answer(
@@ -1588,9 +1590,10 @@ def execute_cell(
             )
             record["structured_output"] = rendered.render["structured_output"]
             answer = rendered.answer_text
-        status = _answer_status(answer)
-        if status != "ok":
-            error = status
+        if status == "ok":
+            status = _answer_status(answer)
+            if status != "ok":
+                error = status
     notices = final.get("notices") if isinstance(final, Mapping) else None
     raw = json.dumps(final, default=str)
     redact_before_truncation = (

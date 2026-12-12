@@ -273,6 +273,8 @@ enforces these rules:
    - The report lists per-arm coverage exclusions beside each paired comparison with missing
      answers among questions both arms ran. A question can count against both arms.
    - Research cells retain `vendor_stop` with the vendor's status, reason or reported limit.
+     Streams use the last reported finish reason unless a benchmark limit was reached, and
+     retain distinct reported reasons when they differ.
      `warnings` retains vendor warnings, including those returned by polls and fetches.
 8. **Spend caps.**
    - A ledger in the run directory reserves the next cell's estimate against the cell, arm and
@@ -487,8 +489,9 @@ with no boundary inside the budget is omitted.
 - **Google** renders Gemini grounded text with markers at the ends of supported segments. Deep Research Interactions use the final report and its citations.
 
 The optional structured research profiles record `structured_output` with the parser version and
-selected format. If the structured payload cannot be decoded, the renderer uses the available
-vendor prose and citations and records the fallback reason.
+selected format, including when a timeout leaves a response available. If the structured payload
+cannot be decoded, the renderer uses the available vendor prose and citations and records the
+fallback reason.
 [Exploratory profiles](provider-best-practices.md#exploratory-profiles)
 
 Unknown response shapes fall back to the legacy 40,000-character view and URL

@@ -75,21 +75,23 @@ def vendor_stop(profile, response, request):
     message = field(response, "message") or field(response, "error.message")
     if isinstance(message, str) and (state or profile.arm == "firecrawl"):
         stop["message"] = message
-    reasons = {}
+    reasons = []
     for envelope in _envelopes(response):
         for key in (*_STOP_FIELDS, "incomplete_details.reason"):
             if isinstance(value := field(envelope, key), str) and value:
-                reasons[value] = None
+                reasons.append(value)
         for name in ("choices", "candidates"):
             entries = envelope.get(name)
             for entry in entries if isinstance(entries, list) else ():
                 value = field(entry, "finish_reason") or field(entry, "finishReason")
                 if isinstance(value, str) and value:
-                    reasons[value] = None
+                    reasons.append(value)
     if reasons:
-        stop.setdefault("reason", next(iter(reasons)))
+        default = reasons[-1] if isinstance(response, str) else reasons[0]
+        stop.setdefault("reason", default)
+        reasons = list(dict.fromkeys(reasons))
         if len(reasons) > 1 or stop["reason"] not in reasons:
-            stop["finish_reasons"] = list(reasons)
+            stop["finish_reasons"] = reasons
     if profile.arm == "firecrawl" and isinstance(message, str):
         words = message.casefold()
         if "credit" in words and any(

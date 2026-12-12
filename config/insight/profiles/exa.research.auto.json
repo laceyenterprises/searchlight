@@ -7,7 +7,13 @@
   "freshness_overlay": {"query_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
   "query_transform": "research_brief",
   "post_steps": [],
-  "async": {"poll_endpoint": "GET https://api.exa.ai/agent/runs/{id}", "interval_s": 10, "timeout_s": 1800, "terminal_states": ["completed", "failed", "cancelled"]},
+  "async": {
+    "poll_endpoint": "GET https://api.exa.ai/agent/runs/{id}",
+    "interval_s": 10,
+    "timeout_s": 1800,
+    "terminal_states": ["completed", "failed", "cancelled"],
+    "on_timeout": "POST https://api.exa.ai/agent/runs/{id}/stop (keeps results gathered so far)"
+  },
   "top_k": null,
   "pace_seconds": 0.4,
   "est_cost_usd_per_question": 1.0,

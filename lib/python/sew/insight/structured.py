@@ -33,11 +33,7 @@ def _decode(value, statement, source):
         try:
             data = json.loads(value)
         except ValueError:
-            reason = (
-                "invalid_json"
-                if value.lstrip().startswith(("{", "["))
-                else "text_output"
-            )
+            reason = "invalid_json" if value.lstrip().startswith("{") else "text_output"
             return None, reason
     else:
         data = value
@@ -87,17 +83,20 @@ def normalize(arm, body):
         prose = next(
             (
                 text
-                for text in (
-                    envelope.get("text"),
-                    envelope.get("answer"),
-                    content,
-                    value,
-                    body,
-                )
-                if _text(text) and not text.lstrip().startswith(("{", "["))
+                for text in (envelope.get("text"), envelope.get("answer"))
+                if _text(text)
             ),
-            "",
+            None,
         )
+        if prose is None:
+            prose = next(
+                (
+                    text
+                    for text in (content, value, body)
+                    if _text(text) and not text.lstrip().startswith("{")
+                ),
+                "",
+            )
         envelope["text" if arm == "exa" else member] = prose
     if parent:
         if arm == "parallel":

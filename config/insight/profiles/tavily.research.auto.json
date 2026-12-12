@@ -19,7 +19,7 @@
   "est_cost_usd_per_question": 1.0,
   "cost_model": "Auto selects Mini or Pro. Reserve $1 per question and settle from returned usage credits.",
   "unverified_fields": {
-    "output_length": {"unverified": true, "note": "'long' is a target, not a cap; effect on credits not documented."}
+    "output_length": {"unverified": true, "note": "'standard' is a target, not a cap; effect on credits not documented."}
   },
   "variant": "auto",
   "variant_of": "tavily.research",
