@@ -349,6 +349,80 @@ def test_tree_audit_cannot_be_masked_by_unstaged_edits(repo):
     assert token not in result.stdout
 
 
+@pytest.mark.parametrize("gate", ["hardcodes", "secrets"])
+def test_publication_gate_batches_index_reads_with_findings_parity(
+    repo, monkeypatch, capsys, gate
+):
+    planted = b"100." + b"64.12.34\n" + b"gh" + b"p_" + b"Ab19" * 10
+    files = {
+        "empty.txt": b"",
+        "name with spaces.txt": planted,
+        "name with\nnewline.txt": planted + b"\n-----BEGIN " + b"PRIVATE KEY-----",
+        "bytes.bin": b"\0\xff\n" + planted + b"\0",
+    }
+    for path, data in files.items():
+        (repo / path).write_bytes(data)
+    git(repo, "add", "--", *files)
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), gate, "--root", str(repo)])
+
+    def legacy_tree_audit(root, patterns):
+        failures = []
+        for raw in gates.git(root, "ls-files", "-z").split(b"\0"):
+            if raw:
+                path = raw.decode()
+                data = gates.git(root, "cat-file", "-p", f":{path}")
+                failures.extend(
+                    f"{path}: {name}" for name in gates.findings(data, patterns)
+                )
+        return failures
+
+    with monkeypatch.context() as patch:
+        patch.setattr(gates, "tree_audit", legacy_tree_audit)
+        assert gates.main() == 1
+    expected = capsys.readouterr().out
+    for path in ("name with spaces.txt", "name with\nnewline.txt", "bytes.bin"):
+        assert f"{path}: " in expected
+
+    commands = []
+    popen = subprocess.Popen
+
+    def track_git(argv, *args, **kwargs):
+        if argv[0] == "git":
+            commands.append(argv[3:])
+        return popen(argv, *args, **kwargs)
+
+    for extra_count in (0, 8):
+        if extra_count:
+            clean_paths = [f"clean-{index}.txt" for index in range(extra_count)]
+            for path in clean_paths:
+                (repo / path).write_text("Clean fixture\n")
+            git(repo, "add", "--", *clean_paths)
+
+        commands.clear()
+        with monkeypatch.context() as patch:
+            patch.setattr(subprocess, "Popen", track_git)
+            assert gates.main() == 1
+        assert capsys.readouterr().out == expected
+        assert len(commands) == 6
+        assert commands.count(["cat-file", "--batch", "-z"]) == 1
+        assert commands.count(["cat-file", "--batch"]) == 1
+
+
+def test_publication_gate_fails_closed_on_missing_index_blob(repo):
+    path = "missing blob 17\nfile.txt"
+    (repo / path).write_text("Missing staged object\n")
+    git(repo, "add", "--", path)
+    oid = git(repo, "rev-parse", f":{path}").stdout.decode().strip()
+    (repo / ".git" / "objects" / oid[:2] / oid[2:]).unlink()
+
+    result = run_gate("secrets", repo)
+    legacy_command = ["git", "-C", str(repo), "cat-file", "-p", f":{path}"]
+    assert result.returncode == 2
+    assert result.stdout == (
+        f"Publication gate error: Command '{legacy_command}' returned non-zero exit status 128.\n"
+    )
+
+
 @pytest.mark.parametrize('prefix', ['tvly-', 'pplx-', 'fc-', 'sk_live_', 'xoxb-', 'xoxa-', 'xoxp-'])
 def test_provider_fixture_headers(prefix):
     assert 'provider-key' in gates.findings(('Authorization: ' + prefix + 'Ab19' * 10).encode(), gates.SECRETS)
