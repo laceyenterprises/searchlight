@@ -1081,13 +1081,17 @@ def _insight_run(args):
 
 
 def _insight_grade(args):
-    from .insight.grade import grade_run
-    from .insight.run import resolve_run
+    from .insight.grade import grade_run, regrade_run
+    from .insight.run import read_json, resolve_run
 
     run_dir = resolve_run(args.run, Path(args.state_root) if args.state_root else None)
     if os.environ.get(LIVE_ENV) != "1":
         raise SchemaError(f"grading spawns live extractor and judge models; set {LIVE_ENV}=1")
-    pinned = json.loads((run_dir / "manifest.json").read_text()).get("extractor_model")
+    regrade = args.insight_command == "regrade"
+    manifest = read_json(run_dir / "manifest.json")
+    if regrade and manifest.get("topic"):
+        raise SchemaError("topic runs use sew topic grade")
+    pinned = manifest.get("extractor_model")
     if pinned and args.extractor_model not in (None, pinned):
         raise SchemaError(f"this run pinned extractor {pinned}; grade with the same model")
     args.extractor_model = args.extractor_model or pinned
@@ -1105,13 +1109,18 @@ def _insight_grade(args):
             timeout_seconds=args.judge_timeout_seconds,
         )
 
-    summary = grade_run(
+    action = regrade_run if regrade else grade_run
+    summary = action(
         run_dir,
         extractor=transport(args.extractor_harness, args.extractor_model),
         judge=transport(args.judge_harness, args.judge_model),
         seed=args.seed,
         workers=args.workers,
         progress=None,
+        extraction_version=args.extraction,
+        extract_mode=args.extract_mode,
+        max_model_calls=args.max_model_calls,
+        **({"out": args.out, "resume": args.resume} if regrade else {}),
     )
     print(json.dumps(summary, indent=2, sort_keys=True))
     return 1 if summary["errors"] else 0
@@ -1142,7 +1151,11 @@ def _insight_report(args):
     from .insight.run import resolve_run
 
     run_dir = resolve_run(args.run, Path(args.state_root) if args.state_root else None)
-    print(json.dumps(write_report(run_dir), indent=2, sort_keys=True))
+    print(
+        json.dumps(
+            write_report(run_dir, grading=args.grading), indent=2, sort_keys=True
+        )
+    )
     return 0
 
 
@@ -1816,20 +1829,61 @@ def build_parser() -> argparse.ArgumentParser:
     insight_grade = insight_sub.add_parser(
         "grade", help="extract, cluster, verify and value claims (resumable; live models)"
     )
-    insight_grade.add_argument("--run", required=True, help="run id or run directory")
-    insight_grade.add_argument("--state-root")
-    insight_grade.add_argument("--extractor-harness", default="claude-code", choices=("claude-code", "codex"))
-    insight_grade.add_argument("--extractor-model", help="pin the extractor model (recorded)")
-    insight_grade.add_argument("--judge-harness", default="claude-code", choices=("claude-code", "codex"))
-    insight_grade.add_argument("--judge-model", help="pin the judge model (recorded)")
-    insight_grade.add_argument("--harness-auth", choices=("broker", "account"))
-    insight_grade.add_argument(
-        "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
+    insight_regrade = insight_sub.add_parser(
+        "regrade",
+        help="grade stored cells in a new tree without repeating retrieval (live models)",
     )
-    insight_grade.add_argument("--judge-timeout-seconds", type=float, default=DEFAULT_JUDGE_TIMEOUT_SECONDS)
-    insight_grade.add_argument("--seed", type=int, help="blinding shuffle seed (recorded)")
-    insight_grade.add_argument("--workers", type=int, default=4)
-    insight_grade.set_defaults(func=_insight_grade)
+    from .insight.grade import EXTRACT_MODES, EXTRACT_V2, EXTRACT_VERSIONS
+
+    for command in (insight_grade, insight_regrade):
+        command.add_argument("--run", required=True, help="run id or run directory")
+        command.add_argument("--state-root")
+        command.add_argument(
+            "--extractor-harness",
+            default="claude-code",
+            choices=("claude-code", "codex"),
+        )
+        command.add_argument(
+            "--extractor-model", help="pin the extractor model (recorded)"
+        )
+        command.add_argument(
+            "--judge-harness", default="claude-code", choices=("claude-code", "codex")
+        )
+        command.add_argument("--judge-model", help="pin the judge model (recorded)")
+        command.add_argument("--harness-auth", choices=("broker", "account"))
+        command.add_argument(
+            "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
+        )
+        command.add_argument(
+            "--judge-timeout-seconds", type=float, default=DEFAULT_JUDGE_TIMEOUT_SECONDS
+        )
+        command.add_argument(
+            "--seed", type=int, help="blinding shuffle seed (recorded)"
+        )
+        command.add_argument("--workers", type=int, default=4)
+        command.add_argument(
+            "--max-model-calls",
+            type=int,
+            help="cap extractor and judge calls for this invocation",
+        )
+        command.add_argument(
+            "--extract-mode",
+            choices=EXTRACT_MODES,
+            help="new extract-v2 trees default to per-result",
+        )
+        command.set_defaults(func=_insight_grade)
+    insight_grade.add_argument(
+        "--extraction",
+        choices=EXTRACT_VERSIONS,
+        help="reuse the tree's version or start with extract-v2",
+    )
+    insight_regrade.add_argument("--extraction", required=True, choices=(EXTRACT_V2,))
+    insight_regrade.add_argument(
+        "--out", help="grading directory name (default grading-extract-v2)"
+    )
+    insight_regrade.add_argument(
+        "--resume", action="store_true", help="continue an existing regrade"
+    )
     insight_import = insight_sub.add_parser(
         "import", help="join an externally produced arm's claims to a run as a graded arm"
     )
@@ -1853,6 +1907,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     insight_report.add_argument("--run", required=True, help="run id or run directory")
     insight_report.add_argument("--state-root")
+    insight_report.add_argument(
+        "--grading", default="grading", help="grading directory name within the run"
+    )
     insight_report.set_defaults(func=_insight_report)
     topic = sub.add_parser("topic", help="prepare and run a research topic")
     topic_sub = topic.add_subparsers(dest="topic_command", required=True)

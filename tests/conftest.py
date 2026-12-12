@@ -238,7 +238,7 @@ class FakeModel:
     def __call__(self, payload):
         self.seen.append(payload)
         kind = payload["instructions"]
-        if kind == G.EXTRACT:
+        if "sources" in payload:
             if payload["answer"]:
                 return {"claims": [{"text": "Kiro uses spec files.", "source": 1}]}
             return {"claims": [{"text": s["text"], "source": s["n"]} for s in payload["sources"]]}

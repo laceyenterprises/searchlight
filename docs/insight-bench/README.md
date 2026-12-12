@@ -79,6 +79,66 @@ sew insight publish --run software-factories-2026-11-20261111 --to reports/2026-
 - **Query writing, extraction and judging** use judge harness auth (`--harness-auth broker` or `account`).
   The per-question native arms use their provider keys.
 
+## Extraction
+
+`extract-v2` sends the documents first. Each source carries its number, URL, title, stored
+`published` date or `null`, result text, and any returned `page_text`. The extractor picks a
+verbatim quote of at most 200 characters, then writes one atomic claim that the quote supports.
+The per-cell response has this shape:
+
+```json
+{"claims":[{"text":"The queue uses an append-only log.","source":1,"quote":"The queue uses an append-only log."}]}
+```
+
+- `source` is the integer from the supplied source list. An answer claim without a link can
+  use JSON `null`. The parser also accepts number strings such as `" 3 "`, `"[3]"`, `"S3"` and
+  `"#3"`, URL strings matching a supplied URL, and lists whose first resolvable entry supplies
+  the citation. URL matching ignores the HTTP/HTTPS scheme, leading `www.`, trailing slashes,
+  fragments and `utm_*` parameters. Each unresolved source yields a null URL for that claim.
+- If sources exist and over half the parsed claims have unresolved citations, the extractor gets
+  one corrective retry. The reply with more resolved citations supplies the claims, with the first
+  reply kept on ties. Raw replies for every attempt stay local under `extract/<Q>/raw-replies/`.
+- Each claim stores `quote` and `quote_found`. The latter checks for the quote in the cited
+  source text or `page_text` after collapsing whitespace and folding case. A research answer
+  can supply a quote next to a link without providing the linked page text. Such a quote has
+  `quote_found: false`. Independent page verification still determines credit.
+
+| `--extract-mode` | Search cells | Research answer cells |
+|---|---|---|
+| `per-result` (v2 default) | One call per result, capped at 8 claims. The result supplies the URL implicitly. Keep up to 60 claims by taking one from each result in rank order before taking the next from each. | One call, capped at 60 claims. |
+| `per-cell` | One call for the cell, capped at 25 claims. | One call, capped at 60 claims in v2. |
+
+### Method versions
+
+The grading manifest pins `extraction_version` and `extract_mode`. Fresh insight grades default
+to `extract-v2`. `sew insight grade --extraction extract-v1` uses the original per-cell extraction
+contract with a 25-claim cap on both kinds of cell. Legacy grading trees imply `extract-v1` and
+`per-cell`. A resume keeps the tree's method and refuses a different version or mode. Compare
+scores only within the same extraction version, mode, and answer rendering version. The new
+citation handling and claim limits change what can earn credit, so extract-v2 scores are not
+comparable with extract-v1 scores.
+
+### Regrade stored cells
+
+```sh
+SEW_HARNESS_LIVE=1 sew insight regrade --run RUN --extraction extract-v2 --judge-model MODEL_ID
+sew insight report --run RUN --grading grading-extract-v2
+```
+
+Regrade reads the stored cells and re-runs extraction, clustering, verification and valuation
+in `grading-extract-v2/`. `--out NAME` selects another new directory inside the run, and
+`--extract-mode per-cell` selects one extraction call per search cell. The original `grading/`
+is preserved. The corresponding report goes in `report-<grading name>/`.
+After an interrupted regrade, repeat the command with `--resume` and the same `--out`
+and model settings. Completed artifacts are reused and the call limit applies anew.
+
+Regrade makes zero search or research API calls and spends nothing from the vendor ledger.
+It uses the run's pinned extractor and the same live model controls as `grade`. Use
+`--max-model-calls N` to bound all extractor attempts and judge calls. Verification uses saved
+page captures when available, and can fetch cited pages directly when a capture is missing.
+Full stored cells are needed for a faithful replay. Private runs stay local and cannot be
+published as insight studies. Topic runs use `sew topic grade`.
+
 ## Import an external arm
 
 An arm produced outside the bench can join a run as a graded arm. The first use is a native
@@ -188,7 +248,8 @@ enforces these rules:
 | Is the lead real? | the leader against each arm on per-question weighted score: an exact sign test with Holm adjustment, and a seeded question-bootstrap 95% CI, each labeled with n |
 | Profile fields to confirm | every `unverified` profile field, to check against the recorded requests and responses |
 
-Repeat runs are comparable when they share the set hash, profile hashes, grading models and method versions.
+Repeat runs are comparable when they share the set hash, profile hashes, grading models and method versions,
+including extraction version and mode.
 `sew insight report` writes a **comparable key**, and appends the run to
 `<state>/insight/history/<set>.json`. The report then tabulates every earlier comparable run.
 
@@ -240,15 +301,15 @@ signal also has text or a shape.
 **`sew insight publish`** packages a study under `reports/<yyyy-mm-dd>-<slug>/`, following the
 2026-09 head-to-head:
 - the bundle, the set, the frozen profiles, and generated `methodology.md` and `reproduce.md`;
-- `data/`: the manifest, the ledger, the query-writer output, sanitized cells and every grading
-  file;
+- `data/`: the manifest, the ledger, the query-writer output, sanitized cells, extracts,
+  clusters, verdicts and values;
 - a link from `reports/README.md`.
 
 Published items record `chars_delivered`, `chars_kept`, `clip` and SHA-256 digests of the
 delivered and kept text. The delivered digest is null if the full text is unavailable in an
 older, clipped response. Claims keep their source index, short quote and quote match when
 available, verdict and capture status. The recorded verdicts, clusters and values reproduce
-the scoring arithmetic. Result text, raw responses and captured pages stay local, and their
+the scoring arithmetic. Result text, raw responses, raw extractor replies and captured pages stay local, and their
 links read *local only*. The published bundle passes `scripts/check_reports.py`. The gates and the site find
 studies by their summary's `schema`, so rebuilding the site adds the study with no list to edit.
 
@@ -289,15 +350,15 @@ unavailable, with any priced subtotal shown beside vendor spend.
   ledger.json            spend per arm, caps
   cells/<Q>/<arm>.json   request (headers with key slots only), raw response, items, notices,
                          cost (measured or estimate), latency, stopped_at_timeout
-  grading/               grading.json (seed, model/auth requests and receipt descriptors), extract/, clusters/, pages/, verify/, judge/
+  grading/               grading.json (version, mode, seed, models), extract/, clusters/, pages/, verify/, judge/
   report/                summary.json, REPORT.md, dashboard.html
 <state>/insight/history/<set>.json
 ```
 
 Every artifact records a digest of its inputs, so a rerun redoes only what is missing, transient or
 stale. `grading.json` also freezes the requested extractor/judge model and auth identities before
-work begins. Resume refuses a different identity; use a fresh copy without `grading/` to regrade
-with a different model or auth path. Legacy grades without a request record are reusable only
+work begins. Resume refuses a different identity. Use `regrade` to select a new tree for extract-v2
+grading. Legacy grades without a request record are reusable only
 when their recorded descriptors match. A resume that makes no calls keeps its receipt metadata.
 Raw vendor text stays in the state root and is never committed.
 
@@ -328,8 +389,8 @@ and mapped and unmapped citation counts before the budget cut. A cut records
 `render.uncitable`.
 
 `grading/grading.json` records `answer_render_version`. Existing answer grades
-without that field use `render-v1`. Grade a fresh copy of the stored cells to use
-`render-v2` without mixing methods in an existing grading tree.
+without that field use `render-v1`. Use `sew insight regrade --extraction extract-v2`
+to grade stored answers with `render-v2` in a new tree.
 
 ## Add a question set
 
@@ -389,8 +450,9 @@ arms that ran. Per question:
 
 `--dry-run` prints the estimates for the live profiles and selected questions. Measured spend or
 list-price calculations replace those estimates when the response contains enough data. Grading
-runs on harness auth: about one model call per cell to extract, one per question per 50 candidate
-pairs to cluster, one per cited page to verify, and one per question to value.
+runs on harness auth. Extraction starts with one model call per search result in `per-result`
+mode and one per cell otherwise. Clustering batches 50 candidate pairs per call, verification
+batches claims by cited page, and valuation runs by question.
 
 ## Native and Gemini arms
 

@@ -13,6 +13,7 @@ from sew import cli
 from sew.catalog import module_root
 from sew.insight import grade as ins
 from sew.insight.run import read_json, write_json
+from sew.judge_transport import JudgeTransportError
 from sew.providers import CredentialResolver, HttpResponse
 from sew.topic.artifacts import sha256
 from sew.topic.brief import brief_topic_run
@@ -467,10 +468,10 @@ def test_extraction_failure_blocks_brief_and_selects_refresh(
     run_dir, _, _, seen, grade = topic_grade_case
     original = ins.extract_cell
 
-    def extract(model, question, record):
+    def extract(model, question, record, **options):
         if fail_both_arms or record["arm_id"] == "exa.search":
             raise ins.InsightError("fixture extraction failure")
-        return original(model, question, record)
+        return original(model, question, record, **options)
 
     def no_model():
         pytest.fail("brief asked for a model despite incomplete grading")
@@ -690,6 +691,30 @@ def test_stance_retries_invalid_labels_and_keeps_inventory(topic_grade_case):
     assert any(error.startswith("stance/hours:") for error in result["errors"])
     assert result["incomplete_questions"] == ["hours"]
     assert (run_dir / "grading/sources.json").is_file()
+
+
+@pytest.mark.parametrize(
+    ("reason", "retryable", "attempts"),
+    [("response_not_json", True, 2), ("timed_out", False, 1)],
+)
+def test_stance_transport_failure_marks_question_incomplete(
+    topic_grade_case, reason, retryable, attempts
+):
+    run_dir, _, _, seen, grade = topic_grade_case
+    baseline = grade()
+    assert not baseline["errors"]
+    (run_dir / "grading/stance/hours.json").unlink()
+    seen.clear()
+
+    def reply(_payload):
+        raise JudgeTransportError(reason, retryable_reply=retryable)
+
+    result = grade(stance_reply=reply, max_model_calls=50)
+    assert [payload["instructions"] for payload in seen] == [STANCE] * attempts
+    assert result["model_calls_used"] == baseline["model_calls_used"] + attempts
+    assert result["incomplete_questions"] == ["hours"]
+    assert any(err.startswith("stance/hours:") and reason in err for err in result["errors"])
+    assert read_json(run_dir / "grading/completion.json")["incomplete_questions"] == ["hours"]
 
 
 def test_stance_keeps_question_subjects_distinct():

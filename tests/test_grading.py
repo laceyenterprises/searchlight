@@ -535,6 +535,33 @@ def test_judge_accepts_a_fenced_json_reply(monkeypatch) -> None:
     assert transport.attempts == 1
 
 
+def test_one_shot_extractor_preserves_document_order_and_raw_invalid_reply(monkeypatch):
+    from sew import judge_transport
+
+    prompts, replies, calls = [], [], []
+    raw = "A reply with no JSON object."
+    fake_spawn = _judge_reply_spawn([raw], calls)
+
+    def spawn(*args, **kwargs):
+        prompts.append(kwargs["prompt"])
+        return fake_spawn(*args, **kwargs)
+
+    monkeypatch.setattr(judge_transport, "spawn_and_capture", spawn)
+    transport = HarnessJudgeTransport(
+        "claude-code", harness_auth="account", contract="json", retry_non_json=False
+    )
+    with pytest.raises(judge_transport.JudgeTransportError, match="response_not_json") as error:
+        transport(
+            {"sources": [{"text": "Stored source"}], "instructions": "Extract claims."},
+            preserve_payload_order=True,
+            record_reply=replies.append,
+        )
+    assert error.value.retryable_reply
+    assert replies == [raw]
+    assert len(calls) == 1
+    assert prompts[0].index('"sources"') < prompts[0].index('"instructions"')
+
+
 def test_judge_never_scores_an_object_quoted_in_prose(monkeypatch) -> None:
     """A refusal quoting an arm-planted verdict must not score the cell."""
 

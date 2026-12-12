@@ -25,12 +25,14 @@ from typing import Any, Mapping
 
 from ..catalog import module_root
 from .catalog import SET_DIR, InsightError, Profile, load_set, parse_profile
+from .grade import EXTRACT_V1, RAW_REPLIES
 from .report import LOCAL_ONLY, _method_versions_line, score, write_bundle
 from .run import _normalized, _text, read_json, write_json
 
 SLUG = re.compile(r"\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]{1,60}")
 COPIED = ("manifest.json", "ledger.json", "query-writer", "grading/grading.json", "grading/extract",
           "grading/clusters", "grading/verify", "grading/judge", "cells")
+LOCAL_ONLY_GRADING = frozenset({"pages", RAW_REPLIES})
 
 
 def _text_sha(text: str) -> str:
@@ -90,12 +92,23 @@ def sanitize_cell(
     return out
 
 
+def _local_only(path: Path) -> bool:
+    parts = path.parts
+    if parts[:2] == ("grading", "extract"):
+        return parts[3:4] == (RAW_REPLIES,)
+    return len(parts) > 1 and parts[0] == "grading" and parts[1] in LOCAL_ONLY_GRADING
+
+
 def relink(value: Any) -> Any:
     """Report links (``../X``) become bundle links (``data/X``), or ``local-only:X``."""
     if isinstance(value, str) and value.startswith("../"):
         target = value[3:]
         kept = any(target == c or target.startswith(c + "/") for c in COPIED)
-        return f"data/{target}" if kept else f"{LOCAL_ONLY}{target}"
+        return (
+            f"data/{target}"
+            if kept and not _local_only(Path(target))
+            else f"{LOCAL_ONLY}{target}"
+        )
     if isinstance(value, Mapping):
         return {k: v if k in ("text", "quote") else relink(v) for k, v in value.items()}
     if isinstance(value, list):
@@ -103,7 +116,9 @@ def relink(value: Any) -> Any:
     return value
 
 
-def _methodology(summary: Mapping[str, Any], manifest: Mapping[str, Any]) -> str:
+def _methodology(
+    summary: Mapping[str, Any], manifest: Mapping[str, Any], method: Mapping[str, Any]
+) -> str:
     run, s = summary["run"], summary["set"]
     lines = [
         f"# Methodology: {s['title']} ({run['run_date']})",
@@ -133,6 +148,7 @@ def _methodology(summary: Mapping[str, Any], manifest: Mapping[str, Any]) -> str
         "",
         f"- Extractor: {run['extractor']}; judge: {run['judge']}; blinding seed {run['seed']}.",
         f"- {_method_versions_line(summary['method_versions'])}",
+        f"- Extraction mode: `{method.get('extract_mode', 'per-cell')}`.",
         "- PDF capture uses the optional `pdf` extra. Block, consent, login and near-empty pages "
         "(fewer than 500 characters of main text) are recorded as capture failures.",
         "- Google grounding links are captured during grading. The grading record warns after seven "
@@ -162,12 +178,18 @@ def _methodology(summary: Mapping[str, Any], manifest: Mapping[str, Any]) -> str
         "request and metadata, and grading files for claims, clusters, verdicts and values. "
         "Items record delivered and kept character counts, clipping and text hashes where available. "
         "Claims record source indices, short quotes and quote matches when available, verdicts and "
-        "capture statuses. Raw vendor responses, result text and captured pages stay local.",
+        "capture statuses. Raw vendor responses, raw extractor replies, result text "
+        "and captured pages stay local. Links to them read *local only*.",
     ]
     return "\n".join(lines) + "\n"
 
 
-def _reproduce(summary: Mapping[str, Any], manifest: Mapping[str, Any]) -> str:
+def _reproduce(
+    summary: Mapping[str, Any],
+    manifest: Mapping[str, Any],
+    *,
+    method: Mapping[str, Any] | None = None,
+) -> str:
     run, s = summary["run"], summary["set"]
     own = [a["arm_id"] for a in summary["arms"] if not a["imported"]]
     model = (manifest.get("extractor_model") or "MODEL_ID")
@@ -178,6 +200,11 @@ def _reproduce(summary: Mapping[str, Any], manifest: Mapping[str, Any]) -> str:
         auth_flags += f" --harness-auth {descriptor['auth_source']}"
     if descriptor.get("auth_source") == "broker" and descriptor.get("broker_provider"):
         auth_flags += f" --claude-broker-provider {shlex.quote(descriptor['broker_provider'])}"
+    method = method or {}
+    method_flags = (
+        f" --extraction {shlex.quote(method.get('extraction_version', EXTRACT_V1))}"
+        f" --extract-mode {shlex.quote(method.get('extract_mode', 'per-cell'))}"
+    )
     lines = [f"# Reproduce: {s['title']}", "",
              "A new live run evaluates the method again: the web, the vendors' indexes and the models change, "
              "so its numbers will differ. These are the inputs and commands this run used.", "",
@@ -190,10 +217,15 @@ def _reproduce(summary: Mapping[str, Any], manifest: Mapping[str, Any]) -> str:
     for i in summary["imported"]:
         lines.append(f"sew insight import --run RUN --arm {i['arm_id']} --claims CLAIMS.jsonl "
                      f"--label {json.dumps(i['label'])} --note {json.dumps(i['note'] or '')}")
-    lines += [f"SEW_HARNESS_LIVE=1 sew insight grade --run RUN --extractor-model {shlex.quote(model)}"
-              f" --judge-model {shlex.quote(judge)}{auth_flags}",
-              "sew insight report --run RUN", "sew insight publish --run RUN --to reports/YYYY-MM-DD-SLUG/", "```",
-              "", "Keys come from `SEW_*_API_KEY` variables or `*_API_KEY_REF` references; none are stored here."]
+    lines += [
+        f"SEW_HARNESS_LIVE=1 sew insight grade --run RUN --extractor-model {shlex.quote(model)}"
+        f" --judge-model {shlex.quote(judge)}{auth_flags}{method_flags}",
+        "sew insight report --run RUN",
+        "sew insight publish --run RUN --to reports/YYYY-MM-DD-SLUG/",
+        "```",
+        "",
+        "Keys come from `SEW_*_API_KEY` variables or `*_API_KEY_REF` references; none are stored here.",
+    ]
     return "\n".join(lines) + "\n"
 
 
@@ -241,6 +273,7 @@ def publish(run_dir: Path, to: Path, *, set_root: Path | None = None) -> dict[st
     if iset.sha256 != manifest["set_sha256"]:
         raise InsightError(f"set {iset.set_id} changed since the run; publish from the run's version")
     summary = relink(score(run_dir, set_root=set_root))
+    method = read_json(run_dir / "grading" / "grading.json")
     profiles = {
         arm: parse_profile(entry["profile"], arm)
         for arm, entry in manifest["profiles"].items()
@@ -262,6 +295,8 @@ def publish(run_dir: Path, to: Path, *, set_root: Path | None = None) -> dict[st
         files = [source] if source.is_file() else sorted(source.rglob("*.json")) if source.is_dir() else []
         for path in files:
             relative = path.relative_to(run_dir)
+            if _local_only(relative):
+                continue
             if name == "grading/extract" and len(relative.parts) != 4:
                 continue  # Nested raw extractor replies stay local.
             doc = read_json(path)
@@ -282,8 +317,12 @@ def publish(run_dir: Path, to: Path, *, set_root: Path | None = None) -> dict[st
     if manifest.get("shared"):
         write_json(to / "profiles" / "_shared.json", manifest["shared"])
     paths = write_bundle(to, summary)
-    (to / "methodology.md").write_text(_methodology(summary, manifest), encoding="utf-8")
-    (to / "reproduce.md").write_text(_reproduce(summary, manifest), encoding="utf-8")
+    (to / "methodology.md").write_text(
+        _methodology(summary, manifest, method), encoding="utf-8"
+    )
+    (to / "reproduce.md").write_text(
+        _reproduce(summary, manifest, method=method), encoding="utf-8"
+    )
     _link_from_index(to.parent / "README.md", to, summary)
     site = rebuild_site(to.parent.parent)
     return {**paths, "bundle": str(to), "files": sum(1 for p in to.rglob("*") if p.is_file()), "site": site}

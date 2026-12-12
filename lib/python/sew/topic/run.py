@@ -81,11 +81,11 @@ def _check_run_path(run_dir, state_root, visibility):
                 private_path(path.parent)
             if path.is_symlink():
                 raise TopicError(
-                    f"private topic run contains a symbolic link at {path}"
+                    f"private run contains a symbolic link at {path}"
                 )
     if run_dir.resolve() != run_dir or not run_dir.is_relative_to(state_root):
         raise TopicError(
-            "topic runs must stay under the state root without symbolic links"
+            "runs must stay under the state root without symbolic links"
         )
 
 
