@@ -42,7 +42,7 @@ from .capture import (
     page_capture_status,
 )
 from .catalog import _STOPWORDS, InsightError, InsightSet, load_set
-from .run import now, read_json, write_json
+from .run import RUN_VERSION, now, read_cells, read_json, write_json
 
 GRADE_VERSION = "insight-grade-v1"
 CLUSTER_VERSION = "insight-cluster-v3"
@@ -740,12 +740,18 @@ def _describe(model: Model) -> dict[str, Any]:
         "kind": type(model).__name__,
         "auth_source": getattr(model, "auth_source", None),
         "broker_provider": getattr(model, "broker_provider", None),
+        **(
+            {"reported_models": list(reported)}
+            if (reported := getattr(model, "reported_models", ()))
+            else {}
+        ),
     }
 
 
 def _request_identity(model: Model) -> dict[str, Any]:
     """Identity known before calling a model; receipts remain separate evidence."""
     descriptor = _describe(model)
+    descriptor.pop("reported_models", None)
     if hasattr(model, "harness_auth"):
         from ..broker_auth import auth_source
 
@@ -764,8 +770,20 @@ def grading_tree(run_dir: Path, name: str, *, for_write: bool = False) -> Path:
     return path
 
 
+def extract_matches_cell(extract: Mapping[str, Any], cell: Mapping[str, Any]) -> bool:
+    response = cell.get("response")
+    public_stub = isinstance(response, Mapping) and response.get("local_only") is True
+    return cell.get("status") == "ok" and (
+        public_stub or _sha(cell) == extract.get("cell_sha")
+    )
+
+
 def load_claims(
-    run_dir: Path, *, question_id: str | None = None, grading: str = "grading"
+    run_dir: Path,
+    *,
+    question_id: str | None = None,
+    grading: str = "grading",
+    current_cells: Mapping[tuple[str, str], Mapping[str, Any]] | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
     """Extracted claims per question, each with a stable id ``<arm_id>#<n>``.
 
@@ -781,6 +799,10 @@ def load_claims(
     )
     for path in sorted(paths):
         doc = read_json(path)
+        if current_cells is not None and not extract_matches_cell(
+            doc, current_cells.get((doc["question_id"], doc["arm_id"]), {})
+        ):
+            continue
         out.setdefault(doc["question_id"], []).extend(
             {"id": f"{doc['arm_id']}#{n + 1}", "arm_id": doc["arm_id"], "question_id": doc["question_id"], **c}
             for n, c in enumerate(doc["claims"])
@@ -883,6 +905,14 @@ def grade_run(
         run_dir = run_dir.parent.resolve() / run_dir.name
         _check_run_path(run_dir.absolute(), run_dir.absolute().parent, "private")
     save = partial(write_json, private=private)
+    cells, cell_dates, current_cells = [], {}, {}
+    for path, record in read_cells(run_dir, manifest):
+        if record.get("status") == "ok":
+            cells.append(path)
+            key = (record["question_id"], record["arm_id"])
+            cell_dates[key] = record.get("date") or manifest.get("run_date")
+            if manifest.get("version") == RUN_VERSION:
+                current_cells[key] = record
     # The automatic run budget covers query writing and follow-up planning.
     # Keep honoring saved caps on older manifests without an explicitness flag.
     if max_model_calls is None and not topic and manifest.get("model_call_cap_explicit", True):
@@ -1025,7 +1055,13 @@ def grade_run(
                 return reply
             finally:
                 with lock:
-                    meta[kind] = _describe(instance)
+                    descriptor = _describe(instance)
+                    reported = set(meta[kind].get("reported_models", ())) | set(
+                        descriptor.get("reported_models", ())
+                    )
+                    if reported:
+                        descriptor["reported_models"] = sorted(reported)
+                    meta[kind] = descriptor
                     _meter_call(meter["by_role"][kind], instance, prices)
 
         return call
@@ -1112,16 +1148,14 @@ def grade_run(
             )
             save(out, artifact)
 
-        cells, cell_dates = [], {}
-        for path in sorted((run_dir / "cells").glob("*/*.json")):
-            record = read_json(path)
-            if record.get("status") == "ok":
-                cells.append(path)
-                cell_dates[(record["question_id"], record["arm_id"])] = (
-                    record.get("date") or manifest.get("run_date")
-                )
         parallel(extract, cells, lambda path: (path.parent.name,))
-        claims = load_claims(run_dir, grading=grading)
+        claims = load_claims(
+            run_dir,
+            grading=grading,
+            current_cells=current_cells
+            if manifest.get("version") == RUN_VERSION
+            else None,
+        )
 
         by_url: dict[str, set[str]] = {}
         questions_by_url: dict[str, set[str]] = {}

@@ -798,6 +798,19 @@
     "top_weighted": {
      "type": "integer"
     },
+    "cells": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assigned", "status", "omitted"],
+      "properties": {
+       "assigned": {"type": "boolean"},
+       "status": {"type": ["string", "null"]},
+       "omitted": {"type": ["string", "null"]}
+      }
+     }
+    },
     "winners": {
      "type": "array",
      "items": {

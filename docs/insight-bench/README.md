@@ -62,7 +62,8 @@ sew insight publish --run software-factories-2026-11-20261111 --to reports/2026-
   - `--questions Q01,Q24` limits the questions.
   - `--arm-max-usd` caps each arm; the default cap is twice the arm's estimate.
   - `--arm-cap-multiplier 1.3` sets the pre-submission arm cap at 130% of the estimate for its
-    selected questions. It excludes `--arm-max-usd`.
+    assigned questions. It excludes `--arm-max-usd`. Resume includes the arm's earlier
+    assignments and reuses the saved run cap and arm cap settings when the flags are omitted.
   - Start with one question across the selected arms (`--questions Q01`). The dry run shows its
     estimated cost and lists the unverified fields to check.
 - **The extractor model** (`--extractor-model`) is fixed for the whole run. It is recorded in the
@@ -90,7 +91,24 @@ arm and hash. Add `--baseline-profile-dir config/insight/profiles@2026-11` in a 
 selected live search arms with the published November search requests. The baseline uses the original
 question assignments and stored transforms, including the Q24 publication window, and adds `.nov26`
 to its cell ids. Use the same flags when resuming. Both groups receive the live content budgets and
-grading. [December pre-registration](preregistration-2026-12.md)
+grading. The runner starts new cells and query writing only on the UTC date saved in the manifest.
+Dry runs show that saved date and flag a later-day resume with work left. You can still recover
+an interrupted reservation, reconcile spend, grade and report after that date.
+[December pre-registration](preregistration-2026-12.md)
+
+Supply the study's seed and both model identities explicitly when grading:
+
+```sh
+SEW_HARNESS_LIVE=1 sew insight grade --run RUN --harness-auth account \
+  --extractor-harness claude-code --extractor-model claude-sonnet-5-5 \
+  --judge-harness claude-code --judge-model claude-opus-5-5 --seed 20261212 \
+  --extraction extract-v2 --extract-mode per-result
+```
+
+The run and each cell record their method version. Start a new run to submit cells after a
+method change. Stored runs remain available to grade and report. Save the dry-run output with
+the study checkout commit. It includes the assigned questions, run date, writer and runner
+versions, and input hashes.
 
 ## Extraction
 
@@ -227,7 +245,7 @@ enforces these rules:
      and any per-URL `fetch_errors`. `chars_delivered` counts the selected vendor text before
      cleanup, and `chars_kept` and `clip` describe what the extractor sees.
      Filtered search cells count `results_excluded_by_domain` once per canonical URL.
-   - The manifest records the budgets and `insight-run-v5`. Standalone November frozen profile runs and
+   - The manifest records the budgets and `insight-run-v6`. Standalone November frozen profile runs and
      existing `insight-run-v2` manifests retain the original field order, exact-URL deduplication
      and head cuts.
    - HTTP cells record `http_receipt_version`, retry attempts, vendor warnings, and any reported
@@ -246,31 +264,35 @@ enforces these rules:
    - Clusters are valued against the set's reader context, and against its baseline knowledge file if
      there is one. A finding the baseline already states scores 0.
 7. **Frozen budgets, scored as returned.**
-   - A research run that reaches its frozen `timeout_s` is stopped through the vendor's stop endpoint
-     where one exists (Exa `/stop`), and scored on what it gathered. It is never re-run with a larger
-     budget.
-   - GETs, including status and result polling, back off on transient failures. Submission and
-     fetch POSTs back off only after HTTP 429. The cell records each retry's request stage,
-     attempt number and reason. An ambiguous POST retains one estimated charge when the vendor
-     supplies no receipt. Resuming skips ambiguous submissions and accepted async tasks.
-     An interrupted async cell retains its vendor run handle when available. Definite
-     connection failures leave the cell uncharged and retryable on resume.
-     An interrupted cell also remains retryable if its saved reservation shows that no
-     submission was in flight.
-   - To retry a reconciled cell, first confirm with the vendor that the original call
-     incurred zero charges and has no queued or active work. Stop all commands using
-     the run, confirm `ledger.json` has no `pending` reservation, and back up the run
-     directory. Archive the single `cells/<question>/<arm>.json` file outside the
-     `cells` directory. Subtract its recorded `cost.usd` from `ledger.json` under
-     `spent[<arm>]`, and subtract any recorded `cost.credits` that were counted under
-     `credits[<arm>]` (cost records with `credit_usd`). Verify both the file move and
-     the ledger totals before resuming the same run for that question and arm with
-     its original profile and budgets. Restore the backup if reconciliation fails.
+   - When a research run reaches its frozen `timeout_s`, the runner calls the vendor's stop endpoint
+     once where one exists (Exa `/stop`). It checks the vendor status before settling and scores
+     the output collected by a confirmed stop. An unconfirmed stop requires reconciliation.
+   - Status and result polling GETs back off on transient failures. Paid search and fetch GETs
+     get one attempt. A 5xx on a paid GET deliberately stops the run for reconciliation because
+     it does not establish whether the vendor charged for the request. Streamed and asynchronous
+     submissions get one attempt. Other synchronous POSTs may retry HTTP 429. Receipts record each
+     retry's stage, attempt and reason.
+   - The runner saves the reservation and submission marker before the provider call. On interruption
+     it settles a saved receipt once or retains the estimate for an ambiguous cell. An async receipt
+     preserves the vendor run handle when available. Definite pre-send failures are uncharged and
+     remain eligible on resume.
+   - An ambiguous submission stops the run. The runner blocks other runs of the same set in the
+     same runs directory while a reservation is pending or spend is unreconciled. If a process
+     interrupted the run, repeat the original command with `--run RUN` using the original run ID
+     to settle the interrupted reservation and surface the stopped cell. Confirm the total charge
+     and that any queued or active work has ended with the vendor. Record the verified cell total with
+     `sew insight reconcile --run RUN --cell Q01/ARM --actual-usd AMOUNT`. The command preserves
+     the original receipt and records the adjustment in the ledger. To resume eligible cells, use
+     `--run RUN` again so the command keeps the original ledger and assignments across UTC dates.
    - `empty` cells have no usable result or answer text. `refused` cells have an explicit refusal.
      Both are coverage failures and are excluded from scored question samples. Resuming the same
      run keeps these completed cells and makes no new provider call for them.
    - Brief refusal-like answers with a semicolon or contrast clause can still be scored. This
      keeps evidence that follows an opening caveat eligible for grading.
+   - The report includes assigned questions, attempt counts, terminal status and omissions by
+     question. Same-run November pairs require two graded responses from the study day.
+     Their Holm column covers the report's pairs. Apply the December study's 11-pair
+     correction to the question rows as specified in the pre-registration.
    - The report lists per-arm coverage exclusions beside each paired comparison with missing
      answers among questions both arms ran. A question can count against both arms.
    - All answer-kind cells can record `vendor_stop` with the vendor's status, reason or reported
@@ -455,7 +477,7 @@ unavailable, with any priced subtotal shown beside vendor spend.
   manifest.json          set, _shared and profile hashes and bodies, run date, writer and extractor versions
   query-writer/<Q>.json  writer version, shared objective, keyword queries and facets
   model-calls.json       cumulative query-writing and gap-planning calls
-  ledger.json            spend per arm, caps
+  ledger.json            spend per arm, caps, interrupted reservations and reconciliation
   cells/<Q>/<arm>.json   request (headers with key slots only), raw response, items, notices,
                          cost and usage receipts, latency, stopped_at_timeout, retries, vendor_stop, warnings
   grading/               grading.json (version, mode, seed, models, auth requests and receipt descriptors),
@@ -466,7 +488,8 @@ unavailable, with any priced subtotal shown beside vendor spend.
 
 Every artifact records a digest of its inputs, so a rerun redoes only what is missing, transient or
 stale. `grading.json` also freezes the requested extractor/judge model and auth identities before
-work begins. Resume refuses a different identity. Use `regrade` to select a new tree for extract-v2
+work begins and records any serving model identities reported by the CLI. Resume refuses a different
+identity. Use `regrade` to select a new tree for extract-v2
 grading. Legacy grades without a request record are reusable only
 when their recorded descriptors match. A resume that makes no calls keeps its receipt metadata.
 Raw vendor text stays in the state root and is never committed.
@@ -582,7 +605,9 @@ arms that ran. Per question:
   [`config/price-table.yaml`](../../config/price-table.yaml). A completed paid Firecrawl Agent
   cell that used the free allowance retains zero billed credits. Its
   `list (free allowance used)` dollar cost uses the request's `maxCredits` at the table rate, or
-  the profile estimate if no credit bound was set. Firecrawl caps travel in the exact profile
+  the profile estimate if no credit bound was set. The receipt carries a zero `marginal_usd`
+  charge for the free allowance and the ledger uses that charge. When vendors supply both dollars and
+  credits, the charge uses the dollars and the receipt keeps the credit count. Firecrawl caps travel in the exact profile
   body as `params.maxCredits` for Agent and `params.scrapeOptions.parsers` (PDF `maxPages`) for
   Search.
 - `list (queries counted)` prices Gemini token usage plus distinct nonempty grounding queries

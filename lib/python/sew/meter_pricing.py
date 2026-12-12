@@ -54,30 +54,39 @@ def measured_spend(
         if not isinstance(document, Mapping):
             continue
         cost_dollars = document.get("costDollars")
-        if isinstance(cost_dollars, Mapping) and _number(cost_dollars.get("total")) is not None:
-            return {"provider_cost": {"currency": "USD", "total": _number(cost_dollars["total"])}}
+        total = (
+            _number(cost_dollars.get("total"))
+            if isinstance(cost_dollars, Mapping)
+            else None
+        )
         usage = document.get("usage")
+        credits = None
         if isinstance(usage, Mapping):
             cost = usage.get("cost")
-            total = _number(cost.get("total_cost")) if isinstance(cost, Mapping) else None
-            if total is not None:
-                return {"provider_cost": {"currency": "USD", "total": total}}
+            if total is None and isinstance(cost, Mapping):
+                total = _number(cost.get("total_cost"))
             credits = _number(usage.get("credits"))
-            if credits is not None:
-                return {"provider_units": {"credits_used": credits, "credits_source": "response"}}
         # Firecrawl reports `creditsUsed`; a billed `alexandria` capability
         # returns a `creditsCost` receipt. Either is the vendor's own count.
         for key in ("creditsUsed", "creditsCost") if receipt_call else ("creditsUsed",):
-            credits = _number(document.get(key))
             if credits is not None:
-                return {"provider_units": {"credits_used": credits, "credits_source": "response"}}
+                break
+            credits = _number(document.get(key))
         data = document.get("data")
-        if receipt_call and isinstance(data, Mapping):
+        if credits is None and receipt_call and isinstance(data, Mapping):
             # Inline Alexandria responses keep the summed receipt in data;
             # retained large responses also promote it to the top level.
             credits = _number(data.get("creditsCost"))
-            if credits is not None:
-                return {"provider_units": {"credits_used": credits, "credits_source": "response"}}
+        spend = {}
+        if total is not None:
+            spend["provider_cost"] = {"currency": "USD", "total": total}
+        if credits is not None:
+            spend["provider_units"] = {
+                "credits_used": credits,
+                "credits_source": "response",
+            }
+        if spend:
+            return spend
     return {}
 
 
@@ -232,6 +241,6 @@ def _argument_contains(value: Any, wanted: Sequence[str]) -> bool:
 
 
 def _number(value: Any) -> float | int | None:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
+    if type(value) not in (int, float) or not 0 <= value < math.inf:
         return None
     return value

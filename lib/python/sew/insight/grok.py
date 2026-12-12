@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..harness import HarnessRunConfig
+from ..harnesses import grok as grok_harness
 from ..live_harness import (
     HarnessProtocol,
     child_environment,
@@ -21,7 +22,7 @@ TOOLS = ("web_search", "web_fetch")
 
 
 class _MessagesProtocol(HarnessProtocol):
-    harness_id = "grok"
+    harness_id = grok_harness.SPEC.id
 
     def is_ready(self, event):
         return event.get("type") == "message_start"
@@ -91,6 +92,7 @@ def _receipt(events):
                         )
                         for _, block in sorted(blocks.items())
                         if block.get("type") == "text"
+                        and str(block.get("text", "")).strip()
                     )
                 blocks, turn_usage = {}, {}
     counts = Counter(calls.values())
@@ -111,7 +113,7 @@ def grok_cell(profile, record, *, prompt, clock):
         return {**record, "status": "unavailable", "error_class": "missing_grok_home"}
     model_id = record["request"]["body"]["model"]
     config = HarnessRunConfig(
-        harness_id="grok",
+        harness_id=grok_harness.SPEC.id,
         provider_id="native",
         task_id=record["question_id"],
         mode="live",
@@ -178,6 +180,7 @@ def grok_cell(profile, record, *, prompt, clock):
         "error_class": error,
         "kind": profile.kind,
         "model": model,
+        "reported_models": [model] if model else [],
         "response": answer,
         "items": [],
         "usage": usage,

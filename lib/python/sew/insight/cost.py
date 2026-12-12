@@ -379,7 +379,7 @@ def price_usage(
 ) -> dict[str, Any]:
     """Total one receipt per billed call, estimating any cell with incomplete usage."""
     credit_price = profile.credit_price(table)
-    usd, credits, priced = 0.0, 0.0, 0
+    usd, credits, priced, allowance_usd = 0.0, 0.0, 0, 0.0
     basis = "measured"
     extra: dict[str, Any] = {}
     for call in calls:
@@ -409,6 +409,8 @@ def price_usage(
                     if (n := number(value)) is not None
                 }
         units = number(spend.get("provider_units", {}).get("credits_used"))
+        if units is not None and "credit_usd" in credit_price:
+            credits += units
         if direct is not None:
             amount = direct
         elif (
@@ -416,7 +418,6 @@ def price_usage(
         ) is not None:
             pass
         elif units is not None and "credit_usd" in credit_price:
-            credits += units
             amount = units * credit_price["credit_usd"]
             if (
                 units == 0
@@ -434,6 +435,7 @@ def price_usage(
                     extra.update(
                         list_credits=limit, list_price_source="request.maxCredits"
                     )
+                allowance_usd += amount
         elif profile.arm == "parallel":
             amount = _parallel_cost(evidence, request, table)
         elif vendor:
@@ -444,13 +446,17 @@ def price_usage(
             usd += amount
             priced += 1
     if priced < billed_calls:
-        usd, basis = max(usd, profile.est_cost_usd), "estimate"
+        usd, basis = (
+            max(usd - allowance_usd, profile.est_cost_usd) + allowance_usd,
+            "estimate",
+        )
     return {
         "usd": usd,
         "basis": basis,
         "credits": credits,
         "usage": calls,
         "billed_calls": billed_calls,
+        **({"marginal_usd": usd - allowance_usd} if allowance_usd else {}),
         **credit_price,
         **extra,
     }
