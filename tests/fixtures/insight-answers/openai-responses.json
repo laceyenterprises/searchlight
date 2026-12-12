@@ -1,0 +1,13 @@
+{
+  "object": "response",
+  "output": [
+    {"type": "web_search_call", "status": "completed", "action": {"sources": [{"url": "https://example.org/tool-only"}]}},
+    {"type": "message", "role": "assistant", "content": [
+      {"type": "output_text", "text": "Café opens at five. The patio closes at nine.", "annotations": [
+        {"type": "url_citation", "start_index": 0, "end_index": 18, "url": "https://example.org/hours", "title": "Hours"},
+        {"type": "url_citation", "start_index": 20, "end_index": 44, "url": "https://example.org/patio", "title": "Patio"},
+        {"type": "url_citation", "start_index": 100, "end_index": 120, "url": "https://example.org/hours", "title": "Hours"}
+      ]}
+    ]}
+  ]
+}

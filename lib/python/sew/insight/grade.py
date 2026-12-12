@@ -25,12 +25,12 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
 from ..judge import BlindingError
+from . import answers
 from .catalog import _STOPWORDS, InsightError, InsightSet, load_set
-from .run import _skip, now, read_json, write_json
+from .run import now, read_json, write_json
 
 GRADE_VERSION = "insight-grade-v1"
 MAX_CLAIMS = 25
-ANSWER_CHARS = 40_000
 PAGE_CHARS = 60_000
 BASELINE_CHARS = 60_000
 PAIR_JACCARD = 0.2
@@ -74,8 +74,6 @@ BRANDS = {
     "perplexity": ("Perplexity",),
 }
 _WORD = re.compile(r"[a-z0-9][a-z0-9.+-]*")
-_URL = re.compile(r"https?://[^\s\"'<>\]\)}]+")
-_TRACE = re.compile(r"<(queries|analyzing|thinking|progress)>.*?</\1>", re.S)
 
 
 def _sha(value: Any) -> str:
@@ -138,59 +136,19 @@ def _batches(items: Sequence[Any], size: int = BATCH) -> Iterable[Sequence[Any]]
 # --------------------------------------------------------------------------
 
 
-def _drop_warnings(value: Any) -> Any:
-    """Vendor ``warnings`` are call metadata, never extractor input (Exa 3.0 asks this)."""
-    if isinstance(value, Mapping):
-        return {k: _drop_warnings(v) for k, v in value.items() if k != "warnings"}
-    if isinstance(value, list):
-        return [_drop_warnings(v) for v in value]
-    return value
-
-
-def _sse_text(body: str) -> str | None:
-    """Reassemble a chat-completions SSE stream into its content; None if it is not one."""
-    parts, seen = [], False
-    for line in body.splitlines():
-        if not line.startswith("data: ") or line.strip() == "data: [DONE]":
-            continue
-        try:
-            chunk = json.loads(line[6:])
-        except ValueError:
-            continue
-        for choice in chunk.get("choices") or []:
-            seen = True
-            parts.append(str((choice.get("delta") or choice.get("message") or {}).get("content") or ""))
-    return "".join(parts) if seen else None
-
-
-def _strings(value: Any) -> Iterable[str]:
-    if isinstance(value, str):
-        yield value
-    elif isinstance(value, Mapping):
-        for v in value.values():
-            yield from _strings(v)
-    elif isinstance(value, list):
-        for v in value:
-            yield from _strings(v)
-
-
 def _answer_material(record: Mapping[str, Any]) -> tuple[str, list[str]]:
-    # URLs are read from decoded text: a regex over JSON-escaped text keeps "\n[2" on the URL.
-    response = _drop_warnings(record.get("response"))
-    if isinstance(response, str):
-        sse = _sse_text(response)
-        # Streamed research agents interleave trace blocks before the answer. The extractor reads
-        # the answer; candidate sources come from the whole stream, as for every other arm, and
-        # strict page verification still decides credit.
-        text = response if sse is None else sse
-        body = text if sse is None else _TRACE.sub("", sse)
-    else:
-        body = json.dumps(response, ensure_ascii=False, default=str)
-        text = "\n".join(_strings(response))
-    urls = list(dict.fromkeys(u.rstrip(".,;:") for u in _URL.findall(text)))
-    if domains := record.get("avoid_domains"):
-        urls = [url for url in urls if not _skip(url, domains)]
-    return body[:ANSWER_CHARS], urls[:80]
+    rendered = record.get("_rendered_answer")
+    if not isinstance(rendered, answers.RenderedAnswer):
+        rendered = answers.render(record)
+    return rendered.answer_text, [source["url"] for source in rendered.sources]
+
+
+def _has_answer_material(record: Mapping[str, Any]) -> bool:
+    return (
+        not record.get("items")
+        and record.get("kind") != "results"
+        and record.get("response") not in (None, {}, [], "")
+    )
 
 
 def extract_cell(model: Model, question: str, record: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -480,6 +438,14 @@ def grade_run(
         "created_at": now()}
     if seed is not None and seed != meta["seed"]:
         raise InsightError(f"run was graded with seed {meta['seed']}; regrade in a fresh copy")
+    if meta.get("answer_render_version", "render-v1") != answers.VERSION:
+        for cached in gdir.glob("extract/*/*.json"):
+            cell = run_dir / "cells" / cached.parent.name / cached.name
+            if not cell.is_file() or _has_answer_material(read_json(cell)):
+                raise InsightError(
+                    "answer rendering version changed; regrade in a fresh copy without grading/"
+                )
+    meta["answer_render_version"] = answers.VERSION
     initial_models = {"extractor": extractor(), "judge": judge()}
     requests = {kind: _request_identity(instance) for kind, instance in initial_models.items()}
     previous_requests = meta.get("requests")
@@ -552,9 +518,17 @@ def grade_run(
                 ):
                     return
             question = iset.question(record["question_id"])["text"]
-            claims = extract_cell(model("extractor"), question, record)
-            save(out, {"question_id": record["question_id"], "arm_id": record["arm_id"],
-                             "cell_sha": digest, "claims": claims})
+            artifact = {
+                "question_id": record["question_id"],
+                "arm_id": record["arm_id"],
+                "cell_sha": digest,
+            }
+            if _has_answer_material(record):
+                rendered = answers.render(record)
+                artifact["render"] = rendered.render
+                record = {**record, "_rendered_answer": rendered}
+            artifact["claims"] = extract_cell(model("extractor"), question, record)
+            save(out, artifact)
 
         cells = [p for p in sorted((run_dir / "cells").glob("*/*.json")) if read_json(p).get("status") == "ok"]
         parallel(extract, cells, lambda path: (path.parent.name,))

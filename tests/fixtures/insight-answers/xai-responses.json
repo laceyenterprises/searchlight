@@ -1,0 +1,12 @@
+{
+  "object": "response",
+  "citations": ["https://example.org/maintenance", "https://example.org/capacity"],
+  "output": [
+    {"type": "reasoning", "summary": [{"text": "Reasoning to exclude"}]},
+    {"type": "message", "role": "assistant", "content": [{
+      "type": "output_text",
+      "text": "A new buffer holds 32 entries [[1]](https://example.org/capacity). The buffer flushes nightly [1].",
+      "annotations": [{"type": "url_citation", "url": "https://example.org/capacity", "title": "Buffer capacity"}]
+    }]}
+  ]
+}

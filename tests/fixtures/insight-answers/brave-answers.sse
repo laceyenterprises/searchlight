@@ -1,0 +1,9 @@
+data: {"choices": [{"index": 0, "delta": {"content": "The buffer holds 32"}}]}
+
+data: {"choices": [{"index": 0, "delta": {"content": " entries. <citat"}}]}
+
+data: {"choices": [{"index": 0, "delta": {"content": "ion>{\"start_index\":4,\"end_index\":27,\"number\":24,\"url\":\"https://example.org/capacity\",\"favicon\":\"https://example.org/favicon.ico\",\"title\":\"Buffer capacity\"}</citation>"}}]}
+
+data: {"choices": [{"index": 0, "delta": {"content": " The buffer drains at shutdown."}}]}
+
+data: [DONE]

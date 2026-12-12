@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "steps": [
+    {"type": "thought", "content": [{"type": "text", "text": "Intermediate text to exclude"}]},
+    {"type": "google_search_call", "arguments": {"queries": ["example query"]}},
+    {"type": "google_search_result", "result": {"rendered_content": "<a href=\"https://www.google.com/search?q=patio\">Suggestions</a>"}},
+    {"type": "model_output", "content": [
+      {"type": "text", "text": "Café has a patio.\n\n## Summary\nThe patio has shade.", "annotations": [
+        {"type": "url_citation", "start_index": 0, "end_index": 17, "url": "https://example.org/patio", "title": "Patio"}
+      ]},
+      {"type": "image", "mime_type": "image/png", "data": "eHh4eHh4"}
+    ]}
+  ]
+}

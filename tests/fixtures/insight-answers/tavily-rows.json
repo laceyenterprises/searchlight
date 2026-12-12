@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "content": {"findings": [
+    {"claim": "The read queue drains[2]."},
+    {"claim": "The write queue flushes.", "source_url": "https://example.org/write"}
+  ]},
+  "sources": [
+    {"url": "https://example.org/write", "title": "Write queue"},
+    {"url": "https://example.org/read", "title": "Read queue"}
+  ]
+}

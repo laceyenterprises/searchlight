@@ -1,0 +1,20 @@
+{
+  "object": "response",
+  "status": "completed",
+  "instructions": "Request echo to exclude",
+  "output": [
+    {"type": "search_results", "queries": ["example query"], "results": [
+      {"id": 31, "url": "https://example.org/lifecycle", "title": "Lifecycle", "last_updated": "2026-10-10", "snippet": "Search result preceding the final report."},
+      {"id": 33, "url": "https://example.org/favicon.ico", "title": "Icon", "snippet": "Asset"}
+    ]},
+    {"type": "fetch_url_results", "contents": [{"url": "https://example.org/fetched", "title": "Fetched page", "snippet": "Fetched page preceding the final report."}]},
+    {"type": "search_results", "queries": ["another example query"], "results": [
+      {"id": 1, "url": "https://example.org/measurement", "title": "Measurement", "date": "2026-11-01", "snippet": "Another search result."}
+    ]},
+    {"type": "search_results", "queries": [], "results": null},
+    {"type": "message", "role": "assistant", "status": "completed", "content": [{
+      "type": "output_text", "annotations": [],
+      "text": "The sensor reported eight readings [web:1].\n\nThe sensor shuts down on error [31]. Final vendor sentence."
+    }]}
+  ]
+}
