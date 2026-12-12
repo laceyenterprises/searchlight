@@ -1,0 +1,30 @@
+{
+  "arm": "exa",
+  "operation": "research",
+  "endpoint": "POST https://api.exa.ai/agent/runs",
+  "headers": {"x-api-key": "<EXA_API_KEY>"},
+  "params": {"query": "{{RESEARCH_BRIEF}}", "effort": "auto", "budget": {"maxCostDollars": 1}},
+  "freshness_overlay": {"query_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
+  "query_transform": "research_brief",
+  "post_steps": [],
+  "async": {
+    "poll_endpoint": "GET https://api.exa.ai/agent/runs/{id}",
+    "interval_s": 10,
+    "timeout_s": 1800,
+    "terminal_states": ["completed", "failed", "cancelled"],
+    "on_timeout": "POST https://api.exa.ai/agent/runs/{id}/stop (keeps results gathered so far)"
+  },
+  "top_k": null,
+  "pace_seconds": 0.4,
+  "est_cost_usd_per_question": 1.0,
+  "cost_model": "Auto is metered. Reserve the full $1 vendor cap and use costDollars when returned.",
+  "unverified_fields": {"async.timeout_s": {"unverified": true, "note": "Docs give no latency figures for effort levels ('high: slower, more thorough'). 30 min is our ceiling; record actual durations."}},
+  "variant": "auto",
+  "variant_of": "exa.research",
+  "optional": true,
+  "default_arm": false,
+  "terms_gate": {"status": "allowed"},
+  "query_transform_notes": "Use metered Auto with a one-dollar vendor budget and the shared research brief.",
+  "max_usd_per_question": 1.0,
+  "docs": [{"url": "https://exa.ai/docs/agent/quickstart.md", "read_on": "2026-12-11", "supports": "Auto effort, budget.maxCostDollars, and poll results"}]
+}

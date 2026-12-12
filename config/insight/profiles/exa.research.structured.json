@@ -1,0 +1,74 @@
+{
+  "arm": "exa",
+  "operation": "research",
+  "endpoint": "POST https://api.exa.ai/agent/runs",
+  "headers": {"x-api-key": "<EXA_API_KEY>"},
+  "params": {
+    "query": "{{RESEARCH_BRIEF}}",
+    "effort": "high",
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "findings": {
+          "type": "array",
+          "description": "Distinct, specific, verifiable findings. Give one fact per item, with its supporting source.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "statement": {
+                "type": "string",
+                "description": "One self-contained verifiable fact."
+              },
+              "evidence_url": {
+                "type": "string",
+                "description": "Full HTTP or HTTPS URL of the page that states the fact."
+              },
+              "published": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Publication date if stated on the cited page."
+              }
+            },
+            "required": [
+              "statement",
+              "evidence_url"
+            ]
+          }
+        },
+        "not_disclosed": {
+          "type": "array",
+          "description": "Aspects that sources state are not publicly disclosed.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "findings"
+      ]
+    }
+  },
+  "freshness_overlay": {"query_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
+  "query_transform": "research_brief",
+  "post_steps": [],
+  "async": {"poll_endpoint": "GET https://api.exa.ai/agent/runs/{id}", "interval_s": 10, "timeout_s": 1800, "terminal_states": ["completed", "failed", "cancelled"], "on_timeout": "POST https://api.exa.ai/agent/runs/{id}/stop (keeps results gathered so far)"},
+  "top_k": null,
+  "pace_seconds": 0.4,
+  "est_cost_usd_per_question": 0.5,
+  "cost_model": "Fixed effort 'high' = $0.50/request (pricing page). Fixed efforts are not metered by ACU; budget.maxCostDollars only caps contact enrichment for fixed efforts.",
+  "unverified_fields": {
+    "async.timeout_s": {"unverified": true, "note": "Docs give no latency figures for effort levels ('high: slower, more thorough'). 30 min is our ceiling; record actual durations."}
+  },
+  "variant": "structured",
+  "variant_of": "exa.research",
+  "optional": true,
+  "default_arm": false,
+  "terms_gate": {"status": "allowed"},
+  "query_transform_notes": "Use the shared brief with a facts-and-source schema at the fixed High effort.",
+  "structured_answer": true,
+  "docs": [
+    {"url": "https://exa.ai/docs/agent/quickstart.md", "read_on": "2026-12-11", "supports": "Agent outputSchema and output.structured"}
+  ]
+}

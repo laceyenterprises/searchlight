@@ -1,0 +1,70 @@
+{
+  "arm": "tavily",
+  "operation": "research",
+  "endpoint": "POST https://api.tavily.com/research",
+  "headers": {"Authorization": "Bearer <TAVILY_API_KEY>", "X-Session-Id": "{{SESSION_ID}}"},
+  "params": {
+    "input": "{{RESEARCH_BRIEF}}",
+    "model": "mini",
+    "citation_format": "numbered",
+    "output_length": "long",
+    "stream": false,
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "findings": {
+          "type": "array",
+          "description": "Distinct, specific, verifiable findings. Give one fact per item, with its supporting source.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claim": {
+                "type": "string",
+                "description": "One self-contained verifiable fact."
+              },
+              "source_url": {
+                "type": "string",
+                "description": "Full HTTP or HTTPS URL of the page that states the fact."
+              }
+            },
+            "required": [
+              "claim",
+              "source_url"
+            ]
+          }
+        },
+        "not_disclosed": {
+          "type": "array",
+          "description": "Aspects that sources state are not publicly disclosed.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "findings"
+      ]
+    }
+  },
+  "freshness_overlay": {"input_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
+  "query_transform": "research_brief",
+  "post_steps": [],
+  "async": {"poll_endpoint": "GET https://api.tavily.com/research/{request_id}?include_usage=true", "interval_s": 10, "timeout_s": 1200},
+  "top_k": null,
+  "pace_seconds": 3.0,
+  "est_cost_usd_per_question": 0.3,
+  "cost_model": "Dynamic: mini = 4-110 credits per request ($0.020-$0.880 at $0.005-$0.008/credit). Estimate $0.30; read usage.",
+  "unverified_fields": {
+    "output_length": {"unverified": true, "note": "'long' is a target, not a cap; effect on credits not documented."}
+  },
+  "variant": "structured",
+  "variant_of": "tavily.research.mini",
+  "optional": true,
+  "default_arm": false,
+  "terms_gate": {"status": "allowed"},
+  "query_transform_notes": "Use Mini with the shared research brief and typed facts and sources.",
+  "structured_answer": true,
+  "docs": [
+    {"url": "https://docs.tavily.com/documentation/api-reference/endpoint/research-get", "read_on": "2026-12-11", "supports": "Typed content and sources in the result"}
+  ]
+}

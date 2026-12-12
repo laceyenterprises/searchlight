@@ -417,6 +417,28 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
         keep_unique=keep_unique,
         max_usd_per_question=max_usd,
     )
+    if doc.get("structured_answer") and (
+        base["default_arm"]
+        or kind != "answer"
+        or operation != "research"
+        or arm not in ("exa", "parallel", "tavily")
+    ):
+        raise InsightError(
+            f"{where}: structured_answer requires a supported opt-in research profile"
+        )
+    excluded = doc.get("source_exclude_domains", [])
+    if (
+        not isinstance(excluded, list)
+        or any(
+            not isinstance(domain, str)
+            or not re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z]{2,}", domain)
+            for domain in excluded
+        )
+        or (excluded and base["default_arm"])
+    ):
+        raise InsightError(
+            f"{where}: source_exclude_domains requires lowercase hostnames on an opt-in profile"
+        )
     gate = doc.get("terms_gate")
     if "terms_gate" in doc and (
         not isinstance(gate, Mapping) or gate.get("status") not in ("allowed", "granted", "pending")

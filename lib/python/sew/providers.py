@@ -1303,9 +1303,9 @@ class ParallelWebProvider(HttpProvider):
     Wire format verified live 2026-09-19 against ``https://api.parallel.ai``:
     ``POST /v1/search`` authenticates with ``x-api-key`` (not bearer) and takes
     an ``objective`` plus ``search_queries`` rather than a single ``query``.
-    Per-result evidence arrives as an ``excerpts`` list, and result-count and
-    excerpt sizing live under ``advanced_settings``, not at the top level --
-    a stray top-level ``max_results`` is rejected with HTTP 422.
+    Per-result evidence arrives as an ``excerpts`` list. Result count lives
+    under ``advanced_settings`` and excerpt sizing uses top-level
+    ``max_chars_total``.
 
     Verified against the published API reference 2026-09-21: ``source_policy``
     nests under ``advanced_settings`` for ``/v1/search`` (docs.parallel.ai
@@ -1367,9 +1367,8 @@ class ParallelWebProvider(HttpProvider):
         num_results = options.pop("num_results", None)
         mode = options.pop("mode", None) or self.DEFAULT_MODE
         if request.operation == "findall":
-            # FindAll shapes its own run: retrieval depth and per-result sizing
-            # are search knobs it does not accept, so the three popped above are
-            # dropped here deliberately rather than forwarded into a 422.
+            # FindAll does not accept the Search/Extract excerpt budget.
+            options.pop("max_chars_total", None)
             body = {"objective": request.query}
             body.update(options)
             return body
@@ -1382,10 +1381,17 @@ class ParallelWebProvider(HttpProvider):
         advanced: dict[str, Any] = dict(options.pop("advanced_settings", {}) or {})
         if num_results is not None:
             advanced["max_results"] = int(num_results)
-        if max_chars:
-            excerpt_settings = dict(advanced.get("excerpt_settings", {}) or {})
-            excerpt_settings["max_chars_per_result"] = int(max_chars)
+        excerpt_settings = dict(advanced.get("excerpt_settings", {}) or {})
+        legacy_chars = excerpt_settings.pop("max_chars_per_result", None)
+        if excerpt_settings:
             advanced["excerpt_settings"] = excerpt_settings
+        else:
+            advanced.pop("excerpt_settings", None)
+        max_chars = max_chars or legacy_chars
+        if max_chars and "max_chars_total" not in options:
+            options["max_chars_total"] = int(max_chars) * int(
+                advanced.get("max_results") or 10
+            )
         body = {"objective": objective, "search_queries": list(queries), "mode": mode}
         if advanced:
             body["advanced_settings"] = advanced

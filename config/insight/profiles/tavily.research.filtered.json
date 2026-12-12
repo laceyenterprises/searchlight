@@ -1,0 +1,36 @@
+{
+  "arm": "tavily",
+  "operation": "research",
+  "endpoint": "POST https://api.tavily.com/research",
+  "headers": {"Authorization": "Bearer <TAVILY_API_KEY>", "X-Session-Id": "{{SESSION_ID}}"},
+  "params": {
+    "input": "{{RESEARCH_BRIEF}}",
+    "model": "pro",
+    "citation_format": "numbered",
+    "output_length": "long",
+    "stream": false,
+    "exclude_domains": ["facebook.com", "instagram.com", "linkedin.com", "tiktok.com", "twitter.com", "x.com", "youtube.com"]
+  },
+  "freshness_overlay": {"input_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
+  "query_transform": "research_brief",
+  "post_steps": [],
+  "async": {"poll_endpoint": "GET https://api.tavily.com/research/{request_id}?include_usage=true", "interval_s": 10, "timeout_s": 1200},
+  "top_k": null,
+  "pace_seconds": 3.0,
+  "est_cost_usd_per_question": 1.0,
+  "cost_model": "Dynamic: pro = 15-250 credits per request ($0.075-$2.00 at $0.005-$0.008/credit). Midpoint guess $1.00; read usage.",
+  "unverified_fields": {
+    "output_length": {"unverified": true, "note": "'long' is a target, not a cap; effect on credits not documented."}
+  },
+  "variant": "filtered",
+  "variant_of": "tavily.research",
+  "optional": true,
+  "default_arm": false,
+  "terms_gate": {"status": "allowed"},
+  "query_transform_notes": "Use the Pro baseline with a fixed hard source exclusion list.",
+  "source_exclude_domains": ["facebook.com", "instagram.com", "linkedin.com", "tiktok.com", "twitter.com", "x.com", "youtube.com"],
+  "docs": [
+    {"url": "https://docs.tavily.com/documentation/api-reference/endpoint/research", "read_on": "2026-12-11", "supports": "Documented research hard exclude_domains filter"},
+    {"url": "https://docs.tavily.com/documentation/api-reference/endpoint/research-get", "read_on": "2026-12-11", "supports": "GET result path and include_usage"}
+  ]
+}

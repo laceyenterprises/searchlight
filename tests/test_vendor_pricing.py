@@ -950,7 +950,19 @@ def _profile_price_needs(directory):
             effort = params["effort"]
             if not isinstance(effort, str):
                 raise InsightError(f"{path}: params.effort must be a string")
-            needs.add(("exa", f"agent:{effort}"))
+            if operation == "research" and effort == "auto":
+                # Auto is usage-metered. A missing receipt falls back to the
+                # reserved cap, so this profile has no flat per-request tariff.
+                budget = params.get("budget")
+                cap = budget.get("maxCostDollars") if isinstance(budget, dict) else None
+                assert type(cap) in (int, float) and 0 < cap < float("inf"), (
+                    f"{path}: metered Exa Auto requires a positive budget.maxCostDollars"
+                )
+                assert profile.get("est_cost_usd_per_question") == cap, (
+                    f"{path}: metered Exa Auto must reserve its vendor cap"
+                )
+            else:
+                needs.add(("exa", f"agent:{effort}"))
         for price_arm, field, vendor, tariff in (
             ("exa", "type", "exa", "search"),
             ("parallel", "processor", "parallel-web", "task"),

@@ -89,7 +89,9 @@ def _surface_context(provider_id: str, domain: str) -> dict[str, Any] | None:
         context.update(
             {
                 "entity_type": "company",
-                "match_conditions": [{"name": "ICP", "description": "Matches the task ICP"}],
+                "match_conditions": [
+                    {"name": "ICP", "description": "Matches the task ICP"}
+                ],
             }
         )
     return context or None
@@ -120,7 +122,9 @@ class RecordingTransport:
 class RefusingTransport:
     """Refuses the plan-gated surface and serves the generic arm normally."""
 
-    def __init__(self, *, gated_option: tuple[str, Any], generic_status: int = 200) -> None:
+    def __init__(
+        self, *, gated_option: tuple[str, Any], generic_status: int = 200
+    ) -> None:
         self.calls: list[dict[str, Any]] = []
         self._gated_key, self._gated_value = gated_option
         self._generic_status = generic_status
@@ -145,7 +149,8 @@ class RefusingTransport:
 
 def _providers():
     return {
-        provider_id: make_provider(provider_id, live_enabled=False) for provider_id in PROVIDERS
+        provider_id: make_provider(provider_id, live_enabled=False)
+        for provider_id in PROVIDERS
     }
 
 
@@ -165,9 +170,14 @@ def test_every_vendor_domain_pair_resolves_to_declared_surface() -> None:
     assert set(SURFACE_DECLARATIONS) == {
         (provider_id, domain) for provider_id in PROVIDERS for domain in DOMAINS
     }
-    assert set(EXPECTED_SPECIALIST_SURFACES) | EXPECTED_GENERIC_PAIRS == set(SURFACE_DECLARATIONS)
+    assert set(EXPECTED_SPECIALIST_SURFACES) | EXPECTED_GENERIC_PAIRS == set(
+        SURFACE_DECLARATIONS
+    )
     assert_surface_declarations(
-        {provider_id: provider.capabilities for provider_id, provider in providers.items()}
+        {
+            provider_id: provider.capabilities
+            for provider_id, provider in providers.items()
+        }
     )
     for provider_id, domain in SURFACE_DECLARATIONS:
         selection = resolve_domain_surface(
@@ -184,7 +194,10 @@ def test_every_vendor_domain_pair_resolves_to_declared_surface() -> None:
             assert selection.generic_surface is True
             assert selection.downgrade_reason == DOWNGRADE_UNDECLARED
         else:
-            assert selection.surface_id == EXPECTED_SPECIALIST_SURFACES[(provider_id, domain)]
+            assert (
+                selection.surface_id
+                == EXPECTED_SPECIALIST_SURFACES[(provider_id, domain)]
+            )
             assert selection.generic_surface is False
             assert selection.downgrade_reason is None
 
@@ -193,7 +206,9 @@ def test_surface_used_is_recorded_per_provider_call() -> None:
     transport = RecordingTransport()
     provider = make_provider(
         "firecrawl",
-        credential_resolver=CredentialResolver(environ={"SEW_FIRECRAWL_API_KEY": "secret"}),
+        credential_resolver=CredentialResolver(
+            environ={"SEW_FIRECRAWL_API_KEY": "secret"}
+        ),
         live_enabled=True,
         transport=transport,
     )
@@ -205,7 +220,9 @@ def test_surface_used_is_recorded_per_provider_call() -> None:
     assert transport.calls[0]["json_body"]["categories"] == [{"type": "developer"}]
     # The evidence record travels on ProviderRequest, never through the body.
     assert "_sew_domain_surface" not in transport.calls[0]["json_body"]
-    assert "_sew_domain_surface" not in result.call_record["request"].get("option_keys", [])
+    assert "_sew_domain_surface" not in result.call_record["request"].get(
+        "option_keys", []
+    )
     assert result.call_record["response"]["domain_surface"] == {
         "provider_id": "firecrawl",
         "domain": "code_and_pr",
@@ -241,7 +258,9 @@ def test_recorded_endpoint_is_the_one_actually_requested() -> None:
         transport=transport,
     )
 
-    result = provider.search_domain("bug fix PR", domain="code_and_pr", run_id="drift-cell")
+    result = provider.search_domain(
+        "bug fix PR", domain="code_and_pr", run_id="drift-cell"
+    )
 
     surface = result.call_record["response"]["domain_surface"]
     assert transport.calls[0]["url"].endswith("/relocated-search")
@@ -275,9 +294,14 @@ def test_missing_plan_gated_surface_records_generic_instead_of_failure() -> None
         live_enabled=True,
         transport=transport,
     )
-    result = provider.search_domain("target accounts", domain="gtm", run_id="generic-cell")
+    result = provider.search_domain(
+        "target accounts", domain="gtm", run_id="generic-cell"
+    )
     assert result.status == "ok"
-    assert result.call_record["response"]["domain_surface"]["surface_id"] == GENERIC_SURFACE
+    assert (
+        result.call_record["response"]["domain_surface"]["surface_id"]
+        == GENERIC_SURFACE
+    )
     assert result.call_record["response"]["domain_surface"]["generic_surface"] is True
 
 
@@ -287,7 +311,9 @@ def test_plan_gated_entitlement_refusal_downgrades_to_generic_not_failed() -> No
     transport = RefusingTransport(gated_option=("category", "company"))
     provider = _exa(transport)
 
-    result = provider.search_domain("target accounts", domain="gtm", run_id="gated-cell")
+    result = provider.search_domain(
+        "target accounts", domain="gtm", run_id="gated-cell"
+    )
 
     assert [call["json_body"].get("category") for call in transport.calls] == [
         "company",
@@ -320,14 +346,18 @@ def test_plan_gated_entitlement_refusal_downgrades_to_generic_not_failed() -> No
     # A second corroborating refusal latches it, and only then does the next
     # cell skip the probe.
     transport.calls.clear()
-    second = provider.search_domain("more accounts", domain="gtm", run_id="gated-cell-2")
+    second = provider.search_domain(
+        "more accounts", domain="gtm", run_id="gated-cell-2"
+    )
     second_surface = second.call_record["response"]["domain_surface"]
     assert second_surface["refusal_observations"] == 2
     assert second_surface["entitlement_latched"] is True
     assert provider.unavailable_domain_surfaces == frozenset({"exa.category.company"})
 
     transport.calls.clear()
-    again = provider.search_domain("even more accounts", domain="gtm", run_id="gated-cell-3")
+    again = provider.search_domain(
+        "even more accounts", domain="gtm", run_id="gated-cell-3"
+    )
     assert len(transport.calls) == 1
     assert "category" not in transport.calls[0]["json_body"]
     assert again.call_record["response"]["domain_surface"]["generic_surface"] is True
@@ -336,14 +366,21 @@ def test_plan_gated_entitlement_refusal_downgrades_to_generic_not_failed() -> No
 def test_account_wide_refusal_stays_a_provider_failure() -> None:
     # A bad or suspended credential refuses the generic arm too. That is an
     # honest provider failure and must not be laundered into generic_surface.
-    transport = RefusingTransport(gated_option=("category", "company"), generic_status=403)
+    transport = RefusingTransport(
+        gated_option=("category", "company"), generic_status=403
+    )
     provider = _exa(transport)
 
-    result = provider.search_domain("target accounts", domain="gtm", run_id="dead-key-cell")
+    result = provider.search_domain(
+        "target accounts", domain="gtm", run_id="dead-key-cell"
+    )
 
     assert result.status == "refused"
     assert result.error_class == "http_403"
-    assert result.call_record["response"]["domain_surface"]["surface_id"] == "exa.category.company"
+    assert (
+        result.call_record["response"]["domain_surface"]["surface_id"]
+        == "exa.category.company"
+    )
     assert provider.unavailable_domain_surfaces == frozenset()
 
 
@@ -362,7 +399,9 @@ def test_operator_can_preseed_a_known_entitlement_gap() -> None:
     assert selection.surface_id == GENERIC_SURFACE
     assert selection.downgrade_reason == DOWNGRADE_ENTITLEMENT_DENIED
 
-    result = provider.search_domain("who is Jane Doe", domain="entity_resolution", run_id="pre")
+    result = provider.search_domain(
+        "who is Jane Doe", domain="entity_resolution", run_id="pre"
+    )
     assert len(transport.calls) == 1
     assert "category" not in transport.calls[0]["json_body"]
     assert result.call_record["response"]["domain_surface"]["generic_surface"] is True
@@ -371,7 +410,9 @@ def test_operator_can_preseed_a_known_entitlement_gap() -> None:
 def test_surface_request_shapes_match_provider_adapters() -> None:
     providers = _providers()
 
-    exa_people = resolve_domain_surface("exa", "entity_resolution", providers["exa"].capabilities)
+    exa_people = resolve_domain_surface(
+        "exa", "entity_resolution", providers["exa"].capabilities
+    )
     exa_company = resolve_domain_surface(
         "exa",
         "entity_resolution",
@@ -395,7 +436,9 @@ def test_surface_request_shapes_match_provider_adapters() -> None:
     assert exa_company.surface_id == "exa.category.company"
     assert exa_company.options == {"category": "company"}
     assert parallel_legal.options == {
-        "advanced_settings": {"source_policy": {"include_domains": ["supremecourt.gov"]}}
+        "advanced_settings": {
+            "source_policy": {"include_domains": ["supremecourt.gov"]}
+        }
     }
     assert parallel_gtm.operation == "findall"
     assert parallel_gtm.endpoint == "/v1beta/findall/runs"
@@ -405,7 +448,9 @@ def test_missing_required_context_degrades_instead_of_calling_malformed() -> Non
     providers = _providers()
 
     # source_policy arm: no policy supplied.
-    legal = resolve_domain_surface("parallel-web", "legal", providers["parallel-web"].capabilities)
+    legal = resolve_domain_surface(
+        "parallel-web", "legal", providers["parallel-web"].capabilities
+    )
     assert legal.surface_id == GENERIC_SURFACE
     assert legal.downgrade_reason == DOWNGRADE_MISSING_CONTEXT
 
@@ -428,7 +473,9 @@ def test_parallel_findall_surface_uses_entity_endpoint_and_records_cell() -> Non
     )
     provider = make_provider(
         "parallel-web",
-        credential_resolver=CredentialResolver(environ={"SEW_PARALLEL_WEB_API_KEY": "secret"}),
+        credential_resolver=CredentialResolver(
+            environ={"SEW_PARALLEL_WEB_API_KEY": "secret"}
+        ),
         live_enabled=True,
         transport=transport,
     )
@@ -439,7 +486,9 @@ def test_parallel_findall_surface_uses_entity_endpoint_and_records_cell() -> Non
         run_id="findall-cell",
         surface_context={
             "entity_type": "company",
-            "match_conditions": [{"name": "ICP", "description": "Matches the task ICP"}],
+            "match_conditions": [
+                {"name": "ICP", "description": "Matches the task ICP"}
+            ],
             "match_limit": 5,
             "generator": "base",
         },
@@ -454,14 +503,21 @@ def test_parallel_findall_surface_uses_entity_endpoint_and_records_cell() -> Non
         "generator": "base",
     }
     assert result.operation == "findall"
-    assert result.call_record["response"]["domain_surface"]["surface_id"] == "parallel.findall"
+    assert (
+        result.call_record["response"]["domain_surface"]["surface_id"]
+        == "parallel.findall"
+    )
 
 
 def test_findall_submission_is_not_scored_as_zero_result_retrieval() -> None:
-    transport = RecordingTransport([HttpResponse(200, {"run_id": "fa_987", "status": "queued"})])
+    transport = RecordingTransport(
+        [HttpResponse(200, {"run_id": "fa_987", "status": "queued"})]
+    )
     provider = make_provider(
         "parallel-web",
-        credential_resolver=CredentialResolver(environ={"SEW_PARALLEL_WEB_API_KEY": "secret"}),
+        credential_resolver=CredentialResolver(
+            environ={"SEW_PARALLEL_WEB_API_KEY": "secret"}
+        ),
         live_enabled=True,
         transport=transport,
     )
@@ -472,7 +528,9 @@ def test_findall_submission_is_not_scored_as_zero_result_retrieval() -> None:
         run_id="pending-cell",
         surface_context={
             "entity_type": "company",
-            "match_conditions": [{"name": "ICP", "description": "Matches the task ICP"}],
+            "match_conditions": [
+                {"name": "ICP", "description": "Matches the task ICP"}
+            ],
         },
     )
 
@@ -496,7 +554,9 @@ def test_findall_acknowledgement_without_run_handle_fails_loudly() -> None:
     transport = RecordingTransport([HttpResponse(200, {"status": "queued"})])
     provider = make_provider(
         "parallel-web",
-        credential_resolver=CredentialResolver(environ={"SEW_PARALLEL_WEB_API_KEY": "secret"}),
+        credential_resolver=CredentialResolver(
+            environ={"SEW_PARALLEL_WEB_API_KEY": "secret"}
+        ),
         live_enabled=True,
         transport=transport,
     )
@@ -507,7 +567,9 @@ def test_findall_acknowledgement_without_run_handle_fails_loudly() -> None:
         run_id="handleless-cell",
         surface_context={
             "entity_type": "company",
-            "match_conditions": [{"name": "ICP", "description": "Matches the task ICP"}],
+            "match_conditions": [
+                {"name": "ICP", "description": "Matches the task ICP"}
+            ],
         },
     )
 
@@ -530,7 +592,8 @@ def test_undeclared_domain_returns_result_instead_of_raising() -> None:
 
 def test_capability_metadata_cannot_advertise_undeclared_surface() -> None:
     capabilities = {
-        provider_id: provider.capabilities for provider_id, provider in _providers().items()
+        provider_id: provider.capabilities
+        for provider_id, provider in _providers().items()
     }
     capabilities["exa"] = ProviderCapabilities(
         provider_id="exa",
@@ -555,18 +618,25 @@ def test_inconclusive_generic_retry_does_not_poison_the_run() -> None:
     )
     provider = _exa(transport)
 
-    result = provider.search_domain("target accounts", domain="gtm", run_id="flaky-cell")
+    result = provider.search_domain(
+        "target accounts", domain="gtm", run_id="flaky-cell"
+    )
 
     assert len(transport.calls) == 2
     assert result.status == "refused"
-    assert result.call_record["response"]["domain_surface"]["surface_id"] == "exa.category.company"
+    assert (
+        result.call_record["response"]["domain_surface"]["surface_id"]
+        == "exa.category.company"
+    )
     assert provider.unavailable_domain_surfaces == frozenset()
 
 
 class FindAllTransport:
     """Submit-then-poll FindAll: POST receipt, N active polls, then results."""
 
-    def __init__(self, *, active_polls: int = 1, final_status: str = "completed") -> None:
+    def __init__(
+        self, *, active_polls: int = 1, final_status: str = "completed"
+    ) -> None:
         self.calls: list[dict[str, Any]] = []
         self._active_polls = active_polls
         self._final_status = final_status
@@ -580,7 +650,9 @@ class FindAllTransport:
         json_body: Mapping[str, Any] | None,
         timeout_seconds: float,
     ) -> HttpResponse:
-        self.calls.append({"method": method, "url": url, "json_body": dict(json_body or {})})
+        self.calls.append(
+            {"method": method, "url": url, "json_body": dict(json_body or {})}
+        )
         if method == "POST":
             return HttpResponse(200, {"findall_id": "fa_poll"})
         if url.endswith("/result"):
@@ -606,15 +678,21 @@ class FindAllTransport:
             )
         if self._active_polls > 0:
             self._active_polls -= 1
-            return HttpResponse(200, {"status": {"is_active": True, "status": "running"}})
-        return HttpResponse(200, {"status": {"is_active": False, "status": self._final_status}})
+            return HttpResponse(
+                200, {"status": {"is_active": True, "status": "running"}}
+            )
+        return HttpResponse(
+            200, {"status": {"is_active": False, "status": self._final_status}}
+        )
 
 
 def _parallel(transport, **kwargs) -> HttpProvider:
     kwargs.setdefault("live_enabled", True)
     return make_provider(
         "parallel-web",
-        credential_resolver=CredentialResolver(environ={"SEW_PARALLEL_WEB_API_KEY": "secret"}),
+        credential_resolver=CredentialResolver(
+            environ={"SEW_PARALLEL_WEB_API_KEY": "secret"}
+        ),
         transport=transport,
         **kwargs,
     )
@@ -641,7 +719,9 @@ def test_http_451_is_not_entitlement_evidence() -> None:
     transport.request = _blocked  # type: ignore[method-assign]
     provider = _exa(transport)
 
-    result = provider.search_domain("target accounts", domain="gtm", run_id="blocked-cell")
+    result = provider.search_domain(
+        "target accounts", domain="gtm", run_id="blocked-cell"
+    )
 
     # No probe, no downgrade, no memo: the refusal stands as the provider result.
     assert len(transport.calls) == 1
@@ -724,11 +804,8 @@ def test_findall_run_that_fails_does_not_fetch_results() -> None:
 
 
 def test_parallel_source_policy_nests_under_advanced_settings_with_sizing() -> None:
-    # The interaction that can actually break is the merge order in
-    # `_request_body`: `advanced_settings` is popped, then max_results and
-    # excerpt_settings are layered in. Nothing exercised that with a
-    # surface-supplied source_policy until now. Nesting verified against
-    # docs.parallel.ai 2026-09-21.
+    # Source policy and result count share advanced_settings while the
+    # translated excerpt budget goes at the top level.
     transport = RecordingTransport()
     provider = _parallel(transport)
 
@@ -742,11 +819,14 @@ def test_parallel_source_policy_nests_under_advanced_settings_with_sizing() -> N
     )
 
     body = transport.calls[0]["json_body"]
-    assert "source_policy" not in body, "a stray top-level source_policy is not the wire shape"
+    assert "source_policy" not in body, (
+        "a stray top-level source_policy is not the wire shape"
+    )
     advanced = body["advanced_settings"]
     assert advanced["source_policy"] == {"include_domains": ["curia.europa.eu"]}
     assert advanced["max_results"] == 5
-    assert "excerpt_settings" in advanced
+    assert "excerpt_settings" not in advanced
+    assert body["max_chars_total"] == 20000
 
 
 def test_endpoint_is_absent_when_no_request_was_issued() -> None:
@@ -777,7 +857,9 @@ def test_claim_registry_vocabulary_joins_onto_providers_and_domains() -> None:
 
     import yaml
 
-    registry = pathlib.Path(__file__).resolve().parents[1] / "catalogs/domains/claims.yaml"
+    registry = (
+        pathlib.Path(__file__).resolve().parents[1] / "catalogs/domains/claims.yaml"
+    )
     claims = yaml.safe_load(registry.read_text())["claims"]
     assert claims, "claim registry must not be empty"
 
@@ -886,8 +968,13 @@ def test_async_poll_is_bounded_by_the_callers_wall_clock_budget(
     assert clock["t"] <= 12.0
     assert clock["t"] == 10.0
     assert len(transport.calls) == 4  # POST and three status polls.
-    assert transport.calls[0]["json_body"]["entity_type"] == PARALLEL_FINDALL_ENTITY_TYPE
-    assert result.call_record["response"]["domain_surface"]["surface_id"] == "parallel.findall"
+    assert (
+        transport.calls[0]["json_body"]["entity_type"] == PARALLEL_FINDALL_ENTITY_TYPE
+    )
+    assert (
+        result.call_record["response"]["domain_surface"]["surface_id"]
+        == "parallel.findall"
+    )
     assert result.error_class == "async_poll_deadline_exceeded"
 
 
@@ -916,10 +1003,14 @@ def test_async_poll_disabled_returns_the_receipt_rather_than_crashing() -> None:
 def test_async_run_handle_is_rejected_when_it_could_escape_the_url_path() -> None:
     class EvilHandleTransport(FindAllTransport):
         def request(self, method, url, *, headers, json_body, timeout_seconds):
-            self.calls.append({"method": method, "url": url, "json_body": dict(json_body or {})})
+            self.calls.append(
+                {"method": method, "url": url, "json_body": dict(json_body or {})}
+            )
             if method == "POST":
                 return HttpResponse(200, {"findall_id": "../../v1/other?x=1"})
-            return HttpResponse(200, {"status": {"is_active": False, "status": "completed"}})
+            return HttpResponse(
+                200, {"status": {"is_active": False, "status": "completed"}}
+            )
 
     transport = EvilHandleTransport()
     provider = _parallel(transport)
@@ -997,7 +1088,9 @@ def test_catalog_surface_context_lets_parallel_reach_its_specialist_arms() -> No
         ("entity_resolution", gtm_context, "parallel.findall"),
         ("gtm", gtm_context, "parallel.findall"),
     ):
-        selection = resolve_domain_surface("parallel-web", domain, capabilities, context=context)
+        selection = resolve_domain_surface(
+            "parallel-web", domain, capabilities, context=context
+        )
         assert selection.surface_id == expected, domain
         assert selection.generic_surface is False, domain
 
@@ -1106,7 +1199,11 @@ class FlakyFindAllTransport(FindAllTransport):
 
     def request(self, method, url, *, headers, json_body, timeout_seconds):
         if method == "GET":
-            queue = self._result_failures if url.endswith("/result") else self._status_failures
+            queue = (
+                self._result_failures
+                if url.endswith("/result")
+                else self._status_failures
+            )
             if queue:
                 failure = queue.pop(0)
                 self.calls.append({"method": method, "url": url, "json_body": {}})
@@ -1157,10 +1254,14 @@ def test_transient_status_poll_failure_does_not_discard_a_healthy_run() -> None:
     assert result.call_record["response"]["async_poll_calls"] == 5
 
 
-def test_non_retryable_status_poll_failure_stops_immediately_and_names_the_status() -> None:
+def test_non_retryable_status_poll_failure_stops_immediately_and_names_the_status() -> (
+    None
+):
     # A 404 means the run is gone; asking 29 more times only burns the poll
     # budget. The recorded class has to carry the code an operator would act on.
-    transport = FlakyFindAllTransport(status_failures=[HttpResponse(404, {"error": "no such run"})])
+    transport = FlakyFindAllTransport(
+        status_failures=[HttpResponse(404, {"error": "no such run"})]
+    )
     provider = _parallel(transport)
 
     result = _resolve_findall(provider, "lost-run")
@@ -1171,7 +1272,9 @@ def test_non_retryable_status_poll_failure_stops_immediately_and_names_the_statu
     assert [call["method"] for call in transport.calls] == ["POST", "GET"]
 
 
-def test_exhausted_status_retries_report_the_transport_failure_not_a_pending_run() -> None:
+def test_exhausted_status_retries_report_the_transport_failure_not_a_pending_run() -> (
+    None
+):
     # Every attempt failed transiently. Reporting `async_run_pending` would
     # claim a healthy still-running job we never actually observed.
     transport = FlakyFindAllTransport(
@@ -1253,7 +1356,8 @@ def test_exhausted_result_retries_name_the_real_status_code() -> None:
     # Bounded: the submission POST, one status GET, then exactly
     # ASYNC_RESULT_MAX_ATTEMPTS result GETs.
     assert (
-        result.call_record["response"]["async_poll_calls"] == 1 + provider.ASYNC_RESULT_MAX_ATTEMPTS
+        result.call_record["response"]["async_poll_calls"]
+        == 1 + provider.ASYNC_RESULT_MAX_ATTEMPTS
     )
 
 
@@ -1292,7 +1396,9 @@ def test_poll_failure_does_not_mutate_the_receipt_it_was_handed() -> None:
     # `ProviderResult` is frozen and its call record is shared with whatever
     # built it; editing either in place makes the immutability cosmetic and
     # would corrupt a cached or replayed instance.
-    transport = FlakyFindAllTransport(status_failures=[HttpResponse(403, {"error": "denied"})])
+    transport = FlakyFindAllTransport(
+        status_failures=[HttpResponse(403, {"error": "denied"})]
+    )
     provider = _parallel(transport)
     provider.ASYNC_POLL_INTERVAL_SECONDS = 0
 
@@ -1310,7 +1416,9 @@ def test_poll_failure_does_not_mutate_the_receipt_it_was_handed() -> None:
 
     failed = provider.resolve_async_run(
         submission,
-        request=ProviderRequest("findall", run_id="frozen", query="x", timeout_seconds=30.0),
+        request=ProviderRequest(
+            "findall", run_id="frozen", query="x", timeout_seconds=30.0
+        ),
     )
 
     assert failed is not submission
@@ -1321,5 +1429,7 @@ def test_poll_failure_does_not_mutate_the_receipt_it_was_handed() -> None:
 
 def test_http_retryable_separates_transient_status_codes_from_terminal_ones() -> None:
     retryable = HttpProvider._http_retryable
-    assert [retryable(code) for code in (408, 429, 500, 502, 503, 504)] == [True] * 6
-    assert [retryable(code) for code in (400, 401, 403, 404, 422, 451)] == [False] * 6
+    assert all(
+        retryable(code) for code in (408, 429, 500, 502, 503, 504, *range(520, 525))
+    )
+    assert not any(retryable(code) for code in (400, 401, 403, 404, 422, 451, 501, 505))

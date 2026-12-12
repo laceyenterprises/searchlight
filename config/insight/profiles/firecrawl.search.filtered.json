@@ -1,0 +1,30 @@
+{
+  "arm": "firecrawl",
+  "operation": "search",
+  "endpoint": "POST https://api.firecrawl.dev/v2/search",
+  "headers": {"Authorization": "Bearer <FIRECRAWL_API_KEY>"},
+  "params": {
+    "query": "{{QUERY}}",
+    "limit": 10,
+    "sources": [{"type": "web"}],
+    "scrapeOptions": {"formats": [{"type": "markdown"}], "onlyMainContent": true, "parsers": [{"type": "pdf", "maxPages": 10}]},
+    "ignoreInvalidURLs": true
+  },
+  "freshness_overlay": {"tbs": "cdr:1,cd_min:{{AFTER_DATE_MDY}},cd_max:{{RUN_DATE_MDY}}"},
+  "query_transform": "verbatim",
+  "post_steps": [],
+  "async": null,
+  "top_k": 10,
+  "text_fields": ["highlights", "description", "summary", "markdown"],
+  "pace_seconds": 0.2,
+  "est_cost_usd_per_question": 0.036,
+  "cost_model": "2 credits per 10 results + 1 credit per scraped page (10) + 1 credit per PDF page = ~12+ credits. USD/credit $0.001-$0.005 by plan (price-table assumption $0.00083 Standard yearly). At $0.003 = $0.036. creditsUsed is authoritative.",
+  "unverified_fields": {"scrapeOptions.parsers": {"unverified": true, "note": "The V2 server schema accepts the PDF parser maxPages option. Confirm credits and evidence on a PDF in smoke if returned."}},
+  "variant": "filtered",
+  "variant_of": "firecrawl.search",
+  "optional": true,
+  "default_arm": false,
+  "terms_gate": {"status": "allowed"},
+  "query_transform_notes": "Apply the common hostname exclusions to returned ranks before capping or fetching.",
+  "source_exclude_domains": ["facebook.com", "instagram.com", "linkedin.com", "tiktok.com", "twitter.com", "x.com", "youtube.com"]
+}

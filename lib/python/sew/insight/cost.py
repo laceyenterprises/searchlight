@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import math
 import re
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -49,16 +49,22 @@ def _objects(value: Any) -> list[Mapping]:
     )
 
 
-def brave_event(body: str, tag: str) -> dict[str, Any]:
-    """Read the last complete usage or progress block from Brave's SSE stream."""
-    chunks = []
+def stream_frames(body: str) -> Iterable[Mapping]:
     for line in body.splitlines():
         if not line.startswith("data:"):
             continue
         try:
-            frame = _mapping(json.loads(line[5:]))
+            frame = json.loads(line[5:])
         except ValueError:
             continue
+        if isinstance(frame, Mapping):
+            yield frame
+
+
+def brave_event(body: str, tag: str) -> dict[str, Any]:
+    """Read the last complete usage or progress block from Brave's SSE stream."""
+    chunks = []
+    for frame in stream_frames(body):
         for choice in _objects(frame.get("choices")):
             content = _mapping(choice.get("delta") or choice.get("message")).get("content")
             if isinstance(content, str):

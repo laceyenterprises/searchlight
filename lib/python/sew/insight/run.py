@@ -39,7 +39,13 @@ from uuid import uuid4
 from yaml import YAMLError
 
 from ..async_poll import is_valid_async_run_handle
-from ..backoff import bounded_exponential_delay
+from ..backoff import (
+    HTTP_RETRY_BASE_SECONDS,
+    HTTP_RETRY_MAX_SECONDS,
+    POLL_RETRY_CODES,
+    RETRY_CODES,
+    bounded_exponential_delay,
+)
 from ..bakeoff_report import _priceable_usage
 from ..catalog import module_root
 from ..cost_model import PriceTable, PriceTableError, load_price_table, model_cost
@@ -93,10 +99,17 @@ from .cost import (
     COUNTED_QUERIES,
     FREE_ALLOWANCE,
     billing_request,
-    brave_event,
     number,
     price_usage,
     usage_evidence,
+)
+
+from .http_receipts import (
+    VERSION as HTTP_RECEIPT_VERSION,
+    collect_warnings,
+    field as _field,
+    run_status as _run_status,
+    vendor_stop as _vendor_stop,
 )
 
 LEGACY_RUN_VERSION = "insight-run-v2"
@@ -105,7 +118,6 @@ NOVEMBER_REPORT = Path("reports/2026-11-11-software-factory-insight-bakeoff/data
 ITEM_CHARS = DEFAULT_BENCH["item_chars"]
 PAGE_CHARS = DEFAULT_BENCH["page_chars"]
 RAW_CHARS = 1_000_000
-RETRY_CODES = frozenset({429, 500, 502, 503, 504})
 COMPLETE = frozenset({"ok", "failed", "empty", "refused"})
 
 
@@ -123,7 +135,9 @@ def write_json(path: Path, data: Any, *, private: bool = False) -> None:
     fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600 if private else 0o666)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as stream:
-            json.dump(data, stream, indent=1, sort_keys=True, ensure_ascii=False, default=str)
+            json.dump(
+                data, stream, indent=1, sort_keys=True, ensure_ascii=False, default=str
+            )
         tmp.replace(path)
     finally:
         tmp.unlink(missing_ok=True)
@@ -223,7 +237,11 @@ class QueryModel:
                             "reason": price["reason"],
                         }
                 except Exception:  # Pricing must preserve already-paid search evidence.
-                    call["cost"] = {"usd": None, "basis": "unknown", "reason": "pricing_error"}
+                    call["cost"] = {
+                        "usd": None,
+                        "basis": "unknown",
+                        "reason": "pricing_error",
+                    }
             return reply, call
 
 
@@ -246,8 +264,13 @@ def _completed(path: Path, statuses: frozenset[str]) -> bool:
         or bool(record.get("submission_accepted"))
         or (
             _field(record, "request.method") == "POST"
-            and record.get("error_class") in {
-                "poll_timeout", "timeout", "transport_error", "http_408", "http_504",
+            and record.get("error_class")
+            in {
+                "poll_timeout",
+                "timeout",
+                "transport_error",
+                "http_408",
+                "http_504",
             }
         )
     )
@@ -279,8 +302,12 @@ class Ledger:
         self.private = private
         self._lock = threading.Lock()
         data = read_json(path) if path.is_file() else {}
-        self.spent: dict[str, float] = {k: float(v) for k, v in data.get("spent", {}).items()}
-        self.credits: dict[str, float] = {k: float(v) for k, v in data.get("credits", {}).items()}
+        self.spent: dict[str, float] = {
+            k: float(v) for k, v in data.get("spent", {}).items()
+        }
+        self.credits: dict[str, float] = {
+            k: float(v) for k, v in data.get("credits", {}).items()
+        }
         self.reserved: dict[str, float] = (
             {k: float(v) for k, v in data.get("reserved", {}).items()}
             if persist_reservations
@@ -322,7 +349,9 @@ class Ledger:
         with self._lock:
             held = self.reserved.get(arm, 0.0)
             if not 0 < usd <= held + 1e-9 or not held:
-                raise InsightError(f"release amount must be positive and at most ${held:g} held for {arm}")
+                raise InsightError(
+                    f"release amount must be positive and at most ${held:g} held for {arm}"
+                )
             self.reserved[arm] = max(0.0, held - usd)
             self._save()
 
@@ -391,20 +420,32 @@ def send_http_request(
     on_retry: Callable[[int, str], None] | None = None,
     retry_post_429: bool = False,
     on_submission: Callable[[bool], None] | None = None,
+    on_response: Callable[[Any], None] | None = None,
 ) -> tuple[HttpResponse | None, str | None]:
     """Back off on transient GET failures and, when enabled, rejected POSTs."""
     url, body = request_target(method, url, body)
     retryable_codes = (
-        RETRY_CODES if method == "GET" else {429} if method == "POST" and retry_post_429 else ()
+        RETRY_CODES
+        if method == "GET"
+        else {429}
+        if method == "POST" and retry_post_429
+        else ()
     )
     response, error = None, None
     for attempt in range(retries + 1):
         try:
             if on_submission is not None:
                 on_submission(True)
-            response, error = transport.request(
-                method, url, headers=headers, json_body=body, timeout_seconds=timeout
-            ), None
+            response, error = (
+                transport.request(
+                    method,
+                    url,
+                    headers=headers,
+                    json_body=body,
+                    timeout_seconds=timeout,
+                ),
+                None,
+            )
         except urllib.error.HTTPError as exc:
             response, error = HttpResponse(exc.code, http_error_body(exc)), None
         except RequestBlocked:
@@ -424,13 +465,20 @@ def send_http_request(
                 # TLS failures can also occur after a POST has been transmitted.
                 if isinstance(cause, ssl.SSLCertVerificationError) or (
                     isinstance(cause, OSError)
-                    and cause.errno in {errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ENETDOWN}
+                    and cause.errno
+                    in {errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ENETDOWN}
                 ):
                     error = "pre_send_error"
                     if on_submission is not None:
                         on_submission(False)
-        if response is not None and on_submission is not None:
-            if 300 <= response.status_code < 500 and response.status_code != 408:
+        if response is not None:
+            if on_response is not None:
+                on_response(response.body)
+            if (
+                on_submission is not None
+                and 300 <= response.status_code < 500
+                and response.status_code != 408
+            ):
                 on_submission(False)
         if response is not None and response.status_code not in retryable_codes:
             return response, None
@@ -444,7 +492,13 @@ def send_http_request(
                     else error or "transport_error"
                 )
                 on_retry(attempt + 2, reason)
-            sleep(bounded_exponential_delay(attempt, base_seconds=4.0, max_seconds=30.0))
+            sleep(
+                bounded_exponential_delay(
+                    attempt,
+                    base_seconds=HTTP_RETRY_BASE_SECONDS,
+                    max_seconds=HTTP_RETRY_MAX_SECONDS,
+                )
+            )
     return response, error
 
 
@@ -452,15 +506,13 @@ def send_http_request(
 _send = send_http_request
 
 
-def _field(body: Any, dotted: str) -> Any:
-    for part in dotted.split("."):
-        body = body.get(part) if isinstance(body, Mapping) else None
-    return body
-
-
-_ASYNC_GUARD_ERRORS = frozenset({
-    "async_status_blocked_term", "async_stop_blocked_term", "async_result_blocked_term",
-})
+_ASYNC_GUARD_ERRORS = frozenset(
+    {
+        "async_status_blocked_term",
+        "async_stop_blocked_term",
+        "async_result_blocked_term",
+    }
+)
 
 
 def _run_handle(poll, body):
@@ -476,11 +528,6 @@ def _run_handle(poll, body):
     )
 
 
-def _run_status(body):
-    status = _field(body, "run.status") or _field(body, "status")
-    return status if isinstance(status, str) else None
-
-
 _PARTIAL_STATES = frozenset({"partial", "incomplete", "stopped", "budget_exhausted"})
 
 
@@ -494,6 +541,7 @@ def _poll(
     clock,
     *,
     observe=None,
+    on_response=None,
     trace=None,
 ):
     """Poll an accepted run. Returns (final response, error class, stopped at timeout)."""
@@ -513,9 +561,10 @@ def _poll(
             timeout=timeout,
             sleep=sleep,
             on_retry=partial(trace, stage) if trace is not None else None,
+            on_response=on_response,
         )
-        if got is not None and observe is not None:
-            observe(got.body, include_usage=stage != "stop" and got.status_code < 300)
+        if got is not None and got.status_code < 300 and observe is not None:
+            observe(got.body, include_usage=stage != "stop")
         return got, error
 
     if state not in done:
@@ -535,17 +584,17 @@ def _poll(
                 got, error = send("poll", "GET", poll["status_url"], 60.0)
                 if error == "blocked_term":
                     return response, "async_status_blocked_term", True
-                return (got if got is not None and got.status_code < 300 else response), None, True
+                return (
+                    (got if got is not None and got.status_code < 300 else response),
+                    None,
+                    True,
+                )
             sleep(poll["interval_seconds"])
             got, error = send("poll", "GET", poll["status_url"], 60.0)
             if error == "blocked_term":
                 return response, "async_status_blocked_term", False
             if got is None or got.status_code >= 300:
-                if (
-                    got is not None
-                    and got.status_code < 500
-                    and got.status_code not in RETRY_CODES
-                ):
+                if got is not None and got.status_code not in POLL_RETRY_CODES:
                     return got, f"poll_http_{got.status_code}", False
                 continue
             response = got
@@ -561,7 +610,11 @@ def _poll(
         if error == "blocked_term":
             return got or first, "async_result_blocked_term", False
         if got is None or got.status_code >= 300:
-            return got or first, error or f"result_http_{getattr(got, 'status_code', 'none')}", False
+            return (
+                got or first,
+                error or f"result_http_{getattr(got, 'status_code', 'none')}",
+                False,
+            )
         return got, None, False
     return response, None, False
 
@@ -582,8 +635,17 @@ def _walk_items(body: Any) -> list[Mapping[str, Any]]:
     return found
 
 
-_TEXT_KEYS = ("snippet", "text", "content", "markdown", "full_content", "raw_content",
-              "snippets", "excerpts", "description")
+_TEXT_KEYS = (
+    "snippet",
+    "text",
+    "content",
+    "markdown",
+    "full_content",
+    "raw_content",
+    "snippets",
+    "excerpts",
+    "description",
+)
 # A fetched page: the body before any excerpt view an adapter put in `snippet`.
 _PAGE_KEYS = ("full_content", "raw_content", "markdown", "text", "content", *_TEXT_KEYS)
 _EXCERPT_KEYS = ("highlights", "description", "summary", "excerpts", "chunks")
@@ -762,7 +824,9 @@ def _markdown_blocks(text: str) -> Iterable[tuple[str, bool]]:
             else:
                 yield line, False
         elif (
-            "|" in line and i < len(lines) and "|" in lines[i]
+            "|" in line
+            and i < len(lines)
+            and "|" in lines[i]
             and _TABLE_SEPARATOR.fullmatch(lines[i])
         ):
             separator = lines[i].strip().strip("|")
@@ -798,7 +862,8 @@ def _passages(text: str) -> Iterable[tuple[str, bool]]:
     """Strip link syntax and repeated page chrome before scoring or cutting."""
     blocks = list(_markdown_blocks(text))
     references = {
-        m[1].casefold() for line, literal in blocks
+        m[1].casefold()
+        for line, literal in blocks
         if not literal and (m := _REFERENCE_DEF.match(line))
     }
     for line, literal in blocks:
@@ -896,6 +961,7 @@ def items_from(
     limit: int = DEFAULT_BENCH["item_chars"],
     legacy: bool = False,
     metrics: dict[str, Any] | None = None,
+    exclude_domains: tuple[str, ...] = (),
 ) -> list[dict[str, Any]]:
     """Merge canonical duplicates before cutting or taking the first results in vendor order."""
     if legacy:
@@ -904,10 +970,14 @@ def items_from(
     items: dict[str, dict[str, Any]] = {}
     passages: dict[str, list[tuple[str, bool]]] = {}
     duplicates = 0
+    excluded_keys: set[str] = set()
     for item in _normalized(profile, body):
         url = str(item.get("url") or item.get("link") or "")
         key = _url_key(url)
         if not key:
+            continue
+        if exclude_domains and _skip(url, exclude_domains):
+            excluded_keys.add(key)
             continue
         title = str(item.get("title") or "")[:300]
         published = dates.get(key) or _published(profile, item)
@@ -928,6 +998,8 @@ def items_from(
         )
     if metrics is not None:
         metrics["duplicates_merged"] = duplicates
+        if exclude_domains:
+            metrics["results_excluded_by_domain"] = len(excluded_keys)
 
     terms = _terms(query)
     results = []
@@ -1094,70 +1166,6 @@ def _fetch_errors(body: Any, op: str) -> dict[str, Any]:
     return errors
 
 
-def _vendor_stop(profile, response, request):
-    if profile.operation != "research":
-        return None
-    if profile.arm == "brave" and isinstance(response, str):
-        progress = brave_event(response, "progress")
-        iterations = number(progress.get("number_of_iterations"))
-        limit = number(request.get("research_maximum_number_of_iterations"))
-        if limit and iterations is not None and iterations >= limit:
-            return {
-                "reason": "iteration_limit_reached",
-                "iterations": iterations,
-                "limit": limit,
-            }
-        seconds = number(
-            progress.get("elapsed_seconds", progress.get("elasped_seconds"))
-        )
-        limit = number(request.get("research_maximum_number_of_seconds"))
-        if limit and seconds is not None and seconds >= limit:
-            return {
-                "reason": "time_limit_reached",
-                "elapsed_seconds": seconds,
-                "limit": limit,
-            }
-    status = _run_status(response)
-    message = _field(response, "message")
-    reason = next(
-        (
-            value
-            for key in (
-                "stopReason",
-                "stopped_reason",
-                "stop_reason",
-                "incomplete_details.reason",
-                "run.stopped_reason",
-                "run.stop_reason",
-            )
-            if (value := _field(response, key))
-        ),
-        None,
-    )
-    if not reason and profile.arm == "firecrawl" and isinstance(message, str):
-        words = message.casefold()
-        if "credit" in words and any(
-            s in words for s in ("exhaust", "limit", "budget")
-        ):
-            reason = "credit_limit_reached"
-    if not reason and (
-        _field(response, "partial") is True
-        or _field(response, "partialSchemaValid") is True
-    ):
-        reason = "partial"
-    if reason is not None or status:
-        return {
-            key: value
-            for key, value in (
-                ("reason", reason),
-                ("status", status),
-                ("message", message),
-            )
-            if value is not None
-        }
-    return None
-
-
 def _post_steps(
     profile,
     items,
@@ -1166,7 +1174,7 @@ def _post_steps(
     headers,
     sleep,
     cost_calls,
-    observe,
+    on_response,
     trace,
     *,
     query="",
@@ -1178,14 +1186,23 @@ def _post_steps(
     terms = _terms(query)
     for step in profile.post_steps:
         method, _, url = step["endpoint"].strip().rpartition(" ")
-        targets = [i for i in items[: int(step.get("top_k") or 3)]
-                   if not _skip(i["url"], step.get("skip_domains") or ())]
+        targets = [
+            i
+            for i in items[: int(step.get("top_k") or 3)]
+            if not _skip(i["url"], step.get("skip_domains") or ())
+        ]
         batched = "{{TOP_K_URLS}}" in json.dumps(step["params"])
-        for batch in ([targets] if batched else [[t] for t in targets]):
+        for batch in [targets] if batched else [[t] for t in targets]:
             if not batch:
                 continue
-            body = render(step["params"], {**values, "TOP_K_URLS": [t["url"] for t in batch],
-                                           "URL": batch[0]["url"]})
+            body = render(
+                step["params"],
+                {
+                    **values,
+                    "TOP_K_URLS": [t["url"] for t in batch],
+                    "URL": batch[0]["url"],
+                },
+            )
             got, error = send_http_request(
                 transport,
                 method or "POST",
@@ -1196,14 +1213,15 @@ def _post_steps(
                 sleep=sleep,
                 on_retry=partial(trace, "post_step"),
                 retry_post_429=True,
+                on_response=on_response,
             )
             if got is None or got.status_code != 429:
                 calls += 1
-            if got is not None:
-                observe(got.body, include_usage=False)
             if got is None or got.status_code >= 300:
                 for t in batch:
-                    t["post_step"] = f"fetch_failed_{getattr(got, 'status_code', error)}"
+                    t["post_step"] = (
+                        f"fetch_failed_{getattr(got, 'status_code', error)}"
+                    )
                 continue
             cost_calls.append(
                 {
@@ -1507,33 +1525,38 @@ def execute_cell(
         from .native import anthropic_cell
 
         return anthropic_cell(
-            profile, record, transport=transport, headers=headers, secret=secret, sleep=sleep, clock=clock,
+            profile,
+            record,
+            transport=transport,
+            headers=headers,
+            secret=secret,
+            sleep=sleep,
+            clock=clock,
         )
     native_http = profile.arm in ("openai-responses", "xai-grok", "gemini")
+    profile_exclusions = tuple(profile.raw.get("source_exclude_domains", ()))
+    excluded_domains = list(
+        dict.fromkeys([*(avoid_domains or ()), *profile_exclusions])
+    )
+    if excluded_domains:
+        record.update(avoid_domains=excluded_domains, kind=profile.kind)
     retries, warnings = [], []
     receipt, vendor_stop = {}, None
+    on_response = partial(collect_warnings, warnings=warnings)
 
     def trace(stage, attempt, reason):
         retries.append({"request": stage, "attempt": attempt, "reason": reason})
 
     def observe(payload, *, include_usage=True):
         nonlocal vendor_stop
-        for reported in (_field(payload, "warnings"), _field(payload, "run.warnings")):
-            for warning in (
-                reported
-                if isinstance(reported, list)
-                else ([] if reported is None else [reported])
-            ):
-                if warning not in warnings:
-                    warnings.append(warning)
         if include_usage:
             evidence = usage_evidence(payload)
             if "run" in evidence:
                 evidence["run"] = {**receipt.get("run", {}), **evidence["run"]}
             receipt.update(evidence)
-            stop = _vendor_stop(profile, payload, body)
-            if stop is not None:
-                vendor_stop = {**(vendor_stop or {}), **stop}
+        stop = _vendor_stop(profile, payload, body)
+        if stop is not None:
+            vendor_stop = {**(vendor_stop or {}), **stop}
 
     t0 = clock()
     response, error = send_http_request(
@@ -1547,6 +1570,7 @@ def execute_cell(
         on_retry=partial(trace, "submit"),
         retry_post_429=True,
         on_submission=on_submission,
+        on_response=on_response,
     )
     status = (
         classify_http_status(response.status_code) if response is not None else error
@@ -1554,7 +1578,11 @@ def execute_cell(
     handle = None
     if status == "ok" and profile.poll:
         handle = _run_handle(profile.poll, response.body)
-        if on_async_handle is not None and is_valid_async_run_handle(handle) and secret not in handle:
+        if (
+            on_async_handle is not None
+            and is_valid_async_run_handle(handle)
+            and secret not in handle
+        ):
             on_async_handle(handle)
     if response is not None:
         observe(response.body)
@@ -1577,6 +1605,7 @@ def execute_cell(
             sleep,
             clock,
             observe=observe,
+            on_response=on_response,
             trace=trace,
         )
         record["submission_accepted"] = True
@@ -1600,6 +1629,7 @@ def execute_cell(
             limit=bench["item_chars"],
             legacy=legacy_content,
             metrics=record,
+            exclude_domains=profile_exclusions,
         )
         if avoid_domains:
             items = [item for item in items if not _skip(item["url"], avoid_domains)]
@@ -1611,7 +1641,7 @@ def execute_cell(
             headers,
             sleep,
             cost_calls,
-            observe,
+            on_response,
             trace,
             query=query,
             limit=bench["page_chars"],
@@ -1624,13 +1654,27 @@ def execute_cell(
             if not any(i.get("text") or i.get("page_text") for i in items):
                 status = "refused" if _answer_status(final) == "refused" else "empty"
                 error = status
-    elif status == "ok" and not legacy_content:
-        status = _answer_status(final)
-        if status != "ok":
-            error = status
+    elif not legacy_content:
+        answer = final
+        if profile.raw.get("structured_answer") and (
+            final is not None or status == "ok"
+        ):
+            from .answers import render as render_answer
+
+            rendered = render_answer(
+                {**record, "response": final}, structured_answer=True
+            )
+            record["structured_output"] = rendered.render["structured_output"]
+            answer = rendered.answer_text
+        if status == "ok":
+            status = _answer_status(answer)
+            if status != "ok":
+                error = status
     notices = final.get("notices") if isinstance(final, Mapping) else None
     raw = json.dumps(final, default=str)
-    redact_before_truncation = avoid_domains is not None or native_http
+    redact_before_truncation = (
+        avoid_domains is not None or profile_exclusions or native_http
+    )
     redaction = json.dumps(secret)[1:-1] if redact_before_truncation else secret
     if redact_before_truncation and redaction:
         # Scrub before truncating a response and embedding it as a JSON string.
@@ -1649,6 +1693,7 @@ def execute_cell(
         response=final if len(raw) <= RAW_CHARS else {"_truncated": raw[:RAW_CHARS]},
         retries=retries,
         warnings=warnings,
+        http_receipt_version=HTTP_RECEIPT_VERSION,
     )
     if vendor_stop is not None:
         record["vendor_stop"] = vendor_stop
@@ -1659,11 +1704,14 @@ def execute_cell(
         if native_http and not uncertain_submission:
             from .native import http_metadata
 
-            record.update(http_metadata(profile, final, str(values.get("RUN_DATE", record["date"])),
-                                        record["cost"]))
-    if avoid_domains:
-        record["avoid_domains"] = list(avoid_domains)
-        record["kind"] = profile.kind
+            record.update(
+                http_metadata(
+                    profile,
+                    final,
+                    str(values.get("RUN_DATE", record["date"])),
+                    record["cost"],
+                )
+            )
     text = json.dumps(record, default=str)
     if redaction and redaction in text:
         record = json.loads(text.replace(redaction, "<redacted:credential>"))
@@ -1724,12 +1772,10 @@ def _execute_query_variant(
         "estimate" if any(cost["basis"] == "estimate" for cost in costs) else "measured"
     )
     post_calls = 0
-    warnings, retries = record.setdefault("warnings", []), record.setdefault("retries", [])
-
-    def observe(payload, *, include_usage):
-        reported = _field(payload, "warnings")
-        if reported is not None:
-            warnings.extend(reported if isinstance(reported, list) else [reported])
+    warnings, retries = (
+        record.setdefault("warnings", []),
+        record.setdefault("retries", []),
+    )
 
     def trace(stage, attempt, reason):
         retries.append({"request": stage, "attempt": attempt, "reason": reason})
@@ -1745,10 +1791,13 @@ def _execute_query_variant(
             record["items"],
             values,
             transport,
-            _headers(render(profile.headers, values) or {"Authorization": "Bearer <KEY>"}, secret),
+            _headers(
+                render(profile.headers, values) or {"Authorization": "Bearer <KEY>"},
+                secret,
+            ),
             sleep,
             calls,
-            observe,
+            partial(collect_warnings, warnings=warnings),
             trace,
             query=f"{question['text']}\n{values.get('OBJECTIVE') or ''}",
             limit=bench["page_chars"],
@@ -1757,7 +1806,9 @@ def _execute_query_variant(
         if post_calls:
             # Search estimates already budget for one set of post-steps. Add
             # known fetch charges and keep that floor when any fetch is unpriced.
-            cost = price_usage(replace(profile, est_cost_usd=0.0), calls, post_calls, table)
+            cost = price_usage(
+                replace(profile, est_cost_usd=0.0), calls, post_calls, table
+            )
             usd += cost["usd"]
             credits += cost["credits"]
             if cost["basis"] == "estimate":
@@ -1897,28 +1948,53 @@ def _november_baseline(directory, iset, profiles, qids):
     return arms, values, entries, run_date
 
 
-def _manifest(run_dir, iset: InsightSet, shared: Shared, profiles, qids, run_date, extractor_model,
-              not_run):
+def _manifest(
+    run_dir,
+    iset: InsightSet,
+    shared: Shared,
+    profiles,
+    qids,
+    run_date,
+    extractor_model,
+    not_run,
+):
     path = run_dir / "manifest.json"
     if path.is_file():
         manifest = read_json(path)
         if manifest["set_sha256"] != iset.sha256:
-            raise InsightError(f"set {iset.set_id} changed since run {run_dir.name} began")
+            raise InsightError(
+                f"set {iset.set_id} changed since run {run_dir.name} began"
+            )
         if manifest["shared_sha256"] != shared.sha256:
-            raise InsightError(f"_shared.json changed since run {run_dir.name} began; start a new run")
-        if extractor_model and manifest.get("extractor_model") not in (None, extractor_model):
-            raise InsightError(f"run {run_dir.name} pinned extractor {manifest['extractor_model']}")
+            raise InsightError(
+                f"_shared.json changed since run {run_dir.name} began; start a new run"
+            )
+        if extractor_model and manifest.get("extractor_model") not in (
+            None,
+            extractor_model,
+        ):
+            raise InsightError(
+                f"run {run_dir.name} pinned extractor {manifest['extractor_model']}"
+            )
         hashes = {arm_id: p.sha256 for arm_id, p in profiles.items()}
-        hashes.update((arm_id, entry["sha256"]) for arm_id, entry in not_run.items()
-                      if arm_id in manifest["profiles"])
+        hashes.update(
+            (arm_id, entry["sha256"])
+            for arm_id, entry in not_run.items()
+            if arm_id in manifest["profiles"]
+        )
         for arm_id, sha256 in hashes.items():
             frozen = manifest["profiles"].get(arm_id)
             # A profile first recorded as gated can join only a new run.
-            changed = (frozen["sha256"] != sha256 if frozen
-                       else arm_id in manifest.get("not_run", {}))
+            changed = (
+                frozen["sha256"] != sha256
+                if frozen
+                else arm_id in manifest.get("not_run", {})
+            )
             if changed:
-                raise InsightError(f"profile {arm_id} changed since run {run_dir.name} began; "
-                                   "start a new run")
+                raise InsightError(
+                    f"profile {arm_id} changed since run {run_dir.name} began; "
+                    "start a new run"
+                )
     else:
         manifest = {
             "version": LEGACY_RUN_VERSION if shared.legacy_content else RUN_VERSION,
@@ -2273,12 +2349,18 @@ def _run_plan(
     if plan["est_usd_total"] > plan["max_usd"]:
         # Refuse rather than let whichever arms start first spend the budget:
         # a partial run would hand later arms fewer questions.
-        raise InsightError(f"estimated ${plan['est_usd_total']:.2f} exceeds --max-usd "
-                           f"{plan['max_usd']:.2f}; raise the cap or narrow --arms/--questions")
+        raise InsightError(
+            f"estimated ${plan['est_usd_total']:.2f} exceeds --max-usd "
+            f"{plan['max_usd']:.2f}; raise the cap or narrow --arms/--questions"
+        )
     if plan["query_writer_questions"] and writer is None:
-        raise InsightError("these profiles need the shared query-writer; pin --extractor-model")
+        raise InsightError(
+            "these profiles need the shared query-writer; pin --extractor-model"
+        )
     if prepare_cell is not None and any(p.harness for p in profiles.values()):
-        raise InsightError("native CLI arms require the insight bench's per-question runner")
+        raise InsightError(
+            "native CLI arms require the insight bench's per-question runner"
+        )
     baseline = plan.get("baseline", {})
     if baseline and prepare_cell is not None:
         raise InsightError(
@@ -2293,8 +2375,16 @@ def _run_plan(
         and shared.writer_version != WRITER_VERSION
     ):
         raise InsightError("query variants require a run with writer-v2")
-    manifest = _manifest(run_dir, iset, shared, profiles, plan["questions"], plan["today"],
-                         plan["extractor_model"], plan.get("not_run", {}))
+    manifest = _manifest(
+        run_dir,
+        iset,
+        shared,
+        profiles,
+        plan["questions"],
+        plan["today"],
+        plan["extractor_model"],
+        plan.get("not_run", {}),
+    )
     auth_modes = plan["auth_modes"]
     for arm_id, profile in profiles.items():
         if not profile.harness:
@@ -2432,14 +2522,16 @@ def _run_plan(
             )
 
     def save_writer_failure(arm_id, qid):
-        save({
-            "version": RUN_VERSION,
-            "arm_id": arm_id,
-            "question_id": qid,
-            "status": "failed",
-            "error_class": "writer_invalid",
-            "cost": {"usd": 0.0, "basis": "none"},
-        })
+        save(
+            {
+                "version": RUN_VERSION,
+                "arm_id": arm_id,
+                "question_id": qid,
+                "status": "failed",
+                "error_class": "writer_invalid",
+                "cost": {"usd": 0.0, "basis": "none"},
+            }
+        )
 
     prepared = {}
     if prepare_cell is not None:
