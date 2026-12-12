@@ -41,7 +41,7 @@ from .catalog import _STOPWORDS, InsightError, InsightSet, load_set
 from .run import now, read_json, write_json
 
 GRADE_VERSION = "insight-grade-v1"
-CLUSTER_VERSION = "insight-cluster-v2"
+CLUSTER_VERSION = "insight-cluster-v3"
 VERIFY_VERSION = "insight-verify-v2"
 MAX_CLAIMS = 25
 PAGE_CHARS = 60_000
@@ -207,15 +207,16 @@ def extract_cell(model: Model, question: str, record: Mapping[str, Any]) -> list
 
 
 def candidate_pairs(claims: Sequence[Mapping[str, Any]]) -> list[tuple[int, int, float]]:
-    """Retain lexical similarity and admit shared rare terms or numbers at any score."""
+    """Retain lexical similarity and admit distinctive terms or numbers at any score."""
     tokens = [content_tokens(c["text"]) for c in claims]
     postings = defaultdict(list)
     numbers = defaultdict(list)
     for i, claim in enumerate(claims):
         for token in tokens[i]:
             postings[token].append(i)
-        for number in set(re.findall(r"\d+(?:[.,]\d+)*", claim["text"])):
-            numbers[number.rstrip(".").replace(",", "")].append(i)
+        numeric_tokens = {number.replace(",", "") for number in re.findall(r"\d+(?:[.,]\d+)*", claim["text"])}
+        for number in numeric_tokens:
+            numbers[number].append(i)
     overlap = Counter(
         pair for indices in postings.values() for pair in combinations(indices, 2)
     )
@@ -229,7 +230,8 @@ def candidate_pairs(claims: Sequence[Mapping[str, Any]]) -> list[tuple[int, int,
     anchors.update(
         pair
         for indices in numbers.values()
-        for pair in combinations(sorted(set(indices)), 2)
+        if len(indices) <= max(4, len(claims) // 2)
+        for pair in combinations(indices, 2)
     )
     pairs = []
     for i, j in overlap.keys() | anchors:
@@ -490,8 +492,8 @@ def _meter_call(meter, instance, prices):
         meter["tokens"][key] += usage.get(key) or 0
     if usage:
         meter["usage_records"] += 1
-    # HarnessJudgeTransport returns disjoint buckets. Pricing counts reasoning
-    # at the output rate and treats cache writes as a subset of input.
+    # Harness usage already includes cache writes in input, with write counts
+    # as pricing metadata. Reasoning is separate and billed at the output rate.
     billable = (
         {
             **usage,
@@ -688,6 +690,7 @@ def grade_run(
         by_url: dict[str, set[str]] = {}
         questions_by_url: dict[str, set[str]] = {}
         late_cells: set[str] = set()
+        capture_cache_hits: dict[str, bool] = {}
         started_day = date.fromisoformat(started_at[:10])
         for qid, qclaims in claims.items():
             for c in qclaims:
@@ -695,7 +698,15 @@ def grade_run(
                     by_url.setdefault(url, set()).add(c["text"])
                     questions_by_url.setdefault(url, set()).add(qid)
                     if is_grounding_redirect(url):
-                        cell_day = cell_dates.get((qid, c["arm_id"]))
+                        cell_day = str(cell_dates.get((qid, c["arm_id"])) or "")[:10]
+                        if url not in capture_cache_hits:
+                            key = hashlib.sha256(url.encode()).hexdigest()[:20]
+                            cached = gdir / "pages" / f"{key}.json"
+                            capture_cache_hits[url] = (
+                                cached.is_file() and read_json(cached).get("version") == VERIFY_VERSION
+                            )
+                        if capture_cache_hits[url]:
+                            continue
                         if (
                             cell_day
                             and (started_day - date.fromisoformat(cell_day)).days > 7
@@ -819,8 +830,11 @@ def grade_run(
             path = gdir / "clusters" / f"{qid}.json"
             if not path.is_file():
                 return
+            cluster_doc = read_json(path)
+            if cluster_doc.get("truncated"):
+                return
             texts = {}
-            for cl in read_json(path)["clusters"]:
+            for cl in cluster_doc["clusters"]:
                 ok = [c["text"] for c in claims[qid] if c["id"] in cl["members"] and support.get((qid, c["id"])) == 1]
                 if ok:
                     texts[cl["id"]] = sorted(ok, key=lambda t: (-len(t), t))[0]
@@ -835,7 +849,7 @@ def grade_run(
 
         if value_arms:
             support = supported_claims(run_dir, claims)
-            parallel(value, sorted(claims), lambda qid: (qid,))
+            parallel(value, sorted(claims.keys() - failed_questions), lambda qid: (qid,))
     finally:
         meta["capture_warnings"] = list(
             dict.fromkeys([*meta.get("capture_warnings", []), *warnings])

@@ -258,15 +258,19 @@ The verifier skips those pages and their claims earn no credit. Captures are kep
 local grading cache. A fresh grading directory permits a new capture.
 
 Google grounding links are followed during grading, as soon as their citations are known.
-Run grading within seven days of the cell date. If grading starts later, the grader records a
-warning, and the capture records `resolved_url` when the redirect reaches a publisher. Reports
-with Google arms disclose that publishers who opt out via Google-Extended cannot be cited.
+Run grading within seven days of the cell date. If grading starts later and needs a fresh
+capture, the grader records a warning. The capture records `resolved_url` when the redirect
+reaches a publisher. Reports with Google arms disclose that publishers who opt out via
+Google-Extended cannot be cited.
 
-Clustering admits pairs with sufficient token overlap or a shared rare term or number.
+Clustering admits pairs with sufficient token overlap or a shared distinctive term or number.
 It judges candidates in batches of up to 50 and records `pairs_considered`, `pairs_judged`
 and whether the candidate list was truncated. A bounded run checkpoints finished batches
-so a resume can continue under its existing model-call limit. Paraphrases without lexical
-overlap can still be missed.
+so a resume can continue under its existing model-call limit. Valuation waits for clustering
+to complete. Paraphrases without lexical overlap can still be missed.
+
+New bundles use summary schema v3. The report and dashboard renderers preserve the v2
+format for existing bundles.
 
 Grading records token receipts for extractor and judge calls, including retries when the
 transport supplies their usage. It prices those tokens against `config/price-table.yaml` and

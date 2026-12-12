@@ -45,7 +45,7 @@ def sanitize_cell(
     delivered = {}
     raw = cell.get("response")
     if profile is not None and any(
-        i.get("chars_delivered", 0) > len(i.get("text", "")) for i in items
+        (i.get("chars_delivered") or 0) > len(i.get("text") or "") for i in items
     ):
         # The run stores a clipped item and, when available, its full raw
         # response. Replay the same normalization and longest-duplicate rule.
@@ -61,9 +61,11 @@ def sanitize_cell(
     out["items"] = []
     for item in items:
         text = item.get("text") or ""
-        count = item.get("chars_delivered", len(text))
+        count = item.get("chars_delivered")
+        if count is None:
+            count = len(text)
         clip = count > len(text)
-        full = delivered.get(item["url"]) if clip else text
+        full = delivered.get(item.get("url")) if clip else text
         view = {
             k: item[k] for k in ("url", "title", "published", "post_step") if k in item
         }

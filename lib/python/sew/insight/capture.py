@@ -19,6 +19,7 @@ from ..gap.calibrate import (
 from ..gap.source_text import looks_like_html, readable_text
 
 MIN_PAGE_CHARS = 500
+_BARE_LOGIN = re.compile(r"(?:log ?in|sign ?in)", re.I)
 _TITLE = re.compile(r"<title\b[^>]*>(.*?)</title\s*>", re.I | re.S)
 _GATES = {
     "block_page": re.compile(
@@ -61,13 +62,15 @@ def page_capture_status(page: dict) -> str:
 def classify_text(text: str, *, title: str = "") -> dict:
     # Inspect headings, since a page can discuss login or display a banner
     # without requiring one to access its main content.
-    headings = [title, *text.strip().splitlines()[:2]]
+    long_body = len(" ".join(text.split())) >= MIN_PAGE_CHARS
+    headings = [line.strip().rstrip(" .!:") for line in text.strip().splitlines()[:2]]
+    if long_body:
+        headings = [line for line in headings if not _BARE_LOGIN.fullmatch(line)]
+    headings.insert(0, title.strip().rstrip(" .!:"))
     for reason, pattern in _GATES.items():
-        if any(
-            pattern.fullmatch(heading.strip().rstrip(" .!:")) for heading in headings
-        ):
+        if any(pattern.fullmatch(heading) for heading in headings):
             return capture_failed(reason)
-    if len(" ".join(text.split())) < MIN_PAGE_CHARS:
+    if not long_body:
         return capture_failed("near_empty")
     return {"status": "captured", "text": text}
 
@@ -100,20 +103,21 @@ def _read_page(response, final_url: str) -> dict:
         if declared_pdf:
             return {**capture_failed("pdf_unreadable"), "resolved_url": final_url}
         raise
-    if declared_pdf or b"%PDF-" in data[:1024]:
+    if declared_pdf:
+        return {**_pdf_capture(data), "resolved_url": final_url}
+    text, declared = _decode_source_text(data, response.headers)
+    if looks_like_html(text, declared):
+        title = _TITLE.search(text)
+        page = classify_text(
+            readable_text(text, prefer_main=True),
+            title=unescape(title[1]) if title else "",
+        )
+    elif declared in (None, "application/octet-stream") and b"%PDF-" in data[:1024]:
         page = _pdf_capture(data)
+    elif declared and not declared.startswith("text/"):
+        page = capture_failed("unreadable_type")
     else:
-        text, declared = _decode_source_text(data, response.headers)
-        if looks_like_html(text, declared):
-            title = _TITLE.search(text)
-            page = classify_text(
-                readable_text(text, prefer_main=True),
-                title=unescape(title[1]) if title else "",
-            )
-        elif declared and not declared.startswith("text/"):
-            page = capture_failed("unreadable_type")
-        else:
-            page = classify_text(text)
+        page = classify_text(text)
     return {**page, "resolved_url": final_url}
 
 

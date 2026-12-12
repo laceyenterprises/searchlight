@@ -47,7 +47,7 @@ def ranked(summary: Mapping[str, Any]) -> list[dict[str, Any]]:
                 "unique": (metrics.get("unique_insights") or {}).get("value") or 0,
                 "kind": meta.get("operation") or "search",
                 "imported": bool(meta.get("imported")),
-                "note": arm_note(meta),
+                "note": arm_note(meta, legacy=summary["schema_version"] < 3),
             }
         )
     return sorted(rows, key=lambda r: (-r["value"], r["arm"]))
@@ -206,10 +206,13 @@ def finish_item(x: Mapping[str, Any]) -> str:
 
 
 def render_dashboard(summary: Mapping[str, Any]) -> str:
-    template = TEMPLATE.read_text(encoding="utf-8")
+    legacy = summary["schema_version"] < 3
+    template = TEMPLATE.read_text(encoding="utf-8").replace(
+        "__INSIGHT_EXTRA_VERDICTS__", "" if legacy else ',unjudged:"? no verdict"', 1
+    )
     summary = {
         **summary,
-        "arms": [{**a, "note": arm_note(a) or None} for a in summary["arms"]],
+        "arms": [{**a, "note": arm_note(a, legacy=legacy) or None} for a in summary["arms"]],
     }
     data = json.dumps(summary, sort_keys=True, ensure_ascii=False, indent=0)
     # Inside <script type="application/json"> only "</" could end the element early.

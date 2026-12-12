@@ -51,26 +51,29 @@ METRICS = (
 NO_SOURCE_NOTE = (
     "No extracted claim carried a source link, so none could be checked against a page."
 )
+LEGACY_NO_SOURCE_NOTE = (
+    "No extracted claim carried a source link, so none could be checked against a page; "
+    "this is not the same as finding nothing."
+)
 GOOGLE_COVERAGE = (
     "Google grounding cannot cite publishers who opt out via Google-Extended."
 )
 
 
-def arm_note(arm: Mapping[str, Any]) -> str:
+def arm_note(arm: Mapping[str, Any], *, legacy: bool = False) -> str:
     """Explain an entirely uncited extraction, including in older published summaries."""
     note = arm.get("note") or ""
     counts = arm.get("counts") or {}
-    if uncitable := counts.get("uncitable_cells"):
-        citation_note = (
-            "The answer carried no citations."
-            if uncitable == 1
-            else f"{uncitable} answers carried no citations."
-        )
+    uncitable = counts.get("uncitable_cells")
+    if uncitable and not legacy:
+        label = "answer" if uncitable == 1 else "answers"
+        citation_note = f"{uncitable} {label} carried no citations."
         if citation_note not in note:
             note = f"{note} {citation_note}".strip()
-    elif counts.get("claims", 0) > 0 and counts.get("uncited") == counts["claims"]:
-        if NO_SOURCE_NOTE not in note:
-            note = f"{note} {NO_SOURCE_NOTE}".strip()
+    if counts.get("claims", 0) > 0 and counts.get("uncited") == counts["claims"]:
+        if NO_SOURCE_NOTE.removesuffix(".") not in note:
+            message = LEGACY_NO_SOURCE_NOTE if legacy else NO_SOURCE_NOTE
+            note = f"{note} {message}".strip()
     return note
 
 
@@ -249,7 +252,9 @@ def score(
         if stats := read_json(path).get("render"):
             renders[path.parent.name, path.stem] = stats
     source_indices = {
-        key: _source_indices(cell) for key, cell in cells.items() if key[0] in claims
+        key: _source_indices({**cell, "render": renders.get(key, cell.get("render"))})
+        for key, cell in cells.items()
+        if key[0] in claims
     }
     captures = {}
     for path in (run_dir / "grading" / "verify").glob("*.json"):
@@ -757,12 +762,13 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
         ]
     else:
         lines += [
-            "Insight counts and weighted scores carry 95% question-bootstrap intervals. "
-            "The unsupported rate carries a Wilson interval.",
+            "Insight counts and weighted scores carry 95% question-bootstrap intervals; "
+            "the unsupported rate carries a Wilson interval.",
             "",
         ]
+    cost_label = "Vendor cost" if split_rates else "Cost"
     lines += [
-        "| Arm | Qs | Insights | Weighted | Weighted / Q | Unique | Share | Vendor cost | Per insight "
+        f"| Arm | Qs | Insights | Weighted | Weighted / Q | Unique | Share | {cost_label} | Per insight "
         "| Per unique | p50 latency | "
         + (
             "Uncited | Unsupported | Unverifiable | Uncitable cells | "
@@ -776,8 +782,8 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
         m, row = metrics[arm], arms[arm]
         latency = m["latency_p50_ms"]["value"]
         label = name(arm)
-        if note := arm_note(row):
-            label += " — " + _cell(note)
+        if note := arm_note(row, legacy=not split_rates):
+            label += (" — " if split_rates else ": ") + _cell(note)
         rate_cells = _ci(m["unsupported_rate"], _pct)
         if split_rates:
             rate_cells = (

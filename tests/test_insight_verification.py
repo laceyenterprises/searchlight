@@ -382,3 +382,167 @@ def test_grounding_redirect_is_captured_early_and_warns_after_seven_days(
     assert not capture.is_grounding_redirect(
         "https://vertexaisearch.cloud.google.com.fixture.example/grounding-api-redirect/fixture"
     )
+
+
+@pytest.mark.parametrize("content_type", ["text/html", "text/plain"])
+def test_pdf_marker_in_readable_article(content_type):
+    prose = "The %PDF- marker identifies a PDF file. " * 25
+    body = (
+        f"<html><title>File formats</title><main>{prose}</main></html>"
+        if content_type == "text/html"
+        else prose
+    )
+    page = capture._read_page(
+        Response(body.encode(), content_type), "https://fixture.example"
+    )
+    assert page["status"] == "captured"
+    assert "%PDF-" in page["text"]
+
+
+def test_bare_login_navigation_vs_gate():
+    body = "Sign in\n" + "Public release notes. " * 30
+    assert capture.classify_text(body, title="Release notes")["status"] == "captured"
+    assert capture.classify_text(body, title="Sign in")["reason"] == "login_page"
+    assert capture.classify_text("Sign in\nPassword")["reason"] == "login_page"
+
+
+def test_common_number_does_not_anchor_low_overlap_pairs():
+    texts = [
+        "alpha forms winter aurora 2026",
+        "bravo prices copper futures 2026",
+        "charlie grows coastal orchids 2026",
+        "delta surveys coral reefs 2026",
+        "echo validates parser tables 2026",
+        "foxtrot divides rural estates 2026",
+    ]
+    assert grade.candidate_pairs([{"text": text} for text in texts]) == []
+
+
+def test_meter_prices_harness_cache_writes_without_double_counting():
+    from types import SimpleNamespace
+
+    from sew.live_harness import _claude_usage_row
+
+    usage = _claude_usage_row(
+        {
+            "input_tokens": 10,
+            "output_tokens": 5,
+            "output_tokens_details": {"thinking_tokens": 2},
+            "cache_read_input_tokens": 20,
+            "cache_creation_input_tokens": 100,
+            "cache_creation": {
+                "ephemeral_5m_input_tokens": 70,
+                "ephemeral_1h_input_tokens": 30,
+            },
+        }
+    )
+    model = SimpleNamespace(model_id="claude-sonnet-5-5", usage=usage)
+    meter = grade._grade_meter({})["by_role"]["judge"]
+    grade._meter_call(meter, model, load_price_table())
+    assert meter["unpriced_calls"] == 0
+    assert meter["tokens"]["input"] == 110
+    assert meter["known_usd"] == pytest.approx(
+        (10 * 2 + 70 * 2.5 + 30 * 4 + 20 * 0.1 + 5 * 10) / 1_000_000
+    )
+
+
+def test_cached_grounding_redirect_does_not_warn_on_late_resume(tmp_path, monkeypatch):
+    redirect = "https://vertexaisearch.cloud.google.com/grounding-api-redirect/cached"
+    source = "https://a.example/1"
+
+    def setup(run):
+        path = run / "cells/Q1/exa.search.json"
+        cell = read_json(path)
+        cell["items"][0]["url"] = redirect
+        cell["date"] = "2026-11-20T00:00:00Z"
+        write_json(path, cell)
+
+    monkeypatch.setattr(grade, "now", lambda: "2026-11-20T00:00:00Z")
+    run, _, first = _grade(
+        tmp_path,
+        setup=setup,
+        page_capture={**PAGES, redirect: PAGES[source]}.__getitem__,
+    )
+    assert first["warnings"] == []
+
+    def unexpected_capture(url):
+        pytest.fail(f"Cached URL was fetched again: {url}")
+
+    monkeypatch.setattr(grade, "now", lambda: "2026-11-29T00:00:00Z")
+    resumed = grade.grade_run(
+        run,
+        extractor=lambda: FakeModel([]),
+        judge=lambda: FakeModel([]),
+        capture=unexpected_capture,
+        set_root=tmp_path,
+        workers=1,
+        progress=None,
+    )
+    assert resumed["warnings"] == []
+    assert read_json(run / "grading/grading.json")["capture_warnings"] == []
+
+
+def test_failed_cluster_leaves_checkpoint_without_value_work(tmp_path):
+    from sew.insight.catalog import InsightError
+
+    class ClusterFails(FakeModel):
+        def __call__(self, payload):
+            if payload["instructions"] == grade.EQUIVALENT:
+                raise InsightError("Fixture equivalence judge failed")
+            return super().__call__(payload)
+
+    plan, _ = _run(tmp_path)
+    run = Path(plan["run_dir"])
+    result = grade.grade_run(
+        run,
+        extractor=lambda: FakeModel([]),
+        judge=lambda: ClusterFails([]),
+        capture=PAGES.__getitem__,
+        set_root=tmp_path,
+        workers=1,
+        progress=None,
+        before_model_call=lambda: None,
+    )
+    assert result["errors"]
+    assert read_json(run / "grading/clusters/Q1.json")["truncated"]
+    assert not (run / "grading/judge/Q1.json").exists()
+
+
+def test_source_index_uses_extract_render(tmp_path):
+    run, _, _ = _grade(tmp_path)
+    extract_path = run / "grading/extract/Q1/parallel.research.json"
+    extract = read_json(extract_path)
+    claim = extract["claims"][0]
+    claim.pop("source_index", None)
+    assert claim["url"]
+    extract["render"] = {"sources": [{"url": claim["url"], "n": 17}]}
+    write_json(extract_path, extract)
+    question = report.score(run, set_root=tmp_path)["questions"][0]
+    indices = [
+        c["source_index"]
+        for cluster in question["clusters"]
+        for c in cluster["claims"]
+        if c["arm"] == "parallel.research"
+    ]
+    assert indices == [17]
+
+
+def test_arm_note_preserves_both_distinct_citation_outcomes():
+    arm = {"counts": {"cells_ok": 2, "uncitable_cells": 1, "claims": 2, "uncited": 2}}
+    assert (
+        report.arm_note(arm)
+        == f"1 answer carried no citations. {report.NO_SOURCE_NOTE}"
+    )
+
+
+def test_sanitize_cell_accepts_null_fields_and_clipped_item_without_url():
+    cell = {
+        "items": [
+            {"text": None, "chars_delivered": None},
+            {"text": "part", "chars_delivered": 9},
+        ]
+    }
+    profile = load_profiles(["exa.search"])["exa.search"]
+    missing, clipped = sanitize_cell(cell, profile)["items"]
+    assert missing["chars_kept"] == missing["chars_delivered"] == 0
+    assert clipped["clip"] and clipped["sha256"] is None
