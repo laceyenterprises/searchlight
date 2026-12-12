@@ -281,7 +281,7 @@ function money(v){return v==null?"n/a":"$"+(v<0.1?v.toFixed(4):v.toFixed(2))}
 function pct(v){return v==null?"n/a":(v*100).toFixed(1)+"%"}
 function ms(v){return v==null?"n/a":(v/1000).toFixed(1)+" s"}
 function val(v){return v==null?'<span class="value v0" aria-label="not valued">–</span>':'<span class="value v'+v+'" aria-label="value '+v+' of 3">'+v+'</span>'}
-var VERDICT={supported:"✓ supported",unsupported:"✗ unsupported",uncited:"✗ uncited",unverifiable:"? page unreadable"};
+var VERDICT={supported:"✓ supported",unsupported:"✗ unsupported",uncited:"✗ uncited",unverifiable:"? page unreadable",unjudged:"? no verdict"};
 function verdict(v){return '<span class="verdict '+v+'">'+VERDICT[v]+'</span>'}
 function tags(id){var r=ARMS[id]||{},t="";if(r.imported)t+=' <span class="pill imported" title="'+esc(r.note||"")+'">imported</span>';
   if(r.variant)t+=' <span class="pill">variant</span>';if(r.sponsor)t+=' <span class="pill sponsor">sponsor</span>';return t}
