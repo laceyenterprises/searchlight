@@ -12,6 +12,7 @@ sew topic export --run gardening-20261215 --format kb --out ~/research-pages \
 the knowledge-base format and `--out` names the destination directory.
 Export reads `brief/brief.json` and `grading/sources.json` from the run and uses the
 local grading completion check. A missing or invalid brief or incomplete grading stops the export.
+Export refuses a symbolic link as the run directory.
 The command runs offline without `SEW_HARNESS_LIVE`.
 
 ## Pages and provenance
@@ -65,7 +66,9 @@ on one line. You can also use `{tier}` and `{url}`. Missing capture metadata app
 `--merge` replaces the sections between Searchlight's begin and end markers in the body and YAML frontmatter.
 It preserves text outside those markers, including manual YAML fields with distinct names. A `##` section with
 the hand-added marker in its heading is preserved even when placed inside the generated body. On update it
-moves just past the end marker. Without `--merge`, export replaces the whole target page.
+moves just past the end marker. Generated section headings are reserved, even if they contain
+the marker. A following generated question starts a new block. Without `--merge`, export
+replaces the whole target page.
 
 Each page's HTML export record includes the run ID, SHA-256 digests of the brief and schema, and the exporter
 version. Merging the same brief with the same schema leaves the page bytes intact. On an update, **Changed

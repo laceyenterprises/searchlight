@@ -56,7 +56,6 @@ def _run(state, day=8, *, visibility="public", refreshed=False):
         "citations": {"base": [BASE], "rule": [RULE]},
         "sources": list(sources),
         "conflicts": [],
-        "review_hint": "Check the date.",
     }
     if refreshed:
         answered["citations"]["rule"].append(EXTRA)
@@ -188,7 +187,6 @@ def test_default_pages_and_per_sentence_provenance(tmp_path, monkeypatch):
         "**For an expert**",
         "**Conflicts**",
         "Different schedules.",
-        "**Review hint** Check the date.",
         "| example.org | other | 2026-12-06 |",
         "| rules.example.gov | official | 2026-12-07 |",
         BASE,
@@ -305,6 +303,60 @@ def test_merge_replaces_managed_text_preserves_manual_and_reports_diff(tmp_path)
     snapshot = _snapshot(out)
     assert _export(after, out, "--merge") == 0
     assert _snapshot(out) == snapshot
+
+
+def test_merge_keeps_notes_between_generated_questions(tmp_path):
+    before, after = _run(tmp_path), _run(tmp_path, 15, refreshed=True)
+    out = tmp_path / "out"
+    schema = tmp_path / "schema.json"
+    write_json(
+        schema,
+        {
+            "frontmatter": {
+                "visibility": {
+                    "source": "visibility",
+                    "map": {"public": "public", "private": "private"},
+                }
+            },
+            "hand_added_marker": "source",
+        },
+    )
+    for run in (before, after):
+        brief = run / "brief/brief.json"
+        doc = json.loads(brief.read_bytes())
+        doc["questions"][0]["answer"][0] = "~~~ Gardens file notices. [c:rule]"
+        doc["questions"][1]["cluster"] = "notices"
+        doc["questions"][1]["unanswered_reason"] = "~~~ No verified counts."
+        write_json(brief, doc)
+    assert _export(before, out, "--schema", str(schema)) == 0
+    page = out / CLUSTER
+    old = page.read_text()
+    assert r"\~~~ Gardens file notices." in old
+    assert r"\~~~ No verified counts." in old
+    notes = "## Source notes\n\n### Local detail\nKeep this."
+    page.write_text(old.replace("### How do gardens", f"{notes}\n\n### How do gardens"))
+
+    assert _export(after, out, "--schema", str(schema), "--merge") == 0
+    generated, manual = page.read_text().split(END)
+    assert manual.strip() == notes
+    assert "### How do gardens count visitors?" in generated
+    assert "## Sources" in generated
+
+
+@pytest.mark.parametrize("linked", [False, True])
+def test_invalid_run_directory_reports_actionable_error(tmp_path, capsys, linked):
+    run = tmp_path / "missing"
+    if linked:
+        run.symlink_to(_run(tmp_path), target_is_directory=True)
+    out = tmp_path / "out"
+    assert _export(run, out) == 2
+    message = (
+        "refuses a symbolic link as the run directory"
+        if linked
+        else "Run sew topic brief"
+    )
+    assert message in capsys.readouterr().err
+    assert not out.exists()
 
 
 def test_merge_keeps_manual_heading_after_inline_backticks(tmp_path):
@@ -438,6 +490,7 @@ def test_invalid_schema_reports_all_problems(tmp_path, capsys):
     [
         "missing brief",
         "invalid brief",
+        "unknown question field",
         "unresolved citation",
         "multiple sentences",
         "incomplete grade",
@@ -451,6 +504,11 @@ def test_refuses_unverified_inputs(tmp_path, capsys, failure):
         message = "cannot read topic brief"
     elif failure == "invalid brief":
         write_json(brief, {})
+        message = "invalid topic brief"
+    elif failure == "unknown question field":
+        doc = json.loads(brief.read_bytes())
+        doc["questions"][0]["review_hint"] = "Check the date."
+        write_json(brief, doc)
         message = "invalid topic brief"
     elif failure in {"unresolved citation", "multiple sentences"}:
         doc = json.loads(brief.read_bytes())

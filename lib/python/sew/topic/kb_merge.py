@@ -11,7 +11,19 @@ _BODY = ("<!-- sew:kb begin -->", "<!-- sew:kb end -->")
 _YAML = ("# sew:kb begin", "# sew:kb end")
 _RECORD = "<!-- sew:kb export "
 _FRONTMATTER = re.compile(r"\A---[ \t]*\r?\n(.*?)^---[ \t]*(?:\r?\n|$)", re.M | re.S)
-_HEADING_OR_FENCE = re.compile(r"^#{1,2} [^\r\n]+|^ {0,3}(`{3,}|~{3,})([^\r\n]*)", re.M)
+# A generated question starts with a level-three heading and a Strength line.
+# Keep ordinary level-three headings inside their hand-added sections.
+_HEADING_OR_FENCE = re.compile(
+    r"^#{1,2} [^\r\n]+|^### [^\r\n]+(?=\r?\n\r?\n\*\*Strength\*\* )"
+    r"|^ {0,3}(`{3,}|~{3,})([^\r\n]*)",
+    re.M,
+)
+_GENERATED_SECTIONS = {
+    "## Questions",
+    "## Clusters",
+    "## Sources",
+    "## Changed since the last export",
+}
 
 
 def _region(text, markers):
@@ -50,6 +62,8 @@ def _manual_sections(region, markers):
             headings.append(match)
     kept = []
     for index, heading in enumerate(headings):
+        if heading[0].rstrip() in _GENERATED_SECTIONS:
+            continue
         if heading[0].startswith("## ") and any(
             marker in heading[0][3:].casefold() for marker in markers
         ):

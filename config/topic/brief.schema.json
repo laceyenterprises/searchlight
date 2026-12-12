@@ -44,7 +44,7 @@
         "sources": {"$ref": "#/$defs/texts"},
         "conflicts": {"type": "array", "items": {"$ref": "#/$defs/conflict"}}
       },
-      "additionalProperties": true
+      "additionalProperties": false
     },
     "cluster_count": {"type": "integer", "minimum": 0},
     "evidence_mix": {

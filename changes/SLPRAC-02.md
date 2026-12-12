@@ -8,5 +8,8 @@ freshness window for export.
 
 `--merge` keeps manual text and hand-added sections. It summarizes changes
 from the previous brief when available and leaves a repeated export intact.
+Generated questions and section headings stay within the managed body, and
+leading tildes in brief text render literally. Export validates question
+fields and reports missing or symbolic-link run directories.
 Private exports stay outside git work trees, refuse symbolic links and
 write owner-only files.

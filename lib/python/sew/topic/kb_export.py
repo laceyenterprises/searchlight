@@ -1,7 +1,7 @@
 """Export a verified topic brief as local, provenance-tagged Markdown pages."""
 
-import json
 import os
+import re
 from collections import Counter
 from contextlib import contextmanager
 from fcntl import LOCK_EX, LOCK_SH, flock
@@ -23,10 +23,6 @@ from .kb_schema import frontmatter_fields, load_kb_schema
 
 _BRIEF = Path("brief/brief.json")
 _VERSION = 1
-_QUESTION_FIELDS = set(
-    "id question cluster generated strength answer gaps for_an_expert "
-    "unanswered_reason attempts citations sources conflicts".split()
-)
 
 
 def _no_symlinks(path):
@@ -104,7 +100,8 @@ def _tags(urls, sources, template):
 
 
 def _text(value):
-    return _md(MARKER.sub("", value))
+    text = _md(MARKER.sub("", value))
+    return re.sub(r"^( {0,3})(?=~~~)", r"\1\\", text)
 
 
 def _question(question, sources, template):
@@ -134,7 +131,7 @@ def _question(question, sources, template):
             tags = _tags(
                 (url for key in ids for url in citations[key]), sources, template
             )
-            lines += ["", f"{_md(text + punctuation)} {tags}"]
+            lines += ["", f"{_text(text + punctuation)} {tags}"]
     for label, items in (
         ("Gaps", question["gaps"]),
         ("For an expert", question["for_an_expert"]),
@@ -152,12 +149,6 @@ def _question(question, sources, template):
                 _tags(citations[pair[key]], sources, template) for key in ("a", "b")
             ]
             lines.append(f"- {' ↔ '.join(sides)} · {_text(pair['reason'])}")
-    for key in sorted(question.keys() - _QUESTION_FIELDS):
-        value = question[key]
-        if not isinstance(value, str):
-            value = json.dumps(value, sort_keys=True, ensure_ascii=False)
-        label = _md(key.replace("_", " ").capitalize())
-        lines += ["", f"**{label}** {_text(value)}"]
     return "\n".join(lines)
 
 
@@ -308,6 +299,14 @@ def export_kb(run, out, *, schema=None, merge=False, state_root=None):
         run_dir = runs / run
     run_dir = run_dir.absolute()
     out = out.expanduser().absolute()
+    if run_dir.is_symlink():
+        raise TopicError(
+            f"KB export refuses a symbolic link as the run directory: {run_dir}"
+        )
+    if not run_dir.is_dir():
+        raise TopicError(
+            f"cannot read topic brief at {run_dir / _BRIEF}. Run sew topic brief"
+        )
     try:
         with _lock(run_dir, LOCK_SH):
             brief, brief_digest, arms = _read_run(run_dir)
