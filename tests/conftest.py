@@ -103,9 +103,9 @@ def require_containment(containment_capabilities):
 
 
 # Shared offline insight fixtures; independent of pytest test-module import mode.
-from sew.insight import grade as G
-from sew.insight.run import plan_run, run
-from sew.providers import CredentialResolver, HttpResponse
+from sew.insight import grade as G  # noqa: E402 - test path is configured above
+from sew.insight.run import plan_run, run  # noqa: E402
+from sew.providers import CredentialResolver, HttpResponse  # noqa: E402
 
 SET_ID = "demo-set"
 KEYS = {"SEW_EXA_API_KEY": "sk-exa-SECRET", "SEW_TAVILY_API_KEY": "tvly-SECRET",
@@ -115,6 +115,9 @@ PAGES = {
     "https://b.example/2": "Devin runs in a sandbox VM.",
     "https://c.example/3": "An unrelated page about gardening.",
     "https://d.example/4": "Kiro uses spec files.",
+}
+PAGES = {
+    url: text + "\n" + "Synthetic background. " * 25 for url, text in PAGES.items()
 }
 LONG = " Appendix: " + "lorem ipsum dolor " * 40  # page text beyond any publishable excerpt
 WRITTEN = {"objective": "Find how background agents work.", "keyword_queries": ["background agents", "agent sandbox"]}

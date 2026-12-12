@@ -1,13 +1,14 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "sew-insight-summary-v2",
- "title": "INS insight bake-off summary, schema version 2",
+ "$id": "sew-insight-summary-v3",
+ "title": "INS insight bake-off summary, schema version 3",
  "description": "Written by `sew insight report` to <run>/report/summary.json and by `sew insight publish`. Every link is relative to the file itself; a `local-only:` link names a raw file that stays on the machine that ran the study.",
  "type": "object",
  "additionalProperties": false,
  "required": [
   "schema",
   "schema_version",
+  "method_versions",
   "run",
   "set",
   "arms",
@@ -32,8 +33,19 @@
   },
   "schema_version": {
    "enum": [
-    2
+    3
    ]
+  },
+  "method_versions": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["extraction", "render", "verify", "report"],
+   "properties": {
+    "extraction": {"type": "string"},
+    "render": {"type": "string"},
+    "verify": {"type": "string"},
+    "report": {"type": "string"}
+   }
   },
   "run": {
    "type": "object",
@@ -269,7 +281,8 @@
    "required": [
     "by_arm",
     "total_usd",
-    "links"
+    "links",
+    "grading"
    ],
    "properties": {
     "by_arm": {
@@ -291,6 +304,25 @@
      "type": "array",
      "items": {
       "$ref": "#/$defs/link"
+     }
+    },
+    "grading": {
+     "type": ["object", "null"],
+     "additionalProperties": false,
+     "required": ["legacy_unmetered", "by_role", "known_usd", "total_usd"],
+     "properties": {
+      "legacy_unmetered": {"type": "boolean"},
+      "by_role": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["extractor", "judge"],
+       "properties": {
+        "extractor": {"$ref": "#/$defs/grading_meter"},
+        "judge": {"$ref": "#/$defs/grading_meter"}
+       }
+      },
+      "known_usd": {"type": "number", "minimum": 0},
+      "total_usd": {"type": ["number", "null"], "minimum": 0}
      }
     }
    }
@@ -446,7 +478,9 @@
     "cost_usd",
     "cost_per_insight",
     "cost_per_unique_insight",
-    "latency_p50_ms"
+    "latency_p50_ms",
+    "uncited_rate",
+    "unverifiable_rate"
    ],
    "properties": {
     "insights": {
@@ -481,7 +515,9 @@
     },
     "weighted_per_question": {
      "$ref": "#/$defs/metric"
-    }
+    },
+    "uncited_rate": {"$ref": "#/$defs/metric"},
+    "unverifiable_rate": {"$ref": "#/$defs/metric"}
    }
   },
   "arm": {
@@ -590,7 +626,9 @@
     "text",
     "url",
     "verdict",
-    "links"
+    "links",
+    "source_index",
+    "capture_status"
    ],
    "properties": {
     "id": {
@@ -613,7 +651,8 @@
       "supported",
       "unsupported",
       "unverifiable",
-      "uncited"
+      "uncited",
+      "unjudged"
      ]
     },
     "links": {
@@ -627,7 +666,12 @@
      "additionalProperties": {
       "$ref": "#/$defs/link"
      }
-    }
+    },
+    "source_index": {"type": ["integer", "null"], "minimum": 1},
+    "capture_status": {"type": ["string", "null"]},
+    "resolved_url": {"type": "string"},
+    "quote": {"type": ["string", "null"]},
+    "quote_found": {"type": ["boolean", "null"]}
    }
   },
   "cluster": {
@@ -692,7 +736,9 @@
     "links",
     "weighted",
     "top_weighted",
-    "winners"
+    "winners",
+    "pooled_headroom",
+    "dedup"
    ],
    "properties": {
     "id": {
@@ -733,6 +779,54 @@
      "items": {
       "type": "string"
      }
+    },
+    "pooled_headroom": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["union_insights", "share_by_arm"],
+     "properties": {
+      "union_insights": {"type": "integer", "minimum": 0},
+      "share_by_arm": {
+       "type": "object",
+       "additionalProperties": {"type": ["number", "null"], "minimum": 0}
+      }
+     }
+    },
+    "dedup": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [],
+     "properties": {
+      "pairs_considered": {"type": "integer", "minimum": 0},
+      "pairs_judged": {"type": "integer", "minimum": 0},
+      "truncated": {"type": "boolean"}
+     }
+    }
+   }
+  },
+  "grading_meter": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["calls", "usage_records", "unpriced_calls", "known_usd", "tokens", "pricing"],
+   "properties": {
+    "calls": {"type": "integer", "minimum": 0},
+    "usage_records": {"type": "integer", "minimum": 0},
+    "unpriced_calls": {"type": "integer", "minimum": 0},
+    "known_usd": {"type": "number", "minimum": 0},
+    "tokens": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["input", "cached_input", "output", "reasoning"],
+     "properties": {
+      "input": {"type": "integer", "minimum": 0},
+      "cached_input": {"type": "integer", "minimum": 0},
+      "output": {"type": "integer", "minimum": 0},
+      "reasoning": {"type": "integer", "minimum": 0}
+     }
+    },
+    "pricing": {
+     "type": "array",
+     "items": {"type": "object", "required": ["basis", "subject", "assumed_rate"]}
     }
    }
   }

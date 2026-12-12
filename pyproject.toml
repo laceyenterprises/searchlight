@@ -21,6 +21,7 @@ sew = "sew.cli:main"
 
 [project.optional-dependencies]
 agent-os = ["agent-os-app-sdk"]
+pdf = ["pypdf>=4,<6"]
 test = [
   "pytest>=8,<10",
   "pytest-xdist>=3.6,<4",

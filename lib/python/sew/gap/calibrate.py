@@ -96,16 +96,24 @@ def load_calibration(state_root, harness, model):
     return load_document(calibration_path(state_root, harness, model))
 
 
-def _capture_source(url):
+def _capture_source(url, *, insight=False):
     # A socket timeout only limits idle time. Isolate the entire fetch so DNS,
     # headers and body reads cannot keep grading alive by trickling bytes.
+    script = (
+        "from sew.insight.capture import capture_direct; "
+        "import json; sys.stdout.buffer.write("
+        "json.dumps(capture_direct(sys.stdin.buffer.read().decode('utf-8'))).encode('utf-8'))"
+        if insight
+        else (
+            "from sew.gap.calibrate import _capture_source_direct; "
+            "sys.stdout.buffer.write("
+            "_capture_source_direct(sys.stdin.buffer.read().decode('utf-8')).encode('utf-8'))"
+        )
+    )
     command = [
         sys.executable,
         "-c",
-        "import sys; sys.path.insert(0, sys.argv[1]); "
-        "from sew.gap.calibrate import _capture_source_direct; "
-        "sys.stdout.buffer.write("
-        "_capture_source_direct(sys.stdin.buffer.read().decode('utf-8')).encode('utf-8'))",
+        "import sys; sys.path.insert(0, sys.argv[1]); " + script,
         str(Path(__file__).resolve().parents[2]),
     ]
     try:
@@ -132,8 +140,10 @@ MAX_SOURCE_REDIRECTS = 5
 
 def _capture_source_direct(url):
     """Fetch only inside the disposable capture worker."""
-    # Tool-side source capture, never available to the arm. Failures are graded
-    # as unsupported by brief_grade; bound each response and request duration.
+    return _with_source_response(url, lambda response, _: _source_text(response))
+
+
+def _with_source_response(url, read_response):
     # Redirects are followed by hand so every hop passes the same HTTPS and
     # public-address checks: a correct citation of a moved or versioned page
     # (docs ".../enterprise-server@latest/..." answers 302) is not unsupported.
@@ -148,7 +158,7 @@ def _capture_source_direct(url):
             raise ValueError("source must be an HTTPS URL without credentials")
         try:
             with _open_source(url, user_agent="Agent-OS-SEW-GAP/0.1") as response:
-                return _source_text(response)
+                return read_response(response, url)
         except HTTPError as exc:
             location = (
                 exc.headers.get("Location") if exc.code in REDIRECT_CODES else None
@@ -180,8 +190,12 @@ def _source_bytes(response):
 
 
 def _source_text(response):
-    data = _source_bytes(response)
-    charset = response.headers.get_content_charset() or "utf-8"
+    text, declared = _decode_source_text(_source_bytes(response), response.headers)
+    return readable_text(text) if looks_like_html(text, declared) else text
+
+
+def _decode_source_text(data, headers):
+    charset = headers.get_content_charset() or "utf-8"
     try:
         text = data.decode(charset, errors="replace")
     except LookupError:
@@ -189,14 +203,8 @@ def _source_text(response):
     # Judges read prose; markup alone made one docs page 250,000 characters.
     # get_content_type() reports text/plain when the header is absent; only a
     # declared type is authoritative, otherwise the body is sniffed.
-    declared = (
-        response.headers.get_content_type()
-        if response.headers.get("Content-Type")
-        else None
-    )
-    if looks_like_html(text, declared):
-        return readable_text(text)
-    return text
+    declared = headers.get_content_type() if headers.get("Content-Type") else None
+    return text, declared
 
 
 def _decode_content(data, encoding):
