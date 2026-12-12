@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 
 from ..arms import audit_transcript, prepare_arm_spawn, provider_tool_calls
 from ..cost_model import load_price_table, model_cost
+from ..harnesses import codex as codex_harness
 from ..providers import classify_http_status
 from .catalog import InsightError
 
@@ -278,7 +279,7 @@ def harness_cell(profile, record, *, secret, clock):
             "error_class": "live_harness_disabled",
         }
     params = record["request"]["body"]
-    codex = profile.harness == "codex"
+    codex = profile.harness == codex_harness.SPEC.id
     config = HarnessRunConfig(
         harness_id=profile.harness,
         provider_id="native",

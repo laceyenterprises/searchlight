@@ -334,7 +334,7 @@ a different set through the `profile_dir` argument of `sew.insight.run.plan_run`
 | `freshness_overlay` | applied when a question has `freshness_days`. A dotted key (`advanced_settings.source_policy`) sets or merges; `<path>_suffix` (`query_suffix`, `messages[0].content_suffix`) appends text |
 | `post_steps` | `[{op: fetch, endpoint, params with {{TOP_K_URLS}} (one batch call) or {{URL}} (one call per page), top_k}]` |
 | `async` | `timeout_s` sets the request timeout for synchronous profiles. Polled profiles also use `poll_endpoint` with an `{id}`-style slot and may set `result_endpoint`, `interval_s`, `terminal_states`, and `on_timeout` (a stop endpoint) |
-| `terms_gate` | Pending terms appear as `not run: vendor terms` in the plan, dry run, manifest and report. Record the requirements, source URL and any permission in the profile |
+| `terms_gate` | Pending terms appear as `not run: vendor terms` in the plan, dry run, manifest and report. The dry run emits `not_run` only when it contains pending arms. Record the requirements, source URL and any permission in the profile |
 | `platform` | Gemini uses the Developer API by default. After permission, `gemini-platform` selects the Cloud endpoint in `gemini_platform` |
 | `top_k`, `pace_seconds`, `concurrency` | results kept, the courtesy gap after each call, and parallel runs per arm (default 4 for async arms, otherwise 1) |
 | `est_cost_usd_per_question`, `cost_model` | the reservation and dry-run estimate. Measured spend always wins; reported credits are priced at `cost_model.usd_per_credit`, or at the bench's upper-bound rate |

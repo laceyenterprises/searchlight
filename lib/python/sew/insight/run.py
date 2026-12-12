@@ -728,7 +728,8 @@ def dry_run_view(plan: Mapping[str, Any]) -> dict[str, Any]:
     keys = ("run_id", "run_dir", "set_id", "questions", "est_usd_by_arm", "est_usd_total", "max_usd",
             "arm_caps_usd", "not_runnable", "unverified_fields", "query_writer_questions")
     todo = [c for c in plan["cells"] if not c["done"]]
-    return {**{k: plan[k] for k in keys}, "not_run": plan.get("not_run", {}),
+    return {**{k: plan[k] for k in keys},
+            **({"not_run": plan["not_run"]} if plan.get("not_run") else {}),
             "fits_cap": plan["est_usd_total"] <= plan["max_usd"],
             "cells_planned": len(todo), "cells_done": len(plan["cells"]) - len(todo), "cells": todo}
 
