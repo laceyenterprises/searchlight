@@ -61,9 +61,9 @@ separate drift comparison.
 ## Grading and budgets
 
 Pin Claude Code with `claude-sonnet-5-5` for the writer and extractor and `claude-opus-5-5` for the
-judge. Set the blind seed to **20261212**. Use `writer-v2`, `insight-run-v5`, `insight-native-v2`,
-`extract-v2` in per-result mode, `render-v3`, `insight-grade-v1`, `insight-cluster-v3`,
-`insight-verify-v2` and `insight-report-v3`. Save the exact supplied and reported model identities and
+judge. Set the blind seed to **20261212**. Use `writer-v2`, `insight-run-v6`, `insight-native-v2`,
+`extract-v2` in per-result mode, `render-v4`, `insight-grade-v1`, `insight-cluster-v3`,
+`insight-verify-v2` and `insight-report-v4`. Save the exact supplied and reported model identities and
 all method versions. Search uses at most eight claims per result and 60 per cell. Answers use 60.
 
 Cap provider spend at **$185** across the two sets, including smoke. Allocate at most $20 to
@@ -100,3 +100,9 @@ separately under the pinned subscription and record held, estimated, and measure
   Publish sanitized request and method metadata. Keep strict cited-page credit as the headline.
 
 See the [run guide](README.md#run-it) and [fairness rules](provider-best-practices.md#9-fairness-rules).
+
+## Amendments before data collection
+
+- **2026-12-12.** Updated `insight-run-v5` to `insight-run-v6`, `render-v3` to `render-v4`,
+  and `insight-report-v3` to `insight-report-v4` to record the pre-spend audit fixes in PR #152.
+  The comparisons, grader model pins, seed, budget and stopping rules are unchanged.
