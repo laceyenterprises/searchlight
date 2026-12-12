@@ -933,7 +933,15 @@ def _profile_price_needs(directory):
             if not isinstance(model, str):
                 raise InsightError(f"{path}: params.model must be a string")
             parallel_responses = (arm, operation, model) == ("parallel", "research", "parallel")
-            if (arm, operation) not in VENDOR_MODEL_SELECTORS and not parallel_responses:
+            # The Grok CLI selector is billed through the subscription. Its
+            # receipt reports the underlying model separately.
+            grok_subscription = (
+                arm == "grok-native" and operation in {"search", "research"}
+                and profile.get("harness") == "grok" and model == "grok-build"
+            )
+            if (arm, operation) not in VENDOR_MODEL_SELECTORS and not (
+                parallel_responses or grok_subscription
+            ):
                 models.append(model)
         models.extend(_cli_models(params.get("cli", []), path))
         # Placeholder values resolve from the run configuration.
@@ -1020,6 +1028,7 @@ def test_profile_price_needs_includes_models_with_unfamiliar_ids(tmp_path, arm, 
         ("firecrawl", "research", {"model": "spark-2"}, set()),
         ("brave", "research", {"model": "brave"}, {("brave-answers", "answers:request")}),
         ("parallel", "research", {"model": "parallel"}, set()),
+        ("xai-grok", "research", {"model": "grok-build"}, {("model", "grok-build")}),
         ("brave", "answers", {"model": "brave"}, {("brave-answers", "answers:request")}),
         ("claude-native", "research", {"model": "{{EXTRACTOR_MODEL}}"}, set()),
         ("codex-native", "search", {"cli": ["codex", "exec", "--model", "{{CODEX_MODEL}}"]}, set()),

@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from ..catalog import module_root
+from ..harnesses import claude_code, codex
 from .catalog import SET_DIR, InsightError, Profile, load_set, parse_profile
 from .grade import EXTRACT_V1, RAW_REPLIES
 from .report import LOCAL_ONLY, _method_versions_line, score, write_bundle
@@ -201,7 +202,7 @@ def _reproduce(
     native_auth = {
         entry.get("harness_auth")
         for entry in manifest["profiles"].values()
-        if entry.get("profile", {}).get("harness") in ("claude-code", "codex")
+        if entry.get("profile", {}).get("harness") in (claude_code.SPEC.id, codex.SPEC.id)
     }
     if len(native_auth) == 1 and (mode := next(iter(native_auth))):
         run_flags += f" --harness-auth {mode}"
