@@ -1,0 +1,429 @@
+"""Price vendor receipts and observed usage from live or stored insight cells."""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+from collections.abc import Mapping
+from typing import Any
+from urllib.parse import urlsplit
+
+from ..cost_model import PriceTable, model_cost
+from ..meter_pricing import measured_spend
+from .catalog import SUCCESS_STATES, Profile
+
+FREE_ALLOWANCE = "list (free allowance used)"
+COUNTED_QUERIES = "list (queries counted)"
+_RECEIPT_FIELDS = (
+    "costDollars",
+    "creditsUsed",
+    "usage",
+    "total_cost_usd",
+    "model",
+    "modelVersion",
+    "usageMetadata",
+    "server_side_tool_usage",
+    "status",
+    "effort_used",
+    "processor",
+)
+
+
+def number(value: Any) -> float | int | None:
+    if type(value) in (float, int) and value >= 0 and math.isfinite(value):
+        return value
+    return None
+
+
+def _mapping(value: Any) -> Mapping:
+    return value if isinstance(value, Mapping) else {}
+
+
+def _objects(value: Any) -> list[Mapping]:
+    return (
+        [item for item in value if isinstance(item, Mapping)]
+        if isinstance(value, list)
+        else []
+    )
+
+
+def brave_event(body: str, tag: str) -> dict[str, Any]:
+    """Read the last complete usage or progress block from Brave's SSE stream."""
+    blocks = re.findall(rf"<{tag}>(.*?)</{tag}>", body, re.DOTALL)
+    for block in reversed(blocks):
+        # The observed SSE wraps the tags in a JSON string.
+        for candidate in (block, block.replace(r"\"", '"')):
+            try:
+                value = json.loads(candidate)
+            except ValueError:
+                continue
+            if isinstance(value, dict):
+                return value
+    return {}
+
+
+def usage_evidence(body: Any) -> dict[str, Any]:
+    """Retain billing fields even when the full response is truncated or omitted."""
+    if isinstance(body, str):
+        usage = brave_event(body, "usage")
+        return {"usage": usage} if usage else {}
+    body = _mapping(body)
+    evidence = {key: body[key] for key in _RECEIPT_FIELDS if body.get(key) is not None}
+    run = _mapping(body.get("run"))
+    if run:
+        evidence["run"] = {
+            k: run[k] for k in ("status", "processor", "usage") if k in run
+        }
+    effort = _mapping(body.get("metadata")).get("effort_used")
+    if effort is not None:
+        evidence.setdefault("effort_used", effort)
+    if isinstance(body.get("results"), list):
+        evidence["result_count"] = len(body["results"])
+    output = (
+        _objects(body.get("output"))
+        + _objects(body.get("outputs"))
+        + _objects(body.get("steps"))
+    )
+    if isinstance(body.get("output"), list):
+        evidence["web_search_calls"] = [
+            {
+                "action": _mapping(item.get("action")).get("type"),
+                "status": item.get("status"),
+            }
+            for item in output
+            if item.get("type") == "web_search_call"
+        ]
+    query_lists = [
+        metadata["webSearchQueries"]
+        for candidate in _objects(body.get("candidates"))
+        if isinstance(
+            (metadata := _mapping(candidate.get("groundingMetadata"))).get(
+                "webSearchQueries"
+            ),
+            list,
+        )
+    ]
+    query_lists.extend(
+        args["queries"]
+        for item in output
+        if item.get("type") == "google_search_call"
+        if isinstance((args := _mapping(item.get("arguments"))).get("queries"), list)
+    )
+    if (
+        query_lists
+        or "usageMetadata" in evidence
+        or (
+            isinstance(body.get("steps"), list) or isinstance(body.get("outputs"), list)
+        )
+    ):
+        evidence["grounding_query_count"] = len(
+            {
+                query.strip()
+                for group in query_lists
+                for query in group
+                if isinstance(query, str) and query.strip()
+            }
+        )
+    return evidence
+
+
+def billing_request(url: str, body: Mapping) -> dict[str, Any]:
+    # Keep billing selectors without request text, URLs to fetch, or headers.
+    path = urlsplit(url).path
+    options = {k: body[k] for k in ("model", "mode", "maxCredits") if k in body}
+    if path.endswith(":generateContent"):
+        options.setdefault(
+            "model", path.rsplit("/", 1)[-1].removesuffix(":generateContent")
+        )
+    return {"path": path, **options}
+
+
+def _parallel_cost(
+    evidence: Mapping, request: Mapping, table: PriceTable
+) -> float | None:
+    entry = table.vendors.get("parallel-web", {})
+    rates = entry.get("usd_per_request", {})
+    run = _mapping(evidence.get("run"))
+    processor = run.get("processor", evidence.get("processor"))
+    status = run.get("status", evidence.get("status"))
+    effort = evidence.get("effort_used")
+    usage = evidence.get("usage", run.get("usage"))
+    if not isinstance(usage, list) or not usage:
+        # For Tasks and Responses, successful completion itself is the unit.
+        if request.get("path", "").endswith("/tasks/runs"):
+            if status in ("failed", "cancelled", "canceled"):
+                return 0.0
+            return rates.get(f"task:{processor}") if status in SUCCESS_STATES else None
+        if status in SUCCESS_STATES and effort:
+            return rates.get(f"responses:{effort}")
+        return None
+
+    total = 0.0
+    search_count = 0
+    explicit_extra = False
+    for sku in usage:
+        sku = _mapping(sku)
+        count = number(sku.get("count"))
+        if count is None:
+            return None
+        amount = number(sku.get("cost_usd"))
+        name = sku.get("name")
+        if name == "sku_search":
+            if amount is None:
+                search_count += count
+            rate = rates.get(f"search:{request.get('mode', 'advanced')}")
+        elif name in ("sku_extract", "sku_extract_url"):
+            rate = rates.get("extract:page")
+        elif name == "sku_search_additional_result":
+            explicit_extra = True
+            rate = entry.get("usd_per_additional_result")
+        elif name == "sku_task_run":
+            rate = rates.get(f"task:{processor}")
+        elif name == "sku_responses":
+            rate = rates.get(f"responses:{effort}")
+        else:
+            rate = None
+        if amount is None and rate is None:
+            return None
+        total += amount if amount is not None else count * rate
+    if (
+        not explicit_extra
+        and search_count
+        and isinstance(result_count := evidence.get("result_count"), int)
+    ):
+        extra_count = max(0, result_count - 10 * search_count)
+        extra_rate = entry.get("usd_per_additional_result")
+        if extra_count and extra_rate is None:
+            return None
+        total += extra_count * (extra_rate or 0)
+    return total
+
+
+def _native_tokens(vendor: str, evidence: Mapping) -> tuple[dict, dict]:
+    usage = _mapping(evidence.get("usage"))
+    input_tokens, output = usage.get("input_tokens"), usage.get("output_tokens")
+    cached = _mapping(usage.get("input_tokens_details")).get("cached_tokens", 0)
+    cache_write = 0
+    thinking = 0
+    tool_counts = {}
+    if vendor == "anthropic":
+        cached = usage.get("cache_read_input_tokens", 0)
+        cache_write = usage.get("cache_creation_input_tokens", 0)
+        tool = _mapping(usage.get("server_tool_use"))
+        tool_counts = {
+            "searches": tool.get("web_search_requests", 0),
+            "fetches": tool.get("web_fetch_requests", 0),
+        }
+    elif vendor == "openai":
+        actions = [
+            call.get("action")
+            for call in _objects(evidence.get("web_search_calls"))
+            if call.get("status") not in ("failed", "cancelled", "canceled")
+        ]
+        tool_counts = {
+            "searches": actions.count("search"),
+            "pages_opened": actions.count("open_page"),
+            "find_in_page": actions.count("find_in_page"),
+        }
+    elif vendor == "xai":
+        details = _mapping(
+            evidence.get("server_side_tool_usage", usage.get("server_side_tool_usage"))
+        )
+        searches = next(
+            (
+                details[key]
+                for key in (
+                    "web_search",
+                    "web_search_calls",
+                    "SERVER_SIDE_TOOL_WEB_SEARCH",
+                )
+                if key in details
+            ),
+            None,
+        )
+        if searches is None:
+            # The Insight xAI profile enables web_search as its only tool.
+            searches = usage.get("num_server_side_tools_used", None if details else 0)
+        tool_counts = {"searches": searches}
+    else:
+        if "grounding_query_count" not in evidence:
+            return {}, {}
+        if "usageMetadata" in evidence:
+            usage = _mapping(evidence["usageMetadata"])
+            input_tokens, output = (
+                usage.get("promptTokenCount"),
+                usage.get("candidatesTokenCount"),
+            )
+            cached, thinking = (
+                usage.get("cachedContentTokenCount", 0),
+                usage.get("thoughtsTokenCount", 0),
+            )
+        else:
+            input_tokens, output = (
+                usage.get("total_input_tokens"),
+                usage.get("total_output_tokens"),
+            )
+            cached, thinking = (
+                usage.get("total_cached_tokens", 0),
+                usage.get("total_thought_tokens", 0),
+            )
+        tool_counts = {"searches": evidence["grounding_query_count"]}
+    if any(
+        type(n) is not int or n < 0
+        for n in (input_tokens, output, cached, cache_write, thinking)
+    ):
+        return {}, tool_counts
+    uncached = (
+        input_tokens + cache_write if vendor == "anthropic" else input_tokens - cached
+    )
+    if uncached < 0:
+        return {}, tool_counts
+    tokens = {
+        "input": uncached,
+        "output": output + thinking,
+        "cached_input": cached,
+        "cache_write": cache_write,
+        "accounting_source": "response",
+    }
+    if vendor == "anthropic":
+        creation = _mapping(usage.get("cache_creation"))
+        tokens.update(
+            cache_write_5m=creation.get("ephemeral_5m_input_tokens", 0),
+            cache_write_1h=creation.get("ephemeral_1h_input_tokens", 0),
+        )
+    return tokens, tool_counts
+
+
+def _native_cost(
+    vendor: str,
+    evidence: Mapping,
+    request: Mapping,
+    table: PriceTable,
+) -> tuple[float | None, dict]:
+    tokens, counts = _native_tokens(vendor, evidence)
+    model = (
+        evidence.get("modelVersion") or evidence.get("model") or request.get("model")
+    )
+    component = model_cost(model if isinstance(model, str) else None, tokens, table)
+    amount = component["amount_usd"] if component["basis"] == "inferred" else None
+    if vendor == "anthropic":
+        rates = table.vendors.get("claude-code-native", {}).get("usd_per_request", {})
+        fees = {
+            "searches": rates.get("search:request"),
+            "fetches": rates.get("fetch:request"),
+        }
+    else:
+        rates = table.vendors.get(vendor, {}).get("usd_per_request", {})
+        fees = {
+            "searches": rates.get(
+                "google_search" if vendor == "gemini" else "web_search"
+            )
+        }
+    if amount is None or any(number(n) is None for n in counts.values()):
+        return None, counts
+    for kind, rate in fees.items():
+        count = counts[kind]
+        if count and rate is None:
+            return None, counts
+        amount += count * (rate or 0)
+    return amount, counts
+
+
+def _native_vendor(profile: Profile) -> str | None:
+    for prefix, vendor in (
+        ("claude", "anthropic"),
+        ("anthropic", "anthropic"),
+        ("openai", "openai"),
+        ("xai", "xai"),
+        ("gemini", "gemini"),
+        ("google", "gemini"),
+    ):
+        if profile.arm.startswith(prefix):
+            return vendor
+    return None
+
+
+def price_usage(
+    profile: Profile,
+    calls: list[dict],
+    billed_calls: int,
+    table: PriceTable,
+) -> dict[str, Any]:
+    """Total one receipt per billed call, estimating any cell with incomplete usage."""
+    credit_price = profile.credit_price(table)
+    usd, credits, priced = 0.0, 0.0, 0
+    basis = "measured"
+    extra: dict[str, Any] = {}
+    for call in calls:
+        evidence, request = call["response"], call["request"]
+        usage = _mapping(evidence.get("usage"))
+        direct = next(
+            (
+                n
+                for key in ("total_cost_usd", "X-Request-Total-Cost")
+                if (n := number(evidence.get(key, usage.get(key)))) is not None
+            ),
+            None,
+        )
+        spend = measured_spend([evidence])
+        vendor = _native_vendor(profile)
+        if (
+            vendor == "xai"
+            and (ticks := number(usage.get("cost_in_usd_ticks"))) is not None
+        ):
+            direct = ticks / 10_000_000_000
+        if vendor:
+            token_amount, counts = _native_cost(vendor, evidence, request, table)
+            if counts:
+                extra["tool_counts"] = {
+                    key: extra.get("tool_counts", {}).get(key, 0) + n
+                    for key, value in counts.items()
+                    if (n := number(value)) is not None
+                }
+        units = number(spend.get("provider_units", {}).get("credits_used"))
+        if direct is not None:
+            amount = direct
+        elif (
+            amount := number(spend.get("provider_cost", {}).get("total"))
+        ) is not None:
+            pass
+        elif units is not None and "credit_usd" in credit_price:
+            credits += units
+            amount = units * credit_price["credit_usd"]
+            if (
+                units == 0
+                and profile.arm == "firecrawl"
+                and profile.operation == "research"
+                and evidence.get("status") in SUCCESS_STATES
+                and profile.est_cost_usd > 0
+            ):
+                basis = FREE_ALLOWANCE
+                limit = number(request.get("maxCredits"))
+                extra["list_price_source"] = "profile estimate"
+                amount = profile.est_cost_usd
+                if limit:
+                    amount = limit * credit_price["credit_usd"]
+                    extra.update(
+                        list_credits=limit, list_price_source="request.maxCredits"
+                    )
+        elif profile.arm == "parallel":
+            amount = _parallel_cost(evidence, request, table)
+        elif vendor:
+            amount = token_amount
+            if vendor == "gemini":
+                basis = COUNTED_QUERIES
+        if amount is not None:
+            usd += amount
+            priced += 1
+    if priced < billed_calls:
+        usd, basis = max(usd, profile.est_cost_usd), "estimate"
+    return {
+        "usd": usd,
+        "basis": basis,
+        "credits": credits,
+        "usage": calls,
+        "billed_calls": billed_calls,
+        **credit_price,
+        **extra,
+    }
