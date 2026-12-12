@@ -1,0 +1,14 @@
+{
+  "frontmatter": {
+    "title": {"source": "title"},
+    "topic_id": {"source": "topic_id"},
+    "cluster_id": {"source": "cluster_id"},
+    "last_updated": {"source": "run_date"},
+    "provenance": {"source": "provenance_summary"},
+    "stale_after": {"source": "freshness_days"},
+    "visibility": {"source": "visibility", "map": {"private": "private", "public": "public"}}
+  },
+  "provenance_template": "[extracted — {domain}, {captured_on}]",
+  "hand_added_marker": "hand-added",
+  "tags": ["research"]
+}

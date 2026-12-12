@@ -6,6 +6,7 @@ import os
 import re
 from fcntl import LOCK_EX, flock
 from html.parser import HTMLParser
+from pathlib import Path
 from stat import S_IMODE
 
 import pytest
@@ -336,7 +337,7 @@ def test_reference_brief_bytes(graded_run, stub_models):
     _brief(graded_run, *stub_models())
     outputs = ("brief.json", "BRIEF.md", "brief.html")
     assert [sha256((graded_run / "brief" / name).read_bytes()) for name in outputs] == [
-        "sha256:1dd350825d851f7d879f58fc616564f75389ed650b5dd2ee5d944a9d6a4be51a",
+        "sha256:55e2f30e490f90cae1f71a7d89cea9635f7fa5c109ad986ff426e462662e3d24",
         "sha256:1f6f41ef53a3f5696c43ece68cb116aaa309eb9514502c3c5a2dae11af2351fe",
         "sha256:d6acc562b2ea9dc99599aea5fed77cd50346774e3a310e93e447355e708b31b7",
     ]
@@ -602,6 +603,25 @@ def test_bare_dotted_citation_terms_match_case_insensitively():
         _sentence("See https://docs.example/guide [c:c1].", clusters)
 
 
+@pytest.mark.parametrize("first_days", [365, None])
+def test_brief_uses_shortest_defined_freshness(graded_run, stub_models, first_days):
+    manifest_path = graded_run / "manifest.json"
+    manifest = read_json(manifest_path)
+    set_path = Path(manifest["set_path"])
+    frozen = read_json(set_path)
+    first, second = frozen["questions"]
+    if first_days is None:
+        first.pop("freshness_days")
+    else:
+        first["freshness_days"] = first_days
+    second["freshness_days"] = 30
+    write_json(set_path, frozen)
+    manifest["set_digest"] = sha256(set_path.read_bytes())
+    write_json(manifest_path, manifest)
+
+    assert _brief(graded_run, *stub_models())["freshness_days"] == 30
+
+
 def test_retry_uses_checker_reason_and_writes_validated_brief(
     graded_run, stub_models, tmp_path
 ):
@@ -628,6 +648,8 @@ def test_retry_uses_checker_reason_and_writes_validated_brief(
     ]
     assert empty["strength"] == "unanswered" and empty["attempts"] == []
     assert empty["unanswered_reason"] == "No verified claims."
+    assert result["arms_count"] == 1
+    assert result["freshness_days"] == 365
     assert result["clusters"][0]["answer"] == ANSWER
     assert len(judge.seen) == 4  # Two answer and two summary judgments.
     assert (

@@ -517,8 +517,17 @@ def _playbook(brief, evidence, claim_kinds, *, writer, checker, arms):
         for url in links
     }
     return {
-        **{key: value for key, value in brief.items() if key != "questions"},
         "schema": "sew-topic-playbook",
+        "version": brief["version"],
+        "topic_id": brief["topic_id"],
+        "title": brief["title"],
+        "run_id": brief["run_id"],
+        "run_date": brief["run_date"],
+        "visibility": brief["visibility"],
+        "extractor_model": brief["extractor_model"],
+        "judge_model": brief["judge_model"],
+        "model_calls": brief["model_calls"],
+        "limits": brief["limits"],
         "clusters": clusters,
         "sources": {url: source for url, source in sources.items() if url in used},
     }
@@ -655,6 +664,7 @@ def brief_topic_run(
             "visibility": "private" if private else "public",
             "extractor_model": extractor_model,
             "judge_model": judge_model,
+            "arms_count": len(manifest["profiles"]),
             "model_calls": count - started,
             "limits": PRACTICE_LIMITS if practice else LIMITS,
             "questions": questions,
@@ -672,6 +682,16 @@ def brief_topic_run(
                 for url in urls
             },
         }
+        freshness_days = min(
+            (
+                days
+                for qid in manifest["questions"]
+                if (days := frozen.question(qid).get("freshness_days")) is not None
+            ),
+            default=None,
+        )
+        if freshness_days is not None:
+            brief["freshness_days"] = freshness_days
         schema = read_json(module_root() / "config/topic/brief.schema.json")
         if errors := validate(brief, schema):
             raise TopicError(f"brief schema validation failed ({len(errors)} errors)")

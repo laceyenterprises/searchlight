@@ -27,7 +27,7 @@ def _conflicts(question, *, fingerprints):
         yield key, {**pair, "sources": sides}
 
 
-def _compare(older, newer):
+def compare_briefs(older, newer):
     before = {q["id"]: q for q in older["questions"]}
     after = {q["id"]: q for q in newer["questions"]}
     changes = []
@@ -189,7 +189,7 @@ def diff_topic_runs(first, second):
         "older_run": older["run_id"],
         "newer_run": newer["run_id"],
         "visibility": "private" if private else "public",
-        "questions": _compare(older, newer),
+        "questions": compare_briefs(older, newer),
     }
     try:
         write_artifacts(

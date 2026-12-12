@@ -25,6 +25,7 @@ EXAMPLE = ROOT / "examples" / "topic" / "gpai-obligations.yaml"
 PRACTICE_EXAMPLE = EXAMPLE.with_name("developer-blog-practices.yaml")
 DOC = "docs/topic-research/README.md"
 PRACTICE_DOC = "docs/topic-research/practice-topics.md"
+KB_DOC = "docs/topic-research/kb-export.md"
 
 
 def _text(rel):
@@ -40,6 +41,7 @@ def _sources():
     return {
         DOC: _text(DOC),
         PRACTICE_DOC: _text(PRACTICE_DOC),
+        KB_DOC: _text(KB_DOC),
         "README.md#topic-research": _readme_section(),
     }
 
@@ -169,8 +171,9 @@ def test_docs_cover_every_subcommand_in_the_help(capsys):
         "brief",
         "refresh",
         "diff",
+        "export",
     } <= set(subcommands)
-    doc = _text(DOC)
+    doc = _text(DOC) + _text(KB_DOC)
     for sub in subcommands:
         assert f"sew topic {sub} " in doc, sub
     # Each step's flags appear in the docs under the names the help gives them.
@@ -190,6 +193,7 @@ def test_docs_cover_every_subcommand_in_the_help(capsys):
         "expand": ("--out",),
         "refresh": ("--all", "--dry-run"),
         "brief": ("--out", "--style"),
+        "export": ("--format", "--out", "--schema", "--merge", "--state-root"),
     }.items():
         options = _help(capsys, "topic", sub)
         for flag in flags:
@@ -320,7 +324,7 @@ def _anchors(markdown):
 
 
 @pytest.mark.parametrize(
-    "rel", [DOC, PRACTICE_DOC, "README.md", "docs/insight-bench/README.md"]
+    "rel", [DOC, PRACTICE_DOC, KB_DOC, "README.md", "docs/insight-bench/README.md"]
 )
 def test_topic_links_resolve(rel):
     base = (ROOT / rel).parent

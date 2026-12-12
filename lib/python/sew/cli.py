@@ -952,6 +952,20 @@ def _topic_diff(args):
     return 0
 
 
+def _topic_export(args):
+    from .topic.kb_export import export_kb
+
+    paths = export_kb(
+        args.run,
+        args.out,
+        schema=args.schema,
+        merge=args.merge,
+        state_root=args.state_root,
+    )
+    print(f"Exported {len(paths)} knowledge-base pages")
+    return 0
+
+
 def _topic_model_factories(args, extractor_model, judge_model):
     auth = _claude_provider_auth(args, [args.extractor_harness, args.judge_harness])
 
@@ -1940,6 +1954,22 @@ def build_parser() -> argparse.ArgumentParser:
     )
     topic_diff.add_argument("--state-root", help="state root (default: the host's)")
     topic_diff.set_defaults(func=_topic_diff)
+    topic_export = topic_sub.add_parser(
+        "export", help="export a verified brief offline"
+    )
+    topic_export.add_argument("--run", required=True, help="topic run id or directory")
+    topic_export.add_argument("--format", required=True, choices=("kb",))
+    topic_export.add_argument(
+        "--out", required=True, type=Path, help="output directory"
+    )
+    topic_export.add_argument(
+        "--schema", type=Path, help="override the KB export schema"
+    )
+    topic_export.add_argument(
+        "--merge", action="store_true", help="preserve manual page content"
+    )
+    topic_export.add_argument("--state-root", help="state root (default: the host's)")
+    topic_export.set_defaults(func=_topic_export)
     topic_grade = topic_sub.add_parser(
         "grade", help="verify claims and grade sources and agreement"
     )

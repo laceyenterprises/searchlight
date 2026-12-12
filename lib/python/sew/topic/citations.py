@@ -92,7 +92,8 @@ def _without_links(text):
     ).strip()
 
 
-def _sentence(text, clusters):
+def split_cited_sentence(text):
+    """Return the sentence body, its citation IDs and punctuation after the markers."""
     match = _TRAILING.search(text)
     if not match or not (body := text[: match.start()].strip()):
         raise CitationError("end every sentence with a citation marker")
@@ -104,7 +105,12 @@ def _sentence(text, clusters):
         raise CitationError("supply one cited sentence per answer item")
     if not any(char.isalnum() for char in prose):
         raise CitationError("a citation must follow sentence text")
-    ids = MARKER.findall(match.group())
+    tail = match.group()
+    return body, MARKER.findall(tail), MARKER.sub("", tail).strip()
+
+
+def _sentence(text, clusters):
+    body, ids, _ = split_cited_sentence(text)
     if any(not clusters.get(cluster_id) for cluster_id in ids):
         raise CitationError("a citation names a cluster without a verified claim")
     evidence = [claim for cluster_id in ids for claim in clusters[cluster_id]]
@@ -123,6 +129,7 @@ def _sentence(text, clusters):
         for token in _link_tokens(claim)
     )
     check_urls(body, allowed)
+    prose = _without_links(body)
     claim_prose = [_without_links(claim) for claim in claims]
     if set(_NUMBER.findall(_fold(prose))) - {
         number for claim in claim_prose for number in _NUMBER.findall(_fold(claim))

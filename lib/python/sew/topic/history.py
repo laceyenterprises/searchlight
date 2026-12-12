@@ -1,10 +1,12 @@
 """Read the local manifests and briefs used by refresh and diff."""
 
+import json
 from pathlib import Path
 
 from ..catalog import module_root
 from ..insight.report import validate
 from ..insight.run import read_json
+from .artifacts import sha256
 from .catalog import TopicError
 
 
@@ -48,12 +50,13 @@ def brief_path(run_dir, manifest):
     return (Path(directory) if directory else run_dir / "brief") / "brief.json"
 
 
-def read_brief(path, manifest):
+def load_brief(path):
     try:
-        brief = read_json(path)
+        data = path.read_bytes()
+        brief = json.loads(data)
     except (OSError, ValueError):
         raise TopicError(
-            f"cannot read topic brief at {path}; run sew topic brief"
+            f"cannot read topic brief at {path}. Run sew topic brief"
         ) from None
     schema = read_json(module_root() / "config/topic/brief.schema.json")
     if validate(brief, schema):
@@ -70,6 +73,11 @@ def read_brief(path, manifest):
         raise TopicError(
             f"invalid question or evidence references in topic brief at {path}"
         )
+    return brief, sha256(data)
+
+
+def read_brief(path, manifest):
+    brief, _ = load_brief(path)
     if any(
         brief[field] != expected
         for field, expected in (
