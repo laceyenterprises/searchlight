@@ -311,7 +311,18 @@ def test_merge_keeps_manual_heading_after_inline_backticks(tmp_path):
     before, after = _run(tmp_path), _run(tmp_path, 15, refreshed=True)
     out = tmp_path / "out"
     schema = tmp_path / "schema.json"
-    write_json(schema, {"hand_added_marker": "#"})
+    write_json(
+        schema,
+        {
+            "frontmatter": {
+                "visibility": {
+                    "source": "visibility",
+                    "map": {"public": "public", "private": "private"},
+                }
+            },
+            "hand_added_marker": "#",
+        },
+    )
     assert _export(before, out, "--schema", str(schema)) == 0
     page = out / CLUSTER
     page.write_text(
