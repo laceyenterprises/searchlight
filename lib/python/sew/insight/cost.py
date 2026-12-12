@@ -15,6 +15,7 @@ from .catalog import SUCCESS_STATES, Profile
 
 FREE_ALLOWANCE = "list (free allowance used)"
 COUNTED_QUERIES = "list (queries counted)"
+_BRAVE_STREAMED_COST = re.compile(r'\\?"X-Request-Total-Cost\\?"\s*:\s*([0-9]+(?:\.[0-9]+)?)')
 _RECEIPT_FIELDS = (
     "costDollars",
     "creditsUsed",
@@ -50,16 +51,32 @@ def _objects(value: Any) -> list[Mapping]:
 
 def brave_event(body: str, tag: str) -> dict[str, Any]:
     """Read the last complete usage or progress block from Brave's SSE stream."""
-    blocks = re.findall(rf"<{tag}>(.*?)</{tag}>", body, re.DOTALL)
-    for block in reversed(blocks):
-        # The observed SSE wraps the tags in a JSON string.
-        for candidate in (block, block.replace(r"\"", '"')):
-            try:
-                value = json.loads(candidate)
-            except ValueError:
-                continue
-            if isinstance(value, dict):
-                return value
+    chunks = []
+    for line in body.splitlines():
+        if not line.startswith("data:"):
+            continue
+        try:
+            frame = _mapping(json.loads(line[5:]))
+        except ValueError:
+            continue
+        for choice in _objects(frame.get("choices")):
+            content = _mapping(choice.get("delta") or choice.get("message")).get("content")
+            if isinstance(content, str):
+                chunks.append(content)
+    for text in ("".join(chunks), body):
+        blocks = re.findall(rf"<{tag}>(.*?)</{tag}>", text, re.DOTALL)
+        for block in reversed(blocks):
+            for candidate in (block, block.replace(r"\"", '"')):
+                try:
+                    value = json.loads(candidate)
+                except ValueError:
+                    continue
+                if isinstance(value, dict):
+                    return value
+    if tag == "usage":
+        costs = _BRAVE_STREAMED_COST.findall("".join(chunks)) or _BRAVE_STREAMED_COST.findall(body)
+        if costs:
+            return {"X-Request-Total-Cost": float(costs[-1])}
     return {}
 
 
@@ -244,7 +261,7 @@ def _native_tokens(vendor: str, evidence: Mapping) -> tuple[dict, dict]:
         )
         if searches is None:
             # The Insight xAI profile enables web_search as its only tool.
-            searches = usage.get("num_server_side_tools_used", None if details else 0)
+            searches = usage.get("num_server_side_tools_used")
         tool_counts = {"searches": searches}
     else:
         if "grounding_query_count" not in evidence:
@@ -255,6 +272,10 @@ def _native_tokens(vendor: str, evidence: Mapping) -> tuple[dict, dict]:
                 usage.get("promptTokenCount"),
                 usage.get("candidatesTokenCount"),
             )
+            tool_input = usage.get("toolUsePromptTokenCount", 0)
+            if type(input_tokens) is not int or type(tool_input) is not int or tool_input < 0:
+                return {}, {}
+            input_tokens += tool_input
             cached, thinking = (
                 usage.get("cachedContentTokenCount", 0),
                 usage.get("thoughtsTokenCount", 0),

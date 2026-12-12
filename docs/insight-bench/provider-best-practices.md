@@ -711,10 +711,12 @@ coverage and per-URL fetch errors.
    precedence over estimates. Free-allowance and counted-query list prices have explicit cost bases.
 8. **Caps and failures.** A run that hits its frozen cap (Firecrawl `maxCredits`, Brave seconds, our timeouts) is
    scored on what it returned. Transient GET errors use bounded backoff with up to three retries.
-   Each POST gets one attempt. An ambiguous POST response keeps the estimate when no receipt is
-   available. A resumed run skips that submission and any already accepted async task.
+   Submission and fetch POSTs use bounded backoff only after HTTP 429. An ambiguous POST response
+   keeps the estimate when no receipt is available. A resumed run skips that submission and any
+   already accepted async task. An interrupted async cell retains its vendor run handle when available.
    Empty and refused cells count as coverage failures and are excluded from scored question samples.
-9. **Pace and concurrency.** Stay under every documented rate limit, using `pace_seconds` in each profile. Never
+9. **Pace and concurrency.** Stay under every documented rate limit, using `pace_seconds` in each profile. Sum the cell
+   runtimes and pacing delays across all arms when scheduling a study because cells execute serially. Requests within a query variant round may overlap. Never
    pace one arm to slow it relative to others.
 10. **Blind grading.** As in 2026-09: pooled, deduplicated and shuffled with a recorded seed. A claim counts only
     when its own cited page states it.

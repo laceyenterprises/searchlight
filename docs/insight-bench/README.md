@@ -232,11 +232,12 @@ enforces these rules:
    - A research run that reaches its frozen `timeout_s` is stopped through the vendor's stop endpoint
      where one exists (Exa `/stop`), and scored on what it gathered. It is never re-run with a larger
      budget.
-   - HTTP backoff applies to GETs only, including status and result polling. Each POST is sent
-     once. The cell records each retry's request stage, attempt number and reason. An ambiguous
-     POST retains one estimated charge when the vendor supplies no receipt. Resuming the run
-     skips ambiguous submissions and accepted async tasks. Definite rejections such as rate
-     limits can be retried on a later invocation, subject to the remaining cap.
+   - GETs, including status and result polling, back off on transient failures. Submission and
+     fetch POSTs back off only after HTTP 429. The cell records each retry's request stage,
+     attempt number and reason. An ambiguous POST retains one estimated charge when the vendor
+     supplies no receipt. Resuming skips ambiguous submissions and accepted async tasks.
+     An interrupted async cell retains its vendor run handle when available. Definite
+     connection failures leave the cell uncharged and retryable on resume.
    - `empty` cells have no usable result or answer text. `refused` cells have an explicit refusal.
      Both are coverage failures and are excluded from scored question samples. Resuming the same
      run keeps these completed cells and makes no new provider call for them.
@@ -249,8 +250,9 @@ enforces these rules:
 8. **Spend caps.**
    - A ledger in the run directory reserves the next cell's estimate against the cell, arm and
      run caps. It settles the cell before admitting another, so at most one in-flight cell can
-     cross a cap. A cell that fails the preflight is recorded as `skipped_cap`. An overrun is
-     recorded under `cost.overshoot_usd`, by cap.
+     cross a cap. Budget wall time for the sum of cell runtimes and each profile's pacing
+     delays across all questions and arms. A cell that fails the preflight is recorded as
+     `skipped_cap`. An overrun is recorded under `cost.overshoot_usd`, by cap.
    - A run whose estimate exceeds the run cap is refused, so the arms that start first cannot use up
      the budget of the others.
 9. **Pre-registered variants only.** Variant profiles such as `exa.research.xhigh` are opt-in. They
