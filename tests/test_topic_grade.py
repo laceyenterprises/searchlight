@@ -164,10 +164,11 @@ def topic_grade_case(tmp_path, insight_helpers, monkeypatch, request):
     def capture(url):
         if url == FAILED:
             raise OSError("fixture capture failed")
-        return {
+        text = {
             EMPTY: "",
             UNSUPPORTED: "A fixture that does not support this claim.",
         }.get(url, texts[url])
+        return text + "\n" + "Synthetic background. " * 25 if text else text
 
     run_dir = Path(plan["run_dir"])
 
@@ -306,8 +307,8 @@ def test_topic_grades_verified_stances_and_all_cited_sources(topic_grade_case):
     }
     assert sources[TERMS]["tier"] == sources[COURT]["tier"] == "official"
     assert sources[NEWS]["tier"] == "other"
-    assert sources[EMPTY]["capture_status"] == "empty"
-    assert sources[FAILED]["capture_status"] == "uncapturable"
+    assert sources[EMPTY]["capture_status"] == "capture_failed"
+    assert sources[FAILED]["capture_status"] == "capture_failed"
     assert S_IMODE((gdir / "sources.json").stat().st_mode) == 0o600
     assert grade()["model_calls"] == 0
     assert read_json(gdir / "stance/hours.json") == stance
@@ -353,7 +354,7 @@ def test_reference_source_inventory_bytes(topic_grade_case):
     run_dir, _, _, _, grade = topic_grade_case
     assert not grade()["errors"]
     assert sha256((run_dir / "grading/sources.json").read_bytes()) == (
-        "sha256:4d66c7584de2a147bab3c666e44943d107c45d222706850eac69f5a53a8c5707"
+        "sha256:8a545ec817ad2e8abaf95ff2f17cfaa604f7b3767f138e714e19b2b72260e355"
     )
     assert not (run_dir / "grading/claim-kinds").exists()
 

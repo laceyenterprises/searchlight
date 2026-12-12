@@ -19,22 +19,34 @@ import json
 import random
 import re
 import threading
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from functools import partial
+from itertools import combinations
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
+from ..cost_model import load_price_table, model_cost
 from ..judge import BlindingError
 from . import answers
+from .capture import (
+    capture_failed,
+    capture_page,
+    classify_text,
+    is_grounding_redirect,
+    page_capture_status,
+)
 from .catalog import _STOPWORDS, InsightError, InsightSet, load_set
 from .run import now, read_json, write_json
 
 GRADE_VERSION = "insight-grade-v1"
+CLUSTER_VERSION = "insight-cluster-v3"
+VERIFY_VERSION = "insight-verify-v2"
 MAX_CLAIMS = 25
 PAGE_CHARS = 60_000
 BASELINE_CHARS = 60_000
 PAIR_JACCARD = 0.2
-MAX_PAIRS = 400
 BATCH = 50
 
 Model = Callable[[Mapping[str, Any]], Mapping[str, Any]]
@@ -195,16 +207,41 @@ def extract_cell(model: Model, question: str, record: Mapping[str, Any]) -> list
 
 
 def candidate_pairs(claims: Sequence[Mapping[str, Any]]) -> list[tuple[int, int, float]]:
+    """Retain lexical similarity and admit distinctive terms or numbers at any score."""
     tokens = [content_tokens(c["text"]) for c in claims]
+    postings = defaultdict(list)
+    numbers = defaultdict(list)
+    for i, claim in enumerate(claims):
+        for token in tokens[i]:
+            postings[token].append(i)
+        numeric_tokens = {number.replace(",", "") for number in re.findall(r"\d+(?:[.,]\d+)*", claim["text"])}
+        for number in numeric_tokens:
+            numbers[number].append(i)
+    overlap = Counter(
+        pair for indices in postings.values() for pair in combinations(indices, 2)
+    )
+    rare_limit = max(2, len(claims) // 10)
+    anchors = {
+        pair
+        for indices in postings.values()
+        if len(indices) <= rare_limit
+        for pair in combinations(indices, 2)
+    }
+    anchors.update(
+        pair
+        for indices in numbers.values()
+        if len(indices) <= max(4, len(claims) // 2)
+        for pair in combinations(indices, 2)
+    )
     pairs = []
-    for i in range(len(claims)):
-        for j in range(i + 1, len(claims)):
-            union = tokens[i] | tokens[j]
-            score = len(tokens[i] & tokens[j]) / len(union) if union else 0.0
-            if score >= PAIR_JACCARD:
-                pairs.append((i, j, score))
+    for i, j in overlap.keys() | anchors:
+        common = overlap[i, j]
+        union = len(tokens[i]) + len(tokens[j]) - common
+        score = common / union if union else 0.0
+        if score >= PAIR_JACCARD or (i, j) in anchors:
+            pairs.append((i, j, score))
     pairs.sort(key=lambda p: (-p[2], p[0], p[1]))
-    return pairs[:MAX_PAIRS]
+    return pairs
 
 
 def cluster_claims(
@@ -214,6 +251,8 @@ def cluster_claims(
     rng: random.Random,
     arm_ids: Sequence[str],
     exact_duplicates: bool = False,
+    checkpoint: Mapping[str, Any] | None = None,
+    record_progress: Callable[[dict[str, Any]], None] | None = None,
 ) -> tuple[list[list[str]], int]:
     """Union-find over exact duplicates and model-confirmed equivalent pairs."""
     parent = list(range(len(claims)))
@@ -226,20 +265,50 @@ def cluster_claims(
 
     seen: dict[str, int] = {}
     for i, c in enumerate(claims):
-        # Topic stance needs disagreements that differ only by a number,
-        # quantifier or word order to reach the equivalence judge.
-        key = c["text"] if exact_duplicates else " ".join(sorted(content_tokens(c["text"])))
+        # Only surface formatting can be ignored here. A bag of words can
+        # collapse claims with opposite direction or different qualifiers.
+        key = (
+            c["text"]
+            if exact_duplicates
+            else " ".join(c["text"].split()).removesuffix(".")
+        )
         if key in seen:
             parent[find(i)] = find(seen[key])
         seen.setdefault(key, i)
-    pairs, asked = [], set()
-    for i, j, _ in candidate_pairs(claims):
-        roots = tuple(sorted((find(i), find(j))))
-        if roots[0] != roots[1] and roots not in asked:  # one question per pair of groups
-            asked.add(roots)
-            pairs.append((i, j))
+    reps = list(seen.values())
+    pairs = [
+        (reps[i], reps[j]) for i, j, _ in candidate_pairs([claims[i] for i in reps])
+    ]
     rng.shuffle(pairs)
-    for batch in _batches(pairs):
+
+    def groups() -> list[list[str]]:
+        members: dict[int, list[str]] = {}
+        for i, c in enumerate(claims):
+            members.setdefault(find(i), []).append(c["id"])
+        return sorted((sorted(g) for g in members.values()), key=lambda g: g[0])
+
+    judged = 0
+    if checkpoint:
+        indices = {c["id"]: i for i, c in enumerate(claims)}
+        for cluster in checkpoint["clusters"]:
+            root, *members = (indices[cid] for cid in cluster["members"])
+            for member in members:
+                parent[find(member)] = find(root)
+        judged = checkpoint["pairs_judged"]
+
+    def record() -> None:
+        if record_progress is not None:
+            record_progress(
+                {
+                    "groups": groups(),
+                    "pairs_considered": len(pairs),
+                    "pairs_judged": judged,
+                    "truncated": judged < len(pairs),
+                }
+            )
+
+    record()
+    for batch in _batches(pairs[judged:]):
         labels = [f"p{n + 1}" for n in range(len(batch))]
         payload = {
             "instructions": EQUIVALENT,
@@ -252,10 +321,9 @@ def cluster_claims(
         for lab, (i, j) in zip(labels, batch):
             if same[lab]:
                 parent[find(j)] = find(i)
-    groups: dict[int, list[str]] = {}
-    for i, c in enumerate(claims):
-        groups.setdefault(find(i), []).append(c["id"])
-    return sorted((sorted(g) for g in groups.values()), key=lambda g: g[0]), len(pairs)
+        judged += len(batch)
+        record()
+    return groups(), judged
 
 
 # --------------------------------------------------------------------------
@@ -267,7 +335,13 @@ def excerpt(text: str, claims: Sequence[str], limit: int = PAGE_CHARS) -> str:
     """The page, or its paragraphs that share the most terms with the claims."""
     if len(text) <= limit:
         return text
-    paras = [p for p in text.split("\n") if p.strip()]
+    chunk = max(1, limit // 3)
+    paras = [
+        p[start : start + chunk]
+        for p in text.splitlines()
+        if p.strip()
+        for start in range(0, len(p), chunk)
+    ]
     terms = set().union(*(content_tokens(c) for c in claims))
     order = sorted(range(len(paras)), key=lambda i: (-len(content_tokens(paras[i]) & terms), i))
     keep: set[int] = set()
@@ -409,12 +483,70 @@ def _cluster_digest(claims):
     return _sha([(claim["id"], claim["text"]) for claim in claims])
 
 
+def _meter_call(meter, instance, prices):
+    tokens = ("input", "cached_input", "output", "reasoning")
+    usage = getattr(instance, "usage", None) or {}
+    attempts = getattr(instance, "attempts", 1)
+    meter["calls"] += attempts
+    for key in tokens:
+        meter["tokens"][key] += usage.get(key) or 0
+    if usage:
+        meter["usage_records"] += 1
+    # Harness usage already includes cache writes in input, with write counts
+    # as pricing metadata. Reasoning is separate and billed at the output rate.
+    billable = (
+        {
+            **usage,
+            "output": usage["output"] + (usage.get("reasoning") or 0),
+            "accounting_source": "measured",
+            "source_kind": "harness_usage_rows",
+        }
+        if usage.get("output") is not None
+        else None
+    )
+    cost = model_cost(getattr(instance, "model_id", None), billable, prices)
+    if cost["amount_usd"] is None:
+        meter["unpriced_calls"] += attempts
+    else:
+        meter["known_usd"] += cost["amount_usd"]
+    basis = {
+        key: value
+        for key, value in cost.items()
+        if key not in ("quantity", "amount_usd", "kind")
+    }
+    if basis not in meter["pricing"]:
+        meter["pricing"].append(basis)
+        meter["pricing"].sort(key=lambda row: json.dumps(row, sort_keys=True))
+
+
+def _grade_meter(meta: dict) -> dict:
+    return meta.setdefault(
+        "grading_cost",
+        {
+            "legacy_unmetered": False,
+            "by_role": {
+                kind: {
+                    "calls": 0,
+                    "usage_records": 0,
+                    "unpriced_calls": 0,
+                    "known_usd": 0.0,
+                    "tokens": dict.fromkeys(
+                        ("input", "cached_input", "output", "reasoning"), 0
+                    ),
+                    "pricing": [],
+                }
+                for kind in ("extractor", "judge")
+            },
+        },
+    )
+
+
 def grade_run(
     run_dir: Path,
     *,
     extractor: Callable[[], Model],
     judge: Callable[[], Model],
-    capture: Callable[[str], str] | None = None,
+    capture: Callable[[str], str | dict[str, Any]] | None = None,
     seed: int | None = None,
     workers: int = 4,
     set_root: Path | None = None,
@@ -433,9 +565,16 @@ def grade_run(
     save = partial(write_json, private=topic.get("visibility") == "private")
     gdir = run_dir / "grading"
     meta_path = gdir / "grading.json"
-    meta = read_json(meta_path) if meta_path.is_file() else {
-        "version": GRADE_VERSION, "seed": seed if seed is not None else random.SystemRandom().getrandbits(32),
-        "created_at": now()}
+    started_at = now()
+    meta = (
+        read_json(meta_path)
+        if meta_path.is_file()
+        else {
+            "version": GRADE_VERSION,
+            "seed": seed if seed is not None else random.SystemRandom().getrandbits(32),
+            "created_at": started_at,
+        }
+    )
     if seed is not None and seed != meta["seed"]:
         raise InsightError(f"run was graded with seed {meta['seed']}; regrade in a fresh copy")
     if meta.get("answer_render_version", "render-v1") != answers.VERSION:
@@ -456,6 +595,12 @@ def grade_run(
     meta["requests"] = requests
     for kind, instance in initial_models.items():
         meta.setdefault(kind, _describe(instance))
+    legacy_unmetered = "grading_cost" not in meta and any(gdir.glob("extract/*/*.json"))
+    meter = _grade_meter(meta)
+    if legacy_unmetered:
+        meter["legacy_unmetered"] = True
+    prices = load_price_table()
+    warnings: list[str] = []
     if before_grading is not None:
         before_grading()
     save(meta_path, meta)
@@ -481,6 +626,7 @@ def grade_run(
             finally:
                 with lock:
                     meta[kind] = _describe(instance)
+                    _meter_call(meter["by_role"][kind], instance, prices)
 
         return call
 
@@ -530,66 +676,165 @@ def grade_run(
             artifact["claims"] = extract_cell(model("extractor"), question, record)
             save(out, artifact)
 
-        cells = [p for p in sorted((run_dir / "cells").glob("*/*.json")) if read_json(p).get("status") == "ok"]
+        cells, cell_dates = [], {}
+        for path in sorted((run_dir / "cells").glob("*/*.json")):
+            record = read_json(path)
+            if record.get("status") == "ok":
+                cells.append(path)
+                cell_dates[(record["question_id"], record["arm_id"])] = (
+                    record.get("date") or manifest.get("run_date")
+                )
         parallel(extract, cells, lambda path: (path.parent.name,))
         claims = load_claims(run_dir)
+
+        by_url: dict[str, set[str]] = {}
+        questions_by_url: dict[str, set[str]] = {}
+        late_cells: set[str] = set()
+        capture_cache_hits: dict[str, bool] = {}
+        started_day = date.fromisoformat(started_at[:10])
+        for qid, qclaims in claims.items():
+            for c in qclaims:
+                if url := c.get("url"):
+                    by_url.setdefault(url, set()).add(c["text"])
+                    questions_by_url.setdefault(url, set()).add(qid)
+                    if is_grounding_redirect(url):
+                        cell_day = str(cell_dates.get((qid, c["arm_id"])) or "")[:10]
+                        if url not in capture_cache_hits:
+                            key = hashlib.sha256(url.encode()).hexdigest()[:20]
+                            cached = gdir / "pages" / f"{key}.json"
+                            capture_cache_hits[url] = (
+                                cached.is_file() and read_json(cached).get("version") == VERIFY_VERSION
+                            )
+                        if capture_cache_hits[url]:
+                            continue
+                        if (
+                            cell_day
+                            and (started_day - date.fromisoformat(cell_day)).days > 7
+                        ):
+                            late_cells.add(f"{qid}/{c['arm_id']}")
+        if late_cells:
+            warning = (
+                "Google grounding redirects may have expired. Grading started more than seven days "
+                f"after these cells ran: {', '.join(sorted(late_cells))}."
+            )
+            warnings.append(warning)
+            if progress:
+                progress(warning)
+
+        def ensure_page(url: str) -> dict[str, Any]:
+            key = hashlib.sha256(url.encode()).hexdigest()[:20]
+            path = gdir / "pages" / f"{key}.json"
+            if path.is_file():
+                page = read_json(path)
+                if page.get("version") == VERIFY_VERSION:
+                    return page
+            try:
+                result = (capture or _default_capture)(url)
+                page = classify_text(result) if isinstance(result, str) else result
+            except (
+                Exception
+            ) as exc:  # An unreadable page is evidence of a capture failure.
+                page = {**capture_failed("fetch_failed"), "error": type(exc).__name__}
+            page = {
+                **page,
+                "url": url,
+                "capture_date": now()[:10],
+                "version": VERIFY_VERSION,
+            }
+            save(path, page)
+            return page
+
+        # Resolve temporary links as soon as their citations are known, before
+        # any equivalence or verification judge calls can delay the fetch.
+        parallel(
+            ensure_page,
+            [url for url in sorted(by_url) if is_grounding_redirect(url)],
+            questions_by_url.__getitem__,
+        )
 
         # 2. cluster
         def cluster(qid: str) -> None:
             out = gdir / "clusters" / f"{qid}.json"
             digest = _cluster_digest(claims[qid])
-            if out.is_file() and read_json(out).get("digest") == digest:
+            checkpoint = read_json(out) if out.is_file() else {}
+            if (
+                checkpoint.get("digest") != digest
+                or checkpoint.get("version") != CLUSTER_VERSION
+            ):
+                checkpoint = {}
+            if checkpoint and not checkpoint["truncated"]:
                 return
-            groups, checked = cluster_claims(
-                model("judge"), claims[qid], rng=rng(qid, "pairs"), arm_ids=arm_ids,
+            latest = {}
+
+            def record(stats):
+                groups = stats.pop("groups")
+                latest.update(
+                    digest=digest,
+                    version=CLUSTER_VERSION,
+                    **stats,
+                    pairs_checked=stats["pairs_judged"],
+                    clusters=[
+                        {"id": f"{qid}-k{n + 1}", "members": g}
+                        for n, g in enumerate(groups)
+                    ],
+                )
+                if before_model_call is not None:
+                    save(out, latest)
+
+            cluster_claims(
+                model("judge"),
+                claims[qid],
+                rng=rng(qid, "pairs"),
+                arm_ids=arm_ids,
                 exact_duplicates=bool(topic),
+                checkpoint=checkpoint,
+                record_progress=record,
             )
-            save(out, {"digest": digest, "pairs_checked": checked,
-                             "clusters": [{"id": f"{qid}-k{n + 1}", "members": g}
-                                          for n, g in enumerate(groups)]})
+            if before_model_call is None:
+                save(out, latest)
 
         parallel(cluster, sorted(claims.keys() - failed_questions), lambda qid: (qid,))
+        meta["cluster_version"] = CLUSTER_VERSION
 
         # 3. verify, once per cited page
-        by_url: dict[str, set[str]] = {}
-        questions_by_url: dict[str, set[str]] = {}
-        for qid, qclaims in claims.items():
-            for c in qclaims:
-                if c.get("url"):
-                    by_url.setdefault(c["url"], set()).add(c["text"])
-                    if topic:
-                        questions_by_url.setdefault(c["url"], set()).add(qid)
-
         def verify(url: str) -> None:
             key = hashlib.sha256(url.encode()).hexdigest()[:20]
-            out, page_path = gdir / "verify" / f"{key}.json", gdir / "pages" / f"{key}.json"
+            out = gdir / "verify" / f"{key}.json"
             texts = sorted(by_url[url])
-            digest = _sha(texts)
+            page = ensure_page(url)
+            digest = _sha([texts, page])
             if out.is_file() and read_json(out).get("digest") == digest:
                 return
-            if not page_path.is_file():
-                try:
-                    text = (capture or _default_capture)(url)
-                    page = {"url": url, "status": "captured" if text.strip() else "empty", "text": text}
-                except Exception as exc:  # noqa: BLE001 - an unreadable page is evidence, not a crash
-                    page = {"url": url, "status": "uncapturable", "text": None, "error": type(exc).__name__}
-                if topic:
-                    page["capture_date"] = now()[:10]
-                save(page_path, page)
-            page = read_json(page_path)
+            out.unlink(
+                missing_ok=True
+            )  # A failed re-judge must not leave old verdicts active.
             verdicts = (verify_page(model("judge"), page["text"], texts, rng=rng(key), arm_ids=arm_ids)
                         if page["status"] == "captured" else {t: None for t in texts})
-            save(out, {"url": url, "digest": digest, "capture": page["status"], "verdicts": verdicts})
+            save(
+                out,
+                {
+                    "url": url,
+                    "digest": digest,
+                    "capture": page_capture_status(page),
+                    "resolved_url": page.get("resolved_url"),
+                    "version": VERIFY_VERSION,
+                    "verdicts": verdicts,
+                },
+            )
 
         parallel(verify, sorted(by_url), questions_by_url.__getitem__)
+        meta["verify_version"] = VERIFY_VERSION
 
         # 4. value the clusters that have at least one supported claim
         def value(qid: str) -> None:
             path = gdir / "clusters" / f"{qid}.json"
             if not path.is_file():
                 return
+            cluster_doc = read_json(path)
+            if cluster_doc.get("truncated"):
+                return
             texts = {}
-            for cl in read_json(path)["clusters"]:
+            for cl in cluster_doc["clusters"]:
                 ok = [c["text"] for c in claims[qid] if c["id"] in cl["members"] and support.get((qid, c["id"])) == 1]
                 if ok:
                     texts[cl["id"]] = sorted(ok, key=lambda t: (-len(t), t))[0]
@@ -604,13 +849,23 @@ def grade_run(
 
         if value_arms:
             support = supported_claims(run_dir, claims)
-            parallel(value, sorted(claims), lambda qid: (qid,))
+            parallel(value, sorted(claims.keys() - failed_questions), lambda qid: (qid,))
     finally:
+        meta["capture_warnings"] = list(
+            dict.fromkeys([*meta.get("capture_warnings", []), *warnings])
+        )
         meta["updated_at"] = now()
         save(meta_path, meta)
-    summary = {"run_dir": str(run_dir), "seed": meta["seed"], "cells_graded": len(cells),
-               "claims": sum(len(v) for v in claims.values()), "pages": len(by_url),
-               "model_calls": stats["model_calls"], "errors": errors}
+    summary = {
+        "run_dir": str(run_dir),
+        "seed": meta["seed"],
+        "cells_graded": len(cells),
+        "claims": sum(len(v) for v in claims.values()),
+        "pages": len(by_url),
+        "model_calls": stats["model_calls"],
+        "errors": errors,
+        "warnings": warnings,
+    }
     if topic:
         summary["incomplete_questions"] = sorted(failed_questions)
     if progress:
@@ -631,7 +886,5 @@ def supported_claims(
             for qid, qclaims in claims.items() for c in qclaims if c.get("url")}
 
 
-def _default_capture(url: str) -> str:
-    from ..gap.calibrate import _capture_source
-
-    return _capture_source(url)
+def _default_capture(url: str) -> dict[str, Any]:
+    return capture_page(url)

@@ -363,7 +363,7 @@ def test_entirely_uncited_arm_explains_zero_on_report_and_site(tmp_path, monkeyp
         line
         for line in report.splitlines()
         if line.startswith("| parallel.research |")
-        or line.startswith("| parallel.research:")
+        or line.startswith("| parallel.research —")
     )
     assert "## Corrections\n\n- 2026-11-14:" in report
     dashboard = render_dashboard(summary)
@@ -567,7 +567,7 @@ def test_summary_matches_its_schema_and_every_link_resolves(tmp_path):
 
     run_dir = _reported(tmp_path)
     summary = read_json(run_dir / "report" / "summary.json")
-    assert summary["schema_version"] == 2 and validate(summary, load_schema()) == []
+    assert summary["schema_version"] == 3 and validate(summary, load_schema()) == []
     broken = json.loads(json.dumps(summary))
     del broken["run"]["seed"]
     broken["metrics"]["exa.search"]["weighted"]["n"] = "two"
@@ -675,8 +675,22 @@ def test_publish_bundle_is_sanitized_and_passes_the_report_checks(tmp_path):
     assert "See https://d.example/4" not in text  # the research arm's full answer body stays local
     assert all(secret not in text for secret in KEYS.values()) and "op://" not in text
     cell = read_json(to / "data/cells/Q1/exa.search.json")
-    assert cell["response"]["local_only"] and all(len(i["text"]) <= 300 for i in cell["items"])
+    assert cell["response"]["local_only"]
+    assert cell["items"] and all(
+        "text" not in i and len(i["sha256"]) == 64 for i in cell["items"]
+    )
+    extract = read_json(to / "data/grading/extract/Q1/exa.search.json")
+    assert extract["claims"][0]["source_index"] == 1
+    assert extract["claims"][0]["verdict"] == "supported"
+    assert extract["claims"][0]["capture_status"] == "captured"
     summary = read_json(to / "summary.json")
+    from sew.insight.report import score
+
+    replay = score(to / "data", set_root=tmp_path)
+    assert replay["pool"] == summary["pool"]
+    assert [q["pooled_headroom"] for q in replay["questions"]] == [
+        q["pooled_headroom"] for q in summary["questions"]
+    ]
     links = list(_links(summary))
     assert any(link.startswith("local-only:grading/pages/") for link in links)
     assert all((to / link).is_file() for link in links if not link.startswith("local-only:"))

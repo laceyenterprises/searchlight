@@ -138,8 +138,8 @@ enforces these rules:
 5. **Strict credit.**
    - An arm is credited with a claim cluster only when one of its own claims in that cluster is
      supported by the page that claim cites.
-   - A claim with no source counts as unsupported.
-   - A claim whose page cannot be read earns no credit, and is reported separately.
+   - Claims without a source are uncited. Claims that cite a failed capture are unverifiable.
+   - A claim is unsupported when its captured page was judged and did not support it.
 6. **Blind valuation.**
    - Judging payloads carry no arm labels, and `assert_blind` refuses one that does.
    - The value judge sees cluster texts in a shuffle seeded by the recorded grading seed, with no URLs.
@@ -174,15 +174,20 @@ enforces these rules:
 | Weighted | the sum of values (3 decision-changing fact or measured result, 2 specific new design detail, 1 corroborating or minor, 0 generic or trivia) |
 | Unique | an insight credited to exactly one arm |
 | Share of pool | the arm's weighted score over the pooled weighted value; shares overlap |
+| Pooled headroom per question | the union of distinct verified insights across arms, with each arm's unweighted share of the union |
 | Cost per (unique) insight | the arm's recorded spend over its (unique) insight count |
-| Unsupported rate | (unsupported + uncited) / checked claims |
+| Uncited rate | claims without a source / all extracted claims |
+| Unsupported rate | unsupported claims / claims judged on their cited page |
+| Unverifiable rate | claims citing a failed capture / all cited claims |
+| Uncitable cells | successful answers explicitly recorded as having zero citations |
+| Grading cost | extractor and judge tokens and spend at the configured model prices, beside the vendor ledger |
 | Overlap matrix | the insights each pair of arms both earned |
 | If you could only buy k | a greedy order by added weighted insight, with ties going to the cheaper arm |
 | Per-question winners | the arm(s) with the top weighted score on each question |
 | Is the lead real? | the leader against each arm on per-question weighted score: an exact sign test with Holm adjustment, and a seeded question-bootstrap 95% CI, each labeled with n |
 | Profile fields to confirm | every `unverified` profile field, to check against the recorded requests and responses |
 
-Repeat runs are comparable when they share the set hash, the profile hashes and the grading models.
+Repeat runs are comparable when they share the set hash, profile hashes, grading models and method versions.
 `sew insight report` writes a **comparable key**, and appends the run to
 `<state>/insight/history/<set>.json`. The report then tabulates every earlier comparable run.
 
@@ -200,10 +205,11 @@ Repeat runs are comparable when they share the set hash, the profile hashes and 
 cluster, verify and value files, the query-writer output and the ledger. The bundle is stable:
 re-reporting an unchanged run writes identical bytes.
 
-When an arm has extracted claims and every one is uncited, its `note` explains
-that none could be checked against a page. Report and site ranking rows derive
-this explanation from the counts, including for older summaries without a note.
-This describes a verification limit; it does not mean the service found nothing.
+When the renderer marks an answer uncitable, the arm note explains that the
+answer carried no citations. For older runs that lack renderer metadata, an
+arm with only uncited claims gets a note about extracted claims without links.
+The report header and summary record the extraction, rendering, verification
+and reporting method versions.
 Summaries may also carry an optional `corrections` list of notes in
 `YYYY-MM-DD: explanation` or `YYYY-MM-DD — explanation` format, shown before the
 results in the report and dashboard. Preserve the original figures and explain
@@ -237,10 +243,41 @@ signal also has text or a shape.
   file;
 - a link from `reports/README.md`.
 
-Published data keeps claims, URLs, verdicts, values, metadata and excerpts of at most 300
-characters. Captured page text and full vendor answer bodies stay local, and their links read
-*local only*. The published bundle passes `scripts/check_reports.py`. The gates and the site find
+Published items record `chars_delivered`, `chars_kept`, `clip` and SHA-256 digests of the
+delivered and kept text. The delivered digest is null if the full text is unavailable in an
+older, clipped response. Claims keep their source index, short quote and quote match when
+available, verdict and capture status. The recorded verdicts, clusters and values reproduce
+the scoring arithmetic. Result text, raw responses and captured pages stay local, and their
+links read *local only*. The published bundle passes `scripts/check_reports.py`. The gates and the site find
 studies by their summary's `schema`, so rebuilding the site adds the study with no list to edit.
+
+## Grading
+
+The verifier captures each cited page once with a bounded fetch. Install `searchlight[pdf]`
+to extract text from PDFs. Missing PDF support, unreadable PDFs, block, login and consent
+pages, and captures with fewer than 500 characters of main text get a capture-failure reason.
+The verifier skips those pages and their claims earn no credit. Captures are kept in the
+local grading cache. A fresh grading directory permits a new capture.
+
+Google grounding links are followed during grading, as soon as their citations are known.
+Run grading within seven days of the cell date. If grading starts later and needs a fresh
+capture, the grader records a warning. The capture records `resolved_url` when the redirect
+reaches a publisher. Reports with Google arms disclose that publishers who opt out via
+Google-Extended cannot be cited.
+
+Clustering admits pairs with sufficient token overlap or a shared distinctive term or number.
+It judges candidates in batches of up to 50 and records `pairs_considered`, `pairs_judged`
+and whether the candidate list was truncated. A bounded run checkpoints finished batches
+so a resume can continue under its existing model-call limit. Valuation waits for clustering
+to complete. Paraphrases without lexical overlap can still be missed.
+
+New bundles use summary schema v3. The report and dashboard renderers preserve the v2
+format for existing bundles.
+
+Grading records token receipts for extractor and judge calls, including retries when the
+transport supplies their usage. It prices those tokens against `config/price-table.yaml` and
+records the rates, date and basis. Missing usage or pricing leaves the grading total
+unavailable, with any priced subtotal shown beside vendor spend.
 
 ## Layout
 

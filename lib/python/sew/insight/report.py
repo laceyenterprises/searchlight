@@ -24,30 +24,56 @@ from typing import Any, Callable, Mapping, Sequence
 from ..catalog import module_root
 from ..retrieval_lane import pct, wilson
 from .catalog import InsightError, load_set
-from .grade import load_claims, supported_claims
+from .capture import page_capture_status
+from .grade import _answer_material, load_claims, supported_claims
 from .run import now, read_json, write_json
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
+REPORT_VERSION = "insight-report-v3"
 SCHEMA_PATH = Path("config/insight/summary.schema.json")
 BOOTSTRAP = 2000
 LOCAL_ONLY = "local-only:"
-METRICS = ("insights", "weighted", "unique_insights", "unique_weighted", "share_of_pool",
-           "unsupported_rate", "cost_usd", "cost_per_insight", "cost_per_unique_insight",
-           "latency_p50_ms")
+METRICS = (
+    "insights",
+    "weighted",
+    "unique_insights",
+    "unique_weighted",
+    "share_of_pool",
+    "unsupported_rate",
+    "uncited_rate",
+    "unverifiable_rate",
+    "cost_usd",
+    "cost_per_insight",
+    "cost_per_unique_insight",
+    "latency_p50_ms",
+)
 
 NO_SOURCE_NOTE = (
+    "No extracted claim carried a source link, so none could be checked against a page."
+)
+LEGACY_NO_SOURCE_NOTE = (
     "No extracted claim carried a source link, so none could be checked against a page; "
     "this is not the same as finding nothing."
 )
+GOOGLE_COVERAGE = (
+    "Google grounding cannot cite publishers who opt out via Google-Extended."
+)
 
 
-def arm_note(arm: Mapping[str, Any]) -> str:
+def arm_note(arm: Mapping[str, Any], *, legacy: bool = False) -> str:
     """Explain an entirely uncited extraction, including in older published summaries."""
     note = arm.get("note") or ""
     counts = arm.get("counts") or {}
+    uncitable = counts.get("uncitable_cells")
+    if uncitable and not legacy:
+        label = "answer" if uncitable == 1 else "answers"
+        citation_note = f"{uncitable} {label} carried no citations."
+        if citation_note not in note:
+            note = f"{note} {citation_note}".strip()
     if counts.get("claims", 0) > 0 and counts.get("uncited") == counts["claims"]:
-        if NO_SOURCE_NOTE not in note:
-            note = f"{note} {NO_SOURCE_NOTE}".strip()
+        if NO_SOURCE_NOTE.removesuffix(".") not in note:
+            message = LEGACY_NO_SOURCE_NOTE if legacy else NO_SOURCE_NOTE
+            note = f"{note} {message}".strip()
     return note
 
 
@@ -146,8 +172,57 @@ def _verify_key(url: str) -> str:
     return hashlib.sha256(url.encode()).hexdigest()[:20]  # the key grade.py files pages under
 
 
-def score(run_dir: Path, *, set_root: Path | None = None,
-          history: Sequence[Mapping[str, Any]] = ()) -> dict[str, Any]:
+def _source_indices(cell: Mapping[str, Any]) -> dict[str, int]:
+    render = cell.get("render") or {}
+    source_rows = render.get("sources")
+    if source_rows is not None:
+        return {
+            s["url"]: s.get("n", n)
+            for n, s in enumerate(source_rows, 1)
+            if s.get("url")
+        }
+    if cell.get("items"):
+        urls = [item["url"] for item in cell["items"]]
+    elif cell.get("response") and cell.get("kind") != "results":
+        _, urls = _answer_material(cell)
+    else:
+        urls = []
+    return {url: n for n, url in enumerate(urls, 1)}
+
+
+def _uncitable(cell: Mapping[str, Any], kind: str) -> bool:
+    if kind != "answer":
+        return False
+    render = cell.get("render") or {}
+    if "uncitable" in render:
+        return render["uncitable"] is True
+    count = render.get("citations_count", cell.get("citations_count"))
+    return type(count) is int and count == 0
+
+
+def _grading_spend(grading: Mapping[str, Any]) -> dict[str, Any] | None:
+    meter = grading.get("grading_cost")
+    if meter is None:
+        return None
+    by_role = meter["by_role"]
+    known_usd = sum(role["known_usd"] for role in by_role.values())
+    complete = not (
+        meter["legacy_unmetered"]
+        or any(role["unpriced_calls"] for role in by_role.values())
+    )
+    return {
+        **meter,
+        "known_usd": known_usd,
+        "total_usd": known_usd if complete else None,
+    }
+
+
+def score(
+    run_dir: Path,
+    *,
+    set_root: Path | None = None,
+    history: Sequence[Mapping[str, Any]] = (),
+) -> dict[str, Any]:
     manifest = read_json(run_dir / "manifest.json")
     grading = read_json(run_dir / "grading" / "grading.json")
     arms = sorted(manifest["profiles"])
@@ -172,21 +247,63 @@ def score(run_dir: Path, *, set_root: Path | None = None,
     claims = load_claims(run_dir)
     support = supported_claims(run_dir, claims)
     by_id = {(qid, c["id"]): c for qid, qc in claims.items() for c in qc}
+    renders = {}
+    for path in (run_dir / "grading" / "extract").glob("*/*.json"):
+        if stats := read_json(path).get("render"):
+            renders[path.parent.name, path.stem] = stats
+    source_indices = {
+        key: _source_indices({**cell, "render": renders.get(key, cell.get("render"))})
+        for key, cell in cells.items()
+        if key[0] in claims
+    }
+    captures = {}
+    for path in (run_dir / "grading" / "verify").glob("*.json"):
+        doc = read_json(path)
+        captures[doc["url"]] = (doc.get("capture"), doc.get("resolved_url"))
+    for url in sorted(
+        {c["url"] for c in by_id.values() if c.get("url")} - captures.keys()
+    ):
+        path = run_dir / "grading" / "pages" / f"{_verify_key(url)}.json"
+        if path.is_file():
+            page = read_json(path)
+            captures[url] = (page_capture_status(page), page.get("resolved_url"))
 
     def verdict(c: Mapping[str, Any]) -> str:
         if not c.get("url"):
             return "uncited"
-        return {1: "supported", 0: "unsupported", None: "unverifiable"}[support.get((c["question_id"], c["id"]))]
+        status, _ = captures.get(c["url"], (None, None))
+        if status and status != "captured":
+            return "unverifiable"
+        return {1: "supported", 0: "unsupported", None: "unjudged"}[
+            support.get((c["question_id"], c["id"]))
+        ]
 
     def claim_view(c: Mapping[str, Any], qid: str) -> dict[str, Any]:
         key = _verify_key(c["url"]) if c.get("url") else None
+        capture_status, resolved_url = captures.get(c.get("url"), (None, None))
+        source_index = c.get("source_index", c.get("source"))
+        if type(source_index) is not int:
+            source_index = source_indices.get((qid, c["arm_id"]), {}).get(c.get("url"))
         return {
-            "id": c["id"], "arm": c["arm_id"], "text": c["text"], "url": c.get("url"),
+            "id": c["id"],
+            "arm": c["arm_id"],
+            "text": c["text"],
+            "url": c.get("url"),
             "verdict": verdict(c),
-            "links": {"cell": link("cells", qid, f"{c['arm_id']}.json"),
-                      "extract": link("grading", "extract", qid, f"{c['arm_id']}.json"),
-                      "verify": link("grading", "verify", f"{key}.json") if key else None,
-                      "page": link("grading", "pages", f"{key}.json") if key else None},
+            "source_index": source_index,
+            "capture_status": capture_status,
+            **(
+                {"resolved_url": resolved_url}
+                if resolved_url and resolved_url != c.get("url")
+                else {}
+            ),
+            **{k: c[k] for k in ("quote", "quote_found") if k in c},
+            "links": {
+                "cell": link("cells", qid, f"{c['arm_id']}.json"),
+                "extract": link("grading", "extract", qid, f"{c['arm_id']}.json"),
+                "verify": link("grading", "verify", f"{key}.json") if key else None,
+                "page": link("grading", "pages", f"{key}.json") if key else None,
+            },
         }
 
     # Clusters per question, un-blinded: which arms found and which earned each one.
@@ -194,11 +311,18 @@ def score(run_dir: Path, *, set_root: Path | None = None,
     for qid in qids:
         cpath, jpath = run_dir / "grading" / "clusters" / f"{qid}.json", run_dir / "grading" / "judge" / f"{qid}.json"
         values = read_json(jpath)["values"] if jpath.is_file() else {}
+        cluster_doc = read_json(cpath) if cpath.is_file() else {}
         views = []
-        for cl in read_json(cpath)["clusters"] if cpath.is_file() else []:
+        for cl in cluster_doc.get("clusters", []):
             members = [by_id[(qid, m)] for m in cl["members"] if (qid, m) in by_id]
-            credited = sorted({m["arm_id"] for m in members if support.get((qid, m["id"])) == 1})
-            judged = values.get(cl["id"], {}) if credited else {}
+            credited = sorted(
+                {m["arm_id"] for m in members if verdict(m) == "supported"}
+            )
+            judged = (
+                values.get(cl["id"], {})
+                if credited and not cluster_doc.get("truncated")
+                else {}
+            )
             view = {"id": cl["id"], "value": judged.get("score"), "reason": judged.get("reason"),
                     "credited": credited, "found_by": sorted({m["arm_id"] for m in members}),
                     "unique": len(credited) == 1 and bool(judged.get("score")),
@@ -207,12 +331,24 @@ def score(run_dir: Path, *, set_root: Path | None = None,
             if view["value"]:
                 insights[cl["id"]] = {**view, "question_id": qid}
         views.sort(key=lambda v: (-(v["value"] or -1), v["id"]))
-        questions.append({"id": qid, "text": texts.get(qid, {}).get("text", ""),
-                          "freshness_days": texts.get(qid, {}).get("freshness_days"),
-                          "clusters": views,
-                          "links": {"clusters": link("grading", "clusters", f"{qid}.json"),
-                                    "judge": link("grading", "judge", f"{qid}.json"),
-                                    "query_writer": link("query-writer", f"{qid}.json")}})
+        questions.append(
+            {
+                "id": qid,
+                "text": texts.get(qid, {}).get("text", ""),
+                "freshness_days": texts.get(qid, {}).get("freshness_days"),
+                "clusters": views,
+                "dedup": {
+                    k: cluster_doc[k]
+                    for k in ("pairs_considered", "pairs_judged", "truncated")
+                    if k in cluster_doc
+                },
+                "links": {
+                    "clusters": link("grading", "clusters", f"{qid}.json"),
+                    "judge": link("grading", "judge", f"{qid}.json"),
+                    "query_writer": link("query-writer", f"{qid}.json"),
+                },
+            }
+        )
     pooled = sum(c["value"] for c in insights.values())
     owned = {a: {cid for cid, c in insights.items() if a in c["credited"]} for a in arms}
     per_q = {a: {q: {"insights": 0, "weighted": 0, "unique_insights": 0, "unique_weighted": 0}
@@ -235,14 +371,33 @@ def score(run_dir: Path, *, set_root: Path | None = None,
     for arm in arms:
         entry = manifest["profiles"][arm]
         profile, imported = entry.get("profile", {}), bool(entry.get("imported"))
+        kind = profile.get("kind") or (
+            "results" if arm.split(".")[1] == "search" else "answer"
+        )
         arm_cells = [(q, cells[(q, arm)]) for q in qids if (q, arm) in cells]
         ok = [c for _, c in arm_cells if c.get("status") == "ok"]
         own = [c for qc in claims.values() for c in qc if c["arm_id"] == arm]
         verdicts = [verdict(c) for c in own]
-        counts = {k: verdicts.count(k) for k in ("supported", "unsupported", "uncited", "unverifiable")}
-        counts.update(claims=len(own), cells=len(arm_cells), cells_ok=len(ok), questions_run=len(ran[arm]),
-                      questions_with_insight=sum(1 for q in qids if per_q[arm][q]["weighted"]))
-        checked = counts["supported"] + counts["unsupported"] + counts["uncited"]
+        counts = {
+            k: verdicts.count(k)
+            for k in ("supported", "unsupported", "uncited", "unverifiable", "unjudged")
+        }
+        counts.update(
+            claims=len(own),
+            cells=len(arm_cells),
+            cells_ok=len(ok),
+            questions_run=len(ran[arm]),
+            questions_with_insight=sum(1 for q in qids if per_q[arm][q]["weighted"]),
+            uncitable_cells=sum(
+                _uncitable(
+                    {**c, "render": renders.get((q, arm), c.get("render"))},
+                    c.get("kind") or kind,
+                )
+                for q, c in arm_cells
+                if c.get("status") == "ok"
+            ),
+        )
+        checked = counts["supported"] + counts["unsupported"]
         cost_known = not (imported and entry.get("cost_basis") == "unknown")
         cost = sum(float(c.get("cost", {}).get("usd") or 0.0) for _, c in arm_cells)
         latency = [float(c["latency_ms"]) for c in ok if c.get("latency_ms") is not None]
@@ -262,24 +417,50 @@ def score(run_dir: Path, *, set_root: Path | None = None,
         def plain(value: Any, n: int, source: list[str], ci: list[float] | None = None) -> dict[str, Any]:
             return {"value": value, "n": n, "ci95": ci, "links": source}
 
+        def rate(name: str, n: int) -> dict[str, Any]:
+            count = counts[name]
+            return plain(
+                round(count / n, 4) if n else None,
+                n,
+                claim_links,
+                [round(x, 4) for x in wilson(count, n)] if n else None,
+            )
+
         m = {name: boot(name) for name in ("insights", "weighted", "unique_insights", "unique_weighted")}
-        lo, hi = wilson(counts["unsupported"] + counts["uncited"], checked)
         m.update(
-            weighted_per_question=plain(round(m["weighted"]["value"] / len(ran[arm]), 2) if ran[arm] else None,
-                                        len(ran[arm]), insight_links),
-            share_of_pool=plain(round(m["weighted"]["value"] / pooled, 4) if pooled else None,
-                                len(insights), insight_links),
-            unsupported_rate=plain(round((counts["unsupported"] + counts["uncited"]) / checked, 4)
-                                   if checked else None, checked, claim_links,
-                                   [round(lo, 4), round(hi, 4)] if checked else None),
-            cost_usd=plain(round(cost, 4) if cost_known else None, len(arm_cells), cell_links),
-            cost_per_insight=plain(round(cost / m["insights"]["value"], 4)
-                                   if cost_known and m["insights"]["value"] else None,
-                                   m["insights"]["value"], cell_links + insight_links),
-            cost_per_unique_insight=plain(round(cost / m["unique_insights"]["value"], 4)
-                                          if cost_known and m["unique_insights"]["value"] else None,
-                                          m["unique_insights"]["value"], cell_links + insight_links),
-            latency_p50_ms=plain(round(pct(latency, 0.5)) if latency else None, len(latency), cell_links),
+            weighted_per_question=plain(
+                round(m["weighted"]["value"] / len(ran[arm]), 2) if ran[arm] else None,
+                len(ran[arm]),
+                insight_links,
+            ),
+            share_of_pool=plain(
+                round(m["weighted"]["value"] / pooled, 4) if pooled else None,
+                len(insights),
+                insight_links,
+            ),
+            uncited_rate=rate("uncited", len(own)),
+            unsupported_rate=rate("unsupported", checked),
+            unverifiable_rate=rate("unverifiable", len(own) - counts["uncited"]),
+            cost_usd=plain(
+                round(cost, 4) if cost_known else None, len(arm_cells), cell_links
+            ),
+            cost_per_insight=plain(
+                round(cost / m["insights"]["value"], 4)
+                if cost_known and m["insights"]["value"]
+                else None,
+                m["insights"]["value"],
+                cell_links + insight_links,
+            ),
+            cost_per_unique_insight=plain(
+                round(cost / m["unique_insights"]["value"], 4)
+                if cost_known and m["unique_insights"]["value"]
+                else None,
+                m["unique_insights"]["value"],
+                cell_links + insight_links,
+            ),
+            latency_p50_ms=plain(
+                round(pct(latency, 0.5)) if latency else None, len(latency), cell_links
+            ),
         )
         metrics[arm] = m
         docs = profile.get("docs") or entry.get("docs") or []
@@ -289,8 +470,7 @@ def score(run_dir: Path, *, set_root: Path | None = None,
                 "vendor": profile.get("arm", arm.split(".")[0]),
                 "operation": profile.get("operation", arm.split(".")[1]),
                 "variant": profile.get("variant"),
-                "kind": profile.get("kind")
-                or ("results" if arm.split(".")[1] == "search" else "answer"),
+                "kind": kind,
                 "imported": imported,
                 "label": entry.get("label"),
                 "note": arm_note({"note": entry.get("note"), "counts": counts}) or None,
@@ -327,8 +507,21 @@ def score(run_dir: Path, *, set_root: Path | None = None,
     for q in questions:
         weights = {a: per_q[a][q["id"]]["weighted"] for a in arms}
         top = max(weights.values(), default=0)
-        q.update(weighted=weights, top_weighted=top,
-                 winners=sorted(a for a in arms if top and weights[a] == top))
+        union = sum(bool(c["value"]) for c in q["clusters"])
+        q.update(
+            weighted=weights,
+            top_weighted=top,
+            winners=sorted(a for a in arms if top and weights[a] == top),
+            pooled_headroom={
+                "union_insights": union,
+                "share_by_arm": {
+                    a: round(per_q[a][q["id"]]["insights"] / union, 4)
+                    if union
+                    else None
+                    for a in arms
+                },
+            },
+        )
 
     tests = []
     for other in ranked[1:]:
@@ -345,7 +538,42 @@ def score(run_dir: Path, *, set_root: Path | None = None,
 
     shas = {a: manifest["profiles"][a]["sha256"] for a in arms}
     models = {k: grading.get(k) for k in ("extractor", "judge")}
-    key = hashlib.sha256(json.dumps([manifest["set_sha256"], shas, models], sort_keys=True).encode()).hexdigest()[:16]
+    default_render = grading.get("answer_render_version", "render-v1")
+    render_versions = {
+        str(stats.get("version") or default_render) for stats in renders.values()
+    }
+    render_versions.update(
+        str(c["render"]["version"])
+        for c in cells.values()
+        if (c.get("render") or {}).get("version")
+    )
+    method_versions = {
+        "extraction": grading.get("extraction_version", "extract-v1"),
+        "render": ", ".join(sorted(render_versions)) or default_render,
+        "verify": grading.get("verify_version", "insight-verify-v1"),
+        "report": REPORT_VERSION,
+    }
+    extract_mode = grading.get("extract_mode", "per-cell")
+    cluster_version = grading.get("cluster_version", "insight-cluster-v1")
+    key_inputs = [manifest["set_sha256"], shas, models]
+    # The frozen v1 score keys can still be reconstructed from published data.
+    if (
+        method_versions["extraction"],
+        method_versions["render"],
+        method_versions["verify"],
+        extract_mode,
+        cluster_version,
+    ) != (
+        "extract-v1",
+        "render-v1",
+        "insight-verify-v1",
+        "per-cell",
+        "insight-cluster-v1",
+    ):
+        key_inputs.append([method_versions, extract_mode, cluster_version])
+    key = hashlib.sha256(json.dumps(key_inputs, sort_keys=True).encode()).hexdigest()[
+        :16
+    ]
     imported = [{"arm_id": r["arm_id"], "label": r["label"], "note": r["note"],
                  "cost_basis": manifest["profiles"][r["arm_id"]].get("cost_basis"),
                  "reported_usd": manifest["profiles"][r["arm_id"]].get("reported_usd"),
@@ -358,6 +586,19 @@ def score(run_dir: Path, *, set_root: Path | None = None,
     caveats = [f"One run on one day: n = {len(qids)} questions at most; treat small gaps as noise.",
                "The extractor and judges are models; verdicts and values were not checked by hand.",
                "Strict credit: an arm earns a finding only if its own cited page supports it."]
+    if any(
+        a["vendor"].startswith(("google", "gemini"))
+        or a["arm_id"].startswith(("google", "gemini"))
+        for a in arm_rows
+    ):
+        caveats.append(GOOGLE_COVERAGE)
+    caveats.extend(grading.get("capture_warnings", []))
+    if truncated := [q["id"] for q in questions if q["dedup"].get("truncated")]:
+        caveats.append(
+            f"Deduplication stopped before judging every candidate for {', '.join(truncated)}."
+        )
+    if unjudged := sum(a["counts"]["unjudged"] for a in arm_rows):
+        caveats.append(f"{unjudged} cited claims have no verification verdict.")
     if unverified:
         caveats.append(f"{unverified} profile fields are unverified against vendor docs; see the profile table.")
     if subset:
@@ -376,26 +617,61 @@ def score(run_dir: Path, *, set_root: Path | None = None,
     previous_path = run_dir / "report" / "summary.json"
     previous = read_json(previous_path) if previous_path.is_file() else {}
     return {
-        **({"corrections": previous["corrections"]} if "corrections" in previous else {}),
-        "schema": "sew-insight-summary", "schema_version": SCHEMA_VERSION,
-        "run": {"run_id": manifest["run_id"], "run_date": manifest["run_date"],
-                "set_sha256": manifest["set_sha256"], "shared_sha256": manifest.get("shared_sha256"),
-                "seed": grading["seed"], "graded_at": grading.get("updated_at"),
-                "extractor": models["extractor"], "judge": models["judge"], "comparable_key": key,
-                "links": {"manifest": link("manifest.json"), "ledger": link("ledger.json"),
-                          "grading": link("grading", "grading.json")}},
-        "set": {"set_id": manifest["set_id"], "title": set_doc.get("title") or manifest["set_id"],
-                "context": set_doc.get("context_for_judges"), "questions": len(qids),
-                "sponsor": sponsor},
-        "arms": arm_rows, "ranked": ranked, "metrics": metrics,
-        "pool": {"clusters": sum(len(q["clusters"]) for q in questions), "insights": len(insights),
-                 "weighted": pooled},
-        "overlap": {"arms": arms, "matrix": [[len(owned[a] & owned[b]) for b in arms] for a in arms]},
-        "greedy": greedy, "questions": questions, "paired_tests": tests,
-        "spend": {"by_arm": {a: round(float(ledger["spent"].get(a, 0.0)), 4) for a in arms},
-                  "total_usd": round(sum(float(v) for v in ledger["spent"].values()), 4),
-                  "max_usd": ledger.get("max_usd"), "links": links(link("ledger.json"))},
-        "imported": imported, "caveats": caveats,
+        **(
+            {"corrections": previous["corrections"]}
+            if "corrections" in previous
+            else {}
+        ),
+        "schema": "sew-insight-summary",
+        "schema_version": SCHEMA_VERSION,
+        "method_versions": method_versions,
+        "run": {
+            "run_id": manifest["run_id"],
+            "run_date": manifest["run_date"],
+            "set_sha256": manifest["set_sha256"],
+            "shared_sha256": manifest.get("shared_sha256"),
+            "seed": grading["seed"],
+            "graded_at": grading.get("updated_at"),
+            "extractor": models["extractor"],
+            "judge": models["judge"],
+            "comparable_key": key,
+            "links": {
+                "manifest": link("manifest.json"),
+                "ledger": link("ledger.json"),
+                "grading": link("grading", "grading.json"),
+            },
+        },
+        "set": {
+            "set_id": manifest["set_id"],
+            "title": set_doc.get("title") or manifest["set_id"],
+            "context": set_doc.get("context_for_judges"),
+            "questions": len(qids),
+            "sponsor": sponsor,
+        },
+        "arms": arm_rows,
+        "ranked": ranked,
+        "metrics": metrics,
+        "pool": {
+            "clusters": sum(len(q["clusters"]) for q in questions),
+            "insights": len(insights),
+            "weighted": pooled,
+        },
+        "overlap": {
+            "arms": arms,
+            "matrix": [[len(owned[a] & owned[b]) for b in arms] for a in arms],
+        },
+        "greedy": greedy,
+        "questions": questions,
+        "paired_tests": tests,
+        "spend": {
+            "by_arm": {a: round(float(ledger["spent"].get(a, 0.0)), 4) for a in arms},
+            "total_usd": round(sum(float(v) for v in ledger["spent"].values()), 4),
+            "grading": _grading_spend(grading),
+            "max_usd": ledger.get("max_usd"),
+            "links": links(link("ledger.json")),
+        },
+        "imported": imported,
+        "caveats": caveats,
         "cells_to_note": {"incomplete": incomplete, "off_day": off_day},
         "comparable_runs": [h for h in history if h.get("comparable_key") == key],
     }
@@ -436,10 +712,22 @@ def _model(desc: Mapping[str, Any] | None) -> str:
     return f"{desc.get('harness')} / {desc.get('model')}" if desc else "not recorded"
 
 
+def _method_versions_line(versions: Mapping[str, str]) -> str:
+    return (
+        "Method versions — "
+        + ", ".join(
+            f"{stage} `{versions[stage]}`"
+            for stage in ("extraction", "render", "verify", "report")
+        )
+        + "."
+    )
+
+
 def render(summary: Mapping[str, Any], *, base: str = "") -> str:
     """The human report. ``base`` prefixes the bundle's own files (summary, dashboard)."""
     run, metrics, n = summary["run"], summary["metrics"], summary["set"]["questions"]
     arms = {a["arm_id"]: a for a in summary["arms"]}
+    split_rates = summary["schema_version"] >= 3
 
     def name(arm: str) -> str:
         tags = [t for t, on in (("imported", arms[arm]["imported"]), ("variant", arms[arm]["variant"]),
@@ -451,6 +739,8 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
              f"judge {_model(run['judge'])}; seed {run['seed']}; comparable key `{run['comparable_key']}`. "
              f"{md_link('Interactive dashboard', base + 'dashboard.html')} | "
              f"{md_link('summary.json', base + 'summary.json')}", ""]
+    if versions := summary.get("method_versions"):
+        lines += [_method_versions_line(versions), ""]
     if summary["set"]["sponsor"]:
         s = summary["set"]["sponsor"]
         lines += [f"> **Sponsor disclosure.** {s['name']} sponsored this study. {s['disclosure']}", ""]
@@ -458,26 +748,55 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
         lines += (
             ["## Corrections", ""] + [f"- {c}" for c in summary["corrections"]] + [""]
         )
-    lines += ["## Read this first", ""] + [f"- {c}" for c in summary["caveats"]] + [
-        "", "## Arms", "",
-        "Insight counts and weighted scores carry 95% question-bootstrap intervals; the unsupported rate "
-        "carries a Wilson interval.", "",
-        "| Arm | Qs | Insights | Weighted | Weighted / Q | Unique | Share | Cost | Per insight | Per unique "
-        "| p50 latency | Unsupported | Cells ok |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    lines += (
+        ["## Read this first", ""]
+        + [f"- {c}" for c in summary["caveats"]]
+        + ["", "## Arms", ""]
+    )
+    if split_rates:
+        lines += [
+            "Uncited uses all claims. Unsupported uses claims judged on their cited pages. Unverifiable uses "
+            "all cited claims and counts page capture failures. Rates show Wilson intervals. Insight counts "
+            "and weighted scores show 95% question-bootstrap intervals.",
+            "",
+        ]
+    else:
+        lines += [
+            "Insight counts and weighted scores carry 95% question-bootstrap intervals; "
+            "the unsupported rate carries a Wilson interval.",
+            "",
+        ]
+    cost_label = "Vendor cost" if split_rates else "Cost"
+    lines += [
+        f"| Arm | Qs | Insights | Weighted | Weighted / Q | Unique | Share | {cost_label} | Per insight "
+        "| Per unique | p50 latency | "
+        + (
+            "Uncited | Unsupported | Unverifiable | Uncitable cells | "
+            if split_rates
+            else "Unsupported | "
+        )
+        + "Cells ok |",
+        "| --- |" + " ---: |" * (15 if split_rates else 12),
+    ]
     for arm in summary["ranked"]:
         m, row = metrics[arm], arms[arm]
         latency = m["latency_p50_ms"]["value"]
         label = name(arm)
-        if note := arm_note(row):
-            label += ": " + note.replace("|", "\\|").replace("\n", " ")
+        if note := arm_note(row, legacy=not split_rates):
+            label += (" — " if split_rates else ": ") + _cell(note)
+        rate_cells = _ci(m["unsupported_rate"], _pct)
+        if split_rates:
+            rate_cells = (
+                f"{_ci(m['uncited_rate'], _pct)} | {rate_cells} | "
+                f"{_ci(m['unverifiable_rate'], _pct)} | {row['counts']['uncitable_cells']}"
+            )
         lines.append(
             f"| {label} | {row['counts']['questions_run']} | {_ci(m['insights'])} | {_ci(m['weighted'])} "
             f"| {m['weighted_per_question']['value']} | {_ci(m['unique_insights'])} "
             f"| {_pct(m['share_of_pool']['value'])} | {_money(m['cost_usd']['value'])} "
             f"| {_money(m['cost_per_insight']['value'])} | {_money(m['cost_per_unique_insight']['value'])} "
             f"| {'n/a' if latency is None else f'{latency / 1000:.1f} s'} "
-            f"| {_ci(m['unsupported_rate'], _pct)} | {row['counts']['cells_ok']}/{row['counts']['cells']} |"
+            f"| {rate_cells} | {row['counts']['cells_ok']}/{row['counts']['cells']} |"
         )
     pool = summary["pool"]
     lines += ["", f"Pooled: {pool['insights']} insights of {pool['clusters']} claim clusters, weighted "
@@ -502,15 +821,38 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
         for cl in q["clusters"]:
             if cl["unique"]:
                 claim = next(c for c in cl["claims"] if c["arm"] == cl["credited"][0] and c["verdict"] == "supported")
-                lines.append(f"| {cl['value']} | {cl['credited'][0]} | {q['id']} | {_cell(claim['text'])} "
-                             f"| {md_link('page', claim['url'])} | {md_link('cell', claim['links']['cell'])}, "
-                             f"{md_link('verify', claim['links']['verify'])}, {md_link('captured page', claim['links']['page'])} |")
-    lines += ["", "## Per question", "", "| Question | Top weighted | Winner(s) | Insights | Raw |",
-              "| --- | ---: | --- | ---: | --- |"]
+                lines.append(
+                    f"| {cl['value']} | {cl['credited'][0]} | {q['id']} | {_cell(claim['text'])} "
+                    f"| {md_link('page', claim.get('resolved_url') or claim['url'])} "
+                    f"| {md_link('cell', claim['links']['cell'])}, "
+                    f"{md_link('verify', claim['links']['verify'])}, {md_link('captured page', claim['links']['page'])} |"
+                )
+    lines += ["", "## Per question", ""]
+    if split_rates:
+        lines += [
+            "Pooled headroom counts the union of distinct verified insights. Each arm's share is its insight "
+            "count divided by that union.",
+            "",
+            "| Question | Top weighted | Winner(s) | Pooled insights | Share by arm | Raw |",
+            "| --- | ---: | --- | ---: | --- | --- |",
+        ]
+    else:
+        lines += [
+            "| Question | Top weighted | Winner(s) | Insights | Raw |",
+            "| --- | ---: | --- | ---: | --- |",
+        ]
     for q in summary["questions"]:
         raw = ", ".join(md_link(k.replace("_", "-"), v) for k, v in q["links"].items() if v) or "-"
-        lines.append(f"| {q['id']} | {q['top_weighted']} | {', '.join(q['winners']) or 'none'} "
-                     f"| {sum(1 for c in q['clusters'] if c['value'])} | {raw} |")
+        found = str(sum(1 for c in q["clusters"] if c["value"]))
+        if headroom := q.get("pooled_headroom"):
+            shares = ", ".join(
+                f"{a} {_pct(v)}" for a, v in headroom["share_by_arm"].items()
+            )
+            found = f"{headroom['union_insights']} | {shares}"
+        lines.append(
+            f"| {q['id']} | {q['top_weighted']} | {', '.join(q['winners']) or 'none'} "
+            f"| {found} | {raw} |"
+        )
     lines += ["", "## Is the lead real?", "",
               f"Leader against each arm on per-question weighted insight: exact two-sided sign test (ties dropped), "
               f"Holm-adjusted, and a seeded {BOOTSTRAP}-resample question bootstrap of the total difference.", "",
@@ -531,6 +873,31 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
         lines += [f"| {h['run_id']} | " + " | ".join(str(h["weighted"].get(a, "-")) for a in summary["ranked"]) + " |"
                   for h in summary["comparable_runs"]]
     spend = summary["spend"]
+    if split_rates:
+        lines += ["", "## Spend", "", f"Vendor ledger {_money(spend['total_usd'])}."]
+        if grading := spend.get("grading"):
+            cost = _money(grading["total_usd"])
+            if grading["total_usd"] is None:
+                cost = (
+                    f"{_money(grading['known_usd'])} priced so far. Total unavailable"
+                )
+            lines += [
+                f"Grading {cost}. Model prices and their sources are recorded with each role in `summary.json`.",
+                "",
+                "| Grading role | Calls | Input | Cached input | Output | Reasoning | Priced spend | Unpriced calls |",
+                "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            ]
+            for role, usage in grading["by_role"].items():
+                tokens = " | ".join(
+                    f"{usage['tokens'][k]:,}" if usage["usage_records"] else "n/a"
+                    for k in ("input", "cached_input", "output", "reasoning")
+                )
+                lines.append(
+                    f"| {role} | {usage['calls']} | {tokens} | {_money(usage['known_usd'])} "
+                    f"| {usage['unpriced_calls']} |"
+                )
+        else:
+            lines.append("Grading cost was unmetered.")
     lines += ["", "## Raw data", "",
               f"- Run manifest: {md_link('manifest.json', run['links']['manifest'])}; spend ledger: "
               f"{md_link('ledger.json', run['links']['ledger'])} (${spend['total_usd']:,.4f} recorded); "

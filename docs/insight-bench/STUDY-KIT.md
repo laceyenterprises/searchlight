@@ -134,9 +134,10 @@ sew insight publish --run RUN --to reports/YYYY-MM-DD-SLUG/
     sanitized data;
   - a link from `reports/README.md`.
 
-  Captured pages and full vendor answers never leave the machine that ran the study: result text is
-  cut to 300-character excerpts, and links to the full files read *local only*. Credentials are
-  never written anywhere.
+  Captured pages, result text and raw vendor responses stay on the machine that ran the study.
+  Published items carry text hashes, character counts and clipping flags. Claim records carry
+  verdicts and capture statuses, with source indices and short quotes when available.
+  Links to local files read *local only*.
 
 ## 6. Fairness and disclosure rules
 

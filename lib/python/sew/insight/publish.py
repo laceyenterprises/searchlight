@@ -4,8 +4,8 @@ The bundle follows the 2026-09 head-to-head precedent: the report (summary.json,
 REPORT.md, dashboard.html), the question set, the frozen profiles, generated
 methodology and reproduction notes, and sanitized data.
 
-Sanitizing keeps claims, URLs, verdicts, values, metadata and short excerpts
-(at most 300 characters). It drops full page text and full vendor answer
+Sanitizing keeps claims, URLs, verdicts, values, digests and clipping metadata.
+It drops result text, full page text and full vendor answer
 bodies: captured pages are never copied, a cell's raw response becomes a
 ``local_only`` stub, and every link to a dropped file reads ``local-only:``.
 Credentials were never written in the first place; headers keep their slots.
@@ -13,6 +13,7 @@ Credentials were never written in the first place; headers keep their slots.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shlex
@@ -23,29 +24,69 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from ..catalog import module_root
-from .catalog import SET_DIR, InsightError, load_set
-from .report import LOCAL_ONLY, score, write_bundle
-from .run import read_json, write_json
+from .catalog import SET_DIR, InsightError, Profile, load_set, parse_profile
+from .report import LOCAL_ONLY, _method_versions_line, score, write_bundle
+from .run import _normalized, _text, read_json, write_json
 
 SLUG = re.compile(r"\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]{1,60}")
-EXCERPT = 300
 COPIED = ("manifest.json", "ledger.json", "query-writer", "grading/grading.json", "grading/extract",
           "grading/clusters", "grading/verify", "grading/judge", "cells")
 
 
-def excerpt(text: Any) -> str:
-    text = str(text or "")
-    return text if len(text) <= EXCERPT else text[: EXCERPT - 1].rstrip() + "…"
+def _text_sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def sanitize_cell(cell: Mapping[str, Any]) -> dict[str, Any]:
+def sanitize_cell(
+    cell: Mapping[str, Any], profile: Profile | None = None
+) -> dict[str, Any]:
     out = dict(cell)
+    items = cell.get("items") or []
+    delivered = {}
+    raw = cell.get("response")
+    if profile is not None and any(
+        (i.get("chars_delivered") or 0) > len(i.get("text") or "") for i in items
+    ):
+        # The run stores a clipped item and, when available, its full raw
+        # response. Replay the same normalization and longest-duplicate rule.
+        if raw is not None and not (isinstance(raw, Mapping) and "_truncated" in raw):
+            for row in _normalized(profile, raw):
+                url = str(row.get("url") or row.get("link") or "")
+                text = _text(row)
+                if len(text) > len(delivered.get(url, "")):
+                    delivered[url] = text
     if "response" in out:
-        raw = out["response"]
         out["response"] = {"local_only": True,
                            "chars": len(raw if isinstance(raw, str) else json.dumps(raw, default=str))}
-    out["items"] = [{**{k: v for k, v in item.items() if k != "page_text"}, "text": excerpt(item.get("text"))}
-                    for item in cell.get("items") or []]
+    out["items"] = []
+    for item in items:
+        text = item.get("text") or ""
+        count = item.get("chars_delivered")
+        if count is None:
+            count = len(text)
+        clip = count > len(text)
+        full = delivered.get(item.get("url")) if clip else text
+        view = {
+            k: item[k] for k in ("url", "title", "published", "post_step") if k in item
+        }
+        view.update(
+            sha256=_text_sha(full)
+            if full is not None and len(full) == count and full.startswith(text)
+            else None,
+            sha256_kept=_text_sha(text),
+            chars_delivered=count,
+            chars_kept=len(text),
+            clip=clip,
+        )
+        if page := item.get("page_text"):
+            page_chars = item.get("page_chars_delivered", len(page))
+            view.update(
+                page_sha256_kept=_text_sha(page),
+                page_chars_delivered=page_chars,
+                page_chars_kept=len(page),
+                page_clip=page_chars > len(page),
+            )
+        out["items"].append(view)
     return out
 
 
@@ -56,7 +97,7 @@ def relink(value: Any) -> Any:
         kept = any(target == c or target.startswith(c + "/") for c in COPIED)
         return f"data/{target}" if kept else f"{LOCAL_ONLY}{target}"
     if isinstance(value, Mapping):
-        return {k: relink(v) for k, v in value.items()}
+        return {k: v if k in ("text", "quote") else relink(v) for k, v in value.items()}
     if isinstance(value, list):
         return [relink(v) for v in value]
     return value
@@ -64,36 +105,65 @@ def relink(value: Any) -> Any:
 
 def _methodology(summary: Mapping[str, Any], manifest: Mapping[str, Any]) -> str:
     run, s = summary["run"], summary["set"]
-    lines = [f"# Methodology: {s['title']} ({run['run_date']})", "",
-             "This study ran the Searchlight insight bench (INS). Every question in the set went to every arm "
-             "on the same day, with each vendor's request frozen in a profile taken from that vendor's own "
-             "documentation. One fixed extractor model turned each arm's returned content into atomic claims; "
-             "claims were pooled and clustered per question; each claim was checked on the page it cites; and "
-             "a blind judge valued the verified clusters 0-3 against the reader context. The bench's README "
-             "and provider best-practices page are `docs/insight-bench/` in the Searchlight repository.", "",
-             "## Scoring", "",
-             "- **Strict credit.** An arm earns a cluster only when one of its own claims there is supported by "
-             "the page that claim cites. A claim with no source counts as unsupported.",
-             "- **Insight** is an earned cluster valued 1-3 (3 decision-changing, 2 new design detail, "
-             "1 corroborating); **unique** means exactly one arm earned it.",
-             "- **Intervals.** Counts carry 95% question-bootstrap intervals, and the unsupported rate a Wilson "
-             "interval; the leader is compared with each arm by an exact sign test with Holm adjustment.", "",
-             "## Grading", "",
-             f"- Extractor: {run['extractor']}; judge: {run['judge']}; blinding seed {run['seed']}.",
-             "- Judging payloads carried no arm labels, the value judge saw clusters in a seeded shuffle "
-             "without URLs, and tested vendors' brand names were redacted from findings.", "",
-             "## Arms", "", "| Arm | Kind | Profile sha256 | Unverified fields |", "| --- | --- | --- | ---: |"]
+    lines = [
+        f"# Methodology: {s['title']} ({run['run_date']})",
+        "",
+        "This study ran the Searchlight insight bench (INS). Every question in the set went to every arm "
+        "on the same day, with each vendor's request frozen in a profile taken from that vendor's own "
+        "documentation. One fixed extractor model turned each arm's returned content into atomic claims; "
+        "claims were pooled and clustered per question; each claim was checked on the page it cites; and "
+        "a blind judge valued the verified clusters 0-3 against the reader context. The bench's README "
+        "and provider best-practices page are `docs/insight-bench/` in the Searchlight repository.",
+        "",
+        "## Scoring",
+        "",
+        "- **Strict credit.** An arm earns a cluster only when one of its own claims there is supported by "
+        "the page that claim cites.",
+        "- **Insight** is an earned cluster valued 1-3 (3 decision-changing, 2 new design detail, "
+        "1 corroborating); **unique** means exactly one arm earned it.",
+        "- **Headroom.** Each question reports the union of distinct verified insights and each arm's "
+        "share of that union.",
+        "- **Citation outcomes.** Uncited is a share of all claims. Unsupported is a share of claims "
+        "judged on their cited pages. Unverifiable is the share of cited claims whose captures failed. "
+        "Answer cells explicitly marked as having no citations are counted separately.",
+        "- **Intervals.** Counts carry 95% question-bootstrap intervals and the citation rates carry Wilson "
+        "intervals. The leader is compared with each arm by an exact sign test with Holm adjustment.",
+        "",
+        "## Grading",
+        "",
+        f"- Extractor: {run['extractor']}; judge: {run['judge']}; blinding seed {run['seed']}.",
+        f"- {_method_versions_line(summary['method_versions'])}",
+        "- PDF capture uses the optional `pdf` extra. Block, consent, login and near-empty pages "
+        "(fewer than 500 characters of main text) are recorded as capture failures.",
+        "- Google grounding links are captured during grading. The grading record warns after seven "
+        "days and keeps the final URL when available.",
+        "- Claim-pair candidates use lexical overlap, rare terms and shared numbers. Candidate and "
+        "judged counts record any truncation at the grading call limit.",
+        "- Grading spend uses reported extractor and judge tokens and the configured model prices. "
+        "Missing receipts or prices leave the total unknown.",
+        "- Judging payloads carried no arm labels, the value judge saw clusters in a seeded shuffle "
+        "without URLs, and tested vendors' brand names were redacted from findings.",
+        "",
+        "## Arms",
+        "",
+        "| Arm | Kind | Profile sha256 | Unverified fields |",
+        "| --- | --- | --- | ---: |",
+    ]
     for arm in summary["arms"]:
         kind = "imported" if arm["imported"] else arm["kind"]
         lines.append(f"| {arm['arm_id']} | {kind} | `{arm['profile_sha256'][:16]}` | {len(arm['unverified'])} |")
     lines += ["", "Profiles are in [profiles/](profiles/_shared.json) and the question set in "
               f"[set/](set/{s['set_id']}.json).", "", "## Caveats", ""] + [f"- {c}" for c in summary["caveats"]]
-    lines += ["", "## Published data", "",
-              "`data/` holds the run manifest, the spend ledger, the shared query-writer output, every cell's "
-              "request and metadata, and every grading file (claims, clusters, verdicts, values). Full page text "
-              f"and full vendor answer bodies are not published: result text is cut to {EXCERPT}-character "
-              "excerpts, a cell's raw response is replaced by its length, and captured pages stay on the "
-              "machine that ran the study; links to them read *local only*."]
+    lines += [
+        "",
+        "## Published data",
+        "",
+        "`data/` holds the run manifest, the spend ledger, the shared query-writer output, every cell's "
+        "request and metadata, and grading files for claims, clusters, verdicts and values. "
+        "Items record delivered and kept character counts, clipping and text hashes where available. "
+        "Claims record source indices, short quotes and quote matches when available, verdicts and "
+        "capture statuses. Raw vendor responses, result text and captured pages stay local.",
+    ]
     return "\n".join(lines) + "\n"
 
 
@@ -171,13 +241,39 @@ def publish(run_dir: Path, to: Path, *, set_root: Path | None = None) -> dict[st
     if iset.sha256 != manifest["set_sha256"]:
         raise InsightError(f"set {iset.set_id} changed since the run; publish from the run's version")
     summary = relink(score(run_dir, set_root=set_root))
+    profiles = {
+        arm: parse_profile(entry["profile"], arm)
+        for arm, entry in manifest["profiles"].items()
+        if entry.get("profile") and not entry.get("imported")
+    }
+    claim_metadata = {
+        (q["id"], claim["id"]): {
+            k: claim[k]
+            for k in ("source_index", "verdict", "capture_status", "resolved_url")
+            if k in claim
+        }
+        for q in summary["questions"]
+        for cluster in q["clusters"]
+        for claim in cluster["claims"]
+    }
     data = to / "data"
     for name in COPIED:
         source = run_dir / name
         files = [source] if source.is_file() else sorted(source.rglob("*.json")) if source.is_dir() else []
         for path in files:
+            relative = path.relative_to(run_dir)
+            if name == "grading/extract" and len(relative.parts) != 4:
+                continue  # Nested raw extractor replies stay local.
             doc = read_json(path)
-            write_json(data / path.relative_to(run_dir), sanitize_cell(doc) if name == "cells" else doc)
+            if name == "cells":
+                doc = sanitize_cell(doc, profiles.get(doc["arm_id"]))
+            if name == "grading/extract":
+                qid, arm = doc["question_id"], doc["arm_id"]
+                doc["claims"] = [
+                    {**claim, **claim_metadata.get((qid, f"{arm}#{n}"), {})}
+                    for n, claim in enumerate(doc["claims"], 1)
+                ]
+            write_json(data / relative, doc)
     (to / "set").mkdir(parents=True)
     shutil.copy((set_root or module_root()) / SET_DIR / f"{iset.set_id}.json", to / "set")
     for arm, entry in manifest["profiles"].items():

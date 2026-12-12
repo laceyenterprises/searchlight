@@ -1223,13 +1223,20 @@
     ],
     "insight/report.py": [
       "c.get('status') == 'ok'",
-      "cells[q, a].get('status') != 'ok'"
+      "capture_status, resolved_url = captures.get(c.get('url'), (None, None))",
+      "cells[q, a].get('status') != 'ok'",
+      "status != 'captured'",
+      "status, _ = captures.get(c['url'], (None, None))"
+    ],
+    "insight/capture.py": [
+      "status = page['status']",
+      "status == 'capture_failed'",
+      "status: 'capture_failed'",
+      "status: 'captured'"
     ],
     "insight/grade.py": [
       "page['status'] == 'captured'",
-      "read_json(p).get('status') == 'ok'",
-      "status: 'captured' if text.strip() else 'empty'",
-      "status: 'uncapturable'"
+      "record.get('status') == 'ok'"
     ],
     "gap/runner.py": [
       "entry.get('status') == 'provider_unavailable'",

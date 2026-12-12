@@ -58,8 +58,14 @@ class _ReadableText(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
+        self.main_parts: list[str] = []
         self.skipping: list[str] = []
         self.content: list[str] = []
+
+    def append(self, text: str) -> None:
+        self.parts.append(text)
+        if self.content:
+            self.main_parts.append(text)
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in {"article", "main"}:
@@ -78,11 +84,11 @@ class _ReadableText(HTMLParser):
             # Nested footers must close their own skip entry, not the outer one.
             self.skipping.append(tag)
         elif tag in _BLOCKS:
-            self.parts.append("\n")
+            self.append("\n")
 
     def handle_startendtag(self, tag: str, attrs: object) -> None:
         if tag in _BLOCKS:
-            self.parts.append("\n")
+            self.append("\n")
 
     def handle_endtag(self, tag: str) -> None:
         if tag in self.content:
@@ -93,11 +99,11 @@ class _ReadableText(HTMLParser):
                 while self.skipping and self.skipping.pop() != tag:
                     pass
         elif tag in _BLOCKS:
-            self.parts.append("\n")
+            self.append("\n")
 
     def handle_data(self, data: str) -> None:
         if not self.skipping:
-            self.parts.append(data)
+            self.append(data)
 
 
 def looks_like_html(text: str, content_type: str | None = None) -> bool:
@@ -109,11 +115,12 @@ def looks_like_html(text: str, content_type: str | None = None) -> bool:
     return head.startswith("<!doctype html") or head.startswith("<html")
 
 
-def readable_text(html: str) -> str:
+def readable_text(html: str, *, prefer_main: bool = False) -> str:
     """Visible prose of an HTML page, one block per line."""
 
     parser = _ReadableText()
     parser.feed(html)
     parser.close()
-    lines = (re.sub(r"\s+", " ", line).strip() for line in "".join(parser.parts).split("\n"))
+    parts = parser.main_parts if prefer_main and parser.main_parts else parser.parts
+    lines = (re.sub(r"\s+", " ", line).strip() for line in "".join(parts).split("\n"))
     return "\n".join(line for line in lines if line)
