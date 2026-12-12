@@ -89,6 +89,27 @@ sew insight run --set SET --extractor-model MODEL --dry-run
 - **Smoke first.** Start with `--questions Q01` across every arm. It confirms the unverified fields
   for a few dollars.
 
+### Practice research set
+
+`practice-research-2026-12` measures which services find verified practitioner evidence,
+first-hand cases and independent research. Its 24 questions cover AI-assisted content
+operations, technical writing for developers, professional social and B2B thought
+leadership, knowledge bases for AI agents, and evaluation of agents in production.
+Q04 uses a four-year freshness window to include early public audits of AI-assisted articles.
+[Frozen question set](../../catalogs/insight/practice-research-2026-12.json)
+
+```sh
+sew insight run --set practice-research-2026-12 --max-usd 110 --dry-run
+sew insight run --set practice-research-2026-12 --questions Q01 --dry-run
+```
+
+The offline full-set dry run planned **288 cells** across **12 default runnable arms**
+at an estimated **$107.904** in provider charges. Start an approved study with the Q01
+smoke, which asks about publication throughput after adopting AI-assisted drafting.
+Its dry run planned **12 cells** at **$4.496**. Both commands ran without provider keys.
+Budget separately for query writing and grading. For an approved live study, pin the
+extractor model and follow the normal study kit below for reporting and publishing.
+
 ## 5. Run, grade, report, publish
 
 ```sh
