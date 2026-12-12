@@ -9,12 +9,13 @@ import re
 from collections import Counter
 from collections.abc import Mapping
 from dataclasses import replace
+from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .. import broker_auth
 from ..arms import audit_transcript, prepare_arm_spawn, provider_tool_calls
-from ..cost_model import load_price_table, model_cost
+from ..cost_model import effective_model_rates, load_price_table, model_cost
 from ..harnesses import codex as codex_harness
 from ..providers import classify_http_status
 from .catalog import InsightError
@@ -58,16 +59,16 @@ def _cost(usd, basis, **evidence):
     return {"usd": usd, "basis": basis, "credits": 0.0, **evidence}
 
 
-def _list_model_usd(model, usage, table):
+def _list_model_cost(model, usage, table, *, on_date=None):
     if not isinstance(model, str) or not usage:
-        return None
+        return model_cost(model if isinstance(model, str) else None, None, table, on_date=on_date)
     # Harness meters separate reasoning from output. The tariff prices both.
     priced_usage = {
         **usage,
         "accounting_source": "measured",
         "output": usage["output"] + (usage.get("reasoning") or 0),
     }
-    return model_cost(model, priced_usage, table)["amount_usd"]
+    return model_cost(model, priced_usage, table, on_date=on_date)
 
 
 def _scrub(value, secret):
@@ -204,9 +205,10 @@ def anthropic_cell(profile, record, *, transport, headers, secret, sleep, clock)
         table = load_price_table()
         rates = table.vendors["claude-code-native"]
         components = [
-            _list_model_usd(
-                turn.get("model"), _claude_usage_row(turn.get("usage")), table
-            )
+            _list_model_cost(
+                turn.get("model"), _claude_usage_row(turn.get("usage")), table,
+                on_date=date.fromisoformat(record["date"]),
+            )["amount_usd"]
             for turn in turns
         ]
         if cost["basis"] == "none" and all(
@@ -444,7 +446,9 @@ def harness_cell(
             (event for event in reversed(events) if event.get("type") == "result"), None
         )
     )
-    cost = _cost(profile.est_cost_usd, "estimate")
+    cost = _cost(
+        profile.reservation_usd, "estimate", reason="harness_budget_without_reported_cost"
+    )
     if codex:
         actions = {}
         for index, event in enumerate(events):
@@ -466,16 +470,23 @@ def harness_cell(
             table = load_price_table()
             unit_price = table.vendors["openai"]
             fee = tool_counts["searches"] * unit_price["usd_per_request"]["web_search"]
-            tokens = _list_model_usd(config.model_id, summary.usage, table)
+            priced = _list_model_cost(
+                config.model_id,
+                summary.usage,
+                table,
+                on_date=date.fromisoformat(record["date"]),
+            )
+            tokens, reason = priced["amount_usd"], priced.get("reason")
             if len(actions) < unique["web_search"]:
-                tokens = (
-                    None  # A started call without a completed action may still bill.
-                )
+                # A started call without a completed action may still bill.
+                tokens = None
+                reason = reason or "incomplete_web_search_meter"
             cost = _cost(
                 tokens + fee if tokens is not None else max(profile.est_cost_usd, fee),
                 "computed_list" if tokens is not None else "estimate",
                 search_proxy_usd=fee,
                 tool_price_source=unit_price["source"],
+                **({"reason": reason} if reason else {}),
             )
     elif response is not None:
         billed = response.get("total_cost_usd")
@@ -564,12 +575,12 @@ def _gemini_metadata(profile, body, run_date):
     if not price and isinstance(model, str) and model.startswith("gemini-"):
         rates = load_price_table().models.get(model)
         if rates:
+            rates = effective_model_rates(rates, date.fromisoformat(run_date))
             price = {
                 "model": model,
                 "input": rates["input_usd_per_mtok"],
                 "output": rates["output_usd_per_mtok"],
                 "cached": rates.get("cached_input_usd_per_mtok"),
-                "from": rates.get("effective_rates"),
             }
     if not price or price["model"] != model:
         return fields
@@ -644,7 +655,7 @@ def http_metadata(profile, final, run_date, cost):
         table = load_price_table()
         rates = table.vendors[profile.credential]
         cached = _count(_dict(usage.get("input_tokens_details")).get("cached_tokens"))
-        tokens = _list_model_usd(
+        priced = _list_model_cost(
             fields["model"],
             {
                 "input": max(0, usage["input_tokens"] - cached),
@@ -653,11 +664,14 @@ def http_metadata(profile, final, run_date, cost):
                 "reasoning": 0,
             },
             table,
+            on_date=date.fromisoformat(run_date),
         )
-        if tokens is not None:
-            fields["cost"] = _cost(
-                tokens + _count(searches) * rates["usd_per_request"]["web_search"],
-                "computed_list",
-                tool_price_source=rates["source"],
-            )
+        tokens = priced["amount_usd"]
+        fee = _count(searches) * rates["usd_per_request"]["web_search"]
+        fields["cost"] = _cost(
+            tokens + fee if tokens is not None else max(cost["usd"], fee),
+            "computed_list" if tokens is not None else "estimate",
+            tool_price_source=rates["source"],
+            **({"reason": priced["reason"]} if tokens is None else {}),
+        )
     return fields

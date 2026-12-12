@@ -548,3 +548,119 @@ def test_sanitize_cell_accepts_null_fields_and_clipped_item_without_url():
     missing, clipped = sanitize_cell(cell, profile)["items"]
     assert missing["chars_kept"] == missing["chars_delivered"] == 0
     assert clipped["clip"] and clipped["sha256"] is None
+
+
+@pytest.mark.parametrize("reason", ["fetch_failed", "http_429", "http_503", "http_404"])
+def test_capture_retries_only_transient_failures_across_passes(tmp_path, reason):
+    url = "https://a.example/1"
+
+    def initial_capture(target):
+        return capture.capture_failed(reason) if target == url else PAGES[target]
+
+    run, _, _ = _grade(tmp_path, page_capture=initial_capture)
+    seen = []
+
+    def capture_again(target):
+        seen.append(target)
+        return PAGES[target]
+
+    result = grade.grade_run(
+        run, extractor=lambda: FakeModel([]), judge=lambda: FakeModel([]),
+        capture=capture_again, set_root=tmp_path, progress=None,
+    )
+    assert not result["errors"]
+    assert seen == ([] if reason == "http_404" else [url])
+    page = read_json(run / "grading/pages" / f"{report._verify_key(url)}.json")
+    assert page["status"] == ("capture_failed" if reason == "http_404" else "captured")
+
+
+def test_unversioned_capture_is_upgraded_without_refetching(tmp_path):
+    url = "https://a.example/1"
+    path = Path("grading/pages") / f"{report._verify_key(url)}.json"
+
+    run, _, _ = _grade(tmp_path)
+    original = PAGES[url]
+    write_json(run / path, {"url": url, "status": "captured", "text": original})
+
+    def no_refetch(target):
+        pytest.fail(f"unexpected capture of {target}")
+
+    result = grade.grade_run(
+        run, extractor=lambda: FakeModel([]), judge=lambda: FakeModel([]),
+        capture=no_refetch, set_root=tmp_path, progress=None,
+    )
+    assert not result["errors"]
+    assert read_json(run / path)["text"] == original
+    assert read_json(run / path)["version"] == grade.VERIFY_VERSION
+
+
+def test_interrupted_grading_pass_keeps_total_unknown_on_resume(tmp_path):
+    run, _, _ = _grade(tmp_path)
+    path = run / "grading/grading.json"
+    meta = read_json(path)
+    meta["grading_cost"]["in_progress"] = True
+    # Simulate the meter persisted before a crash, before unpriced calls were counted.
+    for role in meta["grading_cost"]["by_role"].values():
+        role["unpriced_calls"] = 0
+    write_json(path, meta)
+    assert report.score(run, set_root=tmp_path)["spend"]["grading"]["total_usd"] is None
+    result = grade.grade_run(
+        run, extractor=lambda: FakeModel([]), judge=lambda: FakeModel([]),
+        capture=PAGES.__getitem__, set_root=tmp_path, progress=None,
+    )
+    assert result["model_calls"] == 0
+    meter = report.score(run, set_root=tmp_path)["spend"]["grading"]
+    assert not meter.get("in_progress") and meter["interrupted"]
+    assert meter["total_usd"] is None
+
+
+def test_failed_reclustering_cannot_value_or_report_an_obsolete_cluster(tmp_path):
+    fail = False
+
+    class FailingModel(FakeModel):
+        def __call__(self, payload):
+            if fail and payload["instructions"] == grade.EQUIVALENT:
+                raise grade.JudgeTransportError("timed_out")
+            return super().__call__(payload)
+
+    run, _, _ = _grade(tmp_path, model=FailingModel)
+    path = run / "grading/clusters/Q1.json"
+    write_json(path, {**read_json(path), "version": "previous-cluster-method"})
+    fail = True
+    seen = []
+    result = grade.grade_run(
+        run, extractor=lambda: FailingModel(seen), judge=lambda: FailingModel(seen),
+        capture=PAGES.__getitem__, set_root=tmp_path, progress=None,
+    )
+    assert result["errors"] == ["Q1: model reply unusable: timed_out"]
+    assert not path.exists()
+    assert not (run / "grading/judge/Q1.json").exists()
+    assert not any(payload["instructions"] == grade.VALUE for payload in seen)
+    assert report.score(run, set_root=tmp_path)["questions"][0]["clusters"] == []
+
+
+def test_clustering_skips_transitively_merged_pairs_in_later_batches(monkeypatch):
+    monkeypatch.setattr(grade, "BATCH", 2)
+    monkeypatch.setattr(grade, "candidate_pairs", lambda _: [(0, 1, 1), (1, 2, 1), (0, 2, 1)])
+
+    class NoShuffle:
+        def shuffle(self, _):
+            pass
+
+    called, progress = [], []
+
+    def judge(payload):
+        called.extend(payload["pairs"])
+        return {"same": dict.fromkeys((p["p"] for p in payload["pairs"]), 1)}
+
+    claims = [{"id": str(i), "text": f"The fixture processed {i}."} for i in range(3)]
+    groups, judged = grade.cluster_claims(
+        judge, claims, rng=NoShuffle(), arm_ids=[], record_progress=progress.append,
+    )
+    assert groups == [["0", "1", "2"]]
+    assert judged == len(called) == 2
+    assert progress[-1]["pairs_scanned"] == 3 and not progress[-1]["truncated"]
+    checkpoint = {**progress[-2], "clusters": [{"members": group} for group in groups]}
+    called.clear()
+    assert grade.cluster_claims(judge, claims, rng=NoShuffle(), arm_ids=[], checkpoint=checkpoint) == (groups, 2)
+    assert not called

@@ -456,3 +456,10 @@ def test_outbound_guard_refuses_uninspectable_bodies():
     cyclic.append(cyclic)
     with pytest.raises(TopicError, match="nested too deeply"):
         guard.check(cyclic)
+
+
+def test_reference_topic_rejects_practice_tier_lists(tmp_path):
+    path = tmp_path / "not-practice.yaml"
+    path.write_text("topic: example\ntitle: Example\ncontext: Example\nsources:\n  vendor: [vendor.example]\n")
+    with pytest.raises(TopicError, match="sources.vendor: requires kind: practice"):
+        load_topic(path)

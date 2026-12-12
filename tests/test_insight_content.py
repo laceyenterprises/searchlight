@@ -713,3 +713,15 @@ def test_tavily_session_header_is_rendered_for_search_and_fetch():
     frozen = load_profiles(["tavily.search"], directory=FROZEN)["tavily.search"]
     assert frozen.params["session_id"] == "{{SESSION_ID}}"
     assert "X-Session-Id" not in frozen.headers
+
+
+@pytest.mark.parametrize("opening", ["```\nstray", "Feature | Result\n--- | ---\nGate | Open"])
+def test_page_chrome_after_fence_or_table_is_cleaned(opening):
+    from sew.insight.run import _passages
+
+    text = f"Intro\n{opening}\n[Home](/) | [Log in](/login)\nSee [docs](https://example.test) now."
+    passages = list(_passages(text))
+    assert ("See docs now.", False) in passages
+    assert all("[Home]" not in line for line, _ in passages)
+    if opening.startswith("Feature"):
+        assert (opening, True) in passages

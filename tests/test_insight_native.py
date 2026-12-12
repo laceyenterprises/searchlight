@@ -359,7 +359,8 @@ def test_claude_native_api_key_mode_keeps_default_tools(tmp_path):
     assert args[args.index("--tools") + 1] == "WebSearch,WebFetch,Read"
 
 
-def test_harnesses_run_the_brief_with_isolated_config_and_metering(monkeypatch):
+@pytest.mark.parametrize("missing_meter", [False, True])
+def test_harnesses_run_the_brief_with_isolated_config_and_metering(monkeypatch, missing_meter):
     monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
     monkeypatch.setenv("ANTHROPIC_AUTH_TOKEN", "unrelated-auth")
     monkeypatch.setenv("OPENAI_BASE_URL", "https://unrelated.example")
@@ -395,7 +396,7 @@ def test_harnesses_run_the_brief_with_isolated_config_and_metering(monkeypatch):
                 },
                 {
                     "type": "turn.completed",
-                    "usage": {"input_tokens": 1000, "output_tokens": 100},
+                    "usage": {"input_tokens": 300_000 if missing_meter else 1000, "output_tokens": 100},
                 },
             ]
         else:
@@ -410,6 +411,8 @@ def test_harnesses_run_the_brief_with_isolated_config_and_metering(monkeypatch):
                 "--tools": "WebSearch,WebFetch",
             }.items():
                 assert argv[argv.index(flag) + 1] == value
+            if missing_meter:
+                return live_harness.ProcessOutcome(timed_out=True)
             events = [
                 {
                     "type": "sew.raw_stdout",
@@ -452,6 +455,14 @@ def test_harnesses_run_the_brief_with_isolated_config_and_metering(monkeypatch):
     resolver = _resolver(SEW_OPENAI_API_KEY=KEY, SEW_ANTHROPIC_API_KEY=KEY)
     codex = _execute("codex-native.search", resolver)
     claude = _execute("claude-native.search", resolver)
+    if missing_meter:
+        assert codex["status"] == "ok"
+        assert codex["cost"]["basis"] == "estimate"
+        assert codex["cost"]["reason"].endswith("long_context_rate_requires_per_request_usage")
+        assert claude["status"] == "timeout"
+        assert claude["cost"]["usd"] == 2.0 and claude["cost"]["basis"] == "estimate"
+        assert load_profiles(["claude-native.search"])["claude-native.search"].reservation_usd == 2.0
+        return
     assert codex["status"] == claude["status"] == "ok"
     assert codex["kind"] == claude["kind"] == "answer"
     assert codex["response"] == "Synthetic result."
@@ -695,7 +706,8 @@ def test_grok_research_parses_final_messages_cites_and_meters(monkeypatch, tmp_p
     assert cell["auth"] == cell["cost"]["basis"] == "subscription"
 
 
-def test_responses_requests_share_the_research_brief_and_keep_raw_citations():
+@pytest.mark.parametrize("input_tokens", [1000, 300_000])
+def test_responses_requests_share_the_research_brief_and_keep_raw_citations(input_tokens):
     citation = {
         "type": "url_citation",
         "url": "https://source.example/report",
@@ -725,7 +737,7 @@ def test_responses_requests_share_the_research_brief_and_keep_raw_citations():
                 ],
             },
         ],
-        "usage": {"input_tokens": 1000, "output_tokens": 100},
+        "usage": {"input_tokens": input_tokens, "output_tokens": 100},
     }
     openai = Transport({"id": "response_123", "status": "queued"}, final)
     xai = Transport({**final, "server_side_tool_usage": {"web_search": 2}})
@@ -759,7 +771,11 @@ def test_responses_requests_share_the_research_brief_and_keep_raw_citations():
     assert xai_cell["tool_counts"]["searches"] == 2 and xai_cell[
         "server_side_tool_usage"
     ] == {"web_search": 2}
-    assert openai_cell["cost"]["usd"] == pytest.approx(0.022)
+    if input_tokens > 272_000:
+        assert openai_cell["cost"]["basis"] == "estimate"
+        assert openai_cell["cost"]["reason"].endswith("long_context_rate_requires_per_request_usage")
+    else:
+        assert openai_cell["cost"]["usd"] == pytest.approx(0.022)
 
 
 @pytest.mark.parametrize(
@@ -872,6 +888,24 @@ def test_gemini_platform_switch_uses_cloud_shape_and_bearer_auth(monkeypatch):
     assert body["tools"] == [{"googleSearch": {}}, {"urlContext": {}}]
     assert body["contents"][0]["parts"][0]["text"].endswith("2026-12-04.")
     assert result["status"] == "ok" and KEY not in json.dumps(result)
+
+
+@pytest.mark.parametrize("project", [None, "INVALID"])
+def test_missing_or_malformed_cloud_project_costs_zero(monkeypatch, project):
+    if project is None:
+        monkeypatch.delenv("GOOGLE_CLOUD_PROJECT", raising=False)
+    else:
+        monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", project)
+    doc = deepcopy(load_profiles(["gemini.search"])["gemini.search"].raw)
+    doc["terms_gate"]["status"] = "granted"
+    doc["platform"] = "gemini-platform"
+    profile = parse_profile(doc, "fixture")
+    transport = Transport()
+    result = _execute(profile.arm_id, _resolver(), transport, profile=profile)
+    assert result["status"] == "unavailable"
+    assert result["error_class"] == "gemini_project_unavailable"
+    assert result["cost"] == {"usd": 0.0, "basis": "none", "credits": 0.0}
+    assert not transport.calls
 
 
 def test_permitted_gemini_agent_polls_without_resubmitting_and_prices_known_model():

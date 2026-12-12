@@ -948,3 +948,19 @@ def test_publish_rebuilds_the_site_in_the_same_checkout(tmp_path):
     (tmp_path / "scripts" / "build_site.py").write_text("raise SystemExit('broken')\n")
     with pytest.raises(InsightError, match="site build failed"):
         rebuild_site(tmp_path)
+
+
+def test_grade_does_not_inherit_automatic_query_model_budget(tmp_path):
+    plan, _ = _run(tmp_path)
+    run = Path(plan["run_dir"])
+    path = run / "manifest.json"
+    manifest = read_json(path)
+    assert manifest["model_call_cap_explicit"] is False
+    assert isinstance(manifest["max_model_calls"], int)
+    seen = []
+    result = G.grade_run(
+        run, extractor=lambda: FakeModel(seen), judge=lambda: FakeModel(seen),
+        capture=PAGES.__getitem__, workers=1, set_root=tmp_path, progress=None,
+    )
+    assert not result["errors"]
+    assert len(seen) > manifest["max_model_calls"]

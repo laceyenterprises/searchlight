@@ -97,19 +97,23 @@ sew insight run --set SET --extractor-model MODEL --dry-run
 first-hand cases and independent research. Its 24 questions cover AI-assisted content
 operations, technical writing for developers, professional social and B2B thought
 leadership, knowledge bases for AI agents, and evaluation of agents in production.
-Q04 uses a four-year freshness window to include early public audits of AI-assisted articles.
+Q04 allows sources up to 1,460 days before the run date. This window included early
+public audits of AI-assisted articles when the set was frozen. For example, a
+January 31, 2023 audit is in scope through the January 30, 2027 run date.
 [Frozen question set](../../catalogs/insight/practice-research-2026-12.json)
 
 ```sh
-sew insight run --set practice-research-2026-12 --max-usd 110 --dry-run
+sew insight run --set practice-research-2026-12 --dry-run
 sew insight run --set practice-research-2026-12 --questions Q01 --dry-run
 ```
 
-The offline full-set dry run planned **288 cells** across **12 default runnable arms**
-at an estimated **$107.904** in provider charges. Start an approved study with the Q01
-smoke, which asks about publication throughput after adopting AI-assisted drafting.
-Its dry run planned **12 cells** at **$4.496**. Both commands ran without provider keys.
-Budget separately for query writing and grading. For an approved live study, pin the
+On December 11, 2026, the offline full-set dry run planned **288 cells** across
+**12 default runnable arms** at an estimated **$107.904** in provider charges.
+The Q01 smoke planned **12 cells** at **$4.496**. Rerun both commands for today's
+arm count and spending estimate before setting `--max-usd`. Dry runs work
+without provider keys. Start an approved study with Q01, which asks about
+publication throughput after adopting AI-assisted drafting. Budget separately
+for query writing and grading. For an approved live study, pin the
 extractor model and follow the normal study kit below for reporting and publishing.
 
 ## 5. Run, grade, report, publish

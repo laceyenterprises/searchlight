@@ -199,7 +199,7 @@ def test_default_pages_and_per_sentence_provenance(tmp_path, monkeypatch):
     assert record["run_id"] == run.name
     assert record["brief_digest"] == sha256((run / "brief/brief.json").read_bytes())
     assert record["schema_digest"].startswith("sha256:")
-    assert record["exporter_version"] == 1
+    assert record["exporter_version"] == 2
 
 
 def test_custom_schema_and_adopt_existing_page(tmp_path):
@@ -305,7 +305,8 @@ def test_merge_replaces_managed_text_preserves_manual_and_reports_diff(tmp_path)
     assert _snapshot(out) == snapshot
 
 
-def test_merge_keeps_notes_between_generated_questions(tmp_path):
+@pytest.mark.parametrize("legacy", [False, True])
+def test_merge_keeps_notes_between_generated_questions(tmp_path, legacy):
     before, after = _run(tmp_path), _run(tmp_path, 15, refreshed=True)
     out = tmp_path / "out"
     schema = tmp_path / "schema.json"
@@ -333,7 +334,10 @@ def test_merge_keeps_notes_between_generated_questions(tmp_path):
     old = page.read_text()
     assert r"\~~~ Gardens file notices." in old
     assert r"\~~~ No verified counts." in old
-    notes = "## Source notes\n\n### Local detail\nKeep this."
+    if legacy:
+        old = old.replace('"exporter_version": 2', '"exporter_version": 1')
+        old = old.replace("<!-- sew:kb question -->\n", "")
+    notes = "## Source notes\n\n### Local detail\n\n**Strength** quoted from an old export.\nKeep this."
     page.write_text(old.replace("### How do gardens", f"{notes}\n\n### How do gardens"))
 
     assert _export(after, out, "--schema", str(schema), "--merge") == 0

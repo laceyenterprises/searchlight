@@ -18,11 +18,11 @@ from .diff import compare_briefs
 from .grade import incomplete_questions
 from .guards import private_path
 from .history import load_brief
-from .kb_merge import merge_page
+from .kb_merge import QUESTION_MARKER, merge_page
 from .kb_schema import frontmatter_fields, load_kb_schema
 
 _BRIEF = Path("brief/brief.json")
-_VERSION = 1
+_VERSION = 2
 
 
 def _no_symlinks(path):
@@ -111,6 +111,7 @@ def _question(question, sources, template):
         raise TopicError("invalid citation sources in topic brief")
     lines = [
         f"### {_text(question['question'])}",
+        QUESTION_MARKER,
         "",
         f"**Strength** {_md(question['strength'])}",
     ]

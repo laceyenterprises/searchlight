@@ -452,3 +452,48 @@ def test_private_regrade_preserves_mode_and_publish_refusal(tmp_path, insight_he
     )
     with pytest.raises(G.InsightError, match="private"):
         publish(run_dir, tmp_path / "reports" / "2026-01-03-fixture")
+
+
+def test_extraction_uses_first_reply_after_corrective_transport_failure():
+    from sew.judge_transport import JudgeTransportError
+
+    replies = iter([{"claims": [{"text": "The queue uses a log.", "source": 99}]}])
+
+    def extractor(_):
+        reply = next(replies, None)
+        if reply is None:
+            raise JudgeTransportError("timed_out")
+        return reply
+
+    assert G.extract_cell(extractor, QUESTION, {"items": [ITEM]}, extract_mode="per-cell") == [
+        {"text": "The queue uses a log.", "url": None, "quote": "", "quote_found": False},
+    ]
+
+
+def test_grade_refuses_busy_grading_tree(tmp_path, insight_helpers):
+    import os
+    from fcntl import LOCK_EX, flock
+
+    plan, _ = insight_helpers.run(tmp_path)
+    run = Path(plan["run_dir"])
+    tree = run / "grading"
+    tree.mkdir()
+    fd = os.open(tree, os.O_RDONLY)
+    try:
+        flock(fd, LOCK_EX)
+        with pytest.raises(G.InsightError, match="grading tree 'grading' is in use"):
+            G.grade_run(run, extractor=None, judge=None, set_root=tmp_path, progress=None)
+    finally:
+        os.close(fd)
+
+
+def test_history_identifies_the_tree_that_supplied_the_entry(tmp_path, insight_helpers):
+    plan, _ = insight_helpers.run(tmp_path)
+    run = Path(plan["run_dir"])
+    models = dict(extractor=lambda: insight_helpers.model([]), judge=lambda: insight_helpers.model([]))
+    for tree in ("grading", "grading-alternate"):
+        G.grade_run(run, grading=tree, set_root=tmp_path, progress=None,
+                    capture=insight_helpers.pages.__getitem__, seed=7, **models)
+        result = write_report(run, grading=tree, set_root=tmp_path)
+        (entry,) = R.read_json(Path(result["history"]))["runs"].values()
+        assert entry["grading"] == tree

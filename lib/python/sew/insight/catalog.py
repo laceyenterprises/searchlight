@@ -155,6 +155,12 @@ class Profile:
         return dict(self.raw.get("headers") or {})
 
     @property
+    def reservation_usd(self) -> float:
+        if self.harness == "claude-code":
+            return max(self.est_cost_usd, float(self.params["max_budget_usd"]))
+        return self.est_cost_usd
+
+    @property
     def terms_pending(self) -> bool:
         return (self.raw.get("terms_gate") or {}).get("status") == "pending"
 

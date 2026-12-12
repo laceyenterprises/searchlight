@@ -37,9 +37,11 @@ sew topic run --topic ~/topics/developer-blog-practices.yaml --extractor-model M
 | `aggregator` | Matches `sources.aggregator`. |
 | `other` | Every other source. |
 
+The effective domain tiers are saved in the run manifest. Older runs capture them on the first grade or resume after upgrade.
+
 ## Claim kinds
 
-`sew topic grade` asks the judge to label all verified claim clusters for a question in one call. The judge sees claim texts with arm names and URLs redacted. Each question with no verified clusters gets an empty result without a model call.
+`sew topic grade` asks the judge to label the verified claim clusters for each question. The judge sees claim texts with arm names and URLs redacted. A question with no verified clusters gets an empty result.
 
 | Kind | Meaning |
 |---|---|
@@ -55,7 +57,12 @@ sew topic run --topic ~/topics/developer-blog-practices.yaml --extractor-model M
 | `kinds` | Final label per verified cluster in `grading/claim-kinds/<question>.json`. |
 | `downgraded` | Cluster IDs relabeled from `measured` to `recommendation` because none of their verified claims contained a digit in the claim text outside a link. |
 
-The dry-run default adds one call per frozen question for this step. The judge call counts against the shared bound in `model-calls.json`. Extraction, verification, stance and brief writing use that same bound, so allow for them when setting `--max-model-calls`. If grading stops before the claim-kind pass finishes, `grading/completion.json` marks the question incomplete. Rerun `sew topic grade` to fill missing results.
+The digit check can also downgrade a firsthand outcome expressed only in words, such as
+"signups doubled." The `downgraded` list identifies clusters affected by that rule.
+
+The judge sees one representative text per cluster, capped at 1,200 characters, in batches
+of up to 16 clusters. The digit check still uses all verified texts. The dry-run default adds
+one call per frozen question for this step. Each batch counts against the shared bound in `model-calls.json`. Extraction, verification, stance and brief writing use that same bound, so allow for them when setting `--max-model-calls`. If grading stops before the claim-kind pass finishes, `grading/completion.json` marks the question incomplete. Rerun `sew topic grade` to fill missing results.
 
 ## Strength labels
 
@@ -66,7 +73,7 @@ The first matching rule wins. For domain counts, subdomains of one publisher cou
 | `unanswered` | No verified claims, or the brief could not produce a checked answer. |
 | `contested` | At least one verified conflict. |
 | `vendor_only` | Every verified source is `vendor` or `aggregator`. Agreement among these sources alone ranks at most `thin`. |
-| `settled` | At least two independent `research`, `practitioner`, `preferred` or `official` domains, at least one `measured` or `case` cluster and no verified conflict. |
+| `settled` | At least two independent `research`, `practitioner`, `preferred` or `official` domains, at least one `measured` or `case` cluster verified by a source from one of those tiers, and no verified conflict. |
 | `supported` | At least two independent domains outside `vendor` and `aggregator`, or one `research`, `preferred` or `official` source. |
 | `thin` | All other verified evidence. |
 
@@ -83,7 +90,9 @@ Each question in `brief.json` includes the counts below. Omitted categories have
 ## Playbook
 
 After grading a `kind: practice` run, add `--style playbook` to the brief command.
-`--style answers` is the default.
+`--style answers` is the default. It replaces the three brief files. Existing `PLAYBOOK.md`,
+`playbook.html` and `playbook.json` keep the contents and model-call totals from their last
+playbook generation.
 
 ```sh
 sew topic brief --run RUN_ID --extractor-model MODEL_ID --judge-model JUDGE_MODEL_ID \

@@ -12,3 +12,5 @@
   the original method.
 - Cleanup preserves footnotes, fenced code and Markdown tables. Paired comparisons show how
   many jointly attempted questions each arm excluded for coverage failures.
+- The automatic model-call budget covers query writing and follow-up planning. Grading
+  uses a model-call limit when the operator explicitly sets one.

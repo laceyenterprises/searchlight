@@ -511,6 +511,14 @@ def release_topic_hold(plan, release):
         os.close(fd)
 
 
+def _practice_tiers(sources):
+    defaults = read_json(module_root() / "config/topic/practice-tiers.json")
+    return {
+        tier: list(dict.fromkeys([*defaults[tier], *sources.get(tier, ())]))
+        for tier in PRACTICE_TIERS
+    }
+
+
 def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
     run_dir = Path(plan["run_dir"])
     topic = plan["topic"]
@@ -542,6 +550,18 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
                 for qid in plan["questions"]
             },
         }
+        sources = {
+            "prefer": list(topic.sources.prefer),
+            "avoid": list(topic.sources.avoid),
+            **{
+                tier: list(getattr(topic.sources, tier))
+                for tier in PRACTICE_TIERS
+                if topic.kind == "practice"
+            },
+        }
+        practice_tiers = previous.get("practice_tiers")
+        if topic.kind == "practice" and practice_tiers is None:
+            practice_tiers = _practice_tiers(sources)
         result = run(
             {**plan, "query_writer_questions": []},
             manifest_fields={
@@ -553,15 +573,8 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
                 "max_model_calls": previous.get(
                     "max_model_calls", plan["max_model_calls"]
                 ),
-                "sources": {
-                    "prefer": list(topic.sources.prefer),
-                    "avoid": list(topic.sources.avoid),
-                    **{
-                        tier: list(getattr(topic.sources, tier))
-                        for tier in PRACTICE_TIERS
-                        if topic.kind == "practice"
-                    },
-                },
+                "sources": sources,
+                **({"practice_tiers": practice_tiers} if practice_tiers is not None else {}),
             },
             prepare_cell=queries.prepare,
             followup_model=queries.gap,

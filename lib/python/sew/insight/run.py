@@ -753,22 +753,42 @@ def _markdown_blocks(text: str) -> Iterable[tuple[str, bool]]:
         i += 1
         if fence := _CODE_FENCE.match(line):
             marker = fence[1]
-            while i < len(lines):
-                closing = _CODE_FENCE.match(lines[i])
-                i += 1
+            for end in range(i, len(lines)):
+                closing = _CODE_FENCE.match(lines[end])
                 if closing and closing[1].startswith(marker) and not closing[2].strip():
+                    i = end + 1
+                    yield "\n".join(lines[start:i]), True
                     break
-            yield "\n".join(lines[start:i]), True
+            else:
+                yield line, False
         elif (
             "|" in line and i < len(lines) and "|" in lines[i]
             and _TABLE_SEPARATOR.fullmatch(lines[i])
         ):
+            separator = lines[i].strip().strip("|")
+            columns = separator.count("|") + 1
             i += 1
-            while i < len(lines) and "|" in lines[i]:
+            while i < len(lines):
+                row = lines[i].strip()
+                if (
+                    "|" not in row
+                    or (not row.startswith("|") and row.rstrip("|").count("|") + 1 != columns)
+                    or _link_menu(row)
+                ):
+                    break
                 i += 1
             yield "\n".join(lines[start:i]), True
         else:
             yield line, False
+
+
+def _link_menu(line: str) -> bool:
+    anchors = _MARKDOWN_LINK.findall(line)
+    return (
+        len(anchors) > 1
+        and not _MARKDOWN_LINK.sub("", line).strip(" \t|*#-")
+        and all(len(anchor.split()) <= 3 for anchor in anchors)
+    )
 
 
 def _passages(text: str) -> Iterable[tuple[str, bool]]:
@@ -784,10 +804,8 @@ def _passages(text: str) -> Iterable[tuple[str, bool]]:
             continue
         if _REFERENCE_DEF.match(line):
             continue
-        anchors = _MARKDOWN_LINK.findall(line)
-        if len(anchors) > 1 and not _MARKDOWN_LINK.sub("", line).strip(" \t|*#-"):
-            if all(len(anchor.split()) <= 3 for anchor in anchors):
-                continue  # compact link menus and footer rows
+        if _link_menu(line):
+            continue  # compact link menus and footer rows
         # Repeated passes also unwrap linked images.
         while True:
             plain = _MARKDOWN_LINK.sub(r"\1", line)
@@ -1391,7 +1409,18 @@ def execute_cell(
     if profile.credential == "gemini-platform":
         from .native import resolve_gemini_project
 
-        profile = resolve_gemini_project(profile)
+        try:
+            profile = resolve_gemini_project(profile)
+        except InsightError as exc:
+            return {
+                "version": LEGACY_RUN_VERSION if legacy_content else RUN_VERSION,
+                "arm_id": profile.arm_id,
+                "question_id": question["id"],
+                "status": "unavailable",
+                "error_class": "gemini_project_unavailable",
+                "detail": str(exc),
+                "cost": {"usd": 0.0, "basis": "none", "credits": 0.0},
+            }
     if profile.query_variant:
         return _execute_query_variant(
             profile,
