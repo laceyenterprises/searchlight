@@ -323,7 +323,9 @@ def score(
     for qid in qids:
         cpath, jpath = gdir / "clusters" / f"{qid}.json", gdir / "judge" / f"{qid}.json"
         values = read_json(jpath)["values"] if jpath.is_file() else {}
-        cluster_doc = read_json(cpath) if qid not in incomplete and cpath.is_file() else {}
+        cluster_doc = (
+            read_json(cpath) if qid not in incomplete and cpath.is_file() else {}
+        )
         views = []
         for cl in cluster_doc.get("clusters", []):
             members = [by_id[(qid, m)] for m in cl["members"] if (qid, m) in by_id]
@@ -488,7 +490,9 @@ def score(
         if profile.get("kind") == "answer" and profile.get("query_transform") == "harness-model-writes-queries":
             note = note or "harness arm"
         cost_reasons = Counter(
-            cell["cost"]["reason"] for _, cell in arm_cells if cell.get("cost", {}).get("reason")
+            cell["cost"]["reason"]
+            for _, cell in arm_cells
+            if cell.get("cost", {}).get("reason")
         )
         arm_rows.append(
             {
@@ -984,7 +988,9 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
             for reason, count in sorted(arm.get("cost_reasons", {}).items()):
                 detail = reason.rsplit(":", 1)[-1].replace("_", " ")
                 cell = "cell" if count == 1 else "cells"
-                lines.append(f"- `{arm['arm_id']}` used estimated pricing for {count} {cell} ({detail}).")
+                lines.append(
+                    f"- `{arm['arm_id']}` used estimated pricing for {count} {cell} ({detail})."
+                )
         if grading := spend.get("grading"):
             cost = _money(grading["total_usd"])
             if grading["total_usd"] is None:
@@ -993,8 +999,13 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
                 )
             lines += [
                 f"Grading {cost}. Model prices and their sources are recorded with each role in `summary.json`.",
-                *(["A grading pass may have spend that is missing from the saved meter."]
-                  if grading.get("interrupted") or grading.get("in_progress") else []),
+                *(
+                    [
+                        "A grading pass may have spend that is missing from the saved meter."
+                    ]
+                    if grading.get("interrupted") or grading.get("in_progress")
+                    else []
+                ),
                 "",
                 "| Grading role | Calls | Input | Cached input | Output | Reasoning | Priced spend | Unpriced calls |",
                 "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",

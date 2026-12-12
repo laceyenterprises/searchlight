@@ -1058,7 +1058,8 @@ def grade_run(
             rendered = answers.render(record) if _has_answer_material(record) else None
             render_sha = (
                 _sha([rendered.answer_text, rendered.sources, rendered.render])
-                if rendered else None
+                if rendered
+                else None
             )
             if out.is_file():
                 cached = read_json(out)
@@ -1136,7 +1137,9 @@ def grade_run(
                 return None
             page = read_json(path)
             if page.get("version") == VERIFY_VERSION:
-                if re.fullmatch(r"fetch_failed|http_429|http_5[0-9]{2}", page.get("reason") or ""):
+                if re.fullmatch(
+                    r"fetch_failed|http_429|http_5[0-9]{2}", page.get("reason") or ""
+                ):
                     return None
                 return page
             if "version" in page:
@@ -1184,7 +1187,9 @@ def grade_run(
 
         def ensure_page(url: str) -> dict[str, Any]:
             path = page_path(url)
-            page = grounding_pages[url] if url in grounding_pages else reusable_page(url)
+            page = (
+                grounding_pages[url] if url in grounding_pages else reusable_page(url)
+            )
             if page is not None:
                 return page
             try:
@@ -1208,7 +1213,9 @@ def grade_run(
         def capture_grounding(url: str) -> None:
             grounding_pages[url] = ensure_page(url)
 
-        parallel(capture_grounding, sorted(grounding_pages), questions_by_url.__getitem__)
+        parallel(
+            capture_grounding, sorted(grounding_pages), questions_by_url.__getitem__
+        )
 
         # 2. cluster
         def cluster(qid: str) -> None:
@@ -1225,7 +1232,9 @@ def grade_run(
             if checkpoint and not checkpoint["truncated"]:
                 return
             latest = {}
-            checkpoint_batches = max_model_calls is not None or before_model_call is not None
+            checkpoint_batches = (
+                max_model_calls is not None or before_model_call is not None
+            )
 
             def record(stats):
                 groups = stats.pop("groups")

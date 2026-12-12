@@ -61,7 +61,9 @@ def _cost(usd, basis, **evidence):
 
 def _list_model_cost(model, usage, table, *, on_date=None):
     if not isinstance(model, str) or not usage:
-        return model_cost(model if isinstance(model, str) else None, None, table, on_date=on_date)
+        return model_cost(
+            model if isinstance(model, str) else None, None, table, on_date=on_date
+        )
     # Harness meters separate reasoning from output. The tariff prices both.
     priced_usage = {
         **usage,
@@ -206,7 +208,9 @@ def anthropic_cell(profile, record, *, transport, headers, secret, sleep, clock)
         rates = table.vendors["claude-code-native"]
         components = [
             _list_model_cost(
-                turn.get("model"), _claude_usage_row(turn.get("usage")), table,
+                turn.get("model"),
+                _claude_usage_row(turn.get("usage")),
+                table,
                 on_date=date.fromisoformat(record["date"]),
             )["amount_usd"]
             for turn in turns
@@ -447,7 +451,9 @@ def harness_cell(
         )
     )
     cost = _cost(
-        profile.reservation_usd, "estimate", reason="harness_budget_without_reported_cost"
+        profile.reservation_usd,
+        "estimate",
+        reason="harness_budget_without_reported_cost",
     )
     if codex:
         actions = {}

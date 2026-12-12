@@ -1268,7 +1268,9 @@ def test_private_playbook_refuses_unsafe_outputs_before_calls(
 
 
 @pytest.mark.parametrize("failure", ["transport", "oversized"])
-def test_playbook_retries_a_failed_cluster_proposal(practice_run, playbook_models, failure):
+def test_playbook_retries_a_failed_cluster_proposal(
+    practice_run, playbook_models, failure
+):
     from sew.judge_transport import JudgeTransportError
 
     writer, judge, _, _ = playbook_models()
@@ -1292,7 +1294,9 @@ def test_playbook_retries_a_failed_cluster_proposal(practice_run, playbook_model
     assert [item["text"] for item in cluster["items"]] == [COUNT["text"]]
 
 
-@pytest.mark.parametrize("measured_tier,expected", [("vendor", "supported"), ("research", "settled")])
+@pytest.mark.parametrize(
+    "measured_tier,expected", [("vendor", "supported"), ("research", "settled")]
+)
 def test_measurement_must_have_strong_cluster_sources(measured_tier, expected):
     from sew.topic.brief import _question_brief
 
@@ -1305,7 +1309,17 @@ def test_measurement_must_have_strong_cluster_sources(measured_tier, expected):
         clusters[key] = [{"url": url, "text": f"Fixture claim {number}."}]
         kinds[key] = "measured" if number == 2 else "opinion"
     result = _question_brief(
-        {"id": "garden", "text": "How many notices?", "cluster": None, "generated": False},
-        clusters, [], sources, writer=lambda _: REPLY, checker=lambda *_: ([], None), kinds=kinds,
+        {
+            "id": "garden",
+            "text": "How many notices?",
+            "cluster": None,
+            "generated": False,
+        },
+        clusters,
+        [],
+        sources,
+        writer=lambda _: REPLY,
+        checker=lambda *_: ([], None),
+        kinds=kinds,
     )
     assert result["strength"] == expected

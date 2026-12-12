@@ -371,16 +371,25 @@ def _claim_kinds(gdir, qid, clusters, redact, arm_ids, judge, *, private):
     }
     batches = []
     for batch in ins._batches(list(labels), MAX_KIND_BATCH):
-        batches.append({
-            "instructions": CLASSIFY_CLAIMS,
-            "clusters": {
-                label: [redact(max(clusters[labels[label]], key=len))[:MAX_KIND_TEXT_CHARS]]
-                for label in batch
-            },
-            "response_contract": {
-                "kinds": {label: "<measured, case, recommendation or opinion>" for label in batch}
-            },
-        })
+        batches.append(
+            {
+                "instructions": CLASSIFY_CLAIMS,
+                "clusters": {
+                    label: [
+                        redact(max(clusters[labels[label]], key=len))[
+                            :MAX_KIND_TEXT_CHARS
+                        ]
+                    ]
+                    for label in batch
+                },
+                "response_contract": {
+                    "kinds": {
+                        label: "<measured, case, recommendation or opinion>"
+                        for label in batch
+                    }
+                },
+            }
+        )
     digest = ins._sha([batches, labels, has_digit, MAX_KIND_BATCH, MAX_KIND_TEXT_CHARS])
     if out.is_file() and read_json(out).get("digest") == digest:
         return
@@ -394,11 +403,15 @@ def _claim_kinds(gdir, qid, clusters, redact, arm_ids, judge, *, private):
                 "claim-kind judge returned no usable reply"
             ) from None
         if not isinstance(reply, dict) or reply.keys() != payload["clusters"].keys():
-            raise ins.InsightError("claim-kind judge must return one valid label per cluster")
+            raise ins.InsightError(
+                "claim-kind judge must return one valid label per cluster"
+            )
         for label, value in reply.items():
             kind = value.strip().casefold() if isinstance(value, str) else None
             if kind not in CLAIM_KINDS:
-                raise ins.InsightError("claim-kind judge must return one valid label per cluster")
+                raise ins.InsightError(
+                    "claim-kind judge must return one valid label per cluster"
+                )
             key = labels[label]
             if kind == "measured" and not has_digit[key]:
                 kind = "recommendation"

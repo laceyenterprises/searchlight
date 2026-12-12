@@ -447,7 +447,12 @@ def test_measured_guard_considers_all_verified_members_and_ignores_subject_marke
         assert "[subject 1]" in payload["clusters"]["c2"][0]
         assert payload["clusters"]["c1"] == [clusters["observation"][0]]
         return {
-            "kinds": {"c1": " Measured ", "c2": "measured", "c3": "CASE", "c4": "opinion"}
+            "kinds": {
+                "c1": " Measured ",
+                "c2": "measured",
+                "c3": "CASE",
+                "c4": "opinion",
+            }
         }
 
     _claim_kinds(tmp_path, "schedule", clusters, redact, arms, judge, private=True)
@@ -480,7 +485,9 @@ def test_extraction_failure_blocks_brief_and_selects_refresh(
         patch.setattr(ins, "extract_cell", extract)
         result = grade()
     assert len(result["errors"]) == (2 if fail_both_arms else 1)
-    assert not any(payload["instructions"] in {ins.EQUIVALENT, ins.VERIFY} for payload in seen)
+    assert not any(
+        payload["instructions"] in {ins.EQUIVALENT, ins.VERIFY} for payload in seen
+    )
     assert not (run_dir / "grading/clusters/hours.json").exists()
 
     def assert_incomplete():
@@ -548,7 +555,9 @@ def test_legacy_grading_detects_damaged_artifacts(topic_grade_case, damage):
 
 
 @pytest.mark.parametrize("field", ["question_id", "arm_id"])
-def test_legacy_grading_detects_mismatched_extract_ids_and_regrades(topic_grade_case, field):
+def test_legacy_grading_detects_mismatched_extract_ids_and_regrades(
+    topic_grade_case, field
+):
     run_dir, _, _, _, grade = topic_grade_case
     assert not grade()["errors"]
     (run_dir / "grading/completion.json").unlink()
@@ -815,7 +824,9 @@ def test_cli_resolves_a_topic_run_and_requires_live_gate(
 
 
 @pytest.mark.parametrize("topic_grade_case", [True], indirect=True)
-def test_practice_grading_uses_the_tiers_frozen_at_run_time(topic_grade_case, monkeypatch):
+def test_practice_grading_uses_the_tiers_frozen_at_run_time(
+    topic_grade_case, monkeypatch
+):
     run_dir, _, _, _, grade = topic_grade_case
     tiers = read_json(run_dir / "manifest.json")["practice_tiers"]
     assert "arxiv.org" in tiers["research"]
@@ -838,5 +849,11 @@ def test_claim_kind_batches_bound_the_judge_input(tmp_path):
 
     _claim_kinds(tmp_path, "schedule", clusters, str, [], judge, private=False)
     assert [len(call) for call in calls] == [16, 4]
-    assert all(len(texts) == 1 and len(texts[0]) == 1_200 for call in calls for texts in call.values())
-    assert read_json(tmp_path / "claim-kinds/schedule.json")["kinds"] == dict.fromkeys(clusters, "opinion")
+    assert all(
+        len(texts) == 1 and len(texts[0]) == 1_200
+        for call in calls
+        for texts in call.values()
+    )
+    assert read_json(tmp_path / "claim-kinds/schedule.json")["kinds"] == dict.fromkeys(
+        clusters, "opinion"
+    )

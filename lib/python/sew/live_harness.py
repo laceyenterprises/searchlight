@@ -747,8 +747,11 @@ def run_live_harness(
         if value:
             broker_tokens.append(value)
         parts = value.split(None, 1)
-        if (len(parts) == 2 and parts[0].casefold() in {"bearer", "basic", "token"}
-                and len(parts[1].strip()) >= 16):
+        if (
+            len(parts) == 2
+            and parts[0].casefold() in {"bearer", "basic", "token"}
+            and len(parts[1].strip()) >= 16
+        ):
             broker_tokens.append(parts[1].strip())
 
     exposure = config.external_provider

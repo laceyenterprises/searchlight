@@ -78,14 +78,18 @@ def _execute(
     )
 
 
-@pytest.mark.parametrize("budget", [None, True, "2.0", 0, -1, float("inf"), float("nan")])
+@pytest.mark.parametrize(
+    "budget", [None, True, "2.0", 0, -1, float("inf"), float("nan")]
+)
 def test_claude_code_profile_requires_a_positive_finite_budget(budget):
     doc = deepcopy(load_profiles(["claude-native.search"])["claude-native.search"].raw)
     if budget is None:
         del doc["params"]["max_budget_usd"]
     else:
         doc["params"]["max_budget_usd"] = budget
-    with pytest.raises(InsightError, match="max_budget_usd must be a positive finite number"):
+    with pytest.raises(
+        InsightError, match="max_budget_usd must be a positive finite number"
+    ):
         parse_profile(doc, "fixture")
 
 
@@ -95,7 +99,10 @@ def test_claude_code_dry_run_reserves_the_harness_budget(tmp_path):
     budget = profile.params["max_budget_usd"]
     assert profile.est_cost_usd < budget
     plan = plan_run(
-        SET_ID, arms=[arm], question_ids=["Q01"], state_root=tmp_path,
+        SET_ID,
+        arms=[arm],
+        question_ids=["Q01"],
+        state_root=tmp_path,
         max_usd=budget - 0.01,
     )
     preview = dry_run_view(plan)
@@ -386,7 +393,9 @@ def test_claude_native_api_key_mode_keeps_default_tools(tmp_path):
 
 
 @pytest.mark.parametrize("missing_meter", [False, True])
-def test_harnesses_run_the_brief_with_isolated_config_and_metering(monkeypatch, missing_meter):
+def test_harnesses_run_the_brief_with_isolated_config_and_metering(
+    monkeypatch, missing_meter
+):
     monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
     monkeypatch.setenv("ANTHROPIC_AUTH_TOKEN", "unrelated-auth")
     monkeypatch.setenv("OPENAI_BASE_URL", "https://unrelated.example")
@@ -422,7 +431,10 @@ def test_harnesses_run_the_brief_with_isolated_config_and_metering(monkeypatch, 
                 },
                 {
                     "type": "turn.completed",
-                    "usage": {"input_tokens": 300_000 if missing_meter else 1000, "output_tokens": 100},
+                    "usage": {
+                        "input_tokens": 300_000 if missing_meter else 1000,
+                        "output_tokens": 100,
+                    },
                 },
             ]
         else:
@@ -484,10 +496,17 @@ def test_harnesses_run_the_brief_with_isolated_config_and_metering(monkeypatch, 
     if missing_meter:
         assert codex["status"] == "ok"
         assert codex["cost"]["basis"] == "estimate"
-        assert codex["cost"]["reason"].endswith("long_context_rate_requires_per_request_usage")
+        assert codex["cost"]["reason"].endswith(
+            "long_context_rate_requires_per_request_usage"
+        )
         assert claude["status"] == "timeout"
         assert claude["cost"]["usd"] == 2.0 and claude["cost"]["basis"] == "estimate"
-        assert load_profiles(["claude-native.search"])["claude-native.search"].reservation_usd == 2.0
+        assert (
+            load_profiles(["claude-native.search"])[
+                "claude-native.search"
+            ].reservation_usd
+            == 2.0
+        )
         return
     assert codex["status"] == claude["status"] == "ok"
     assert codex["kind"] == claude["kind"] == "answer"
@@ -733,7 +752,9 @@ def test_grok_research_parses_final_messages_cites_and_meters(monkeypatch, tmp_p
 
 
 @pytest.mark.parametrize("input_tokens", [1000, 300_000])
-def test_responses_requests_share_the_research_brief_and_keep_raw_citations(input_tokens):
+def test_responses_requests_share_the_research_brief_and_keep_raw_citations(
+    input_tokens,
+):
     citation = {
         "type": "url_citation",
         "url": "https://source.example/report",
@@ -799,7 +820,9 @@ def test_responses_requests_share_the_research_brief_and_keep_raw_citations(inpu
     ] == {"web_search": 2}
     if input_tokens > 272_000:
         assert openai_cell["cost"]["basis"] == "estimate"
-        assert openai_cell["cost"]["reason"].endswith("long_context_rate_requires_per_request_usage")
+        assert openai_cell["cost"]["reason"].endswith(
+            "long_context_rate_requires_per_request_usage"
+        )
     else:
         assert openai_cell["cost"]["usd"] == pytest.approx(0.022)
 

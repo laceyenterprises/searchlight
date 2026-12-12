@@ -232,7 +232,7 @@ def test_uncitable_note_versions_and_pooled_headroom(tmp_path):
     assert legacy["run"]["comparable_key"] != summary["run"]["comparable_key"]
     assert summary["method_versions"] == {
         "extraction": "extract-v2",
-        "render": "render-v3",
+        "render": "render-v4",
         "verify": grade.VERIFY_VERSION,
         "report": report.REPORT_VERSION,
     }
@@ -240,7 +240,7 @@ def test_uncitable_note_versions_and_pooled_headroom(tmp_path):
     assert arm["counts"]["uncitable_cells"] == 1
     assert "answer carried no citations" in arm["note"]
     rendered = report.render(summary)
-    assert "extraction `extract-v2`, render `render-v3`" in rendered
+    assert "extraction `extract-v2`, render `render-v4`" in rendered
     assert "| Pooled insights | Share by arm |" in rendered
     assert "| Uncited | Unsupported | Unverifiable | Uncitable cells |" in rendered
 
@@ -565,8 +565,12 @@ def test_capture_retries_only_transient_failures_across_passes(tmp_path, reason)
         return PAGES[target]
 
     result = grade.grade_run(
-        run, extractor=lambda: FakeModel([]), judge=lambda: FakeModel([]),
-        capture=capture_again, set_root=tmp_path, progress=None,
+        run,
+        extractor=lambda: FakeModel([]),
+        judge=lambda: FakeModel([]),
+        capture=capture_again,
+        set_root=tmp_path,
+        progress=None,
     )
     assert not result["errors"]
     assert seen == ([] if reason == "http_404" else [url])
@@ -586,8 +590,12 @@ def test_unversioned_capture_is_upgraded_without_refetching(tmp_path):
         pytest.fail(f"unexpected capture of {target}")
 
     result = grade.grade_run(
-        run, extractor=lambda: FakeModel([]), judge=lambda: FakeModel([]),
-        capture=no_refetch, set_root=tmp_path, progress=None,
+        run,
+        extractor=lambda: FakeModel([]),
+        judge=lambda: FakeModel([]),
+        capture=no_refetch,
+        set_root=tmp_path,
+        progress=None,
     )
     assert not result["errors"]
     assert read_json(run / path)["text"] == original
@@ -616,8 +624,12 @@ def test_interrupted_grading_pass_keeps_total_unknown_on_resume(tmp_path):
     write_json(path, meta)
     assert report.score(run, set_root=tmp_path)["spend"]["grading"]["total_usd"] is None
     result = grade.grade_run(
-        run, extractor=lambda: MeterCheckingModel([]), judge=lambda: MeterCheckingModel([]),
-        capture=PAGES.__getitem__, set_root=tmp_path, progress=None,
+        run,
+        extractor=lambda: MeterCheckingModel([]),
+        judge=lambda: MeterCheckingModel([]),
+        capture=PAGES.__getitem__,
+        set_root=tmp_path,
+        progress=None,
     )
     assert result["model_calls"] == 0
     meter = report.score(run, set_root=tmp_path)["spend"]["grading"]
@@ -640,8 +652,12 @@ def test_failed_reclustering_cannot_value_or_report_an_obsolete_cluster(tmp_path
     fail = True
     seen = []
     result = grade.grade_run(
-        run, extractor=lambda: FailingModel(seen), judge=lambda: FailingModel(seen),
-        capture=PAGES.__getitem__, set_root=tmp_path, progress=None,
+        run,
+        extractor=lambda: FailingModel(seen),
+        judge=lambda: FailingModel(seen),
+        capture=PAGES.__getitem__,
+        set_root=tmp_path,
+        progress=None,
     )
     assert result["errors"] == ["Q1: model reply unusable: timed_out"]
     assert not path.exists()
@@ -652,7 +668,9 @@ def test_failed_reclustering_cannot_value_or_report_an_obsolete_cluster(tmp_path
 
 def test_clustering_skips_transitively_merged_pairs_in_later_batches(monkeypatch):
     monkeypatch.setattr(grade, "BATCH", 2)
-    monkeypatch.setattr(grade, "candidate_pairs", lambda _: [(0, 1, 1), (1, 2, 1), (0, 2, 1)])
+    monkeypatch.setattr(
+        grade, "candidate_pairs", lambda _: [(0, 1, 1), (1, 2, 1), (0, 2, 1)]
+    )
 
     class NoShuffle:
         def shuffle(self, _):
@@ -666,14 +684,20 @@ def test_clustering_skips_transitively_merged_pairs_in_later_batches(monkeypatch
 
     claims = [{"id": str(i), "text": f"The fixture processed {i}."} for i in range(3)]
     groups, judged = grade.cluster_claims(
-        judge, claims, rng=NoShuffle(), arm_ids=[], record_progress=progress.append,
+        judge,
+        claims,
+        rng=NoShuffle(),
+        arm_ids=[],
+        record_progress=progress.append,
     )
     assert groups == [["0", "1", "2"]]
     assert judged == len(called) == 2
     assert progress[-1]["pairs_scanned"] == 3 and not progress[-1]["truncated"]
     checkpoint = {**progress[-2], "clusters": [{"members": group} for group in groups]}
     called.clear()
-    assert grade.cluster_claims(judge, claims, rng=NoShuffle(), arm_ids=[], checkpoint=checkpoint) == (groups, 2)
+    assert grade.cluster_claims(
+        judge, claims, rng=NoShuffle(), arm_ids=[], checkpoint=checkpoint
+    ) == (groups, 2)
     assert not called
 
 
@@ -687,7 +711,11 @@ def test_bounded_grading_resumes_from_persisted_scanned_pairs(tmp_path, monkeypa
                 return super().__call__(payload)
             pairs = payload["pairs"]
             batches.append(pairs)
-            return {"same": dict.fromkeys((pair["p"] for pair in pairs), int(len(batches) == 1))}
+            return {
+                "same": dict.fromkeys(
+                    (pair["p"] for pair in pairs), int(len(batches) == 1)
+                )
+            }
 
     run, _, _ = _grade(tmp_path, model=ClusterModel)
     path = run / "grading/clusters/Q1.json"
@@ -695,12 +723,23 @@ def test_bounded_grading_resumes_from_persisted_scanned_pairs(tmp_path, monkeypa
     recluster = True
     monkeypatch.setattr(grade, "BATCH", 2)
     monkeypatch.setattr(Random, "shuffle", lambda self, values: None)
-    monkeypatch.setattr(grade, "candidate_pairs", lambda _: [
-        (0, 1, 1), (1, 2, 1), (0, 2, 1), (0, 3, 1), (2, 3, 1),
-    ])
+    monkeypatch.setattr(
+        grade,
+        "candidate_pairs",
+        lambda _: [
+            (0, 1, 1),
+            (1, 2, 1),
+            (0, 2, 1),
+            (0, 3, 1),
+            (2, 3, 1),
+        ],
+    )
     options = {
-        "extractor": lambda: ClusterModel([]), "judge": lambda: ClusterModel([]),
-        "capture": PAGES.__getitem__, "set_root": tmp_path, "progress": None,
+        "extractor": lambda: ClusterModel([]),
+        "judge": lambda: ClusterModel([]),
+        "capture": PAGES.__getitem__,
+        "set_root": tmp_path,
+        "progress": None,
     }
     partial = grade.grade_run(run, max_model_calls=2, **options)
     assert partial["errors"] == ["Q1: grading reached --max-model-calls (2)"]

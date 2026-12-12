@@ -150,7 +150,9 @@ def parse_price_table(document: Any) -> PriceTable:
             try:
                 date.fromisoformat(rates.get("date"))
             except (TypeError, ValueError):
-                raise PriceTableError(f"{where}.effective_rates.date must be an ISO date") from None
+                raise PriceTableError(
+                    f"{where}.effective_rates.date must be an ISO date"
+                ) from None
             for field in ("input", "output"):
                 _require_rate(rates, field, f"{where}.effective_rates")
             if "cached" in rates:
@@ -358,7 +360,9 @@ def effective_model_rates(entry: Mapping[str, Any], on_date: date) -> Mapping[st
         **entry,
         "input_usd_per_mtok": rates["input"],
         "output_usd_per_mtok": rates["output"],
-        "cached_input_usd_per_mtok": rates.get("cached", entry.get("cached_input_usd_per_mtok")),
+        "cached_input_usd_per_mtok": rates.get(
+            "cached", entry.get("cached_input_usd_per_mtok")
+        ),
     }
 
 

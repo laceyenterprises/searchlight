@@ -772,7 +772,10 @@ def _markdown_blocks(text: str) -> Iterable[tuple[str, bool]]:
                 row = lines[i].strip()
                 if (
                     "|" not in row
-                    or (not row.startswith("|") and row.rstrip("|").count("|") + 1 != columns)
+                    or (
+                        not row.startswith("|")
+                        and row.rstrip("|").count("|") + 1 != columns
+                    )
                     or _link_menu(row)
                 ):
                     break

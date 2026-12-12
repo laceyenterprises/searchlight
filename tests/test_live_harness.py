@@ -290,12 +290,17 @@ def test_every_terminal_status_is_a_valid_run_status() -> None:
     assert TERMINAL_STATUSES <= RUN_STATUSES
 
 
-@pytest.mark.parametrize("header,token,expected", [
-    ("Bearer", "synthetic-bare-token", "<redacted:broker-token>"),
-    ("Bearer", "a", "a"),
-    ("Accept", "text/plain", "text/plain"),
-])
-def test_native_http_header_env_redacts_bare_token(fake_harness, tmp_path, header, token, expected):
+@pytest.mark.parametrize(
+    "header,token,expected",
+    [
+        ("Bearer", "synthetic-bare-token", "<redacted:broker-token>"),
+        ("Bearer", "a", "a"),
+        ("Accept", "text/plain", "text/plain"),
+    ],
+)
+def test_native_http_header_env_redacts_bare_token(
+    fake_harness, tmp_path, header, token, expected
+):
     exposure = ProviderExposure(
         provider_id="parallel-web-v2",
         tool_name="web_search",
@@ -317,9 +322,11 @@ def test_native_http_header_env_redacts_bare_token(fake_harness, tmp_path, heade
     if expected != token:
         assert token not in _bundle_text(result.bundle_dir)
     for artifact in ("transcript.json", "harness-stderr.txt"):
-        assert f"observed {expected}" in (
-            result.bundle_dir / "artifacts" / artifact
-        ).read_text()
+        assert (
+            f"observed {expected}"
+            in (result.bundle_dir / "artifacts" / artifact).read_text()
+        )
+
 
 def test_live_mode_config_no_longer_raises_but_unknown_mode_does() -> None:
     config = HarnessRunConfig(

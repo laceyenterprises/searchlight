@@ -465,8 +465,15 @@ def test_extraction_uses_first_reply_after_corrective_transport_failure():
             raise JudgeTransportError("timed_out")
         return reply
 
-    assert G.extract_cell(extractor, QUESTION, {"items": [ITEM]}, extract_mode="per-cell") == [
-        {"text": "The queue uses a log.", "url": None, "quote": "", "quote_found": False},
+    assert G.extract_cell(
+        extractor, QUESTION, {"items": [ITEM]}, extract_mode="per-cell"
+    ) == [
+        {
+            "text": "The queue uses a log.",
+            "url": None,
+            "quote": "",
+            "quote_found": False,
+        },
     ]
 
 
@@ -482,7 +489,9 @@ def test_grade_refuses_busy_grading_tree(tmp_path, insight_helpers):
     try:
         flock(fd, LOCK_EX)
         with pytest.raises(G.InsightError, match="grading tree 'grading' is in use"):
-            G.grade_run(run, extractor=None, judge=None, set_root=tmp_path, progress=None)
+            G.grade_run(
+                run, extractor=None, judge=None, set_root=tmp_path, progress=None
+            )
     finally:
         os.close(fd)
 
@@ -490,10 +499,20 @@ def test_grade_refuses_busy_grading_tree(tmp_path, insight_helpers):
 def test_history_identifies_the_tree_that_supplied_the_entry(tmp_path, insight_helpers):
     plan, _ = insight_helpers.run(tmp_path)
     run = Path(plan["run_dir"])
-    models = dict(extractor=lambda: insight_helpers.model([]), judge=lambda: insight_helpers.model([]))
+    models = dict(
+        extractor=lambda: insight_helpers.model([]),
+        judge=lambda: insight_helpers.model([]),
+    )
     for tree in ("grading", "grading-alternate"):
-        G.grade_run(run, grading=tree, set_root=tmp_path, progress=None,
-                    capture=insight_helpers.pages.__getitem__, seed=7, **models)
+        G.grade_run(
+            run,
+            grading=tree,
+            set_root=tmp_path,
+            progress=None,
+            capture=insight_helpers.pages.__getitem__,
+            seed=7,
+            **models,
+        )
         result = write_report(run, grading=tree, set_root=tmp_path)
         (entry,) = R.read_json(Path(result["history"]))["runs"].values()
         assert entry["grading"] == tree

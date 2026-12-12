@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 from .run import _skip
 
-VERSION = "render-v3"
+VERSION = "render-v4"
 ANSWER_CHARS = 60_000
 _LEGACY_CHARS = 40_000
 
@@ -84,7 +84,11 @@ def _source_url(value: Any, domains: Iterable[str]) -> str | None:
         host = parts.hostname or ""
     except ValueError:
         return None
-    if parts.scheme not in {"http", "https"} or not host or _ASSET.search(parts.path.rstrip("/").rsplit("/", 1)[-1]):
+    if (
+        parts.scheme not in {"http", "https"}
+        or not host
+        or _ASSET.search(parts.path.rstrip("/").rsplit("/", 1)[-1])
+    ):
         return None
     is_google = re.fullmatch(
         r"(?:www\.)?google\.(?:com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})", host
@@ -604,7 +608,7 @@ def _anthropic(response: Mapping[str, Any], citations: _Citations) -> str | None
             numbers.append(citations.add(source))
         raw = _text(block.get("text"))
         trimmed = raw.rstrip()
-        parts.append(trimmed + citations.suffix(numbers) + raw[len(trimmed):])
+        parts.append(trimmed + citations.suffix(numbers) + raw[len(trimmed) :])
     return "".join(parts)
 
 
@@ -804,7 +808,8 @@ def render(record: Mapping[str, Any]) -> RenderedAnswer:
     path = endpoint.path.rstrip("/")
     if vendor == "gemini-grounding":
         path = (
-            "interactions" if re.search(r"/interactions/[^/]+$", path)
+            "interactions"
+            if re.search(r"/interactions/[^/]+$", path)
             else path.rsplit(":", 1)[-1].rsplit("/", 1)[-1]
         )
         if not url:

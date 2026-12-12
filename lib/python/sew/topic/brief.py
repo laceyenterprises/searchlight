@@ -108,7 +108,9 @@ def _practice_strength(sources, claim_kinds):
     if all(source["tier"] in _VENDOR_TIERS for source in sources):
         return "vendor_only"
     domains = [(_domain_key(s["domain"]), s["tier"]) for s in sources if s["domain"]]
-    strong_domains = {domain for domain, tier in domains if tier in _STRONG_PRACTICE_TIERS}
+    strong_domains = {
+        domain for domain, tier in domains if tier in _STRONG_PRACTICE_TIERS
+    }
     if len(strong_domains) >= 2 and {"measured", "case"}.intersection(claim_kinds):
         return "settled"
     non_vendor_domains = {
@@ -236,7 +238,8 @@ def _claim_texts(clusters):
 
 def _strong_claim_kinds(keys, kinds, citations, sources):
     return {
-        kinds[key] for key in keys
+        kinds[key]
+        for key in keys
         if any(sources[url]["tier"] in _STRONG_PRACTICE_TIERS for url in citations[key])
     }
 
@@ -258,7 +261,8 @@ def _question_brief(
             [sources[url] for url in urls],
             conflicts,
             claim_kinds=_strong_claim_kinds(clusters, kinds, citations, sources)
-            if kinds is not None else None,
+            if kinds is not None
+            else None,
         ),
         "answer": [],
         "gaps": [question["text"]],
@@ -389,7 +393,9 @@ def _checked_playbook_item(item, claims, checker):
         raise CitationError("write one imperative sentence per item")
     text = text.strip()
     if action == "do" and re.match(r"Avoid\b", text, re.I):
-        raise CitationError("label Avoid phrasing as avoid, or write a positive imperative")
+        raise CitationError(
+            "label Avoid phrasing as avoid, or write a positive imperative"
+        )
     if re.match(r"(?:don['’]t|do\s+not)\b", text, re.I) or (
         action == "avoid"
         and not re.match(r"(?:Avoid\s+|Prefer\s+.+\s+over\s+)", text, re.I)
@@ -447,7 +453,9 @@ def _playbook_cluster(
         proposed = _playbook_reply(writer, payload)
     except CitationError as initial:
         try:
-            proposed = _playbook_reply(writer, {**payload, "check_failure": str(initial)})
+            proposed = _playbook_reply(
+                writer, {**payload, "check_failure": str(initial)}
+            )
         except CitationError as final:
             result["dropped"].append(
                 {"item": None, "initial_reason": str(initial), "reason": str(final)}
@@ -500,7 +508,8 @@ def _playbook_cluster(
             for tier, hosts in sorted(domains.items())
         )
         label = strength(
-            cited_sources, touching,
+            cited_sources,
+            touching,
             claim_kinds=_strong_claim_kinds(cited, kinds, citations, sources),
         )
         item.update(

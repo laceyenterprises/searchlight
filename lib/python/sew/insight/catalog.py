@@ -468,11 +468,10 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
             _positive_int(params.get(budget), f"params.{budget}", where)
     if harness == claude_code_harness.SPEC.id:
         budget = params.get("max_budget_usd")
-        if (
-            type(budget) not in (int, float)
-            or not 0 < budget < math.inf
-        ):
-            raise InsightError(f"{where}: max_budget_usd must be a positive finite number")
+        if type(budget) not in (int, float) or not 0 < budget < math.inf:
+            raise InsightError(
+                f"{where}: max_budget_usd must be a positive finite number"
+            )
     steps = doc.get("post_steps") or []
     for step in steps:
         if (

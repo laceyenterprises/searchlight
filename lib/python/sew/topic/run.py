@@ -574,7 +574,11 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
                     "max_model_calls", plan["max_model_calls"]
                 ),
                 "sources": sources,
-                **({"practice_tiers": practice_tiers} if practice_tiers is not None else {}),
+                **(
+                    {"practice_tiers": practice_tiers}
+                    if practice_tiers is not None
+                    else {}
+                ),
             },
             prepare_cell=queries.prepare,
             followup_model=queries.gap,

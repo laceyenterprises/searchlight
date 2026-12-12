@@ -715,7 +715,9 @@ def test_tavily_session_header_is_rendered_for_search_and_fetch():
     assert "X-Session-Id" not in frozen.headers
 
 
-@pytest.mark.parametrize("opening", ["```\nstray", "Feature | Result\n--- | ---\nGate | Open"])
+@pytest.mark.parametrize(
+    "opening", ["```\nstray", "Feature | Result\n--- | ---\nGate | Open"]
+)
 def test_page_chrome_after_fence_or_table_is_cleaned(opening):
     from sew.insight.run import _passages
 

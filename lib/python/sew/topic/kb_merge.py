@@ -57,7 +57,9 @@ def _manual_sections(region, markers, *, legacy):
     headings, fence = [], None
     matches = list(_HEADING_OR_FENCE.finditer(region))
     if legacy:
-        matches = sorted([*matches, *_LEGACY_QUESTION.finditer(region)], key=lambda m: m.start())
+        matches = sorted(
+            [*matches, *_LEGACY_QUESTION.finditer(region)], key=lambda m: m.start()
+        )
     for match in matches:
         marker = match[1] if match.re is _HEADING_OR_FENCE else None
         if marker:
@@ -130,7 +132,8 @@ def merge_page(old, body, closing, fields, record, changes):
         ):
             markers.add(previous["hand_added_marker"].casefold())
         manual = _manual_sections(
-            old[start : end - len(_BODY[1])], markers,
+            old[start : end - len(_BODY[1])],
+            markers,
             legacy=previous.get("exporter_version", 1) == 1,
         )
         page = old[:start] + generated + ("\n\n" + manual if manual else "") + old[end:]

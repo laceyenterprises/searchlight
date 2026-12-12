@@ -248,7 +248,9 @@ class _Validator:
         )
         source_keys = ("prefer", "avoid", *PRACTICE_TIERS)
         sources = self.mapping(doc.get("sources", {}), "sources", " ".join(source_keys))
-        kind = self.choice(doc.get("kind", "reference"), "kind", ("reference", "practice"))
+        kind = self.choice(
+            doc.get("kind", "reference"), "kind", ("reference", "practice")
+        )
         domains = {
             key: self.strings(sources.get(key, []), f"sources.{key}", domains=True)
             for key in source_keys

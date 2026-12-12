@@ -959,8 +959,13 @@ def test_grade_does_not_inherit_automatic_query_model_budget(tmp_path):
     assert isinstance(manifest["max_model_calls"], int)
     seen = []
     result = G.grade_run(
-        run, extractor=lambda: FakeModel(seen), judge=lambda: FakeModel(seen),
-        capture=PAGES.__getitem__, workers=1, set_root=tmp_path, progress=None,
+        run,
+        extractor=lambda: FakeModel(seen),
+        judge=lambda: FakeModel(seen),
+        capture=PAGES.__getitem__,
+        workers=1,
+        set_root=tmp_path,
+        progress=None,
     )
     assert not result["errors"]
     assert len(seen) > manifest["max_model_calls"]
