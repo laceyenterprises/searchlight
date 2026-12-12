@@ -777,6 +777,12 @@
       "reason": "Provider result and normalized call records are mapped separately. Retrieval/agent cells project results; async pending/completed IDs belong to external providers, not a Searchlight job engine."
     },
     {
+      "field": "insight/run.py COMPLETE; insight cell status",
+      "owner": "tools/searchlight",
+      "disposition": "owned/derived",
+      "reason": "Insight cells are stored result snapshots. Resume skips ok, failed, empty and refused cells. Empty and refused cells are excluded from scored samples and count against coverage."
+    },
+    {
       "field": "EVALUATION_OUTCOMES; gap/brief_grade.py status; agreement measured/not_measured; verify JUnit statuses",
       "owner": "tools/searchlight",
       "disposition": "owned/derived",

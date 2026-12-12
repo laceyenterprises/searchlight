@@ -1,5 +1,6 @@
 """Search evidence delivered by the insight runner, using synthetic responses."""
 
+import json
 from datetime import date
 
 import pytest
@@ -15,6 +16,7 @@ from sew.insight.catalog import (
 from sew.insight.grade import extract_cell
 from sew.insight.report import score
 from sew.insight.run import (
+    _answer_status,
     execute_cell,
     items_from,
     plan_run,
@@ -391,10 +393,11 @@ def test_brave_context_dates_reach_extractor_and_count_toward_budget(sources):
     assert seen[0]["sources"][0]["text"].startswith("Published: 2026-12-01\n\nCeramic")
 
 
-def test_perplexity_overfetches_shared_allowance_and_keeps_ten_nonempty_results():
+@pytest.mark.parametrize("max_results", [10, None])
+def test_perplexity_overfetches_shared_allowance_and_keeps_ten_nonempty_results(max_results):
     profile = _profile(
         "perplexity.search",
-        params={**_profile("perplexity.search").params, "max_results": 10},
+        params={**_profile("perplexity.search").params, "max_results": max_results},
     )
     results = [{"url": URL, "snippet": " "}]
     results += [
@@ -414,12 +417,26 @@ def test_perplexity_overfetches_shared_allowance_and_keeps_ten_nonempty_results(
     assert cell["items"][0]["text"] == "Finding 0\nAnother finding"
 
 
-def test_perplexity_context_requests_markdown_and_records_result_status():
-    step = {
+def test_perplexity_page_sized_snippet_is_clipped_by_relevance():
+    finding = "Ceramic bearing load capacity reached 600 N."
+    snippet = "Background. " * 600 + "\n" + finding
+    cell = _cell(
+        _profile("perplexity.search"),
+        Transport({"results": [{"url": URL, "snippet": snippet}]}),
+    )
+    assert cell["items"][0]["text"].startswith(finding)
+    assert cell["items"][0]["clip"] == "relevance"
+
+
+def _perplexity_context_step():
+    return {
         "op": "perplexity_context",
         "endpoint": "POST https://api.perplexity.ai/v1/context",
         "params": {"urls": "{{TOP_K_URLS}}", "formats": ["markdown"]},
     }
+
+
+def test_perplexity_context_requests_markdown_and_records_result_status():
     other = "https://example.test/other"
     failure = {"type": "blocked", "message": "Blocked."}
     transport = Transport(
@@ -437,7 +454,7 @@ def test_perplexity_context_requests_markdown_and_records_result_status():
         },
     )
     cell = _cell(
-        _profile("perplexity.search", post_steps=[step]),
+        _profile("perplexity.search", post_steps=[_perplexity_context_step()]),
         transport,
         bench={"item_chars": 6000, "page_chars": 45},
     )
@@ -450,6 +467,21 @@ def test_perplexity_context_requests_markdown_and_records_result_status():
     assert cell["items"][0]["page_chars_kept"] <= 45
     assert cell["items"][0]["page_clip"] == "relevance"
     assert cell["items"][1]["fetch_errors"] == [failure]
+
+
+def test_perplexity_context_ignores_non_list_results():
+    cell = _cell(
+        _profile("perplexity.search", post_steps=[_perplexity_context_step()]),
+        Transport({"results": [{"url": URL, "snippet": "Snippet"}]}, {"results": 1}),
+    )
+    assert cell["items"][0]["post_step"] == "fetch_empty"
+
+
+def _answer_stream(*chunks, separator=" "):
+    return "".join(
+        f"data:{separator}{json.dumps({'choices': [{'delta': {'content': chunk}}]})}\n\n"
+        for chunk in chunks
+    )
 
 
 @pytest.mark.parametrize(
@@ -480,6 +512,33 @@ def test_perplexity_context_requests_markdown_and_records_result_status():
         ("brave.research", {"answer": ""}, "empty"),
         (
             "brave.research",
+            _answer_stream("I cannot provide exact figures.", "\n\n", "Load reached 600 N."),
+            "ok",
+        ),
+        (
+            "brave.research",
+            _answer_stream("I cannot", " ", "answer this question."),
+            "refused",
+        ),
+        ("brave.research", _answer_stream("  ", "\n\n"), "empty"),
+        ("brave.research", _answer_stream("Load reached 600 N.", separator=""), "ok"),
+        ("brave.research", {"answer": {"found": False, "items": []}}, "empty"),
+        (
+            "brave.research",
+            {"output": {"content": {"explanation": "I cannot answer.", "answered": False}}},
+            "refused",
+        ),
+        ("brave.research", {"answer": {"match_count": 0}}, "ok"),
+        (
+            "brave.research",
+            {"choices": [{"message": {"content": (
+                '<thinking>Checking</thinking>'
+                '<answer>{"answer":"I cannot answer."}</answer>'
+            )}}]},
+            "refused",
+        ),
+        (
+            "brave.research",
             'data: {"choices":[{"delta":{"content":"<progress>Done</progress>"}}]}\n',
             "empty",
         ),
@@ -492,13 +551,19 @@ def test_content_statuses(arm, response, status):
     assert cell["http_status"] == 200
 
 
+def test_research_answer_schema_fields():
+    assert _answer_status({"data": {"summary": "Load reached 600 N."}}) == "ok"
+    parts = [{"text": "Checking evidence.", "thought": True}, {"text": "I cannot answer."}]
+    assert _answer_status({"candidates": [{"content": {"parts": parts}}]}) == "refused"
+
+
 def test_empty_and_refused_cells_fail_coverage_and_leave_scored_sample(tmp_path):
-    plan = plan_run(
-        _set(),
-        arms=["firecrawl.search", "brave.research"],
-        run_root=tmp_path,
-        today=TODAY,
-    )
+    options = {
+        "arms": ["firecrawl.search", "brave.research"],
+        "run_root": tmp_path,
+        "today": TODAY,
+    }
+    plan = plan_run(_set(), **options)
 
     class CoverageTransport:
         def request(self, method, url, **kwargs):
@@ -526,6 +591,10 @@ def test_empty_and_refused_cells_fail_coverage_and_leave_scored_sample(tmp_path)
         for metric in summary["metrics"].values()
     )
     assert any("2 cells did not return ok" in note for note in summary["caveats"])
+    resumed = plan_run(_set(), **options)
+    assert all(cell["done"] for cell in resumed["cells"])
+    assert resumed["est_usd_total"] == 0
+    run(resumed, transport=Transport(), resolver=Resolver(), progress=None)
 
 
 def test_tavily_session_header_is_rendered_for_search_and_fetch():
