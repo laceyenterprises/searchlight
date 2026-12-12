@@ -30,9 +30,10 @@ from sew.topic.run import (
 TERM = "restricted turnip"
 CLEAN = {
     "objective": "Find the published garden hours.",
-    "keyword_queries": ["garden hours"],
+    "keyword_queries": ["published garden hours", "garden opening schedule"],
+    "facets": ["When does the garden open?", "When does the garden close?"],
 }
-HIT = {"objective": "Find the restricted turnip.", "keyword_queries": ["garden hours"]}
+HIT = {**CLEAN, "objective": "Find the restricted turnip."}
 
 
 @pytest.fixture
@@ -565,6 +566,27 @@ def test_model_bound_counts_rewrite_attempt_across_resume(topic_file, offline):
             execute(prepared, *replies)
     assert len(writer.seen) == 1 and not transport.calls
     assert topic_dry_run(prepared)["model_calls_used"] == 1
+
+
+@pytest.mark.parametrize("limit", [1, 2])
+def test_search_followup_uses_the_topic_model_allowance(
+    topic_file, offline, tmp_path, limit
+):
+    plan, execute, writer, _, _ = offline
+    arm = "parallel.search.loop"
+    directory = tmp_path / "profiles"
+    profile = read_json(directory / "parallel.search.json")
+    profile.update(
+        variant="loop", followup={"max_queries": 2, "model": "{{EXTRACTOR_MODEL}}"}
+    )
+    (directory / f"{arm}.json").write_text(json.dumps(profile))
+    path, _ = topic_file(arms=[arm])
+    prepared = plan(path, questions=["hours-01"], max_model_calls=limit)
+    summary = execute(prepared, CLEAN, {"queries": []})
+    cell = read_json(cell_path(Path(prepared["run_dir"]), "hours-01", arm))
+    assert summary["model_calls_used"] == len(writer.seen) == limit
+    assert cell["gap_call"]["status"] == ("ok" if limit == 2 else "skipped_model_cap")
+    assert cell["billed_calls"] == 1 and cell["post_step_calls"] == 1
 
 
 def test_query_writer_counts_malformed_harness_responses(

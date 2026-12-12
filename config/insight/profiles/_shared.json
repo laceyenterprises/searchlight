@@ -6,6 +6,8 @@
     "{{OBJECTIVE}}": "query-writer output.objective",
     "{{KEYWORD_QUERIES}}": "query-writer output.keyword_queries (list of 2-3 strings)",
     "{{KEYWORD_QUERIES...}}": "same list, spread into the enclosing array after {{QUERY}} (Perplexity multi-query; total <=5)",
+    "{{FACETS}}": "query-writer output.facets (list of 2-4 focused sub-questions)",
+    "{{FACETS...}}": "same list, spread into the enclosing array",
     "{{RESEARCH_BRIEF}}": "research_brief_template with {{QUERY}} substituted",
     "{{EXTRACTOR_BRIEF}}": "extractor_brief_template with {{QUERY}} substituted (native harness search arms only)",
     "{{EXTRACTOR_MODEL}}": "the fixed extractor model id",
@@ -17,11 +19,12 @@
     "{{RUN_DATE_MDY}}": "run date MM/DD/YYYY"
   },
   "query_writer": {
+    "version": "writer-v2",
     "model": "{{EXTRACTOR_MODEL}}",
     "temperature": 0,
-    "run": "once per question, before any arm runs; outputs stored and hashed with the set",
-    "prompt": "You write inputs for a web search API. Question: {{QUERY}}\n\nReturn JSON {\"objective\": string, \"keyword_queries\": [string]}.\n- objective: one self-contained paragraph (under 1,000 characters) that restates the question verbatim, then says what pages should rank first (primary sources: the organisation's own engineering posts, docs, talks, papers, filings, code; credible reporting) and what facts to pull (mechanisms, numbers, names, dates, measured results, failure modes).\n- keyword_queries: 2 or 3 keyword queries, each 3 to 6 words and under 200 characters, no sentences, no site: or other operators, each containing the question's key entity, varying synonyms or angles across queries.",
-    "consumers": ["parallel.search (objective + search_queries)", "parallel.search post-step extract", "perplexity.search (keyword queries appended to the verbatim question)"]
+    "run": "before any arm runs; one stored output per question with at most one corrective retry",
+    "prompt": "You write inputs for a web search API. Question: {{QUERY}}\n\nReturn JSON {\"objective\": string, \"keyword_queries\": [string], \"facets\": [string]}.\n- objective: one self-contained paragraph of at most 1,000 characters. Restate the question concisely, identify what kinds of pages should rank first, and say what verifiable details those pages should contain. Prefer primary sources and credible reporting. Preserve any explicit date or time horizon in the question.\n- keyword_queries: 2 or 3 keyword phrases. Each has 3 to 6 whitespace-separated words (hard limit of 6) and at most 200 characters. Include the question's key entity in every phrase and vary the terms or angles. Use no search operators.\n- facets: 2 to 4 distinct, focused sub-questions of at most 200 characters each. Each sub-question must be answerable by one search and must name the question's key entity explicitly, even when the original question uses a pronoun or shorthand. Use no search operators.",
+    "consumers": ["parallel.search (objective + search_queries)", "parallel.search post-step extract", "perplexity.search (keyword queries appended to the verbatim question)", "opt-in search variants (facets)"]
   },
   "research_brief_template": "Research question: {{QUERY}}\n\nFind specific, verifiable facts that answer this question: how it works (mechanisms, components, design decisions), numbers and measured results, names, dates, and reported problems or failure modes. Prefer primary sources (the organisation's own engineering posts, documentation, talks, papers, filings, code) and credible independent reporting. Report every distinct finding as a short statement with the URL of the page that states it. Do not pad with generic background. If something is not publicly disclosed, say so plainly. Include citations.",
   "extractor_brief_template": "Question: {{QUERY}}\n\nSearch the web and read at most 10 pages. From what the pages actually state, list every specific, verifiable finding that answers the question (mechanisms, design details, numbers, names, dates, measured results, failure modes), each with the URL of the page that states it. Do not use prior knowledge. If something is not publicly disclosed, say so.",

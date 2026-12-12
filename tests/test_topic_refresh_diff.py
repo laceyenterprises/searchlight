@@ -354,7 +354,11 @@ def test_private_refresh_executes_only_stale_cells(history, tmp_path, insight_he
             self.seen.append(payload)
             return {
                 "objective": "Find fixture garden hours.",
-                "keyword_queries": ["garden hours"],
+                "keyword_queries": [
+                    "published garden hours",
+                    "garden opening schedule",
+                ],
+                "facets": ["When does the garden open?", "When does the garden close?"],
             }
 
     class GardenTransport(Transport):

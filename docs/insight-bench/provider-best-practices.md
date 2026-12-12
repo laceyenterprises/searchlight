@@ -643,7 +643,8 @@ Record `chars_delivered` per result so per-character efficiency can be reported 
 ## 9. Fairness rules
 
 1. **Same top-k.** Every search arm returns at most 10 results to the extractor. Multi-query arms (Parallel,
-   Perplexity) keep the first 10 unique URLs in returned order. Post-step fetches use the top 3 where the vendor
+   Perplexity) keep the first 10 unique URLs in returned order. Opt-in query variants interleave ranks within
+   each round and keep the first 10 unique URLs across rounds. Post-step fetches use the top 3 where the vendor
    prescribes a fetch step. Native and research arms have no top-k control; their briefs cap reading at 10 pages,
    and transcripts are audited.
 2. **Same day.** Arms run side by side, each walking the questions in set order; async arms may run
@@ -657,10 +658,16 @@ Record `chars_delivered` per result so per-character efficiency can be reported 
    arm's returned text, in rank order, with vendor `notices` included (Exa) and `warnings` excluded. Claude Code,
    Codex and Gemini Flash are harness arms. Claude Code's WebFetch may use a separate small model to read pages.
 5. **No hand-tuning beyond vendor docs.**
-   - Questions go verbatim to every arm that accepts natural language.
-   - The only rewrite is the shared query-writer (frozen prompt and model, run once, outputs stored and hashed).
-     Its output goes only where a vendor's docs prescribe objective or keyword sub-queries (Parallel), or a
-     facet list (Perplexity).
+   - Baseline arms receive the verbatim question where they accept natural language. Parallel uses the shared
+     writer's objective and keyword queries. Perplexity appends its keyword queries to the verbatim question.
+   - `writer-v2` shares one saved output per question. It produces an objective of up to 1,000 characters,
+     two or three 3–6-word keyword queries, and two to four focused facets that each name the key entity.
+     The runner checks structure and limits and can retry once with the violations. Stored `writer-v1`
+     inputs serve their pinned runs.
+   - A pre-registered facet fan-out variant sends separate, paced requests from the same ordered facet list
+     for each participating arm. A pre-registered follow-up variant uses a single bounded model call to ask
+     for at most two searches on gaps in the first-round results. Its new results follow the first round.
+     Both variants are opt-in and excluded from baselines. The cell records the requests and costs.
    - No `site:` operators, goggles, domain lists or per-question tweaks.
 6. **Same research brief.** Every research arm gets the identical brief text. Arms differ only in which field
    carries it (`query`, `input`, `prompt` or `messages`). Native research arms use that brief and the same

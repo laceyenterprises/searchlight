@@ -124,15 +124,16 @@ enforces these rules:
    - Search arms and research arms are separate arms: `exa.search` and `exa.research` each earn their
      own credit.
 3. **The same question, the same shared transforms.**
-   - Questions go verbatim (`{{QUERY}}`) to every arm that takes natural language.
+   - Baseline arms that take natural language receive the verbatim question (`{{QUERY}}`).
    - Research arms get the one shared `{{RESEARCH_BRIEF}}`.
-   - The only rewrite is the shared query-writer. It runs once per question, before any arm, with a
-     frozen prompt and the pinned model, and its output is stored in `query-writer/<Q>.json`.
-     `{{OBJECTIVE}}` and `{{KEYWORD_QUERIES}}` reach only the arms whose docs prescribe them
-     (Parallel, and Perplexity's multi-query).
+   - The shared query-writer prepares inputs before the first arm runs, using the pinned model and
+     prompt. Parallel and Perplexity consume its objective or keyword queries through their
+     existing profile slots. A study can also pre-register search variants that use the stored
+     facets for separate queries or request a bounded follow-up round.
    - Freshness questions apply each profile's `freshness_overlay`, dated from the run date.
 4. **Same top-k, same evidence budget.**
-   - At most 10 unique result URLs per search arm, in returned order.
+   - At most 10 unique result URLs per search arm, in returned order for the baseline and
+     interleaved by rank within each round for the [query variants](#query-writing-and-search-variants).
    - Each result's returned text is cut to 6,000 characters and a post-step page to 20,000.
      Research answer renderers have a 60,000-character budget.
    - `chars_delivered` records what the vendor actually sent.
@@ -164,6 +165,39 @@ enforces these rules:
    - A cell over the arm cap or the run cap is recorded as `skipped_cap`.
    - A run whose estimate exceeds the run cap is refused, so the arms that start first cannot use up
      the budget of the others.
+
+### Query writing and search variants
+
+`writer-v2` writes one shared output per question. The objective restates the question, describes
+the pages that would answer it, and preserves any explicit time horizon. It has a 1,000-character
+limit. There are two or three keyword queries of three to six words each, and two to four focused
+sub-questions called facets. Both kinds of query have a 200-character limit. The prompt asks for the
+question's key entity in each search. The runner checks the structure and limits, and retries an
+invalid reply once with the failed checks in the prompt. It saves the output and `writer_version` in
+`query-writer/<Q>.json`. Resumes reuse the saved output, including `writer-v1` files.
+
+Profile values can route the objective with `{{OBJECTIVE}}`, use the facets as a list with
+`{{FACETS}}`, or splice them into an array with `{{FACETS...}}`. Register either search variant
+before running the study. Both are opt-in and excluded from baseline arms.
+
+- **Facet fan-out.** `fanout: {"source": "facets", "merge": "round_robin", "max_queries": 4}`
+  sends one request per selected facet, with starts spaced by the profile's `pace_seconds`.
+  All participating arms read the same stored list in the same order. Requests overlap and the
+  merge takes rank 1 from every query, then rank 2, and continues in that order, removing duplicate
+  URLs and keeping at most 10. Use `{{QUERY}}` in the profile for a single-query field, including
+  `["{{QUERY}}"]` for an array.
+- **Gap-driven follow-up.** `followup: {"max_queries": 2, "model": "{{EXTRACTOR_MODEL}}"}`
+  gives the pinned model the question, the facets and short title and snippet excerpts from the
+  first round's retained results. It can propose up to two searches for uncovered facets or
+  return an empty list. Any new results are interleaved within the second round and appended after
+  the first, within the same limit of 10 unique URLs. A full first round can leave no room for new
+  results. The runner makes at most one planning call per cell and counts it, including failures,
+  against `--max-model-calls`. Once the bound is reached the cell keeps its first-round results.
+
+Each variant cell records the rendered requests, ranked result URLs per query, merged duplicates,
+and billed search calls. Post-steps fetch from the final list. Planning reserves for the maximum
+number of searches using the profile's estimate. The ledger then records each search's observed
+cost or estimate, any priced fetches, and the follow-up model cost when usage can be priced.
 9. **Pre-registered variants only.** Variant profiles such as `exa.research.xhigh` are opt-in. They
    are named on the command line and reported beside their primary arm.
 
@@ -284,8 +318,9 @@ unavailable, with any priced subtotal shown beside vendor spend.
 
 ```
 <state>/insight/runs/<run-id>/
-  manifest.json          set, _shared and profile hashes and bodies, run date, extractor model
-  query-writer/<Q>.json  shared objective and keyword queries
+  manifest.json          set, _shared and profile hashes and bodies, run date, writer and extractor versions
+  query-writer/<Q>.json  writer version, shared objective, keyword queries and facets
+  model-calls.json       cumulative query-writing and gap-planning calls
   ledger.json            spend per arm, caps
   cells/<Q>/<arm>.json   request (headers with key slots only), raw response, items, notices,
                          cost (measured or estimate), latency, stopped_at_timeout
@@ -421,8 +456,8 @@ Gemini's grounded answer surface subject to its terms gate. [Custom Search](http
 
 ## Deviations and deferred work
 
-- **Query-writer temperature.** Harness transports cannot set temperature 0. The writer runs once
-  per question and its output is stored, so every arm and every resume sees the same text.
+- **Query-writer temperature.** Harness transports cannot set temperature 0. Every arm and every
+  resume reads the same stored writer output for a question.
 - **Brave.**
   - LLM Context (`/res/v1/llm/context`) is called as profiled. Its `grounding.generic[].snippets`
     are read by the generic parser, not by a `BraveProvider` `llm_context` operation (deferred).

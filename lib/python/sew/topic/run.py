@@ -15,6 +15,8 @@ from ..insight.catalog import InsightError, placeholders, request_body
 from ..insight.run import (
     COMPLETE,
     Ledger,
+    ModelCallLimit as ModelCallLimit,
+    QueryModel,
     RequestBlocked,
     cell_path,
     dry_run_view,
@@ -47,10 +49,6 @@ class GuardedTransport:
             json_body=json_body,
             timeout_seconds=timeout_seconds,
         )
-
-
-class ModelCallLimit(RuntimeError):
-    """Stop query preparation when the run's model-call budget is exhausted."""
 
 
 def _selected_questions(frozen, clusters, questions):
@@ -235,6 +233,10 @@ def _plan_frozen_run(
     plan = plan_run(frozen, **options)
     if set(plan["profiles"]) != set(arms):
         raise TopicError("topic arms must name exact runnable INS profile IDs")
+    if use_saved_model_cap:
+        max_model_calls += len(frozen.questions) * sum(
+            bool(profile.followup) for profile in plan["profiles"].values()
+        )
     plan.update(
         options=options,
         topic=topic,
@@ -268,33 +270,34 @@ class QueryWriter:
 
     def __init__(self, plan, writer=None):
         self.plan = plan
-        self.directory = Path(plan["run_dir"]) / "query-writer"
-        self.count_path = self.directory.parent / "model-calls.json"
-        self.calls = (
-            read_json(self.count_path)["calls"] if self.count_path.is_file() else 0
-        )
+        run_dir = Path(plan["run_dir"])
+        self.directory = run_dir / "query-writer"
         self.guard = OutboundGuard(plan["topic"].never_send)
         self.private = plan["topic"].visibility == "private"
-        self.writer = writer
-        self.model = None
+        self.model = QueryModel(
+            run_dir,
+            writer,
+            plan["extractor_model"],
+            plan["max_model_calls"],
+            private=self.private,
+        )
         self.shared_queries = {}
 
-    def _call(self, payload):
-        if self.calls >= self.plan["max_model_calls"]:
-            raise ModelCallLimit
-        if self.model is None:
-            self.model = self.writer()
-        # Count even failed calls and preserve the bound across resumes.
-        self.calls += 1
-        write_json(self.count_path, {"calls": self.calls}, private=self.private)
-        return self.model(payload)
+    @property
+    def calls(self):
+        return self.model.calls
+
+    def gap(self, payload):
+        if self.guard.match(payload) is not None:
+            return None, {"status": "blocked_term", "model_calls": 0}
+        return self.model.gap(payload)
 
     def _write(self, path, question, *, rewrite=False):
-        if self.writer is None:
+        if self.model.writer is None:
             raise TopicError("this topic requires a query writer")
         try:
             out = write_queries(
-                self._call,
+                self.model,
                 self.plan["shared"],
                 question,
                 instruction=(
@@ -322,8 +325,8 @@ class QueryWriter:
                     "question_id": question["id"],
                     "shared_sha256": self.plan["shared"].sha256,
                     "model": {
-                        "harness": getattr(self.model, "harness_id", None),
-                        "model": getattr(self.model, "model_id", None)
+                        "harness": getattr(self.model.model, "harness_id", None),
+                        "model": getattr(self.model.model, "model_id", None)
                         or self.plan["extractor_model"],
                     },
                 },
@@ -366,7 +369,7 @@ class QueryWriter:
                 )
             written = self.shared_queries[qid]
         values, hit = self._render(profile, question, written)
-        if hit is None:
+        if hit is None or profile.query_variant:
             return values, hit
         return self._render(
             profile, question, self._write(retry, question, rewrite=True), rewrite=True
@@ -507,7 +510,7 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
         if private:
             os.fchmod(fd, 0o700)
         fresh = plan_run(plan["set"], **plan["options"])
-        plan = {**plan, **fresh}
+        plan = {**plan, **fresh, "max_model_calls": plan["max_model_calls"]}
         previous = _resume_manifest(plan)
         _apply_resume_settings(plan, previous)
         _check_cap(plan)
@@ -545,6 +548,7 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
                 },
             },
             prepare_cell=queries.prepare,
+            followup_model=queries.gap,
             avoid_domains=topic.sources.avoid,
             private=private,
             transport=GuardedTransport(transport or UrllibTransport(), queries.guard),

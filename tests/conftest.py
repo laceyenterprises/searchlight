@@ -120,7 +120,14 @@ PAGES = {
     url: text + "\n" + "Synthetic background. " * 25 for url, text in PAGES.items()
 }
 LONG = " Appendix: " + "lorem ipsum dolor " * 40  # page text beyond any publishable excerpt
-WRITTEN = {"objective": "Find how background agents work.", "keyword_queries": ["background agents", "agent sandbox"]}
+WRITTEN = {
+    "objective": "Find documentation on how background agents work.",
+    "keyword_queries": ["background coding agents", "background agent sandbox"],
+    "facets": [
+        "How do background agents run jobs?",
+        "How are background agents isolated?",
+    ],
+}
 
 
 def _profiles(tmp: Path) -> Path:
