@@ -191,6 +191,9 @@ before running the study. Both are opt-in and excluded from baseline arms.
   URLs and keeping at most 10. A mix of successful and failed first-round requests records the
   cell as `partial` so it can be retried on resume. Use `{{QUERY}}` in the profile for a single-query field, including
   `["{{QUERY}}"]` for an array.
+  On resume, the runner retries the whole partial cell. It re-sends even successful facets
+  and can pay for them again. The new attempt replaces the saved cell, while the ledger
+  retains spend from both attempts.
 - **Gap-driven follow-up.** `followup: {"max_queries": 2, "model": "{{EXTRACTOR_MODEL}}"}`
   gives the pinned model the question, the facets and short title and snippet excerpts from the
   first round's retained results. It can propose up to two searches for uncovered facets or
@@ -198,6 +201,8 @@ before running the study. Both are opt-in and excluded from baseline arms.
   the first, within the same limit of 10 unique URLs. A full first round can leave no room for new
   results. The runner makes at most one planning call per cell and counts it, including failures,
   against `--max-model-calls`. Once the bound is reached the cell keeps its first-round results.
+  Gap-planning calls serialize across arms because the shared harness transport stores usage and
+  error details on the instance. Serial calls keep those details associated with the correct cell.
 
 Each variant cell records the rendered requests, ranked result URLs per query, duplicates of
 retained URLs, and billed search calls. Post-steps fetch from the final list. Before starting a

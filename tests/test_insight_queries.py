@@ -316,6 +316,29 @@ def test_duplicates_only_count_retained_urls():
     assert duplicate_count == 1
 
 
+def test_unbilled_fanout_failure_keeps_status_and_zero_spend(tmp_path):
+    _variant(tmp_path, fanout=FANOUT, followup=FOLLOWUP)
+    model = Model(WRITTEN)
+    transport = SearchTransport(
+        {facet: HttpResponse(400, {}) for facet in WRITTEN["facets"]}
+    )
+    plan, summary = _run(
+        tmp_path,
+        arms=[ARM],
+        question_ids=["Q1"],
+        extractor_model=MODEL,
+        writer=lambda: model,
+        transport=transport,
+    )
+    cell = _cell(plan)
+    assert (cell["status"], cell["error_class"]) == ("failed", "http_400")
+    assert cell["billed_calls"] == 0
+    assert cell["gap_call"] is None
+    assert cell["cost"] == {"usd": 0.0, "basis": "none", "credits": 0.0}
+    assert summary["spent_usd_total"] == 0
+    assert read_json(Path(plan["run_dir"]) / "ledger.json")["spent"][ARM] == 0
+
+
 def test_unpriced_followup_uses_the_reserved_model_estimate(tmp_path):
     _variant(tmp_path, followup=FOLLOWUP)
     model = Model(WRITTEN, {"queries": []})

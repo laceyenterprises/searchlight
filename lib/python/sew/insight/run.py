@@ -745,6 +745,7 @@ def _execute_query_variant(
             if cost["basis"] == "estimate":
                 basis, usd = "estimate", max(usd, profile.est_cost_usd)
     gap_call = record["gap_call"] or {}
+    gap_cost = gap_call.get("cost")
     if gap_call.get("model_calls"):
         gap_usd = (gap_call.get("cost") or {}).get("usd")
         usd += GAP_CALL_ESTIMATE_USD if gap_usd is None else gap_usd
