@@ -1120,7 +1120,7 @@ def _insight_grade(args):
         extraction_version=args.extraction,
         extract_mode=args.extract_mode,
         max_model_calls=args.max_model_calls,
-        **({"out": args.out} if regrade else {}),
+        **({"out": args.out, "resume": args.resume} if regrade else {}),
     )
     print(json.dumps(summary, indent=2, sort_keys=True))
     return 1 if summary["errors"] else 0
@@ -1879,7 +1879,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     insight_regrade.add_argument("--extraction", required=True, choices=(EXTRACT_V2,))
     insight_regrade.add_argument(
-        "--out", help="new directory name (default grading-extract-v2)"
+        "--out", help="grading directory name (default grading-extract-v2)"
+    )
+    insight_regrade.add_argument(
+        "--resume", action="store_true", help="continue an existing regrade"
     )
     insight_import = insight_sub.add_parser(
         "import", help="join an externally produced arm's claims to a run as a graded arm"

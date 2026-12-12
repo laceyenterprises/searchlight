@@ -998,10 +998,14 @@ def write_report(
         if grading == "grading"
         else f"{manifest['run_id']}/{first['run']['comparable_key']}"
     )
+    comparable_key = first["run"]["comparable_key"]
+    for key, entry in list(history["runs"].items()):
+        if entry["run_id"] == manifest["run_id"] and entry["comparable_key"] == comparable_key:
+            del history["runs"][key]
     history["runs"][history_id] = {
         "run_id": manifest["run_id"],
         "run_date": manifest["run_date"],
-        "comparable_key": first["run"]["comparable_key"],
+        "comparable_key": comparable_key,
         "weighted": {a: m["weighted"]["value"] for a, m in first["metrics"].items()},
         "unique": {
             a: m["unique_insights"]["value"] for a, m in first["metrics"].items()

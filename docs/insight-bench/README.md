@@ -129,6 +129,8 @@ Regrade reads the stored cells and re-runs extraction, clustering, verification 
 in `grading-extract-v2/`. `--out NAME` selects another new directory inside the run, and
 `--extract-mode per-cell` selects one extraction call per search cell. The original `grading/`
 is preserved. The corresponding report goes in `report-<grading name>/`.
+After an interrupted regrade, repeat the command with `--resume` and the same `--out`
+and model settings. Completed artifacts are reused and the call limit applies anew.
 
 Regrade makes zero search or research API calls and spends nothing from the vendor ledger.
 It uses the run's pinned extractor and the same live model controls as `grade`. Use

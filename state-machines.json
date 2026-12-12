@@ -1240,6 +1240,7 @@
       "status: 'captured'"
     ],
     "insight/grade.py": [
+      "page.get('status') == 'captured'",
       "page['status'] == 'captured'",
       "record.get('status') == 'ok'"
     ],

@@ -32,7 +32,7 @@ from urllib.parse import parse_qsl, urlsplit
 
 from ..cost_model import load_price_table, model_cost
 from ..judge import BlindingError
-from ..judge_transport import HarnessJudgeTransport
+from ..judge_transport import HarnessJudgeTransport, JudgeTransportError
 from . import answers
 from .capture import (
     capture_failed,
@@ -132,9 +132,10 @@ def _ask(model: Model, payload: Mapping[str, Any], check: Callable[[Any], Any]) 
     """One model call, retried once on a malformed reply."""
     error: Exception | None = None
     for _ in range(2):
+        reply = model(copy.deepcopy(dict(payload)))
         try:
-            return check(model(copy.deepcopy(dict(payload))))
-        except (InsightError, ValueError, KeyError, TypeError) as exc:
+            return check(reply)
+        except _REPLY_ERRORS as exc:
             error = exc
     raise InsightError(f"model reply unusable: {type(error).__name__}: {error}")
 
@@ -232,16 +233,13 @@ def _url_key(value: str) -> tuple | None:
             or url.password
         ):
             return None
-        query = tuple(
+        query = tuple(sorted(
             (key, val)
             for key, val in parse_qsl(url.query, keep_blank_values=True)
             if not key.lower().startswith("utm_")
-        )
-        port = (
-            None
-            if (url.scheme, url.port) in (("http", 80), ("https", 443))
-            else url.port
-        )
+        ))
+        default_ports = {"": (80, 443), "http": (80,), "https": (443,)}
+        port = None if url.port in default_ports[url.scheme] else url.port
         return url.hostname.removeprefix("www."), port, url.path.rstrip("/"), query
     except ValueError:
         return None
@@ -359,8 +357,9 @@ def _extract_v2(
         return claims
 
     first = None
+    reply = model(copy.deepcopy(payload))
     try:
-        first = check(model(copy.deepcopy(payload)))
+        first = check(reply)
     except _REPLY_ERRORS:
         pass
     cited = sum(claim["url"] is not None for claim in first or ())
@@ -375,8 +374,9 @@ def _extract_v2(
             else ""
         )
     )
+    reply = model(payload)
     try:
-        retry = check(model(payload))
+        retry = check(reply)
     except _REPLY_ERRORS as exc:
         if first is not None:
             return first
@@ -965,8 +965,7 @@ def grade_run(
         if not hasattr(local, kind):
             setattr(local, kind, (extractor if kind == "extractor" else judge)())
 
-        def call(payload):
-            instance = getattr(local, kind)
+        def count_attempt():
             if before_model_call is not None:
                 before_model_call()
             with lock:
@@ -978,16 +977,20 @@ def grade_run(
                         f"grading reached --max-model-calls ({max_model_calls})"
                     )
                 stats["model_calls"] += 1
+
+        def call(payload):
+            instance = getattr(local, kind)
+            count_attempt()
             try:
                 if isinstance(instance, HarnessJudgeTransport):
                     if record_reply is not None:
-                        return instance.call_once(
+                        return instance(
                             payload,
+                            before_retry=count_attempt,
                             preserve_payload_order=True,
                             record_reply=lambda reply: record_reply(payload, reply),
                         )
-                    if max_model_calls is not None:
-                        return instance.call_once(payload)
+                    return instance(payload, before_retry=count_attempt)
                 reply = instance(payload)
                 if record_reply is not None:
                     record_reply(payload, reply)
@@ -1010,7 +1013,7 @@ def grade_run(
         def safe(job: Any) -> None:
             try:
                 fn(job)
-            except (InsightError, BlindingError) as exc:
+            except (InsightError, BlindingError, JudgeTransportError) as exc:
                 label = job if isinstance(job, str) else f"{job.parent.name}/{job.stem}"
                 with lock:
                     errors.append(f"{label}: {exc}")
@@ -1277,10 +1280,11 @@ def regrade_run(
     *,
     extraction_version: str,
     out: str | None = None,
+    resume: bool = False,
     capture: Callable[[str], str] | None = None,
     **options: Any,
 ) -> dict[str, Any]:
-    """Replay stored cells into a new tree, reusing independently captured pages."""
+    """Replay stored cells, reusing independently captured pages."""
     if extraction_version != EXTRACT_V2:
         raise InsightError("regrade requires extract-v2")
     grading = out if out is not None else f"grading-{extraction_version}"
@@ -1292,7 +1296,9 @@ def regrade_run(
         "ledger.json",
         "query-writer",
     } or grading.startswith("report-"):
-        raise InsightError("--out must name a new grading directory")
+        raise InsightError("--out must name a separate grading directory")
+    if resume and not grading_tree(run_dir, grading, for_write=True).is_dir():
+        raise InsightError(f"grading tree {grading!r} does not exist")
     manifest = read_json(run_dir / "manifest.json")
     if manifest.get("topic"):
         raise InsightError("topic runs use sew topic grade")
@@ -1314,7 +1320,7 @@ def regrade_run(
         run_dir,
         extraction_version=extraction_version,
         grading=grading,
-        fresh_tree=True,
+        fresh_tree=not resume,
         capture=capture_page,
         **options,
     )

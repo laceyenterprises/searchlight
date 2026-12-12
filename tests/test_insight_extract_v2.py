@@ -368,10 +368,17 @@ def test_cli_regrade_uses_stored_cells_without_vendor_transport(
     assert cli.main(regrade) == 2
     assert "already exists" in capsys.readouterr().err
 
-    assert cli.main(regrade + ["--out", "limited", "--max-model-calls", "1"]) == 1
+    limited_regrade = regrade + ["--out", "limited", "--extract-mode", "per-cell"]
+    assert cli.main(limited_regrade + ["--max-model-calls", "1"]) == 1
     limited = json.loads(capsys.readouterr().out)
     assert limited["model_calls"] == 1
     assert any("--max-model-calls" in error for error in limited["errors"])
+    partial = run_dir / "limited"
+    completed = {p: p.read_bytes() for p in (partial / "extract").glob("*/*.json")}
+    assert completed
+    assert cli.main(limited_regrade + ["--resume"]) == 0
+    assert json.loads(capsys.readouterr().out)["errors"] == []
+    assert all(p.read_bytes() == contents for p, contents in completed.items())
     with pytest.raises(G.InsightError, match="version or mode"):
         G.grade_run(
             run_dir,

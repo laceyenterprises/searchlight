@@ -121,14 +121,26 @@ class HarnessJudgeTransport:
         self.attempts = 0
         self.last_error: str | None = None
 
-    def __call__(self, payload: Mapping[str, Any]) -> Mapping[str, Any]:
+    def __call__(
+        self,
+        payload: Mapping[str, Any],
+        *,
+        before_retry: Callable[[], None] | None = None,
+        preserve_payload_order: bool = False,
+        record_reply: Callable[[str], None] | None = None,
+    ) -> Mapping[str, Any]:
         # A reply that is not JSON gets one more attempt. The record keeps the
         # attempt count, and the retry only gets the budget the first left, so
         # a cell never exceeds the configured judge budget or wall clock.
         self.attempts = 1
         started = time.monotonic()
+        reply_options = {}
+        if preserve_payload_order:
+            reply_options["preserve_payload_order"] = True
+        if record_reply is not None:
+            reply_options["record_reply"] = record_reply
         try:
-            return self._call_once(payload)
+            return self._call_once(payload, **reply_options)
         except JudgeTransportError:
             if not self.retry_non_json or self.last_error != "response_not_json":
                 raise
@@ -149,12 +161,15 @@ class HarnessJudgeTransport:
             remaining_seconds = self.timeout_seconds - (time.monotonic() - started)
             if remaining_tokens <= 0 or remaining_seconds <= 1:
                 raise
+            if before_retry is not None:
+                before_retry()
             self.attempts = 2
             try:
                 return self._call_once(
                     payload,
                     max_total_tokens=remaining_tokens,
                     timeout_seconds=remaining_seconds,
+                    **reply_options,
                 )
             finally:
                 self.usage = _sum_usage(first_usage, self.usage)
