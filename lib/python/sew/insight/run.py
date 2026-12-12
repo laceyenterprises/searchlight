@@ -368,7 +368,12 @@ _PAGE_KEYS = ("full_content", "raw_content", "markdown", "text", "content", *_TE
 _EXCERPT_KEYS = ("highlights", "description", "summary", "excerpts", "chunks")
 _MARKDOWN_LINK = re.compile(r"!?\[([^\[\]\n]*)\]\((?:\\.|[^()\\\n]|\([^()\n]*\))*\)")
 _REFERENCE_LINK = re.compile(r"!?\[([^\[\]\n]*)\]\[([^\[\]\n]*)\]")
-_REFERENCE_DEF = re.compile(r"^\s*\[([^\[\]]+)\]:\s+\S+")
+_REFERENCE_DEF = re.compile(
+    r"""^\s*\[([^\[\]^][^\[\]]*)\]:\s+(?:<[^<>\s]+>|(?:https?://|mailto:|/|\.{1,2}/|#)\S*)"""
+    r"""(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*$"""
+)
+_CODE_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+_TABLE_SEPARATOR = re.compile(r"^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$")
 _NAVIGATION = re.compile(
     r"(?:skip to (?:main )?(?:content|navigation|footer)|skip navigation|"
     r"(?:open |close )?menu|sign in|log in|sign up|search|home|back to top|"
@@ -517,13 +522,45 @@ def _published(profile: Profile, item: Mapping[str, Any]) -> str | None:
     )
 
 
-def _passages(text: str) -> Iterable[str]:
-    """Strip link syntax and repeated page chrome before scoring or cutting."""
+def _markdown_blocks(text: str) -> Iterable[tuple[str, bool]]:
+    """Keep fenced code and tables together when ranking passages."""
     lines = text.splitlines()
+    i = 0
+    while i < len(lines):
+        start = i
+        line = lines[i]
+        i += 1
+        if fence := _CODE_FENCE.match(line):
+            marker = fence[1]
+            while i < len(lines):
+                closing = _CODE_FENCE.match(lines[i])
+                i += 1
+                if closing and closing[1].startswith(marker) and not closing[2].strip():
+                    break
+            yield "\n".join(lines[start:i]), True
+        elif (
+            "|" in line and i < len(lines) and "|" in lines[i]
+            and _TABLE_SEPARATOR.fullmatch(lines[i])
+        ):
+            i += 1
+            while i < len(lines) and "|" in lines[i]:
+                i += 1
+            yield "\n".join(lines[start:i]), True
+        else:
+            yield line, False
+
+
+def _passages(text: str) -> Iterable[tuple[str, bool]]:
+    """Strip link syntax and repeated page chrome before scoring or cutting."""
+    blocks = list(_markdown_blocks(text))
     references = {
-        m[1].casefold() for line in lines if (m := _REFERENCE_DEF.match(line))
+        m[1].casefold() for line, literal in blocks
+        if not literal and (m := _REFERENCE_DEF.match(line))
     }
-    for line in lines:
+    for line, literal in blocks:
+        if literal:
+            yield line, True
+            continue
         if _REFERENCE_DEF.match(line):
             continue
         anchors = _MARKDOWN_LINK.findall(line)
@@ -542,7 +579,7 @@ def _passages(text: str) -> Iterable[str]:
         line = " ".join(line.split())
         label = line.strip("#*_- |")
         if label and not _NAVIGATION.fullmatch(label):
-            yield line
+            yield line, False
 
 
 def _text_parts(
@@ -583,23 +620,24 @@ def _terms(text: str) -> set[str]:
 def _clip(
     parts: list[tuple[str, bool]], terms: set[str], limit: int
 ) -> tuple[str, str]:
-    paragraphs: dict[str, bool] = {}
+    paragraphs: dict[tuple[str, int | None], bool] = {}
     for text, excerpt in parts:
-        for passage in _passages(text):
-            paragraphs[passage] = paragraphs.get(passage, False) or excerpt
-    full = "\n".join(paragraphs)
+        for passage, literal in _passages(text):
+            key = (passage, len(paragraphs) if literal else None)
+            paragraphs[key] = paragraphs.get(key, False) or excerpt
+    full = "\n".join(passage for passage, _ in paragraphs)
     if len(full) <= limit:
         return full, "none"
     ordered = sorted(
         paragraphs,
         key=lambda p: (
             not paragraphs[p],
-            0 if paragraphs[p] else -len(_terms(p) & terms),
+            0 if paragraphs[p] else -len(_terms(p[0]) & terms),
         ),
     )
     kept = []
     left = limit
-    for paragraph in ordered:
+    for paragraph, _ in ordered:
         kept.append(paragraph[:left].rstrip())
         left -= len(kept[-1]) + 1  # separator for the next passage
         if left <= 0:

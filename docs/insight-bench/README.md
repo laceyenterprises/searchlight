@@ -142,6 +142,8 @@ enforces these rules:
    - Link and image labels survive cleanup. Navigation, repeated passages and surplus whitespace
      are removed. When a cut is needed, vendor excerpts come first, then passages with the most
      terms in common with the question or shared objective, then the head for ties.
+   - Cleanup keeps footnote text and preserves the formatting and repeated rows or lines inside
+     Markdown tables and fenced code blocks that fit within the evidence budget.
    - The extractor reads the URL, title, bounded result text and any bounded fetched page text.
      When the result has text and space permits, the ISO publication date is included as a line
      in its text. Cells also store `published` separately, `dated_item_share`, `duplicates_merged`,
@@ -174,6 +176,10 @@ enforces these rules:
    - `empty` cells have no usable result or answer text. `refused` cells have an explicit refusal.
      Both are coverage failures and are excluded from scored question samples. Resuming the same
      run keeps these completed cells and makes no new provider call for them.
+   - Brief refusal-like answers with a semicolon or contrast clause can still be scored. This
+     keeps evidence that follows an opening caveat eligible for grading.
+   - The report lists per-arm coverage exclusions beside each paired comparison with missing
+     answers among questions both arms ran. A question can count against both arms.
 8. **Hard spend caps.**
    - A ledger in the run directory reserves each cell's estimate before the call, and records the
      measured cost after it. Measured cost means `costDollars`, `usage.cost`, `usage.credits` or

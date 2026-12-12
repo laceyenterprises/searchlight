@@ -544,6 +544,13 @@ def score(
         tests.append({"leader": leader, "other": other, "n_questions": len(shared), "ahead": wins,
                       "behind": losses, "p_sign": round(sign_test(wins, losses), 4),
                       "ci95_total_diff": [lo, hi]})
+    if version != LEGACY_RUN_VERSION:
+        for test in tests:
+            leader, other = test["leader"], test["other"]
+            joint = set(ran[leader]).intersection(ran[other])
+            test["coverage_excluded"] = {
+                arm: len(joint.difference(scored[arm])) for arm in (leader, other)
+            }
     for test, adj in zip(tests, holm([t["p_sign"] for t in tests])):
         test["p_holm"] = round(adj, 4)
 
@@ -878,6 +885,15 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
     lines += [f"| {t['leader']} | {t['other']} | {t['n_questions']} | {t['ahead']} / {t['behind']} | {t['p_sign']:.3f} "
               f"| {t['p_holm']:.3f} | {t['ci95_total_diff'][0]:g} to {t['ci95_total_diff'][1]:g} |"
               for t in summary["paired_tests"]]
+    coverage_notes = []
+    for test in summary["paired_tests"]:
+        excluded = test.get("coverage_excluded", {})
+        if any(excluded.values()):
+            counts = ", ".join(f"{arm} {count}" for arm, count in excluded.items())
+            coverage_notes.append(f"- {test['leader']} vs {test['other']} ({counts})")
+    if coverage_notes:
+        lines += ["", "Coverage exclusions among questions both arms ran. A question can count for both arms.",
+                  "", *coverage_notes]
     lines += ["", "## Profiles", "", "| Arm | Profile sha256 | Docs | Unverified fields |", "| --- | --- | --- | --- |"]
     for arm in summary["ranked"]:
         row = arms[arm]

@@ -10,3 +10,5 @@
   fetch Context pages, and Tavily uses the session header across related calls.
 - The run manifest records the new method version and budgets. The frozen November profiles retain
   the original method.
+- Cleanup preserves footnotes, fenced code and Markdown tables. Paired comparisons show how
+  many jointly attempted questions each arm excluded for coverage failures.
