@@ -982,6 +982,7 @@ def write_report(
     if private:
         from ..topic.run import _check_run_path
 
+        run_dir = run_dir.parent.resolve() / run_dir.name
         _check_run_path(run_dir.absolute(), run_dir.absolute().parent, "private")
     first = score(run_dir, set_root=set_root, grading=grading)
     report_dir = _report_dir(run_dir, grading)

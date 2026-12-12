@@ -132,7 +132,13 @@ def _ask(model: Model, payload: Mapping[str, Any], check: Callable[[Any], Any]) 
     """One model call, retried once on a malformed reply."""
     error: Exception | None = None
     for _ in range(2):
-        reply = model(copy.deepcopy(dict(payload)))
+        try:
+            reply = model(copy.deepcopy(dict(payload)))
+        except JudgeTransportError as exc:
+            if not exc.retryable_reply:
+                raise InsightError(f"model reply unusable: {exc}") from exc
+            error = exc
+            continue
         try:
             return check(reply)
         except _REPLY_ERRORS as exc:
@@ -861,6 +867,7 @@ def grade_run(
     if private and not topic:
         from ..topic.run import _check_run_path
 
+        run_dir = run_dir.parent.resolve() / run_dir.name
         _check_run_path(run_dir.absolute(), run_dir.absolute().parent, "private")
     save = partial(write_json, private=private)
     if max_model_calls is None and not topic:
@@ -1050,7 +1057,7 @@ def grade_run(
                     )
                     record["kind"] = kind
                 raw_path = out.parent / RAW_REPLIES / out.name
-                attempts = read_json(raw_path)["attempts"] if raw_path.is_file() else []
+                attempts = []
 
                 def recorder(payload, reply):
                     attempts.append(
@@ -1059,7 +1066,9 @@ def grade_run(
                             "reply": reply,
                         }
                     )
-                    write_json(raw_path, {"attempts": attempts}, private=True)
+                    write_json(
+                        raw_path, {"cell_sha": digest, "attempts": attempts}, private=True
+                    )
 
             if _has_answer_material(record):
                 rendered = answers.render(record)

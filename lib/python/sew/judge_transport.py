@@ -84,6 +84,10 @@ def _redact_tokens(value: Any, tokens: tuple[str, ...]) -> Any:
 class JudgeTransportError(ValueError):
     """The harness did not provide one strict judge response."""
 
+    def __init__(self, reason: str, *, retryable_reply: bool = False) -> None:
+        super().__init__(reason)
+        self.retryable_reply = retryable_reply
+
 
 class HarnessJudgeTransport:
     def __init__(
@@ -173,21 +177,6 @@ class HarnessJudgeTransport:
                 )
             finally:
                 self.usage = _sum_usage(first_usage, self.usage)
-
-    def call_once(
-        self,
-        payload: Mapping[str, Any],
-        *,
-        preserve_payload_order: bool = False,
-        record_reply: Callable[[str], None] | None = None,
-    ) -> Mapping[str, Any]:
-        """Let a caller own retries and observe the redacted reply before parsing."""
-        self.attempts = 1
-        return self._call_once(
-            payload,
-            preserve_payload_order=preserve_payload_order,
-            record_reply=record_reply,
-        )
 
     def _call_once(
         self,
@@ -330,7 +319,10 @@ class HarnessJudgeTransport:
     def _fail(self, reason: str, tokens: tuple[str, ...] = ()) -> None:
         safe_reason = _redact_tokens(reason, tokens)
         self.last_error = safe_reason
-        raise JudgeTransportError(safe_reason)
+        raise JudgeTransportError(
+            safe_reason,
+            retryable_reply=reason == "response_not_json" and not self.retry_non_json,
+        )
 
 
 def judge_environment(config, environ):

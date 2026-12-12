@@ -243,6 +243,23 @@ def test_raw_replies_include_corrective_attempt_and_stay_local(
     assert R.read_json(tree / "exa.search.json")["claims"][0]["url"]
     assert S_IMODE(raw.stat().st_mode) == 0o600
 
+    first_batch = R.read_json(raw)
+    cell = run_dir / "cells" / "Q1" / "exa.search.json"
+    R.write_json(cell, {**R.read_json(cell), "fixture_revision": 2})
+    result = G.grade_run(
+        run_dir,
+        extractor=lambda: extractor,
+        judge=lambda: insight_helpers.model([]),
+        capture=insight_helpers.pages.__getitem__,
+        set_root=tmp_path,
+        progress=None,
+    )
+    assert result["errors"] == []
+    latest_batch = R.read_json(raw)
+    assert latest_batch["cell_sha"] != first_batch["cell_sha"]
+    assert latest_batch["cell_sha"] == R.read_json(tree / "exa.search.json")["cell_sha"]
+    assert latest_batch["attempts"] == attempts
+
     from sew.insight import publish as publisher
 
     monkeypatch.setattr(publisher, "rebuild_site", lambda _: "skipped in fixture")
@@ -410,6 +427,9 @@ def test_private_regrade_preserves_mode_and_publish_refusal(tmp_path, insight_he
         {**R.read_json(manifest_path), "visibility": "private"},
         private=True,
     )
+    state_link = tmp_path / "linked-state"
+    state_link.symlink_to(run_dir.parent, target_is_directory=True)
+    run_dir = state_link / run_dir.name
     tree = run_dir / "grading-extract-v2"
     model = lambda: insight_helpers.model([])  # noqa: E731
     summary = G.regrade_run(

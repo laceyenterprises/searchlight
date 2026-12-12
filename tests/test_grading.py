@@ -548,14 +548,15 @@ def test_one_shot_extractor_preserves_document_order_and_raw_invalid_reply(monke
 
     monkeypatch.setattr(judge_transport, "spawn_and_capture", spawn)
     transport = HarnessJudgeTransport(
-        "claude-code", harness_auth="account", contract="json"
+        "claude-code", harness_auth="account", contract="json", retry_non_json=False
     )
-    with pytest.raises(judge_transport.JudgeTransportError, match="response_not_json"):
-        transport.call_once(
+    with pytest.raises(judge_transport.JudgeTransportError, match="response_not_json") as error:
+        transport(
             {"sources": [{"text": "Stored source"}], "instructions": "Extract claims."},
             preserve_payload_order=True,
             record_reply=replies.append,
         )
+    assert error.value.retryable_reply
     assert replies == [raw]
     assert len(calls) == 1
     assert prompts[0].index('"sources"') < prompts[0].index('"instructions"')
