@@ -13,10 +13,10 @@ runs. Opt-in search variants can fan out over its facets or plan a second round.
 
 from __future__ import annotations
 
-import copy
 import errno
 import json
 import os
+import re
 import socket
 import ssl
 import threading
@@ -227,13 +227,14 @@ class QueryModel:
 def _completed(path: Path, statuses: frozenset[str]) -> bool:
     record = read_json(path) if path.is_file() else {}
     rounds = record.get("search_rounds") or []
+    # A variant resume would replay the entire round, including paid POSTs.
     if any(
         call.get("billed_calls") and _field(call, "request.method") == "POST"
         for round_ in rounds
         for call in round_
     ):
         return True
-    if rounds and record.get("status") == "ok":
+    if rounds and record.get("status") == "ok" and "ok" in statuses:
         # Older variant cells used the first successful facet's status.
         return all(call["status"] == "ok" for call in rounds[0])
     return (
@@ -1189,7 +1190,7 @@ def _post_steps(
             fetched = _normalized(profile, got.body, legacy=legacy)
             url_key = (lambda u: u.rstrip("/")) if legacy else _url_key
             pages = {url_key(str(p.get("url") or "")): p for p in fetched}
-            errors = {} if legacy else _fetch_errors(got.body, step["op"])
+            errors = {} if legacy else _fetch_errors(got.body, step.get("op", ""))
             for t in batch:
                 key = url_key(t["url"])
                 if key in errors:
@@ -1396,6 +1397,7 @@ def execute_cell(
             bench,
             legacy_content,
             price_table or load_price_table(),
+            on_submission,
         )
     body = request_body(profile, question, values)
     header_templates = render(profile.headers, values)
@@ -1525,7 +1527,7 @@ def execute_cell(
         [],
     )
     if status == "ok" and profile.kind == "results":
-        query = f"{question['text']}\n{values.get('OBJECTIVE') or ''}"
+        query = f"{question.get('text', '')}\n{values.get('OBJECTIVE') or ''}"
         items = items_from(
             profile,
             final,
@@ -1616,9 +1618,17 @@ def _execute_query_variant(
     bench,
     legacy_content,
     table,
+    on_submission,
 ):
     single = replace(profile, fanout=0, followup=None, post_steps=())
     started_at, t0 = now(), clock()
+    submission_lock = threading.Lock()
+
+    def track_submission(value):
+        # A concurrent facet's rejection cannot clear another facet's hold.
+        if value and on_submission is not None:
+            with submission_lock:
+                on_submission(True)
 
     def search(inputs):
         return execute_cell(
@@ -1633,6 +1643,7 @@ def _execute_query_variant(
             bench=bench,
             legacy_content=legacy_content,
             price_table=table,
+            on_submission=track_submission,
         )
 
     record = retrieve_rounds(profile, question, values, search, followup_model, sleep)
@@ -1648,7 +1659,7 @@ def _execute_query_variant(
         "estimate" if any(cost["basis"] == "estimate" for cost in costs) else "measured"
     )
     post_calls = 0
-    warnings, retries = record["warnings"], record["retries"]
+    warnings, retries = record.setdefault("warnings", []), record.setdefault("retries", [])
 
     def observe(payload, *, include_usage):
         reported = _field(payload, "warnings")
@@ -1982,6 +1993,7 @@ def run(
         prepare_cell,
         avoid_domains,
         private,
+        followup_model,
     )
     if prepare_cell is not None:
         return execute()  # The topic runner already owns the run directory lock.
@@ -2011,6 +2023,7 @@ def _run_plan(
     prepare_cell,
     avoid_domains,
     private,
+    followup_model,
 ):
     save_json = partial(write_json, private=private)
     run_dir = Path(plan["run_dir"])

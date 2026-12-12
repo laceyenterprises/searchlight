@@ -177,8 +177,8 @@ enforces these rules:
    - The manifest freezes the hashes of the set, `_shared.json` and runnable profiles, along with
      the extractor model. Pending terms records can refresh on resume. An arm recorded as pending
      can start running only in a new run.
-   - Arms run side by side, each walking the questions in set order. The report lists any cell that
-     ran on a different day from the run date.
+   - For each question, the bench settles one arm's cell before starting the next. The report lists
+     any cell that ran on a different day from the run date.
 2. **Each vendor at its best.**
    - A profile is the exact request body that vendor operation receives, and the exact headers,
      beta headers included. The body is chosen from the vendor's documentation as read on the frozen
@@ -290,11 +290,10 @@ before running the study. Both are opt-in and excluded from baseline arms.
   All participating arms read the same stored list in the same order. Requests overlap and the
   merge takes rank 1 from every query, then rank 2, and continues in that order, removing duplicate
   URLs and keeping at most 10. A mix of successful and failed first-round requests records the
-  cell as `partial` so it can be retried on resume. Use `{{QUERY}}` in the profile for a single-query field, including
-  `["{{QUERY}}"]` for an array.
-  On resume, the runner retries the whole partial cell. It re-sends even successful facets
-  and can pay for them again. The new attempt replaces the saved cell, while the ledger
-  retains spend from both attempts.
+  cell as `partial`. Use `{{QUERY}}` in the profile for a single-query field, including
+  `["{{QUERY}}"]` for an array. On resume, the runner retains a partial cell if repeating the
+  round would replay a billed or ambiguous POST. Other partial cells can retry under the
+  remaining spend cap.
 - **Gap-driven follow-up.** `followup: {"max_queries": 2, "model": "{{EXTRACTOR_MODEL}}"}`
   gives the pinned model the question, the facets and short title and snippet excerpts from the
   first round's retained results. It can propose up to two searches for uncovered facets or

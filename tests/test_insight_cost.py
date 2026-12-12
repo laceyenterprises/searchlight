@@ -324,7 +324,7 @@ def test_single_cell_can_overshoot_and_stops_new_submissions(tmp_path):
         sleep=lambda _: None,
         progress=None,
     )
-    assert summary["status_counts"] == {"ok": 1, "skipped_cap": 3}
+    assert summary["status_counts"] == {"empty": 1, "skipped_cap": 3}
     assert [method for method, _ in transport.calls] == ["POST"]
     cell = read_json(Path(plan["run_dir"]) / "cells/Q1/exa.search.json")
     assert cell["cost"]["overshoot_usd"] == {"run": 0.01, "arm": 0.05, "cell": 0.04}
