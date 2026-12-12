@@ -267,10 +267,26 @@ def test_cli_regrade_uses_stored_cells_without_vendor_transport(
     plan, _ = insight_helpers.run(tmp_path)
     run_dir = Path(plan["run_dir"])
     seen = []
+    newly_cited = "https://c.example/3"
     model = lambda: insight_helpers.model(seen)  # noqa: E731
+
+    def legacy_extractor(payload):
+        reply = model()(payload)
+        claim = next(
+            (
+                claim
+                for claim, source in zip(reply["claims"], payload["sources"])
+                if source["url"] == newly_cited
+            ),
+            None,
+        )
+        if claim is not None:
+            claim["source"] = str(claim["source"])
+        return reply
+
     G.grade_run(
         run_dir,
-        extractor=model,
+        extractor=lambda: legacy_extractor,
         judge=model,
         extraction_version=G.EXTRACT_V1,
         capture=insight_helpers.pages.__getitem__,
@@ -285,17 +301,20 @@ def test_cli_regrade_uses_stored_cells_without_vendor_transport(
     R.write_json(old / "grading.json", old_meta)  # simulate a legacy tree
     snapshot = _snapshot(run_dir)
     seen.clear()
+    captured = []
 
     def forbidden(*args, **kwargs):
         pytest.fail("regrade invoked retrieval or vendor transport")
+
+    def capture(url):
+        captured.append(url)
+        return insight_helpers.pages[url]
 
     monkeypatch.setattr(R, "run", forbidden)
     monkeypatch.setattr(R, "execute_cell", forbidden)
     monkeypatch.setattr(R, "send_http_request", forbidden)
     monkeypatch.setattr(UrllibTransport, "request", forbidden)
-    monkeypatch.setattr(
-        G, "_default_capture", forbidden
-    )  # stored independent captures cover this fixture
+    monkeypatch.setattr(G, "_default_capture", capture)
     monkeypatch.setattr(cli, "HarnessJudgeTransport", lambda **_: model())
     monkeypatch.setattr(G, "load_set", lambda name, root: R.load_set(name, tmp_path))
     monkeypatch.setenv(cli.LIVE_ENV, "1")
@@ -326,6 +345,7 @@ def test_cli_regrade_uses_stored_cells_without_vendor_transport(
         list((tree / stage).rglob("*.json"))
         for stage in ("extract", "clusters", "pages", "verify", "judge")
     )
+    assert captured == [newly_cited]
     assert all(
         (run_dir / path).read_bytes() == contents for path, contents in snapshot.items()
     )

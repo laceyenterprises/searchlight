@@ -448,8 +448,9 @@ arms that ran. Per question:
 
 `--dry-run` prints the estimates for the live profiles and selected questions. Measured spend or
 list-price calculations replace those estimates when the response contains enough data. Grading
-runs on harness auth: about one model call per cell to extract, one per question per 50 candidate
-pairs to cluster, one per cited page to verify, and one per question to value.
+runs on harness auth. Extraction starts with one model call per search result in `per-result`
+mode and one per cell otherwise. Clustering batches 50 candidate pairs per call, verification
+batches claims by cited page, and valuation runs by question.
 
 ## Native and Gemini arms
 
