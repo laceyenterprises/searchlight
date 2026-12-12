@@ -70,6 +70,8 @@ from .catalog import (
 
 LEGACY_RUN_VERSION = "insight-run-v2"
 RUN_VERSION = "insight-run-v3"
+ITEM_CHARS = DEFAULT_BENCH["item_chars"]
+PAGE_CHARS = DEFAULT_BENCH["page_chars"]
 RAW_CHARS = 1_000_000
 RETRY_CODES = frozenset({429, 500, 502, 503, 504})
 COMPLETE = frozenset({"ok", "failed", "empty", "refused"})
@@ -918,7 +920,9 @@ def _answer_text(
             )
 
 
-def _headers(raw: Mapping[str, Any], secret: str) -> dict[str, str]:
+def _headers(templates: Profile | Mapping[str, Any], secret: str) -> dict[str, str]:
+    raw = templates.headers if isinstance(templates, Profile) else templates
+    raw = raw or {"Authorization": "Bearer <KEY>"}
     return {k: _KEY_SLOT.sub(lambda _: secret, str(v)) for k, v in raw.items()}
 
 
@@ -977,7 +981,7 @@ def execute_cell(
         from .native import harness_cell
 
         return harness_cell(profile, record, secret=secret, clock=clock)
-    headers = _headers(header_templates or {"Authorization": "Bearer <KEY>"}, secret)
+    headers = _headers(header_templates, secret)
     if profile.max_resumes is not None:
         from .native import anthropic_cell
 
