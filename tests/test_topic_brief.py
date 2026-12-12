@@ -19,7 +19,13 @@ from sew.insight.report import validate
 from sew.insight.run import read_json, write_json
 from sew.topic import artifacts as topic_artifacts
 from sew.topic.artifacts import sha256
-from sew.topic.brief import WRITE, brief_topic_run, strength
+from sew.topic.brief import (
+    PLAYBOOK_WRITE,
+    PRACTICE_LIMITS,
+    WRITE,
+    brief_topic_run,
+    strength,
+)
 from sew.topic.catalog import TopicError
 from sew.topic.citations import SUPPORT, check_answer
 from sew.topic.freeze import freeze_topic
@@ -888,3 +894,351 @@ def test_brief_model_limit_counts_prior_calls_and_writes_no_partial_brief(
     assert len(writer.seen) == 1 and judge.seen == []
     assert read_json(graded_run / "model-calls.json")["calls"] == 11
     assert not (graded_run / "brief").exists()
+
+
+VISITOR_ID = "garden-02-k1"
+
+
+@pytest.fixture
+def practice_run(graded_run):
+    grading = graded_run / "grading"
+    manifest = read_json(graded_run / "manifest.json")
+    manifest["topic"]["kind"] = "practice"
+    write_json(graded_run / "manifest.json", manifest)
+    _replace_official_claim(graded_run, f"{CLAIM} (Exa.search)")
+    _add_visitor_evidence(graded_run)
+    path = grading / "sources.json"
+    inventory = read_json(path)
+    inventory["sources"][OTHER]["tier"] = "vendor"
+    inventory["sources"][VISITORS].update(
+        domain="visitors.example", tier="practitioner"
+    )
+    write_json(path, inventory)
+    for qid, kinds in (
+        ("garden-01", {IDS[0]: "recommendation", IDS[1]: "case"}),
+        ("garden-02", {VISITOR_ID: "case"}),
+    ):
+        write_json(
+            grading / "claim-kinds" / f"{qid}.json",
+            {"question_id": qid, "kinds": kinds},
+        )
+    write_json(grading / "stance/garden-01.json", {"pairs": []})
+    return graded_run
+
+
+def _item(text, *keys, action="do"):
+    return {
+        "action": action,
+        "text": f"{text} " + "".join(f"[c:{key}]" for key in keys),
+        "cites": list(keys),
+    }
+
+
+FILE = _item("Consider filing 12 notices where applicable.", IDS[0])
+SHARE = _item("Avoid sharing the notices.", IDS[1], action="avoid")
+COUNT = _item("Count visitors at the gate.", VISITOR_ID)
+FILE_AND_SHARE = _item(
+    "Consider filing 12 notices where applicable and avoid sharing them.", *IDS
+)
+FILE_AND_COUNT = _item(
+    "Count visitors at the gate and consider filing 12 notices where applicable.",
+    IDS[0],
+    VISITOR_ID,
+)
+
+
+@pytest.fixture
+def playbook_models(monkeypatch):
+    def make(proposals=(), retries=(), labels=()):
+        writes, judges = [], []
+        retry_items, labels = iter(retries), iter(labels)
+
+        def writer(payload):
+            writes.append(copy.deepcopy(payload))
+            if payload["instructions"] == WRITE:
+                if set(payload["claims"]) == {VISITOR_ID}:
+                    return {
+                        **REPLY,
+                        "answer": [f"{VISITOR_CLAIM} [c:{VISITOR_ID}]"] * 2,
+                    }
+                return REPLY
+            assert payload["instructions"] == PLAYBOOK_WRITE
+            assert_blind(payload, ["exa.search"])
+            assert "99 notices" not in json.dumps(payload["claims"])
+            return {
+                "items": [next(retry_items)]
+                if "check_failure" in payload
+                else list(proposals)
+            }
+
+        def judge(payload):
+            judges.append(copy.deepcopy(payload))
+            assert_blind(payload, ["exa.search"])
+            if payload["instructions"] == SUPPORT:
+                return {"label": "supported", "reason": "Verified fixture."}
+            assert "sentence must be an imperative" in payload["instructions"]
+            return {"label": next(labels, "supported"), "reason": "Fixture judgment."}
+
+        monkeypatch.setenv(cli.LIVE_ENV, "1")
+        monkeypatch.setattr(
+            cli, "_topic_model_factories", lambda *_: (lambda: writer, lambda: judge)
+        )
+        return writer, judge, writes, judges
+
+    return make
+
+
+def _brief_argv(run, *options):
+    return [
+        "topic",
+        "brief",
+        "--run",
+        str(run),
+        "--extractor-model",
+        "fake-1",
+        "--judge-model",
+        "fake-2",
+        *options,
+    ]
+
+
+def test_style_answers_preserves_existing_output(
+    graded_run, playbook_models, tmp_path, capsys
+):
+    playbook_models()
+    default, explicit = tmp_path / "default", tmp_path / "explicit"
+    assert cli.main(_brief_argv(graded_run, "--out", str(default))) == 0
+    default_stdout = capsys.readouterr().out
+    assert (
+        cli.main(_brief_argv(graded_run, "--out", str(explicit), "--style", "answers"))
+        == 0
+    )
+    assert capsys.readouterr().out == default_stdout
+    assert {p.name: p.read_bytes() for p in default.iterdir()} == {
+        p.name: p.read_bytes() for p in explicit.iterdir()
+    }
+
+
+def test_reference_refuses_playbook_before_starting_models(
+    graded_run, monkeypatch, capsys
+):
+    def fail(*_):
+        pytest.fail("a reference run must not start models in playbook mode")
+
+    monkeypatch.setenv(cli.LIVE_ENV, "1")
+    monkeypatch.setattr(cli, "_topic_model_factories", fail)
+    assert cli.main(_brief_argv(graded_run, "--style", "playbook")) == 2
+    assert "--style playbook requires a kind: practice topic" in capsys.readouterr().err
+    assert not (graded_run / "model-calls.json").exists()
+    assert not (graded_run / "brief").exists()
+
+
+def test_playbook_orders_cited_evidence_and_renders_outputs(
+    practice_run, playbook_models, tmp_path
+):
+    baseline = tmp_path / "answers"
+    playbook_models()
+    assert cli.main(_brief_argv(practice_run, "--out", str(baseline))) == 0
+    prior = read_json(practice_run / "model-calls.json")["calls"]
+    _, _, writes, judges = playbook_models(
+        proposals=[
+            COUNT,
+            SHARE,
+            FILE,
+            {**FILE_AND_SHARE, "strength": "thin"},
+            FILE_AND_COUNT,
+        ]
+    )
+    assert cli.main(_brief_argv(practice_run, "--style", "playbook")) == 0
+    output = practice_run / "brief"
+    assert {p.name for p in output.iterdir()} == {
+        "brief.json",
+        "BRIEF.md",
+        "brief.html",
+        "playbook.json",
+        "PLAYBOOK.md",
+        "playbook.html",
+    }
+    for path in baseline.iterdir():
+        assert path.read_bytes() == (output / path.name).read_bytes()
+    assert S_IMODE(output.stat().st_mode) == 0o700
+    assert all(S_IMODE(path.stat().st_mode) == 0o600 for path in output.iterdir())
+    assert read_json(output / "brief.json")["questions"][0]["strength"] == "supported"
+    report = read_json(output / "playbook.json")
+    schema = read_json(module_root() / "config/topic/playbook.schema.json")
+    assert validate(report, schema) == []
+    assert report["limits"] == PRACTICE_LIMITS
+    assert report["run_id"] == practice_run.name
+    assert (report["extractor_model"], report["judge_model"]) == ("fake-1", "fake-2")
+    (cluster,) = report["clusters"]
+    assert cluster["id"] == "garden" and cluster["dropped"] == []
+    assert [item["text"] for item in cluster["items"]] == [
+        item["text"] for item in (FILE_AND_COUNT, FILE_AND_SHARE, FILE, COUNT, SHARE)
+    ]
+    assert [item["strength"] for item in cluster["items"]] == [
+        "settled",
+        "supported",
+        "supported",
+        "thin",
+        "vendor_only",
+    ]
+    assert cluster["items"][-1]["sources"] == [OTHER]
+    assert cluster["items"][-1]["evidence_note"] == "1 case · 1 vendor domain"
+    (proposal,) = (call for call in writes if call["instructions"] == PLAYBOOK_WRITE)
+    assert set(proposal["claims"]) == {*IDS, VISITOR_ID}
+    assert "Exa" not in json.dumps(proposal)
+    assert set(proposal["allowed_links"]) == {URL, OTHER, VISITORS}
+    assert len([call for call in judges if call["instructions"] != SUPPORT]) == 5
+    assert report["model_calls"] == len(writes) + len(judges)
+    assert (
+        read_json(practice_run / "model-calls.json")["calls"]
+        == prior + report["model_calls"]
+    )
+    markdown = (output / "PLAYBOOK.md").read_text()
+    html = (output / "playbook.html").read_text()
+    for text in (markdown, html):
+        assert PRACTICE_LIMITS in text and "1 case · 1 vendor domain" in text
+        assert text.index(
+            "Vendor claims not confirmed by independent sources"
+        ) < text.index("Avoid sharing the notices.")
+        assert text.index("Avoid sharing the notices.") < text.index("Sources")
+        assert all(text.count(url) == 1 for url in (URL, OTHER, VISITORS))
+        assert "[c:" not in text
+    assert '<meta name="viewport"' in html
+    assert 'href="#source-' in html and 'id="source-' in html
+    assert "<script" not in html and "overflow-wrap: anywhere" in html
+
+
+@pytest.mark.parametrize(
+    ("bad", "message"),
+    [
+        (_item("File 99 notices.", IDS[0]), "a number is absent"),
+        (_item("File notices.", "unverified"), "without a verified claim"),
+        (_item("Use https://invented.example/steps.", IDS[0]), "URL"),
+        (_item("File notices only when requested.", IDS[0]), "polarity"),
+        (
+            _item("Don't share the notices.", IDS[1], action="avoid"),
+            "phrase avoid items",
+        ),
+        ({**FILE, "cites": [IDS[1]]}, "cites must match"),
+    ],
+)
+def test_playbook_retries_deterministic_failures_without_judging(
+    practice_run,
+    playbook_models,
+    bad,
+    message,
+):
+    writer, judge, writes, judges = playbook_models(
+        proposals=[bad, COUNT], retries=[bad]
+    )
+    _brief(practice_run, writer, judge, style="playbook")
+    report = read_json(practice_run / "brief/playbook.json")
+    (cluster,) = report["clusters"]
+    assert [item["text"] for item in cluster["items"]] == [COUNT["text"]]
+    (dropped,) = cluster["dropped"]
+    assert dropped["item"] == dropped["retry"] == bad
+    assert message in dropped["reason"] == dropped["initial_reason"]
+    (retry,) = (call for call in writes if "check_failure" in call)
+    assert (
+        retry["previous_item"] == bad
+        and retry["check_failure"] == dropped["initial_reason"]
+    )
+    assert [call["sentence"] for call in judges if call["instructions"] != SUPPORT] == [
+        "Count visitors at the gate."
+    ]
+
+
+def test_playbook_judges_retry_and_reports_touching_conflicts(
+    practice_run, playbook_models
+):
+    conflict = {
+        "a": IDS[0],
+        "b": IDS[1],
+        "label": "conflict",
+        "reason": "Procedures differ.",
+    }
+    write_json(practice_run / "grading/stance/garden-01.json", {"pairs": [conflict]})
+    writer, judge, writes, judges = playbook_models(
+        proposals=[FILE, SHARE, FILE],
+        retries=[COUNT, COUNT],
+        labels=["unsupported", "overstated", "contradicted", "supported", "supported"],
+    )
+    _brief(practice_run, writer, judge, style="playbook")
+    output = practice_run / "brief"
+    report = read_json(output / "playbook.json")
+    (cluster,) = report["clusters"]
+    assert [item["strength"] for item in cluster["items"]] == ["thin", "contested"]
+    assert cluster["items"][0]["conflicts"] == []
+    assert cluster["items"][1]["conflicts"] == [conflict]
+    assert cluster["items"][1]["sources"] == [URL]
+    (dropped,) = cluster["dropped"]
+    assert (
+        "unsupported" in dropped["initial_reason"] and "overstated" in dropped["reason"]
+    )
+    assert len([call for call in writes if "check_failure" in call]) == 2
+    assert report["model_calls"] == len(writes) + len(judges)
+    for name in ("PLAYBOOK.md", "playbook.html"):
+        assert "Verified conflict" in (output / name).read_text()
+
+
+def test_playbook_limit_stops_before_retry_judge_and_preserves_outputs(
+    practice_run,
+    playbook_models,
+    capsys,
+):
+    playbook_models()
+    assert cli.main(_brief_argv(practice_run)) == 0
+    output = practice_run / "brief"
+    previous = {p.name: p.read_bytes() for p in output.iterdir()}
+    write_json(practice_run / "model-calls.json", {"calls": 10})
+    _, _, writes, judges = playbook_models(
+        proposals=[FILE], retries=[COUNT], labels=["unsupported"]
+    )
+    assert (
+        cli.main(
+            _brief_argv(practice_run, "--style", "playbook", "--max-model-calls", "22")
+        )
+        == 2
+    )
+    assert "22 used, limit 22" in capsys.readouterr().err
+    assert writes[-1]["previous_item"] == FILE
+    assert len([call for call in judges if call["instructions"] != SUPPORT]) == 1
+    assert (
+        read_json(practice_run / "model-calls.json")["calls"]
+        == 10 + len(writes) + len(judges)
+        == 22
+    )
+    assert {p.name: p.read_bytes() for p in output.iterdir()} == previous
+
+
+@pytest.mark.parametrize("location", ["git", "file-symlink", "directory-symlink"])
+def test_private_playbook_refuses_unsafe_outputs_before_calls(
+    practice_run,
+    playbook_models,
+    tmp_path,
+    capsys,
+    location,
+):
+    _, _, writes, judges = playbook_models()
+    output = tmp_path / "output"
+    if location == "git":
+        (tmp_path / "checkout/.git").mkdir(parents=True)
+        output = tmp_path / "checkout/playbook"
+        message = "inside the git work tree"
+    elif location == "file-symlink":
+        output.mkdir()
+        (output / "playbook.json").symlink_to(tmp_path / "external.json")
+        message = "must be a regular file"
+    else:
+        directory = tmp_path / "real-output"
+        directory.mkdir()
+        output.symlink_to(directory, target_is_directory=True)
+        message = "outside symbolic links"
+    assert (
+        cli.main(_brief_argv(practice_run, "--style", "playbook", "--out", str(output)))
+        == 2
+    )
+    assert message in capsys.readouterr().err
+    assert writes == judges == []
+    assert not (output / "BRIEF.md").exists()

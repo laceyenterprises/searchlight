@@ -245,7 +245,9 @@ def _source_inventory(gdir, claims, iset, preferred, practice):
     return {"sources": sources, "questions_with_missing_captures": sorted(skipped)}
 
 
-def _redact_stance_text(arm_ids, *, question="", keep_question_terms=True):
+def _redact_stance_text(
+    arm_ids, *, question="", keep_question_terms=True, keep_links=False
+):
     names = set(arm_ids) | set(ins.BRANDS) | _NATIVE_VENDOR_ALIASES
     names.update(a.split(".")[0] for a in arm_ids)
     names.update(brand for aliases in ins.BRANDS.values() for brand in aliases)
@@ -270,6 +272,8 @@ def _redact_stance_text(arm_ids, *, question="", keep_question_terms=True):
 
     def redact_link(match):
         term = match.group()
+        if keep_links and not vendors.search(term):
+            return term
         if term.casefold() in question_terms and not any(
             char in term for char in "/:?#"
         ):

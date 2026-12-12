@@ -174,6 +174,7 @@ def test_docs_cover_every_subcommand_in_the_help(capsys):
     for sub in subcommands:
         assert f"sew topic {sub} " in doc, sub
     # Each step's flags appear in the docs under the names the help gives them.
+    flag_docs = doc + _text(PRACTICE_DOC)
     for sub, flags in {
         "run": (
             "--dry-run",
@@ -188,11 +189,11 @@ def test_docs_cover_every_subcommand_in_the_help(capsys):
         "freeze": ("--reviewed",),
         "expand": ("--out",),
         "refresh": ("--all", "--dry-run"),
-        "brief": ("--out",),
+        "brief": ("--out", "--style"),
     }.items():
         options = _help(capsys, "topic", sub)
         for flag in flags:
-            assert flag in options and f"`{flag}" in doc, (sub, flag)
+            assert flag in options and f"`{flag}" in flag_docs, (sub, flag)
 
 
 def _documented_fields(doc):

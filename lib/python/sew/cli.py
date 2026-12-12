@@ -1023,11 +1023,14 @@ def _topic_brief(args):
         judge_model=judge_model,
         max_model_calls=args.max_model_calls,
         out=args.out,
+        style=args.style,
     )
     unanswered = sum(q["strength"] == "unanswered" for q in brief["questions"])
     print(
         f"Wrote brief for {len(brief['questions'])} questions ({unanswered} unanswered)"
     )
+    if args.style == "playbook":
+        print("Wrote PLAYBOOK.md, playbook.html and playbook.json beside the brief")
     return 0
 
 
@@ -1973,6 +1976,12 @@ def build_parser() -> argparse.ArgumentParser:
     topic_grade.add_argument("--workers", type=int, default=4)
     topic_grade.set_defaults(func=_topic_grade)
     topic_brief.add_argument("--out", help="output directory (default: <run>/brief)")
+    topic_brief.add_argument(
+        "--style",
+        choices=("answers", "playbook"),
+        default="answers",
+        help="answers (default) or also write a playbook for a practice topic",
+    )
     topic_brief.set_defaults(func=_topic_brief)
     persona = sub.add_parser("persona", help="PRB: persona research bench")
     persona_sub = persona.add_subparsers(dest="persona_command", required=True)
