@@ -283,6 +283,9 @@ def score(run_dir: Path, *, set_root: Path | None = None,
         )
         metrics[arm] = m
         docs = profile.get("docs") or entry.get("docs") or []
+        note = entry.get("note")
+        if profile.get("kind") == "answer" and profile.get("query_transform") == "harness-model-writes-queries":
+            note = note or "harness arm"
         arm_rows.append(
             {
                 "arm_id": arm,
@@ -293,7 +296,7 @@ def score(run_dir: Path, *, set_root: Path | None = None,
                 or ("results" if arm.split(".")[1] == "search" else "answer"),
                 "imported": imported,
                 "label": entry.get("label"),
-                "note": arm_note({"note": entry.get("note"), "counts": counts}) or None,
+                "note": arm_note({"note": note, "counts": counts}) or None,
                 "sponsor": bool(
                     sponsor and profile.get("arm") in sponsor.get("products", [])
                 ),
@@ -369,6 +372,10 @@ def score(run_dir: Path, *, set_root: Path | None = None,
     if off_day:
         caveats.append(f"{len(off_day)} cells ran on a different day from the run date.")
     caveats += [f"{i['arm_id']} is imported: {i['note'] or 'produced outside this run'}." for i in imported]
+    for arm, entry in sorted(manifest.get("not_run", {}).items()):
+        terms_url = entry.get("terms_gate", {}).get("terms_url")
+        detail = f"{arm} ({entry['status']}). {entry['reason']}."
+        caveats.append(f"{detail} {terms_url}" if terms_url else detail)
     if sponsor:
         caveats.append(f"Sponsored by {sponsor['name']}: {sponsor['disclosure']}")
     # Corrections are editorial audit notes, not derived scores. Retain them

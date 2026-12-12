@@ -1,0 +1,47 @@
+{
+  "arm": "gemini",
+  "operation": "research",
+  "optional": true,
+  "platform": "developer",
+  "endpoint": "POST https://generativelanguage.googleapis.com/v1beta/interactions",
+  "headers": {"x-goog-api-key": "<GEMINI_API_KEY>", "Api-Revision": "2026-05-20"},
+  "freshness_overlay": {"input_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
+  "query_transform": "research_brief",
+  "pace_seconds": 1.0,
+  "cost_model": {
+    "basis": "computed_list",
+    "source": "https://aistudio.google.com/docs/pricing",
+    "grounding_usd_per_query": 0.014,
+    "free_allowance_applied": false,
+    "note": "List-price tokens include thinking output and URL Context input. Use observed distinct search queries as the billing proxy."
+  },
+  "terms_gate": {
+    "status": "pending",
+    "terms_url": "https://aistudio.google.com/docs/terms#grounding-with-google-search",
+    "requires": ["written permission to retain raw responses", "automated extraction and grading", "one automated fetch per cited link", "publication of derived claims, metrics and replication data"],
+    "note": "Gemini API Additional Terms, Grounding with Google Search. Google Cloud service terms §20(k)(i)(2)–(3) impose corresponding restrictions. https://cloud.google.com/terms/service-terms"
+  },
+  "unverified_fields": {
+    "headers.Api-Revision": {"unverified": true, "note": "The revision appears in guide examples and is omitted by the REST reference example."},
+    "params.store": {"unverified": true, "note": "The effect of store=false on grounding is unverified."}
+  },
+  "docs": [
+    {"url": "https://aistudio.google.com/docs/terms#grounding-with-google-search", "read_on": "2026-12-11", "supports": "Limits on storage, analysis, automated link access and display"},
+    {"url": "https://cloud.google.com/terms/service-terms", "read_on": "2026-12-11", "supports": "General benchmarking terms §7 and grounding-specific restrictions §20(k)"},
+    {"url": "https://aistudio.google.com/docs/pricing", "read_on": "2026-12-11", "supports": "Model token prices and per-query Google Search grounding fee"},
+    {"url": "https://aistudio.google.com/docs/google-search", "read_on": "2026-12-11", "supports": "Grounding tool, current models, citations and query billing"},
+    {"url": "https://aistudio.google.com/docs/changelog", "read_on": "2026-12-11", "supports": "Carbon is the successor to the deprecated Argon ID"}
+  ],
+  "params": {
+    "model": "gemini-4-carbon",
+    "input": "{{RESEARCH_BRIEF}}",
+    "tools": [{"type": "google_search"}],
+    "store": false
+  },
+  "gemini_platform": {
+    "endpoint": "POST https://aiplatform.googleapis.com/v1/projects/{project}/locations/global/publishers/google/models/gemini-4-carbon:generateContent"
+  },
+  "est_cost_usd_per_question": 0.4,
+  "model_price_usd_per_1m_tokens": {"model": "gemini-4-carbon", "input": 4.0, "cached": 0.2, "output": 20.0},
+  "variant": "grounding"
+}

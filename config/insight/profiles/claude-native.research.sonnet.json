@@ -1,0 +1,48 @@
+{
+  "arm": "claude-native",
+  "operation": "research",
+  "endpoint": "POST https://api.anthropic.com/v1/messages",
+  "headers": {"x-api-key": "<ANTHROPIC_API_KEY>", "anthropic-version": "2026-10-21"},
+  "params": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 32000,
+    "messages": [{"role": "user", "content": "{{RESEARCH_BRIEF}}"}],
+    "tools": [
+      {"type": "web_search_20260318", "name": "web_search", "max_uses": 20, "response_inclusion": "excluded"},
+      {
+        "type": "web_fetch_20260318",
+        "name": "web_fetch",
+        "max_uses": 20,
+        "citations": {"enabled": true},
+        "max_content_tokens": 30000,
+        "response_inclusion": "excluded"
+      }
+    ],
+    "stream": true,
+    "output_config": {"effort": "high"}
+  },
+  "freshness_overlay": {"messages[0].content_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
+  "query_transform": "research_brief",
+  "query_transform_notes": "Claude writes its own queries. Continuations resend the paused assistant content unchanged.",
+  "post_steps": [],
+  "async": {"max_resumes": 5, "timeout_s": 1200},
+  "top_k": null,
+  "pace_seconds": 0,
+  "est_cost_usd_per_question": 1.0,
+  "cost_model": "Tokens and successful web searches at published list rates. Web fetch adds no tool fee.",
+  "unverified_fields": {
+    "est_cost_usd_per_question": {"unverified": true, "note": "Token use on this workload is unmeasured."},
+    "max_uses": {"unverified": true, "note": "Dynamic filtering can prevent this from being a spend cap across resumes."}
+  },
+  "docs": [
+    {"url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool", "read_on": "2026-12-11", "supports": "Web Search 20260318, exclusion, max_uses, pause_turn and pricing"},
+    {"url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool", "read_on": "2026-12-11", "supports": "Web Fetch 20260318, exclusion and citations. The content token cap only applies to text."},
+    {"url": "https://platform.claude.com/docs/en/build-with-claude/streaming", "read_on": "2026-12-11", "supports": "Messages SSE wire format"}
+  ],
+  "rationale": {
+    "model": "Pinned Sonnet at high effort as the same-model research control.",
+    "tools": "Return the answer and citations while excluding tool results where supported."
+  },
+  "unverified": true,
+  "variant": "sonnet"
+}

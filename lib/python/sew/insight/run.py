@@ -44,7 +44,7 @@ from ..providers import (
     make_provider,
 )
 from ..state import default_state_root
-from .catalog import _KEY_SLOT, InsightError, InsightSet, Profile, Shared
+from .catalog import _KEY_SLOT, VENDOR_TERMS_STATUS, InsightError, InsightSet, Profile, Shared
 from .catalog import (
     check_sponsor,
     load_profiles,
@@ -478,6 +478,16 @@ def execute_cell(
     clock: Callable[[], float] = time.monotonic,
     avoid_domains: tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
+    if profile.terms_pending:
+        return {
+            "version": RUN_VERSION, "arm_id": profile.arm_id, "question_id": question["id"],
+            "status": VENDOR_TERMS_STATUS, "detail": profile.not_runnable,
+            "cost": {"usd": 0.0, "basis": "none", "credits": 0.0},
+        }
+    if profile.credential == "gemini-platform":
+        from .native import resolve_gemini_project
+
+        profile = resolve_gemini_project(profile)
     body = request_body(profile, question, values)
     record: dict[str, Any] = {
         "version": RUN_VERSION, "arm_id": profile.arm_id, "question_id": question["id"],
@@ -492,7 +502,18 @@ def execute_cell(
     except CredentialUnavailable as exc:
         return {**record, "status": "unavailable", "error_class": "missing_credential",
                 "detail": str(exc)[:200]}
+    if profile.harness:
+        from .native import harness_cell
+
+        return harness_cell(profile, record, secret=secret, clock=clock)
     headers = _headers(profile, secret)
+    if profile.max_resumes is not None:
+        from .native import anthropic_cell
+
+        return anthropic_cell(
+            profile, record, transport=transport, headers=headers, secret=secret, sleep=sleep, clock=clock,
+        )
+    native_http = profile.arm in ("openai-responses", "xai-grok", "gemini")
     t0 = clock()
     response, error = send_http_request(
         transport,
@@ -526,8 +547,9 @@ def execute_cell(
         billed += _post_steps(profile, items, values, transport, headers, sleep, cost_bodies)
     notices = final.get("notices") if isinstance(final, Mapping) else None
     raw = json.dumps(final, default=str)
-    redaction = json.dumps(secret)[1:-1] if avoid_domains is not None else secret
-    if avoid_domains is not None and redaction:
+    redact_before_truncation = avoid_domains is not None or native_http
+    redaction = json.dumps(secret)[1:-1] if redact_before_truncation else secret
+    if redact_before_truncation and redaction:
         # Scrub before truncating a response and embedding it as a JSON string.
         raw = raw.replace(redaction, "<redacted:credential>")
     record.update(
@@ -540,6 +562,11 @@ def execute_cell(
     )
     if accepted:
         record["cost"] = _cost(profile, cost_bodies, billed)
+        if native_http:
+            from .native import http_metadata
+
+            record.update(http_metadata(profile, final, str(values.get("RUN_DATE", record["date"])),
+                                        record["cost"]))
     if avoid_domains:
         record["avoid_domains"] = list(avoid_domains)
         record["kind"] = profile.kind
@@ -587,7 +614,8 @@ def write_queries(
 # --------------------------------------------------------------------------
 
 
-def _manifest(run_dir, iset: InsightSet, shared: Shared, profiles, qids, run_date, extractor_model):
+def _manifest(run_dir, iset: InsightSet, shared: Shared, profiles, qids, run_date, extractor_model,
+              not_run):
     path = run_dir / "manifest.json"
     if path.is_file():
         manifest = read_json(path)
@@ -597,9 +625,11 @@ def _manifest(run_dir, iset: InsightSet, shared: Shared, profiles, qids, run_dat
             raise InsightError(f"_shared.json changed since run {run_dir.name} began; start a new run")
         if extractor_model and manifest.get("extractor_model") not in (None, extractor_model):
             raise InsightError(f"run {run_dir.name} pinned extractor {manifest['extractor_model']}")
-        for arm_id, profile in profiles.items():
-            frozen = manifest["profiles"].get(arm_id)
-            if frozen and frozen["sha256"] != profile.sha256:
+        hashes = {arm_id: p.sha256 for arm_id, p in profiles.items()}
+        hashes.update({arm_id: entry["sha256"] for arm_id, entry in not_run.items()})
+        for arm_id, sha256 in hashes.items():
+            frozen = manifest["profiles"].get(arm_id) or manifest.get("not_run", {}).get(arm_id)
+            if frozen and frozen["sha256"] != sha256:
                 raise InsightError(f"profile {arm_id} changed since run {run_dir.name} began; "
                                    "start a new run")
     else:
@@ -613,6 +643,11 @@ def _manifest(run_dir, iset: InsightSet, shared: Shared, profiles, qids, run_dat
     for arm_id, profile in profiles.items():
         manifest["profiles"].setdefault(arm_id, {"sha256": profile.sha256, "profile": profile.raw,
                                                  "unverified": profile.unverified})
+    if not_run:
+        manifest.setdefault("not_run", {}).update(not_run)
+    if any(p.harness or p.max_resumes is not None or p.arm in ("gemini", "openai-responses", "xai-grok")
+           for p in profiles.values()):
+        manifest.setdefault("bench", {})["native_method"] = "insight-native-v1"
     return manifest
 
 
@@ -643,7 +678,7 @@ def plan_run(
         )
     set_id = iset.set_id
     shared = load_shared(profile_dir)
-    every = load_profiles(arms, directory=profile_dir)
+    every = load_profiles(arms, directory=profile_dir, include_pending=True)
     profiles = {k: p for k, p in every.items() if p.runnable}
     check_sponsor(iset, profiles)
     qids = question_ids or [q["id"] for q in iset.questions]
@@ -672,6 +707,11 @@ def plan_run(
         "est_usd_by_arm": est, "est_usd_total": round(sum(est.values()), 4),
         "max_usd": float(max_usd), "arm_caps_usd": caps,
         "not_runnable": {k: p.not_runnable for k, p in every.items() if not p.runnable},
+        "not_run": {
+            k: {"status": VENDOR_TERMS_STATUS, "reason": p.not_runnable,
+                "sha256": p.sha256, "terms_gate": p.raw["terms_gate"]}
+            for k, p in every.items() if p.terms_pending
+        },
         "unverified_fields": {k: p.unverified for k, p in profiles.items() if p.unverified},
         "query_writer_questions": [q for q in qids if needs_writer
                                    and not (run_dir / "query-writer" / f"{q}.json").is_file()],
@@ -682,7 +722,8 @@ def dry_run_view(plan: Mapping[str, Any]) -> dict[str, Any]:
     keys = ("run_id", "run_dir", "set_id", "questions", "est_usd_by_arm", "est_usd_total", "max_usd",
             "arm_caps_usd", "not_runnable", "unverified_fields", "query_writer_questions")
     todo = [c for c in plan["cells"] if not c["done"]]
-    return {**{k: plan[k] for k in keys}, "fits_cap": plan["est_usd_total"] <= plan["max_usd"],
+    return {**{k: plan[k] for k in keys}, "not_run": plan.get("not_run", {}),
+            "fits_cap": plan["est_usd_total"] <= plan["max_usd"],
             "cells_planned": len(todo), "cells_done": len(plan["cells"]) - len(todo), "cells": todo}
 
 
@@ -716,8 +757,10 @@ def run(
                            f"{plan['max_usd']:.2f}; raise the cap or narrow --arms/--questions")
     if plan["query_writer_questions"] and writer is None:
         raise InsightError("these profiles need the shared query-writer; pin --extractor-model")
+    if prepare_cell is not None and any(p.harness for p in profiles.values()):
+        raise InsightError("native CLI arms require the insight bench's per-question runner")
     manifest = _manifest(run_dir, iset, shared, profiles, plan["questions"], plan["today"],
-                         plan["extractor_model"])
+                         plan["extractor_model"], plan.get("not_run", {}))
     if manifest_fields:
         manifest.update(manifest_fields)
     save_json(run_dir / "manifest.json", manifest)
@@ -839,4 +882,5 @@ def run(
         thread.join()
     return {"run_id": manifest["run_id"], "run_dir": str(run_dir), "status_counts": counts,
             "spent_usd": {k: round(v, 4) for k, v in ledger.spent.items()},
-            "spent_usd_total": round(sum(ledger.spent.values()), 4)}
+            "spent_usd_total": round(sum(ledger.spent.values()), 4),
+            **({"not_run": manifest["not_run"]} if manifest.get("not_run") else {})}

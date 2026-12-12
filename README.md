@@ -404,8 +404,10 @@ sew doctor          # mode, state root, key presence, harness logins, sandbox qu
   host secrets. It installs with the `[agent-os]` extra and is never required.
 
 Provider keys come from environment variables: `SEW_EXA_API_KEY`, `SEW_PARALLEL_WEB_API_KEY`,
-`SEW_FIRECRAWL_API_KEY`, `SEW_BRAVE_API_KEY`, `SEW_BRAVE_ANSWERS_API_KEY`, `SEW_TAVILY_API_KEY`
-and `SEW_PERPLEXITY_API_KEY`. The persona bench and tool also read `SEW_OPENAI_API_KEY` for their fixed extractor model.
+`SEW_FIRECRAWL_API_KEY`, `SEW_BRAVE_API_KEY`, `SEW_BRAVE_ANSWERS_API_KEY`, `SEW_TAVILY_API_KEY`,
+and `SEW_PERPLEXITY_API_KEY`. The insight bench also reads `SEW_ANTHROPIC_API_KEY`, `SEW_OPENAI_API_KEY`,
+`SEW_XAI_API_KEY`, and `SEW_GEMINI_API_KEY`. The persona bench and tool use `SEW_OPENAI_API_KEY` for their
+fixed extractor model.
 - An untracked `.env` also works (`SEW_ENV_FILE` selects it).
 - `SEW_*_API_KEY_REF=env:NAME` references another variable.
 - On Agent OS, `SEW_BRAVE_CREDENTIAL_LEASE=<credential-name>` (off by default; a

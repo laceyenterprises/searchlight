@@ -956,7 +956,10 @@ def _profile_price_needs(directory):
                 needs.add((vendor, f"{tariff}:{value}"))
         if arm == "brave" and operation in {"answers", "research"}:
             needs.add(("brave-answers", "answers:request"))
-        tool_vendor = {"xai-grok": "xai", "gemini-grounding": "gemini"}.get(arm)
+        tool_vendor = {
+            "xai-grok": "xai", "gemini-grounding": "gemini", "gemini": "gemini",
+            "openai-responses": "openai",
+        }.get(arm)
         if tool_vendor is None:
             continue
         tools = params.get("tools", [])
@@ -1128,11 +1131,12 @@ def test_profile_price_needs_reports_invalid_profile_path(tmp_path, filename, te
 
 def test_refreshed_rows_carry_the_refresh_date():
     table = load_price_table()
-    # codex-native keeps the date of the operator decision that set its rate.
+    vendor_dates = {"codex-native": "2026-09-30", "openai": "2026-12-11"}
+    model_dates = dict.fromkeys(("gpt-6.3-astra", "gemini-4-carbon", "gemini-3.8-flash"), "2026-12-11")
     for vendor_id, entry in table.vendors.items():
-        assert entry["as_of"] == ("2026-09-30" if vendor_id == "codex-native" else REFRESH_DATE)
+        assert entry["as_of"] == vendor_dates.get(vendor_id, REFRESH_DATE)
     for model_id, entry in table.models.items():
-        assert entry["as_of"] == REFRESH_DATE, model_id
+        assert entry["as_of"] == model_dates.get(model_id, REFRESH_DATE), model_id
 
 
 def test_new_search_and_agent_rates():

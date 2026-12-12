@@ -783,7 +783,7 @@
       "reason": "Immutable outcome/brief result snapshots are mapped. Agreement, source coverage, benchmark/report/index aggregates and capture statuses are derived observations; missing judgment is never success."
     },
     {
-      "field": "schema config enums; catalog/model profiles; token accounting; provider availability; live auth/egress/containment probes",
+      "field": "schema config enums; catalog/model profiles; token accounting; provider availability; live auth/egress/containment probes; insight terms_gate and manifest not_run",
       "owner": "tools/searchlight",
       "disposition": "configuration/reference",
       "reason": "Configuration and diagnostics are not extra durable status lifecycles. Pure hash/parser/render helpers own no state machine. Existing live/host probes remain explicitly manual; fixture smoke cannot certify paid execution or platform containment."
@@ -1199,6 +1199,10 @@
       "status=run['status']"
     ],
     "insight/catalog.py": [
+      "(self.raw.get('terms_gate') or {}).get('status') == 'pending'",
+      "VENDOR_TERMS_STATUS = 'not run: vendor terms'",
+      "gate.get('status') not in ('allowed', 'granted', 'pending')",
+      "gate['status'] == 'pending'",
       "status = _endpoint(spec['poll_endpoint'])"
     ],
     "insight/run.py": [
@@ -1216,6 +1220,7 @@
       "status: 'error'",
       "status: 'skipped_cap'",
       "status: 'unavailable'",
+      "status: VENDOR_TERMS_STATUS",
       "status=status"
     ],
     "insight/importer.py": [
@@ -1404,6 +1409,28 @@
       "status == 'missing'",
       "status == 'observed'",
       "status == 'withheld'"
+    ],
+    "insight/native.py": [
+      "item.get('status') == 'completed'",
+      "outcome = spawn_and_capture(argv, prompt=params['brief'], cwd=scratch, env=env, limits=resolve_live_limits(config), protocol=protocol, contract=surface.contract)",
+      "outcome.exit_code != 0",
+      "response.status_code >= 300",
+      "response.status_code >= 500",
+      "status != 'ok'",
+      "status = classify_http_status(response.status_code)",
+      "status = error",
+      "status, error = ('failed', 'harness_capture_or_isolation')",
+      "status, error = ('failed', 'harness_failed')",
+      "status, error = ('failed', 'pause_turn_limit')",
+      "status, error = ('failed', 'unexpected_model')",
+      "status, error = ('failed', f\"messages_{reason or 'incomplete'}\")",
+      "status, error = ('ok', None)",
+      "status, error = ('timeout', 'harness_timeout')",
+      "status, error = ('timeout', 'messages_timeout')",
+      "status, error, cost = ('unavailable', 'harness_spawn_error', _cost(0.0, 'none'))",
+      "status, error, resumes = ('failed', 'pause_turn_limit', 0)",
+      "status: 'unavailable'",
+      "status: status"
     ]
   },
   "inventoryNotes": [

@@ -550,8 +550,8 @@ and `country: "US"`.
 **Claude Code tools:**
 - WebSearch returns titles and URLs only, and "may issue up to eight backend searches per call".
   `allowed_domains`/`blocked_domains` are available; the backend is not configurable.
-- Sessions are capped at 200 searches. In `-p` mode the cap applies per turn. `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION`
-  raises it, and the refill rate is about 100 per hour.
+- The default session cap is 200 searches. In `-p` mode the cap applies per turn, and the refill default is zero.
+  The profile sets `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION=20`. [Environment variables](https://code.claude.com/docs/en/env-vars)
 - WebFetch runs a prompt-driven small-model extraction over each page ("lossy by design"). It reads up to 100k
   chars per call and caches for 15 minutes.
 - The `mode: standard|extended` field seen in this session's WebSearch tool schema is not described on the
@@ -559,11 +559,13 @@ and `country: "US"`.
 - Source: [Tools reference](https://code.claude.com/docs/en/tools-reference)
 
 **Profiles:**
-- `claude-native.search`: `claude -p` with the fixed extractor model, `WebSearch,WebFetch` and the extractor brief.
-  This is a native-harness arm: retrieval and reading are one agent loop, and the reader matches the fixed
-  extractor only when that extractor is Claude.
-- `claude-native.research`: Messages API, `claude-opus-5-5`, `web_search_20260318` with `max_uses` 20, and
-  `web_fetch_20260318` with `max_uses` 20, citations on and `max_content_tokens` 30,000.
+- `claude-native.search` runs `claude --bare -p` with Sonnet, `WebSearch,WebFetch` and the extractor brief.
+  It caps the run at 40 turns and $2 and records `total_cost_usd`, usage, and tool counts from JSON.
+  [CLI reference](https://code.claude.com/docs/en/cli-reference)
+- `claude-native.research` and its Sonnet variant stream Messages at high effort and resume `pause_turn` at
+  most five times. The two `20260318` server tools set `max_uses: 20` and `response_inclusion: "excluded"`.
+  Web fetch enables citations and caps text at 30,000 tokens. PDFs can exceed that token cap, and dynamic
+  filtering means tool caps may vary across resumes. The cell records measured usage across all requests.
 
 **Changes since 2026-09:**
 - Tool versions 20260209 and 20260318 exist for both search and fetch.
@@ -582,24 +584,39 @@ and `country: "US"`.
 - Sources: [Config reference](https://learn.chatgpt.com/docs/config-file/config-reference),
   [Web search](https://learn.chatgpt.com/docs/web-search). developers.openai.com/codex now redirects to
   learn.chatgpt.com.
-- Profile `codex-native.search`: `web_search="live"` and `tools.web_search={context_size="high"}`. OpenAI
-  publishes no per-call price; the operator proxy is $0.005 per search.
+- `codex-native.search` writes `web_search = "live"` at the top level of the isolated config and
+  `context_size = "high"` under `[tools.web_search]`. Its spend proxy uses OpenAI's published API rate
+  of $0.01 per search plus model tokens. [Pricing](https://developers.openai.com/api/docs/pricing)
 - Changes since 2026-09: the 4-value enum including `indexed`, the `tools.web_search` object form, and the
   deprecated `features.*` toggles.
 
 ### 7c. Optional arms
-- **Gemini grounding with Google Search** (`gemini-grounding.research`, optional):
-  - Tool `{"type": "google_search"}` on current models (Gemini 4 Carbon and Argon, 3.x).
-  - Gemini 3+ bills **per search query the model executes**: $14 per 1k after 5,000 free per month. 1,500 RPD per
-    project.
-  - The response carries `google_search_call` queries and `url_citation` annotations.
-  - The endpoint path is unverified. [Grounding](https://aistudio.google.com/docs/google-search)
+
+- **OpenAI Responses** (`openai-responses.research`) runs `gpt-6.3-astra` in background mode with required
+  `web_search`, high search context and a 30-call tool budget. Raw output retains consulted sources and
+  `url_citation` annotations. [Web search](https://developers.openai.com/api/docs/guides/tools-web-search)
+- **Gemini** has Deep Research and Max Interactions agents, a single-turn Carbon grounding variant, and a Flash
+  answer harness with `google_search` and `url_context`. All four have pending terms. Google's terms restrict
+  storage, analysis, programmatic access to cited links, and display beyond the submitting user. The Gemini
+  platform's benchmarking and Search Suggestions clauses coexist with its grounding-specific terms.
+  [Gemini API terms](https://aistudio.google.com/docs/terms#grounding-with-google-search) ·
+  [Cloud terms §7 and §20(k)](https://cloud.google.com/terms/service-terms)
+  - Gemini keeps the brief-level freshness suffix. The audit did not establish reliable date filtering.
+  - Grounding links can be temporary redirects. Keep the returned citation and available domain metadata.
+    Permission must expressly cover automated verification. [Grounded results](https://docs.cloud.google.com/generative-ai-app-builder/docs/grounded-gen)
+  - Google-Extended opt-outs limit grounding coverage even when a publisher appears in Google Search.
+    [Google-Extended](https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers#google-extended)
+  - List-price cost includes tokens and $0.014 per unique observed nonempty search query. Query counts are a
+    billing proxy and the free allowance is excluded. URL Context charges for fetched content as input tokens.
+    [Pricing](https://aistudio.google.com/docs/pricing)
+  - Custom Search is closing, Web Search Service is limited to partners and end-user traffic, and scrapers
+    lack a first-party Google API contract. [Custom Search](https://developers.google.com/custom-search/v1/overview) ·
+    [Web Search Service](https://developers.google.com/web-search-service)
 - **xAI Grok** (`xai-grok.research`, optional):
-  - Responses API with the `web_search` tool: `allowed_domains` or `excluded_domains`, at most 5, not both. It
-    costs $5 per 1k calls.
-  - `x_search` bills per post or profile.
-  - Legacy Live Search (`search_parameters`) is deprecated; the 410 status comes from third-party sources only.
-  - [Search tools](https://docs.x.ai/docs/guides/tools/search-tools), [Pricing](https://docs.x.ai/developers/pricing)
+  - Responses uses `grok-4.7`, ten assistant turns, inline citations enabled by default, and a source
+    inclusion field marked unverified. The headline arm uses only `web_search` at $5 per 1k calls.
+    [Web search](https://docs.grok.com/developers/tools/web-search) ·
+    [Citations](https://docs.grok.com/developers/tools/citations) · [Pricing](https://docs.grok.com/developers/pricing)
 
 ---
 
@@ -613,10 +630,11 @@ and `country: "US"`.
 | Brave | `/llm/context`, 10 URLs, 16,384 tokens | none (no fetch API) | Answers `enable_research` | verbatim / brief | 0.005 | ~0.1-1+ | SSE, 330 s |
 | Firecrawl | `/v2/search`, n=10, scrape markdown on all | inline scrape | Agent spark-2 `high`, 1,000 credits | verbatim / brief | ~0.012-0.06 | <=1-5 | poll 30 s |
 | Perplexity | `/search` web, [q + kw], n=10, 4,096 tokens/page | none (content inline) | Agent `high`, background | multi-query / brief | 0.005 | ~0.3-1 | poll 10 s |
-| Claude native | `claude -p` WebSearch+WebFetch | in-loop | Messages + web_search/web_fetch 20260318 | harness / brief | ~0.8 (tokens) | ~1.2 | pause_turn loop |
+| Claude native | `claude --bare -p` harness | in-loop | Messages + web_search/web_fetch 20260318 | harness / brief | ~0.8 | ~2.0 Opus / ~1.0 Sonnet | stream, up to five resumes |
 | Codex native | `codex exec`, web_search=live, context high | in-loop | n/a | harness | ~0.5 (tokens) | n/a | none |
-| Gemini (optional) | n/a | n/a | google_search tool | brief | n/a | ~0.2 | none |
-| xAI (optional) | n/a | n/a | Responses + web_search | brief | n/a | ~0.2 | none |
+| OpenAI (optional) | n/a | n/a | Responses + web_search | brief | n/a | ~6.0 | poll 10 s |
+| Gemini (pending terms) | Flash harness with google_search + url_context | in-loop | Deep Research / Max / Carbon grounding | harness / brief | ~0.12 | ~2.0 / ~5.0 / ~0.4 | agents poll 15 s |
+| xAI (optional) | n/a | n/a | Responses + web_search | brief | n/a | ~0.5 | none |
 
 Content delivered to the extractor differs by design. Exa, Parallel and Tavily return excerpts plus 3 full pages;
 Firecrawl returns 10 full pages; Brave returns a 16k-token context; Perplexity returns up to 4k tokens per page.
@@ -636,9 +654,8 @@ Record `chars_delivered` per result so per-character efficiency can be reported 
    PAR-R-RESP, TAV-S-SPLIT3, TAV-R-MINI, FC-S-TOP3, PPLX-S-SINGLE) run only if pre-registered, and are reported as
    variants.
 4. **Same extractor for search arms.** One fixed extractor model, one prompt and one temperature read every search
-   arm's returned text, in rank order, with vendor `notices` included (Exa) and `warnings` excluded. Native search
-   arms can match this only when the extractor is that harness's model; otherwise they are reported as
-   harness arms, not search arms.
+   arm's returned text, in rank order, with vendor `notices` included (Exa) and `warnings` excluded. Claude Code,
+   Codex and Gemini Flash are harness arms. Claude Code's WebFetch may use a separate small model to read pages.
 5. **No hand-tuning beyond vendor docs.**
    - Questions go verbatim to every arm that accepts natural language.
    - The only rewrite is the shared query-writer (frozen prompt and model, run once, outputs stored and hashed).
@@ -646,7 +663,8 @@ Record `chars_delivered` per result so per-character efficiency can be reported 
      facet list (Perplexity).
    - No `site:` operators, goggles, domain lists or per-question tweaks.
 6. **Same research brief.** Every research arm gets the identical brief text. Arms differ only in which field
-   carries it (`query`, `input`, `prompt` or `messages`).
+   carries it (`query`, `input`, `prompt` or `messages`). Native research arms use that brief and the same
+   brief-level freshness suffix when a vendor has no reliable date filter.
 7. **Vendor-recommended tier, cost reported.** Each research arm runs its vendor's documented deep-research tier.
    Price-matched variants are pre-registered because tiers span $0.30 to several dollars. Every table reports $
    per question and $ per verified unique insight. Measured spend (`costDollars`, `usage.credits`, `creditsUsed`,
@@ -660,3 +678,6 @@ Record `chars_delivered` per result so per-character efficiency can be reported 
    pace one arm to slow it relative to others.
 10. **Blind grading.** As in 2026-09: pooled, deduplicated and shuffled with a recorded seed. A claim counts only
     when its own cited page states it.
+11. **Terms gate.** An arm runs only when its vendor's terms allow storage, automated grading and publication,
+    or the vendor has granted this in writing. Otherwise it is reported as `not run: vendor terms`, with the reason.
+    This rule applies to every vendor.

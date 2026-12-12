@@ -3,46 +3,32 @@
   "operation": "research",
   "optional": true,
   "endpoint": "POST https://api.x.ai/v1/responses",
+  "headers": {"Authorization": "Bearer <XAI_API_KEY>"},
   "params": {
     "model": "grok-4.7",
     "input": "{{RESEARCH_BRIEF}}",
-    "tools": [
-      {
-        "type": "web_search"
-      }
-    ]
+    "tools": [{"type": "web_search"}],
+    "max_turns": 10,
+    "include": ["web_search_call.action.sources"]
   },
-  "freshness_overlay": {
-    "input_suffix": "Only use sources published on or after {{AFTER_DATE}}."
-  },
+  "freshness_overlay": {"input_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
   "query_transform": "research_brief",
-  "query_transform_notes": "Web Search is a Responses-API server-side tool; legacy Live Search (search_parameters on Chat Completions) is deprecated. Optional arm.",
+  "query_transform_notes": "Grok writes its own queries with the Responses Web Search tool. Inline citations use the Responses default.",
   "post_steps": [],
   "async": null,
   "top_k": null,
   "pace_seconds": 1.0,
-  "est_cost_usd_per_question": 0.2,
-  "cost_model": "$5 per 1,000 web_search calls + model tokens.",
+  "est_cost_usd_per_question": 0.5,
+  "cost_model": "Reported usage and server-side tool calls. List rates are $5 per 1,000 web searches plus model tokens, with a separate long-context tier.",
   "unverified_fields": {
-    "endpoint": {
-      "unverified": true,
-      "note": "Responses path and model id grok-4.7 come from examples; Live Search deprecation date/410 status only from third-party sources."
-    }
+    "params.include": {"unverified": true, "note": "Sources are listed as an include value by the xAI integration documentation. REST behavior is unverified on this arm."}
   },
   "docs": [
-    {
-      "url": "https://docs.x.ai/docs/guides/tools/search-tools",
-      "read_on": "2026-11-11",
-      "supports": "web_search tool, allowed/excluded domains (max 5)"
-    },
-    {
-      "url": "https://docs.x.ai/developers/pricing",
-      "read_on": "2026-11-11",
-      "supports": "web_search $5/1k calls"
-    }
+    {"url": "https://docs.grok.com/developers/tools/web-search", "read_on": "2026-12-11", "supports": "Responses endpoint, grok-4.7 and web_search"},
+    {"url": "https://docs.grok.com/developers/tools/tool-usage-details", "read_on": "2026-12-11", "supports": "Assistant turn cap and server-side tool usage"},
+    {"url": "https://docs.grok.com/developers/tools/citations", "read_on": "2026-12-11", "supports": "Inline citations are on by default in Responses"},
+    {"url": "https://docs.grok.com/developers/pricing", "read_on": "2026-12-11", "supports": "Search and model pricing"}
   ],
-  "rationale": {
-    "tools": "web_search only; x_search excluded (bills per post, not web retrieval)."
-  },
+  "rationale": {"tools": "web_search only; x_search excluded (bills per post, not web retrieval)."},
   "unverified": true
 }

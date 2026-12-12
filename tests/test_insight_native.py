@@ -1,0 +1,598 @@
+"""Offline requests and cell receipts for the per-question native arms."""
+
+import json
+import tomllib
+from copy import deepcopy
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from sew import live_harness
+from sew.cli import main
+from sew.insight.catalog import (
+    KEY_SLOTS,
+    InsightError,
+    load_profiles,
+    load_shared,
+    parse_profile,
+    placeholders,
+    request_body,
+)
+from sew.insight.report import score
+from sew.insight.run import (
+    dry_run_view,
+    execute_cell,
+    plan_run,
+    read_json,
+    run,
+    write_json,
+)
+from sew.providers import CredentialResolver, HttpResponse
+
+SET_ID = "software-factories-2026-11"
+QUESTION = {
+    "id": "Q01",
+    "text": "How does a synthetic service find records?",
+    "freshness_days": 7,
+}
+RUN_DATE = date(2026, 12, 11)
+KEY = "synthetic-credential-f353c63"
+GEMINI = (
+    "gemini.research",
+    "gemini.research.max",
+    "gemini.research.grounding",
+    "gemini.search",
+)
+
+
+class Transport:
+    def __init__(self, *responses):
+        self.responses = iter(responses)
+        self.calls = []
+
+    def request(self, method, url, *, headers, json_body, timeout_seconds):
+        self.calls.append((method, url, headers, deepcopy(json_body)))
+        return HttpResponse(200, next(self.responses))
+
+
+def _resolver(**values):
+    return CredentialResolver(environ={"SEW_MODE": "standalone", **values})
+
+
+def _execute(arm, resolver, transport=None, *, profile=None, run_date=RUN_DATE):
+    profile = profile or load_profiles([arm])[arm]
+    values = placeholders(QUESTION, profile, load_shared(), run_date)
+    return execute_cell(
+        profile,
+        QUESTION,
+        values=values,
+        transport=transport or Transport(),
+        resolver=resolver,
+        sleep=lambda _: None,
+    )
+
+
+@pytest.mark.parametrize("vendor", ["anthropic", "openai", "xai", "gemini"])
+def test_key_slots_resolve_direct_values_and_refs(vendor):
+    slot = f"{vendor.upper()}_API_KEY"
+    name = f"SEW_{slot}"
+    assert KEY_SLOTS[slot] == vendor
+    assert _resolver(**{name: KEY}).resolve(vendor) == (KEY, name)
+    assert (
+        _resolver(**{name + "_REF": "env:SYNTHETIC_KEY", "SYNTHETIC_KEY": KEY}).resolve(
+            vendor
+        )[0]
+        == KEY
+    )
+
+
+def test_pending_terms_are_visible_without_resolving_keys_or_sending(tmp_path, capsys):
+    plan = plan_run(SET_ID, arms=["gemini"], question_ids=["Q01"], state_root=tmp_path)
+    assert not plan["profiles"] and not plan["cells"]
+    assert set(plan["not_run"]) == set(GEMINI)
+    assert set(GEMINI) <= plan_run(SET_ID, question_ids=["Q01"])["not_run"].keys()
+    assert all(
+        entry["status"] == "not run: vendor terms" for entry in plan["not_run"].values()
+    )
+    assert all(
+        reason.startswith("terms gate: written permission")
+        for reason in plan["not_runnable"].values()
+    )
+    assert dry_run_view(plan)["not_run"] == plan["not_run"]
+
+    assert (
+        main(
+            [
+                "insight",
+                "run",
+                "--set",
+                SET_ID,
+                "--arms",
+                "gemini",
+                "--questions",
+                "Q01",
+                "--state-root",
+                str(tmp_path),
+                "--dry-run",
+            ]
+        )
+        == 0
+    )
+    assert json.loads(capsys.readouterr().out)["not_run"] == plan["not_run"]
+    assert not Path(plan["run_dir"]).exists()
+
+    transport = Transport()
+    resolver = _resolver(SEW_GEMINI_API_KEY=KEY)
+    for arm in GEMINI:
+        assert _execute(arm, resolver, transport)["status"] == "not run: vendor terms"
+    run(plan, transport=transport, resolver=resolver, progress=None)
+    run_dir = Path(plan["run_dir"])
+    assert transport.calls == []
+    assert not (run_dir / "cells").exists()
+    assert read_json(run_dir / "manifest.json")["not_run"] == plan["not_run"]
+    write_json(run_dir / "grading" / "grading.json", {"seed": 42})
+    summary = score(run_dir)
+    assert summary["ranked"] == []
+    assert all(
+        any(f"{arm} (not run: vendor terms)" in note for note in summary["caveats"])
+        for arm in GEMINI
+    )
+
+
+def test_gate_status_is_validated_and_permission_cannot_change_in_place(tmp_path):
+    profile = load_profiles(["gemini.search"])["gemini.search"]
+    doc = deepcopy(profile.raw)
+    for state in ("allowed", "granted"):
+        doc["terms_gate"]["status"] = state
+        assert parse_profile(doc, "fixture").runnable
+    doc["terms_gate"]["status"] = "typo"
+    with pytest.raises(InsightError, match="terms_gate.status"):
+        parse_profile(doc, "fixture")
+
+    arms = ["gemini.search"]
+    pending = plan_run(SET_ID, arms=arms, question_ids=["Q01"], state_root=tmp_path)
+    run(pending, progress=None)
+    directory = tmp_path / "profiles"
+    write_json(directory / "_shared.json", load_shared().raw)
+    doc["terms_gate"]["status"] = "granted"
+    write_json(directory / "gemini.search.json", doc)
+    plan = plan_run(
+        SET_ID,
+        arms=arms,
+        question_ids=["Q01"],
+        state_root=tmp_path,
+        profile_dir=directory,
+    )
+    with pytest.raises(InsightError, match="profile gemini.search changed"):
+        run(plan, transport=Transport(), progress=None)
+
+
+def _anthropic_stream(reason, *, model="claude-opus-5-5", searches=2):
+    events = [
+        {
+            "type": "message_start",
+            "message": {
+                "id": "message_1",
+                "model": model,
+                "role": "assistant",
+                "content": [],
+                "usage": {
+                    "input_tokens": 100,
+                    "output_tokens": 1,
+                    "cache_read_input_tokens": 25,
+                },
+            },
+        },
+        {
+            "type": "content_block_start",
+            "index": 0,
+            "content_block": {
+                "type": "server_tool_use",
+                "id": "tool_1",
+                "name": "web_search",
+                "input": {},
+            },
+        },
+        {
+            "type": "content_block_delta",
+            "index": 0,
+            "delta": {
+                "type": "input_json_delta",
+                "partial_json": '{"query":"synthetic"}',
+            },
+        },
+        {"type": "content_block_stop", "index": 0},
+        {
+            "type": "content_block_start",
+            "index": 1,
+            "content_block": {"type": "text", "text": "", "citations": []},
+        },
+        {
+            "type": "content_block_delta",
+            "index": 1,
+            "delta": {"type": "text_delta", "text": "Synthetic answer."},
+        },
+        {
+            "type": "content_block_delta",
+            "index": 1,
+            "delta": {
+                "type": "citations_delta",
+                "citation": {
+                    "type": "web_search_result_location",
+                    "url": "https://source.example/report",
+                    "encrypted_index": "opaque",
+                },
+            },
+        },
+        {"type": "content_block_stop", "index": 1},
+        {
+            "type": "message_delta",
+            "delta": {"stop_reason": reason},
+            "usage": {
+                "output_tokens": 40,
+                "server_tool_use": {
+                    "web_search_requests": searches,
+                    "web_fetch_requests": 1,
+                },
+            },
+        },
+        {"type": "message_stop"},
+    ]
+    return "\r\n\r\n".join("data: " + json.dumps(event) for event in events)
+
+
+def test_messages_stream_uses_tools_and_replays_paused_content_unchanged():
+    transport = Transport(
+        _anthropic_stream("pause_turn"), _anthropic_stream("end_turn", searches=1)
+    )
+    result = _execute(
+        "claude-native.research", _resolver(SEW_ANTHROPIC_API_KEY=KEY), transport
+    )
+    assert result["status"] == "ok"
+    assert transport.calls[0][:3] == (
+        "POST",
+        "https://api.anthropic.com/v1/messages",
+        {"x-api-key": KEY, "anthropic-version": "2026-10-21"},
+    )
+    first, second = [call[3] for call in transport.calls]
+    assert first["stream"] is True and first["output_config"] == {"effort": "high"}
+    assert (
+        first["model"] == "claude-opus-5-5"
+        and "fallbacks" not in first
+        and "thinking" not in first
+    )
+    assert first["tools"] == [
+        {
+            "type": "web_search_20260318",
+            "name": "web_search",
+            "max_uses": 20,
+            "response_inclusion": "excluded",
+        },
+        {
+            "type": "web_fetch_20260318",
+            "name": "web_fetch",
+            "max_uses": 20,
+            "response_inclusion": "excluded",
+            "citations": {"enabled": True},
+            "max_content_tokens": 30000,
+        },
+    ]
+    assert second["messages"] == [
+        *first["messages"],
+        {"role": "assistant", "content": result["paused_responses"][0]["content"]},
+    ]
+    assert result["response"]["content"][0]["input"] == {"query": "synthetic"}
+    assert (
+        result["response"]["content"][1]["citations"][0]["encrypted_index"] == "opaque"
+    )
+    assert result["resumes"] == 1 and result["stop_reason"] == "end_turn"
+    assert result["tool_counts"] == {"searches": 3, "fetches": 2}
+    assert (
+        result["usage"]["input_tokens"] == 200
+        and result["usage"]["output_tokens"] == 80
+    )
+    assert result["cost"]["basis"] == "computed_list" and result["cost"]["usd"] > 0.03
+    assert KEY not in json.dumps(result)
+
+
+def test_messages_resume_cap_and_refusal():
+    arm = "claude-native.research.sonnet"
+    resolver = _resolver(SEW_ANTHROPIC_API_KEY=KEY)
+    pause = _anthropic_stream("pause_turn", model="claude-sonnet-5-5")
+    transport = Transport(*([pause] * 6))
+    capped = _execute(arm, resolver, transport)
+    assert len(transport.calls) == 6 and capped["resumes"] == 5
+    assert capped["status"] == "failed" and capped["error_class"] == "pause_turn_limit"
+    assert capped["tool_counts"]["searches"] == 12
+    refused = _execute(
+        arm,
+        resolver,
+        Transport(_anthropic_stream("refusal", model="claude-sonnet-5-5")),
+    )
+    assert refused["status"] == "failed" and refused["stop_reason"] == "refusal"
+    mismatched = _execute(arm, resolver, Transport(_anthropic_stream("end_turn")))
+    assert (
+        mismatched["status"] == "failed"
+        and mismatched["error_class"] == "unexpected_model"
+    )
+
+
+def test_harnesses_run_the_brief_with_isolated_config_and_metering(monkeypatch):
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    monkeypatch.setenv("ANTHROPIC_AUTH_TOKEN", "unrelated-auth")
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://unrelated.example")
+
+    def spawn(argv, *, prompt, cwd, env, protocol, **_):
+        assert str(cwd) == env["HOME"]
+        assert QUESTION["text"] in prompt and "2026-12-04" in prompt
+        assert "ANTHROPIC_AUTH_TOKEN" not in env and "OPENAI_BASE_URL" not in env
+        if protocol.harness_id == "codex":
+            assert env["CODEX_API_KEY"] == KEY and "-c" not in argv
+            assert {"--ephemeral", "--json", "gpt-6.2-sol"} <= set(argv)
+            ini = tomllib.loads((Path(env["CODEX_HOME"]) / "config.toml").read_text())
+            assert (
+                ini["web_search"] == "live"
+                and ini["model_reasoning_effort"] == "medium"
+            )
+            assert ini["tools"]["web_search"]["context_size"] == "high"
+            events = [
+                {"type": phase, "item": {"id": "search_1", "type": "web_search"}}
+                for phase in ("item.started", "item.completed")
+            ] + [
+                {
+                    "type": "item.completed",
+                    "item": {
+                        "id": "search_2",
+                        "type": "web_search",
+                        "action": {"type": "open_page"},
+                    },
+                },
+                {
+                    "type": "item.completed",
+                    "item": {"type": "agent_message", "text": "Synthetic result."},
+                },
+                {
+                    "type": "turn.completed",
+                    "usage": {"input_tokens": 1000, "output_tokens": 100},
+                },
+            ]
+        else:
+            assert (
+                env["ANTHROPIC_API_KEY"] == KEY
+                and env["CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION"] == "20"
+            )
+            for flag, value in {
+                "--max-turns": "40",
+                "--max-budget-usd": "2.0",
+                "--output-format": "json",
+                "--tools": "WebSearch,WebFetch",
+            }.items():
+                assert argv[argv.index(flag) + 1] == value
+            events = [
+                {
+                    "type": "sew.raw_stdout",
+                    "text": json.dumps(
+                        [
+                            {
+                                "type": "assistant",
+                                "message": {
+                                    "content": [
+                                        {
+                                            "type": "tool_use",
+                                            "id": "a",
+                                            "name": "WebSearch",
+                                        },
+                                        {
+                                            "type": "tool_use",
+                                            "id": "b",
+                                            "name": "WebFetch",
+                                        },
+                                    ]
+                                },
+                            },
+                            {
+                                "type": "result",
+                                "subtype": "success",
+                                "result": f"Synthetic result {KEY}.",
+                                "num_turns": 3,
+                                "total_cost_usd": 0.22,
+                                "usage": {"output_tokens": 10},
+                            },
+                        ]
+                    ),
+                }
+            ]
+        return live_harness.ProcessOutcome(
+            events=[{"event": event} for event in events], exit_code=0
+        )
+
+    monkeypatch.setattr(live_harness, "spawn_and_capture", spawn)
+    resolver = _resolver(SEW_OPENAI_API_KEY=KEY, SEW_ANTHROPIC_API_KEY=KEY)
+    codex = _execute("codex-native.search", resolver)
+    claude = _execute("claude-native.search", resolver)
+    assert codex["status"] == claude["status"] == "ok"
+    assert codex["kind"] == claude["kind"] == "answer"
+    assert codex["response"] == "Synthetic result."
+    assert (
+        codex["tool_counts"] == {"searches": 1, "fetches": 1}
+        and codex["context_size"] == "high"
+    )
+    assert (
+        codex["cost"]["usd"] == pytest.approx(0.013)
+        and codex["cost"]["search_proxy_usd"] == 0.01
+    )
+    assert (
+        codex["cost"]["tool_price_source"]
+        == "https://developers.openai.com/api/docs/pricing"
+    )
+    assert claude["tool_counts"] == {"searches": 1, "fetches": 1, "turns": 3}
+    assert claude["cost"] == {"usd": 0.22, "basis": "measured", "credits": 0.0}
+    assert KEY not in json.dumps(claude)
+
+
+def test_responses_requests_share_the_research_brief_and_keep_raw_citations():
+    citation = {
+        "type": "url_citation",
+        "url": "https://source.example/report",
+        "start_index": 0,
+        "end_index": 9,
+    }
+    final = {
+        "id": "response_123",
+        "status": "completed",
+        "output": [
+            {
+                "type": "web_search_call",
+                "status": "completed",
+                "action": {
+                    "type": "search",
+                    "sources": [{"url": citation["url"]}],
+                },
+            },
+            {
+                "type": "message",
+                "content": [
+                    {
+                        "type": "output_text",
+                        "text": "Synthesis.",
+                        "annotations": [citation],
+                    }
+                ],
+            },
+        ],
+        "usage": {"input_tokens": 1000, "output_tokens": 100},
+    }
+    openai = Transport({"id": "response_123", "status": "queued"}, final)
+    xai = Transport({**final, "server_side_tool_usage": {"web_search": 2}})
+    resolver = _resolver(SEW_OPENAI_API_KEY=KEY, SEW_XAI_API_KEY=KEY)
+    openai_cell = _execute("openai-responses.research", resolver, openai)
+    xai_cell = _execute("xai-grok.research", resolver, xai)
+    assert openai_cell["status"] == xai_cell["status"] == "ok"
+    assert [call[:2] for call in openai.calls] == [
+        ("POST", "https://api.openai.com/v1/responses"),
+        ("GET", "https://api.openai.com/v1/responses/response_123"),
+    ]
+    openai_body, xai_body = openai.calls[0][3], xai.calls[0][3]
+    assert openai_body["model"] == "gpt-6.3-astra" and openai_body["background"]
+    assert openai_body["tools"] == [
+        {"type": "web_search", "search_context_size": "high"}
+    ]
+    assert (
+        openai_body["input"] == xai_body["input"]
+        and "2026-12-04" in openai_body["input"]
+    )
+    assert (
+        openai_body["include"]
+        == xai_body["include"]
+        == ["web_search_call.action.sources"]
+    )
+    assert xai_body["max_turns"] == 10 and xai_body["model"] == "grok-4.7"
+    assert xai_body["tools"] == [{"type": "web_search"}]
+    assert openai_cell["response"] == final and openai_cell["url_citations"] == [
+        citation
+    ]
+    assert xai_cell["tool_counts"]["searches"] == 2 and xai_cell[
+        "server_side_tool_usage"
+    ] == {"web_search": 2}
+    assert openai_cell["cost"]["usd"] == pytest.approx(0.022)
+
+
+def test_gemini_profile_shapes_and_list_price():
+    profiles = load_profiles(list(GEMINI))
+    for profile in profiles.values():
+        values = placeholders(QUESTION, profile, load_shared(), RUN_DATE)
+        assert request_body(profile, QUESTION, values)["input"].endswith("2026-12-04.")
+        assert not profile.runnable and profile.credential == "gemini"
+        assert profile.raw["cost_model"]["grounding_usd_per_query"] == 0.014
+        assert not profile.raw["cost_model"]["free_allowance_applied"]
+    deep, max_arm, carbon, flash = (profiles[arm] for arm in GEMINI)
+    assert deep.params["agent"] == "deep-research-preview-04-2026"
+    assert max_arm.params["agent"] == "deep-research-max-preview-04-2026"
+    assert (
+        deep.params["background"]
+        and deep.params["store"]
+        and deep.timeout_seconds == 3900
+    )
+    assert carbon.params["model"] == "gemini-4-carbon"
+    assert flash.params["model"] == "gemini-3.8-flash" and flash.kind == "answer"
+    assert flash.params["tools"] == [{"type": "google_search"}, {"type": "url_context"}]
+    doc = deepcopy(flash.raw)
+    doc["terms_gate"]["status"] = "granted"
+    response = {
+        "usage": {
+            "total_input_tokens": 1000,
+            "total_output_tokens": 100,
+            "total_thought_tokens": 20,
+        },
+        "steps": [
+            {
+                "type": "google_search_call",
+                "arguments": {"queries": ["alpha", " beta ", "beta", ""]},
+            }
+        ],
+    }
+    resolver = _resolver(SEW_GEMINI_API_KEY=KEY)
+    profile = parse_profile(doc, "fixture")
+    for day, expected in [(RUN_DATE, 0.0292), (date(2027, 1, 1), 0.0304)]:
+        cell = _execute(
+            flash.arm_id, resolver, Transport(response), profile=profile, run_date=day
+        )
+        assert cell["cost"]["basis"] == "computed_list" and cell["cost"][
+            "usd"
+        ] == pytest.approx(expected)
+
+
+def test_gemini_platform_switch_uses_cloud_shape_and_bearer_auth(monkeypatch):
+    monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", "synthetic-project")
+    doc = deepcopy(load_profiles(["gemini.search"])["gemini.search"].raw)
+    doc["terms_gate"]["status"] = "granted"
+    doc["platform"] = "gemini-platform"
+    profile = parse_profile(doc, "fixture")
+    transport = Transport({"modelVersion": "gemini-3.8-flash", "candidates": []})
+    result = _execute(
+        profile.arm_id,
+        _resolver(SEW_GEMINI_PLATFORM_ACCESS_TOKEN=KEY),
+        transport,
+        profile=profile,
+    )
+    method, url, headers, body = transport.calls[0]
+    assert method == "POST" and url == (
+        "https://aiplatform.googleapis.com/v1/projects/synthetic-project/locations/global/"
+        "publishers/google/models/gemini-3.8-flash:generateContent"
+    )
+    assert headers == {"Authorization": f"Bearer {KEY}"}
+    assert body["tools"] == [{"googleSearch": {}}, {"urlContext": {}}]
+    assert body["contents"][0]["parts"][0]["text"].endswith("2026-12-04.")
+    assert result["status"] == "ok" and KEY not in json.dumps(result)
+
+
+def test_permitted_gemini_agent_polls_without_resubmitting_and_prices_known_model():
+    arm = "gemini.research"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    response = {
+        "id": "interaction_123",
+        "status": "completed",
+        "model": "gemini-4-carbon",
+        "steps": [
+            {"type": "google_search_call", "arguments": {"queries": ["synthetic"]}}
+        ],
+        "usage": {
+            "total_input_tokens": 1000,
+            "total_output_tokens": 100,
+            "total_cached_tokens": 100,
+        },
+    }
+    transport = Transport({"id": "interaction_123", "status": "in_progress"}, response)
+    cell = _execute(
+        arm,
+        _resolver(SEW_GEMINI_API_KEY=KEY),
+        transport,
+        profile=parse_profile(doc, "fixture"),
+    )
+    assert [call[0] for call in transport.calls] == ["POST", "GET"]
+    assert transport.calls[1][1].endswith("/interactions/interaction_123")
+    assert cell["status"] == "ok" and cell["response"] == response
+    assert cell["cost"]["basis"] == "computed_list"
+    assert cell["cost"]["usd"] == pytest.approx(0.01962)

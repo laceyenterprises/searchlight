@@ -48,7 +48,7 @@ def test_shipped_set_and_profiles_load():
     runnable = {k for k, p in profiles.items() if p.runnable}
     assert {"exa.search", "exa.research", "parallel.search", "tavily.research", "brave.search",
             "brave.research", "firecrawl.search", "perplexity.research"} <= runnable
-    assert not profiles["claude-native.search"].runnable and not profiles["codex-native.search"].runnable
+    assert profiles["claude-native.search"].runnable and profiles["codex-native.search"].runnable
     assert "exa.research.xhigh" not in profiles  # variants are opt-in
     assert set(load_profiles(["exa"])) == {"exa.research", "exa.search"}
     every = load_profiles(["exa", "parallel", "tavily", "brave", "firecrawl", "perplexity", "exa.research.xhigh",
@@ -73,7 +73,7 @@ def test_profile_validation_and_rendering(tmp_path):
         with pytest.raises(InsightError):
             parse_profile({**base, **bad}, "test")
     assert not parse_profile({**base, "endpoint": "claude -p"}, "t").runnable
-    assert not parse_profile({**base, "headers": {"x-api-key": "<ANTHROPIC_API_KEY>"}}, "t").runnable
+    assert not parse_profile({**base, "headers": {"x-api-key": "<UNKNOWN_API_KEY>"}}, "t").runnable
     (tmp_path / "wrong.json").write_text(json.dumps(base))
     with pytest.raises(InsightError, match="file name"):
         load_profiles(directory=tmp_path)
