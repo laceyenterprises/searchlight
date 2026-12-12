@@ -226,6 +226,7 @@ enforces these rules:
      in its text. Cells also store `published` separately, `dated_item_share`, `duplicates_merged`,
      and any per-URL `fetch_errors`. `chars_delivered` counts the selected vendor text before
      cleanup, and `chars_kept` and `clip` describe what the extractor sees.
+     Filtered search cells count `results_excluded_by_domain` once per canonical URL.
    - The manifest records the budgets and `insight-run-v5`. Standalone November frozen profile runs and
      existing `insight-run-v2` manifests retain the original field order, exact-URL deduplication
      and head cuts.
@@ -272,10 +273,13 @@ enforces these rules:
      keeps evidence that follows an opening caveat eligible for grading.
    - The report lists per-arm coverage exclusions beside each paired comparison with missing
      answers among questions both arms ran. A question can count against both arms.
-   - Research cells retain `vendor_stop` with the vendor's status, reason or reported limit.
+   - All answer-kind cells can record `vendor_stop` with the vendor's status, reason or reported
+     limit. The report counts only abnormal reasons and statuses as vendor stops.
      Streams use the last reported finish reason unless a benchmark limit was reached, and
      retain distinct reported reasons when they differ.
      `warnings` retains vendor warnings, including those returned by polls and fetches.
+   - After an async run is accepted, HTTP 520 through 524 on status polls are transient and
+     polling can continue until the deadline. HTTP 501 and 505 are terminal.
 8. **Spend caps.**
    - A ledger in the run directory reserves the next cell's estimate against the cell, arm and
      run caps. It settles the cell before admitting another, so at most one in-flight cell can

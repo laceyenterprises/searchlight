@@ -129,15 +129,20 @@ def test_search_domain_filter_is_symmetric_and_precedes_caps_and_fetches(vendor)
         == profile("firecrawl.search.filtered").raw["source_exclude_domains"]
     )
     urls = [f"https://example.org/page/{i}" for i in range(10)]
+    excluded = [
+        "https://video.youtube.com/watch",
+        "http://www.video.youtube.com/watch/?utm_source=fixture#duplicate",
+        "https://video.youtube.com/other",
+    ]
     rows = [
         {"url": url, "text": "Useful evidence.", "excerpts": ["Useful evidence."]}
-        for url in ["https://video.youtube.com/watch", *urls]
+        for url in [*excluded, *urls]
     ]
     replies = [{"results": rows}]
     if baseline.post_steps:
         replies.append({"results": []})
     record, calls = cell(filtered, *replies)
-    assert record["results_excluded_by_domain"] == 1
+    assert record["results_excluded_by_domain"] == 2
     assert [row["url"] for row in record["items"]] == urls
     if baseline.post_steps:
         assert calls[1][2]["urls"] == urls[: baseline.post_steps[0]["top_k"]]
@@ -406,14 +411,29 @@ def test_get_search_retries_transient_codes_with_shared_backoff():
     assert record["warnings"] == ["Request deadline"]
 
 
-def test_poll_does_not_retry_a_501_and_keeps_its_warning():
+def test_poll_recovers_from_a_522_after_acceptance():
     record, calls = cell(
         "exa.research.auto",
         {"id": "agent-1", "status": "running"},
-        HttpResponse(501, {"error": {"warning": "Unsupported operation"}}),
+        HttpResponse(522, {"warning": "CDN connection timed out"}),
+        {"status": "completed", "output": {"text": "The buffer holds 32 entries."}},
+    )
+
+    assert [method for method, *_ in calls] == ["POST", "GET", "GET"]
+    assert record["status"] == "ok"
+    assert record["vendor_stop"] == {"status": "completed"}
+    assert record["warnings"] == ["CDN connection timed out"]
+
+
+@pytest.mark.parametrize("code", [501, 505])
+def test_poll_does_not_retry_terminal_http_errors_and_keeps_their_warnings(code):
+    record, calls = cell(
+        "exa.research.auto",
+        {"id": "agent-1", "status": "running"},
+        HttpResponse(code, {"error": {"warning": "Unsupported operation"}}),
     )
     assert [method for method, *_ in calls] == ["POST", "GET"]
-    assert record["retries"] == [] and record["error_class"] == "poll_http_501"
+    assert record["retries"] == [] and record["error_class"] == f"poll_http_{code}"
     assert record["warnings"] == ["Unsupported operation"]
 
 

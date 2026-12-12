@@ -8,6 +8,8 @@ from typing import Callable
 __all__ = ["FULL_JITTER", "NO_JITTER", "bounded_exponential_delay"]
 
 RETRY_CODES = frozenset({408, 429, 500, 502, 503, 504})
+# Keep accepted runs alive through transient CDN edge failures.
+POLL_RETRY_CODES = RETRY_CODES | frozenset(range(520, 525))
 HTTP_RETRY_BASE_SECONDS = 4.0
 HTTP_RETRY_MAX_SECONDS = 30.0
 

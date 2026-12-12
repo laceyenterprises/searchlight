@@ -27,7 +27,7 @@ from urllib.parse import quote as urlquote
 from .backoff import (
     HTTP_RETRY_BASE_SECONDS,
     HTTP_RETRY_MAX_SECONDS,
-    RETRY_CODES,
+    POLL_RETRY_CODES,
     bounded_exponential_delay,
 )
 
@@ -41,7 +41,9 @@ if TYPE_CHECKING:
 # charset check alone accepts them and `urlquote(..., safe="")` leaves them
 # intact, yielding `/v1beta/findall/runs/..` for the vendor's router to
 # normalise into a different endpoint.
-_ASYNC_RUN_HANDLE_RE = re.compile(r"(?=[A-Za-z0-9._~-]{1,128}$)[.~_-]*[A-Za-z0-9][A-Za-z0-9._~-]*")
+_ASYNC_RUN_HANDLE_RE = re.compile(
+    r"(?=[A-Za-z0-9._~-]{1,128}$)[.~_-]*[A-Za-z0-9][A-Za-z0-9._~-]*"
+)
 
 
 def is_valid_async_run_handle(handle: object) -> bool:
@@ -134,7 +136,12 @@ class AsyncRunPollingMixin:
         """
         # Deferred: `providers` imports this module at its top, so this
         # direction can only be taken once that module is fully loaded.
-        from .providers import CredentialUnavailable, make_source, stable_call_id, utc_now
+        from .providers import (
+            CredentialUnavailable,
+            make_source,
+            stable_call_id,
+            utc_now,
+        )
 
         import time as _time
 
@@ -160,7 +167,9 @@ class AsyncRunPollingMixin:
         deadline = monotonic() + self._async_poll_budget_seconds(request)
         per_request_timeout = self._async_poll_request_timeout(request)
         try:
-            credential, credential_source = self._credential_resolver.resolve(self.provider_id)
+            credential, credential_source = self._credential_resolver.resolve(
+                self.provider_id
+            )
         except CredentialUnavailable:
             return submission
 
@@ -206,7 +215,9 @@ class AsyncRunPollingMixin:
                     return self._async_poll_failure(
                         submission, f"async_poll_{last_failure.error_class}", poll_calls
                     )
-                return self._async_poll_failure(submission, "async_run_pending", poll_calls)
+                return self._async_poll_failure(
+                    submission, "async_run_pending", poll_calls
+                )
             if monotonic() + self.ASYNC_POLL_INTERVAL_SECONDS >= deadline:
                 return self._async_poll_failure(
                     submission,
@@ -351,13 +362,17 @@ class AsyncRunPollingMixin:
         """Per-GET timeout: the caller's request budget bounds one round trip."""
         return max(1.0, float(request.timeout_seconds))
 
-    def _async_run_status_shape(self, body: Mapping[str, Any] | list[Any] | str | None) -> Any:
+    def _async_run_status_shape(
+        self, body: Mapping[str, Any] | list[Any] | str | None
+    ) -> Any:
         """The observed status field, so one vendor string change is diagnosable."""
         if not isinstance(body, Mapping):
             return None
         status = body.get("status")
         if isinstance(status, Mapping):
-            return {key: status.get(key) for key in ("status", "is_active") if key in status}
+            return {
+                key: status.get(key) for key in ("status", "is_active") if key in status
+            }
         return status
 
     def _async_poll_failure(
@@ -422,7 +437,9 @@ class AsyncRunPollingMixin:
             extra_call_records=tuple(records + list(resolved.extra_call_records or ())),
         )
 
-    def _get_json(self, path: str, *, credential: str, timeout_seconds: float) -> FetchOutcome:
+    def _get_json(
+        self, path: str, *, credential: str, timeout_seconds: float
+    ) -> FetchOutcome:
         """One GET against this provider, keeping the failure instead of erasing it.
 
         Every caller of this helper is inside a bounded retry loop, and a loop
@@ -462,25 +479,33 @@ class AsyncRunPollingMixin:
     def _http_retryable(status_code: int) -> bool:
         """Is another attempt plausible, or is the vendor telling us to stop?
 
-        Use the same transient HTTP codes as the Insight adapters.
+        Use the same transient HTTP codes as Insight's async polling.
         """
-        return status_code in RETRY_CODES
+        return status_code in POLL_RETRY_CODES
 
-    def _async_run_settled(self, body: Mapping[str, Any] | list[Any] | str | None) -> bool:
+    def _async_run_settled(
+        self, body: Mapping[str, Any] | list[Any] | str | None
+    ) -> bool:
         """Has the run stopped doing work (successfully or not)?"""
         return not self._async_run_active(body)
 
-    def _async_run_active(self, body: Mapping[str, Any] | list[Any] | str | None) -> bool:
+    def _async_run_active(
+        self, body: Mapping[str, Any] | list[Any] | str | None
+    ) -> bool:
         return False
 
-    def _async_run_succeeded(self, body: Mapping[str, Any] | list[Any] | str | None) -> bool:
+    def _async_run_succeeded(
+        self, body: Mapping[str, Any] | list[Any] | str | None
+    ) -> bool:
         """Fail closed: an adapter that declares poll paths must say what
         success looks like. Returning True by default would make a subclass
         that forgets this hook fetch the result endpoint of a run that may not
         have started."""
         return False
 
-    def _async_run_handle(self, body: Mapping[str, Any] | list[Any] | str | None) -> str | None:
+    def _async_run_handle(
+        self, body: Mapping[str, Any] | list[Any] | str | None
+    ) -> str | None:
         """Return the vendor's run identifier from a submission acknowledgement."""
         if not isinstance(body, Mapping):
             return None
