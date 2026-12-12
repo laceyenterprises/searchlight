@@ -89,6 +89,35 @@ def test_topic_defaults_to_private(tmp_path):
     assert topic.never_send == topic.clusters == topic.questions == ()
 
 
+def test_validate_practice_fields_without_echoing_values(tmp_path, capsys):
+    path = tmp_path / "topic.yaml"
+    path.write_text(
+        "topic: example-topic\ntitle: Fixture title\ncontext: Fixture context\n"
+        "kind: invalid-kind-fixture\nsources:\n  provider_placeholder: []\n"
+        "  research: https://invalid-fixture.example\n"
+        "  practitioner: [https://invalid-fixture.example]\n"
+        "  vendor: [7]\n  aggregator: wrong-type-fixture\n"
+    )
+    assert cli.main(["topic", "validate", "--topic", str(path)]) == 2
+    stderr = capsys.readouterr().err
+    for field in (
+        "kind",
+        "sources.research",
+        "sources.practitioner[0]",
+        "sources.vendor[0]",
+        "sources.aggregator",
+    ):
+        assert f"{field}:" in stderr
+    for value in (
+        "invalid-kind-fixture",
+        "invalid-fixture.example",
+        "wrong-type-fixture",
+        "Fixture context",
+        "provider_placeholder",
+    ):
+        assert value not in stderr
+
+
 def test_topic_validate_reports_all_field_errors(tmp_path, capsys):
     path = tmp_path / "topic.yaml"
     path.write_text(
@@ -213,8 +242,14 @@ def test_load_set_file_rejects_same_invalid_sets(
     with pytest.raises(InsightError, match=message) as file_error:
         load_set_file(external)
     if "baseline" in update:
-        assert str(catalog_error.value) == f"{insight_set}: baseline must live under the set file's directory"
-        assert str(file_error.value) == f"{external}: baseline must live under the set file's directory"
+        assert (
+            str(catalog_error.value)
+            == f"{insight_set}: baseline must live under the set file's directory"
+        )
+        assert (
+            str(file_error.value)
+            == f"{external}: baseline must live under the set file's directory"
+        )
     else:
         assert str(catalog_error.value).replace(str(insight_set), str(external)) == str(
             file_error.value

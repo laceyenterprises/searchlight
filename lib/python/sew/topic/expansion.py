@@ -23,7 +23,7 @@ from .artifacts import (
     sibling,
     write_artifact,
 )
-from .catalog import Cluster, Question, TopicError
+from .catalog import PRACTICE_TIERS, Cluster, Question, TopicError
 from .guards import OutboundGuard
 
 DUPLICATE_THRESHOLD = 0.6
@@ -289,11 +289,16 @@ def expand_topic(
         clusters=tuple(expanded) if limit else clusters,
         expansion_digest=sha256(audit_data),
     )
+    document = asdict(review)
+    if topic.kind == "reference":
+        del document["kind"]
+        for tier in PRACTICE_TIERS:
+            del document["sources"][tier]
     write_artifact(audit_path, audit_data)
     write_artifact(
         review_path,
         yaml.safe_dump(
-            _without_none(asdict(review)), sort_keys=False, allow_unicode=True
+            _without_none(document), sort_keys=False, allow_unicode=True
         ).encode("utf-8"),
     )
     return review_path

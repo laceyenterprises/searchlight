@@ -81,6 +81,28 @@ def recorded(insight_helpers):
     return make_model
 
 
+@pytest.mark.parametrize("kind", ["reference", "practice"])
+def test_expansion_preserves_practice_settings_without_changing_reference_shape(
+    topic_file, recorded, kind
+):
+    if kind == "practice":
+        topic_file.write_text(
+            topic_file.read_text()
+            + "kind: practice\nsources:\n  vendor: [tools.example]\n"
+        )
+    model, _ = recorded(GROUP, DATES, APPEALS)
+    reviewed = expand_topic(topic_file, model=model, model_id="fake-1")
+    document = yaml.safe_load(reviewed.read_bytes())
+    if kind == "practice":
+        assert document["kind"] == "practice"
+        assert document["sources"]["vendor"] == ["tools.example"]
+    else:
+        assert "kind" not in document
+        assert document["sources"] == {"prefer": [], "avoid": []}
+    freeze_topic(topic_file, reviewed=reviewed)
+    assert load_frozen_topic(topic_file)[0].kind == kind
+
+
 def test_expand_cli_contract_and_audit(topic_file, recorded, monkeypatch):
     model, seen = recorded({"assignments": []}, GROUP, DATES, APPEALS)
 
@@ -367,9 +389,19 @@ def test_expand_never_send_refuses_source_before_model_or_audit(
     model, seen = recorded()
     monkeypatch.setattr(cli, "HarnessJudgeTransport", lambda **kwargs: model)
 
-    assert cli.main(
-        ["topic", "expand", "--topic", str(topic_file), "--extractor-model", "fake-1"]
-    ) == 2
+    assert (
+        cli.main(
+            [
+                "topic",
+                "expand",
+                "--topic",
+                str(topic_file),
+                "--extractor-model",
+                "fake-1",
+            ]
+        )
+        == 2
+    )
     error = capsys.readouterr().err
     assert "never_send term at index 0" in error
     assert "violet beacon" not in error and blocked not in error

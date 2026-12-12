@@ -1,0 +1,29 @@
+topic: developer-blog-practices
+title: Running a technical blog for developers
+context: >
+  A small team wants to publish useful technical articles for software developers.
+  Look for firsthand accounts and measured outcomes, including the context in
+  which each practice was tried.
+visibility: public
+kind: practice
+max_usd: 10
+sources:
+  vendor: [publishing-tools.example]
+  aggregator: [developer-roundups.example]
+clusters:
+  - id: editorial
+    label: Editorial planning
+    description: Sustainable cadence and formats that earn readers.
+    questions:
+      - id: cadence
+        text: What publishing cadence have small teams sustained for a developer blog?
+      - id: formats
+        text: Which article formats have earned engaged readers for developer blogs?
+  - id: reach
+    label: Distribution and measurement
+    description: How teams reach readers and measure whether the blog helps them.
+    questions:
+      - id: distribution
+        text: Which distribution channels have brought engaged readers to developer blogs?
+      - id: measurement
+        text: What metrics have teams used to measure the reach and usefulness of a developer blog?

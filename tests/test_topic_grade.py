@@ -10,14 +10,18 @@ import yaml
 from conftest import KEYS, Transport, _profiles
 
 from sew import cli
+from sew.catalog import module_root
 from sew.insight import grade as ins
 from sew.insight.run import read_json, write_json
 from sew.providers import CredentialResolver, HttpResponse
+from sew.topic.artifacts import sha256
 from sew.topic.brief import brief_topic_run
 from sew.topic.catalog import TopicError
 from sew.topic.freeze import freeze_topic
 from sew.topic.grade import (
+    CLASSIFY_CLAIMS,
     STANCE,
+    _claim_kinds,
     _redact_stance_text,
     _source_location,
     _stance,
@@ -50,8 +54,20 @@ CLAIMS = {
 
 
 @pytest.fixture
-def topic_grade_case(tmp_path, insight_helpers, monkeypatch):
+def topic_grade_case(tmp_path, insight_helpers, monkeypatch, request):
     monkeypatch.setattr(ins, "now", lambda: "2026-11-11T12:00:00Z")
+    practice = getattr(request, "param", False)
+    texts = dict(CLAIMS)
+    question = QUESTION
+    fields = {}
+    sources = {"prefer": ["rules.example.gov"]}
+    if practice:
+        fields["kind"] = "practice"
+        sources["practitioner"] = ["news.example"]
+        question += " See source.example for the context."
+        texts[NEWS] += (
+            " TAVILY links to source.example and https://fixture.example/2026."
+        )
     path = tmp_path / "example-topic.yaml"
     path.write_text(
         yaml.safe_dump(
@@ -60,8 +76,9 @@ def topic_grade_case(tmp_path, insight_helpers, monkeypatch):
                 "title": "Garden visit",
                 "context": "Plan an outing.",
                 "arms": ["exa.search", "tavily.search"],
-                "sources": {"prefer": ["rules.example.gov"]},
-                "questions": [{"id": "hours", "text": QUESTION}],
+                "sources": sources,
+                "questions": [{"id": "hours", "text": question}],
+                **fields,
             }
         )
     )
@@ -70,9 +87,15 @@ def topic_grade_case(tmp_path, insight_helpers, monkeypatch):
 
     class Model(insight_helpers.model):
         stance_reply = None
+        claim_reply = None
 
         def __call__(self, payload):
             kind = payload["instructions"]
+            if kind == CLASSIFY_CLAIMS:
+                self.seen.append(payload)
+                if self.claim_reply is not None:
+                    return self.claim_reply(payload)
+                return {"kinds": dict.fromkeys(payload["clusters"], "measured")}
             if kind not in (STANCE, ins.EQUIVALENT):
                 return super().__call__(payload)
             self.seen.append(payload)
@@ -111,8 +134,8 @@ def topic_grade_case(tmp_path, insight_helpers, monkeypatch):
                     "results": [
                         {
                             "url": source,
-                            "text": CLAIMS[source],
-                            "content": CLAIMS[source],
+                            "text": texts[source],
+                            "content": texts[source],
                         }
                         for source in citations
                     ]
@@ -144,12 +167,13 @@ def topic_grade_case(tmp_path, insight_helpers, monkeypatch):
         return {
             EMPTY: "",
             UNSUPPORTED: "A fixture that does not support this claim.",
-        }.get(url, CLAIMS[url])
+        }.get(url, texts[url])
 
     run_dir = Path(plan["run_dir"])
 
-    def grade(*, stance_reply=None, path=run_dir, **options):
+    def grade(*, stance_reply=None, claim_reply=None, path=run_dir, **options):
         model.stance_reply = stance_reply
+        model.claim_reply = claim_reply
         return grade_topic_run(
             path,
             **{
@@ -189,7 +213,12 @@ def topic_grade_case(tmp_path, insight_helpers, monkeypatch):
         ("https://example.gov.invalid/terms", QUESTION, ["example.gov"], "other"),
         ("https://news.example/?path=/terms", QUESTION, [], "other"),
         ("https://github.com/example/terms", "What does GitHub say?", [], "other"),
-        ("https://example.gov.example/policy", "What does the policy say?", [], "other"),
+        (
+            "https://example.gov.example/policy",
+            "What does the policy say?",
+            [],
+            "other",
+        ),
         ("https://agency.gov.uk/rule", QUESTION, [], "official"),
         ("https://www.gov.ie/rule", QUESTION, [], "official"),
         ("https://www.gov.pl/rule", QUESTION, [], "official"),
@@ -200,6 +229,46 @@ def topic_grade_case(tmp_path, insight_helpers, monkeypatch):
 )
 def test_source_tier(url, question, preferred, tier):
     assert source_tier(*_source_location(url), [question], preferred) == tier
+
+
+@pytest.mark.parametrize(
+    ("url", "preferred", "tiers", "expected"),
+    [
+        (PREFERRED, ["example.gov"], ("research",), "preferred"),
+        (COURT, [], ("research", "practitioner"), "official"),
+        (TERMS, [], ("research", "vendor"), "official"),
+        (NEWS, [], ("research", "practitioner", "vendor"), "research"),
+        (NEWS, [], ("practitioner", "vendor", "aggregator"), "practitioner"),
+        (NEWS, [], ("vendor", "aggregator"), "vendor"),
+        (NEWS, [], ("aggregator",), "aggregator"),
+        (NEWS, [], (), "other"),
+    ],
+)
+def test_practice_tier_precedence(url, preferred, tiers, expected):
+    domain, path = _source_location(url)
+    practice = dict.fromkeys(tiers, [domain.upper() + "."])
+    assert source_tier(domain, path, [QUESTION], preferred, practice) == expected
+
+
+def test_built_in_practice_tiers():
+    defaults = read_json(module_root() / "config/topic/practice-tiers.json")
+    assert (
+        defaults["vendor"] == defaults["practitioner"] == defaults["aggregator"] == []
+    )
+    for domain in (
+        "arxiv.org",
+        "doi.org",
+        "acm.org",
+        "ieee.org",
+        "ssrn.com",
+        "nber.org",
+        "school.edu",
+    ):
+        assert source_tier(f"papers.{domain}", "/", [], [], defaults) == "research"
+        assert source_tier(f"papers.{domain}.example", "/", [], [], defaults) == "other"
+        assert source_tier(f"papers.{domain}", "/", [], []) == "other"
+    assert source_tier("fakearxiv.org", "/", [], [], defaults) == "other"
+    assert source_tier("edu", "/", [], [], defaults) == "other"
 
 
 def test_topic_grades_verified_stances_and_all_cited_sources(topic_grade_case):
@@ -278,6 +347,116 @@ def test_topic_brief_consumes_the_grading_outputs(topic_grade_case, insight_help
     assert question["strength"] == "contested"
     assert set(question["sources"]) == {PREFERRED, TERMS, COURT, NEWS}
     assert len(question["answer"]) == 2
+
+
+def test_reference_source_inventory_bytes(topic_grade_case):
+    run_dir, _, _, _, grade = topic_grade_case
+    assert not grade()["errors"]
+    assert sha256((run_dir / "grading/sources.json").read_bytes()) == (
+        "sha256:4d66c7584de2a147bab3c666e44943d107c45d222706850eac69f5a53a8c5707"
+    )
+    assert not (run_dir / "grading/claim-kinds").exists()
+
+
+@pytest.mark.parametrize("topic_grade_case", [True], indirect=True)
+def test_practice_grading_batches_only_verified_claims_and_counts_once(
+    topic_grade_case,
+):
+    run_dir, _, _, seen, grade = topic_grade_case
+    result = grade()
+    assert not result["errors"]
+    (payload,) = [p for p in seen if p["instructions"] == CLASSIFY_CLAIMS]
+    assert len(payload["clusters"]) == 4
+    ins.assert_blind(payload, ["exa.search", "tavily.search"])
+    flat = json.dumps(payload).lower()
+    assert "umbrellas" in flat
+    for leak in (
+        "tavily",
+        "source.example",
+        "fixture.example",
+        "https://",
+        "hours-k",
+        "boats",
+        "a map",
+        "a guide",
+    ):
+        assert leak not in flat
+    record = read_json(run_dir / "grading/claim-kinds/hours.json")
+    assert sorted(record["kinds"].values()) == ["measured"] * 3 + ["recommendation"]
+    (downgraded,) = record["downgraded"]
+    assert record["kinds"][downgraded] == "recommendation"
+    assert (
+        read_json(run_dir / "grading/sources.json")["sources"][NEWS]["tier"]
+        == "practitioner"
+    )
+    assert result["model_calls"] == result["model_calls_used"] == len(seen)
+    assert read_json(run_dir / "model-calls.json")["calls"] == len(seen)
+    assert grade()["model_calls"] == 0
+
+
+@pytest.mark.parametrize("topic_grade_case", [True], indirect=True)
+def test_interrupted_claim_kind_judge_leaves_incomplete_and_respects_cap(
+    topic_grade_case,
+):
+    run_dir, _, _, seen, grade = topic_grade_case
+
+    def interrupt(_):
+        raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        grade(claim_reply=interrupt)
+    used = read_json(run_dir / "model-calls.json")["calls"]
+    assert seen[-1]["instructions"] == CLASSIFY_CLAIMS
+    assert used == len(seen)
+    assert incomplete_questions(run_dir, ["hours"]) == {"hours"}
+    assert not (run_dir / "grading/claim-kinds/hours.json").exists()
+    with pytest.raises(TopicError, match="reached --max-model-calls"):
+        grade(max_model_calls=used)
+    assert len(seen) == used
+    assert incomplete_questions(run_dir, ["hours"]) == {"hours"}
+    resumed = grade(max_model_calls=used + 1)
+    assert resumed["model_calls"] == 1
+    assert resumed["incomplete_questions"] == []
+    assert (run_dir / "grading/claim-kinds/hours.json").is_file()
+
+
+@pytest.mark.parametrize("topic_grade_case", [True], indirect=True)
+def test_malformed_claim_kind_reply_marks_incomplete_without_retry(topic_grade_case):
+    run_dir, _, _, seen, grade = topic_grade_case
+    result = grade(claim_reply=lambda _: {"kinds": {"c1": "measured"}})
+    assert [error.split(":")[0] for error in result["errors"]] == ["claim-kinds/hours"]
+    assert sum(p["instructions"] == CLASSIFY_CLAIMS for p in seen) == 1
+    assert incomplete_questions(run_dir, ["hours"]) == {"hours"}
+
+
+def test_measured_guard_considers_all_verified_members_and_ignores_subject_markers(
+    tmp_path,
+):
+    arms = ["exa.search"]
+    redact = _redact_stance_text(arms, question="What did Exa measure?")
+    clusters = {
+        "observation": ["A longer description of the observed result.", "It rose 4%."],
+        "advice": ["Exa says teams should publish often."],
+        "case": ["A garden team used a weekly schedule."],
+        "opinion": ["The schedule felt too demanding."],
+    }
+
+    def judge(payload):
+        assert "[subject 1]" in payload["clusters"]["c2"][0]
+        assert len(payload["clusters"]["c1"]) == 2
+        return {
+            "kinds": {"c1": "measured", "c2": "measured", "c3": "case", "c4": "opinion"}
+        }
+
+    _claim_kinds(tmp_path, "schedule", clusters, redact, arms, judge, private=True)
+    record = read_json(tmp_path / "claim-kinds/schedule.json")
+    assert record["kinds"] == {
+        "observation": "measured",
+        "advice": "recommendation",
+        "case": "case",
+        "opinion": "opinion",
+    }
+    assert record["downgraded"] == ["advice"]
 
 
 @pytest.mark.parametrize("fail_both_arms", [False, True])
@@ -497,7 +676,11 @@ def test_stance_retries_invalid_labels_and_keeps_inventory(topic_grade_case):
     def reply(payload):
         attempts.append(payload)
         label = "Conflict" if len(attempts) == 1 else "conflict"
-        return {"stance": {p["p"]: {"label": label, "reason": "Fixture."} for p in payload["pairs"]}}
+        return {
+            "stance": {
+                p["p"]: {"label": label, "reason": "Fixture."} for p in payload["pairs"]
+            }
+        }
 
     result = grade(stance_reply=reply)
     assert not result["errors"] and len(attempts) == 2
@@ -510,16 +693,23 @@ def test_stance_retries_invalid_labels_and_keeps_inventory(topic_grade_case):
 
 def test_stance_keeps_question_subjects_distinct():
     redact = _redact_stance_text(
-        ["codex-native.search"], question="How long do OpenAI and Anthropic retain API data?"
+        ["codex-native.search"],
+        question="How long do OpenAI and Anthropic retain API data?",
     )
-    assert redact("OpenAI retains data for 30 days") != redact("Anthropic retains data for 30 days")
-    assert redact("OPENAI retains data for 30 days") == redact("OpenAI retains data for 30 days")
+    assert redact("OpenAI retains data for 30 days") != redact(
+        "Anthropic retains data for 30 days"
+    )
+    assert redact("OPENAI retains data for 30 days") == redact(
+        "OpenAI retains data for 30 days"
+    )
     assert "OpenAI" not in redact("OpenAI retains data for 30 days")
 
 
 def test_grading_refuses_a_run_outside_state_root(topic_grade_case, tmp_path):
     _, _, _, seen, grade = topic_grade_case
-    with pytest.raises(TopicError, match="under the configured state root.*--state-root"):
+    with pytest.raises(
+        TopicError, match="under the configured state root.*--state-root"
+    ):
         grade(state_root=tmp_path / "other-state")
     assert seen == []
 
@@ -533,7 +723,9 @@ def test_grading_accepts_a_symlinked_state_root(topic_grade_case, tmp_path):
     assert (run_dir / "grading/sources.json").is_file()
 
 
-def test_grading_keeps_inventory_after_a_clustering_error(topic_grade_case, monkeypatch):
+def test_grading_keeps_inventory_after_a_clustering_error(
+    topic_grade_case, monkeypatch
+):
     run_dir, _, _, seen, grade = topic_grade_case
 
     def fail(*args, **kwargs):

@@ -1,6 +1,7 @@
 """Build a brief from the verified evidence of a frozen topic run."""
 
 import os
+from collections import Counter
 from collections.abc import Mapping
 from fcntl import LOCK_EX, flock
 from pathlib import Path
@@ -15,11 +16,17 @@ from .artifacts import artifact_destinations, json_bytes, sha256, write_artifact
 from .brief_render import render_html, render_markdown
 from .catalog import TopicError
 from .citations import CitationError, check_answer, check_urls, dotted_terms
-from .grade import incomplete_questions
+from .grade import CLAIM_KINDS, incomplete_questions
 from .guards import private_path
 from .run import ModelCallLimit, _check_run_path
 
 LIMITS = "This brief reports verified public sources. Consult an expert for advice on your situation."
+PRACTICE_LIMITS = (
+    "This practice brief reports what verified public sources say practitioners do "
+    "and what they measured. Recommendations for your situation require a separate assessment."
+)
+_TRUSTED_PRACTICE_TIERS = {"research", "preferred", "official"}
+_VENDOR_TIERS = {"vendor", "aggregator"}
 WRITE = (
     "Answer the question using the supplied verified claim clusters as evidence. "
     "Write 2 to 6 sentences, one per answer item. End each with one or more "
@@ -64,16 +71,52 @@ def _domain_key(host):
     return ".".join(labels[-2:])
 
 
-def strength(sources, conflicts):
+def strength(sources, conflicts, *, claim_kinds=None):
     if not sources:
         return "unanswered"
     if conflicts:
         return "contested"
+    if claim_kinds is not None:
+        return _practice_strength(sources, claim_kinds)
     domains = {_domain_key(source["domain"]) for source in sources if source["domain"]}
     trusted = any(source["tier"] in {"official", "preferred"} for source in sources)
     if len(domains) >= 2:
         return "settled" if trusted else "supported"
     return "supported" if trusted else "thin"
+
+
+def _practice_strength(sources, claim_kinds):
+    if all(source["tier"] in _VENDOR_TIERS for source in sources):
+        return "vendor_only"
+    domains = [(_domain_key(s["domain"]), s["tier"]) for s in sources if s["domain"]]
+    strong_tiers = _TRUSTED_PRACTICE_TIERS | {"practitioner"}
+    strong_domains = {domain for domain, tier in domains if tier in strong_tiers}
+    if len(strong_domains) >= 2 and {"measured", "case"}.intersection(claim_kinds):
+        return "settled"
+    non_vendor_domains = {
+        domain for domain, tier in domains if tier not in _VENDOR_TIERS
+    }
+    if len(non_vendor_domains) >= 2 or any(
+        s["tier"] in _TRUSTED_PRACTICE_TIERS for s in sources
+    ):
+        return "supported"
+    return "thin"
+
+
+def _read_claim_kinds(run_dir, evidence):
+    by_question = {}
+    for qid, (clusters, _) in evidence.items():
+        record = read_json(run_dir / "grading" / "claim-kinds" / f"{qid}.json")
+        kinds = record["kinds"]
+        if (
+            record["question_id"] != qid
+            or not isinstance(kinds, dict)
+            or kinds.keys() != clusters.keys()
+            or any(kind not in CLAIM_KINDS for kind in kinds.values())
+        ):
+            raise TopicError(f"invalid claim kinds for {qid}; run sew topic grade")
+        by_question[qid] = kinds
+    return by_question
 
 
 def _evidence(run_dir, question_ids):
@@ -166,7 +209,9 @@ def _reply_lists(reply, allowed_links):
     return fields
 
 
-def _question_brief(question, clusters, conflicts, sources, *, writer, checker):
+def _question_brief(
+    question, clusters, conflicts, sources, *, writer, checker, kinds=None
+):
     citations = {
         key: list(dict.fromkeys(c["url"] for c in claims))
         for key, claims in clusters.items()
@@ -177,7 +222,11 @@ def _question_brief(question, clusters, conflicts, sources, *, writer, checker):
         "question": question["text"],
         "cluster": question["cluster"],
         "generated": question["generated"],
-        "strength": strength([sources[url] for url in urls], conflicts),
+        "strength": strength(
+            [sources[url] for url in urls],
+            conflicts,
+            claim_kinds=kinds.values() if kinds is not None else None,
+        ),
         "answer": [],
         "gaps": [question["text"]],
         "for_an_expert": [],
@@ -204,6 +253,17 @@ def _question_brief(question, clusters, conflicts, sources, *, writer, checker):
             for pair in conflicts
         ],
     }
+    if kinds is not None:
+        result["evidence_mix"] = {
+            "by_claim_kind": dict(Counter(kinds.values())),
+            "by_tier": dict(
+                Counter(
+                    tier
+                    for links in citations.values()
+                    for tier in {sources[url]["tier"] for url in links}
+                )
+            ),
+        }
     if not clusters:
         return result
     claim_texts = {
@@ -315,11 +375,13 @@ def brief_topic_run(
         if sha256(data) != manifest["set_digest"]:
             raise TopicError("frozen set digest changed since the topic run")
         frozen = load_set_file(set_path, data=data)
+        practice = topic.get("kind") == "practice"
         try:
             sources, evidence = _evidence(run_dir, manifest["questions"])
+            claim_kinds = _read_claim_kinds(run_dir, evidence) if practice else {}
         except TopicError:
             raise
-        except (FileNotFoundError, KeyError, ValueError):
+        except (FileNotFoundError, KeyError, TypeError, ValueError):
             raise TopicError(
                 "brief requires complete topic grading; run sew topic grade"
             ) from None
@@ -363,6 +425,7 @@ def brief_topic_run(
                 sources,
                 writer=writer,
                 checker=checker,
+                kinds=claim_kinds.get(qid),
             )
             for qid in manifest["questions"]
         ]
@@ -381,7 +444,7 @@ def brief_topic_run(
             "extractor_model": extractor_model,
             "judge_model": judge_model,
             "model_calls": count - started,
-            "limits": LIMITS,
+            "limits": PRACTICE_LIMITS if practice else LIMITS,
             "questions": questions,
             "clusters": summaries,
             "sources": {

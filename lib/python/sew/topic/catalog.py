@@ -14,6 +14,8 @@ from ..schema import SchemaError
 
 Visibility = Literal["private", "public"]
 Priority = Literal["high", "normal", "low"]
+TopicKind = Literal["reference", "practice"]
+PRACTICE_TIERS = ("research", "practitioner", "vendor", "aggregator")
 _TOPIC_ID = re.compile(r"[a-z0-9-]{1,48}")
 _CLUSTER_ID = re.compile(r"[a-z0-9]{1,12}")
 _QUESTION_ID = re.compile(r"[A-Za-z0-9_-]{1,32}")
@@ -53,6 +55,10 @@ class TopicDefaults:
 class Sources:
     prefer: tuple[str, ...] = ()
     avoid: tuple[str, ...] = ()
+    research: tuple[str, ...] = ()
+    practitioner: tuple[str, ...] = ()
+    vendor: tuple[str, ...] = ()
+    aggregator: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -71,6 +77,7 @@ class Topic:
     clusters: tuple[Cluster, ...] = ()
     questions: tuple[Question, ...] = ()
     expansion_digest: str | None = None
+    kind: TopicKind = "reference"
 
 
 class _TopicLoader(yaml.SafeLoader):
@@ -234,12 +241,13 @@ class _Validator:
             value,
             "topic file",
             "topic title context visibility jurisdiction defaults sources never_send "
-            "arms max_usd keywords clusters questions expansion_digest",
+            "arms max_usd keywords clusters questions expansion_digest kind",
         )
         defaults = self.mapping(
             doc.get("defaults", {}), "defaults", "freshness_days questions_per_cluster"
         )
-        sources = self.mapping(doc.get("sources", {}), "sources", "prefer avoid")
+        source_keys = ("prefer", "avoid", *PRACTICE_TIERS)
+        sources = self.mapping(doc.get("sources", {}), "sources", " ".join(source_keys))
         return Topic(
             topic=self.text(doc.get("topic"), "topic", _TOPIC_ID),
             title=self.text(doc.get("title"), "title"),
@@ -266,12 +274,12 @@ class _Validator:
                 ),
             ),
             sources=Sources(
-                prefer=self.strings(
-                    sources.get("prefer", []), "sources.prefer", domains=True
-                ),
-                avoid=self.strings(
-                    sources.get("avoid", []), "sources.avoid", domains=True
-                ),
+                **{
+                    key: self.strings(
+                        sources.get(key, []), f"sources.{key}", domains=True
+                    )
+                    for key in source_keys
+                }
             ),
             never_send=self.strings(doc.get("never_send", []), "never_send"),
             arms=self.strings(doc.get("arms", []), "arms"),
@@ -284,6 +292,12 @@ class _Validator:
             )
             if "expansion_digest" in doc
             else None,
+            kind=cast(
+                TopicKind,
+                self.choice(
+                    doc.get("kind", "reference"), "kind", ("reference", "practice")
+                ),
+            ),
         )
 
 

@@ -12,10 +12,12 @@ claims, and the brief says where the evidence is thin, contested or missing.
 The bench decides what to trust, the brief only says what was verified, and the gaps are the questions an expert still
 has to answer. Topic research ranks no services and publishes no bake-off: INS remains the bench.
 
+Use a practice topic to distinguish measured outcomes and firsthand reports from advice and opinion.
+
 **Contents:** [60 seconds](#the-pipeline-in-60-seconds) · [The topic file](#the-topic-file) ·
 [From topic to brief](#from-topic-to-brief) · [Private topics](#private-topics) ·
 [Strength labels](#strength-labels) · [Spend cap and model calls](#the-spend-cap-and-the-model-call-bound) ·
-[Refresh and diff](#refresh-and-diff) · [Limits](#limits) · [Layout](#layout)
+[Refresh and diff](#refresh-and-diff) · [Limits](#limits) · [Layout](#layout) · [Practice topics](practice-topics.md)
 
 ## The pipeline in 60 seconds
 
