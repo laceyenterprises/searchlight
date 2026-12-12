@@ -649,22 +649,21 @@ the turn count, so a reported zero from those receipts is missing telemetry. Bot
 count completion events. Search and fetch totals count completed hosted tool items, with `open_page`
 and `find_in_page` classified as fetches. [Codex event definitions](https://github.com/openai/codex/blob/rust-v0.175.0/codex-rs/exec/src/exec_events.rs#L11-L25)
 
-The following prompts render the same fixture question on December 11, 2026 with a seven-day
-freshness window. Each column reads from top to bottom.
+The following current prompts render the same fixture question with a December 11, 2026 request date
+and a seven-day freshness window. Each column reads from top to bottom.
 
 | Search (`EXTRACTOR_BRIEF`) | Research (`RESEARCH_BRIEF`) |
 |---|---|
 | Question: How does a synthetic service find records? | Research question: How does a synthetic service find records? |
-| Search the web and read at most 10 pages. From what the pages actually state, list every specific, verifiable finding that answers the question (mechanisms, design details, numbers, names, dates, measured results, failure modes), each with the URL of the page that states it. Do not use prior knowledge. If something is not publicly disclosed, say so. | Find specific, verifiable facts that answer this question: how it works (mechanisms, components, design decisions), numbers and measured results, names, dates, and reported problems or failure modes. Prefer primary sources (the organisation's own engineering posts, documentation, talks, papers, filings, code) and credible independent reporting. Report every distinct finding as a short statement with the URL of the page that states it. Do not pad with generic background. If something is not publicly disclosed, say so plainly. Include citations. |
+| Search the web and read at most 10 pages. From what the pages actually state, list every specific, verifiable finding that answers the question (mechanisms, design details, numbers, names, dates, measured results, failure modes), each with the URL of the page that states it. Do not use prior knowledge. If something is not publicly disclosed, say so. | Search the web as needed and read primary sources such as engineering posts, documentation, talks, papers, filings, and code. Use credible independent reporting where it adds evidence. Run further searches to investigate material gaps or conflicting evidence. Look for specific facts that answer the question, including mechanisms, components, design decisions, measured results, and reported problems or failure modes. Report every distinct supported finding with enough context to verify it against its cited page. Identify who or what it concerns, what happened or how it works, when it applies, and any relevant numbers with their units. Cite the URL of the page that supports each finding. Say when a detail is not publicly disclosed. |
 | Only use sources published on or after 2026-12-04. | Only use sources published on or after 2026-12-04. |
 | | Use at most 24 turns, 15 web searches and 20 page fetches. Return the cited answer within 1200 seconds. |
 
-**Brief.** “As a short statement” and “Do not pad with generic background” can compress the
-research answer. The shared brief leaves total length, source count, and number of passes open.
-Search explicitly directs the model to search and read pages, then list every finding the pages
-support. Research asks for every distinct finding too, while leaving search and follow-up strategy
-implicit. The Codex-specific prompt limits may also influence when it stops. Paid research arms
-receive the shared research brief and use their own budget settings.
+**Brief.** The practice-run research brief asked for findings “as a short statement” and left
+search and follow-up implicit. The December brief asks research arms to search as needed, read
+primary sources, investigate material gaps or conflicts, and give each supported finding enough
+context to verify it. Research arms use the shared brief with their own budget settings.
+[Pre-data amendment](preregistration-2026-12.md#amendments-before-data-collection)
 
 **Scoring.** Each distinct, positively valued cluster earns one insight when the arm's own cited
 page supports a claim in it. More distinct, citable claims create more chances to earn credit.
@@ -673,13 +672,6 @@ decision-changing finding more than a corroborating one, while a synthesis assem
 pages can lose credit if its cited page supports only part of the extracted claim. The report
 explains strict credit and cluster values and leaves the breadth-versus-synthesis tradeoff implicit.
 [Published methodology](../../reports/2026-11-11-software-factory-insight-bakeoff/METHODOLOGY.md)
-
-**Recommendation.** Amend the shared research brief before data collection through a documented
-pre-data amendment. Ask all research arms to read primary sources, follow material gaps, and
-give each supported finding enough context to verify it. That targets a plausible prompt effect
-across research vendors while preserving the existing requirement for claim-level citations. If
-the study keeps the frozen brief, disclose the prompt difference and the metric's emphasis on
-distinct, supported findings alongside the comparison.
 
 ### 7c. Grok CLI and other arms
 

@@ -349,7 +349,7 @@ def test_insight_cli_dry_run_is_byte_identical(clock, insight_set, capsys, tmp_p
   "run_version": "insight-run-v6",
   "set_id": "demo-set",
   "set_sha256": "ed60fb4349210c225a4281c67edae537b2e95d620f9c9cfeddb1d642fa96f1f8",
-  "shared_sha256": "fd9eb6fb8a6b02815d9832be26dc6216b358ef133f6c59fb2b01ffac6f36eb92",
+  "shared_sha256": "7966d2961c53c5524b436e3981e83180de5132060a11c85af8cf62541a6fdc21",
   "unverified_fields": {
     "exa.search": [
       "contents.highlights.dynamic"
