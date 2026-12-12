@@ -1211,22 +1211,38 @@
       "gate['status'] == 'pending'",
       "status = _endpoint(spec['poll_endpoint'])"
     ],
+    "insight/cost.py": [
+      "call.get('status') not in ('failed', 'cancelled', 'canceled')",
+      "evidence.get('status') in SUCCESS_STATES",
+      "status = run.get('status', evidence.get('status'))",
+      "status in ('failed', 'cancelled', 'canceled')",
+      "status in SUCCESS_STATES",
+      "status: item.get('status')"
+    ],
     "insight/run.py": [
       "_answer_status(final) == 'refused'",
+      "_run_status(first.body) in done",
       "call['status'] = 'ok'",
       "call['status'] == 'ok'",
+      "cell['status'] == 'ok'",
       "counts[record['status']] = counts.get(record['status'], 0) + 1",
+      "got.status_code != 429",
       "got.status_code < 300",
       "got.status_code < 500",
       "got.status_code >= 300",
+      "got.status_code not in RETRY_CODES",
+      "record.get('status') == 'ok'",
+      "record.get('status') in statuses",
+      "response.status_code != 408",
+      "response.status_code == 408",
       "response.status_code >= 500",
-      "response.status_code not in RETRY_CODES",
-      "saved_cell.get('status') == 'ok'",
-      "saved_cell.get('status') in completed_statuses",
+      "response.status_code not in retryable_codes",
       "status != 'ok'",
       "status = 'refused' if _answer_status(final) == 'refused' else 'empty'",
       "status = 'timeout' if error == 'poll_timeout' else 'failed' if error else 'ok'",
       "status = _answer_status(final)",
+      "status = _field(body, 'run.status') or _field(body, 'status')",
+      "status = _run_status(response)",
       "status = classify_http_status(response.status_code) if response is not None else error",
       "status = entry.get('status')",
       "status == 'ok'",
@@ -1239,7 +1255,8 @@
       "status: 'unavailable'",
       "status: VENDOR_TERMS_STATUS",
       "status='model_error'",
-      "status=status"
+      "status=status",
+      "statuses = plan.get('completed_statuses', COMPLETE)"
     ],
     "insight/importer.py": [
       "status: 'ok'"
@@ -1250,7 +1267,9 @@
       "cells[q, a].get('status') != 'ok'",
       "cells[q, a].get('status') not in {'empty', 'refused'}",
       "status != 'captured'",
-      "status, _ = captures.get(c['url'], (None, None))"
+      "status, _ = captures.get(c['url'], (None, None))",
+      "stop.get('status') in stop_statuses",
+      "stop_statuses = {'partial', 'incomplete', 'stopped', 'budget_exhausted', 'failed', 'cancelled', 'canceled'}"
     ],
     "insight/capture.py": [
       "status = page['status']",

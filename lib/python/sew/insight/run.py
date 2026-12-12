@@ -13,19 +13,24 @@ runs. Opt-in search variants can fan out over its facets or plan a second round.
 
 from __future__ import annotations
 
+import errno
 import json
 import os
 import re
+import socket
+import ssl
 import threading
 import time
 import urllib.error
 from collections import deque
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
+from fcntl import LOCK_EX, LOCK_NB, flock
 from functools import cached_property, partial
+from http.client import IncompleteRead
 from pathlib import Path
+from statistics import median
 from typing import Any, Callable, Iterable, Mapping
 from urllib.parse import unquote_plus, urlencode, urlsplit, urlunsplit
 from uuid import uuid4
@@ -35,8 +40,7 @@ from yaml import YAMLError
 from ..async_poll import is_valid_async_run_handle
 from ..backoff import bounded_exponential_delay
 from ..bakeoff_report import _priceable_usage
-from ..cost_model import PriceTableError, load_price_table, model_cost
-from ..meter_pricing import measured_spend
+from ..cost_model import PriceTable, PriceTableError, load_price_table, model_cost
 from ..providers import (
     CredentialResolver,
     CredentialUnavailable,
@@ -66,6 +70,7 @@ from .catalog import (
     load_set,
     load_set_file,
     load_shared,
+    parse_profile,
     parse_shared,
     placeholders,
     render,
@@ -81,6 +86,15 @@ from .queries import (
     retrieve_rounds,
     variant_estimate,
     write_queries as write_queries,
+)
+from .cost import (
+    COUNTED_QUERIES,
+    FREE_ALLOWANCE,
+    billing_request,
+    brave_event,
+    number,
+    price_usage,
+    usage_evidence,
 )
 
 LEGACY_RUN_VERSION = "insight-run-v2"
@@ -210,6 +224,32 @@ class QueryModel:
             return reply, call
 
 
+def _completed(path: Path, statuses: frozenset[str]) -> bool:
+    record = read_json(path) if path.is_file() else {}
+    rounds = record.get("search_rounds") or []
+    # A variant resume would replay the entire round, including paid POSTs.
+    if any(
+        call.get("billed_calls") and _field(call, "request.method") == "POST"
+        for round_ in rounds
+        for call in round_
+    ):
+        return True
+    if rounds and record.get("status") == "ok" and "ok" in statuses:
+        # Older variant cells used the first successful facet's status.
+        return all(call["status"] == "ok" for call in rounds[0])
+    return (
+        record.get("status") in statuses
+        or bool(record.get("uncertain_submission"))
+        or bool(record.get("submission_accepted"))
+        or (
+            _field(record, "request.method") == "POST"
+            and record.get("error_class") in {
+                "poll_timeout", "timeout", "transport_error", "http_408", "http_504",
+            }
+        )
+    )
+
+
 # --------------------------------------------------------------------------
 # Spend ledger
 # --------------------------------------------------------------------------
@@ -243,6 +283,7 @@ class Ledger:
             if persist_reservations
             else {}
         )
+        self.pending = data.get("pending")
 
     def _save(self) -> None:
         data = {"spent": self.spent, "max_usd": self.max_usd, "arm_caps": self.arm_caps}
@@ -252,19 +293,24 @@ class Ledger:
             data["reserved"] = {
                 arm: usd for arm, usd in self.reserved.items() if usd > 1e-9
             }
+        if self.pending is not None:
+            data["pending"] = self.pending
         write_json(self.path, data, private=self.private)
 
     def total(self) -> float:
         return sum(self.spent.values()) + sum(self.reserved.values())
 
-    def reserve(self, arm: str, usd: float) -> bool:
+    def reserve(
+        self, arm: str, usd: float, *, cell: Mapping[str, Any] | None = None
+    ) -> bool:
         with self._lock:
             arm_total = self.spent.get(arm, 0.0) + self.reserved.get(arm, 0.0) + usd
-            if self.total() + usd > self.max_usd + 1e-9:
+            if self.pending is not None or self.total() + usd > self.max_usd + 1e-9:
                 return False
             if arm_total > self.arm_caps.get(arm, self.max_usd) + 1e-9:
                 return False
             self.reserved[arm] = self.reserved.get(arm, 0.0) + usd
+            self.pending = cell
             if self.persist_reservations:
                 self._save()
             return True
@@ -277,13 +323,40 @@ class Ledger:
             self.reserved[arm] = max(0.0, held - usd)
             self._save()
 
-    def settle(self, arm: str, reserved: float, usd: float, *, credits: float | None = None) -> None:
+    def settle(
+        self,
+        arm: str,
+        reserved: float,
+        usd: float,
+        *,
+        credits: float | None = None,
+        reservation_id: str | None = None,
+    ) -> None:
         with self._lock:
+            if self.pending is not None:
+                if self.pending["reservation_id"] != reservation_id:
+                    raise InsightError("settlement does not match the pending cell")
+                self.pending = None
             self.reserved[arm] = max(0.0, self.reserved.get(arm, 0.0) - reserved)
             self.spent[arm] = self.spent.get(arm, 0.0) + usd
             if credits is not None:
                 self.credits[arm] = self.credits.get(arm, 0.0) + credits
             self._save()
+
+    def overshoot(
+        self, arm: str, usd: float, cell_cap: float | None
+    ) -> dict[str, float]:
+        deltas = {
+            "run": sum(self.spent.values()) + usd - self.max_usd,
+            "arm": self.spent.get(arm, 0.0)
+            + usd
+            - self.arm_caps.get(arm, self.max_usd),
+        }
+        if cell_cap is not None:
+            deltas["cell"] = usd - cell_cap
+        return {
+            scope: round(delta, 9) for scope, delta in deltas.items() if delta > 1e-9
+        }
 
 
 # --------------------------------------------------------------------------
@@ -312,27 +385,62 @@ def send_http_request(
     timeout: float,
     sleep: Callable[[float], None],
     retries: int = 3,
+    on_retry: Callable[[int, str], None] | None = None,
+    retry_post_429: bool = False,
+    on_submission: Callable[[bool], None] | None = None,
 ) -> tuple[HttpResponse | None, str | None]:
-    """Send a request with optional backoff on transient HTTP and transport errors."""
+    """Back off on transient GET failures and, when enabled, rejected POSTs."""
     url, body = request_target(method, url, body)
+    retryable_codes = (
+        RETRY_CODES if method == "GET" else {429} if method == "POST" and retry_post_429 else ()
+    )
     response, error = None, None
     for attempt in range(retries + 1):
         try:
+            if on_submission is not None:
+                on_submission(True)
             response, error = transport.request(
                 method, url, headers=headers, json_body=body, timeout_seconds=timeout
             ), None
         except urllib.error.HTTPError as exc:
             response, error = HttpResponse(exc.code, http_error_body(exc)), None
         except RequestBlocked:
+            if on_submission is not None:
+                on_submission(False)
             return None, "blocked_term"
-        except OSError as exc:
-            response, error = (
-                None,
-                ("timeout" if is_timeout_error(exc) else "transport_error"),
-            )
-        if response is not None and response.status_code not in RETRY_CODES:
+        except (OSError, IncompleteRead) as exc:
+            response = None
+            cause = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+            if isinstance(cause, (socket.gaierror, ConnectionRefusedError)):
+                error = "pre_send_error"
+                if on_submission is not None:
+                    on_submission(False)
+            else:
+                error = "timeout" if is_timeout_error(exc) else "transport_error"
+                # Certificate validation happens during connection setup. Other
+                # TLS failures can also occur after a POST has been transmitted.
+                if isinstance(cause, ssl.SSLCertVerificationError) or (
+                    isinstance(cause, OSError)
+                    and cause.errno in {errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ENETDOWN}
+                ):
+                    error = "pre_send_error"
+                    if on_submission is not None:
+                        on_submission(False)
+        if response is not None and on_submission is not None:
+            if 300 <= response.status_code < 500 and response.status_code != 408:
+                on_submission(False)
+        if response is not None and response.status_code not in retryable_codes:
             return response, None
+        if response is None and method != "GET":
+            return None, error
         if attempt < retries:
+            if on_retry is not None:
+                reason = (
+                    f"http_{response.status_code}"
+                    if response is not None
+                    else error or "transport_error"
+                )
+                on_retry(attempt + 2, reason)
             sleep(bounded_exponential_delay(attempt, base_seconds=4.0, max_seconds=30.0))
     return response, error
 
@@ -354,80 +462,99 @@ _ASYNC_GUARD_ERRORS = frozenset({
 
 def _run_handle(poll, body):
     names = dict.fromkeys([poll["id_name"], "id", "run_id", "request_id"])
-    return next((_field(body, name) for name in names if _field(body, name)), None)
+    return next(
+        (
+            value
+            for prefix in ("", "run.")
+            for name in names
+            if (value := _field(body, prefix + name))
+        ),
+        None,
+    )
 
 
-def _poll(profile, first, transport, headers, deadline, sleep, clock):
+def _run_status(body):
+    status = _field(body, "run.status") or _field(body, "status")
+    return status if isinstance(status, str) else None
+
+
+_PARTIAL_STATES = frozenset({"partial", "incomplete", "stopped", "budget_exhausted"})
+
+
+def _poll(
+    profile,
+    first,
+    transport,
+    headers,
+    deadline,
+    sleep,
+    clock,
+    *,
+    observe=None,
+    trace=None,
+):
     """Poll an accepted run. Returns (final response, error class, stopped at timeout)."""
     poll = profile.poll
-    state = _field(first.body, "status")
+    state = _run_status(first.body)
     handle = _run_handle(poll, first.body)
     response = first
+    done = set(poll["done"]) | _PARTIAL_STATES
 
-    def url(template: str) -> str:
-        return template.replace("{" + poll["id_name"] + "}", str(handle))
+    def send(stage, method, template, timeout):
+        got, error = send_http_request(
+            transport,
+            method,
+            template.replace("{" + poll["id_name"] + "}", str(handle)),
+            headers,
+            None if method == "GET" else {},
+            timeout=timeout,
+            sleep=sleep,
+            on_retry=partial(trace, stage) if trace is not None else None,
+        )
+        if got is not None and observe is not None:
+            observe(got.body, include_usage=stage != "stop" and got.status_code < 300)
+        return got, error
 
-    if state not in poll["done"]:
+    if state not in done:
+        if state in poll["failed"]:
+            return response, f"run_{state}", False
         if not is_valid_async_run_handle(handle):
             return first, "async_run_handle_missing", False
-        while state not in poll["done"]:
+        while state not in done:
             if clock() >= deadline:
                 if not poll.get("stop"):
                     return response, "poll_timeout", False
                 # The frozen budget is spent: stop the run and keep what it gathered.
                 method, stop_url = poll["stop"]
-                _, stop_error = send_http_request(
-                    transport,
-                    method,
-                    url(stop_url),
-                    headers,
-                    {},
-                    timeout=60.0,
-                    sleep=sleep,
-                )
+                _, stop_error = send("stop", method, stop_url, 60.0)
                 if stop_error == "blocked_term":
                     return response, "async_stop_blocked_term", False
-                got, error = send_http_request(
-                    transport,
-                    "GET",
-                    url(poll["status_url"]),
-                    headers,
-                    None,
-                    timeout=60.0,
-                    sleep=sleep,
-                )
+                got, error = send("poll", "GET", poll["status_url"], 60.0)
                 if error == "blocked_term":
                     return response, "async_status_blocked_term", True
                 return (got if got is not None and got.status_code < 300 else response), None, True
             sleep(poll["interval_seconds"])
-            got, error = send_http_request(
-                transport,
-                "GET",
-                url(poll["status_url"]),
-                headers,
-                None,
-                timeout=60.0,
-                sleep=sleep,
-            )
+            got, error = send("poll", "GET", poll["status_url"], 60.0)
             if error == "blocked_term":
                 return response, "async_status_blocked_term", False
             if got is None or got.status_code >= 300:
-                if got is not None and got.status_code < 500:
+                if (
+                    got is not None
+                    and got.status_code < 500
+                    and got.status_code not in RETRY_CODES
+                ):
                     return got, f"poll_http_{got.status_code}", False
                 continue
-            response, state = got, _field(got.body, "status")
-            if state in poll["failed"]:
+            response = got
+            state = _run_status(got.body)
+            if state in poll["failed"] and state not in done:
                 return response, f"run_{state}", False
-    if poll.get("result_url") and handle:
-        got, error = send_http_request(
-            transport,
-            "GET",
-            url(poll["result_url"]),
-            headers,
-            None,
-            timeout=120.0,
-            sleep=sleep,
-        )
+    if poll.get("result_url"):
+        if not is_valid_async_run_handle(handle):
+            if _run_status(first.body) in done:
+                return first, None, False
+            return response, "async_run_handle_missing", False
+        got, error = send("result", "GET", poll["result_url"], 120.0)
         if error == "blocked_term":
             return got or first, "async_result_blocked_term", False
         if got is None or got.status_code >= 300:
@@ -810,30 +937,110 @@ def _skip(url: str, domains: Iterable[str]) -> bool:
     return any(host == d or host.endswith("." + d) for d in domains)
 
 
-_STREAMED_COST = re.compile(r'\\?"X-Request-Total-Cost\\?": ?([0-9.]+)')
+def _cost(
+    profile: Profile,
+    bodies: list[Any],
+    billed_calls: int,
+    *,
+    table: PriceTable | None = None,
+) -> dict[str, Any]:
+    # Keep the shared helper for callers that supply raw bodies.
+    request = billing_request(profile.endpoint, profile.params)
+    calls = [{"request": request, "response": usage_evidence(body)} for body in bodies]
+    return price_usage(profile, calls, billed_calls, table or load_price_table())
 
 
-def _cost(profile: Profile, bodies: list[Any], billed_calls: int) -> dict[str, Any]:
-    usd, credits, measured = 0.0, 0.0, 0
-    for body in bodies:
-        # Brave Answers streams its bill in a <usage> block (X-Request-Total-Cost, USD).
-        streamed = _STREAMED_COST.findall(body) if isinstance(body, str) else []
-        if streamed:
-            usd += float(streamed[-1])
-            measured += 1
-            continue
-        spend = measured_spend([body])
-        if "provider_cost" in spend:
-            usd += float(spend["provider_cost"]["total"])
-            measured += 1
-        elif "provider_units" in spend and profile.usd_per_credit is not None:
-            credits += float(spend["provider_units"]["credits_used"])
-            measured += 1
-    usd += credits * (profile.usd_per_credit or 0.0)
-    if measured < billed_calls:
-        # Any unpriced call makes the whole cell an estimate; never below the profile's.
-        return {"usd": max(usd, profile.est_cost_usd), "basis": "estimate", "credits": credits}
-    return {"usd": usd, "basis": "measured", "credits": credits}
+def reprice(run_dir: Path, *, table: PriceTable | None = None) -> dict[str, Any]:
+    """Return a read-only price comparison using the run's own profile snapshot."""
+    table = table or load_price_table()
+    manifest = read_json(run_dir / "manifest.json")
+    profiles = {
+        arm: parse_profile(entry["profile"], arm)
+        for arm, entry in manifest["profiles"].items()
+        if not entry.get("imported") and entry.get("profile")
+    }
+    cells = [read_json(path) for path in sorted((run_dir / "cells").glob("*/*.json"))]
+    paid_credits: dict[str, list[float]] = {}
+    for cell in cells:
+        cost = cell["cost"]
+        units = number(cost.get("credits"))
+        if units and cost.get("basis") == "measured" and cell["status"] == "ok":
+            paid_credits.setdefault(cell["arm_id"], []).append(units)
+
+    results, totals = [], {}
+    for cell in cells:
+        arm = cell["arm_id"]
+        old = cell["cost"]
+        profile = profiles.get(arm)
+        cost = dict(old)
+        if profile and old.get("basis") in {
+            "measured",
+            "estimate",
+            FREE_ALLOWANCE,
+            COUNTED_QUERIES,
+        }:
+            if isinstance(old.get("usage"), list):
+                cost = price_usage(profile, old["usage"], old["billed_calls"], table)
+            else:
+                request = cell.get("request") or {}
+                params = request.get("body") or profile.raw.get("params") or {}
+                response = usage_evidence(cell.get("response"))
+                call = {
+                    "request": billing_request(
+                        request.get("url", profile.endpoint), params
+                    ),
+                    "response": response,
+                }
+                # Legacy cells retained only the main response. Their measured
+                # totals can include receipts from fetches that were discarded.
+                old_credits = number(old.get("credits"))
+                rate = profile.credit_price(table)
+                if rate and old_credits is not None and old.get("basis") == "measured":
+                    if (
+                        profile.arm == "firecrawl"
+                        and profile.operation == "research"
+                        and cell["status"] == "ok"
+                    ):
+                        response.setdefault("status", "completed")
+                    if profile.credential == "tavily":
+                        response["usage"] = {"credits": old_credits}
+                    else:
+                        response["creditsUsed"] = old_credits
+                has_missing_fetch = bool(
+                    profile.post_steps
+                    and cell["status"] == "ok"
+                    and any(item.get("post_step") for item in cell.get("items", []))
+                )
+                cost = price_usage(
+                    profile, [call], 1 + int(has_missing_fetch and not rate), table
+                )
+                if old.get("basis") == "measured" and cost["basis"] == "estimate":
+                    cost = {**old, **rate}
+            if cost["basis"] == FREE_ALLOWANCE and paid_credits.get(arm):
+                units = median(paid_credits[arm])
+                cost.update(
+                    usd=units * cost["credit_usd"],
+                    list_credits=units,
+                    list_price_source="median paid credits for this arm in the run",
+                )
+        bucket = totals.setdefault(arm, {"stored_usd": 0.0, "usd": 0.0})
+        for key, row in (("stored_usd", old), ("usd", cost)):
+            bucket[key] += row.get("usd") or 0.0
+        results.append(
+            {
+                "arm_id": arm,
+                "question_id": cell["question_id"],
+                "stored_usd": old.get("usd"),
+                "cost": {k: v for k, v in cost.items() if k != "usage"},
+            }
+        )
+    return {
+        "run_id": manifest["run_id"],
+        "by_arm": totals,
+        "cells": results,
+        "stored_usd": sum(row["stored_usd"] for row in totals.values()),
+        "usd": sum(row["usd"] for row in totals.values()),
+    }
 
 
 def _fetch_errors(body: Any, op: str) -> dict[str, Any]:
@@ -863,6 +1070,70 @@ def _fetch_errors(body: Any, op: str) -> dict[str, Any]:
     return errors
 
 
+def _vendor_stop(profile, response, request):
+    if profile.operation != "research":
+        return None
+    if profile.arm == "brave" and isinstance(response, str):
+        progress = brave_event(response, "progress")
+        iterations = number(progress.get("number_of_iterations"))
+        limit = number(request.get("research_maximum_number_of_iterations"))
+        if limit and iterations is not None and iterations >= limit:
+            return {
+                "reason": "iteration_limit_reached",
+                "iterations": iterations,
+                "limit": limit,
+            }
+        seconds = number(
+            progress.get("elapsed_seconds", progress.get("elasped_seconds"))
+        )
+        limit = number(request.get("research_maximum_number_of_seconds"))
+        if limit and seconds is not None and seconds >= limit:
+            return {
+                "reason": "time_limit_reached",
+                "elapsed_seconds": seconds,
+                "limit": limit,
+            }
+    status = _run_status(response)
+    message = _field(response, "message")
+    reason = next(
+        (
+            value
+            for key in (
+                "stopReason",
+                "stopped_reason",
+                "stop_reason",
+                "incomplete_details.reason",
+                "run.stopped_reason",
+                "run.stop_reason",
+            )
+            if (value := _field(response, key))
+        ),
+        None,
+    )
+    if not reason and profile.arm == "firecrawl" and isinstance(message, str):
+        words = message.casefold()
+        if "credit" in words and any(
+            s in words for s in ("exhaust", "limit", "budget")
+        ):
+            reason = "credit_limit_reached"
+    if not reason and (
+        _field(response, "partial") is True
+        or _field(response, "partialSchemaValid") is True
+    ):
+        reason = "partial"
+    if reason is not None or status:
+        return {
+            key: value
+            for key, value in (
+                ("reason", reason),
+                ("status", status),
+                ("message", message),
+            )
+            if value is not None
+        }
+    return None
+
+
 def _post_steps(
     profile,
     items,
@@ -870,7 +1141,9 @@ def _post_steps(
     transport,
     headers,
     sleep,
-    cost_bodies,
+    cost_calls,
+    observe,
+    trace,
     *,
     query="",
     limit,
@@ -897,17 +1170,27 @@ def _post_steps(
                 body,
                 timeout=120.0,
                 sleep=sleep,
+                on_retry=partial(trace, "post_step"),
+                retry_post_429=True,
             )
-            calls += 1
+            if got is None or got.status_code != 429:
+                calls += 1
+            if got is not None:
+                observe(got.body, include_usage=False)
             if got is None or got.status_code >= 300:
                 for t in batch:
                     t["post_step"] = f"fetch_failed_{getattr(got, 'status_code', error)}"
                 continue
-            cost_bodies.append(got.body)
+            cost_calls.append(
+                {
+                    "request": billing_request(url, body),
+                    "response": usage_evidence(got.body),
+                }
+            )
             fetched = _normalized(profile, got.body, legacy=legacy)
             url_key = (lambda u: u.rstrip("/")) if legacy else _url_key
             pages = {url_key(str(p.get("url") or "")): p for p in fetched}
-            errors = {} if legacy else _fetch_errors(got.body, step["op"])
+            errors = {} if legacy else _fetch_errors(got.body, step.get("op", ""))
             for t in batch:
                 key = url_key(t["url"])
                 if key in errors:
@@ -1084,6 +1367,9 @@ def execute_cell(
     followup_model: GapModel | None = None,
     bench: Mapping[str, int] = DEFAULT_BENCH,
     legacy_content: bool = False,
+    price_table: PriceTable | None = None,
+    on_submission: Callable[[bool], None] | None = None,
+    on_async_handle: Callable[[str], None] | None = None,
 ) -> dict[str, Any]:
     if profile.terms_pending:
         return {
@@ -1110,6 +1396,8 @@ def execute_cell(
             followup_model,
             bench,
             legacy_content,
+            price_table or load_price_table(),
+            on_submission,
         )
     body = request_body(profile, question, values)
     header_templates = render(profile.headers, values)
@@ -1117,6 +1405,8 @@ def execute_cell(
         raise InsightError(
             f"{profile.arm_id}: unresolved header placeholder(s) {sorted(unresolved)}"
         )
+    table = price_table or load_price_table()
+    credit_price = profile.credit_price(table)
     record: dict[str, Any] = {
         "version": LEGACY_RUN_VERSION if legacy_content else RUN_VERSION,
         "arm_id": profile.arm_id,
@@ -1130,7 +1420,7 @@ def execute_cell(
             "headers": header_templates,
             "body": body,
         },
-        "cost": {"usd": 0.0, "basis": "none", "credits": 0.0},
+        "cost": {"usd": 0.0, "basis": "none", "credits": 0.0, **credit_price},
     }
     if profile.kind == "results" and not legacy_content:
         record.update(duplicates_merged=0, dated_item_share=0.0)
@@ -1139,6 +1429,10 @@ def execute_cell(
     except CredentialUnavailable as exc:
         return {**record, "status": "unavailable", "error_class": "missing_credential",
                 "detail": str(exc)[:200]}
+    if on_submission is not None and (profile.harness or profile.max_resumes is not None):
+        # Native helpers manage their own multi-step submissions. Once entered,
+        # an interrupt can leave paid work in flight.
+        on_submission(True)
     if profile.harness:
         from .native import harness_cell
 
@@ -1151,7 +1445,31 @@ def execute_cell(
             profile, record, transport=transport, headers=headers, secret=secret, sleep=sleep, clock=clock,
         )
     native_http = profile.arm in ("openai-responses", "xai-grok", "gemini")
-    single_submit = profile.method == "POST" and (profile.poll is not None or native_http)
+    retries, warnings = [], []
+    receipt, vendor_stop = {}, None
+
+    def trace(stage, attempt, reason):
+        retries.append({"request": stage, "attempt": attempt, "reason": reason})
+
+    def observe(payload, *, include_usage=True):
+        nonlocal vendor_stop
+        for reported in (_field(payload, "warnings"), _field(payload, "run.warnings")):
+            for warning in (
+                reported
+                if isinstance(reported, list)
+                else ([] if reported is None else [reported])
+            ):
+                if warning not in warnings:
+                    warnings.append(warning)
+        if include_usage:
+            evidence = usage_evidence(payload)
+            if "run" in evidence:
+                evidence["run"] = {**receipt.get("run", {}), **evidence["run"]}
+            receipt.update(evidence)
+            stop = _vendor_stop(profile, payload, body)
+            if stop is not None:
+                vendor_stop = {**(vendor_stop or {}), **stop}
+
     t0 = clock()
     response, error = send_http_request(
         transport,
@@ -1161,26 +1479,55 @@ def execute_cell(
         body,
         timeout=180.0 if profile.poll else profile.timeout_seconds,
         sleep=sleep,
-        retries=0 if single_submit else 3,
+        on_retry=partial(trace, "submit"),
+        retry_post_429=True,
+        on_submission=on_submission,
     )
-    status = classify_http_status(response.status_code) if response is not None else error
-    # A timed-out/5xx task submission may already have created a paid run.
-    uncertain_submission = single_submit and (
-        error in ("timeout", "transport_error")
-        or (response is not None and response.status_code >= 500)
+    status = (
+        classify_http_status(response.status_code) if response is not None else error
+    )
+    handle = None
+    if status == "ok" and profile.poll:
+        handle = _run_handle(profile.poll, response.body)
+        if on_async_handle is not None and is_valid_async_run_handle(handle) and secret not in handle:
+            on_async_handle(handle)
+    if response is not None:
+        observe(response.body)
+    # A lost POST response may hide a paid call.
+    uncertain_submission = profile.method == "POST" and (
+        error in {"timeout", "transport_error"}
+        or (
+            response is not None
+            and (response.status_code >= 500 or response.status_code == 408)
+        )
     )
     accepted, stopped = status == "ok" or uncertain_submission, False
     if status == "ok" and profile.poll:
-        first = response
-        response, error, stopped = _poll(profile, first, transport, headers,
-                                         t0 + profile.timeout_seconds, sleep, clock)
+        response, error, stopped = _poll(
+            profile,
+            response,
+            transport,
+            headers,
+            t0 + profile.timeout_seconds,
+            sleep,
+            clock,
+            observe=observe,
+            trace=trace,
+        )
+        record["submission_accepted"] = True
         if error in _ASYNC_GUARD_ERRORS:
-            record["async_run_handle"] = _run_handle(profile.poll, first.body)
+            record["async_run_handle"] = handle
+        elif is_valid_async_run_handle(handle):
+            record["async_run_handle"] = handle
         status = "timeout" if error == "poll_timeout" else ("failed" if error else "ok")
     final = response.body if response is not None else None
-    cost_bodies, billed, items = [final], 1, []
+    cost_calls, billed, items = (
+        [{"request": billing_request(profile.endpoint, body), "response": receipt}],
+        1,
+        [],
+    )
     if status == "ok" and profile.kind == "results":
-        query = f"{question['text']}\n{values.get('OBJECTIVE') or ''}"
+        query = f"{question.get('text', '')}\n{values.get('OBJECTIVE') or ''}"
         items = items_from(
             profile,
             final,
@@ -1198,7 +1545,9 @@ def execute_cell(
             transport,
             headers,
             sleep,
-            cost_bodies,
+            cost_calls,
+            observe,
+            trace,
             query=query,
             limit=bench["page_chars"],
             legacy=legacy_content,
@@ -1223,14 +1572,25 @@ def execute_cell(
         raw = raw.replace(redaction, "<redacted:credential>")
     record.update(
         status=status,
-        error_class=None if status == "ok" else (error or f"http_{response.status_code}"),
+        error_class=None
+        if status == "ok"
+        else (error or f"http_{response.status_code}"),
         http_status=response.status_code if response is not None else None,
-        latency_ms=round((clock() - t0) * 1000.0, 1), ended_at=now(), items=items,
-        notices=notices or None, stopped_at_timeout=stopped,
+        latency_ms=round((clock() - t0) * 1000.0, 1),
+        ended_at=now(),
+        items=items,
+        notices=notices or None,
+        stopped_at_timeout=stopped,
         response=final if len(raw) <= RAW_CHARS else {"_truncated": raw[:RAW_CHARS]},
+        retries=retries,
+        warnings=warnings,
     )
+    if vendor_stop is not None:
+        record["vendor_stop"] = vendor_stop
+    if uncertain_submission:
+        record["uncertain_submission"] = True
     if accepted:
-        record["cost"] = _cost(profile, cost_bodies, billed)
+        record["cost"] = price_usage(profile, cost_calls, billed, table)
         if native_http and not uncertain_submission:
             from .native import http_metadata
 
@@ -1257,9 +1617,18 @@ def _execute_query_variant(
     followup_model,
     bench,
     legacy_content,
+    table,
+    on_submission,
 ):
     single = replace(profile, fanout=0, followup=None, post_steps=())
     started_at, t0 = now(), clock()
+    submission_lock = threading.Lock()
+
+    def track_submission(value):
+        # A concurrent facet's rejection cannot clear another facet's hold.
+        if value and on_submission is not None:
+            with submission_lock:
+                on_submission(True)
 
     def search(inputs):
         return execute_cell(
@@ -1273,6 +1642,8 @@ def _execute_query_variant(
             avoid_domains=avoid_domains,
             bench=bench,
             legacy_content=legacy_content,
+            price_table=table,
+            on_submission=track_submission,
         )
 
     record = retrieve_rounds(profile, question, values, search, followup_model, sleep)
@@ -1288,12 +1659,22 @@ def _execute_query_variant(
         "estimate" if any(cost["basis"] == "estimate" for cost in costs) else "measured"
     )
     post_calls = 0
+    warnings, retries = record.setdefault("warnings", []), record.setdefault("retries", [])
+
+    def observe(payload, *, include_usage):
+        reported = _field(payload, "warnings")
+        if reported is not None:
+            warnings.extend(reported if isinstance(reported, list) else [reported])
+
+    def trace(stage, attempt, reason):
+        retries.append({"request": stage, "attempt": attempt, "reason": reason})
+
     try:
         secret, _ = resolver.resolve(profile.credential)
     except CredentialUnavailable:
         secret = ""
     if profile.post_steps and record["items"] and secret:
-        bodies = []
+        calls = []
         post_calls = _post_steps(
             profile,
             record["items"],
@@ -1301,7 +1682,9 @@ def _execute_query_variant(
             transport,
             _headers(render(profile.headers, values) or {"Authorization": "Bearer <KEY>"}, secret),
             sleep,
-            bodies,
+            calls,
+            observe,
+            trace,
             query=f"{question['text']}\n{values.get('OBJECTIVE') or ''}",
             limit=bench["page_chars"],
             legacy=legacy_content,
@@ -1309,7 +1692,7 @@ def _execute_query_variant(
         if post_calls:
             # Search estimates already budget for one set of post-steps. Add
             # known fetch charges and keep that floor when any fetch is unpriced.
-            cost = _cost(replace(profile, est_cost_usd=0.0), bodies, post_calls)
+            cost = price_usage(replace(profile, est_cost_usd=0.0), calls, post_calls, table)
             usd += cost["usd"]
             credits += cost["credits"]
             if cost["basis"] == "estimate":
@@ -1330,6 +1713,7 @@ def _execute_query_variant(
             "usd": usd,
             "basis": basis if costs or post_calls or gap_cost else "none",
             "credits": credits,
+            **profile.credit_price(table),
         },
     )
     redaction = json.dumps(secret)[1:-1]
@@ -1438,6 +1822,10 @@ def plan_run(
     completed_statuses: frozenset[str] = COMPLETE,
 ) -> dict[str, Any]:
     """Plan a catalog ID or explicit Path, without any calls or writes."""
+    if number(max_usd) is None or (
+        arm_max_usd is not None and number(arm_max_usd) is None
+    ):
+        raise InsightError("spend caps must be finite non-negative numbers")
     if isinstance(set_id, InsightSet):
         iset = set_id
     else:
@@ -1465,21 +1853,16 @@ def plan_run(
     for arm_id, profile in profiles.items():
         for qid in qids:
             path = cell_path(run_dir, qid, arm_id)
-            saved_cell = read_json(path) if path.is_file() else {}
-            done = saved_cell.get("status") in completed_statuses
-            if done and profile.fanout and saved_cell.get("status") == "ok":
-                # Older cells used the first successful facet's status.
-                rounds = saved_cell.get("search_rounds")
-                if rounds:
-                    done = all(call["status"] == "ok" for call in rounds[0])
-            cells.append(
-                {
-                    "question_id": qid,
-                    "arm_id": arm_id,
-                    "done": done,
-                    "est_usd": 0.0 if done else variant_estimate(profile),
-                }
-            )
+            done = _completed(path, completed_statuses)
+            cell = {
+                "question_id": qid,
+                "arm_id": arm_id,
+                "done": done,
+                "est_usd": 0.0 if done else variant_estimate(profile),
+            }
+            if profile.max_usd_per_question is not None:
+                cell["max_usd"] = profile.max_usd_per_question
+            cells.append(cell)
     est = {a: round(sum(c["est_usd"] for c in cells if c["arm_id"] == a), 4) for a in profiles}
     caps = {
         a: float(arm_max_usd)
@@ -1524,6 +1907,7 @@ def plan_run(
         "cells": cells,
         "today": today,
         "extractor_model": extractor_model,
+        "completed_statuses": completed_statuses,
         "est_usd_by_arm": est,
         "est_usd_total": round(sum(est.values()), 4),
         "max_usd": float(max_usd),
@@ -1595,9 +1979,53 @@ def run(
     followup_model: GapModel | None = None,
 ) -> dict[str, Any]:
     """Execute a prepared plan or plan and execute a set path with defaults."""
-    save_json = partial(write_json, private=private)
     if isinstance(plan, Path):
         plan = plan_run(plan)
+    execute = partial(
+        _run_plan,
+        plan,
+        writer,
+        transport,
+        resolver,
+        sleep,
+        progress,
+        manifest_fields,
+        prepare_cell,
+        avoid_domains,
+        private,
+        followup_model,
+    )
+    if prepare_cell is not None:
+        return execute()  # The topic runner already owns the run directory lock.
+    run_dir = Path(plan["run_dir"])
+    run_dir.mkdir(parents=True, exist_ok=True)
+    fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        try:
+            flock(fd, LOCK_EX | LOCK_NB)
+        except BlockingIOError:
+            raise InsightError(
+                f"insight run {plan['run_id']} is already active"
+            ) from None
+        return execute()
+    finally:
+        os.close(fd)
+
+
+def _run_plan(
+    plan,
+    writer,
+    transport,
+    resolver,
+    sleep,
+    progress,
+    manifest_fields,
+    prepare_cell,
+    avoid_domains,
+    private,
+    followup_model,
+):
+    save_json = partial(write_json, private=private)
     run_dir = Path(plan["run_dir"])
     profiles: Mapping[str, Profile] = plan["profiles"]
     iset, shared = plan["set"], plan["shared"]
@@ -1668,21 +2096,50 @@ def run(
             )
     transport = transport or UrllibTransport()
     resolver = resolver or CredentialResolver()
+    table = load_price_table()
+    statuses = plan.get("completed_statuses", COMPLETE)
     ledger = Ledger(
         run_dir / "ledger.json",
         max_usd=plan["max_usd"],
         arm_caps=plan["arm_caps_usd"],
-        persist_reservations=prepare_cell is not None,
+        persist_reservations=True,
         private=private,
     )
-    lock = threading.Lock()
     counts: dict[str, int] = {}
+
+    def settle(record, estimate):
+        cost = record["cost"]
+        ledger.settle(
+            record["arm_id"],
+            estimate,
+            float(cost["usd"]),
+            credits=cost.get("credits") if "credit_usd" in cost else None,
+            reservation_id=record.get("reservation_id"),
+        )
+
+    if ledger.pending is not None:
+        pending = ledger.pending
+        path = cell_path(run_dir, pending["question_id"], pending["arm_id"])
+        record = read_json(path) if path.is_file() else {}
+        estimate = pending["cost"]["usd"]
+        if record.get("reservation_id") != pending["reservation_id"]:
+            record = {
+                **pending,
+                "status": "error",
+                "error_class": "interrupted_submission",
+                "uncertain_submission": True,
+            }
+            if record.pop("submitted", None) is False:
+                record.pop("uncertain_submission")
+                record["error_class"] = "interrupted_before_submission"
+                record["cost"] = {**pending["cost"], "usd": 0.0, "basis": "none"}
+            save_json(path, record)
+        settle(record, estimate)
 
     def save(record):
         arm_id, qid = record["arm_id"], record["question_id"]
         save_json(cell_path(run_dir, qid, arm_id), record)
-        with lock:
-            counts[record["status"]] = counts.get(record["status"], 0) + 1
+        counts[record["status"]] = counts.get(record["status"], 0) + 1
         if progress:
             progress(
                 f"[{arm_id:<24}] {qid:<6} {record['status']:<12} "
@@ -1705,6 +2162,8 @@ def run(
         for cell in plan["cells"]:
             if not cell["done"]:
                 arm_id, qid = cell["arm_id"], cell["question_id"]
+                if _completed(cell_path(run_dir, qid, arm_id), statuses):
+                    continue
                 try:
                     values, hit = prepare_cell(profiles[arm_id], iset.question(qid))
                 except WriterReplyError:
@@ -1727,6 +2186,10 @@ def run(
 
     def one(arm_id: str, qid: str) -> None:
         profile, question = profiles[arm_id], iset.question(qid)
+        identity = {"version": version, "arm_id": arm_id, "question_id": qid}
+        credit_price = profile.credit_price(table)
+        estimate, cell_cap = variant_estimate(profile), profile.max_usd_per_question
+        estimate_cost = {"usd": estimate, "basis": "estimate", **credit_price}
         if prepare_cell is not None:
             values = prepared[arm_id, qid]
         else:
@@ -1742,68 +2205,86 @@ def run(
                 writer=read_json(written) if written.is_file() else None,
                 extractor_model=manifest["extractor_model"],
             )
-        estimate = variant_estimate(profile)
-        if not ledger.reserve(arm_id, estimate):
+        reservation = None
+        if prepare_cell is None:
+            reservation = {**identity, "reservation_id": uuid4().hex, "cost": estimate_cost}
+            reservation["submitted"] = False
+        if (cell_cap is not None and estimate > cell_cap + 1e-9) or not ledger.reserve(
+            arm_id, estimate, cell=reservation
+        ):
+            save({
+                **identity, "status": "skipped_cap", "error_class": "spend_cap",
+                "cost": {"usd": 0.0, "basis": "none", **credit_price},
+            })
+            return
+        possibly_billed = False
+
+        def track_submission(value):
+            nonlocal possibly_billed
+            if reservation is not None:
+                reservation["submitted"] = value
+                ledger._save()
+            possibly_billed = value
+
+        def save_async_handle(handle):
+            if reservation is not None:
+                reservation["async_run_handle"] = handle
+                ledger._save()
+
+        try:
+            record = execute_cell(
+                profile,
+                question,
+                values=values,
+                transport=transport,
+                resolver=resolver,
+                sleep=sleep,
+                avoid_domains=avoid_domains,
+                price_table=table,
+                followup_model=followup_model,
+                bench=manifest.get("bench", shared.bench),
+                legacy_content=version == LEGACY_RUN_VERSION,
+                on_submission=track_submission,
+                on_async_handle=save_async_handle,
+            )
+        except Exception as exc:  # noqa: BLE001 - one bad cell must not end the run
             record = {
-                "version": version,
-                "arm_id": arm_id,
-                "question_id": qid,
-                "status": "skipped_cap",
-                "error_class": "spend_cap",
-                "cost": {"usd": 0.0, "basis": "none"},
+                **(reservation or identity),
+                "status": "error",
+                "error_class": f"runner_exception:{type(exc).__name__}",
+                "cost": estimate_cost if possibly_billed else {
+                    "usd": 0.0, "basis": "none", **credit_price,
+                },
             }
-        else:
-            try:
-                record = execute_cell(
-                    profile,
-                    question,
-                    values=values,
-                    transport=transport,
-                    resolver=resolver,
-                    sleep=sleep,
-                    avoid_domains=avoid_domains,
-                    followup_model=followup_model,
-                    bench=manifest.get("bench", shared.bench),
-                    legacy_content=version == LEGACY_RUN_VERSION,
-                )
-            except Exception as exc:  # noqa: BLE001 - one bad cell must not end the run
-                record = {
-                    "version": version,
-                    "arm_id": arm_id,
-                    "question_id": qid,
-                    "status": "error",
-                    "error_class": f"runner_exception:{type(exc).__name__}",
-                    "cost": {"usd": estimate, "basis": "estimate"},
-                }
-                if prepare_cell is None:
-                    record["detail"] = str(exc)[:300]
-            ledger.settle(arm_id, estimate, float(record["cost"]["usd"]))
-            if profile.pace_seconds:
-                sleep(profile.pace_seconds)
+            if profile.method == "POST" and possibly_billed:
+                record["uncertain_submission"] = True
+            record.pop("submitted", None)
+        if reservation:
+            record["reservation_id"] = reservation["reservation_id"]
+        overshoot = ledger.overshoot(arm_id, record["cost"]["usd"], cell_cap)
+        if overshoot:
+            record["cost"]["overshoot_usd"] = overshoot
         save(record)
+        settle(record, estimate)
+        if profile.pace_seconds:
+            sleep(profile.pace_seconds)
 
-    def drive(arm_id: str) -> None:
-        # Each arm walks the questions in set order; arms run side by side.
-        todo = [
-            c["question_id"]
-            for c in plan["cells"]
-            if c["arm_id"] == arm_id
-            and not c["done"]
-            and (prepare_cell is None or (arm_id, c["question_id"]) in prepared)
-        ]
-        profile = profiles[arm_id]
-        # Variant requests overlap within a round. Keep rounds from different
-        # questions from multiplying the arm's request rate.
-        with ThreadPoolExecutor(
-            max_workers=1 if profile.query_variant else max(1, profile.concurrency)
-        ) as pool:
-            list(pool.map(lambda qid: one(arm_id, qid), todo))
-
-    threads = [threading.Thread(target=drive, args=(a,)) for a in profiles]
-    for thread in threads:
-        thread.start()
-    for thread in threads:
-        thread.join()
+    # Estimates are not upper bounds. Settle each cell before admitting the next
+    # so unknown spend can cross a run or arm cap by at most one cell.
+    todo = {
+        (cell["arm_id"], cell["question_id"])
+        for cell in plan["cells"]
+        if not cell["done"]
+    }
+    for qid in plan["questions"]:
+        for arm_id in profiles:
+            key = arm_id, qid
+            if (
+                key in todo
+                and (prepare_cell is None or key in prepared)
+                and not _completed(cell_path(run_dir, qid, arm_id), statuses)
+            ):
+                one(arm_id, qid)
     return {
         "run_id": manifest["run_id"],
         "run_dir": str(run_dir),

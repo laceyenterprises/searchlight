@@ -15,13 +15,16 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import math
 import re
 from dataclasses import dataclass, field
 from datetime import date, timedelta
+from functools import cache
 from pathlib import Path
 from typing import Any, Mapping
 
 from ..catalog import module_root
+from ..cost_model import PriceTable, load_price_table
 from ..schema import SchemaError
 
 SET_DIR = Path("catalogs/insight")
@@ -44,9 +47,6 @@ KEY_SLOTS = {
 NATIVE_HARNESSES = {"claude-native": "claude-code", "codex-native": "codex"}
 VENDOR_TERMS_STATUS = "not run: vendor terms"
 _GEMINI_PLATFORM_TOOLS = {"google_search": "googleSearch", "url_context": "urlContext"}
-# USD per reported credit when a profile's cost_model gives none: Tavily
-# pay-as-you-go, Firecrawl at its highest plan rate (an upper bound).
-CREDIT_USD = {"tavily": 0.008, "firecrawl": 0.005}
 WRITER_SLOTS = frozenset({"OBJECTIVE", "KEYWORD_QUERIES", "FACETS"})
 SUCCESS_STATES = frozenset({"completed", "succeeded", "success", "done"})
 DEFAULT_BENCH = {"item_chars": 6000, "page_chars": 20000}
@@ -58,6 +58,17 @@ _STOPWORDS = frozenset(
     were what when where which who whom why will with within without about across any each
     other our your you we us also both more most some very""".split()
 )
+
+
+@cache
+def _default_price_table() -> PriceTable:
+    return load_price_table()
+
+
+def credit_reservation_rate(vendor: str) -> float:
+    """Use the account-independent upper bound for legacy reservations."""
+    row = _default_price_table().vendors[vendor]
+    return row.get("usd_per_credit_upper_bound", row["usd_per_credit"])
 
 
 class InsightError(SchemaError):
@@ -123,7 +134,6 @@ class Profile:
     top_k: int = 10
     pace_seconds: float = 0.0
     timeout_seconds: float = 120.0
-    concurrency: int = 1
     default_arm: bool = True
     variant: str | None = None
     harness: str | None = None
@@ -132,6 +142,7 @@ class Profile:
     followup: Mapping[str, Any] | None = None
     text_fields: tuple[str, ...] = ()
     keep_unique: int | None = None
+    max_usd_per_question: float | None = None
 
     @property
     def headers(self) -> Mapping[str, str]:
@@ -145,11 +156,25 @@ class Profile:
 
     @property
     def usd_per_credit(self) -> float | None:
+        return self.credit_price(_default_price_table()).get("credit_usd")
+
+    def credit_price(self, table: PriceTable) -> dict[str, Any]:
+        entry = table.vendors.get(self.credential or self.arm, {})
+        if entry.get("meter") == "credits":
+            return {
+                "credit_usd": entry["usd_per_credit"],
+                "credit_usd_source": entry["source"],
+                "credit_usd_basis": entry["rate_basis"],
+                "credit_usd_as_of": entry["as_of"],
+            }
         model = self.raw.get("cost_model")
         value = model.get("usd_per_credit") if isinstance(model, Mapping) else None
-        if isinstance(value, (int, float)):
-            return float(value)
-        return CREDIT_USD.get(self.credential or "")
+        if type(value) in (int, float) and value >= 0:
+            return {
+                "credit_usd": float(value),
+                "credit_usd_source": "profile.cost_model",
+            }
+        return {}
 
     @property
     def needs_writer(self) -> bool:
@@ -342,8 +367,17 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
     if variant is not None and not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,23}", str(variant)):
         raise InsightError(f"{where}: variant must be a short lowercase name")
     est = doc.get("est_cost_usd_per_question")
-    if not isinstance(est, (int, float)) or isinstance(est, bool) or est < 0:
-        raise InsightError(f"{where}: est_cost_usd_per_question must be a non-negative number")
+    if type(est) not in (int, float) or not math.isfinite(est) or est < 0:
+        raise InsightError(
+            f"{where}: est_cost_usd_per_question must be a finite non-negative number"
+        )
+    max_usd = doc.get("max_usd_per_question")
+    if max_usd is not None and (
+        type(max_usd) not in (int, float) or not 0 <= max_usd < float("inf")
+    ):
+        raise InsightError(
+            f"{where}: max_usd_per_question must be a finite non-negative number"
+        )
     kind = str(doc.get("kind") or ("results" if operation == "search" else "answer"))
     if kind not in ("results", "answer"):
         raise InsightError(f"{where}: kind must be results or answer")
@@ -370,6 +404,7 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
         is not False,
         text_fields=tuple(text_fields),
         keep_unique=keep_unique,
+        max_usd_per_question=max_usd,
     )
     gate = doc.get("terms_gate")
     if "terms_gate" in doc and (
@@ -478,7 +513,6 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
         fanout=fanout_limit, followup=copy.deepcopy(followup),
         top_k=int(doc.get("top_k") or 10), pace_seconds=float(doc.get("pace_seconds") or 0.0),
         timeout_seconds=timeout or (1800.0 if poll else 120.0),
-        concurrency=int(doc.get("concurrency") or (4 if poll else 1)),
     )
 
 

@@ -288,7 +288,7 @@ def test_fanout_runs_concurrently_and_merges_in_planned_rank_order(tmp_path):
     assert sanitize_cell(cell)["response"]["local_only"] is True
 
 
-def test_partial_fanout_retries_on_resume(tmp_path):
+def test_partial_fanout_does_not_replay_a_billed_post(tmp_path):
     _variant(tmp_path, fanout=FANOUT)
     first, second = WRITTEN["facets"]
     model = Model(WRITTEN)
@@ -303,9 +303,11 @@ def test_partial_fanout_retries_on_resume(tmp_path):
     assert summary["status_counts"] == {"partial": 1}
     assert _cell(plan)["items"][0]["url"] == "https://example.test/a"
 
-    results[second] = _results("https://example.test/b")
-    _, summary = _run(tmp_path, **options, transport=SearchTransport(results))
-    assert summary["status_counts"] == {"ok": 1}
+    transport = SearchTransport({})
+    _, summary = _run(tmp_path, **options, transport=transport)
+    assert summary["status_counts"] == {}
+    assert transport.calls == []
+    assert _cell(plan)["status"] == "partial"
     assert len(model.calls) == 1
 
 
