@@ -517,8 +517,17 @@ def _playbook(brief, evidence, claim_kinds, *, writer, checker, arms):
         for url in links
     }
     return {
-        **{key: value for key, value in brief.items() if key != "questions"},
         "schema": "sew-topic-playbook",
+        "version": brief["version"],
+        "topic_id": brief["topic_id"],
+        "title": brief["title"],
+        "run_id": brief["run_id"],
+        "run_date": brief["run_date"],
+        "visibility": brief["visibility"],
+        "extractor_model": brief["extractor_model"],
+        "judge_model": brief["judge_model"],
+        "model_calls": brief["model_calls"],
+        "limits": brief["limits"],
         "clusters": clusters,
         "sources": {url: source for url, source in sources.items() if url in used},
     }
