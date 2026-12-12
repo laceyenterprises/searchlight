@@ -78,6 +78,32 @@ def _execute(
     )
 
 
+@pytest.mark.parametrize("budget", [None, True, "2.0", 0, -1, float("inf"), float("nan")])
+def test_claude_code_profile_requires_a_positive_finite_budget(budget):
+    doc = deepcopy(load_profiles(["claude-native.search"])["claude-native.search"].raw)
+    if budget is None:
+        del doc["params"]["max_budget_usd"]
+    else:
+        doc["params"]["max_budget_usd"] = budget
+    with pytest.raises(InsightError, match="max_budget_usd must be a positive finite number"):
+        parse_profile(doc, "fixture")
+
+
+def test_claude_code_dry_run_reserves_the_harness_budget(tmp_path):
+    arm = "claude-native.search"
+    profile = load_profiles([arm])[arm]
+    budget = profile.params["max_budget_usd"]
+    assert profile.est_cost_usd < budget
+    plan = plan_run(
+        SET_ID, arms=[arm], question_ids=["Q01"], state_root=tmp_path,
+        max_usd=budget - 0.01,
+    )
+    preview = dry_run_view(plan)
+    assert preview["cells"][0]["est_usd"] == budget
+    assert preview["est_usd_by_arm"][arm] == budget
+    assert not preview["fits_cap"]
+
+
 @pytest.mark.parametrize("vendor", ["anthropic", "openai", "xai", "gemini"])
 def test_key_slots_resolve_direct_values_and_refs(vendor):
     slot = f"{vendor.upper()}_API_KEY"

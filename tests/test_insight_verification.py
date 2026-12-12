@@ -595,9 +595,20 @@ def test_unversioned_capture_is_upgraded_without_refetching(tmp_path):
 
 
 def test_interrupted_grading_pass_keeps_total_unknown_on_resume(tmp_path):
-    run, _, _ = _grade(tmp_path)
-    path = run / "grading/grading.json"
+    def setup(run):
+        nonlocal path
+        path = run / "grading/grading.json"
+
+    class MeterCheckingModel(FakeModel):
+        def __call__(self, payload):
+            assert read_json(path)["grading_cost"]["in_progress"] is True
+            return super().__call__(payload)
+
+    path = None
+    run, seen, _ = _grade(tmp_path, setup=setup, model=MeterCheckingModel)
+    assert seen
     meta = read_json(path)
+    assert "in_progress" not in meta["grading_cost"]
     meta["grading_cost"]["in_progress"] = True
     # Simulate the meter persisted before a crash, before unpriced calls were counted.
     for role in meta["grading_cost"]["by_role"].values():
@@ -605,7 +616,7 @@ def test_interrupted_grading_pass_keeps_total_unknown_on_resume(tmp_path):
     write_json(path, meta)
     assert report.score(run, set_root=tmp_path)["spend"]["grading"]["total_usd"] is None
     result = grade.grade_run(
-        run, extractor=lambda: FakeModel([]), judge=lambda: FakeModel([]),
+        run, extractor=lambda: MeterCheckingModel([]), judge=lambda: MeterCheckingModel([]),
         capture=PAGES.__getitem__, set_root=tmp_path, progress=None,
     )
     assert result["model_calls"] == 0
@@ -664,3 +675,43 @@ def test_clustering_skips_transitively_merged_pairs_in_later_batches(monkeypatch
     called.clear()
     assert grade.cluster_claims(judge, claims, rng=NoShuffle(), arm_ids=[], checkpoint=checkpoint) == (groups, 2)
     assert not called
+
+
+def test_bounded_grading_resumes_from_persisted_scanned_pairs(tmp_path, monkeypatch):
+    recluster = False
+    batches = []
+
+    class ClusterModel(FakeModel):
+        def __call__(self, payload):
+            if not recluster or payload["instructions"] != grade.EQUIVALENT:
+                return super().__call__(payload)
+            pairs = payload["pairs"]
+            batches.append(pairs)
+            return {"same": dict.fromkeys((pair["p"] for pair in pairs), int(len(batches) == 1))}
+
+    run, _, _ = _grade(tmp_path, model=ClusterModel)
+    path = run / "grading/clusters/Q1.json"
+    path.unlink()
+    recluster = True
+    monkeypatch.setattr(grade, "BATCH", 2)
+    monkeypatch.setattr(Random, "shuffle", lambda self, values: None)
+    monkeypatch.setattr(grade, "candidate_pairs", lambda _: [
+        (0, 1, 1), (1, 2, 1), (0, 2, 1), (0, 3, 1), (2, 3, 1),
+    ])
+    options = {
+        "extractor": lambda: ClusterModel([]), "judge": lambda: ClusterModel([]),
+        "capture": PAGES.__getitem__, "set_root": tmp_path, "progress": None,
+    }
+    partial = grade.grade_run(run, max_model_calls=2, **options)
+    assert partial["errors"] == ["Q1: grading reached --max-model-calls (2)"]
+    checkpoint = read_json(path)
+    assert checkpoint["truncated"]
+    assert (checkpoint["pairs_scanned"], checkpoint["pairs_judged"]) == (4, 3)
+
+    resumed = grade.grade_run(run, **options)
+    assert not resumed["errors"]
+    assert [len(batch) for batch in batches] == [2, 1, 1]
+    assert batches[-1][0]["a"] == batches[0][1]["b"]
+    final = read_json(path)
+    assert not final["truncated"]
+    assert (final["pairs_scanned"], final["pairs_judged"]) == (5, 4)

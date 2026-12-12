@@ -330,8 +330,9 @@ def _perplexity(response: Mapping[str, Any], citations: _Citations) -> str | Non
                 if source_id not in numbers or numbers[source_id] is None:
                     numbers[source_id] = number
     if not numbers:
-        if isinstance(response.get("citations"), list):
-            numbers = _sequence(response["citations"], citations)
+        declared = _list(response.get("citations"))
+        if declared:
+            numbers = _sequence(declared, citations)
         else:
             nonempty = [items for items in search_lists if items]
             if len(nonempty) == 1:
@@ -555,9 +556,18 @@ def _anthropic(response: Mapping[str, Any], citations: _Citations) -> str | None
     content = response.get("content")
     if not isinstance(content, list):
         return None
+    blocks = list(_objects(content))
     fetched = []
-    for block in _objects(content):
-        if block.get("type") == "web_fetch_tool_result":
+    tools = {"server_tool_use", "web_fetch_tool_result", "web_search_tool_result"}
+    # Select the final answer span before its citations can change source numbering.
+    start = after_tool = 0
+    for index, block in enumerate(blocks):
+        kind = block.get("type")
+        if kind in tools:
+            after_tool = index + 1
+        if kind == "text" and _text(block.get("text")).strip():
+            start = after_tool
+        if kind == "web_fetch_tool_result":
             result = _object(block.get("content"))
             if result.get("type") == "web_fetch_result":
                 fetched.append(
@@ -567,9 +577,9 @@ def _anthropic(response: Mapping[str, Any], citations: _Citations) -> str | None
                     }
                 )
     parts = []
-    for block in _objects(content):
-        if block.get("type") in {"server_tool_use", "web_fetch_tool_result", "web_search_tool_result"}:
-            parts.clear()
+    for block in blocks[start:]:
+        if block.get("type") in tools:
+            break
         if block.get("type") != "text":
             continue
         numbers = []

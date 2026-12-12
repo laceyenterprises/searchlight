@@ -423,8 +423,11 @@ def test_asset_filter_keeps_article_paths(path):
     assert [source["url"] for source in rendered.sources] == [url]
 
 
-def test_perplexity_maps_an_idless_result_list_by_position():
+@pytest.mark.parametrize("declared", [False, True], ids=["omitted", "empty"])
+def test_perplexity_maps_an_idless_result_list_by_position(declared):
     record = fixture_record("perplexity-agent", "perplexity.research")
+    if declared:
+        record["response"]["citations"] = []
     record["response"]["output"] = [
         {"type": "search_results", "results": [
             {"url": "https://example.org/first"}, {"url": "https://example.org/second"},
@@ -436,6 +439,33 @@ def test_perplexity_maps_an_idless_result_list_by_position():
     rendered = answers.render(record)
     assert rendered.answer_text == "It happened [2]."
     assert rendered.sources[1]["url"] == "https://example.org/second"
+
+
+def test_anthropic_discards_citations_before_the_final_tool_call():
+    record = fixture_record("anthropic-messages", "claude-native.research")
+    expected = answers.render(record)
+    record["response"]["content"].insert(3, {
+        "type": "text",
+        "text": "I found preliminary evidence.",
+        "citations": [
+            {"type": "web_search_result_location", "url": "https://example.org/preliminary"},
+            {"type": "web_search_result_location", "url": "invalid"},
+        ],
+    })
+    assert answers.render(record) == expected
+
+
+@pytest.mark.parametrize("trailing_text", [[], [{"type": "text", "text": " "}]],
+                         ids=["no-text", "blank-text"])
+def test_anthropic_preserves_answer_after_trailing_tool_blocks(trailing_text):
+    record = fixture_record("anthropic-messages", "claude-native.research")
+    expected = answers.render(record)
+    record["response"]["content"].extend([
+        {"type": "server_tool_use", "name": "web_search"},
+        {"type": "web_search_tool_result", "content": {"type": "web_search_tool_error"}},
+        *trailing_text,
+    ])
+    assert answers.render(record) == expected
 
 
 def test_budget_prefers_a_late_paragraph_over_an_early_heading():

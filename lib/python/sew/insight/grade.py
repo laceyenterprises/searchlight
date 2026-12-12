@@ -1225,6 +1225,7 @@ def grade_run(
             if checkpoint and not checkpoint["truncated"]:
                 return
             latest = {}
+            checkpoint_batches = max_model_calls is not None or before_model_call is not None
 
             def record(stats):
                 groups = stats.pop("groups")
@@ -1238,7 +1239,7 @@ def grade_run(
                         for n, g in enumerate(groups)
                     ],
                 )
-                if before_model_call is not None:
+                if checkpoint_batches:
                     save(out, latest)
 
             cluster_claims(
@@ -1250,7 +1251,7 @@ def grade_run(
                 checkpoint=checkpoint,
                 record_progress=record,
             )
-            if before_model_call is None:
+            if not checkpoint_batches:
                 save(out, latest)
 
         parallel(cluster, sorted(claims.keys() - failed_questions), lambda qid: (qid,))
