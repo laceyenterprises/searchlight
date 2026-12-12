@@ -627,9 +627,59 @@ feeds `page_text`, and a failed `results[].status` is recorded on its item. The 
 - `codex-native.search` writes `web_search = "live"` at the top level of the isolated config and
   `context_size = "high"` under `[tools.web_search]`. Its spend proxy uses OpenAI's published API rate
   of $0.01 per search plus model tokens in API-key mode. `codex-native.research` uses the same model
-  at high reasoning effort with the bounded research brief. [Pricing](https://developers.openai.com/api/docs/pricing)
+  and search context. It sets `model_reasoning_effort = "high"` in the isolated config. Search uses
+  `"medium"`. [Pricing](https://developers.openai.com/api/docs/pricing)
 - Changes since 2026-09: the 4-value enum including `indexed`, the `tools.web_search` object form, and the
   deprecated `features.*` toggles.
+
+#### Interpreting the Codex search and research comparison
+
+In a 24-question subscription practice comparison, research used fewer hosted searches and page
+actions, returned fewer output tokens, and earned fewer strict-credit insights. Its observed
+search and fetch counts stayed well below the advisory caps. The profiles vary the brief,
+reasoning effort, and prompt limits together, so the comparison leaves the cause of the effort
+gap unresolved.
+
+**Budgets and telemetry.** The runner appends `max_turns`, `max_searches`, and `max_fetches` to the
+research prompt it sends on stdin to `codex --search exec --json --ephemeral`. All three are advisory.
+The process driver enforces the 1,200-second wall-clock timeout. The cell receipt records values in
+`budget` and their status in `budget_enforcement`. A recorded `turns: 1` is one `turn.completed`
+event for the submitted prompt and can include many hosted actions. Older search receipts omitted
+the turn count, so a reported zero from those receipts is missing telemetry. Both Codex arms now
+count completion events. Search and fetch totals count completed hosted tool items, with `open_page`
+and `find_in_page` classified as fetches. [Codex event definitions](https://github.com/openai/codex/blob/rust-v0.175.0/codex-rs/exec/src/exec_events.rs#L11-L25)
+
+The following prompts render the same fixture question on December 11, 2026 with a seven-day
+freshness window. Each column reads from top to bottom.
+
+| Search (`EXTRACTOR_BRIEF`) | Research (`RESEARCH_BRIEF`) |
+|---|---|
+| Question: How does a synthetic service find records? | Research question: How does a synthetic service find records? |
+| Search the web and read at most 10 pages. From what the pages actually state, list every specific, verifiable finding that answers the question (mechanisms, design details, numbers, names, dates, measured results, failure modes), each with the URL of the page that states it. Do not use prior knowledge. If something is not publicly disclosed, say so. | Find specific, verifiable facts that answer this question: how it works (mechanisms, components, design decisions), numbers and measured results, names, dates, and reported problems or failure modes. Prefer primary sources (the organisation's own engineering posts, documentation, talks, papers, filings, code) and credible independent reporting. Report every distinct finding as a short statement with the URL of the page that states it. Do not pad with generic background. If something is not publicly disclosed, say so plainly. Include citations. |
+| Only use sources published on or after 2026-12-04. | Only use sources published on or after 2026-12-04. |
+| | Use at most 24 turns, 15 web searches and 20 page fetches. Return the cited answer within 1200 seconds. |
+
+**Brief.** “As a short statement” and “Do not pad with generic background” can compress the
+research answer. The shared brief leaves total length, source count, and number of passes open.
+Search explicitly directs the model to search and read pages, then list every finding the pages
+support. Research asks for every distinct finding too, while leaving search and follow-up strategy
+implicit. The Codex-specific prompt limits may also influence when it stops. Paid research arms
+receive the shared research brief and use their own budget settings.
+
+**Scoring.** Each distinct, positively valued cluster earns one insight when the arm's own cited
+page supports a claim in it. More distinct, citable claims create more chances to earn credit.
+Extra words and duplicate claims earn no credit on their own. The weighted score rewards a
+decision-changing finding more than a corroborating one, while a synthesis assembled across
+pages can lose credit if its cited page supports only part of the extracted claim. The report
+explains strict credit and cluster values and leaves the breadth-versus-synthesis tradeoff implicit.
+[Published methodology](../../reports/2026-11-11-software-factory-insight-bakeoff/METHODOLOGY.md)
+
+**Recommendation.** Amend the shared research brief before data collection through a documented
+pre-data amendment. Ask all research arms to read primary sources, follow material gaps, and
+give each supported finding enough context to verify it. That targets a plausible prompt effect
+across research vendors while preserving the existing requirement for claim-level citations. If
+the study keeps the frozen brief, disclose the prompt difference and the metric's emphasis on
+distinct, supported findings alongside the comparison.
 
 ### 7c. Grok CLI and other arms
 
