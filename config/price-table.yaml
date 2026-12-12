@@ -53,10 +53,11 @@ vendors:
     # plan: $83/month billed yearly for 100,000 credits/month.
     # Pay-as-you-go top-ups cost more per credit: the pricing page sells 2,000
     # extra credits per $5 on the Standard plan, which is $0.0025 a credit (an
-    # arithmetic result; the page prints no per-credit figure). The reports
-    # priced credits at the plan rate below, and that rate is unchanged.
+    # arithmetic result; the page prints no per-credit figure). The Hobby
+    # top-up rate is the upper bound used by account-independent reservations.
     meter: credits
     usd_per_credit: 0.00083
+    usd_per_credit_upper_bound: 0.005
     rate_basis: plan_rate_assumption
     plan: standard (billed yearly)
     source: https://www.firecrawl.dev/pricing
@@ -69,12 +70,8 @@ vendors:
     source: https://www.tavily.com/pricing
     as_of: "2026-12-06"
   parallel-web:
-    # Parallel returns no spend on the response. It publishes a per-request
-    # list price per search mode and per task processor; the tier a call ran
-    # at must be supplied by the caller (`pricing_tier`), never guessed. The
-    # rates are read from the pricing docs, which list the per-processor table
-    # (the marketing page shows only a starting price). Task prices are per
-    # 1,000 successful runs divided by 1,000.
+    # Parallel's HTTP APIs may return quantities or the billed tier.
+    # Task prices are per 1,000 successful runs divided by 1,000.
     meter: requests
     rate_basis: published_list_price
     source: https://docs.parallel.ai/getting-started/pricing
@@ -95,6 +92,9 @@ vendors:
       task:ultra2x: 0.600
       task:ultra4x: 1.200
       task:ultra8x: 2.400
+      responses:low: 0.010
+      responses:medium: 0.050
+      responses:high: 0.250
   parallel-web-v2:
     # Parallel MCP 2.0 reports each call's spend itself
     # (`_meta["parallel/usage"].cost_usd`); this published rate prices a call
@@ -190,6 +190,13 @@ vendors:
     usd_per_request:
       search:request: 0.01
       fetch:request: 0.0
+  openai:
+    meter: requests
+    rate_basis: published_list_price
+    source: https://developers.openai.com/api/docs/pricing
+    as_of: "2026-12-11"
+    usd_per_request:
+      web_search: 0.01
   codex-native:
     # OpenAI publishes no per-call price for the Codex CLI's built-in web search.
     # Operator decision (2026-09-30): price it at the Brave Search plan's

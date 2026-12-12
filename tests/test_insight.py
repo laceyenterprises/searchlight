@@ -99,7 +99,10 @@ def test_run_records_cells_and_never_writes_a_key(tmp_path):
     run_dir = Path(plan["run_dir"])
     assert summary["status_counts"] == {"ok": 6}
     exa = read_json(run_dir / "cells" / "Q1" / "exa.search.json")
-    assert exa["cost"] == {"usd": 0.015, "basis": "measured", "credits": 0.0}
+    assert exa["cost"]["usd"] == 0.015 and exa["cost"]["basis"] == "measured"
+    assert [
+        call["response"]["costDollars"]["total"] for call in exa["cost"]["usage"]
+    ] == [0.012, 0.003]
     assert exa["request"]["body"] == {"query": "How do background coding agents work?", "numResults": 10}
     assert exa["request"]["headers"] == {"x-api-key": "<EXA_API_KEY>", "Exa-Beta": "dyn"}
     assert [i["url"] for i in exa["items"]] == ["https://a.example/1", "https://b.example/2"]
@@ -850,12 +853,39 @@ def test_arms_run_on_a_subset_are_scored_on_their_questions(tmp_path):
     assert not any("did not return ok" in c for c in summary["caveats"])
 
 
-def test_streamed_usage_cost_is_measured():
+@pytest.mark.parametrize("chunks", [
+    ['<usage>{"X-Request-Total-Cost": 1.25}</usage>'],
+    ['<usage>{"X-Request-', 'Total-Cost": 1.', '25}</usage>'],
+    ['<usage>{"X-Request-Total-Cost": 1.25'],
+])
+def test_streamed_usage_cost_is_measured(chunks):
     from sew.insight import run as R
-    chunk = {"choices": [{"delta": {"content": '<usage>{"X-Request-Total-Cost": 1.25}</usage>'}}]}
-    sse = "data: " + json.dumps(chunk) + "\ndata: [DONE]"
-    profile = type("P", (), {"usd_per_credit": None, "est_cost_usd": 0.5})()
-    assert R._cost(profile, [sse], 1) == {"usd": 1.25, "basis": "measured", "credits": 0.0}
+    sse = "\n".join(
+        "data: " + json.dumps({"choices": [{"delta": {"content": chunk}}]})
+        for chunk in chunks
+    ) + "\ndata: [DONE]"
+    profile = load_profiles(["brave.research"])["brave.research"]
+    cost = R._cost(profile, [sse], 1)
+    assert cost["usd"] == 1.25 and cost["basis"] == "measured"
+    assert cost["usage"][0]["response"]["usage"] == {"X-Request-Total-Cost": 1.25}
+
+
+def test_report_notes_vendor_stops_and_run_method(tmp_path):
+    from sew.insight.run import RUN_VERSION, write_json
+
+    run_dir, _, _ = _graded(tmp_path)
+    path = run_dir / "cells/Q1/parallel.research.json"
+    cell = read_json(path)
+    cell["vendor_stop"] = {"status": "completed", "reason": "iteration_limit_reached"}
+    write_json(path, cell)
+    write_report(run_dir, set_root=tmp_path)
+    summary = read_json(run_dir / "report/summary.json")
+    assert summary["run"]["method_versions"] == [RUN_VERSION]
+    assert summary["cells_to_note"]["vendor_stops"] == ["Q1/parallel.research"]
+    assert (
+        "Vendor-reported stops: Q1/parallel.research"
+        in (run_dir / "report/REPORT.md").read_text()
+    )
 
 
 def test_publish_rebuilds_the_site_in_the_same_checkout(tmp_path):
