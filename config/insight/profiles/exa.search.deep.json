@@ -1,0 +1,17 @@
+{
+  "arm": "exa",
+  "operation": "search",
+  "endpoint": "POST https://api.exa.ai/search",
+  "headers": {"x-api-key": "<EXA_API_KEY>"},
+  "params": {"query": "{{QUERY}}", "type": "deep", "numResults": 10, "contents": {"highlights": true, "text": {"maxCharacters": 6000}}, "objective": "{{OBJECTIVE}}", "additionalQueries": "{{KEYWORD_QUERIES}}"},
+  "freshness_overlay": {"startPublishedDate": "{{AFTER_DATE}}T00:00:00.000Z"},
+  "query_transform": "verbatim",
+  "text_fields": ["highlights", "text"],
+  "pace_seconds": 0.2,
+  "est_cost_usd_per_question": 0.022,
+  "unverified_fields": {"contents": {"unverified": true, "note": "Smoke confirms the combined views and charges on Deep."}},
+  "variant": "deep",
+  "variant_of": "exa.search",
+  "query_transform_notes": "Deep retrieval with the shared objective and keyword queries should improve multi-part coverage.",
+  "docs": [{"url": "https://exa.ai/docs/search/best-practices.md", "read_on": "2026-11-11", "supports": "type choice, natural-language query, highlights default, search-then-contents, filters, deprecated params"}]
+}

@@ -1,0 +1,17 @@
+{
+  "arm": "exa",
+  "operation": "research",
+  "endpoint": "POST https://api.exa.ai/agent/runs",
+  "headers": {"x-api-key": "<EXA_API_KEY>"},
+  "params": {"query": "{{RESEARCH_BRIEF}}", "effort": "medium"},
+  "freshness_overlay": {"query_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
+  "query_transform": "research_brief",
+  "async": {"poll_endpoint": "GET https://api.exa.ai/agent/runs/{id}", "interval_s": 10, "timeout_s": 1800, "terminal_states": ["completed", "failed", "cancelled"], "on_timeout": "POST https://api.exa.ai/agent/runs/{id}/stop (keeps results gathered so far)"},
+  "pace_seconds": 0.4,
+  "est_cost_usd_per_question": 0.1,
+  "unverified_fields": {"async.timeout_s": {"unverified": true, "note": "Docs give no latency figures for effort levels ('high: slower, more thorough'). 30 min is our ceiling; record actual durations."}},
+  "variant": "medium",
+  "variant_of": "exa.research",
+  "query_transform_notes": "Medium should preserve most verified coverage at a lower price than High.",
+  "docs": [{"url": "https://exa.ai/docs/agent/quickstart.md", "read_on": "2026-11-11", "supports": "POST /agent/runs fields, effort enum, polling, output.text/grounding, prices per effort"}]
+}

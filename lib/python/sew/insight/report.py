@@ -542,16 +542,30 @@ def score(
             },
         )
 
+    baseline = manifest.get("baseline", {})
+    pairs = (
+        [(entry["live_arm"], frozen) for frozen, entry in sorted(baseline.items())]
+        if baseline
+        else [(ranked[0], other) for other in ranked[1:]]
+    )
     tests = []
-    for other in ranked[1:]:
-        leader = ranked[0]
+    for leader, other in pairs:
         shared = [q for q in scored[leader] if q in scored[other]]
         diffs = [per_q[leader][q]["weighted"] - per_q[other][q]["weighted"] for q in shared]
         wins, losses = sum(d > 0 for d in diffs), sum(d < 0 for d in diffs)
         lo, hi = bootstrap_ci(diffs, _seed(method["seed"], leader, other))
-        tests.append({"leader": leader, "other": other, "n_questions": len(shared), "ahead": wins,
-                      "behind": losses, "p_sign": round(sign_test(wins, losses), 4),
-                      "ci95_total_diff": [lo, hi]})
+        tests.append(
+            {
+                "leader": leader,
+                "other": other,
+                "n_questions": len(shared),
+                "ahead": wins,
+                "behind": losses,
+                "p_sign": round(sign_test(wins, losses), 4),
+                "ci95_total_diff": [lo, hi],
+                **({"questions": shared} if baseline else {}),
+            }
+        )
     if version != LEGACY_RUN_VERSION:
         for test in tests:
             leader, other = test["leader"], test["other"]
@@ -604,6 +618,8 @@ def score(
         key_inputs.append(run_versions)
     if version != LEGACY_RUN_VERSION:
         key_inputs.extend((version, manifest.get("bench")))
+    if baseline:
+        key_inputs.append(baseline)
     key = hashlib.sha256(json.dumps(key_inputs, sort_keys=True).encode()).hexdigest()[
         :16
     ]
@@ -669,6 +685,11 @@ def score(
             else {}
         ),
         "schema": "sew-insight-summary",
+        **(
+            {"baseline": {arm: entry["live_arm"] for arm, entry in baseline.items()}}
+            if baseline
+            else {}
+        ),
         "schema_version": SCHEMA_VERSION,
         "method_versions": method_versions,
         "run": {
@@ -814,7 +835,7 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
             "",
         ]
     cost_label = "Vendor cost" if split_rates else "Cost"
-    lines += [
+    table = [
         f"| Arm | Qs | Insights | Weighted | Weighted / Q | Unique | Share | {cost_label} | Per insight "
         "| Per unique | p50 latency | "
         + (
@@ -825,7 +846,16 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
         + "Cells ok |",
         "| --- |" + " ---: |" * (15 if split_rates else 12),
     ]
-    for arm in summary["ranked"]:
+    baseline = summary.get("baseline", {})
+    ranked = summary["ranked"]
+    if baseline:
+        ranked = sorted(ranked, key=lambda arm: arm in baseline)
+        lines += ["### Live", ""]
+    lines += table
+    first_frozen = next((arm for arm in ranked if arm in baseline), None)
+    for arm in ranked:
+        if arm == first_frozen:
+            lines += ["", "### Frozen 2026-11", "", *table]
         m, row = metrics[arm], arms[arm]
         latency = m["latency_p50_ms"]["value"]
         label = name(arm)
@@ -900,11 +930,22 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
             f"| {q['id']} | {q['top_weighted']} | {', '.join(q['winners']) or 'none'} "
             f"| {found} | {raw} |"
         )
-    lines += ["", "## Is the lead real?", "",
-              f"Leader against each arm on per-question weighted insight: exact two-sided sign test (ties dropped), "
-              f"Holm-adjusted, and a seeded {BOOTSTRAP}-resample question bootstrap of the total difference.", "",
-              "| Leader | Other | n | Ahead / behind | Sign p | Holm p | 95% CI of difference |",
-              "| --- | --- | ---: | --- | ---: | ---: | --- |"]
+    heading = "## Same-run November comparisons" if baseline else "## Is the lead real?"
+    comparison = (
+        "Live against frozen per question"
+        if baseline
+        else "Leader against each arm on per-question weighted insight"
+    )
+    lines += [
+        "",
+        heading,
+        "",
+        f"{comparison}: exact two-sided sign test (ties dropped), "
+        f"Holm-adjusted, and a seeded {BOOTSTRAP}-resample question bootstrap of the total difference.",
+        "",
+        f"| {'Live | Frozen' if baseline else 'Leader | Other'} | n | Ahead / behind | Sign p | Holm p | 95% CI of difference |",
+        "| --- | --- | ---: | --- | ---: | ---: | --- |",
+    ]
     lines += [f"| {t['leader']} | {t['other']} | {t['n_questions']} | {t['ahead']} / {t['behind']} | {t['p_sign']:.3f} "
               f"| {t['p_holm']:.3f} | {t['ci95_total_diff'][0]:g} to {t['ci95_total_diff'][1]:g} |"
               for t in summary["paired_tests"]]

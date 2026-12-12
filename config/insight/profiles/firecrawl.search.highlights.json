@@ -1,0 +1,16 @@
+{
+  "arm": "firecrawl",
+  "operation": "search",
+  "endpoint": "POST https://api.firecrawl.dev/v2/search",
+  "headers": {"Authorization": "Bearer <FIRECRAWL_API_KEY>"},
+  "params": {"query": "{{QUERY}}", "limit": 10, "sources": [{"type": "web"}], "ignoreInvalidURLs": true},
+  "freshness_overlay": {"tbs": "cdr:1,cd_min:{{AFTER_DATE_MDY}},cd_max:{{RUN_DATE_MDY}}"},
+  "query_transform": "verbatim",
+  "text_fields": ["highlights", "description"],
+  "pace_seconds": 0.2,
+  "est_cost_usd_per_question": 0.006,
+  "variant": "highlights",
+  "variant_of": "firecrawl.search",
+  "query_transform_notes": "Search highlights alone should preserve evidence density and lower credits per verified insight.",
+  "docs": [{"url": "https://docs.firecrawl.dev/features/search", "read_on": "2026-11-11", "supports": "one-step scrapeOptions, don't answer from snippets, tbs, credits"}]
+}

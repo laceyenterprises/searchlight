@@ -15,9 +15,7 @@
     }
   },
   "freshness_overlay": {
-    "source_policy": {
-      "after_date": "{{AFTER_DATE}}"
-    }
+    "input_suffix": "Only use sources published on or after {{AFTER_DATE}}."
   },
   "query_transform": "research_brief",
   "query_transform_notes": "Task best practices: be specific about what you expect back; auto schema for Deep-Research-style tasks (works only on pro and above).",
@@ -35,7 +33,7 @@
   "unverified_fields": {
     "freshness_overlay": {
       "unverified": true,
-      "note": "Task API source_policy exists (docs page 'Source Policy (Task API)') but its after_date field was not read on 2026-11-11."
+      "note": "The published source policy accepts a date floor with enforcement undocumented. Use the brief-level date window."
     },
     "async": {
       "unverified": true,

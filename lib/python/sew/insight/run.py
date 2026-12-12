@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import errno
 import json
+import math
 import os
 import re
 import socket
@@ -22,7 +23,7 @@ import ssl
 import threading
 import time
 import urllib.error
-from collections import deque
+from collections import Counter, deque
 from dataclasses import replace
 from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
@@ -40,6 +41,7 @@ from yaml import YAMLError
 from ..async_poll import is_valid_async_run_handle
 from ..backoff import bounded_exponential_delay
 from ..bakeoff_report import _priceable_usage
+from ..catalog import module_root
 from ..cost_model import PriceTable, PriceTableError, load_price_table, model_cost
 from ..providers import (
     CredentialResolver,
@@ -98,7 +100,8 @@ from .cost import (
 )
 
 LEGACY_RUN_VERSION = "insight-run-v2"
-RUN_VERSION = "insight-run-v3"
+RUN_VERSION = "insight-run-v5"
+NOVEMBER_REPORT = Path("reports/2026-11-11-software-factory-insight-bakeoff/data")
 ITEM_CHARS = DEFAULT_BENCH["item_chars"]
 PAGE_CHARS = DEFAULT_BENCH["page_chars"]
 RAW_CHARS = 1_000_000
@@ -1370,13 +1373,19 @@ def execute_cell(
     price_table: PriceTable | None = None,
     on_submission: Callable[[bool], None] | None = None,
     on_async_handle: Callable[[str], None] | None = None,
+    harness_auth: str | None = None,
+    claude_broker_provider: str | None = None,
 ) -> dict[str, Any]:
+    auth_mode = _native_auth(profile, harness_auth)
+    auth = "subscription" if auth_mode != "api-key" else "api-key"
     if profile.terms_pending:
         return {
             "version": LEGACY_RUN_VERSION if legacy_content else RUN_VERSION,
             "arm_id": profile.arm_id,
             "question_id": question["id"],
-            "status": VENDOR_TERMS_STATUS, "detail": profile.not_runnable,
+            "auth": auth,
+            "status": VENDOR_TERMS_STATUS,
+            "detail": profile.not_runnable,
             "cost": {"usd": 0.0, "basis": "none", "credits": 0.0},
         }
     if profile.credential == "gemini-platform":
@@ -1412,6 +1421,7 @@ def execute_cell(
         "arm_id": profile.arm_id,
         "question_id": question["id"],
         "profile_sha256": profile.sha256,
+        "auth": auth,
         "date": datetime.now(UTC).date().isoformat(),
         "started_at": now(),
         "request": {
@@ -1424,19 +1434,42 @@ def execute_cell(
     }
     if profile.kind == "results" and not legacy_content:
         record.update(duplicates_merged=0, dated_item_share=0.0)
-    try:
-        secret, _ = resolver.resolve(profile.credential)
-    except CredentialUnavailable as exc:
-        return {**record, "status": "unavailable", "error_class": "missing_credential",
-                "detail": str(exc)[:200]}
-    if on_submission is not None and (profile.harness or profile.max_resumes is not None):
-        # Native helpers manage their own multi-step submissions. Once entered,
-        # an interrupt can leave paid work in flight.
+    secret = None
+    if auth_mode == "api-key":
+        if profile.credential is None:
+            return {
+                **record,
+                "status": "unavailable",
+                "error_class": "subscription_required",
+            }
+        try:
+            secret, _ = resolver.resolve(profile.credential)
+        except CredentialUnavailable as exc:
+            return {
+                **record,
+                "status": "unavailable",
+                "error_class": "missing_credential",
+                "detail": str(exc)[:200],
+            }
+    if on_submission is not None and (
+        profile.harness or profile.max_resumes is not None
+    ):
+        # Native helpers manage their own multi-step submissions. An interrupt
+        # can leave work in flight.
         on_submission(True)
     if profile.harness:
         from .native import harness_cell
 
-        return harness_cell(profile, record, secret=secret, clock=clock)
+        if auth_mode != "api-key":
+            record["cost"] = {"usd": 0.0, "basis": "subscription", "credits": 0.0}
+        return harness_cell(
+            profile,
+            record,
+            secret=secret,
+            clock=clock,
+            auth_mode=auth_mode,
+            claude_broker_provider=claude_broker_provider,
+        )
     headers = _headers(header_templates, secret)
     if profile.max_resumes is not None:
         from .native import anthropic_cell
@@ -1704,6 +1737,7 @@ def _execute_query_variant(
         usd += GAP_CALL_ESTIMATE_USD if gap_usd is None else gap_usd
         basis = "estimate"  # Model list rates or a flat estimate.
     record.update(
+        auth="api-key",
         started_at=started_at,
         ended_at=now(),
         latency_ms=round((clock() - t0) * 1000.0, 1),
@@ -1729,6 +1763,12 @@ def _execute_query_variant(
 # --------------------------------------------------------------------------
 
 
+def _native_auth(profile: Profile, requested: str | None) -> str:
+    if profile.harness == "grok" and requested != "api-key":
+        return "account"
+    return (requested or "api-key") if profile.harness else "api-key"
+
+
 def _resume_shared(shared: Shared, manifest: Mapping[str, Any]) -> Shared:
     """Allow the writer-v1 snapshot when only the live writer was upgraded."""
     saved = manifest.get("shared")
@@ -1752,6 +1792,77 @@ def _resume_shared(shared: Shared, manifest: Mapping[str, Any]) -> Shared:
     ):
         return pinned
     return shared
+
+
+def _november_baseline(directory, iset, profiles, qids):
+    """Join published November search assignments to the selected live search arms."""
+    archive = module_root() / NOVEMBER_REPORT
+    if not (archive / "manifest.json").is_file():
+        raise InsightError(
+            "the November baseline requires the published November report"
+        )
+    source = read_json(archive / "manifest.json")
+    shared = load_shared(directory)
+    if source["set_sha256"] != iset.sha256 or source["shared_sha256"] != shared.sha256:
+        raise InsightError(
+            "the November baseline requires the published November set and shared profile"
+        )
+    # The base arm is the comparison when selected. A lone named variant can
+    # also be paired with its published control.
+    counterparts = {}
+    for arm_id, profile in sorted(
+        profiles.items(), key=lambda item: bool(item[1].variant)
+    ):
+        base = profile.raw.get("variant_of", arm_id)
+        if profile.kind == "results" and base in source["profiles"]:
+            counterparts.setdefault(base, arm_id)
+    if not counterparts:
+        raise InsightError("select at least one search arm from the November study")
+    frozen = load_profiles(list(counterparts), directory=directory)
+    run_date = date.fromisoformat(source["run_date"])
+    arms, values, entries = {}, {}, {}
+    for arm_id, profile in frozen.items():
+        if profile.sha256 != source["profiles"][arm_id]["sha256"]:
+            raise InsightError(
+                f"baseline profile {arm_id} differs from the published November profile"
+            )
+        alias = f"{arm_id}.nov26"
+        if alias in profiles:
+            raise InsightError(f"live profile conflicts with baseline arm {alias}")
+        arms[alias] = replace(profile, arm_id=alias)
+        assigned = []
+        for qid in qids:
+            archived_cell = cell_path(archive, qid, arm_id)
+            if not archived_cell.is_file():
+                continue
+            assigned.append(qid)
+            writer_file = archive / "query-writer" / f"{qid}.json"
+            writer = read_json(writer_file) if profile.needs_writer else None
+            question = iset.question(qid)
+            inputs = placeholders(
+                question,
+                profile,
+                shared,
+                run_date,
+                writer=writer,
+                extractor_model=source["extractor_model"],
+            )
+            if (
+                request_body(profile, question, inputs)
+                != read_json(archived_cell)["request"]["body"]
+            ):
+                raise InsightError(
+                    f"baseline request {arm_id}/{qid} differs from the published request"
+                )
+            values[alias, qid] = inputs
+        entries[alias] = {
+            "live_arm": counterparts[arm_id],
+            "questions": assigned,
+            "inputs_sha256_by_question": {
+                qid: digest(values[alias, qid]) for qid in assigned
+            },
+        }
+    return arms, values, entries, run_date
 
 
 def _manifest(run_dir, iset: InsightSet, shared: Shared, profiles, qids, run_date, extractor_model,
@@ -1794,13 +1905,28 @@ def _manifest(run_dir, iset: InsightSet, shared: Shared, profiles, qids, run_dat
     manifest["extractor_model"] = manifest.get("extractor_model") or extractor_model
     manifest["questions"] = sorted(set(manifest["questions"]) | set(qids))
     for arm_id, profile in profiles.items():
-        manifest["profiles"].setdefault(arm_id, {"sha256": profile.sha256, "profile": profile.raw,
-                                                 "unverified": profile.unverified})
+        manifest["profiles"].setdefault(
+            arm_id,
+            {
+                "sha256": profile.sha256,
+                "profile": profile.raw,
+                "unverified": profile.unverified,
+            },
+        )
     if not_run:
         manifest.setdefault("not_run", {}).update(not_run)
-    if any(p.harness or p.max_resumes is not None or p.arm in ("gemini", "openai-responses", "xai-grok")
-           for p in profiles.values()):
-        manifest.setdefault("bench", {})["native_method"] = "insight-native-v1"
+    if any(
+        p.harness
+        or p.max_resumes is not None
+        or p.arm in ("gemini", "openai-responses", "xai-grok")
+        for p in profiles.values()
+    ):
+        manifest.setdefault("bench", {}).setdefault(
+            "native_method",
+            "insight-native-v2"
+            if manifest.get("version") in ("insight-run-v4", RUN_VERSION)
+            else "insight-native-v1",
+        )
     return manifest
 
 
@@ -1811,6 +1937,7 @@ def plan_run(
     question_ids: list[str] | None = None,
     max_usd: float = 25.0,
     arm_max_usd: float | None = None,
+    arm_cap_multiplier: float | None = None,
     max_model_calls: int | None = None,
     run_id: str | None = None,
     state_root: Path | None = None,
@@ -1818,6 +1945,8 @@ def plan_run(
     extractor_model: str | None = None,
     set_root: Path | None = None,
     profile_dir: Path | None = None,
+    baseline_profile_dir: Path | None = None,
+    harness_auth: str | None = None,
     run_root: Path | None = None,
     completed_statuses: frozenset[str] = COMPLETE,
 ) -> dict[str, Any]:
@@ -1826,6 +1955,14 @@ def plan_run(
         arm_max_usd is not None and number(arm_max_usd) is None
     ):
         raise InsightError("spend caps must be finite non-negative numbers")
+    if arm_cap_multiplier is not None and (
+        arm_max_usd is not None
+        or not math.isfinite(arm_cap_multiplier)
+        or arm_cap_multiplier < 1
+    ):
+        raise InsightError(
+            "--arm-cap-multiplier must be finite and at least 1, and excludes --arm-max-usd"
+        )
     if isinstance(set_id, InsightSet):
         iset = set_id
     else:
@@ -1847,32 +1984,67 @@ def plan_run(
     run_dir = (run_root or runs_root(state_root)) / run_id
     manifest_path = run_dir / "manifest.json"
     saved = read_json(manifest_path) if manifest_path.is_file() else {}
+    baseline_values, baseline_entries, baseline_date = {}, {}, None
+    if baseline_profile_dir is not None:
+        if saved and not saved.get("baseline"):
+            raise InsightError("add the November baseline when creating a new run")
+        frozen, baseline_values, baseline_entries, baseline_date = _november_baseline(
+            baseline_profile_dir,
+            iset,
+            profiles,
+            qids,
+        )
+        profiles.update(frozen)
+    elif saved.get("baseline"):
+        raise InsightError(
+            "resuming a November comparison requires --baseline-profile-dir"
+        )
     shared = _resume_shared(shared, saved)
     extractor_model = extractor_model or saved.get("extractor_model")
     cells = []
+    auth_modes = {
+        arm: _native_auth(profile, harness_auth) for arm, profile in profiles.items()
+    }
+    cell_estimates = {
+        arm: variant_estimate(profile) if auth_modes[arm] == "api-key" else 0.0
+        for arm, profile in profiles.items()
+    }
     for arm_id, profile in profiles.items():
         for qid in qids:
+            if arm_id in baseline_entries and (arm_id, qid) not in baseline_values:
+                continue
             path = cell_path(run_dir, qid, arm_id)
             done = _completed(path, completed_statuses)
             cell = {
                 "question_id": qid,
                 "arm_id": arm_id,
                 "done": done,
-                "est_usd": 0.0 if done else variant_estimate(profile),
+                "est_usd": 0.0 if done else cell_estimates[arm_id],
             }
             if profile.max_usd_per_question is not None:
                 cell["max_usd"] = profile.max_usd_per_question
             cells.append(cell)
-    est = {a: round(sum(c["est_usd"] for c in cells if c["arm_id"] == a), 4) for a in profiles}
+    est = {
+        a: round(sum(c["est_usd"] for c in cells if c["arm_id"] == a), 4)
+        for a in profiles
+    }
+    assigned = Counter(c["arm_id"] for c in cells)
     caps = {
         a: float(arm_max_usd)
         if arm_max_usd is not None
-        else round(max(2 * variant_estimate(profiles[a]) * len(qids), 0.05), 4)
+        else round(max(2 * cell_estimates[a] * assigned[a], 0.05), 4)
         for a in profiles
     }
+    if arm_cap_multiplier is not None:
+        caps = {
+            a: arm_cap_multiplier * cell_estimates[a] * assigned[a] for a in profiles
+        }
     writer_questions = {
-        c["question_id"] for c in cells
-        if not c["done"] and profiles[c["arm_id"]].needs_writer
+        c["question_id"]
+        for c in cells
+        if not c["done"]
+        and c["arm_id"] not in baseline_entries
+        and profiles[c["arm_id"]].needs_writer
     }
     followup_cells = [
         c for c in cells if not c["done"] and profiles[c["arm_id"]].followup
@@ -1903,6 +2075,10 @@ def plan_run(
         "set": iset,
         "shared": shared,
         "profiles": profiles,
+        "auth_modes": auth_modes,
+        "baseline": baseline_entries,
+        "baseline_values": baseline_values,
+        "baseline_date": baseline_date,
         "questions": qids,
         "cells": cells,
         "today": today,
@@ -1916,9 +2092,14 @@ def plan_run(
         "model_call_cap_explicit": explicit,
         "not_runnable": {k: p.not_runnable for k, p in every.items() if not p.runnable},
         "not_run": {
-            k: {"status": VENDOR_TERMS_STATUS, "reason": p.not_runnable,
-                "sha256": p.sha256, "terms_gate": p.raw["terms_gate"]}
-            for k, p in every.items() if p.terms_pending
+            k: {
+                "status": VENDOR_TERMS_STATUS,
+                "reason": p.not_runnable,
+                "sha256": p.sha256,
+                "terms_gate": p.raw["terms_gate"],
+            }
+            for k, p in every.items()
+            if p.terms_pending
         },
         "unverified_fields": {
             k: p.unverified for k, p in profiles.items() if p.unverified
@@ -1926,7 +2107,8 @@ def plan_run(
         "query_writer_questions": [
             q
             for q in qids
-            if q in writer_questions and not (run_dir / "query-writer" / f"{q}.json").is_file()
+            if q in writer_questions
+            and not (run_dir / "query-writer" / f"{q}.json").is_file()
         ],
         "followup_cells": len(followup_cells),
     }
@@ -1955,10 +2137,34 @@ def dry_run_view(plan: Mapping[str, Any]) -> dict[str, Any]:
     ):
         keys += ("max_model_calls",)
     todo = [c for c in plan["cells"] if not c["done"]]
-    return {**{k: plan[k] for k in keys},
-            **({"not_run": plan["not_run"]} if plan.get("not_run") else {}),
-            "fits_cap": plan["est_usd_total"] <= plan["max_usd"],
-            "cells_planned": len(todo), "cells_done": len(plan["cells"]) - len(todo), "cells": todo}
+    baseline = plan.get("baseline", {})
+    return {
+        **{k: plan[k] for k in keys},
+        "set_sha256": plan["set"].sha256,
+        "shared_sha256": plan["shared"].sha256,
+        "profile_sha256_by_arm": {
+            arm: profile.sha256 for arm, profile in plan["profiles"].items()
+        },
+        **(
+            {
+                "groups": {
+                    label: {
+                        arm: usd
+                        for arm, usd in plan["est_usd_by_arm"].items()
+                        if (arm in baseline) == frozen
+                    }
+                    for label, frozen in (("live", False), ("frozen 2026-11", True))
+                }
+            }
+            if baseline
+            else {}
+        ),
+        **({"not_run": plan["not_run"]} if plan.get("not_run") else {}),
+        "fits_cap": plan["est_usd_total"] <= plan["max_usd"],
+        "cells_planned": len(todo),
+        "cells_done": len(plan["cells"]) - len(todo),
+        "cells": todo,
+    }
 
 
 def run(
@@ -1977,6 +2183,7 @@ def run(
     avoid_domains: tuple[str, ...] | None = None,
     private: bool = False,
     followup_model: GapModel | None = None,
+    claude_broker_provider: str | None = None,
 ) -> dict[str, Any]:
     """Execute a prepared plan or plan and execute a set path with defaults."""
     if isinstance(plan, Path):
@@ -1994,6 +2201,7 @@ def run(
         avoid_domains,
         private,
         followup_model,
+        claude_broker_provider,
     )
     if prepare_cell is not None:
         return execute()  # The topic runner already owns the run directory lock.
@@ -2024,6 +2232,7 @@ def _run_plan(
     avoid_domains,
     private,
     followup_model,
+    claude_broker_provider,
 ):
     save_json = partial(write_json, private=private)
     run_dir = Path(plan["run_dir"])
@@ -2038,6 +2247,11 @@ def _run_plan(
         raise InsightError("these profiles need the shared query-writer; pin --extractor-model")
     if prepare_cell is not None and any(p.harness for p in profiles.values()):
         raise InsightError("native CLI arms require the insight bench's per-question runner")
+    baseline = plan.get("baseline", {})
+    if baseline and prepare_cell is not None:
+        raise InsightError(
+            "the November baseline requires the insight bench's per-question runner"
+        )
     if plan.get("followup_cells") and followup_model is None and writer is None:
         raise InsightError(
             "followup requires the shared query model; pin --extractor-model"
@@ -2049,6 +2263,38 @@ def _run_plan(
         raise InsightError("query variants require a run with writer-v2")
     manifest = _manifest(run_dir, iset, shared, profiles, plan["questions"], plan["today"],
                          plan["extractor_model"], plan.get("not_run", {}))
+    auth_modes = plan["auth_modes"]
+    for arm_id, profile in profiles.items():
+        if not profile.harness:
+            continue
+        entry = manifest["profiles"][arm_id]
+        mode = auth_modes[arm_id]
+        if (
+            "harness_auth" in entry
+            or manifest.get("version") not in ("insight-run-v4", RUN_VERSION)
+        ) and entry.get("harness_auth", "api-key") != mode:
+            raise InsightError(f"harness auth for {arm_id} changed; start a new run")
+        entry["harness_auth"] = mode
+    if baseline:
+        pinned = manifest.setdefault("baseline", {})
+        for arm_id, entry in baseline.items():
+            previous = pinned.get(arm_id, entry)
+            existing = previous["inputs_sha256_by_question"]
+            requested = entry["inputs_sha256_by_question"]
+            if previous["live_arm"] != entry["live_arm"] or any(
+                existing[qid] != requested[qid]
+                for qid in existing.keys() & requested.keys()
+            ):
+                raise InsightError(
+                    f"baseline inputs or counterpart for {arm_id} changed; start a new run"
+                )
+            # Keep the union of assignments when adding questions on resume.
+            assignments = sorted(set(entry["questions"]) | set(previous["questions"]))
+            pinned[arm_id] = {
+                "live_arm": entry["live_arm"],
+                "questions": assignments,
+                "inputs_sha256_by_question": {**existing, **requested},
+            }
     model = None
     if prepare_cell is None or plan["query_writer_questions"]:
         manifest.update(
@@ -2132,12 +2378,19 @@ def _run_plan(
             if record.pop("submitted", None) is False:
                 record.pop("uncertain_submission")
                 record["error_class"] = "interrupted_before_submission"
-                record["cost"] = {**pending["cost"], "usd": 0.0, "basis": "none"}
+                if record.get("auth") != "subscription":
+                    record["cost"] = {**pending["cost"], "usd": 0.0, "basis": "none"}
             save_json(path, record)
         settle(record, estimate)
 
     def save(record):
         arm_id, qid = record["arm_id"], record["question_id"]
+        record["version"] = version
+        record.setdefault(
+            "auth", "api-key" if auth_modes[arm_id] == "api-key" else "subscription"
+        )
+        if record["auth"] == "subscription":
+            record["cost"] = {"usd": 0.0, "basis": "subscription", "credits": 0.0}
         save_json(cell_path(run_dir, qid, arm_id), record)
         counts[record["status"]] = counts.get(record["status"], 0) + 1
         if progress:
@@ -2186,12 +2439,26 @@ def _run_plan(
 
     def one(arm_id: str, qid: str) -> None:
         profile, question = profiles[arm_id], iset.question(qid)
-        identity = {"version": version, "arm_id": arm_id, "question_id": qid}
+        auth_mode = auth_modes[arm_id]
+        subscription = auth_mode != "api-key"
+        identity = {
+            "version": version,
+            "arm_id": arm_id,
+            "question_id": qid,
+            "auth": "subscription" if subscription else "api-key",
+        }
         credit_price = profile.credit_price(table)
-        estimate, cell_cap = variant_estimate(profile), profile.max_usd_per_question
-        estimate_cost = {"usd": estimate, "basis": "estimate", **credit_price}
+        estimate = 0.0 if subscription else variant_estimate(profile)
+        cell_cap = profile.max_usd_per_question
+        estimate_cost = (
+            {"usd": 0.0, "basis": "subscription", "credits": 0.0}
+            if subscription
+            else {"usd": estimate, "basis": "estimate", **credit_price}
+        )
         if prepare_cell is not None:
             values = prepared[arm_id, qid]
+        elif arm_id in baseline:
+            values = plan["baseline_values"][arm_id, qid]
         else:
             if profile.needs_writer and qid in invalid_questions:
                 save_writer_failure(arm_id, qid)
@@ -2204,18 +2471,27 @@ def _run_plan(
                 run_date,
                 writer=read_json(written) if written.is_file() else None,
                 extractor_model=manifest["extractor_model"],
+                freshness_date=plan.get("baseline_date"),
             )
         reservation = None
         if prepare_cell is None:
-            reservation = {**identity, "reservation_id": uuid4().hex, "cost": estimate_cost}
+            reservation = {
+                **identity,
+                "reservation_id": uuid4().hex,
+                "cost": estimate_cost,
+            }
             reservation["submitted"] = False
         if (cell_cap is not None and estimate > cell_cap + 1e-9) or not ledger.reserve(
             arm_id, estimate, cell=reservation
         ):
-            save({
-                **identity, "status": "skipped_cap", "error_class": "spend_cap",
-                "cost": {"usd": 0.0, "basis": "none", **credit_price},
-            })
+            save(
+                {
+                    **identity,
+                    "status": "skipped_cap",
+                    "error_class": "spend_cap",
+                    "cost": {"usd": 0.0, "basis": "none", **credit_price},
+                }
+            )
             return
         possibly_billed = False
 
@@ -2246,14 +2522,20 @@ def _run_plan(
                 legacy_content=version == LEGACY_RUN_VERSION,
                 on_submission=track_submission,
                 on_async_handle=save_async_handle,
+                harness_auth=auth_mode,
+                claude_broker_provider=claude_broker_provider,
             )
         except Exception as exc:  # noqa: BLE001 - one bad cell must not end the run
             record = {
                 **(reservation or identity),
                 "status": "error",
                 "error_class": f"runner_exception:{type(exc).__name__}",
-                "cost": estimate_cost if possibly_billed else {
-                    "usd": 0.0, "basis": "none", **credit_price,
+                "cost": estimate_cost
+                if possibly_billed
+                else {
+                    "usd": 0.0,
+                    "basis": "none",
+                    **credit_price,
                 },
             }
             if profile.method == "POST" and possibly_billed:

@@ -1,0 +1,18 @@
+{
+  "arm": "perplexity",
+  "operation": "search",
+  "endpoint": "POST https://api.perplexity.ai/search",
+  "headers": {"Authorization": "Bearer <PERPLEXITY_API_KEY>"},
+  "params": {"query": "{{KEYWORD_QUERIES}}", "search_type": "web", "max_results": 20, "max_tokens_per_page": 4096, "country": "US"},
+  "freshness_overlay": {"search_after_date_filter": "{{AFTER_DATE_MDY}}"},
+  "query_transform": "shared keywords",
+  "post_steps": [{"op": "perplexity_context", "endpoint": "POST https://api.perplexity.ai/v1/context", "params": {"urls": "{{TOP_K_URLS}}", "formats": ["markdown"]}, "top_k": 3}],
+  "keep_unique": 10,
+  "pace_seconds": 0.1,
+  "est_cost_usd_per_question": 0.008,
+  "unverified_fields": {"max_tokens_per_page": {"unverified": true, "note": "No documented default or recommendation for the Search API. 4096 matches the per-page budget Perplexity's own Agent effort presets give web_search (Oct 2026 changelog: 4,000)."}, "est_cost_usd_per_question": {"unverified": true, "note": "Pricing page says per successful request; multi-query billing as one request is from the 2026-09-27 read, not re-confirmed."}},
+  "variant": "context",
+  "variant_of": "perplexity.search",
+  "query_transform_notes": "Named-page Markdown for the first three results should add independently verifiable details.",
+  "docs": [{"url": "https://docs.perplexity.ai/docs/context/quickstart.md", "supports": "Named-URL Context fetch"}]
+}

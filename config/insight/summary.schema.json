@@ -282,6 +282,12 @@
     ]
    }
   },
+  "baseline": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
   "spend": {
    "type": "object",
    "required": [

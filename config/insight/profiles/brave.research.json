@@ -32,20 +32,16 @@
   },
   "top_k": null,
   "pace_seconds": 0.5,
-  "est_cost_usd_per_question": 0.5,
+  "est_cost_usd_per_question": 1.86,
   "cost_model": "searches x $4/1k + input tokens x $5/M + output tokens x $5/M (Answers plan). Research defaults allow up to 20 queries ($0.08) plus large input contexts; read the <usage> tag.",
   "unverified_fields": {
     "est_cost_usd_per_question": {
       "unverified": true,
-      "note": "No published per-research-run figure; token volume of research mode not documented. Estimate only."
+      "note": "Reserve the observed November maximum of $1.86. The mean was $1.18."
     },
     "research_* defaults": {
       "unverified": true,
       "note": "Vendor defaults are left in force. Official reference: max queries 20 (1-50), results per query default 30 (changelog 2026-08-21); the brave-search-skills SKILL.md still says 60. Iterations 4 (1-5) and seconds 180 (1-300) come from SKILL.md only."
-    },
-    "enable_citations": {
-      "unverified": true,
-      "note": "The Answers reference (2026-12-06) says enable_citations requires streaming and returns HTTP 422 when combined with enable_research. The Brave skills guide describes inline citations in the research <answer> tag. Whether those responses contain URLs the scorer can use is unverified."
     }
   },
   "docs": [

@@ -1,0 +1,17 @@
+{
+  "arm": "perplexity",
+  "operation": "research",
+  "endpoint": "POST https://api.perplexity.ai/v1/agent",
+  "headers": {"Authorization": "Bearer <PERPLEXITY_API_KEY>"},
+  "params": {"effort": "ultra", "input": "{{RESEARCH_BRIEF}}", "background": true},
+  "freshness_overlay": {"tools": [{"type": "web_search", "filters": {"search_after_date_filter": "{{AFTER_DATE_MDY}}"}}, {"type": "fetch_url"}]},
+  "query_transform": "research_brief",
+  "async": {"poll_endpoint": "GET https://api.perplexity.ai/v1/agent/{id}", "interval_s": 10, "timeout_s": 1800, "note": "Polling counts against Agent API QPS (Tier 0 = 1 QPS)."},
+  "pace_seconds": 1.0,
+  "est_cost_usd_per_question": 1.5,
+  "unverified_fields": {"est_cost_usd_per_question": {"unverified": true, "note": "No per-effort price published; the Models page (2026-12-06) does not list openai/gpt-6.1-terra, so its token price is still not read. Estimate."}, "freshness_overlay": {"unverified": true, "note": "Supplying a tools array alongside effort: docs only state that search_type on web_search overrides the preset; whether a filters-only tool entry merges with the preset's tool config is not documented."}, "background": {"unverified": true, "note": "Background mode is documented for long runs (ultra) and Sonar async migration; not explicitly for 'high'."}, "search_type": {"unverified": true, "note": "'high = Fast Search' is kept from the 2026-11-11 read. The Web Search page (2026-12-06) lists fast, low, medium and xhigh as defaulting to search_type fast and does not list high. The changelog's high@2026-12-01.0 entry says the model is unchanged, and that earlier search_type values do not apply when a request does not list web_search. This profile does not pin an effort version."}},
+  "variant": "ultra",
+  "variant_of": "perplexity.research",
+  "query_transform_notes": "Ultra should add verified multi-source findings beyond the High preset.",
+  "docs": [{"url": "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview.md", "read_on": "2026-11-11", "supports": "Sonar Chat Completions support ended 2026-09-27; model->effort mapping"}]
+}

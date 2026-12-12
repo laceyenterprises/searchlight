@@ -296,7 +296,7 @@ def test_insight_cli_dry_run_is_byte_identical(insight_set, capsys, tmp_path):
         == 0
     )
     captured = capsys.readouterr()
-    # Captured from the same fixture and invocation on the unchanged CLI.
+    # Pin the full dry-run output, including the frozen input hashes.
     expected = """\
 {
   "arm_caps_usd": {
@@ -325,6 +325,9 @@ def test_insight_cli_dry_run_is_byte_identical(insight_set, capsys, tmp_path):
   "fits_cap": true,
   "max_usd": 25.0,
   "not_runnable": {},
+  "profile_sha256_by_arm": {
+    "exa.search": "3cbf75493d0674530356e199ab5c08b1b97bc88e1cdef015e8da3a9e4ed24c1e"
+  },
   "query_writer_questions": [],
   "questions": [
     "Q1",
@@ -333,6 +336,8 @@ def test_insight_cli_dry_run_is_byte_identical(insight_set, capsys, tmp_path):
   "run_dir": "/synthetic-state/insight/runs/regression",
   "run_id": "regression",
   "set_id": "demo-set",
+  "set_sha256": "ed60fb4349210c225a4281c67edae537b2e95d620f9c9cfeddb1d642fa96f1f8",
+  "shared_sha256": "fd9eb6fb8a6b02815d9832be26dc6216b358ef133f6c59fb2b01ffac6f36eb92",
   "unverified_fields": {
     "exa.search": [
       "contents.highlights.dynamic"

@@ -62,7 +62,9 @@ def _resolver(**values):
     return CredentialResolver(environ={"SEW_MODE": "standalone", **values})
 
 
-def _execute(arm, resolver, transport=None, *, profile=None, run_date=RUN_DATE):
+def _execute(
+    arm, resolver, transport=None, *, profile=None, run_date=RUN_DATE, harness_auth=None
+):
     profile = profile or load_profiles([arm])[arm]
     values = placeholders(QUESTION, profile, load_shared(), run_date)
     return execute_cell(
@@ -72,6 +74,7 @@ def _execute(arm, resolver, transport=None, *, profile=None, run_date=RUN_DATE):
         transport=transport or Transport(),
         resolver=resolver,
         sleep=lambda _: None,
+        harness_auth=harness_auth,
     )
 
 
@@ -466,7 +469,230 @@ def test_harnesses_run_the_brief_with_isolated_config_and_metering(monkeypatch):
     )
     assert claude["tool_counts"] == {"searches": 1, "fetches": 1, "turns": 3}
     assert claude["cost"] == {"usd": 0.22, "basis": "measured", "credits": 0.0}
+    assert claude["auth"] == codex["auth"] == "api-key"
     assert KEY not in json.dumps(claude)
+
+
+@pytest.mark.parametrize("arm", ["claude-native.research.cli", "codex-native.research"])
+@pytest.mark.parametrize("mode", ["broker", "account"])
+def test_cli_subscription_research_skips_key_resolution(
+    monkeypatch, tmp_path, arm, mode
+):
+    from sew import broker_auth
+
+    class NoKeys:
+        def resolve(self, _):
+            raise AssertionError("subscription requested an API key")
+
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    monkeypatch.setenv("HOME", str(tmp_path))
+    for name in (
+        "ANTHROPIC_API_KEY",
+        "OPENAI_API_KEY",
+        "CODEX_API_KEY",
+        "ANTHROPIC_AUTH_TOKEN",
+    ):
+        monkeypatch.setenv(name, "unrelated")
+    monkeypatch.setattr(
+        broker_auth, "claude_code_env", lambda *_, **__: {"ANTHROPIC_AUTH_TOKEN": KEY}
+    )
+    monkeypatch.setattr(
+        broker_auth,
+        "codex_home_auth",
+        lambda home, _: write_json(
+            home / "auth.json", {"tokens": {"access_token": KEY}}
+        ),
+    )
+
+    def spawn(argv, *, prompt, env, protocol, **_):
+        assert "Use at most 24 turns, 15 web searches and 20 page fetches" in prompt
+        assert all(
+            name not in env
+            for name in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "CODEX_API_KEY")
+        )
+        if protocol.harness_id == "claude-code":
+            assert "--bare" not in argv
+            assert env.get("ANTHROPIC_AUTH_TOKEN") == (
+                KEY if mode == "broker" else None
+            )
+            if mode == "account":
+                assert env["HOME"] == str(tmp_path)
+            events = [
+                {
+                    "type": "result",
+                    "subtype": "success",
+                    "result": "Synthetic fact.",
+                    "total_cost_usd": 0.42,
+                    "usage": {"input_tokens": 10, "output_tokens": 5},
+                }
+            ]
+        else:
+            assert (Path(env["CODEX_HOME"]) / "auth.json").is_file() == (
+                mode == "broker"
+            )
+            events = [
+                {
+                    "type": "item.completed",
+                    "item": {"type": "agent_message", "text": "Synthetic fact."},
+                },
+                {
+                    "type": "turn.completed",
+                    "usage": {"input_tokens": 10, "output_tokens": 5},
+                },
+            ]
+        return live_harness.ProcessOutcome(
+            events=[{"event": event} for event in events], exit_code=0
+        )
+
+    monkeypatch.setattr(live_harness, "spawn_and_capture", spawn)
+    plan = plan_run(
+        SET_ID,
+        arms=[arm],
+        question_ids=["Q01"],
+        state_root=tmp_path,
+        max_usd=0,
+        arm_cap_multiplier=1.3,
+        harness_auth=mode,
+    )
+    assert plan["arm_caps_usd"] == {arm: 0.0}
+    result = run(plan, resolver=NoKeys(), sleep=lambda _: None, progress=None)
+    run_dir = Path(result["run_dir"])
+    cell = read_json(run_dir / "cells" / "Q01" / f"{arm}.json")
+    assert read_json(run_dir / "manifest.json")["profiles"][arm]["harness_auth"] == mode
+    assert result["spent_usd_total"] == 0
+    assert cell["status"] == "ok"
+    assert cell["auth"] == cell["cost"]["basis"] == "subscription"
+    assert cell["cost"]["usd"] == 0 and cell["usage"]["output"] == 5
+    assert cell["budget"]["timeout_s"] == 1200
+    missing = _execute(arm, _resolver(), harness_auth="api-key")
+    assert (missing["auth"], missing["error_class"]) == (
+        "api-key",
+        "missing_credential",
+    )
+
+
+def test_interrupted_subscription_research_keeps_zero_cost_on_resume(
+    monkeypatch, tmp_path
+):
+    from sew.insight import native
+
+    def interrupt(*args, **kwargs):
+        raise KeyboardInterrupt
+
+    arm = "claude-native.research.cli"
+    plan = plan_run(
+        SET_ID,
+        arms=[arm],
+        question_ids=["Q01"],
+        state_root=tmp_path,
+        max_usd=0,
+        arm_cap_multiplier=1.3,
+        harness_auth="account",
+    )
+    monkeypatch.setattr(native, "harness_cell", interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        run(plan, progress=None)
+
+    result = run(plan, progress=None)
+    run_dir = Path(result["run_dir"])
+    cell = read_json(run_dir / "cells" / "Q01" / f"{arm}.json")
+    assert cell["error_class"] == "interrupted_submission"
+    assert cell["auth"] == cell["cost"]["basis"] == "subscription"
+    assert cell["cost"]["usd"] == result["spent_usd_total"] == 0
+    assert "pending" not in read_json(run_dir / "ledger.json")
+
+
+def test_grok_research_parses_final_messages_cites_and_meters(monkeypatch, tmp_path):
+    from sew.insight.answers import render
+
+    class NoKeys:
+        def resolve(self, _):
+            raise AssertionError("Grok requested an API key")
+
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    monkeypatch.setenv("GROK_HOME", str(tmp_path / "login"))
+    monkeypatch.setenv("XAI_API_KEY", "unrelated")
+    source = "https://example.test/source"
+
+    def spawn(argv, *, cwd, env, prompt, **_):
+        assert argv[0] == "grok" and env["GROK_HOME"] == str(tmp_path / "login")
+        assert "XAI_API_KEY" not in env and "--no-subagents" in argv
+        assert {
+            "streaming-messages-json",
+            "grok-build",
+            "--always-approve",
+            "--no-auto-update",
+        } <= set(argv)
+        prompt_file = Path(argv[argv.index("--prompt-file") + 1])
+        assert (
+            prompt == ""
+            and prompt_file.parent == cwd
+            and QUESTION["text"] in prompt_file.read_text()
+        )
+        events = [
+            {
+                "type": "message_start",
+                "message": {
+                    "model": "grok-build-resolved",
+                    "usage": {"input_tokens": 3},
+                },
+            },
+            {
+                "type": "content_block_start",
+                "index": 0,
+                "content_block": {
+                    "type": "server_tool_use",
+                    "id": "tool_1",
+                    "name": "web_search",
+                },
+            },
+            {
+                "type": "message_delta",
+                "delta": {"stop_reason": "tool_use"},
+                "usage": {"output_tokens": 2},
+            },
+            {"type": "message_stop"},
+            {
+                "type": "message_start",
+                "message": {
+                    "model": "grok-build-resolved",
+                    "usage": {"input_tokens": 7},
+                },
+            },
+            {
+                "type": "content_block_start",
+                "index": 0,
+                "content_block": {"type": "text", "text": ""},
+            },
+            {
+                "type": "content_block_delta",
+                "index": 0,
+                "delta": {
+                    "type": "text_delta",
+                    "text": f"Synthetic fact [[1]]({source}).",
+                },
+            },
+            {
+                "type": "message_delta",
+                "delta": {"stop_reason": "end_turn"},
+                "usage": {"output_tokens": 4},
+            },
+            {"type": "message_stop"},
+        ]
+        return live_harness.ProcessOutcome(
+            events=[{"event": event} for event in events], exit_code=0
+        )
+
+    monkeypatch.setattr(live_harness, "spawn_and_capture", spawn)
+    cell = _execute("grok-native.research", NoKeys(), harness_auth="broker")
+    assert cell["status"] == "ok" and cell["model"] == "grok-build-resolved"
+    assert (
+        cell["cited_urls"] == [source] and render(cell).render["citations_mapped"] == 1
+    )
+    assert cell["tool_counts"] == {"searches": 1, "fetches": 0, "turns": 2}
+    assert cell["usage"] == {"input_tokens": 10, "output_tokens": 6}
+    assert cell["tools_enabled"] == ["web_search", "web_fetch"]
+    assert cell["auth"] == cell["cost"]["basis"] == "subscription"
 
 
 def test_responses_requests_share_the_research_brief_and_keep_raw_citations():

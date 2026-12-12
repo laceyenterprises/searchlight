@@ -1,0 +1,102 @@
+# December 2026 insight study pre-registration
+
+Freeze this matrix, the question sets, request profiles and shared prompts at the study checkout before
+the first provider call, including smoke. Save each dry-run plan with its commit and profile hashes.
+Record the model each endpoint serves and any dynamic presets. Use the saved shared writer outputs on
+resume. November controls use the published writer outputs and request dates. Run each comparison on
+one UTC day. Q24 uses the November publication window on both sides of the same-run comparison.
+
+## Question assignments and arms
+
+The search arms use all 24 questions in `software-factories-2026-11`. Research and answer arms use
+**Q01, Q02, Q06, Q08, Q11, Q14, Q17, Q22 and Q24**. Native CLI search and `gemini.search` use all 24.
+Repeat the live search and research matrix on `practice-research-2026-12`, with the same nine numbered
+positions for research. Practice comparisons are exploratory. Both sets ship with the bench.
+
+| Group | Arms |
+| --- | --- |
+| November search controls | `exa.search.nov26`, `parallel.search.nov26`, `tavily.search.nov26`, `brave.search.nov26`, `firecrawl.search.nov26`, `perplexity.search.nov26` |
+| December search | `exa.search`, `parallel.search`, `tavily.search`, `brave.search`, `firecrawl.search`, `perplexity.search` |
+| Search variants | `exa.search.deep`, `parallel.search.fast`, `tavily.search.raw`, `tavily.search.split`, `brave.search.split`, `firecrawl.search.highlights`, `firecrawl.search.loop2`, `perplexity.search.context` |
+| Research and Answers | `exa.research.medium`, `parallel.research.pro`, `tavily.research.mini`, `firecrawl.research.structured`, `perplexity.research.ultra`, `brave.answers` |
+| Subscription CLI search | `claude-native.search`, `codex-native.search`, `grok-native.search` |
+| Subscription CLI research | `claude-native.research.cli`, `codex-native.research`, `grok-native.research` |
+| Gemini, software-factory set only | `gemini.search`, `gemini.research`, `gemini.research.max`, `gemini.research.grounding` |
+| HTTP API research, optional, not in this matrix | `claude-native.research`, `claude-native.research.sonnet`, `openai-responses.research`, `xai-grok.research` |
+
+> **Terms gate.** Run an arm only if terms allow the storage, automated grading including source
+> verification, and publication the study requires, or if the vendor has given written permission.
+> Otherwise show “not run: vendor terms” and cite the reason.
+
+## Confirmatory comparisons
+
+The outcome is the paired difference in per-question weighted strictly verified insight. Use the exact
+two-sided sign test on non-ties and Holm correction across these 11 software-factory comparisons at
+α = 0.05. Report a seeded 2,000-resample paired bootstrap interval for the total difference. Keep the
+full family when an arm is dropped by assigning p = 1 to an untestable comparison. Report every omitted
+pair and why. The bench prints the six same-run control pairs. Apply the study-wide correction to
+those and the five variant pairs using the question rows from the report.
+
+| December arm | Control | Hypothesis |
+| --- | --- | --- |
+| `exa.search` | `exa.search.nov26` | In-search text across ten pages increases verified insight. |
+| `parallel.search` | `parallel.search.nov26` | Larger excerpts and validated short queries increase verified insight. |
+| `tavily.search` | `tavily.search.nov26` | Focused fetch across ten results supplies more verifiable facts. |
+| `brave.search` | `brave.search.nov26` | Literal query handling improves verified coverage of named entities. |
+| `firecrawl.search` | `firecrawl.search.nov26` | Highlight-first evidence raises verified insight within the same result budget. |
+| `perplexity.search` | `perplexity.search.nov26` | Short keywords and candidate backfill raise verified coverage across facets. |
+| `exa.search.deep` | `exa.search` | Deep with the shared objective improves verified multi-part coverage. |
+| `tavily.search.split` | `tavily.search` | Three facet searches increase distinct verified findings. |
+| `brave.search.split` | `brave.search` | Three facet searches increase distinct verified findings. |
+| `firecrawl.search.loop2` | `firecrawl.search` | Two or fewer targeted follow-ups add verified findings. |
+| `perplexity.search.context` | `perplexity.search` | Named-page fetch adds verifiable detail to snippets. |
+
+Exploratory comparisons cover whether Parallel Fast retains coverage at lower latency and price,
+whether Tavily raw Markdown and Firecrawl highlights alone reduce cost per verified finding, and which
+research and CLI arms gain verified coverage for their tool use, time and spend. Compare Gemini arms
+on matching questions if they run. Measure filter-on versus filter-off for Q24 only as a separately
+declared exploratory pilot. A stored-November regrade measures grading effects and supports a
+separate drift comparison.
+
+## Grading and budgets
+
+Pin Claude Code with `claude-sonnet-5-5` for the writer and extractor and `claude-opus-5-5` for the
+judge. Set the blind seed to **20261212**. Use `writer-v2`, `insight-run-v5`, `insight-native-v2`,
+`extract-v2` in per-result mode, `render-v3`, `insight-grade-v1`, `insight-cluster-v3`,
+`insight-verify-v2` and `insight-report-v3`. Save the exact supplied and reported model identities and
+all method versions. Search uses at most eight claims per result and 60 per cell. Answers use 60.
+
+Cap provider spend at **$185** across the two sets, including smoke. Allocate at most $20 to
+software-factory search, $115 to software-factory research, $15 to practice search and $35 to practice
+research. Debit any separate smoke spend from the corresponding allocation before setting `--max-usd`.
+Use `--arm-cap-multiplier 1.3` with the full question assignment on scale runs and record each arm's
+dry-run estimate and cap. The multiplier sets each arm's pre-submission cap at 1.3× its full assigned
+estimate and excludes `--arm-max-usd`. Before submission the runner checks the estimate against the
+remaining run and arm budgets and any configured per-question cap. It settles each cell from vendor
+receipts or priced usage where available. One cell's actual cost can cross a cap. Leave room for
+variable charges within the study allocations and report any overshoot. Use broker or account auth
+for Claude Code and Codex and the login home for Grok.
+Report subscription tokens, tool counts and wall time with $0 marginal API charge. Meter grading
+separately under the pinned subscription and record held, estimated, and measured costs.
+
+## Smoke, stopping and reporting
+
+- Smoke Q01 on both sets for each runnable arm before scaling. Require a non-empty result, usable
+  citations, more than zero mapped citations in the rendered evidence or extraction, and a cost
+  receipt with usage or billable units. Subscription cells need the subscription basis and usage.
+  Fix and re-freeze a failed arm before scaling or drop it. If the request changes, document the
+  amendment and run smoke again within the same allocation.
+- Reuse successful smoke cells only when their inputs, UTC day and method match. Stop at the cap, on
+  an ambiguous billed submission, or when a same-day comparison can no longer finish. Keep and report
+  partial cells and terminal reasons. Freeze the CLI research budgets in their profiles. Apply the
+  CLI turn and wall-clock limits where supported and include all observed tool counts.
+- Allow one same-request retry for an empty synchronous search in smoke only, within the arm and
+  study allocation. Keep both receipts. Scale empties and refusals count against coverage. Paid
+  streamed and asynchronous research submissions get one attempt. Reconcile ambiguous submissions
+  before any resumption.
+- Report all assigned, attempted, paired and omitted questions, including capped, empty, refused and
+  off-day cells. Publish separate uncited, unsupported and unverifiable rates, excerpt and cap
+  coverage, per-question and pooled insight, latency, tool calls, billed units and pricing basis.
+  Publish sanitized request and method metadata. Keep strict cited-page credit as the headline.
+
+See the [run guide](README.md#run-it) and [fairness rules](provider-best-practices.md#9-fairness-rules).

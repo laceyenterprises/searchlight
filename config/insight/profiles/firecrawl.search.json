@@ -19,7 +19,8 @@
           "type": "markdown"
         }
       ],
-      "onlyMainContent": true
+      "onlyMainContent": true,
+      "parsers": [{"type": "pdf", "maxPages": 10}]
     },
     "ignoreInvalidURLs": true
   },
@@ -38,7 +39,7 @@
   "unverified_fields": {
     "scrapeOptions.parsers": {
       "unverified": true,
-      "note": "Default parsers ['pdf','image'] parse PDFs at 1 credit/page with no documented page cap in the v2 search reference; our 2026-09 maxPages:3 shape was not re-verified. Watch creditsUsed on PDF-heavy questions."
+      "note": "The V2 server schema accepts the PDF parser maxPages option. Confirm credits and evidence on a PDF in smoke if returned."
     }
   },
   "docs": [

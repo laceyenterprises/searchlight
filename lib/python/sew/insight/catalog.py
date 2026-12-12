@@ -44,7 +44,11 @@ KEY_SLOTS = {
     "GEMINI_API_KEY": "gemini",
     "GEMINI_PLATFORM_ACCESS_TOKEN": "gemini-platform",
 }
-NATIVE_HARNESSES = {"claude-native": "claude-code", "codex-native": "codex"}
+NATIVE_HARNESSES = {
+    "claude-native": "claude-code",
+    "codex-native": "codex",
+    "grok-native": "grok",
+}
 VENDOR_TERMS_STATUS = "not run: vendor terms"
 _GEMINI_PLATFORM_TOOLS = {"google_search": "googleSearch", "url_context": "urlContext"}
 WRITER_SLOTS = frozenset({"OBJECTIVE", "KEYWORD_QUERIES", "FACETS"})
@@ -420,7 +424,9 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
         base.update(runnable=False, not_runnable="terms gate: " + ", ".join(requirements))
     harness = doc.get("harness")
     if harness is not None and (
-        kind != "answer" or operation != "search" or NATIVE_HARNESSES.get(arm) != harness
+        kind != "answer"
+        or operation not in ("search", "research")
+        or NATIVE_HARNESSES.get(arm) != harness
     ):
         raise InsightError(f"{where}: unsupported native harness {harness!r}")
     platform = doc.get("platform", "developer")
@@ -437,7 +443,7 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
     }.get(harness) if harness else (
         "gemini-platform" if cloud else next((KEY_SLOTS[s] for s in sorted(key_slots) if s in KEY_SLOTS), None)
     )
-    if (endpoint is None and harness is None) or credential is None:
+    if harness is None and (endpoint is None or credential is None):
         reason = (
             "not an HTTPS API (harness or SDK arm)" if endpoint is None
             else f"no CredentialResolver id for key slot(s) {sorted(key_slots)}"
@@ -450,6 +456,9 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
         input_slots |= {"EXTRACTOR_BRIEF"}
     if not isinstance(params, dict) or not slots(params) & input_slots:
         raise InsightError(f"{where}: params must carry a question or brief placeholder")
+    if harness and (operation == "research" or harness == "grok"):
+        for budget in ("max_turns", "max_searches", "max_fetches"):
+            _positive_int(params.get(budget), f"params.{budget}", where)
     steps = doc.get("post_steps") or []
     for step in steps:
         if (
@@ -542,19 +551,28 @@ def load_profiles(arms: list[str] | None = None, *, directory: Path | None = Non
 
 
 def placeholders(
-    question: Mapping[str, Any], profile: Profile, shared: Shared, run_date: date, *,
-    writer: Mapping[str, Any] | None = None, extractor_model: str | None = None,
+    question: Mapping[str, Any],
+    profile: Profile,
+    shared: Shared,
+    run_date: date,
+    *,
+    writer: Mapping[str, Any] | None = None,
+    extractor_model: str | None = None,
+    freshness_date: date | None = None,
 ) -> dict[str, Any]:
     text = str(question["text"])
-    since = run_date - timedelta(days=int(question.get("freshness_days") or 0))
+    until = freshness_date or run_date
+    since = until - timedelta(days=int(question.get("freshness_days") or 0))
     values: dict[str, Any] = {
         "QUERY": text,
         "RESEARCH_BRIEF": shared.research_brief.replace("{{QUERY}}", text),
         "EXTRACTOR_BRIEF": shared.extractor_brief.replace("{{QUERY}}", text),
         "EXTRACTOR_MODEL": extractor_model or "unpinned",
         "SESSION_ID": f"sl-{profile.arm_id}-{question['id']}-{run_date.isoformat()}",
-        "AFTER_DATE": since.isoformat(), "AFTER_DATE_MDY": since.strftime("%m/%d/%Y"),
-        "RUN_DATE": run_date.isoformat(), "RUN_DATE_MDY": run_date.strftime("%m/%d/%Y"),
+        "AFTER_DATE": since.isoformat(),
+        "AFTER_DATE_MDY": since.strftime("%m/%d/%Y"),
+        "RUN_DATE": until.isoformat(),
+        "RUN_DATE_MDY": until.strftime("%m/%d/%Y"),
     }
     if writer:
         values.update(OBJECTIVE=writer["objective"], KEYWORD_QUERIES=list(writer["keyword_queries"]))

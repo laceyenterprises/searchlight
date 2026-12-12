@@ -24,7 +24,7 @@
     ]
   },
   "query_transform": "research_brief",
-  "query_transform_notes": "Sonar migration guide: sonar-deep-research -> effort 'high'. Effort page: high = 'deep, source-heavy research without code execution, where completeness matters more than latency'.",
+  "query_transform_notes": "High is a moving Agent preset. December High includes Code Mode.",
   "post_steps": [],
   "async": {
     "poll_endpoint": "GET https://api.perplexity.ai/v1/agent/{id}",
@@ -107,7 +107,7 @@
     }
   ],
   "rationale": {
-    "effort": "Vendor's own recommendation for deep research without code. 'xhigh' now runs openai/gpt-6.2-sol (xhigh@2026-11-18.0, no fallback model; it replaced anthropic/claude-opus-5-5 with a GPT-6.1 Sol fallback) with a 300-step limit, and 'ultra' was not re-read on 2026-12-06; both stay pre-registered variants, not shipped profiles. 'high' is unchanged: openai/gpt-6.1-terra.",
+    "effort": "High includes Code Mode and may incur sandbox charges. Xhigh resolved to openai/gpt-6.2-sol in November. Ultra is a separate coverage variant.",
     "request_field": "The request field is `effort`. `preset` is a deprecated alias that the vendor still accepts; the October 2026 changelog calls the rename 'a naming change only'."
   },
   "unverified": true

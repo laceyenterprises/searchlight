@@ -8,8 +8,9 @@ from datetime import date
 from pathlib import Path
 
 from sew.insight.catalog import PROFILE_DIR, load_profiles, load_set, load_shared, placeholders
+from sew.cli import main
 from sew.insight.report import score
-from sew.insight.run import request_body
+from sew.insight.run import plan_run, request_body, run
 
 ROOT = Path(__file__).resolve().parents[1]
 HEAD = ROOT / PROFILE_DIR
@@ -69,6 +70,103 @@ def test_frozen_profiles_still_resolve_the_2026_11_11_comparable_key(tmp_path):
     assert score(tmp_path)["run"]["comparable_key"] == published["run"]["comparable_key"]
 
 
+def test_cli_profile_directory_is_used_and_never_recorded(
+    tmp_path, capsys, monkeypatch
+):
+    from sew.providers import CredentialUnavailable
+
+    folder = tmp_path / "operator-profiles"
+    folder.mkdir()
+    (folder / "_shared.json").write_bytes((HEAD / "_shared.json").read_bytes())
+    profile = json.loads((HEAD / "brave.search.json").read_text())
+    profile["est_cost_usd_per_question"] = 0.0123
+    (folder / "brave.search.json").write_text(json.dumps(profile))
+    flags = [
+        "insight",
+        "run",
+        "--set",
+        "software-factories-2026-11",
+        "--profile-dir",
+        str(folder),
+        "--questions",
+        "Q01",
+        "--state-root",
+        str(tmp_path),
+        "--run",
+        "test-profiles",
+    ]
+    assert main([*flags, "--dry-run"]) == 0
+    assert json.loads(capsys.readouterr().out)["est_usd_by_arm"] == {
+        "brave.search": 0.0123
+    }
+
+    def unavailable(*_):
+        raise CredentialUnavailable("synthetic missing key")
+
+    monkeypatch.setattr("sew.insight.run.CredentialResolver.resolve", unavailable)
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    assert main(flags) == 0
+    manifest = (tmp_path / "insight/runs/test-profiles/manifest.json").read_text()
+    assert str(folder) not in manifest
+    assert json.loads(manifest)["profiles"]["brave.search"]["profile"] == profile
+
+
+def test_same_run_replays_frozen_requests_and_keeps_distinct_arm_ids(tmp_path):
+    from sew.providers import CredentialUnavailable
+
+    class MissingKey:
+        def resolve(self, _):
+            raise CredentialUnavailable("synthetic missing key")
+
+    arms = ["brave.search", "parallel.search"]
+    plan = plan_run(
+        "software-factories-2026-11",
+        arms=arms,
+        question_ids=["Q01", "Q24"],
+        profile_dir=HEAD,
+        baseline_profile_dir=FROZEN,
+        state_root=tmp_path,
+        extractor_model="claude-sonnet-5-5",
+        today=date(2026, 12, 12),
+    )
+    assert set(plan["profiles"]) == {
+        *arms,
+        "brave.search.nov26",
+        "parallel.search.nov26",
+    }
+    # Preload only the live cache. The baseline must still read the archived transform.
+    live_cache = Path(plan["run_dir"]) / "query-writer"
+    live_cache.mkdir(parents=True)
+    for qid in ("Q01", "Q24"):
+        (live_cache / f"{qid}.json").write_text(
+            json.dumps(
+                {
+                    "objective": "Current objective.",
+                    "keyword_queries": ["current keyword query"],
+                }
+            )
+        )
+    plan["query_writer_questions"] = []
+    run(plan, resolver=MissingKey(), sleep=lambda _: None, progress=None)
+    run_dir = Path(plan["run_dir"])
+    for arm in arms:
+        for qid in ("Q01", "Q24"):
+            alias = arm + ".nov26"
+            archived = json.loads(
+                (REPORT / "data/cells" / qid / f"{arm}.json").read_text()
+            )
+            replay = json.loads((run_dir / "cells" / qid / f"{alias}.json").read_text())
+            assert replay["arm_id"] == alias
+            assert replay["request"] == archived["request"]
+            assert replay["profile_sha256"] == archived["profile_sha256"]
+    manifest = (run_dir / "manifest.json").read_text()
+    assert str(FROZEN) not in manifest
+    assert json.loads(manifest)["baseline"]["parallel.search.nov26"]["questions"] == [
+        "Q01",
+        "Q24",
+    ]
+
+
 NEW = (
     "exa.search.lite", "brave.answers", "parallel.research.responses",
     "claude-native.research.sonnet", "openai-responses.research", "gemini.research",
@@ -95,8 +193,9 @@ def test_2026_12_profiles_validate_and_render_every_request():
 
 def test_new_profiles_are_opt_in_so_default_runs_keep_their_arm_set():
     assert not set(NEW) & set(load_profiles(directory=HEAD))
-    assert set(load_profiles(directory=HEAD)) == set(load_profiles(directory=FROZEN)) - {
-        "claude-native.agent"}
+    assert set(load_profiles(directory=HEAD)) == set(
+        load_profiles(directory=FROZEN)
+    ) - {"claude-native.agent", "claude-native.research"}
 
 
 def test_exa_lite_differs_from_the_std_variant_only_in_the_search_type():

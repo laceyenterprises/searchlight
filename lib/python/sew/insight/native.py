@@ -12,6 +12,7 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from .. import broker_auth
 from ..arms import audit_transcript, prepare_arm_spawn, provider_tool_calls
 from ..cost_model import load_price_table, model_cost
 from ..harnesses import codex as codex_harness
@@ -259,7 +260,9 @@ def _claude_cli_events(captured):
     return captured
 
 
-def harness_cell(profile, record, *, secret, clock):
+def harness_cell(
+    profile, record, *, secret, clock, auth_mode="api-key", claude_broker_provider=None
+):
     from ..harness import HarnessRunConfig
     from ..live_harness import (
         PROTOCOLS,
@@ -270,7 +273,7 @@ def harness_cell(profile, record, *, secret, clock):
         scrub_value,
         spawn_and_capture,
     )
-    from .run import now
+    from .run import _answer_status, now
 
     if not live_enabled():
         return {
@@ -279,6 +282,24 @@ def harness_cell(profile, record, *, secret, clock):
             "error_class": "live_harness_disabled",
         }
     params = record["request"]["body"]
+    record["timeout_s"] = profile.timeout_seconds
+    if profile.operation == "research" or profile.harness == "grok":
+        budget = {
+            key: params[key] for key in ("max_turns", "max_searches", "max_fetches")
+        }
+        record["budget"] = {**budget, "timeout_s": profile.timeout_seconds}
+        prompt = (
+            f"{params['brief']}\n\nUse at most {budget['max_turns']} turns, "
+            f"{budget['max_searches']} web searches and {budget['max_fetches']} page fetches. "
+            f"Return the cited answer within {profile.timeout_seconds:g} seconds."
+        )
+    else:
+        prompt = params["brief"]
+    record["request"]["body"] = {**params, "brief": prompt}
+    if profile.harness == "grok":
+        from .grok import grok_cell
+
+        return grok_cell(profile, record, prompt=prompt, clock=clock)
     codex = profile.harness == codex_harness.SPEC.id
     config = HarnessRunConfig(
         harness_id=profile.harness,
@@ -295,37 +316,80 @@ def harness_cell(profile, record, *, secret, clock):
     )
     protocol = PROTOCOLS[profile.harness]
     started = clock()
+    secrets = [secret] if secret else []
     with TemporaryDirectory(prefix="sew-insight-") as directory:
         scratch = Path(directory)
-        surface = prepare_arm_spawn(config, scratch, os.environ, harness_auth="api-key")
+        surface = prepare_arm_spawn(config, scratch, os.environ, harness_auth=auth_mode)
         env = child_environment(config, os.environ)
         for name in (
             "ANTHROPIC_API_KEY",
             "ANTHROPIC_AUTH_TOKEN",
             "ANTHROPIC_BASE_URL",
             "OPENAI_API_KEY",
+            "CODEX_API_KEY",
             "OPENAI_BASE_URL",
             "CODEX_HOME",
             "CLAUDE_CONFIG_DIR",
         ):
             env.pop(name, None)
         env.update(surface.env, HOME=directory, TMPDIR=directory)
+        if auth_mode == "account" and not codex:
+            # Claude Code's login is resolved by the CLI from the account home.
+            for name in ("HOME", "CLAUDE_CONFIG_DIR"):
+                if value := os.environ.get(name):
+                    env[name] = value
+        if auth_mode == "broker":
+            try:
+                if codex:
+                    home = Path(surface.env["CODEX_HOME"])
+                    broker_auth.codex_home_auth(home, scratch / "broker-log")
+                    tokens = json.loads(
+                        (home / "auth.json").read_text(encoding="utf-8")
+                    )["tokens"]
+                    secrets.extend(
+                        token
+                        for token in tokens.values()
+                        if isinstance(token, str) and token
+                    )
+                else:
+                    auth_env = broker_auth.claude_code_env(
+                        scratch / "broker-log",
+                        model_id=config.model_id,
+                        provider=claude_broker_provider,
+                    )
+                    env.update(auth_env)
+                    secrets.append(auth_env["ANTHROPIC_AUTH_TOKEN"])
+            except broker_auth.BrokerAuthError:
+                return {
+                    **record,
+                    "status": "unavailable",
+                    "error_class": "harness_auth_failed",
+                }
         binary = resolve_binary(config, os.environ)
         message_path = scratch / "last-message"
         if codex:
-            env["CODEX_API_KEY"] = secret
+            if secret:
+                env["CODEX_API_KEY"] = secret
             argv = protocol.argv(
                 binary, replace(config, harness_args=surface.harness_args), message_path
             )
         else:
-            env.update(
-                ANTHROPIC_API_KEY=secret,
-                CLAUDE_CONFIG_DIR=directory,
-                CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION=str(params["max_searches"]),
+            if auth_mode != "account":
+                env["CLAUDE_CONFIG_DIR"] = directory
+            if secret:
+                env["ANTHROPIC_API_KEY"] = secret
+            env["CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION"] = str(
+                params["max_searches"]
             )
+            settings = scratch / "settings.json"
+            settings.write_text('{"disableAllHooks":true}\n', encoding="utf-8")
             argv = [
                 binary,
-                "--bare",
+                *(
+                    ["--bare"]
+                    if auth_mode == "api-key"
+                    else ["--setting-sources", "", "--settings", str(settings)]
+                ),
                 "--print",
                 "--output-format",
                 "json",
@@ -335,13 +399,16 @@ def harness_cell(profile, record, *, secret, clock):
                 config.model_id,
                 "--max-turns",
                 str(params["max_turns"]),
-                "--max-budget-usd",
-                str(params["max_budget_usd"]),
+                *(
+                    ["--max-budget-usd", str(params["max_budget_usd"])]
+                    if secret
+                    else []
+                ),
                 *surface.harness_args,
             ]
         outcome = spawn_and_capture(
             argv,
-            prompt=params["brief"],
+            prompt=prompt,
             cwd=scratch,
             env=env,
             limits=resolve_live_limits(config),
@@ -391,18 +458,25 @@ def harness_cell(profile, record, *, secret, clock):
             action in ("open_page", "find_in_page") for action in actions.values()
         )
         tool_counts = {"searches": len(actions) - fetches, "fetches": fetches}
-        table = load_price_table()
-        unit_price = table.vendors["openai"]
-        fee = tool_counts["searches"] * unit_price["usd_per_request"]["web_search"]
-        tokens = _list_model_usd(config.model_id, summary.usage, table)
-        if len(actions) < unique["web_search"]:
-            tokens = None  # A started call without a completed action may still bill.
-        cost = _cost(
-            tokens + fee if tokens is not None else max(profile.est_cost_usd, fee),
-            "computed_list" if tokens is not None else "estimate",
-            search_proxy_usd=fee,
-            tool_price_source=unit_price["source"],
-        )
+        if profile.operation == "research":
+            tool_counts["turns"] = sum(
+                event.get("type") == "turn.completed" for event in events
+            )
+        if auth_mode == "api-key":
+            table = load_price_table()
+            unit_price = table.vendors["openai"]
+            fee = tool_counts["searches"] * unit_price["usd_per_request"]["web_search"]
+            tokens = _list_model_usd(config.model_id, summary.usage, table)
+            if len(actions) < unique["web_search"]:
+                tokens = (
+                    None  # A started call without a completed action may still bill.
+                )
+            cost = _cost(
+                tokens + fee if tokens is not None else max(profile.est_cost_usd, fee),
+                "computed_list" if tokens is not None else "estimate",
+                search_proxy_usd=fee,
+                tool_price_source=unit_price["source"],
+            )
     elif response is not None:
         billed = response.get("total_cost_usd")
         if type(billed) in (int, float) and math.isfinite(billed) and billed >= 0:
@@ -424,33 +498,37 @@ def harness_cell(profile, record, *, secret, clock):
         or audit_transcript(surface.contract, events).contaminated
     ):
         status, error = "failed", "harness_capture_or_isolation"
-    elif outcome.exit_code != 0 or summary.reported_error or not summary.final_text:
+    elif outcome.exit_code != 0 or summary.reported_error:
         status, error = "failed", "harness_failed"
-    return _scrub(
-        {
-            **record,
-            "kind": profile.kind,
-            "status": status,
-            "error_class": error,
-            "items": [],
-            "model": config.model_id,
-            "response": scrub_value(response),
-            "harness_events": scrub_value(events),
-            "tool_counts": tool_counts,
-            "usage": summary.usage,
-            "cost": cost,
-            **(
-                {
-                    "stop_reason": _dict(response).get("subtype"),
-                }
-                if not codex
-                else {"context_size": config.web_search_context_size}
-            ),
-            "latency_ms": round((clock() - started) * 1000, 1),
-            "ended_at": now(),
-        },
-        secret,
-    )
+    elif (status := _answer_status(summary.final_text)) != "ok":
+        error = status
+    if auth_mode != "api-key":
+        cost = _cost(0.0, "subscription")
+    result = {
+        **record,
+        "kind": profile.kind,
+        "status": status,
+        "error_class": error,
+        "items": [],
+        "model": config.model_id,
+        "response": scrub_value(response),
+        "harness_events": scrub_value(events),
+        "tool_counts": tool_counts,
+        "usage": summary.usage,
+        "cost": cost,
+        **(
+            {
+                "stop_reason": _dict(response).get("subtype"),
+            }
+            if not codex
+            else {"context_size": config.web_search_context_size}
+        ),
+        "latency_ms": round((clock() - started) * 1000, 1),
+        "ended_at": now(),
+    }
+    for token in secrets:
+        result = _scrub(result, token)
+    return result
 
 
 def _gemini_metadata(profile, body, run_date):

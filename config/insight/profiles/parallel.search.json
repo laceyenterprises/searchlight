@@ -11,6 +11,7 @@
     "mode": "advanced",
     "client_model": "{{EXTRACTOR_MODEL}}",
     "session_id": "{{SESSION_ID}}",
+    "max_chars_total": 50000,
     "advanced_settings": {
       "max_results": 10
     }
@@ -46,10 +47,6 @@
   "est_cost_usd_per_question": 0.008,
   "cost_model": "advanced $5/1k requests (10 results included) + Extract $1/1k URLs x3 = $0.008. Response has a usage[] SKU list but no dollar figure.",
   "unverified_fields": {
-    "advanced_settings.excerpt_settings": {
-      "unverified": true,
-      "note": "No documented default for excerpt size; docs say max_chars_total default is dynamic by objective/queries/client_model. Left unset so the vendor sizes excerpts for the client model."
-    },
     "client_model": {
       "unverified": true,
       "note": "Docs give examples (claude-opus-4-7, gpt-5.4, gemini-3.1-pro); whether newer ids are recognised is not stated."
@@ -95,6 +92,7 @@
   "rationale": {
     "mode": "'advanced' (API default) is documented for 'multi-hop background agents that can tolerate extra latency', deep research. sew/providers.py defaults to 'fast'; this profile must pin 'advanced'.",
     "client_model": "Lets Search size excerpts for the consuming model (documented field).",
+    "max_chars_total": "More excerpt text should improve verified coverage beyond the three fetched pages.",
     "fetch_policy": "Omitted: live fetching 'noticeably increases latency' and restrictive settings reduce coverage."
   },
   "unverified": true

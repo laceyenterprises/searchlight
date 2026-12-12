@@ -1,0 +1,17 @@
+{
+  "arm": "brave",
+  "operation": "search",
+  "endpoint": "POST https://api.search.brave.com/res/v1/llm/context",
+  "headers": {"X-Subscription-Token": "<BRAVE_API_KEY>", "Accept": "application/json"},
+  "params": {"q": "{{QUERY}}", "count": 20, "maximum_number_of_urls": 10, "maximum_number_of_tokens": 16384, "spellcheck": false, "operators": false, "country": "us", "search_lang": "en"},
+  "freshness_overlay": {"freshness": "{{AFTER_DATE}}to{{RUN_DATE}}"},
+  "query_transform": "verbatim",
+  "pace_seconds": 0.1,
+  "est_cost_usd_per_question": 0.005,
+  "unverified_fields": {"est_cost_usd_per_question": {"unverified": true, "note": "brave.com/search/api says the Search plan includes LLM Context; the dashboard pricing page rendered empty. Price-table entry (2026-09-27) also says LLM context bills per request."}, "post_steps": {"unverified": true, "note": "Brave sells no page-fetch endpoint; page text arrives only as LLM Context snippets (up to maximum_number_of_tokens_per_url, default 4096)."}},
+  "variant": "split",
+  "variant_of": "brave.search",
+  "query_transform_notes": "Three shared facet searches should improve coverage of distinct parts of the question.",
+  "fanout": {"source": "facets", "max_queries": 3, "merge": "round_robin"},
+  "docs": [{"url": "https://api-dashboard.search.brave.com/documentation/services/llm-context", "read_on": "2026-11-11", "supports": "params and ranges; 16384 tokens for complex research; keep other defaults"}]
+}

@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from ..catalog import module_root
+from ..harnesses import claude_code, codex
 from .catalog import SET_DIR, InsightError, Profile, load_set, parse_profile
 from .grade import EXTRACT_V1, RAW_REPLIES
 from .report import LOCAL_ONLY, _method_versions_line, score, write_bundle
@@ -43,6 +44,8 @@ def sanitize_cell(
     cell: Mapping[str, Any], profile: Profile | None = None
 ) -> dict[str, Any]:
     out = dict(cell)
+    if "harness_events" in out:
+        out["harness_event_count"] = len(out.pop("harness_events"))
     items = cell.get("items") or []
     delivered = {}
     raw = cell.get("response")
@@ -192,6 +195,17 @@ def _reproduce(
 ) -> str:
     run, s = summary["run"], summary["set"]
     own = [a["arm_id"] for a in summary["arms"] if not a["imported"]]
+    run_flags = ""
+    if frozen := manifest.get("baseline"):
+        own = [arm for arm in own if arm not in frozen]
+        run_flags = " --baseline-profile-dir config/insight/profiles@2026-11"
+    native_auth = {
+        entry.get("harness_auth")
+        for entry in manifest["profiles"].values()
+        if entry.get("profile", {}).get("harness") in (claude_code.SPEC.id, codex.SPEC.id)
+    }
+    if len(native_auth) == 1 and (mode := next(iter(native_auth))):
+        run_flags += f" --harness-auth {mode}"
     model = (manifest.get("extractor_model") or "MODEL_ID")
     judge = (run.get("judge") or {}).get("model") or "MODEL_ID"
     descriptor = run.get("judge") or {}
@@ -211,9 +225,12 @@ def _reproduce(
              "| Input | sha256 |", "| --- | --- |", f"| question set `{s['set_id']}` | `{run['set_sha256']}` |",
              f"| shared templates `_shared.json` | `{run.get('shared_sha256')}` |"]
     lines += [f"| profile `{a['arm_id']}` | `{a['profile_sha256']}` |" for a in summary["arms"]]
-    lines += ["", "```sh",
-              f"sew insight run --set {s['set_id']} --arms {','.join(own)} --extractor-model {model} \\",
-              f"  --max-usd {summary['spend'].get('max_usd') or 'N'} --dry-run   # then again with SEW_HARNESS_LIVE=1"]
+    lines += [
+        "",
+        "```sh",
+        f"sew insight run --set {s['set_id']} --arms {','.join(own)} --extractor-model {model}{run_flags} \\",
+        f"  --max-usd {summary['spend'].get('max_usd') or 'N'} --dry-run   # then again with SEW_HARNESS_LIVE=1",
+    ]
     for i in summary["imported"]:
         lines.append(f"sew insight import --run RUN --arm {i['arm_id']} --claims CLAIMS.jsonl "
                      f"--label {json.dumps(i['label'])} --note {json.dumps(i['note'] or '')}")

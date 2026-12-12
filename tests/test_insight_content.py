@@ -130,7 +130,10 @@ def test_run_uses_shared_caps_and_records_the_method(tmp_path):
     profile_dir = tmp_path / "profiles"
     bench = {"item_chars": 45, "page_chars": 60}
     write_json(profile_dir / "_shared.json", {**load_shared().raw, "bench": bench})
-    write_json(profile_dir / "exa.search.json", _profile("exa.search").raw)
+    write_json(
+        profile_dir / "exa.search.json",
+        load_profiles(["exa.search"], directory=FROZEN)["exa.search"].raw,
+    )
     plan = plan_run(_set(), profile_dir=profile_dir, run_root=tmp_path, today=TODAY)
     body = (
         "Unrelated background. " * 20 + "\nCeramic bearing load capacity reached 600 N."
@@ -149,7 +152,7 @@ def test_run_uses_shared_caps_and_records_the_method(tmp_path):
     run_dir = tmp_path / plan["run_id"]
     manifest = read_json(run_dir / "manifest.json")
     cell = read_json(run_dir / "cells/Q1/exa.search.json")
-    assert cell["version"] == manifest["version"] == "insight-run-v3"
+    assert cell["version"] == manifest["version"] == "insight-run-v5"
     assert manifest["bench"] == bench
     (item,) = cell["items"]
     assert item["clip"] == item["page_clip"] == "relevance"

@@ -1,0 +1,18 @@
+{
+  "arm": "tavily",
+  "operation": "search",
+  "endpoint": "POST https://api.tavily.com/search",
+  "headers": {"Authorization": "Bearer <TAVILY_API_KEY>", "X-Session-Id": "{{SESSION_ID}}"},
+  "params": {"query": "{{QUERY}}", "search_depth": "advanced", "chunks_per_source": 3, "max_results": 10, "topic": "general", "include_answer": false, "include_published_date": true, "include_raw_content": false, "auto_parameters": false, "include_usage": true},
+  "freshness_overlay": {"start_date": "{{AFTER_DATE}}"},
+  "query_transform": "verbatim",
+  "post_steps": [{"op": "fetch", "endpoint": "POST https://api.tavily.com/extract", "params": {"urls": "{{TOP_K_URLS}}", "extract_depth": "basic", "query": "{{QUERY}}", "chunks_per_source": 3, "format": "markdown", "include_usage": true}, "top_k": 10, "why": "Query-focused Extract across all ten pages should improve evidence depth beyond the first three."}],
+  "pace_seconds": 0.1,
+  "est_cost_usd_per_question": 0.032,
+  "unverified_fields": {"max_results": {"unverified": true, "note": "API reference says default 10 (0-20); the best-practices page says default 5. We pin 10 explicitly, so the conflict does not matter."}},
+  "variant": "split",
+  "variant_of": "tavily.search",
+  "query_transform_notes": "Three shared facet searches should improve coverage of distinct parts of the question.",
+  "fanout": {"source": "facets", "max_queries": 3, "merge": "round_robin"},
+  "docs": [{"url": "https://docs.tavily.com/documentation/best-practices/best-practices-search", "read_on": "2026-11-11", "supports": "query <1500 chars, splitting, depth choice, chunks, raw content vs extract, auto_parameters pitfall"}]
+}
