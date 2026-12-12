@@ -27,7 +27,16 @@ def _status(question, sources):
     count = len(question["sources"])
     official = sum(sources[url]["tier"] == "official" for url in question["sources"])
     conflict = "verified conflict" if question["conflicts"] else "no verified conflict"
-    return f"{question['strength'].upper()} · {count} verified {'source' if count == 1 else 'sources'} ({official} official) · {conflict}"
+    label = question["strength"].replace("_", " ").upper()
+    return f"{label} · {count} verified {'source' if count == 1 else 'sources'} ({official} official) · {conflict}"
+
+
+def _evidence_mix(mix):
+    kinds = ", ".join(f"{n} {kind}" for kind, n in sorted(mix["by_claim_kind"].items()))
+    tiers = ", ".join(f"{n} {tier}" for tier, n in sorted(mix["by_tier"].items()))
+    if not kinds:
+        return "Evidence mix · No verified clusters"
+    return f"Evidence mix · {kinds} · {tiers}"
 
 
 def _source_details(source):
@@ -76,6 +85,8 @@ def render_markdown(brief):
             f"{_status(q, sources)}{generated}",
             "",
         ]
+        if "evidence_mix" in q:
+            lines += [_evidence_mix(q["evidence_mix"]), ""]
         numbers = {url: index for index, url in enumerate(q["sources"], 1)}
 
         def cite(key):
@@ -147,8 +158,12 @@ def render_html(brief):
         card = [
             f'<article id="{qid}"><h2>{escape(q["id"])} · {escape(q["question"])}</h2>',
             f'<p class="meta">{_status(q, sources)}{generated}</p>',
-            f"<p>{body or escape(q['unanswered_reason'] or '')}</p>",
         ]
+        if "evidence_mix" in q:
+            card.append(
+                f'<p class="meta">{escape(_evidence_mix(q["evidence_mix"]))}</p>'
+            )
+        card.append(f"<p>{body or escape(q['unanswered_reason'] or '')}</p>")
         if q["conflicts"]:
             card += [
                 "<h3>Verified conflicts</h3>",

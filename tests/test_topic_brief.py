@@ -112,9 +112,7 @@ def test_deterministic_rejections_precede_judging(sentence, error, stub_models):
 
 def test_dropped_not_and_scope_are_judged_against_blind_claim_texts(stub_models):
     claims = {
-        "one": [
-            {"text": "Some gardens do not open daily (Exa.search).", "url": URL}
-        ],
+        "one": [{"text": "Some gardens do not open daily (Exa.search).", "url": URL}],
     }
     _, judge = stub_models(
         judgments=[
@@ -328,7 +326,80 @@ def _brief(run, writer, judge, **options):
     )
 
 
-def test_incomplete_grading_blocks_brief_with_existing_evidence(graded_run, stub_models):
+def test_reference_brief_bytes(graded_run, stub_models):
+    _brief(graded_run, *stub_models())
+    outputs = ("brief.json", "BRIEF.md", "brief.html")
+    assert [sha256((graded_run / "brief" / name).read_bytes()) for name in outputs] == [
+        "sha256:1dd350825d851f7d879f58fc616564f75389ed650b5dd2ee5d944a9d6a4be51a",
+        "sha256:1f6f41ef53a3f5696c43ece68cb116aaa309eb9514502c3c5a2dae11af2351fe",
+        "sha256:d6acc562b2ea9dc99599aea5fed77cd50346774e3a310e93e447355e708b31b7",
+    ]
+
+
+def test_practice_brief_shows_verified_cluster_mix_in_every_format(
+    graded_run, stub_models
+):
+    grading = graded_run / "grading"
+    manifest_path = graded_run / "manifest.json"
+    manifest = read_json(manifest_path)
+    manifest["topic"]["kind"] = "practice"
+    write_json(manifest_path, manifest)
+    for qid, kinds in (
+        ("garden-01", {IDS[0]: "measured", IDS[1]: "opinion"}),
+        ("garden-02", {}),
+    ):
+        write_json(
+            grading / "claim-kinds" / f"{qid}.json",
+            {"question_id": qid, "kinds": kinds, "downgraded": []},
+        )
+    write_json(grading / "stance/garden-01.json", {"pairs": []})
+    path = grading / "sources.json"
+    inventory = read_json(path)
+    sources = inventory["sources"]
+    sources[URL]["tier"] = "aggregator"
+    sources[OTHER]["tier"] = "vendor"
+    sources[VISITORS] = {**sources[OTHER], "domain": "visitors.example"}
+    write_json(path, inventory)
+
+    path = grading / "extract/garden-01/exa.search.json"
+    extracted = read_json(path)
+    extracted["claims"] += [{"url": url, "text": CLAIM} for url in (OTHER, VISITORS)]
+    write_json(path, extracted)
+    write_json(
+        grading / "verify/other.json",
+        {"url": OTHER, "verdicts": {CLAIM: 1, NEGATIVE: 1}},
+    )
+    write_json(
+        grading / "verify/visitors.json", {"url": VISITORS, "verdicts": {CLAIM: 1}}
+    )
+    path = grading / "clusters/garden-01.json"
+    groupings = read_json(path)
+    groupings["clusters"][0]["members"] += ["exa.search#4", "exa.search#5"]
+    write_json(path, groupings)
+
+    result = _brief(graded_run, *stub_models())
+    assert result["version"] == 1
+    assert read_json(graded_run / "brief/brief.json") == result
+    first, second = result["questions"]
+    assert first["strength"] == "vendor_only"
+    assert first["evidence_mix"] == {
+        "by_claim_kind": {"measured": 1, "opinion": 1},
+        "by_tier": {"aggregator": 1, "vendor": 2},
+    }
+    assert second["strength"] == "unanswered"
+    assert second["evidence_mix"] == {"by_claim_kind": {}, "by_tier": {}}
+    for name in ("BRIEF.md", "brief.html"):
+        text = (graded_run / "brief" / name).read_text()
+        assert text.count("Evidence mix ·") == 2
+        assert "Evidence mix · 1 measured, 1 opinion · 1 aggregator, 2 vendor" in text
+        assert "Evidence mix · No verified clusters" in text
+        assert "VENDOR ONLY" in text
+        assert "<script" not in text
+
+
+def test_incomplete_grading_blocks_brief_with_existing_evidence(
+    graded_run, stub_models
+):
     write_json(
         graded_run / "grading/completion.json",
         {"incomplete_questions": ["garden-01"]},
@@ -340,7 +411,9 @@ def test_incomplete_grading_blocks_brief_with_existing_evidence(graded_run, stub
     assert not (graded_run / "brief/brief.json").exists()
 
 
-def _add_visitor_evidence(run, *, cluster_id="garden-02-k1", verdict=1, status="captured"):
+def _add_visitor_evidence(
+    run, *, cluster_id="garden-02-k1", verdict=1, status="captured"
+):
     grading = run / "grading"
     write_json(
         grading / "extract/garden-02/exa.search.json",
@@ -408,9 +481,7 @@ def _replace_official_claim(graded_run, text):
 
 
 def test_verbatim_dotted_terms_in_verified_claim_and_question(graded_run, stub_models):
-    text = (
-        "Garden providers use package.json on Node.js and file at regulator.example.gov."
-    )
+    text = "Garden providers use package.json on Node.js and file at regulator.example.gov."
     _replace_official_claim(graded_run, text)
     reply = {
         "answer": [f"{text} [c:{IDS[0]}]", ANSWER[1]],
@@ -515,7 +586,9 @@ def test_staging_reuses_a_run_lock_acquired_through_an_alias(tmp_path):
 def test_bare_dotted_citation_terms_match_case_insensitively():
     from sew.topic.citations import _blind_evidence, _sentence, CitationError
 
-    clusters = {"c1": [{"text": "Configure Node.js", "url": "https://docs.example/Guide"}]}
+    clusters = {
+        "c1": [{"text": "Configure Node.js", "url": "https://docs.example/Guide"}]
+    }
     body, claims, allowed = _sentence("Configure node.js [c:c1].", clusters)
     blind = _blind_evidence(body, claims, allowed, lambda text: text)
     assert blind["claims"] == [blind["sentence"]]
@@ -657,6 +730,49 @@ def test_summary_failure_suppresses_summary_only(graded_run, stub_models):
 )
 def test_strength_order_and_independence(tiers, conflict, expected):
     assert strength([{"domain": d, "tier": t} for d, t in tiers], conflict) == expected
+
+
+@pytest.mark.parametrize(
+    ("tiers", "kinds", "conflict", "expected"),
+    [
+        ("", "", True, "unanswered"),
+        ("vendor aggregator", "measured", True, "contested"),
+        ("practitioner research", "case", True, "contested"),
+        (
+            "vendor vendor vendor vendor vendor vendor vendor vendor vendor vendor",
+            "measured case",
+            False,
+            "vendor_only",
+        ),
+        ("aggregator", "opinion", False, "vendor_only"),
+        ("vendor aggregator", "case", False, "vendor_only"),
+        ("research practitioner", "measured", False, "settled"),
+        ("preferred official", "case", False, "settled"),
+        ("practitioner practitioner", "case", False, "settled"),
+        ("research practitioner", "recommendation opinion", False, "supported"),
+        ("other practitioner", "measured", False, "supported"),
+        ("other other", "opinion", False, "supported"),
+        ("research vendor", "case", False, "supported"),
+        ("official", "opinion", False, "supported"),
+        ("preferred", "recommendation", False, "supported"),
+        ("practitioner vendor aggregator", "case", False, "thin"),
+        ("other vendor", "measured", False, "thin"),
+    ],
+)
+def test_practice_strength_order(tiers, kinds, conflict, expected):
+    sources = [
+        {"domain": f"publisher{index}.example", "tier": tier}
+        for index, tier in enumerate(tiers.split())
+    ]
+    assert strength(sources, conflict, claim_kinds=kinds.split()) == expected
+
+
+def test_practice_strength_groups_publisher_subdomains():
+    sources = [
+        {"domain": host, "tier": "practitioner"}
+        for host in ("reports.publisher.example", "engineering.publisher.example")
+    ]
+    assert strength(sources, False, claim_kinds=["measured"]) == "thin"
 
 
 @pytest.mark.parametrize("top_level", [False, True])

@@ -31,7 +31,8 @@
         "question": {"$ref": "#/$defs/text"},
         "cluster": {"type": ["string", "null"]},
         "generated": {"type": "boolean"},
-        "strength": {"type": "string", "enum": ["unanswered", "contested", "settled", "supported", "thin"]},
+        "strength": {"type": "string", "enum": ["unanswered", "contested", "vendor_only", "settled", "supported", "thin"]},
+        "evidence_mix": {"$ref": "#/$defs/evidence_mix"},
         "answer": {"$ref": "#/$defs/texts"},
         "gaps": {"$ref": "#/$defs/texts"},
         "for_an_expert": {"$ref": "#/$defs/texts"},
@@ -40,6 +41,37 @@
         "citations": {"type": "object", "additionalProperties": {"$ref": "#/$defs/texts"}},
         "sources": {"$ref": "#/$defs/texts"},
         "conflicts": {"type": "array", "items": {"$ref": "#/$defs/conflict"}}
+      },
+      "additionalProperties": false
+    },
+    "cluster_count": {"type": "integer", "minimum": 0},
+    "evidence_mix": {
+      "type": "object",
+      "required": ["by_claim_kind", "by_tier"],
+      "properties": {
+        "by_claim_kind": {
+          "type": "object",
+          "properties": {
+            "measured": {"$ref": "#/$defs/cluster_count"},
+            "case": {"$ref": "#/$defs/cluster_count"},
+            "recommendation": {"$ref": "#/$defs/cluster_count"},
+            "opinion": {"$ref": "#/$defs/cluster_count"}
+          },
+          "additionalProperties": false
+        },
+        "by_tier": {
+          "type": "object",
+          "properties": {
+            "preferred": {"$ref": "#/$defs/cluster_count"},
+            "official": {"$ref": "#/$defs/cluster_count"},
+            "research": {"$ref": "#/$defs/cluster_count"},
+            "practitioner": {"$ref": "#/$defs/cluster_count"},
+            "vendor": {"$ref": "#/$defs/cluster_count"},
+            "aggregator": {"$ref": "#/$defs/cluster_count"},
+            "other": {"$ref": "#/$defs/cluster_count"}
+          },
+          "additionalProperties": false
+        }
       },
       "additionalProperties": false
     },
@@ -95,7 +127,7 @@
         "domain": {"type": "string"},
         "capture_status": {"type": "string", "enum": ["captured"]},
         "capture_date": {"type": ["string", "null"]},
-        "tier": {"type": "string", "enum": ["preferred", "official", "other"]}
+        "tier": {"type": "string", "enum": ["preferred", "official", "research", "practitioner", "vendor", "aggregator", "other"]}
       },
       "additionalProperties": false
     }

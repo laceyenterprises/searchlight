@@ -27,7 +27,7 @@ from ..insight.run import (
 )
 from ..providers import UrllibTransport
 from ..state import default_state_root
-from .catalog import TopicError
+from .catalog import PRACTICE_TIERS, TopicError
 from .freeze import frozen_set_path, read_frozen_topic
 from .guards import OutboundGuard, private_path
 
@@ -189,7 +189,10 @@ def _plan_frozen_run(
     use_saved_model_cap = max_model_calls is None
     if use_saved_model_cap:
         # Two attempts per shared query and one guard rewrite per cell.
-        max_model_calls = len(frozen.questions) * (2 + len(set(arms)))
+        calls_per_question = 2 + len(set(arms))
+        if topic.kind == "practice":
+            calls_per_question += 1  # One batched claim-kind judgment.
+        max_model_calls = len(frozen.questions) * calls_per_question
     if max_model_calls < 0:
         raise TopicError("--max-model-calls must be non-negative")
 
@@ -242,6 +245,7 @@ def _plan_frozen_run(
                 "id": topic.topic,
                 "digest": frozen.raw["topic_digest"],
                 "visibility": topic.visibility,
+                **({"kind": topic.kind} if topic.kind == "practice" else {}),
             },
             "set_digest": set_digest,
             "arms": list(plan["profiles"]),
@@ -533,6 +537,11 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
                 "sources": {
                     "prefer": list(topic.sources.prefer),
                     "avoid": list(topic.sources.avoid),
+                    **{
+                        tier: list(getattr(topic.sources, tier))
+                        for tier in PRACTICE_TIERS
+                        if topic.kind == "practice"
+                    },
                 },
             },
             prepare_cell=queries.prepare,
