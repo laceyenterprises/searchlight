@@ -394,7 +394,9 @@ def test_brave_context_dates_reach_extractor_and_count_toward_budget(sources):
 
 
 @pytest.mark.parametrize("max_results", [10, None])
-def test_perplexity_overfetches_shared_allowance_and_keeps_ten_nonempty_results(max_results):
+def test_perplexity_overfetches_shared_allowance_and_keeps_ten_nonempty_results(
+    max_results,
+):
     profile = _profile(
         "perplexity.search",
         params={**_profile("perplexity.search").params, "max_results": max_results},
@@ -512,7 +514,9 @@ def _answer_stream(*chunks, separator=" "):
         ("brave.research", {"answer": ""}, "empty"),
         (
             "brave.research",
-            _answer_stream("I cannot provide exact figures.", "\n\n", "Load reached 600 N."),
+            _answer_stream(
+                "I cannot provide exact figures.", "\n\n", "Load reached 600 N."
+            ),
             "ok",
         ),
         (
@@ -522,19 +526,41 @@ def _answer_stream(*chunks, separator=" "):
         ),
         ("brave.research", _answer_stream("  ", "\n\n"), "empty"),
         ("brave.research", _answer_stream("Load reached 600 N.", separator=""), "ok"),
+        (
+            "brave.research",
+            "\ufeff: keepalive\n\nevent: message\n"
+            + _answer_stream("I cannot", " ", "answer this question.", separator=""),
+            "refused",
+        ),
         ("brave.research", {"answer": {"found": False, "items": []}}, "empty"),
         (
             "brave.research",
-            {"output": {"content": {"explanation": "I cannot answer.", "answered": False}}},
+            {
+                "output": {
+                    "content": {
+                        "explanation": "I cannot answer.",
+                        "answered": False,
+                        "status_code": 200,
+                    }
+                }
+            },
             "refused",
         ),
         ("brave.research", {"answer": {"match_count": 0}}, "ok"),
         (
             "brave.research",
-            {"choices": [{"message": {"content": (
-                '<thinking>Checking</thinking>'
-                '<answer>{"answer":"I cannot answer."}</answer>'
-            )}}]},
+            {
+                "choices": [
+                    {
+                        "message": {
+                            "content": (
+                                "<thinking>Checking</thinking>"
+                                '<answer>{"answer":"I cannot answer."}</answer>'
+                            )
+                        }
+                    }
+                ]
+            },
             "refused",
         ),
         (
@@ -553,8 +579,27 @@ def test_content_statuses(arm, response, status):
 
 def test_research_answer_schema_fields():
     assert _answer_status({"data": {"summary": "Load reached 600 N."}}) == "ok"
-    parts = [{"text": "Checking evidence.", "thought": True}, {"text": "I cannot answer."}]
+    parts = [
+        {"text": "Checking evidence.", "thought": True},
+        {"text": "I cannot answer."},
+    ]
     assert _answer_status({"candidates": [{"content": {"parts": parts}}]}) == "refused"
+    tool_step = {"type": "google_search_result", "content": [{"text": "Tool output"}]}
+    model_step = {"type": "model_output", "content": parts}
+    image = {"type": "image", "mime_type": "image/png", "data": "eHh4eHh4"}
+    assert _answer_status({"steps": [tool_step]}) == "empty"
+    assert _answer_status({"steps": [tool_step, model_step]}) == "refused"
+    assert _answer_status({"outputs": [*parts, image]}) == "refused"
+
+
+def test_firecrawl_research_classifies_polled_data():
+    transport = Transport(
+        {"id": "firecrawl-run-1", "status": "processing"},
+        {"status": "completed", "data": {"summary": "Load reached 600 N."}},
+    )
+    cell = _cell(_profile("firecrawl.research"), transport)
+    assert len(transport.calls) == 2
+    assert cell["status"] == "ok"
 
 
 def test_empty_and_refused_cells_fail_coverage_and_leave_scored_sample(tmp_path):
