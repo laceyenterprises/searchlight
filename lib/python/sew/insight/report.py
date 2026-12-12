@@ -26,7 +26,7 @@ from ..retrieval_lane import pct, wilson
 from .catalog import InsightError, load_set
 from .capture import page_capture_status
 from .grade import _answer_material, load_claims, supported_claims
-from .run import now, read_json, write_json
+from .run import LEGACY_RUN_VERSION, now, read_json, write_json
 
 SCHEMA_VERSION = 3
 REPORT_VERSION = "insight-report-v3"
@@ -368,6 +368,13 @@ def score(
     arm_rows, metrics = [], {}
     # A set may run some arms on a subset of questions; score each arm on the questions it ran.
     ran = {a: [q for q in qids if (q, a) in cells] for a in arms}
+    version = manifest.get("version", LEGACY_RUN_VERSION)
+    scored = ran
+    if version != LEGACY_RUN_VERSION:
+        scored = {
+            a: [q for q in ran[a] if cells[q, a].get("status") not in {"empty", "refused"}]
+            for a in arms
+        }
     for arm in arms:
         entry = manifest["profiles"][arm]
         profile, imported = entry.get("profile", {}), bool(entry.get("imported"))
@@ -410,7 +417,7 @@ def score(
                                               for c in own if c.get("url")))
 
         def boot(name: str) -> dict[str, Any]:
-            vector = [per_q[arm][q][name] for q in ran[arm]]
+            vector = [per_q[arm][q][name] for q in scored[arm]]
             lo, hi = bootstrap_ci(vector, _seed(grading["seed"], arm, name))
             return {"value": sum(vector), "n": len(vector), "ci95": [lo, hi], "links": insight_links}
 
@@ -427,10 +434,11 @@ def score(
             )
 
         m = {name: boot(name) for name in ("insights", "weighted", "unique_insights", "unique_weighted")}
+        n_scored = len(scored[arm])
         m.update(
             weighted_per_question=plain(
-                round(m["weighted"]["value"] / len(ran[arm]), 2) if ran[arm] else None,
-                len(ran[arm]),
+                round(m["weighted"]["value"] / n_scored, 2) if n_scored else None,
+                n_scored,
                 insight_links,
             ),
             share_of_pool=plain(
@@ -529,7 +537,7 @@ def score(
     tests = []
     for other in ranked[1:]:
         leader = ranked[0]
-        shared = [q for q in ran[leader] if q in ran[other]]  # compare only where both ran
+        shared = [q for q in scored[leader] if q in scored[other]]
         diffs = [per_q[leader][q]["weighted"] - per_q[other][q]["weighted"] for q in shared]
         wins, losses = sum(d > 0 for d in diffs), sum(d < 0 for d in diffs)
         lo, hi = bootstrap_ci(diffs, _seed(grading["seed"], leader, other))
@@ -574,6 +582,8 @@ def score(
         "insight-cluster-v1",
     ):
         key_inputs.append([method_versions, extract_mode, cluster_version])
+    if version != LEGACY_RUN_VERSION:
+        key_inputs.extend((version, manifest.get("bench")))
     key = hashlib.sha256(json.dumps(key_inputs, sort_keys=True).encode()).hexdigest()[
         :16
     ]

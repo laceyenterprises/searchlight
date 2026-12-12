@@ -144,7 +144,9 @@ sew insight publish --run RUN --to reports/YYYY-MM-DD-SLUG/
 1. **Same day, same questions, same budgets.**
    - Every arm gets every question verbatim on one UTC day.
    - Research arms all get one shared research brief.
-   - Search arms get the same top-k and text budgets.
+   - Search arms use the same per-result and fetched-page character budgets. The harness merges
+     duplicate URLs before top-k and retains vendor excerpts and query-relevant passages when
+     clipping. The extractor also reads the publication date when the result supplies one.
 2. **Every vendor at its documented best.** Profiles follow each vendor's own docs, and no vendor
    gets hand-tuned queries, operators or domain lists. The one shared query-writer feeds only the
    vendors whose docs prescribe it.

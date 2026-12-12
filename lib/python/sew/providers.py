@@ -1472,7 +1472,7 @@ class ParallelWebProvider(HttpProvider):
 
 
 class FirecrawlProvider(HttpProvider):
-    """Firecrawl scrape/crawl/extract with scrape-backed search.
+    """Firecrawl scrape and crawl with scrape-backed search.
 
     Wire format verified live 2026-09-19 against ``https://api.firecrawl.dev``:
     the current surface is ``v2``, not ``v1``. ``POST /v2/search`` returns
@@ -1487,19 +1487,18 @@ class FirecrawlProvider(HttpProvider):
             "firecrawl",
             capabilities=ProviderCapabilities(
                 provider_id="firecrawl",
-                operations=frozenset({"search", "fetch", "crawl", "extract", "health"}),
+                operations=frozenset({"search", "fetch", "crawl", "health"}),
                 requires_credential=True,
                 cost_observable=False,
                 units_observable=True,
                 domain_surfaces=frozenset({"firecrawl.category.developer"}),
-                notes=("scrape-backed search plus first-class crawl and extract",),
+                notes=("scrape-backed search plus crawl",),
             ),
             base_url="https://api.firecrawl.dev",
             endpoints={
                 "search": "/v2/search",
                 "fetch": "/v2/scrape",
                 "crawl": "/v2/crawl",
-                "extract": "/v2/extract",
             },
             **kwargs,
         )

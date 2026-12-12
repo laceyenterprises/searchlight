@@ -21,12 +21,14 @@ import re
 import threading
 import time
 import urllib.error
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime
+from email.utils import parsedate_to_datetime
 from functools import partial
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import unquote_plus, urlencode, urlsplit, urlunsplit
 from uuid import uuid4
 
 from ..async_poll import is_valid_async_run_handle
@@ -44,7 +46,16 @@ from ..providers import (
     make_provider,
 )
 from ..state import default_state_root
-from .catalog import _KEY_SLOT, VENDOR_TERMS_STATUS, InsightError, InsightSet, Profile, Shared
+from .catalog import (
+    DEFAULT_BENCH,
+    VENDOR_TERMS_STATUS,
+    _KEY_SLOT,
+    _STOPWORDS,
+    InsightError,
+    InsightSet,
+    Profile,
+    Shared,
+)
 from .catalog import (
     check_sponsor,
     load_profiles,
@@ -54,11 +65,11 @@ from .catalog import (
     placeholders,
     render,
     request_body,
+    slots,
 )
 
-RUN_VERSION = "insight-run-v2"
-ITEM_CHARS = 6000  # per-result returned text kept for extraction, the same for every arm
-PAGE_CHARS = 20000  # per-page text from a fetch post-step
+LEGACY_RUN_VERSION = "insight-run-v2"
+RUN_VERSION = "insight-run-v3"
 RAW_CHARS = 1_000_000
 RETRY_CODES = frozenset({429, 500, 502, 503, 504})
 COMPLETE = frozenset({"ok", "failed"})  # a rerun skips these; anything else is retried
@@ -335,9 +346,9 @@ def _poll(profile, first, transport, headers, deadline, sleep, clock):
 def _walk_items(body: Any) -> list[Mapping[str, Any]]:
     """Fallback for response shapes no adapter knows: any object with a web URL."""
     found: list[Mapping[str, Any]] = []
-    stack = [body]
+    stack = deque([body])
     while stack:
-        node = stack.pop(0)
+        node = stack.popleft()
         if isinstance(node, Mapping):
             if str(node.get("url") or "").startswith("http"):
                 found.append(node)
@@ -352,13 +363,36 @@ _TEXT_KEYS = ("snippet", "text", "content", "markdown", "full_content", "raw_con
               "snippets", "excerpts", "description")
 # A fetched page: the body before any excerpt view an adapter put in `snippet`.
 _PAGE_KEYS = ("full_content", "raw_content", "markdown", "text", "content", *_TEXT_KEYS)
+_EXCERPT_KEYS = ("highlights", "description", "summary", "excerpts", "chunks")
+_MARKDOWN_LINK = re.compile(r"!?\[([^\[\]\n]*)\]\((?:\\.|[^()\\\n]|\([^()\n]*\))*\)")
+_REFERENCE_LINK = re.compile(r"!?\[([^\[\]\n]*)\]\[([^\[\]\n]*)\]")
+_REFERENCE_DEF = re.compile(r"^\s*\[([^\[\]]+)\]:\s+\S+")
+_NAVIGATION = re.compile(
+    r"(?:skip to (?:main )?(?:content|navigation|footer)|skip navigation|"
+    r"(?:open |close )?menu|sign in|log in|sign up|search|home|back to top|"
+    r"privacy policy|terms (?:of use|of service)|cookie (?:settings|policy|preferences)|"
+    r"all rights reserved)[.!]?",
+    re.I,
+)
+_WORD = re.compile(r"[^\W_]+(?:[.+-][^\W_]+)*")
 
 
-def _normalized(profile: Profile, body: Any) -> list[Mapping[str, Any]]:
+def _normalized(
+    profile: Profile, body: Any, *, legacy: bool = False
+) -> list[Mapping[str, Any]]:
     """Response records through the vendor adapter's own parser, else a generic walk."""
-    adapter = make_provider("brave" if profile.credential == "brave-answers" else profile.credential)
+    adapter = make_provider(
+        "brave" if profile.credential == "brave-answers" else profile.credential
+    )
+    if not legacy and profile.credential == "brave" and isinstance(body, Mapping):
+        if grounding := _walk_items(body.get("grounding")):
+            return [adapter._normalize_item(item) for item in grounding]
     raw = [adapter._normalize_item(i) for i in adapter._extract_items(body)]
     if not any(str(i.get("url") or "").startswith("http") for i in raw):
+        if not legacy and isinstance(body, Mapping):
+            body = {
+                k: v for k, v in body.items() if k not in ("errors", "failed_results")
+            }
         raw += [adapter._normalize_item(i) for i in _walk_items(body)]
     return raw
 
@@ -373,22 +407,260 @@ def _text(item: Mapping[str, Any], keys: tuple[str, ...] = _TEXT_KEYS) -> str:
     return ""
 
 
-def items_from(profile: Profile, body: Any) -> list[dict[str, Any]]:
-    """The first ``top_k`` unique result URLs in returned order, at a common text budget."""
+def _legacy_items(profile: Profile, body: Any, limit: int) -> list[dict[str, Any]]:
     items: dict[str, dict[str, Any]] = {}
-    for item in _normalized(profile, body):
+    for item in _normalized(profile, body, legacy=True):
         url = str(item.get("url") or item.get("link") or "")
         if not url.startswith("http"):
             continue
         text = _text(item)
         if url in items:  # a multi-query or multi-section response repeats URLs
             if len(text) > items[url]["chars_delivered"]:
-                items[url].update(text=text[:ITEM_CHARS], chars_delivered=len(text))
+                items[url].update(text=text[:limit], chars_delivered=len(text))
             continue
-        items[url] = {"url": url, "title": str(item.get("title") or "")[:300],
-                      "published": item.get("published_at") or item.get("publishedDate"),
-                      "text": text[:ITEM_CHARS], "chars_delivered": len(text)}
+        items[url] = {
+            "url": url,
+            "title": str(item.get("title") or "")[:300],
+            "published": item.get("published_at") or item.get("publishedDate"),
+            "text": text[:limit],
+            "chars_delivered": len(text),
+        }
     return list(items.values())[: profile.top_k]
+
+
+def _url_key(url: str) -> str | None:
+    """Compare canonical URLs while preserving the first vendor URL for attribution and fetch."""
+    try:
+        parts = urlsplit(url)
+        host = parts.hostname
+        port = parts.port
+    except ValueError:
+        return None
+    if parts.scheme not in ("http", "https") or not host:
+        return None
+    host = host.removeprefix("www.")
+    authority = f"[{host}]" if ":" in host else host
+    if port is not None and (parts.scheme, port) not in (("http", 80), ("https", 443)):
+        authority += f":{port}"
+    query = []
+    for param in parts.query.split("&"):
+        name = unquote_plus(param.partition("=")[0]).lower()
+        if param and name not in ("ref", "gclid") and not name.startswith("utm_"):
+            query.append(param)
+    return urlunsplit(("https", authority, parts.path.rstrip("/"), "&".join(query), ""))
+
+
+def _iso_date(*values: Any) -> str | None:
+    for value in values:
+        if not isinstance(value, str):
+            continue
+        value = value.strip()
+        try:
+            return datetime.fromisoformat(value).date().isoformat()
+        except ValueError:
+            try:
+                return parsedate_to_datetime(value).date().isoformat()
+            except (TypeError, ValueError, OverflowError):
+                continue
+    return None
+
+
+def _brave_dates(profile: Profile, body: Any) -> dict[str, str]:
+    if profile.credential != "brave" or not isinstance(body, Mapping):
+        return {}
+    sources = body.get("sources")
+    if isinstance(sources, Mapping):
+        sources = (
+            {**source, "url": url}
+            for url, source in sources.items()
+            if isinstance(source, Mapping)
+        )
+    elif not isinstance(sources, list):
+        return {}
+    dates = {}
+    for source in sources:
+        if not isinstance(source, Mapping):
+            continue
+        age = source.get("age")
+        candidates = age[1:2] + age[3:4] if isinstance(age, list) else [age]
+        key = _url_key(str(source.get("url") or ""))
+        if key and (published := _iso_date(*candidates, source.get("page_age"))):
+            dates.setdefault(key, published)
+    return dates
+
+
+def _published(profile: Profile, item: Mapping[str, Any]) -> str | None:
+    if profile.credential == "firecrawl":
+        metadata = item.get("metadata")
+        metadata = metadata if isinstance(metadata, Mapping) else {}
+        # The adapter can use modifiedTime as a fallback. Keep publication metadata here.
+        return _iso_date(
+            item.get("publishedDate"),
+            *(
+                metadata.get(key)
+                for key in (
+                    "publishedTime",
+                    "article:published_time",
+                    "datePublished",
+                    "published_time",
+                    "published",
+                    "citation_online_date",
+                    "track-metadata-page_first_published",
+                    "uploadDate",
+                )
+            ),
+        )
+    return _iso_date(
+        item.get("publishedDate"), item.get("published_at"), item.get("page_age")
+    )
+
+
+def _passages(text: str) -> Iterable[str]:
+    """Strip link syntax and repeated page chrome before scoring or cutting."""
+    lines = text.splitlines()
+    references = {
+        m[1].casefold() for line in lines if (m := _REFERENCE_DEF.match(line))
+    }
+    for line in lines:
+        if _REFERENCE_DEF.match(line):
+            continue
+        anchors = _MARKDOWN_LINK.findall(line)
+        if len(anchors) > 1 and not _MARKDOWN_LINK.sub("", line).strip(" \t|*#-"):
+            if all(len(anchor.split()) <= 3 for anchor in anchors):
+                continue  # compact link menus and footer rows
+        # Repeated passes also unwrap linked images.
+        while True:
+            plain = _MARKDOWN_LINK.sub(r"\1", line)
+            if line == plain:
+                break
+            line = plain
+        line = _REFERENCE_LINK.sub(
+            lambda m: m[1] if (m[2] or m[1]).casefold() in references else m[0], line
+        )
+        line = " ".join(line.split())
+        label = line.strip("#*_- |")
+        if label and not _NAVIGATION.fullmatch(label):
+            yield line
+
+
+def _text_parts(
+    item: Mapping[str, Any], fields: tuple[str, ...], *, page: bool = False
+):
+    """Select text and flag vendor excerpts so they keep priority when clipped."""
+    excerpts = [text for key in _EXCERPT_KEYS if (text := _text(item, (key,)))]
+    if fields:
+        chosen = [
+            (text, key in _EXCERPT_KEYS)
+            for key in dict.fromkeys((*fields, *_EXCERPT_KEYS))
+            if (text := _text(item, (key,)))
+        ]
+        if chosen:
+            return chosen
+    text = _text(item, _PAGE_KEYS if page else _TEXT_KEYS)
+    if page or not text:
+        return [(excerpt, True) for excerpt in excerpts if excerpt != text] + [
+            (text, text in excerpts)
+        ]
+    snippet = text == _text(item, ("snippet", "snippets"))
+    full_page = text == _text(item, ("full_content", "raw_content", "markdown"))
+    return [(text, text in excerpts or (snippet and not full_page))]
+
+
+def _terms(text: str) -> set[str]:
+    return {
+        word
+        for word in _WORD.findall(text.casefold())
+        if len(word) > 1 and word not in _STOPWORDS
+    }
+
+
+def _clip(
+    parts: list[tuple[str, bool]], terms: set[str], limit: int
+) -> tuple[str, str]:
+    paragraphs: dict[str, bool] = {}
+    for text, excerpt in parts:
+        for passage in _passages(text):
+            paragraphs[passage] = paragraphs.get(passage, False) or excerpt
+    full = "\n".join(paragraphs)
+    if len(full) <= limit:
+        return full, "none"
+    ordered = sorted(
+        paragraphs,
+        key=lambda p: (
+            not paragraphs[p],
+            0 if paragraphs[p] else -len(_terms(p) & terms),
+        ),
+    )
+    kept = []
+    left = limit
+    for paragraph in ordered:
+        kept.append(paragraph[:left].rstrip())
+        left -= len(kept[-1]) + 1  # separator for the next passage
+        if left <= 0:
+            break
+    text = "\n".join(kept)
+    return text, "head" if full.startswith(text) else "relevance"
+
+
+def items_from(
+    profile: Profile,
+    body: Any,
+    *,
+    query: str = "",
+    limit: int = DEFAULT_BENCH["item_chars"],
+    legacy: bool = False,
+    metrics: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Merge canonical duplicates before cutting or taking the first results in vendor order."""
+    if legacy:
+        return _legacy_items(profile, body, limit)
+    dates = _brave_dates(profile, body)
+    items: dict[str, dict[str, Any]] = {}
+    passages: dict[str, list[tuple[str, bool]]] = {}
+    duplicates = 0
+    for item in _normalized(profile, body):
+        url = str(item.get("url") or item.get("link") or "")
+        key = _url_key(url)
+        if not key:
+            continue
+        title = str(item.get("title") or "")[:300]
+        published = dates.get(key) or _published(profile, item)
+        if key in items:
+            duplicates += 1
+            items[key]["title"] = items[key]["title"] or title
+            items[key]["published"] = items[key]["published"] or published
+        else:
+            items[key] = {"url": url, "title": title, "published": published}
+            passages[key] = []
+        passages[key].extend(_text_parts(item, profile.text_fields))
+    if metrics is not None:
+        metrics["duplicates_merged"] = duplicates
+
+    terms = _terms(query)
+    results = []
+    top_k = min(profile.keep_unique or profile.top_k, profile.top_k)
+    for key, result in items.items():
+        # The extractor already reads text. Reserve space for its publication-date line.
+        date_line = (
+            f"Published: {result['published']}\n\n" if result["published"] else ""
+        )
+        if len(date_line) >= limit:
+            date_line = ""
+        text, clip = _clip(passages[key], terms, limit - len(date_line))
+        if profile.keep_unique and not text:
+            continue
+        if text:
+            text = date_line + text
+        result.update(
+            text=text,
+            chars_delivered=sum(len(part) for part, _ in passages[key]),
+            chars_kept=len(text),
+            clip=clip,
+        )
+        results.append(result)
+        if len(results) == top_k:
+            break
+    return results
 
 
 def _skip(url: str, domains: Iterable[str]) -> bool:
@@ -422,9 +694,48 @@ def _cost(profile: Profile, bodies: list[Any], billed_calls: int) -> dict[str, A
     return {"usd": usd, "basis": "measured", "credits": credits}
 
 
-def _post_steps(profile, items, values, transport, headers, sleep, cost_bodies) -> int:
+def _fetch_errors(body: Any, op: str) -> dict[str, Any]:
+    if not isinstance(body, Mapping):
+        return {}
+    errors = {}
+    for field in ("errors", "failed_results"):
+        entries = body.get(field)
+        if isinstance(entries, list):
+            for entry in entries:
+                if isinstance(entry, Mapping) and (
+                    key := _url_key(str(entry.get("url") or ""))
+                ):
+                    errors[key] = dict(entry)
+    if op == "perplexity_context":
+        for entry in body.get("results") or ():
+            if isinstance(entry, Mapping) and (
+                key := _url_key(str(entry.get("url") or ""))
+            ):
+                status = entry.get("status")
+                if isinstance(status, Mapping) and status.get("type") not in (
+                    None,
+                    "ok",
+                ):
+                    errors[key] = dict(status)
+    return errors
+
+
+def _post_steps(
+    profile,
+    items,
+    values,
+    transport,
+    headers,
+    sleep,
+    cost_bodies,
+    *,
+    query="",
+    limit,
+    legacy=False,
+) -> int:
     """Fetch the top results' pages: one batch call for {{TOP_K_URLS}}, else one per {{URL}}."""
     calls = 0
+    terms = _terms(query)
     for step in profile.post_steps:
         method, _, url = step["endpoint"].strip().rpartition(" ")
         targets = [i for i in items[: int(step.get("top_k") or 3)]
@@ -450,20 +761,137 @@ def _post_steps(profile, items, values, transport, headers, sleep, cost_bodies) 
                     t["post_step"] = f"fetch_failed_{getattr(got, 'status_code', error)}"
                 continue
             cost_bodies.append(got.body)
-            fetched = _normalized(profile, got.body)
-            pages = {str(p.get("url") or "").rstrip("/"): _text(p, _PAGE_KEYS) for p in fetched}
+            fetched = _normalized(profile, got.body, legacy=legacy)
+            url_key = (lambda u: u.rstrip("/")) if legacy else _url_key
+            pages = {url_key(str(p.get("url") or "")): p for p in fetched}
+            errors = {} if legacy else _fetch_errors(got.body, step["op"])
             for t in batch:
-                text = pages.get(t["url"].rstrip("/"))
-                if text is None and len(batch) == 1 and fetched:
-                    text = _text(fetched[0], _PAGE_KEYS)  # a single-page response may omit the URL
+                key = url_key(t["url"])
+                if key in errors:
+                    t["post_step"] = "fetch_failed"
+                    t.setdefault("fetch_errors", []).append(errors[key])
+                    continue
+                page = pages.get(key)
+                if page is None and len(batch) == 1:
+                    # A single-page response may omit a URL. Never attach a different named page.
+                    page = fetched[0] if legacy and fetched else pages.get(None)
+                if legacy:
+                    text = _text(page or {}, _PAGE_KEYS)
+                    if text:
+                        t["page_text"], t["page_chars_delivered"] = (
+                            text[:limit],
+                            len(text),
+                        )
+                    t["post_step"] = "fetched" if text else "fetch_empty"
+                    continue
+                parts = _text_parts(page or {}, (), page=True)
+                body_text = parts[-1:]
+                text, clip = _clip(body_text, terms, limit)
+                if len(parts) > 1 and (not text or clip != "none"):
+                    text, clip = _clip(parts, terms, limit)
+                    body_text = parts
                 t["post_step"] = "fetched" if text else "fetch_empty"
                 if text:
-                    t["page_text"], t["page_chars_delivered"] = text[:PAGE_CHARS], len(text)
+                    t.update(
+                        page_text=text,
+                        page_chars_delivered=sum(len(part) for part, _ in body_text),
+                        page_chars_kept=len(text),
+                        page_clip=clip,
+                    )
     return calls
 
 
-def _headers(profile: Profile, secret: str) -> dict[str, str]:
-    raw = profile.headers or {"Authorization": "Bearer <KEY>"}
+_REFUSAL = re.compile(
+    r"^(?:(?:i['’]m sorry|sorry)[,.]?\s*(?:but\s+)?)?"
+    r"(?:(?:i|we) (?:can(?:not|['’]t)|(?:am|are) unable to)|i['’]m unable to) "
+    r"(?:answer|provide|comply|help|assist|complete|fulfill|fulfil|search|access|respond)\b",
+    re.I,
+)
+_ANSWER_TAG = re.compile(r"<answer>(.*?)</answer>", re.S)
+_ANSWER_TRACE = re.compile(
+    r"<(queries|analyzing|thinking|progress|usage|blindspots)>.*?</\1>", re.S
+)
+_ANSWER_FIELDS = (
+    "answer",
+    "output_text",
+    "text",
+    "content",
+    "output",
+    "data",
+    "choices",
+    "message",
+    "result",
+    "response",
+    "findings",
+    "report",
+    "structured",
+)
+_STRUCTURED_ANSWER_FIELDS = frozenset({"answer", "content", "findings", "structured"})
+
+
+def _answer_status(body: Any) -> str:
+    """Identify an absent answer or an explicit refusal in JSON or an answer stream."""
+    if isinstance(body, str):
+        if body.lstrip().startswith("data:"):
+            chunks = []
+            for line in body.splitlines():
+                if line.startswith("data: {"):
+                    try:
+                        chunk = json.loads(line[6:])
+                    except ValueError:
+                        continue
+                    chunks.extend(_answer_text(chunk, stream=True))
+            body = "".join(chunks)
+        if match := _ANSWER_TAG.search(body):
+            body = match[1].strip()
+        else:
+            body = _ANSWER_TRACE.sub("", body)
+        if body.lstrip().startswith(("{", "[")):
+            try:
+                body = json.loads(body)
+            except ValueError:
+                pass
+    texts = list(_answer_text(body))
+    if not texts:
+        return "empty"
+    return "refused" if all(_is_refusal(text) for text in texts) else "ok"
+
+
+def _is_refusal(text: str) -> bool:
+    text = text.strip()
+    if text.startswith("Published: "):
+        _, _, text = text.partition("\n\n")
+    return "\n" not in text and bool(_REFUSAL.match(text))
+
+
+def _answer_text(
+    node: Any, *, stream: bool = False, structured: bool = False
+) -> Iterable[str]:
+    if isinstance(node, str) and node.strip():
+        yield node
+    elif structured and isinstance(node, (float, int)):
+        yield str(node)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _answer_text(value, stream=stream, structured=structured)
+    elif isinstance(node, Mapping):
+        if node.get("type") in ("reasoning", "search_results", "fetch_url_results"):
+            return
+        if node.get("refusal"):
+            yield "I cannot answer."
+        keys = (*_ANSWER_FIELDS, "delta") if stream else _ANSWER_FIELDS
+        # Structured answers can have vendor-generated field names inside the content.
+        if structured and not any(key in node for key in (*keys, "refusal")):
+            keys = tuple(key for key in node if key not in ("type", "annotations"))
+        for key in keys:
+            yield from _answer_text(
+                node.get(key),
+                stream=stream,
+                structured=structured or key in _STRUCTURED_ANSWER_FIELDS,
+            )
+
+
+def _headers(raw: Mapping[str, Any], secret: str) -> dict[str, str]:
     return {k: _KEY_SLOT.sub(lambda _: secret, str(v)) for k, v in raw.items()}
 
 
@@ -477,6 +905,8 @@ def execute_cell(
     sleep: Callable[[float], None] = time.sleep,
     clock: Callable[[], float] = time.monotonic,
     avoid_domains: tuple[str, ...] | None = None,
+    bench: Mapping[str, int] = DEFAULT_BENCH,
+    legacy_content: bool = False,
 ) -> dict[str, Any]:
     if profile.terms_pending:
         return {
@@ -489,14 +919,28 @@ def execute_cell(
 
         profile = resolve_gemini_project(profile)
     body = request_body(profile, question, values)
+    header_templates = render(profile.headers, values)
+    if unresolved := slots(header_templates):
+        raise InsightError(
+            f"{profile.arm_id}: unresolved header placeholder(s) {sorted(unresolved)}"
+        )
     record: dict[str, Any] = {
-        "version": RUN_VERSION, "arm_id": profile.arm_id, "question_id": question["id"],
-        "profile_sha256": profile.sha256, "date": datetime.now(UTC).date().isoformat(),
+        "version": LEGACY_RUN_VERSION if legacy_content else RUN_VERSION,
+        "arm_id": profile.arm_id,
+        "question_id": question["id"],
+        "profile_sha256": profile.sha256,
+        "date": datetime.now(UTC).date().isoformat(),
         "started_at": now(),
-        "request": {"method": profile.method, "url": profile.endpoint, "headers": profile.headers,
-                    "body": body},
+        "request": {
+            "method": profile.method,
+            "url": profile.endpoint,
+            "headers": header_templates,
+            "body": body,
+        },
         "cost": {"usd": 0.0, "basis": "none", "credits": 0.0},
     }
+    if profile.kind == "results" and not legacy_content:
+        record.update(duplicates_merged=0, dated_item_share=0.0)
     try:
         secret, _ = resolver.resolve(profile.credential)
     except CredentialUnavailable as exc:
@@ -506,7 +950,7 @@ def execute_cell(
         from .native import harness_cell
 
         return harness_cell(profile, record, secret=secret, clock=clock)
-    headers = _headers(profile, secret)
+    headers = _headers(header_templates or {"Authorization": "Bearer <KEY>"}, secret)
     if profile.max_resumes is not None:
         from .native import anthropic_cell
 
@@ -543,10 +987,47 @@ def execute_cell(
     final = response.body if response is not None else None
     cost_bodies, billed, items = [final], 1, []
     if status == "ok" and profile.kind == "results":
-        items = items_from(profile, final)
+        query = f"{question['text']}\n{values.get('OBJECTIVE') or ''}"
+        items = items_from(
+            profile,
+            final,
+            query=query,
+            limit=bench["item_chars"],
+            legacy=legacy_content,
+            metrics=record,
+        )
         if avoid_domains:
             items = [item for item in items if not _skip(item["url"], avoid_domains)]
-        billed += _post_steps(profile, items, values, transport, headers, sleep, cost_bodies)
+        billed += _post_steps(
+            profile,
+            items,
+            values,
+            transport,
+            headers,
+            sleep,
+            cost_bodies,
+            query=query,
+            limit=bench["page_chars"],
+            legacy=legacy_content,
+        )
+        if not legacy_content:
+            record["dated_item_share"] = (
+                sum(bool(i["published"]) for i in items) / len(items) if items else 0.0
+            )
+            evidence = [
+                i[key] for i in items for key in ("text", "page_text") if i.get(key)
+            ]
+            if not evidence or all(_is_refusal(text) for text in evidence):
+                status = (
+                    "refused"
+                    if evidence or _answer_status(final) == "refused"
+                    else "empty"
+                )
+                error = status
+    elif status == "ok" and not legacy_content:
+        status = _answer_status(final)
+        if status != "ok":
+            error = status
     notices = final.get("notices") if isinstance(final, Mapping) else None
     raw = json.dumps(final, default=str)
     redact_before_truncation = avoid_domains is not None or native_http
@@ -639,11 +1120,19 @@ def _manifest(run_dir, iset: InsightSet, shared: Shared, profiles, qids, run_dat
                 raise InsightError(f"profile {arm_id} changed since run {run_dir.name} began; "
                                    "start a new run")
     else:
-        manifest = {"version": RUN_VERSION, "run_id": run_dir.name, "set_id": iset.set_id,
-                    "set_sha256": iset.sha256, "shared_sha256": shared.sha256,
-                    "shared": shared.raw, "run_date": run_date.isoformat(), "created_at": now(),
-                    "questions": [], "profiles": {},
-                    "bench": {"item_chars": ITEM_CHARS, "page_chars": PAGE_CHARS}}
+        manifest = {
+            "version": LEGACY_RUN_VERSION if shared.legacy_content else RUN_VERSION,
+            "run_id": run_dir.name,
+            "set_id": iset.set_id,
+            "set_sha256": iset.sha256,
+            "shared_sha256": shared.sha256,
+            "shared": shared.raw,
+            "run_date": run_date.isoformat(),
+            "created_at": now(),
+            "questions": [],
+            "profiles": {},
+            "bench": dict(shared.bench),
+        }
     manifest["extractor_model"] = manifest.get("extractor_model") or extractor_model
     manifest["questions"] = sorted(set(manifest["questions"]) | set(qids))
     for arm_id, profile in profiles.items():
@@ -771,6 +1260,7 @@ def run(
     if manifest_fields:
         manifest.update(manifest_fields)
     save_json(run_dir / "manifest.json", manifest)
+    version = manifest.get("version", LEGACY_RUN_VERSION)
     run_date = date.fromisoformat(manifest["run_date"])
     if plan["query_writer_questions"]:
         model = writer()
@@ -815,7 +1305,7 @@ def run(
                 else:
                     save(
                         {
-                            "version": RUN_VERSION,
+                            "version": version,
                             "arm_id": arm_id,
                             "question_id": qid,
                             "status": "blocked_term",
@@ -840,9 +1330,14 @@ def run(
                 extractor_model=manifest["extractor_model"],
             )
         if not ledger.reserve(arm_id, profile.est_cost_usd):
-            record = {"version": RUN_VERSION, "arm_id": arm_id, "question_id": qid,
-                      "status": "skipped_cap", "error_class": "spend_cap",
-                      "cost": {"usd": 0.0, "basis": "none"}}
+            record = {
+                "version": version,
+                "arm_id": arm_id,
+                "question_id": qid,
+                "status": "skipped_cap",
+                "error_class": "spend_cap",
+                "cost": {"usd": 0.0, "basis": "none"},
+            }
         else:
             try:
                 record = execute_cell(
@@ -853,10 +1348,12 @@ def run(
                     resolver=resolver,
                     sleep=sleep,
                     avoid_domains=avoid_domains,
+                    bench=manifest.get("bench", shared.bench),
+                    legacy_content=version == LEGACY_RUN_VERSION,
                 )
             except Exception as exc:  # noqa: BLE001 - one bad cell must not end the run
                 record = {
-                    "version": RUN_VERSION,
+                    "version": version,
                     "arm_id": arm_id,
                     "question_id": qid,
                     "status": "error",

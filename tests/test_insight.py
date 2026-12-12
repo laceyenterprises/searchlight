@@ -103,7 +103,9 @@ def test_run_records_cells_and_never_writes_a_key(tmp_path):
     assert exa["request"]["body"] == {"query": "How do background coding agents work?", "numResults": 10}
     assert exa["request"]["headers"] == {"x-api-key": "<EXA_API_KEY>", "Exa-Beta": "dyn"}
     assert [i["url"] for i in exa["items"]] == ["https://a.example/1", "https://b.example/2"]
-    assert exa["items"][0]["page_text"] == PAGES["https://a.example/1"] + LONG
+    assert (
+        exa["items"][0]["page_text"] == (PAGES["https://a.example/1"] + LONG).rstrip()
+    )
     assert "page_text" not in exa["items"][1]
     assert exa["notices"] == ["site: operator dropped"]
     sent = next(c for c in transport.calls if c[1] == "https://api.exa.ai/search")

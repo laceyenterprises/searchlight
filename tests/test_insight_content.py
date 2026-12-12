@@ -1,0 +1,543 @@
+"""Search evidence delivered by the insight runner, using synthetic responses."""
+
+from datetime import date
+
+import pytest
+
+from sew.insight.catalog import (
+    InsightError,
+    InsightSet,
+    load_profiles,
+    load_shared,
+    parse_profile,
+    placeholders,
+)
+from sew.insight.grade import extract_cell
+from sew.insight.report import score
+from sew.insight.run import (
+    execute_cell,
+    items_from,
+    plan_run,
+    read_json,
+    run,
+    write_json,
+)
+from sew.providers import HttpResponse
+
+from conftest import MODULE_ROOT
+
+
+FROZEN = MODULE_ROOT / "config/insight/profiles@2026-11"
+QUESTION = {"id": "Q1", "text": "Which ceramic bearing tests measured load capacity?"}
+TODAY = date(2026, 12, 12)
+URL = "https://example.test/article"
+
+
+class Resolver:
+    def resolve(self, credential):
+        return "test-credential", "fixture"
+
+
+class Transport:
+    def __init__(self, *responses):
+        self.responses = iter(responses)
+        self.calls = []
+
+    def request(self, method, url, *, headers, json_body, timeout_seconds):
+        self.calls.append((method, url, headers, json_body))
+        return HttpResponse(200, next(self.responses))
+
+
+def _profile(arm, **overrides):
+    profile = load_profiles([arm])[arm]
+    return (
+        parse_profile({**profile.raw, **overrides}, "fixture") if overrides else profile
+    )
+
+
+def _set():
+    return InsightSet(
+        "synthetic", "Synthetic", "set-hash", "Engineering evidence", (QUESTION,)
+    )
+
+
+def _cell(profile, transport, *, bench=None):
+    values = placeholders(
+        QUESTION,
+        profile,
+        load_shared(),
+        TODAY,
+        writer={
+            "objective": QUESTION["text"],
+            "keyword_queries": ["ceramic load tests", "bearing load"],
+        },
+    )
+    return execute_cell(
+        profile,
+        QUESTION,
+        values=values,
+        transport=transport,
+        resolver=Resolver(),
+        sleep=lambda _: None,
+        **({"bench": bench} if bench else {}),
+    )
+
+
+def test_frozen_run_reproduces_item_and_page_defaults(tmp_path):
+    plan = plan_run(
+        _set(),
+        arms=["exa.search"],
+        profile_dir=FROZEN,
+        run_root=tmp_path,
+        today=TODAY,
+    )
+    item = "[Menu](https://example.test/menu)\n" + "item " * 2000
+    page = "  " + ("page " * 5000)
+    published = "2026-11-10T06:00:00.000Z"
+    transport = Transport(
+        {"results": [{"url": URL, "text": item, "publishedDate": published}]},
+        {"results": [{"url": URL, "text": page}]},
+    )
+    run(
+        plan,
+        transport=transport,
+        resolver=Resolver(),
+        sleep=lambda _: None,
+        progress=None,
+    )
+    run_dir = tmp_path / plan["run_id"]
+    manifest = read_json(run_dir / "manifest.json")
+    cell = read_json(run_dir / "cells/Q1/exa.search.json")
+    assert manifest["bench"] == {"item_chars": 6000, "page_chars": 20000}
+    assert cell["version"] == manifest["version"] == "insight-run-v2"
+    assert cell["items"] == [
+        {
+            "url": URL,
+            "title": "",
+            "published": published,
+            "text": item[:6000],
+            "chars_delivered": len(item),
+            "page_text": page[:20000],
+            "page_chars_delivered": len(page),
+            "post_step": "fetched",
+        }
+    ]
+
+
+def test_run_uses_shared_caps_and_records_the_method(tmp_path):
+    profile_dir = tmp_path / "profiles"
+    bench = {"item_chars": 45, "page_chars": 60}
+    write_json(profile_dir / "_shared.json", {**load_shared().raw, "bench": bench})
+    write_json(profile_dir / "exa.search.json", _profile("exa.search").raw)
+    plan = plan_run(_set(), profile_dir=profile_dir, run_root=tmp_path, today=TODAY)
+    body = (
+        "Unrelated background. " * 20 + "\nCeramic bearing load capacity reached 600 N."
+    )
+    transport = Transport(
+        {"results": [{"url": URL, "text": body}]},
+        {"results": [{"url": URL, "text": body}]},
+    )
+    run(
+        plan,
+        transport=transport,
+        resolver=Resolver(),
+        sleep=lambda _: None,
+        progress=None,
+    )
+    run_dir = tmp_path / plan["run_id"]
+    manifest = read_json(run_dir / "manifest.json")
+    cell = read_json(run_dir / "cells/Q1/exa.search.json")
+    assert cell["version"] == manifest["version"] == "insight-run-v3"
+    assert manifest["bench"] == bench
+    (item,) = cell["items"]
+    assert item["clip"] == item["page_clip"] == "relevance"
+    assert item["chars_kept"] <= 45 and item["page_chars_kept"] <= 60
+
+
+def test_link_labels_survive_cleanup_and_navigation_disappears():
+    body = {
+        "results": [
+            {
+                "url": URL,
+                "text": (
+                    "[Skip to main content](#main)\n[Home](/) | [Log in](/login)\n\n"
+                    "See    [test notes](https://example.test/a_(test)) and "
+                    "[![load chart](chart.png)](https://example.test/chart).\n"
+                    "See [test notes][results] again.\n[results]: https://example.test/a\n"
+                    "See [test notes][results] again.\nPrivacy policy"
+                ),
+            }
+        ]
+    }
+    (item,) = items_from(_profile("exa.search"), body)
+    assert item["text"] == "See test notes and load chart.\nSee test notes again."
+    assert item["chars_kept"] == len(item["text"]) < item["chars_delivered"]
+    assert item["clip"] == "none"
+
+
+def test_relevance_clipping_ranks_vendor_excerpts_then_query_overlap():
+    body = {
+        "data": {
+            "web": [
+                {
+                    "url": URL,
+                    "description": "The vendor highlighted this passage.",
+                    "markdown": "Background detail. " * 15
+                    + "\n\nCeramic bearing load capacity reached 600 N.",
+                }
+            ]
+        }
+    }
+    (item,) = items_from(
+        _profile("firecrawl.search"), body, query=QUESTION["text"], limit=88
+    )
+    assert (
+        item["text"]
+        == "The vendor highlighted this passage.\nCeramic bearing load capacity reached 600 N.\nBackgr"
+    )
+    assert item["clip"] == "relevance" and item["chars_kept"] == 88
+    body = {"results": [{"url": URL, "text": "First passage.\nSecond passage."}]}
+    (item,) = items_from(_profile("exa.search"), body, query="ceramic", limit=13)
+    assert item["text"] == "First passage"
+    assert item["clip"] == "head"
+
+
+def test_text_fields_join_vendor_fields_in_configured_order_and_fall_back():
+    body = {
+        "data": {
+            "web": [
+                {
+                    "url": URL,
+                    "description": "Description",
+                    "summary": "Summary",
+                    "highlights": ["First highlight", "Second highlight"],
+                    "chunks": ["Chunk"],
+                    "excerpts": ["Excerpt"],
+                    "markdown": "Body",
+                }
+            ]
+        }
+    }
+    (selected,) = items_from(
+        _profile(
+            "firecrawl.search", text_fields=["description", "highlights", "markdown"]
+        ),
+        body,
+    )
+    assert selected["text"].splitlines() == [
+        "Description",
+        "First highlight",
+        "Second highlight",
+        "Body",
+        "Summary",
+        "Excerpt",
+        "Chunk",
+    ]
+    (default,) = items_from(_profile("firecrawl.search", text_fields=[]), body)
+    assert default["text"] == "Body"
+    (missing,) = items_from(
+        _profile("exa.search", text_fields=["missing"]),
+        {"results": [{"url": URL, "text": "Body"}]},
+    )
+    assert missing["text"] == "Body"
+    with pytest.raises(InsightError, match="ordered list"):
+        _profile("firecrawl.search", text_fields="markdown")
+
+
+@pytest.mark.parametrize("depth", [None, 10])
+def test_canonical_duplicates_merge_before_top_k_and_fetch(depth):
+    profile = _profile("parallel.search")
+    step = {k: v for k, v in profile.post_steps[0].items() if k != "top_k"}
+    if depth is not None:
+        step["top_k"] = depth
+    profile = _profile("parallel.search", post_steps=[step])
+    urls = ["http://WWW.Example.test/article/?utm_source=feed&keep=1#detail"]
+    urls += [f"https://example.test/{i}" for i in range(1, 11)]
+    results = [{"url": url, "excerpts": [f"Finding {i}"]} for i, url in enumerate(urls)]
+    results.insert(
+        1,
+        {
+            "url": "https://example.test/article?ref=a&keep=1&gclid=b",
+            "excerpts": ["Other text"],
+        },
+    )
+    results.insert(
+        2,
+        {"url": "https://example.test/article?keep=2", "excerpts": ["Different page"]},
+    )
+    transport = Transport(
+        {"results": results},
+        {
+            "results": [
+                {
+                    "url": "https://example.test/article?keep=1",
+                    "full_content": "Fetched page.",
+                }
+            ]
+        },
+    )
+    cell = _cell(profile, transport)
+    assert cell["duplicates_merged"] == 1
+    assert len(cell["items"]) == 10
+    assert cell["items"][0]["text"] == "Finding 0\nOther text"
+    assert cell["items"][0]["page_text"] == "Fetched page."
+    assert cell["items"][1]["text"] == "Different page"
+    targets = transport.calls[-1][3]["urls"]
+    assert (
+        targets
+        == [urls[0], "https://example.test/article?keep=2", *urls[1:]][: (depth or 3)]
+    )
+
+
+@pytest.mark.parametrize(
+    ("arm", "error_field"),
+    [
+        ("parallel.search", "errors"),
+        ("tavily.search", "failed_results"),
+    ],
+)
+def test_vendor_fetch_errors_recorded_on_the_matching_item(arm, error_field):
+    failure = {
+        "url": "https://www.example.test/article/#error",
+        "error": "Page unavailable.",
+    }
+    transport = Transport(
+        {"results": [{"url": URL, "excerpts": ["Result"], "content": "Result"}]},
+        {error_field: [failure], "results": []},
+    )
+    cell = _cell(_profile(arm), transport)
+    assert cell["status"] == "ok"
+    (item,) = cell["items"]
+    assert item["post_step"] == "fetch_failed"
+    assert item["fetch_errors"] == [failure]
+    assert "page_text" not in item
+
+
+@pytest.mark.parametrize(
+    ("arm", "fields", "date_value"),
+    [
+        ("exa.search", {"publishedDate": "2026-12-01T23:58:00Z"}, "2026-12-01"),
+        ("parallel.search", {"publish_date": "2026-12-01"}, "2026-12-01"),
+        (
+            "tavily.search",
+            {"published_date": "Tue, 1 Dec 2026 22:10:00 GMT"},
+            "2026-12-01",
+        ),
+        ("brave.search", {"page_age": "2026-12-01T04:05:00Z"}, "2026-12-01"),
+        (
+            "firecrawl.search",
+            {
+                "metadata": {
+                    "publishedTime": "invalid",
+                    "article:published_time": "2026-12-01",
+                }
+            },
+            "2026-12-01",
+        ),
+        (
+            "perplexity.search",
+            {"date": "2026-12-01", "last_updated": "2026-12-03"},
+            "2026-12-01",
+        ),
+        ("firecrawl.search", {"metadata": {"modifiedTime": "2026-12-01"}}, None),
+        ("perplexity.search", {"last_updated": "2026-12-01"}, None),
+    ],
+)
+def test_publication_date_mapping(arm, fields, date_value):
+    body = {"results": [{"url": URL, "text": "Sample result.", **fields}]}
+    (item,) = items_from(_profile(arm), body)
+    assert item["published"] == date_value
+
+
+@pytest.mark.parametrize(
+    "sources",
+    [
+        {
+            "http://www.example.test/article/": {
+                "age": ["", "2026-12-01", "", "2026-12-01T01:02:00Z"]
+            }
+        },
+        [{"url": URL, "age": ["", "2026-12-01", "", "2026-12-01T01:02:00Z"]}],
+    ],
+)
+def test_brave_context_dates_reach_extractor_and_count_toward_budget(sources):
+    profile = _profile("brave.search")
+    transport = Transport(
+        {
+            "grounding": {
+                "generic": [
+                    {
+                        "url": URL,
+                        "snippets": ["Ceramic bearing load capacity reached 600 N."],
+                    },
+                    {
+                        "url": "https://example.test/other",
+                        "snippets": ["No date is available."],
+                    },
+                ]
+            },
+            "sources": sources,
+        }
+    )
+    cell = _cell(profile, transport, bench={"item_chars": 50, "page_chars": 20000})
+    first, second = cell["items"]
+    assert first["published"] == "2026-12-01" and second["published"] is None
+    assert cell["dated_item_share"] == 0.5
+    assert len(first["text"]) == first["chars_kept"] == 50
+    seen = []
+    extract_cell(
+        lambda payload: seen.append(payload) or {"claims": []}, QUESTION["text"], cell
+    )
+    assert seen[0]["sources"][0]["text"].startswith("Published: 2026-12-01\n\nCeramic")
+
+
+def test_perplexity_overfetches_shared_allowance_and_keeps_ten_nonempty_results():
+    profile = _profile(
+        "perplexity.search",
+        params={**_profile("perplexity.search").params, "max_results": 10},
+    )
+    results = [{"url": URL, "snippet": " "}]
+    results += [
+        {"url": f"https://example.test/{i}", "snippet": f"Finding {i}"}
+        for i in range(11)
+    ]
+    results.insert(
+        2,
+        {"url": "http://example.test/0?utm_source=test", "snippet": "Another finding"},
+    )
+    transport = Transport({"results": results})
+    cell = _cell(profile, transport)
+    assert transport.calls[0][3]["max_results"] == 20
+    assert [i["url"] for i in cell["items"]] == [
+        f"https://example.test/{i}" for i in range(10)
+    ]
+    assert cell["items"][0]["text"] == "Finding 0\nAnother finding"
+
+
+def test_perplexity_context_requests_markdown_and_records_result_status():
+    step = {
+        "op": "perplexity_context",
+        "endpoint": "POST https://api.perplexity.ai/v1/context",
+        "params": {"urls": "{{TOP_K_URLS}}", "formats": ["markdown"]},
+    }
+    other = "https://example.test/other"
+    failure = {"type": "blocked", "message": "Blocked."}
+    transport = Transport(
+        {"results": [{"url": url, "snippet": "Snippet"} for url in (URL, other)]},
+        {
+            "results": [
+                {
+                    "url": URL,
+                    "markdown": "General background. " * 10
+                    + "\nCeramic bearing load capacity reached 600 N.",
+                    "status": {"type": "ok"},
+                },
+                {"url": other, "status": failure},
+            ]
+        },
+    )
+    cell = _cell(
+        _profile("perplexity.search", post_steps=[step]),
+        transport,
+        bench={"item_chars": 6000, "page_chars": 45},
+    )
+    method, url, _, body = transport.calls[-1]
+    assert (method, url) == ("POST", "https://api.perplexity.ai/v1/context")
+    assert body == {"urls": [URL, other], "formats": ["markdown"]}
+    assert cell["items"][0]["page_text"].startswith(
+        "Ceramic bearing load capacity reached 600 N."
+    )
+    assert cell["items"][0]["page_chars_kept"] <= 45
+    assert cell["items"][0]["page_clip"] == "relevance"
+    assert cell["items"][1]["fetch_errors"] == [failure]
+
+
+@pytest.mark.parametrize(
+    ("arm", "response", "status"),
+    [
+        ("firecrawl.search", {"data": {"web": []}}, "empty"),
+        (
+            "firecrawl.search",
+            {"data": {"web": [{"url": URL, "title": "Only a title"}]}},
+            "empty",
+        ),
+        ("brave.research", {"answer": "I cannot answer this question."}, "refused"),
+        (
+            "brave.research",
+            (
+                'data: {"choices":[{"delta":{"content":"<thinking>Checking evidence</thinking><answer>"}}]}\n'
+                'data: {"choices":[{"delta":{"content":"{\\"answer\\":\\"I cannot answer the question.\\"}</answer>"}}]}\n'
+                "data: [DONE]\n"
+            ),
+            "refused",
+        ),
+        ("brave.research", {"answer": "Load capacity reached 600 N."}, "ok"),
+        (
+            "brave.research",
+            {"output": {"content": {"load_test": "Capacity reached 600 N."}}},
+            "ok",
+        ),
+        ("brave.research", {"answer": ""}, "empty"),
+        (
+            "brave.research",
+            'data: {"choices":[{"delta":{"content":"<progress>Done</progress>"}}]}\n',
+            "empty",
+        ),
+    ],
+)
+def test_content_statuses(arm, response, status):
+    cell = _cell(_profile(arm), Transport(response))
+    assert cell["status"] == status
+    assert cell["error_class"] == (None if status == "ok" else status)
+    assert cell["http_status"] == 200
+
+
+def test_empty_and_refused_cells_fail_coverage_and_leave_scored_sample(tmp_path):
+    plan = plan_run(
+        _set(),
+        arms=["firecrawl.search", "brave.research"],
+        run_root=tmp_path,
+        today=TODAY,
+    )
+
+    class CoverageTransport:
+        def request(self, method, url, **kwargs):
+            if "firecrawl" in url:
+                return HttpResponse(200, {"data": {"web": []}})
+            return HttpResponse(200, {"answer": "I cannot answer the question."})
+
+    transport = CoverageTransport()
+    run(
+        plan,
+        transport=transport,
+        resolver=Resolver(),
+        sleep=lambda _: None,
+        progress=None,
+    )
+    run_dir = tmp_path / plan["run_id"]
+    write_json(run_dir / "grading/grading.json", {"seed": 2})
+    summary = score(run_dir)
+    assert all(
+        arm["counts"]["cells"] == 1 and arm["counts"]["cells_ok"] == 0
+        for arm in summary["arms"]
+    )
+    assert all(
+        metric["weighted_per_question"]["n"] == 0
+        for metric in summary["metrics"].values()
+    )
+    assert any("2 cells did not return ok" in note for note in summary["caveats"])
+
+
+def test_tavily_session_header_is_rendered_for_search_and_fetch():
+    transport = Transport(
+        {"results": [{"url": URL, "content": "Summary"}]}, {"results": []}
+    )
+    cell = _cell(_profile("tavily.search"), transport)
+    session = "sl-tavily.search-Q1-2026-12-12"
+    assert all(call[2]["X-Session-Id"] == session for call in transport.calls)
+    assert all("session_id" not in call[3] for call in transport.calls)
+    assert cell["request"]["headers"]["X-Session-Id"] == session
+    assert "test-credential" not in str(cell)
+    frozen = load_profiles(["tavily.search"], directory=FROZEN)["tavily.search"]
+    assert frozen.params["session_id"] == "{{SESSION_ID}}"
+    assert "X-Session-Id" not in frozen.headers
