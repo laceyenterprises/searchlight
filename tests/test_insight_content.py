@@ -14,7 +14,7 @@ from sew.insight.catalog import (
     placeholders,
 )
 from sew.insight.grade import extract_cell
-from sew.insight.report import score
+from sew.insight.report import render, score
 from sew.insight.run import (
     _answer_status,
     execute_cell,
@@ -174,6 +174,21 @@ def test_link_labels_survive_cleanup_and_navigation_disappears():
     (item,) = items_from(_profile("exa.search"), body)
     assert item["text"] == "See test notes and load chart.\nSee test notes again."
     assert item["chars_kept"] == len(item["text"]) < item["chars_delivered"]
+    assert item["clip"] == "none"
+
+
+def test_cleaned_evidence_keeps_footnotes_labels_and_literal_markdown():
+    literal = (
+        "```python\nif loaded:\n    check()\n    check()\n\n"
+        "    # [results]: https://example.test/in-code\n```\n"
+        "| Test | Load |\n| --- | --- |\n| A | 600 N |\n| A | 600 N |"
+    )
+    footnote = "[^1]: Smith 2025 measured 600 N load capacity."
+    update = "[Update]: Capacity revised to 650 N."
+    expected = f"{footnote}\n{update}\n{literal}"
+    body = {"results": [{"url": URL, "text": expected + "\n[results]: <results.md>"}]}
+    (item,) = items_from(_profile("exa.search"), body)
+    assert item["text"] == expected
     assert item["clip"] == "none"
 
 
@@ -523,6 +538,9 @@ def _answer_stream(*chunks, separator=" "):
             {"answer": "We cannot access the full paper; the abstract reports 600 N."},
             "ok",
         ),
+        # Ambiguous continuations stay eligible for scoring so evidence after a caveat survives.
+        ("brave.research", {"answer": "I cannot answer this question; it is outside my scope."}, "ok"),
+        ("brave.research", {"answer": "I'm unable to help with that, but you can try a search engine."}, "ok"),
         (
             "brave.research",
             {"answer": "I cannot provide exact figures. " + "The measured load reached 600 N. " * 6},
@@ -668,6 +686,11 @@ def test_empty_and_refused_cells_fail_coverage_and_leave_scored_sample(tmp_path)
         for metric in summary["metrics"].values()
     )
     assert any("2 cells did not return ok" in note for note in summary["caveats"])
+    (paired,) = summary["paired_tests"]
+    assert paired["n_questions"] == 0
+    assert paired["coverage_excluded"] == {"firecrawl.search": 1, "brave.research": 1}
+    counts = f"{paired['leader']} 1, {paired['other']} 1"
+    assert f"({counts})" in render(summary)
     resumed = plan_run(_set(), **options)
     assert all(cell["done"] for cell in resumed["cells"])
     assert resumed["est_usd_total"] == 0
