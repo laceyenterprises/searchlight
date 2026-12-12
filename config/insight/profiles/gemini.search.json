@@ -7,6 +7,7 @@
   "headers": {"x-goog-api-key": "<GEMINI_API_KEY>", "Api-Revision": "2026-05-20"},
   "freshness_overlay": {"input_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
   "query_transform": "harness-model-writes-queries",
+  "async": {"timeout_s": 1200},
   "pace_seconds": 1.0,
   "cost_model": {
     "basis": "computed_list",

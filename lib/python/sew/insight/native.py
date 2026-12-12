@@ -218,7 +218,12 @@ def anthropic_cell(profile, record, *, transport, headers, secret, sleep, clock)
         elif cost["basis"] == "none":
             cost = _cost(profile.est_cost_usd, "estimate")
     failed_http = response is not None and response.status_code >= 300
-    final = response.body if failed_http else (turns[-1] if turns else None)
+    paused = [turn for turn in turns if turn.get("stop_reason") == "pause_turn"]
+    final = None
+    if failed_http:
+        final = response.body
+    elif turns and turns[-1].get("stop_reason") != "pause_turn":
+        final = turns[-1]
     return _scrub(
         {
             **record,
@@ -227,7 +232,7 @@ def anthropic_cell(profile, record, *, transport, headers, secret, sleep, clock)
             "error_class": error,
             "items": [],
             "response": final,
-            "paused_responses": turns if failed_http else turns[:-1],
+            "paused_responses": paused,
             "resumes": resumes,
             "stop_reason": _dict(final).get("stop_reason"),
             "model": _dict(final).get("model"),
@@ -285,6 +290,7 @@ def harness_cell(profile, record, *, secret, clock):
         boot_timeout_seconds=profile.timeout_seconds if not codex else None,
         web_search_context_size=params.get("context_size"),
         native_reasoning_effort=params.get("reasoning_effort"),
+        claude_native_read=False,
     )
     protocol = PROTOCOLS[profile.harness]
     started = clock()

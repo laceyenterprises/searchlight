@@ -15,7 +15,7 @@
   "query_transform": "research_brief",
   "query_transform_notes": "Grok writes its own queries with the Responses Web Search tool. Inline citations use the Responses default.",
   "post_steps": [],
-  "async": null,
+  "async": {"timeout_s": 1200},
   "top_k": null,
   "pace_seconds": 1.0,
   "est_cost_usd_per_question": 0.5,

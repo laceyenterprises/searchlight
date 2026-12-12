@@ -22,7 +22,8 @@
     "note": "Apply the published API web search fee of $0.01 per observed search plus pinned-model tokens. The fee is a proxy for Codex CLI spend."
   },
   "unverified_fields": {
-    "cost": {"unverified": true, "note": "Codex does not report a dollar receipt for hosted search; observed search events proxy billed API calls."}
+    "cost": {"unverified": true, "note": "Codex does not report a dollar receipt for hosted search; observed search events proxy billed API calls."},
+    "spend_limit": {"unverified": true, "note": "INS bounds the cell by the 1200-second wall clock. There is no per-cell search, token or dollar cap; actual spend can exceed the $0.50 reservation before the ledger settles."}
   },
   "docs": [
     {"url": "https://learn.chatgpt.com/docs/config-file/config-reference", "read_on": "2026-12-11", "supports": "web_search mode, tools.web_search.context_size and model_reasoning_effort"},

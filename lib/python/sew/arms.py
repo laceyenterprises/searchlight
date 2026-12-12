@@ -305,13 +305,12 @@ def claude_code_arm_spawn(
     # tells the model to Read it; without Read a large crawl or extract is
     # unreadable (live probe, 2026-09-27: CONTENT_UNREADABLE without Read,
     # the right answer with it), which would bias the arm comparison.
-    tools = (
-        ("WebSearch,WebFetch" if harness_auth == "api-key" else "WebSearch,WebFetch,Read")
-        if contract.kind == "native"
-        else "ToolSearch,Read"
-        if contract.kind == "provider"
-        else ""
-    )
+    if contract.kind == "native":
+        tools = "WebSearch,WebFetch"
+        if getattr(config, "claude_native_read", True):
+            tools += ",Read"
+    else:
+        tools = "ToolSearch,Read" if contract.kind == "provider" else ""
     # Every built-in an arm may use must also be pre-approved: in headless
     # `--print` mode an unapproved tool is refused with "Claude requested
     # permissions to use WebFetch, but you haven't granted it yet". The

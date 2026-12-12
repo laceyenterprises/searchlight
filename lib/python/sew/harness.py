@@ -169,6 +169,7 @@ class HarnessRunConfig:
     max_provider_calls: int | None = None
     web_search_context_size: str | None = None
     native_reasoning_effort: str | None = None
+    claude_native_read: bool = True
 
     def __post_init__(self) -> None:
         if type(self.workspace_profile) is not bool:

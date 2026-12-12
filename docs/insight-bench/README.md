@@ -112,8 +112,9 @@ enforces these rules:
 1. **Same day, frozen parameters.**
    - The run id defaults to `<set>-<UTC date>`, so re-running the same command on the same day
      resumes that run.
-   - The manifest freezes the hashes of the set, of `_shared.json` and of every profile, along with
-     the extractor model. A resume refuses any change; start a new run instead.
+   - The manifest freezes the hashes of the set, `_shared.json` and runnable profiles, along with
+     the extractor model. Pending terms records can refresh on resume. An arm recorded as pending
+     can start running only in a new run.
    - Arms run side by side, each walking the questions in set order. The report lists any cell that
      ran on a different day from the run date.
 2. **Each vendor at its best.**
@@ -332,7 +333,7 @@ a different set through the `profile_dir` argument of `sew.insight.run.plan_run`
 | `params` | the request body or CLI settings, using the question, model and date slots in `_shared.json`. Harness answer arms can use `{{EXTRACTOR_BRIEF}}` |
 | `freshness_overlay` | applied when a question has `freshness_days`. A dotted key (`advanced_settings.source_policy`) sets or merges; `<path>_suffix` (`query_suffix`, `messages[0].content_suffix`) appends text |
 | `post_steps` | `[{op: fetch, endpoint, params with {{TOP_K_URLS}} (one batch call) or {{URL}} (one call per page), top_k}]` |
-| `async` | `poll_endpoint` with an `{id}`-style slot, optional `result_endpoint`, `interval_s`, `timeout_s`, `terminal_states`, and `on_timeout` (a stop endpoint) |
+| `async` | `timeout_s` sets the request timeout for synchronous profiles. Polled profiles also use `poll_endpoint` with an `{id}`-style slot and may set `result_endpoint`, `interval_s`, `terminal_states`, and `on_timeout` (a stop endpoint) |
 | `terms_gate` | Pending terms appear as `not run: vendor terms` in the plan, dry run, manifest and report. Record the requirements, source URL and any permission in the profile |
 | `platform` | Gemini uses the Developer API by default. After permission, `gemini-platform` selects the Cloud endpoint in `gemini_platform` |
 | `top_k`, `pace_seconds`, `concurrency` | results kept, the courtesy gap after each call, and parallel runs per arm (default 4 for async arms, otherwise 1) |
@@ -361,6 +362,10 @@ Responses. These research arms use the same brief and freshness suffix. Claude C
 run with isolated configuration and the shared extractor brief. Their cells are labelled harness
 arms. `sew insight import` records freeform native-agent evidence with its own provenance.
 The native CLI arms use the corresponding `SEW_ANTHROPIC_API_KEY` or `SEW_OPENAI_API_KEY`.
+
+Native HTTP POST submissions are sent once per attempt. If the transport fails or returns a
+5xx, the ledger charges the profile estimate when no measured cost is available. The synchronous
+xAI, Gemini Carbon and Gemini Flash profiles have a 1200-second request timeout.
 
 Gemini Deep Research, Deep Research Max, Carbon grounding and the Flash harness are pending written
 permission covering raw storage, automated grading and citation fetches, and publication. The Gemini

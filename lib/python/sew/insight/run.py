@@ -514,6 +514,7 @@ def execute_cell(
             profile, record, transport=transport, headers=headers, secret=secret, sleep=sleep, clock=clock,
         )
     native_http = profile.arm in ("openai-responses", "xai-grok", "gemini")
+    single_submit = profile.method == "POST" and (profile.poll is not None or native_http)
     t0 = clock()
     response, error = send_http_request(
         transport,
@@ -523,13 +524,14 @@ def execute_cell(
         body,
         timeout=180.0 if profile.poll else profile.timeout_seconds,
         sleep=sleep,
-        retries=0 if profile.poll and profile.method == "POST" else 3,
+        retries=0 if single_submit else 3,
     )
     status = classify_http_status(response.status_code) if response is not None else error
     # A timed-out/5xx task submission may already have created a paid run.
-    uncertain_submission = bool(profile.poll and profile.method == "POST" and (
-        response is None or response.status_code >= 500
-    ))
+    uncertain_submission = single_submit and (
+        error in ("timeout", "transport_error")
+        or (response is not None and response.status_code >= 500)
+    )
     accepted, stopped = status == "ok" or uncertain_submission, False
     if status == "ok" and profile.poll:
         first = response
@@ -562,7 +564,7 @@ def execute_cell(
     )
     if accepted:
         record["cost"] = _cost(profile, cost_bodies, billed)
-        if native_http:
+        if native_http and not uncertain_submission:
             from .native import http_metadata
 
             record.update(http_metadata(profile, final, str(values.get("RUN_DATE", record["date"])),
@@ -626,10 +628,14 @@ def _manifest(run_dir, iset: InsightSet, shared: Shared, profiles, qids, run_dat
         if extractor_model and manifest.get("extractor_model") not in (None, extractor_model):
             raise InsightError(f"run {run_dir.name} pinned extractor {manifest['extractor_model']}")
         hashes = {arm_id: p.sha256 for arm_id, p in profiles.items()}
-        hashes.update({arm_id: entry["sha256"] for arm_id, entry in not_run.items()})
+        hashes.update((arm_id, entry["sha256"]) for arm_id, entry in not_run.items()
+                      if arm_id in manifest["profiles"])
         for arm_id, sha256 in hashes.items():
-            frozen = manifest["profiles"].get(arm_id) or manifest.get("not_run", {}).get(arm_id)
-            if frozen and frozen["sha256"] != sha256:
+            frozen = manifest["profiles"].get(arm_id)
+            # A profile first recorded as gated can join only a new run.
+            changed = (frozen["sha256"] != sha256 if frozen
+                       else arm_id in manifest.get("not_run", {}))
+            if changed:
                 raise InsightError(f"profile {arm_id} changed since run {run_dir.name} began; "
                                    "start a new run")
     else:

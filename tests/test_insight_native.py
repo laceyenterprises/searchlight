@@ -9,7 +9,9 @@ from pathlib import Path
 import pytest
 
 from sew import live_harness
+from sew.arms import prepare_arm_spawn
 from sew.cli import main
+from sew.harness import HarnessRunConfig
 from sew.insight.catalog import (
     KEY_SLOTS,
     InsightError,
@@ -155,6 +157,17 @@ def test_gate_status_is_validated_and_permission_cannot_change_in_place(tmp_path
     run(pending, progress=None)
     directory = tmp_path / "profiles"
     write_json(directory / "_shared.json", load_shared().raw)
+    doc["terms_gate"]["status"] = "pending"
+    doc["terms_gate"]["note"] += " Updated terms contact."
+    write_json(directory / "gemini.search.json", doc)
+    edited = plan_run(
+        SET_ID, arms=arms, question_ids=["Q01"], state_root=tmp_path, profile_dir=directory
+    )
+    assert edited["not_run"] != pending["not_run"]
+    transport = Transport()
+    assert run(edited, transport=transport, progress=None)["not_run"] == edited["not_run"]
+    assert transport.calls == []
+
     doc["terms_gate"]["status"] = "granted"
     write_json(directory / "gemini.search.json", doc)
     plan = plan_run(
@@ -304,6 +317,7 @@ def test_messages_resume_cap_and_refusal():
     capped = _execute(arm, resolver, transport)
     assert len(transport.calls) == 6 and capped["resumes"] == 5
     assert capped["status"] == "failed" and capped["error_class"] == "pause_turn_limit"
+    assert capped["response"] is None and len(capped["paused_responses"]) == 6
     assert capped["tool_counts"]["searches"] == 12
     refused = _execute(
         arm,
@@ -316,6 +330,30 @@ def test_messages_resume_cap_and_refusal():
         mismatched["status"] == "failed"
         and mismatched["error_class"] == "unexpected_model"
     )
+
+
+def test_messages_resume_timeout_preserves_the_last_pause():
+    class ResumeTimeout(Transport):
+        def request(self, *args, **kwargs):
+            if self.calls:
+                raise TimeoutError("continuation timed out")
+            return super().request(*args, **kwargs)
+
+    result = _execute(
+        "claude-native.research",
+        _resolver(SEW_ANTHROPIC_API_KEY=KEY),
+        ResumeTimeout(_anthropic_stream("pause_turn")),
+    )
+    assert result["status"] == result["error_class"] == "timeout"
+    assert result["resumes"] == 1
+    assert result["response"] is None and result["stop_reason"] is None
+    assert [turn["stop_reason"] for turn in result["paused_responses"]] == ["pause_turn"]
+
+
+def test_claude_native_api_key_mode_keeps_default_tools(tmp_path):
+    config = HarnessRunConfig(harness_id="claude-code", provider_id="native", task_id="Q01")
+    args = prepare_arm_spawn(config, tmp_path, {}, harness_auth="api-key").harness_args
+    assert args[args.index("--tools") + 1] == "WebSearch,WebFetch,Read"
 
 
 def test_harnesses_run_the_brief_with_isolated_config_and_metering(monkeypatch):
@@ -498,6 +536,38 @@ def test_responses_requests_share_the_research_brief_and_keep_raw_citations():
     assert openai_cell["cost"]["usd"] == pytest.approx(0.022)
 
 
+@pytest.mark.parametrize(
+    ("failure", "status", "error_class", "basis"),
+    [
+        (None, "timeout", "timeout", "estimate"),
+        (503, "failed", "http_503", "estimate"),
+        (429, "rate_limited", "http_429", "none"),
+    ],
+)
+def test_xai_submission_is_sent_once_and_uncertain_spend_is_settled(
+    tmp_path, failure, status, error_class, basis
+):
+    class FailingTransport(Transport):
+        def request(self, method, url, *, timeout_seconds, **kwargs):
+            self.calls.append((method, timeout_seconds))
+            if failure is None:
+                raise TimeoutError("response lost")
+            return HttpResponse(failure, {"error": "provider error"})
+
+    arm = "xai-grok.research"
+    plan = plan_run(SET_ID, arms=[arm], question_ids=["Q01"], state_root=tmp_path)
+    transport = FailingTransport()
+    run(plan, transport=transport, resolver=_resolver(SEW_XAI_API_KEY=KEY),
+        sleep=lambda _: None, progress=None)
+    assert transport.calls == [("POST", 1200)]
+    run_dir = Path(plan["run_dir"])
+    cell = read_json(run_dir / "cells" / "Q01" / f"{arm}.json")
+    assert (cell["status"], cell["error_class"]) == (status, error_class)
+    usd = plan["profiles"][arm].est_cost_usd if basis == "estimate" else 0.0
+    assert cell["cost"] == {"basis": basis, "usd": usd, "credits": 0.0}
+    assert read_json(run_dir / "ledger.json")["spent"] == {arm: usd}
+
+
 def test_gemini_profile_shapes_and_list_price():
     profiles = load_profiles(list(GEMINI))
     for profile in profiles.values():
@@ -516,6 +586,7 @@ def test_gemini_profile_shapes_and_list_price():
     )
     assert carbon.params["model"] == "gemini-4-carbon"
     assert flash.params["model"] == "gemini-3.8-flash" and flash.kind == "answer"
+    assert carbon.timeout_seconds == flash.timeout_seconds == 1200
     assert flash.params["tools"] == [{"type": "google_search"}, {"type": "url_context"}]
     doc = deepcopy(flash.raw)
     doc["terms_gate"]["status"] = "granted"
