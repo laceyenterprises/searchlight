@@ -208,7 +208,7 @@ def test_native_usage_prices_cache_and_tool_counts():
     ],
 )
 def test_gemini_cost_uses_unique_queries_cache_and_thinking(response):
-    cost = _cost(profile("gemini-grounding.research"), [response], 1)
+    cost = _cost(profile("gemini.research.grounding"), [response], 1)
     assert cost["basis"] == "list (queries counted)"
     assert cost["tool_counts"] == {"searches": 2}
     tool_tokens_usd = 0.0004 if "usageMetadata" in response else 0
@@ -514,8 +514,11 @@ def test_interrupted_post_429_backoff_releases_reservation(tmp_path):
 
     transport = Transport()
     _, result = _run(tmp_path, transport=transport, **options)
-    assert len(transport.calls) == 1
-    assert result["spent_usd"] == {"exa.search": 0.01}
+    assert [url for _, url, _, _ in transport.calls] == [
+        "https://api.exa.ai/search",
+        "https://api.exa.ai/contents",
+    ]
+    assert result["spent_usd"] == {"exa.search": 0.015}
 
 
 @pytest.mark.parametrize(

@@ -544,7 +544,7 @@ def test_responses_requests_share_the_research_brief_and_keep_raw_citations():
         (429, "rate_limited", "http_429", "none"),
     ],
 )
-def test_xai_submission_is_sent_once_and_uncertain_spend_is_settled(
+def test_xai_retries_only_rejected_submissions_and_settles_spend(
     tmp_path, failure, status, error_class, basis
 ):
     class FailingTransport(Transport):
@@ -559,12 +559,19 @@ def test_xai_submission_is_sent_once_and_uncertain_spend_is_settled(
     transport = FailingTransport()
     run(plan, transport=transport, resolver=_resolver(SEW_XAI_API_KEY=KEY),
         sleep=lambda _: None, progress=None)
-    assert transport.calls == [("POST", 1200)]
+    attempts = 4 if failure == 429 else 1
+    assert transport.calls == [("POST", 1200)] * attempts
     run_dir = Path(plan["run_dir"])
     cell = read_json(run_dir / "cells" / "Q01" / f"{arm}.json")
     assert (cell["status"], cell["error_class"]) == (status, error_class)
     usd = plan["profiles"][arm].est_cost_usd if basis == "estimate" else 0.0
-    assert cell["cost"] == {"basis": basis, "usd": usd, "credits": 0.0}
+    cost = cell["cost"]
+    assert (cost["basis"], cost["usd"], cost["credits"]) == (basis, usd, 0.0)
+    assert cell.get("uncertain_submission", False) is (basis == "estimate")
+    assert cell["retries"] == [
+        {"request": "submit", "attempt": attempt, "reason": "http_429"}
+        for attempt in range(2, attempts + 1)
+    ]
     assert read_json(run_dir / "ledger.json")["spent"] == {arm: usd}
 
 
