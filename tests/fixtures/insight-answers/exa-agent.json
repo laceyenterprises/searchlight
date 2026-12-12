@@ -1,0 +1,10 @@
+{
+  "object": "agent_run",
+  "status": "completed",
+  "output": {
+    "text": "Read the [buffer guide](https://example.org/buffer). The queue drains before shutdown.",
+    "structured": null,
+    "grounding": [{"field": "text", "confidence": "high", "citations": [{"url": "https://example.org/buffer"}]}]
+  },
+  "warnings": ["To be excluded"]
+}

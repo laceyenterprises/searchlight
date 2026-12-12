@@ -1,0 +1,9 @@
+data: {"choices": [{"index": 0, "delta": {"content": "<thinking>{\"urls_selected\":[\"https://example.org/tool-only\"]}</thinking>"}}]}
+
+data: {"choices": [{"index": 0, "delta": {"content": "<blindspots>{\"note\":\"Interim note\"}</blindspots>"}}]}
+
+data: {"choices": [{"index": 0, "delta": {"content": "<answer>{\"answer\":\"The buffer drains.\\n\\nNo capacity was reported.\"}</answer>"}}]}
+
+data: {"choices": [{"index": 0, "delta": {"content": "<usage>{\"searches\":1}</usage>"}}]}
+
+data: [DONE]

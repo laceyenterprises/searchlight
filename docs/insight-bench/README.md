@@ -130,8 +130,8 @@ enforces these rules:
    - Freshness questions apply each profile's `freshness_overlay`, dated from the run date.
 4. **Same top-k, same evidence budget.**
    - At most 10 unique result URLs per search arm, in returned order.
-   - Each result's returned text is cut to 6,000 characters, a post-step page to 20,000 and a research
-     answer to 40,000.
+   - Each result's returned text is cut to 6,000 characters and a post-step page to 20,000.
+     Research answer renderers have a 60,000-character budget.
    - `chars_delivered` records what the vendor actually sent.
 5. **Strict credit.**
    - An arm is credited with a claim cluster only when one of its own claims in that cluster is
@@ -260,6 +260,36 @@ work begins. Resume refuses a different identity; use a fresh copy without `grad
 with a different model or auth path. Legacy grades without a request record are reusable only
 when their recorded descriptors match. A resume that makes no calls keeps its receipt metadata.
 Raw vendor text stays in the state root and is never committed.
+
+## How research answers are rendered
+
+The grader reads the final answer from the stored response. Citation markers
+index the vendor's source list in returned order, with repeated URLs sharing a
+number. The grader excludes favicons, logos, tracking pixels and search result
+pages. It keeps the full answer when it fits in 60,000 characters and otherwise
+stops at a complete section, paragraph, line or sentence. An oversized answer
+with no boundary inside the budget is omitted.
+
+- **Parallel** renders Task content with its field-level `basis` citations and short evidence excerpts when space allows. Responses citations follow the vendor's annotation spans.
+- **Exa** renders Agent prose with grounding citations or structured findings with each row's source URL.
+- **Tavily** renders Research `content` and maps each numbered marker to the matching entry in `sources`. Structured findings are rendered one per line.
+- **Perplexity** renders the Agent's final message and resolves `[n]` and `[web:N]` against the IDs in its own search results.
+- **Brave** renders Answers content and converts `<citation>` chunks to source markers. Research answers without citation chunks have an empty source list.
+- **Firecrawl** renders the Agent's `data` with its `sources` and any explicit row-level citations in the returned data.
+- **Anthropic** renders Messages text blocks with their web search and web fetch citations.
+- **OpenAI** renders Responses text and inserts markers at the ends of its web search citation spans.
+- **xAI** renders Responses text and uses inline citation links and the declared citation list.
+- **Google** renders Gemini grounded text with markers at the ends of supported segments. Deep Research Interactions use the final report and its citations.
+
+Unknown response shapes fall back to the legacy 40,000-character view and URL
+scan. Answer extracts record the renderer, input and output character counts,
+and mapped and unmapped citation counts before the budget cut. A cut records
+`chars_dropped`. A research answer with an empty source list records
+`render.uncitable`.
+
+`grading/grading.json` records `answer_render_version`. Existing answer grades
+without that field use `render-v1`. Grade a fresh copy of the stored cells to use
+`render-v2` without mixing methods in an existing grading tree.
 
 ## Add a question set
 

@@ -1,0 +1,10 @@
+{
+  "request_id": "research-example",
+  "status": "completed",
+  "content": "The queue drains at shutdown[3]. The journal retains state[1].\n\nAn invalid reference[2] and an absent reference[9].",
+  "sources": [
+    {"url": "https://example.org/journal", "title": "Journal", "favicon": "https://example.org/favicon.ico"},
+    {"url": "https://www.google.com/search?q=journal", "title": "Search results"},
+    {"url": "https://example.org/shutdown", "title": "Shutdown", "published_date": "2026-11-01"}
+  ]
+}

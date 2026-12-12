@@ -1,0 +1,21 @@
+{
+  "candidates": [{
+    "content": {"role": "model", "parts": [
+      {"thought": true, "text": "Intermediate text to exclude"},
+      {"text": "Café is open."},
+      {"text": " The patio has shade."}
+    ]},
+    "groundingMetadata": {
+      "searchEntryPoint": {"renderedContent": "<a href=\"https://www.google.com/search?q=patio\">Search</a>"},
+      "groundingChunks": [
+        {"web": {"uri": "https://example.org/patio", "title": "Patio"}},
+        {"web": {"uri": "https://example.org/hours", "title": "Hours"}},
+        {"web": {"uri": "https://example.org/favicon.ico", "title": "Icon"}}
+      ],
+      "groundingSupports": [
+        {"segment": {"partIndex": 1, "endIndex": 13, "text": "Café is open"}, "groundingChunkIndices": [1, 2]},
+        {"segment": {"partIndex": 2, "startIndex": 1, "endIndex": 20, "text": "The patio has shade"}, "groundingChunkIndices": [0]}
+      ]
+    }
+  }]
+}

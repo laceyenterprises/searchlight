@@ -1,0 +1,11 @@
+{
+  "object": "agent_run",
+  "output": {
+    "text": null,
+    "structured": {"findings": [
+      {"statement": "A new buffer holds 32 entries.", "evidence_url": "https://example.org/capacity"},
+      {"statement": "The buffer is flushed nightly.", "evidence_url": "https://example.org/maintenance"}
+    ]},
+    "grounding": [{"field": "findings.1.statement", "confidence": "high", "citations": [{"url": "https://example.org/maintenance"}]}]
+  }
+}

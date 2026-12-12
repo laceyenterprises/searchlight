@@ -1,0 +1,19 @@
+{
+  "run": {"status": "completed"},
+  "output": {
+    "type": "json",
+    "content": {
+      "design": "The collector uses a ring buffer [design[1]] [7].",
+      "findings": ["The buffer holds 32 entries.", "A restart clears it."]
+    },
+    "basis": [
+      {"field": "findings.0", "confidence": "high", "reasoning": "Unrelated tool notes", "citations": [
+        {"url": "https://example.org/capacity", "title": "Buffer capacity", "excerpts": ["Capacity is 32 entries."]}
+      ]},
+      {"field": "design", "citations": [
+        {"url": "https://example.org/logo.svg", "title": "Logo", "excerpts": ["Asset"]},
+        {"url": "https://example.org/layout", "title": "Buffer layout", "excerpts": ["It is a ring buffer."]}
+      ]}
+    ]
+  }
+}

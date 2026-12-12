@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "success": true,
+  "data": {
+    "findings": [
+      {"statement": "Conversion is asynchronous.", "statement_citation": "https://example.org/process"},
+      {"statement": "The buffer is flushed nightly.", "sourceUrl": "https://example.org/maintenance"}
+    ]
+  },
+  "sources": [{"url": "https://example.org/maintenance", "title": "Maintenance"}],
+  "creditsUsed": 8,
+  "message": "Completion status to exclude"
+}
