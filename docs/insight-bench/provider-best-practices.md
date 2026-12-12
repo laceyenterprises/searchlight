@@ -653,7 +653,7 @@ Record `chars_delivered` per result so per-character efficiency can be reported 
    No parameter changes after results are seen. Variants (EXA-S-STD, EXA-S-OBJ, EXA-D, EXA-R-XHIGH, PAR-R-PRO,
    PAR-R-RESP, TAV-S-SPLIT3, TAV-R-MINI, FC-S-TOP3, PPLX-S-SINGLE) run only if pre-registered, and are reported as
    variants.
-4. **Same extractor for search arms.** One fixed extractor model, one prompt and one temperature read every search
+4. **Same extractor for search arms.** A fixed model and extraction method read every search
    arm's returned text, in rank order, with vendor `notices` included (Exa) and `warnings` excluded. Claude Code,
    Codex and Gemini Flash are harness arms. Claude Code's WebFetch may use a separate small model to read pages.
 5. **No hand-tuning beyond vendor docs.**

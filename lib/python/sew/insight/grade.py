@@ -16,19 +16,23 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import os
 import random
 import re
 import threading
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from fcntl import LOCK_EX, flock
 from functools import partial
-from itertools import combinations
+from itertools import combinations, islice, zip_longest
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
+from urllib.parse import parse_qsl, urlsplit
 
 from ..cost_model import load_price_table, model_cost
 from ..judge import BlindingError
+from ..judge_transport import HarnessJudgeTransport
 from . import answers
 from .capture import (
     capture_failed,
@@ -43,7 +47,15 @@ from .run import now, read_json, write_json
 GRADE_VERSION = "insight-grade-v1"
 CLUSTER_VERSION = "insight-cluster-v3"
 VERIFY_VERSION = "insight-verify-v2"
+EXTRACT_V1 = "extract-v1"
+EXTRACT_V2 = "extract-v2"
+EXTRACT_VERSIONS = (EXTRACT_V1, EXTRACT_V2)
+EXTRACT_MODES = ("per-cell", "per-result")
 MAX_CLAIMS = 25
+MAX_CLAIMS_PER_RESULT = 8
+MAX_V2_CELL_CLAIMS = 60
+MAX_QUOTE_CHARS = 200
+RAW_REPLIES = "raw-replies"
 PAGE_CHARS = 60_000
 BASELINE_CHARS = 60_000
 PAIR_JACCARD = 0.2
@@ -86,6 +98,8 @@ BRANDS = {
     "perplexity": ("Perplexity",),
 }
 _WORD = re.compile(r"[a-z0-9][a-z0-9.+-]*")
+_SOURCE_NUMBER = re.compile(r"\[\s*([0-9]+)\s*\]|(?:[s#]|source\s+)?([0-9]+)", re.I)
+_REPLY_ERRORS = (InsightError, ValueError, KeyError, TypeError)
 
 
 def _sha(value: Any) -> str:
@@ -163,7 +177,9 @@ def _has_answer_material(record: Mapping[str, Any]) -> bool:
     )
 
 
-def extract_cell(model: Model, question: str, record: Mapping[str, Any]) -> list[dict[str, Any]]:
+def _extract_v1(
+    model: Model, question: str, record: Mapping[str, Any]
+) -> list[dict[str, Any]]:
     if record.get("items"):
         sources = [{"n": i + 1, "url": it["url"], "title": it.get("title", ""), "text": it["text"],
                     **({"page_text": it["page_text"]} if it.get("page_text") else {})}
@@ -199,6 +215,270 @@ def extract_cell(model: Model, question: str, record: Mapping[str, Any]) -> list
         return claims
 
     return _ask(model, payload, check)
+
+
+def _url_key(value: str) -> tuple | None:
+    """Compare citation URLs without rewriting the original URL used for verification."""
+    if not value or any(c.isspace() for c in value):
+        return None
+    try:
+        url = urlsplit(
+            value if "://" in value or value.startswith("//") else f"//{value}"
+        )
+        if (
+            url.scheme not in ("", "http", "https")
+            or not url.hostname
+            or url.username
+            or url.password
+        ):
+            return None
+        query = tuple(
+            (key, val)
+            for key, val in parse_qsl(url.query, keep_blank_values=True)
+            if not key.lower().startswith("utm_")
+        )
+        port = (
+            None
+            if (url.scheme, url.port) in (("http", 80), ("https", 443))
+            else url.port
+        )
+        return url.hostname.removeprefix("www."), port, url.path.rstrip("/"), query
+    except ValueError:
+        return None
+
+
+def _resolve_source(
+    value: Any, sources: Sequence[Mapping[str, Any]]
+) -> Mapping[str, Any] | None:
+    for entry in value if isinstance(value, list) else [value]:
+        if isinstance(entry, str):
+            entry = entry.strip()
+            match = _SOURCE_NUMBER.fullmatch(entry)
+            if not match:
+                exact = next(
+                    (source for source in sources if source["url"] == entry), None
+                )
+                if exact is not None:
+                    return exact
+                key = _url_key(entry)
+                if key is not None:
+                    for source in sources:
+                        if _url_key(source["url"]) == key:
+                            return source
+                continue
+            digits = (match[1] or match[2]).lstrip("0")
+            entry = (
+                int(digits or "0") if len(digits) <= len(str(len(sources))) else None
+            )
+        if type(entry) is int and 1 <= entry <= len(sources):
+            return sources[entry - 1]
+    return None
+
+
+def _quote_key(text: str) -> str:
+    return " ".join(text.casefold().split())
+
+
+def _extract_v2(
+    model: Model,
+    question: str,
+    record: Mapping[str, Any],
+    sources: list[dict[str, Any]],
+    *,
+    answer: str | None,
+    implicit: bool,
+    cap: int,
+) -> list[dict[str, Any]]:
+    source_rule = (
+        "The source is implicit. Omit the source field."
+        if implicit
+        else "Set source to the integer n of the single source that states the fact. "
+        "If the answer has an inline [n] citation for the fact, use that source number. "
+        "Use JSON null only when the answer states the fact without a citation. "
+        "If a comparison needs several sources, write separate claims."
+    )
+    payload = {
+        "sources": sources,
+        "answer": answer,
+        "vendor_notices": record.get("notices"),
+        "question": question,
+        "instructions": (
+            "Extract atomic claims that help answer the question. Use only the supplied evidence. "
+            "For each claim, first select a short verbatim quote from its source text or page_text. "
+            "For answer claims without source text, quote the corresponding answer passage. "
+            f"Keep quotes to at most {MAX_QUOTE_CHARS} characters. Then state one specific fact "
+            "supported by the quote, naming the subject. Skip navigation, marketing and generalities. "
+            f"{source_rule} Return at most {cap} claims, most specific first."
+        ),
+        "response_contract": {
+            "claims": [
+                {
+                    "text": "<one atomic claim>",
+                    "quote": "<verbatim span>",
+                    **({} if implicit else {"source": 1}),
+                }
+            ]
+        },
+    }
+    source_texts = {
+        source["n"]: tuple(
+            _quote_key(source.get(field) or "") for field in ("text", "page_text")
+        )
+        for source in sources
+    }
+
+    def check(reply: Any) -> list[dict[str, Any]]:
+        if not isinstance(reply, Mapping) or not isinstance(reply.get("claims"), list):
+            raise InsightError("extractor reply needs a claims array")
+        claims = []
+        for row in reply["claims"][:cap]:
+            if not isinstance(row, Mapping) or not isinstance(row.get("text"), str):
+                continue
+            text = row["text"].strip()[:600]
+            if not text:
+                continue
+            source = (
+                sources[0] if implicit else _resolve_source(row.get("source"), sources)
+            )
+            quote = row.get("quote")
+            quote = quote[:MAX_QUOTE_CHARS] if isinstance(quote, str) else ""
+            key = _quote_key(quote)
+            found = bool(
+                source
+                and key
+                and any(key in text for text in source_texts[source["n"]])
+            )
+            claims.append(
+                {
+                    "text": text,
+                    "url": source["url"] if source else None,
+                    "quote": quote,
+                    "quote_found": found,
+                }
+            )
+        return claims
+
+    first = None
+    try:
+        first = check(model(copy.deepcopy(payload)))
+    except _REPLY_ERRORS:
+        pass
+    cited = sum(claim["url"] is not None for claim in first or ())
+    if first is not None and (not sources or cited * 2 >= len(first)):
+        return first
+    payload["instructions"] += (
+        " Retry: return a JSON object with a claims array. "
+        + source_rule
+        + (
+            " Use bare JSON integers (for example 1), with no quotes or brackets."
+            if not implicit
+            else ""
+        )
+    )
+    try:
+        retry = check(model(payload))
+    except _REPLY_ERRORS as exc:
+        if first is not None:
+            return first
+        raise InsightError(
+            f"model reply unusable: {type(exc).__name__}: {exc}"
+        ) from exc
+    if first is not None and cited >= sum(claim["url"] is not None for claim in retry):
+        return first
+    return retry
+
+
+def _check_method(extraction_version: str, extract_mode: str) -> None:
+    if extraction_version not in EXTRACT_VERSIONS or extract_mode not in EXTRACT_MODES:
+        raise InsightError("unknown extraction version or mode")
+    if extraction_version == EXTRACT_V1 and extract_mode != "per-cell":
+        raise InsightError("extract-v1 requires per-cell mode")
+
+
+def _source_document(n: int, url: str, item: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        "n": n,
+        "url": url,
+        "title": item.get("title") or "",
+        "published": item.get("published"),
+        "text": item.get("text"),
+        **({"page_text": item["page_text"]} if item.get("page_text") else {}),
+    }
+
+
+def extract_cell(
+    model: Model,
+    question: str,
+    record: Mapping[str, Any],
+    *,
+    extraction_version: str = EXTRACT_V2,
+    extract_mode: str = "per-cell",
+) -> list[dict[str, Any]]:
+    _check_method(extraction_version, extract_mode)
+    if extraction_version == EXTRACT_V1:
+        return _extract_v1(model, question, record)
+    items = record.get("items") or []
+    is_results = record.get("kind") == "results" or (
+        record.get("kind") != "answer" and bool(items)
+    )
+    if is_results:
+        sources = [
+            _source_document(i, item["url"], item) for i, item in enumerate(items, 1)
+        ]
+        if not sources:
+            return []
+        if extract_mode == "per-result":
+            per_result = [
+                _extract_v2(
+                    model,
+                    question,
+                    record,
+                    [source],
+                    answer=None,
+                    implicit=True,
+                    cap=MAX_CLAIMS_PER_RESULT,
+                )
+                for source in sources
+            ]
+            by_depth = (
+                claim
+                for row in zip_longest(*per_result)
+                for claim in row
+                if claim is not None
+            )
+            return list(islice(by_depth, MAX_V2_CELL_CLAIMS))
+        return _extract_v2(
+            model,
+            question,
+            record,
+            sources,
+            answer=None,
+            implicit=False,
+            cap=MAX_CLAIMS,
+        )
+    if record.get("response") in (None, {}, [], ""):
+        return []
+    rendered = record.get("_rendered_answer")
+    if not isinstance(rendered, answers.RenderedAnswer):
+        rendered = answers.render(record)
+    items_by_url = {item["url"]: item for item in items}
+    sources = []
+    for n, source in enumerate(rendered.sources, 1):
+        url = source["url"]
+        item = items_by_url.get(url, {})
+        document = _source_document(n, url, {**source, **item})
+        document["title"] = document["title"] or source.get("title", "")
+        document["published"] = document["published"] or source.get("published")
+        sources.append(document)
+    return _extract_v2(
+        model,
+        question,
+        record,
+        sources,
+        answer=rendered.answer_text,
+        implicit=False,
+        cap=MAX_V2_CELL_CLAIMS,
+    )
 
 
 # --------------------------------------------------------------------------
@@ -455,8 +735,18 @@ def _request_identity(model: Model) -> dict[str, Any]:
     return descriptor
 
 
+def grading_tree(run_dir: Path, name: str, *, for_write: bool = False) -> Path:
+    """Resolve a tree name, rejecting symlinks when grading would write into it."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name):
+        raise InsightError("grading tree name must be a single directory name")
+    path = run_dir / name
+    if for_write and path.is_symlink():
+        raise InsightError("grading tree cannot be a symbolic link")
+    return path
+
+
 def load_claims(
-    run_dir: Path, *, question_id: str | None = None
+    run_dir: Path, *, question_id: str | None = None, grading: str = "grading"
 ) -> dict[str, list[dict[str, Any]]]:
     """Extracted claims per question, each with a stable id ``<arm_id>#<n>``.
 
@@ -464,7 +754,7 @@ def load_claims(
     ``(question_id, id)``.
     """
     out: dict[str, list[dict[str, Any]]] = {}
-    extracts = run_dir / "grading" / "extract"
+    extracts = grading_tree(run_dir, grading) / "extract"
     paths = (
         extracts.glob("*/*.json")
         if question_id is None
@@ -555,63 +845,123 @@ def grade_run(
     insight_set: InsightSet | None = None,
     before_grading: Callable[[], None] | None = None,
     before_model_call: Callable[[], None] | None = None,
+    extraction_version: str | None = None,
+    extract_mode: str | None = None,
+    grading: str = "grading",
+    fresh_tree: bool = False,
+    max_model_calls: int | None = None,
 ) -> dict[str, Any]:
     """Grade a run. ``extractor`` and ``judge`` build one model per worker thread."""
     manifest = read_json(run_dir / "manifest.json")
     iset = insight_set or load_set(manifest["set_id"], set_root)
     if iset.set_id != manifest["set_id"] or iset.sha256 != manifest["set_sha256"]:
         raise InsightError(f"set {iset.set_id} changed since this run; grade with the old set")
-    topic = manifest.get("topic", {})
-    save = partial(write_json, private=topic.get("visibility") == "private")
-    gdir = run_dir / "grading"
-    meta_path = gdir / "grading.json"
-    started_at = now()
-    meta = (
-        read_json(meta_path)
-        if meta_path.is_file()
-        else {
-            "version": GRADE_VERSION,
-            "seed": seed if seed is not None else random.SystemRandom().getrandbits(32),
-            "created_at": started_at,
-        }
-    )
-    if seed is not None and seed != meta["seed"]:
-        raise InsightError(f"run was graded with seed {meta['seed']}; regrade in a fresh copy")
-    if meta.get("answer_render_version", "render-v1") != answers.VERSION:
-        for cached in gdir.glob("extract/*/*.json"):
-            cell = run_dir / "cells" / cached.parent.name / cached.name
-            if not cell.is_file() or _has_answer_material(read_json(cell)):
-                raise InsightError(
-                    "answer rendering version changed; regrade in a fresh copy without grading/"
-                )
-    meta["answer_render_version"] = answers.VERSION
-    initial_models = {"extractor": extractor(), "judge": judge()}
-    requests = {kind: _request_identity(instance) for kind, instance in initial_models.items()}
-    previous_requests = meta.get("requests")
-    if previous_requests is None and any(gdir.glob("extract/*/*.json")):
-        previous_requests = {kind: meta.get(kind) for kind in requests}
-    if previous_requests is not None and previous_requests != requests:
-        raise InsightError("grading model/auth identity changed; regrade in a fresh copy without grading/")
-    meta["requests"] = requests
-    for kind, instance in initial_models.items():
-        meta.setdefault(kind, _describe(instance))
-    legacy_unmetered = "grading_cost" not in meta and any(gdir.glob("extract/*/*.json"))
-    meter = _grade_meter(meta)
-    if legacy_unmetered:
-        meter["legacy_unmetered"] = True
-    prices = load_price_table()
-    warnings: list[str] = []
-    if before_grading is not None:
-        before_grading()
-    save(meta_path, meta)
+    topic = manifest.get("topic") or {}
+    private = "private" in (manifest.get("visibility"), topic.get("visibility"))
+    if private and not topic:
+        from ..topic.run import _check_run_path
+
+        _check_run_path(run_dir.absolute(), run_dir.absolute().parent, "private")
+    save = partial(write_json, private=private)
+    if max_model_calls is None and not topic:
+        max_model_calls = manifest.get("max_model_calls")
+    if max_model_calls is not None and max_model_calls < 0:
+        raise InsightError("--max-model-calls must be non-negative")
+    gdir = grading_tree(run_dir, grading, for_write=True)
+    try:
+        gdir.mkdir(mode=0o700 if private else 0o777, exist_ok=not fresh_tree)
+    except FileExistsError as exc:
+        raise InsightError(f"grading tree {grading!r} already exists") from exc
+
+    # Pin the method before any worker writes an artifact. Two concurrent
+    # invocations must agree even when the tree started empty.
     local = threading.local()
     lock = threading.Lock()
     arm_ids = sorted(manifest["profiles"])
     errors: list[str] = []
     failed_questions: set[str] = set()
     stats = {"model_calls": 0}
+    fd = os.open(gdir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        flock(fd, LOCK_EX)
+        started_at = now()
+        meta_path = gdir / "grading.json"
+        if meta_path.is_file():
+            meta = read_json(meta_path)
+            recorded = meta.get("extraction_version", EXTRACT_V1)
+            recorded_mode = meta.get("extract_mode", "per-cell")
+            if extraction_version not in (None, recorded) or extract_mode not in (
+                None,
+                recorded_mode,
+            ):
+                raise InsightError(
+                    "extraction version or mode differs from this grading tree; regrade into a new tree"
+                )
+            extraction_version, extract_mode = recorded, recorded_mode
+        else:
+            if any(gdir.iterdir()):
+                raise InsightError(
+                    "grading tree has artifacts without a grading manifest"
+                )
+            extraction_version = extraction_version or (
+                EXTRACT_V1 if topic else EXTRACT_V2
+            )
+            extract_mode = extract_mode or (
+                "per-cell" if extraction_version == EXTRACT_V1 else "per-result"
+            )
+            meta = {
+                "version": GRADE_VERSION,
+                "created_at": started_at,
+                "seed": seed
+                if seed is not None
+                else random.SystemRandom().getrandbits(32),
+            }
+        _check_method(extraction_version, extract_mode)
+        meta.update(extraction_version=extraction_version, extract_mode=extract_mode)
+        if seed is not None and seed != meta["seed"]:
+            raise InsightError(
+                f"run was graded with seed {meta['seed']}; regrade in a new tree"
+            )
+        if meta.get("answer_render_version", "render-v1") != answers.VERSION:
+            for cached in gdir.glob("extract/*/*.json"):
+                cell = run_dir / "cells" / cached.parent.name / cached.name
+                if not cell.is_file() or _has_answer_material(read_json(cell)):
+                    raise InsightError(
+                        "answer rendering version changed; regrade in a new tree"
+                    )
+        meta["answer_render_version"] = answers.VERSION
+        initial_models = {"extractor": extractor(), "judge": judge()}
+        requests = {
+            kind: _request_identity(instance)
+            for kind, instance in initial_models.items()
+        }
+        previous_requests = meta.get("requests")
+        if previous_requests is None and any(gdir.glob("extract/*/*.json")):
+            previous_requests = {kind: meta.get(kind) for kind in requests}
+        if previous_requests is not None and previous_requests != requests:
+            raise InsightError(
+                "grading model/auth identity changed; regrade in a new tree"
+            )
+        meta["requests"] = requests
+        for kind, instance in initial_models.items():
+            meta.setdefault(kind, _describe(instance))
+        legacy_unmetered = "grading_cost" not in meta and any(gdir.glob("extract/*/*.json"))
+        meter = _grade_meter(meta)
+        if legacy_unmetered:
+            meter["legacy_unmetered"] = True
+        prices = load_price_table()
+        warnings: list[str] = []
+        if before_grading is not None:
+            before_grading()
+        save(meta_path, meta)
+    except BaseException:
+        os.close(fd)
+        raise
 
-    def model(kind: str) -> Model:
+    def model(
+        kind: str,
+        record_reply: Callable[[Mapping[str, Any], Any], None] | None = None,
+    ) -> Model:
         if not hasattr(local, kind):
             setattr(local, kind, (extractor if kind == "extractor" else judge)())
 
@@ -620,9 +970,28 @@ def grade_run(
             if before_model_call is not None:
                 before_model_call()
             with lock:
+                if (
+                    max_model_calls is not None
+                    and stats["model_calls"] >= max_model_calls
+                ):
+                    raise InsightError(
+                        f"grading reached --max-model-calls ({max_model_calls})"
+                    )
                 stats["model_calls"] += 1
             try:
-                return instance(payload)
+                if isinstance(instance, HarnessJudgeTransport):
+                    if record_reply is not None:
+                        return instance.call_once(
+                            payload,
+                            preserve_payload_order=True,
+                            record_reply=lambda reply: record_reply(payload, reply),
+                        )
+                    if max_model_calls is not None:
+                        return instance.call_once(payload)
+                reply = instance(payload)
+                if record_reply is not None:
+                    record_reply(payload, reply)
+                return reply
             finally:
                 with lock:
                     meta[kind] = _describe(instance)
@@ -669,11 +1038,37 @@ def grade_run(
                 "arm_id": record["arm_id"],
                 "cell_sha": digest,
             }
+            recorder = None
+            if extraction_version == EXTRACT_V2:
+                profile = manifest["profiles"][record["arm_id"]].get("profile", {})
+                if not record.get("kind") and profile.get("operation"):
+                    kind = profile.get("kind") or (
+                        "results" if profile["operation"] == "search" else "answer"
+                    )
+                    record["kind"] = kind
+                raw_path = out.parent / RAW_REPLIES / out.name
+                attempts = read_json(raw_path)["attempts"] if raw_path.is_file() else []
+
+                def recorder(payload, reply):
+                    attempts.append(
+                        {
+                            "sources": [s["n"] for s in payload["sources"]],
+                            "reply": reply,
+                        }
+                    )
+                    write_json(raw_path, {"attempts": attempts}, private=True)
+
             if _has_answer_material(record):
                 rendered = answers.render(record)
                 artifact["render"] = rendered.render
-                record = {**record, "_rendered_answer": rendered}
-            artifact["claims"] = extract_cell(model("extractor"), question, record)
+                record["_rendered_answer"] = rendered
+            artifact["claims"] = extract_cell(
+                model("extractor", recorder),
+                question,
+                record,
+                extraction_version=extraction_version,
+                extract_mode=extract_mode,
+            )
             save(out, artifact)
 
         cells, cell_dates = [], {}
@@ -685,7 +1080,7 @@ def grade_run(
                     record.get("date") or manifest.get("run_date")
                 )
         parallel(extract, cells, lambda path: (path.parent.name,))
-        claims = load_claims(run_dir)
+        claims = load_claims(run_dir, grading=grading)
 
         by_url: dict[str, set[str]] = {}
         questions_by_url: dict[str, set[str]] = {}
@@ -848,16 +1243,20 @@ def grade_run(
             save(out, {"digest": digest, "values": values})
 
         if value_arms:
-            support = supported_claims(run_dir, claims)
+            support = supported_claims(run_dir, claims, grading=grading)
             parallel(value, sorted(claims.keys() - failed_questions), lambda qid: (qid,))
     finally:
-        meta["capture_warnings"] = list(
-            dict.fromkeys([*meta.get("capture_warnings", []), *warnings])
-        )
-        meta["updated_at"] = now()
-        save(meta_path, meta)
+        try:
+            meta["capture_warnings"] = list(
+                dict.fromkeys([*meta.get("capture_warnings", []), *warnings])
+            )
+            meta["updated_at"] = now()
+            save(meta_path, meta)
+        finally:
+            os.close(fd)
     summary = {
         "run_dir": str(run_dir),
+        "grading": grading,
         "seed": meta["seed"],
         "cells_graded": len(cells),
         "claims": sum(len(v) for v in claims.values()),
@@ -873,12 +1272,63 @@ def grade_run(
     return summary
 
 
+def regrade_run(
+    run_dir: Path,
+    *,
+    extraction_version: str,
+    out: str | None = None,
+    capture: Callable[[str], str] | None = None,
+    **options: Any,
+) -> dict[str, Any]:
+    """Replay stored cells into a new tree, reusing independently captured pages."""
+    if extraction_version != EXTRACT_V2:
+        raise InsightError("regrade requires extract-v2")
+    grading = out if out is not None else f"grading-{extraction_version}"
+    if grading in {
+        "grading",
+        "cells",
+        "report",
+        "manifest.json",
+        "ledger.json",
+        "query-writer",
+    } or grading.startswith("report-"):
+        raise InsightError("--out must name a new grading directory")
+    manifest = read_json(run_dir / "manifest.json")
+    if manifest.get("topic"):
+        raise InsightError("topic runs use sew topic grade")
+    previous = grading_tree(run_dir, "grading")
+    if options.get("seed") is None and (previous / "grading.json").is_file():
+        options["seed"] = read_json(previous / "grading.json")["seed"]
+
+    def capture_page(url: str) -> str:
+        path = (
+            previous / "pages" / f"{hashlib.sha256(url.encode()).hexdigest()[:20]}.json"
+        )
+        if path.is_file():
+            page = read_json(path)
+            if page.get("status") == "captured" and page.get("url") == url:
+                return page["text"]
+        return (capture or _default_capture)(url)
+
+    return grade_run(
+        run_dir,
+        extraction_version=extraction_version,
+        grading=grading,
+        fresh_tree=True,
+        capture=capture_page,
+        **options,
+    )
+
+
 def supported_claims(
-    run_dir: Path, claims: Mapping[str, list[Mapping[str, Any]]]
+    run_dir: Path,
+    claims: Mapping[str, list[Mapping[str, Any]]],
+    *,
+    grading: str = "grading",
 ) -> dict[tuple[str, str], int | None]:
     """(question id, claim id) -> 1 supported, 0 unsupported, None unverifiable; uncited claims are absent."""
     verdicts: dict[tuple[str, str], int | None] = {}
-    for path in (run_dir / "grading" / "verify").glob("*.json"):
+    for path in (grading_tree(run_dir, grading) / "verify").glob("*.json"):
         doc = read_json(path)
         for text, verdict in doc["verdicts"].items():
             verdicts[(doc["url"], text)] = verdict

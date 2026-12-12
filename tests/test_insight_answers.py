@@ -288,11 +288,29 @@ def test_stored_perplexity_shape_reaches_the_extractor_after_large_tool_results(
             "The sensor reported eight readings [2].\n\nThe sensor shuts down on error [1]. Final vendor sentence."
         )
         assert payload["sources"] == [
-            {"n": 1, "url": "https://example.org/lifecycle"},
-            {"n": 2, "url": "https://example.org/measurement"},
+            {
+                "n": 1,
+                "url": "https://example.org/lifecycle",
+                "title": "Lifecycle",
+                "published": None,
+                "text": None,
+            },
+            {
+                "n": 2,
+                "url": "https://example.org/measurement",
+                "title": "Measurement",
+                "published": "2026-11-01",
+                "text": None,
+            },
         ]
         return {
-            "claims": [{"text": "The sensor reported eight readings.", "source": 2}]
+            "claims": [
+                {
+                    "text": "The sensor reported eight readings.",
+                    "source": "[2]",
+                    "quote": "The sensor reported eight readings",
+                }
+            ]
         }
 
     assert grade.extract_cell(
@@ -301,6 +319,8 @@ def test_stored_perplexity_shape_reaches_the_extractor_after_large_tool_results(
         {
             "text": "The sensor reported eight readings.",
             "url": "https://example.org/measurement",
+            "quote": "The sensor reported eight readings",
+            "quote_found": False,
         }
     ]
 

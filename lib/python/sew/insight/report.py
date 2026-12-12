@@ -25,7 +25,7 @@ from ..catalog import module_root
 from ..retrieval_lane import pct, wilson
 from .catalog import InsightError, load_set
 from .capture import page_capture_status
-from .grade import _answer_material, load_claims, supported_claims
+from .grade import EXTRACT_V1, _answer_material, grading_tree, load_claims, supported_claims
 from .run import now, read_json, write_json
 
 SCHEMA_VERSION = 3
@@ -217,14 +217,22 @@ def _grading_spend(grading: Mapping[str, Any]) -> dict[str, Any] | None:
     }
 
 
+def _report_dir(run_dir: Path, grading: str) -> Path:
+    return run_dir / ("report" if grading == "grading" else f"report-{grading}")
+
+
 def score(
     run_dir: Path,
     *,
     set_root: Path | None = None,
+    grading: str = "grading",
     history: Sequence[Mapping[str, Any]] = (),
 ) -> dict[str, Any]:
     manifest = read_json(run_dir / "manifest.json")
-    grading = read_json(run_dir / "grading" / "grading.json")
+    gdir = grading_tree(run_dir, grading)
+    if not (gdir / "grading.json").is_file():
+        raise InsightError(f"grading tree {grading!r} has no grading manifest")
+    method = read_json(gdir / "grading.json")
     arms = sorted(manifest["profiles"])
     qids = list(manifest["questions"])
     try:
@@ -244,11 +252,11 @@ def score(
     for path in (run_dir / "cells").glob("*/*.json"):
         doc = read_json(path)
         cells[(doc["question_id"], doc["arm_id"])] = doc
-    claims = load_claims(run_dir)
-    support = supported_claims(run_dir, claims)
+    claims = load_claims(run_dir, grading=grading)
+    support = supported_claims(run_dir, claims, grading=grading)
     by_id = {(qid, c["id"]): c for qid, qc in claims.items() for c in qc}
     renders = {}
-    for path in (run_dir / "grading" / "extract").glob("*/*.json"):
+    for path in (gdir / "extract").glob("*/*.json"):
         if stats := read_json(path).get("render"):
             renders[path.parent.name, path.stem] = stats
     source_indices = {
@@ -257,13 +265,13 @@ def score(
         if key[0] in claims
     }
     captures = {}
-    for path in (run_dir / "grading" / "verify").glob("*.json"):
+    for path in (gdir / "verify").glob("*.json"):
         doc = read_json(path)
         captures[doc["url"]] = (doc.get("capture"), doc.get("resolved_url"))
     for url in sorted(
         {c["url"] for c in by_id.values() if c.get("url")} - captures.keys()
     ):
-        path = run_dir / "grading" / "pages" / f"{_verify_key(url)}.json"
+        path = gdir / "pages" / f"{_verify_key(url)}.json"
         if path.is_file():
             page = read_json(path)
             captures[url] = (page_capture_status(page), page.get("resolved_url"))
@@ -300,16 +308,16 @@ def score(
             **{k: c[k] for k in ("quote", "quote_found") if k in c},
             "links": {
                 "cell": link("cells", qid, f"{c['arm_id']}.json"),
-                "extract": link("grading", "extract", qid, f"{c['arm_id']}.json"),
-                "verify": link("grading", "verify", f"{key}.json") if key else None,
-                "page": link("grading", "pages", f"{key}.json") if key else None,
+                "extract": link(grading, "extract", qid, f"{c['arm_id']}.json"),
+                "verify": link(grading, "verify", f"{key}.json") if key else None,
+                "page": link(grading, "pages", f"{key}.json") if key else None,
             },
         }
 
     # Clusters per question, un-blinded: which arms found and which earned each one.
     questions, insights = [], {}
     for qid in qids:
-        cpath, jpath = run_dir / "grading" / "clusters" / f"{qid}.json", run_dir / "grading" / "judge" / f"{qid}.json"
+        cpath, jpath = gdir / "clusters" / f"{qid}.json", gdir / "judge" / f"{qid}.json"
         values = read_json(jpath)["values"] if jpath.is_file() else {}
         cluster_doc = read_json(cpath) if cpath.is_file() else {}
         views = []
@@ -343,8 +351,8 @@ def score(
                     if k in cluster_doc
                 },
                 "links": {
-                    "clusters": link("grading", "clusters", f"{qid}.json"),
-                    "judge": link("grading", "judge", f"{qid}.json"),
+                    "clusters": link(grading, "clusters", f"{qid}.json"),
+                    "judge": link(grading, "judge", f"{qid}.json"),
                     "query_writer": link("query-writer", f"{qid}.json"),
                 },
             }
@@ -403,15 +411,15 @@ def score(
         latency = [float(c["latency_ms"]) for c in ok if c.get("latency_ms") is not None]
         cell_links = links(*(link("cells", q, f"{arm}.json") for q, _ in arm_cells),
                            link("ledger.json"))
-        extract_links = [link("grading", "extract", q, f"{arm}.json") for q in qids]
-        insight_links = links(*extract_links, *(link("grading", n, f"{q}.json")
+        extract_links = [link(grading, "extract", q, f"{arm}.json") for q in qids]
+        insight_links = links(*extract_links, *(link(grading, n, f"{q}.json")
                                                 for q in qids for n in ("clusters", "judge")))
-        claim_links = links(*extract_links, *(link("grading", "verify", f"{_verify_key(c['url'])}.json")
+        claim_links = links(*extract_links, *(link(grading, "verify", f"{_verify_key(c['url'])}.json")
                                               for c in own if c.get("url")))
 
         def boot(name: str) -> dict[str, Any]:
             vector = [per_q[arm][q][name] for q in ran[arm]]
-            lo, hi = bootstrap_ci(vector, _seed(grading["seed"], arm, name))
+            lo, hi = bootstrap_ci(vector, _seed(method["seed"], arm, name))
             return {"value": sum(vector), "n": len(vector), "ci95": [lo, hi], "links": insight_links}
 
         def plain(value: Any, n: int, source: list[str], ci: list[float] | None = None) -> dict[str, Any]:
@@ -532,7 +540,7 @@ def score(
         shared = [q for q in ran[leader] if q in ran[other]]  # compare only where both ran
         diffs = [per_q[leader][q]["weighted"] - per_q[other][q]["weighted"] for q in shared]
         wins, losses = sum(d > 0 for d in diffs), sum(d < 0 for d in diffs)
-        lo, hi = bootstrap_ci(diffs, _seed(grading["seed"], leader, other))
+        lo, hi = bootstrap_ci(diffs, _seed(method["seed"], leader, other))
         tests.append({"leader": leader, "other": other, "n_questions": len(shared), "ahead": wins,
                       "behind": losses, "p_sign": round(sign_test(wins, losses), 4),
                       "ci95_total_diff": [lo, hi]})
@@ -540,8 +548,8 @@ def score(
         test["p_holm"] = round(adj, 4)
 
     shas = {a: manifest["profiles"][a]["sha256"] for a in arms}
-    models = {k: grading.get(k) for k in ("extractor", "judge")}
-    default_render = grading.get("answer_render_version", "render-v1")
+    models = {k: method.get(k) for k in ("extractor", "judge")}
+    default_render = method.get("answer_render_version", "render-v1")
     render_versions = {
         str(stats.get("version") or default_render) for stats in renders.values()
     }
@@ -551,13 +559,13 @@ def score(
         if (c.get("render") or {}).get("version")
     )
     method_versions = {
-        "extraction": grading.get("extraction_version", "extract-v1"),
+        "extraction": method.get("extraction_version", EXTRACT_V1),
         "render": ", ".join(sorted(render_versions)) or default_render,
-        "verify": grading.get("verify_version", "insight-verify-v1"),
+        "verify": method.get("verify_version", "insight-verify-v1"),
         "report": REPORT_VERSION,
     }
-    extract_mode = grading.get("extract_mode", "per-cell")
-    cluster_version = grading.get("cluster_version", "insight-cluster-v1")
+    extract_mode = method.get("extract_mode", "per-cell")
+    cluster_version = method.get("cluster_version", "insight-cluster-v1")
     key_inputs = [manifest["set_sha256"], shas, models]
     # The frozen v1 score keys can still be reconstructed from published data.
     if (
@@ -567,7 +575,7 @@ def score(
         extract_mode,
         cluster_version,
     ) != (
-        "extract-v1",
+        EXTRACT_V1,
         "render-v1",
         "insight-verify-v1",
         "per-cell",
@@ -595,7 +603,7 @@ def score(
         for a in arm_rows
     ):
         caveats.append(GOOGLE_COVERAGE)
-    caveats.extend(grading.get("capture_warnings", []))
+    caveats.extend(method.get("capture_warnings", []))
     if truncated := [q["id"] for q in questions if q["dedup"].get("truncated")]:
         caveats.append(
             f"Deduplication stopped before judging every candidate for {', '.join(truncated)}."
@@ -621,7 +629,7 @@ def score(
         caveats.append(f"Sponsored by {sponsor['name']}: {sponsor['disclosure']}")
     # Corrections are editorial audit notes, not derived scores. Retain them
     # when rebuilding the run's report, while recomputing every metric.
-    previous_path = run_dir / "report" / "summary.json"
+    previous_path = _report_dir(run_dir, grading) / "summary.json"
     previous = read_json(previous_path) if previous_path.is_file() else {}
     return {
         **(
@@ -637,15 +645,15 @@ def score(
             "run_date": manifest["run_date"],
             "set_sha256": manifest["set_sha256"],
             "shared_sha256": manifest.get("shared_sha256"),
-            "seed": grading["seed"],
-            "graded_at": grading.get("updated_at"),
+            "seed": method["seed"],
+            "graded_at": method.get("updated_at"),
             "extractor": models["extractor"],
             "judge": models["judge"],
             "comparable_key": key,
             "links": {
                 "manifest": link("manifest.json"),
                 "ledger": link("ledger.json"),
-                "grading": link("grading", "grading.json"),
+                "grading": link(grading, "grading.json"),
             },
         },
         "set": {
@@ -673,7 +681,7 @@ def score(
         "spend": {
             "by_arm": {a: round(float(ledger["spent"].get(a, 0.0)), 4) for a in arms},
             "total_usd": round(sum(float(v) for v in ledger["spent"].values()), 4),
-            "grading": _grading_spend(grading),
+            "grading": _grading_spend(method),
             "max_usd": ledger.get("max_usd"),
             "links": links(link("ledger.json")),
         },
@@ -924,36 +932,84 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
 # --------------------------------------------------------------------------
 
 
-def write_bundle(directory: Path, summary: Mapping[str, Any], *, base: str = "") -> dict[str, str]:
+def write_bundle(
+    directory: Path,
+    summary: Mapping[str, Any],
+    *,
+    base: str = "",
+    private: bool = False,
+) -> dict[str, str]:
     from .dashboard import render_dashboard
 
     errors = validate(summary, load_schema())
     if errors:
         raise InsightError("summary.json fails its schema: " + "; ".join(errors[:5]))
-    directory.mkdir(parents=True, exist_ok=True)
-    (directory / "summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
-                                            encoding="utf-8")
-    (directory / "REPORT.md").write_text(render(summary, base=base), encoding="utf-8")
-    (directory / "dashboard.html").write_text(render_dashboard(summary), encoding="utf-8")
-    return {k: str(directory / f) for k, f in (("summary", "summary.json"), ("report", "REPORT.md"),
-                                                ("dashboard", "dashboard.html"))}
+    names = {
+        "summary": "summary.json",
+        "report": "REPORT.md",
+        "dashboard": "dashboard.html",
+    }
+    contents = (
+        json.dumps(summary, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
+        render(summary, base=base),
+        render_dashboard(summary),
+    )
+    if private:
+        from ..topic.artifacts import artifact_destinations, write_artifacts
+
+        files = artifact_destinations(
+            directory, names.values(), private=True, kind="insight report"
+        )
+        write_artifacts(
+            files, (text.encode("utf-8") for text in contents), private=True
+        )
+    else:
+        directory.mkdir(parents=True, exist_ok=True)
+        for name, content in zip(names.values(), contents, strict=True):
+            (directory / name).write_text(content, encoding="utf-8")
+    return {key: str(directory / name) for key, name in names.items()}
 
 
-def write_report(run_dir: Path, *, set_root: Path | None = None) -> dict[str, Any]:
+def write_report(
+    run_dir: Path, *, set_root: Path | None = None, grading: str = "grading"
+) -> dict[str, Any]:
     """Score the run into ``<run>/report/`` and record it in the set's run history."""
     manifest = read_json(run_dir / "manifest.json")
+    private = "private" in (
+        manifest.get("visibility"),
+        (manifest.get("topic") or {}).get("visibility"),
+    )
+    if private:
+        from ..topic.run import _check_run_path
+
+        _check_run_path(run_dir.absolute(), run_dir.absolute().parent, "private")
+    first = score(run_dir, set_root=set_root, grading=grading)
+    report_dir = _report_dir(run_dir, grading)
+    if private:
+        return {
+            **write_bundle(report_dir, first, private=True),
+            "ranked": first["ranked"],
+            "reported_at": now(),
+        }
     history_path = run_dir.parent.parent / "history" / f"{manifest['set_id']}.json"
     history = read_json(history_path) if history_path.is_file() else {"runs": {}}
-    first = score(run_dir, set_root=set_root)
-    history["runs"][manifest["run_id"]] = {
-        "run_id": manifest["run_id"], "run_date": manifest["run_date"],
+    history_id = (
+        manifest["run_id"]
+        if grading == "grading"
+        else f"{manifest['run_id']}/{first['run']['comparable_key']}"
+    )
+    history["runs"][history_id] = {
+        "run_id": manifest["run_id"],
+        "run_date": manifest["run_date"],
         "comparable_key": first["run"]["comparable_key"],
         "weighted": {a: m["weighted"]["value"] for a, m in first["metrics"].items()},
-        "unique": {a: m["unique_insights"]["value"] for a, m in first["metrics"].items()},
+        "unique": {
+            a: m["unique_insights"]["value"] for a, m in first["metrics"].items()
+        },
         "cost_usd": {a: m["cost_usd"]["value"] for a, m in first["metrics"].items()},
     }
     write_json(history_path, history)
     runs = sorted(history["runs"].values(), key=lambda h: (h["run_date"], h["run_id"]))
-    summary = score(run_dir, set_root=set_root, history=runs)
-    paths = write_bundle(run_dir / "report", summary)
+    summary = score(run_dir, set_root=set_root, history=runs, grading=grading)
+    paths = write_bundle(report_dir, summary)
     return {**paths, "history": str(history_path), "ranked": summary["ranked"], "reported_at": now()}

@@ -120,6 +120,9 @@ sew insight report --run RUN                                                    
 sew insight publish --run RUN --to reports/YYYY-MM-DD-SLUG/
 ```
 
+- **`grade`** records the extraction version and mode. Fresh grades use extract-v2 with
+  per-result extraction for search cells. Use the same method across the study.
+  [Extraction and stored-run regrading](README.md#extraction)
 - **`report`** writes `<run>/report/` with three files:
   - `summary.json`, versioned and validated against `config/insight/summary.schema.json`;
   - `REPORT.md`;

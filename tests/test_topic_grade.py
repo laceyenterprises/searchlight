@@ -467,10 +467,10 @@ def test_extraction_failure_blocks_brief_and_selects_refresh(
     run_dir, _, _, seen, grade = topic_grade_case
     original = ins.extract_cell
 
-    def extract(model, question, record):
+    def extract(model, question, record, **options):
         if fail_both_arms or record["arm_id"] == "exa.search":
             raise ins.InsightError("fixture extraction failure")
-        return original(model, question, record)
+        return original(model, question, record, **options)
 
     def no_model():
         pytest.fail("brief asked for a model despite incomplete grading")

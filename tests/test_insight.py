@@ -245,10 +245,10 @@ def test_blinding_and_seeded_order(tmp_path):
     run_dir, seen, summary = _graded(tmp_path)
     assert summary["model_calls"] == len(seen)
     assert summary["errors"] == []
-    extract = [p for p in seen if p["instructions"] == G.EXTRACT]
+    extract = [p for p in seen if "sources" in p]
     assert any(p["vendor_notices"] == ["site: operator dropped"] for p in extract)
     assert not any("internal" in json.dumps(p) for p in extract)  # vendor warnings never reach the model
-    judged = [p for p in seen if p["instructions"] != G.EXTRACT]
+    judged = [p for p in seen if "sources" not in p]
     assert judged and all(not re.search(r"\b(exa|tavily|parallel)\b", json.dumps(p)) for p in judged)
     values = [p for p in seen if p["instructions"] == G.VALUE]
     assert values and all("http" not in json.dumps(p) for p in values)
@@ -446,7 +446,7 @@ def test_a_failed_model_step_is_reported_and_retried_later(tmp_path):
     summary = G.grade_run(Path(plan["run_dir"]), extractor=broken, judge=broken, capture=PAGES.__getitem__,
                           seed=1, set_root=tmp_path, progress=None)
     assert len(summary["errors"]) == 6 and all(e.split(":")[0].count("/") == 1 for e in summary["errors"])
-    assert not (Path(plan["run_dir"]) / "grading" / "extract").exists()
+    assert not list((Path(plan["run_dir"]) / "grading" / "extract").glob("*/*.json"))
 
 
 # -- imported arms ---------------------------------------------------------
@@ -518,7 +518,7 @@ def test_imported_arm_is_regraded_and_marked_in_the_report(tmp_path):
     seen: list[dict] = []
     G.grade_run(run_dir, extractor=lambda: FakeModel(seen), judge=lambda: FakeModel(seen),
                 capture=PAGES.__getitem__, seed=3, set_root=tmp_path, progress=None)
-    assert any(p["instructions"] == G.EXTRACT and p["answer"] and "Kiro" in p["answer"] for p in seen)
+    assert any(p.get("answer") and "Kiro" in p["answer"] for p in seen)
     summary = read_json(Path(write_report(run_dir, set_root=tmp_path)["summary"]))
     arm = next(a for a in summary["arms"] if a["arm_id"] == "claude-native.agent")
     m = {k: v["value"] for k, v in summary["metrics"]["claude-native.agent"].items()}
