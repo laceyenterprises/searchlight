@@ -82,10 +82,12 @@ sew insight run --set SET --extractor-model MODEL --dry-run
 
 - **The dry run** prints every planned cell, its estimate, the per-arm caps, the arms that cannot run
   here, and every unverified profile field. It makes no calls and writes nothing.
-- **The run cap.** `--max-usd` is a hard cap, and a run whose estimate exceeds it is refused before
-  any call. `--arm-max-usd` caps each arm; the default is twice the arm's estimate.
-- **The ledger.** It reserves each cell's estimate before the call, and records measured spend after
-  it. A cell that would cross a cap is recorded as `skipped_cap`.
+- **The run cap.** A run whose estimate exceeds `--max-usd` is refused before submission.
+  `--arm-max-usd` caps each arm and defaults to twice the arm's estimate, with a five-cent
+  minimum. A profile can set `max_usd_per_question` for an individual cell.
+- **The ledger.** It reserves each cell's estimate against the caps, then settles its cost before
+  sending another cell. A cell that fails preflight is recorded as `skipped_cap`. A measured
+  overrun is recorded in `cost.overshoot_usd`.
 - **Smoke first.** Start with `--questions Q01` across every arm. It confirms the unverified fields
   for a few dollars.
 

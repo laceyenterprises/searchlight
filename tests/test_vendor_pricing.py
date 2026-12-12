@@ -1134,7 +1134,7 @@ def test_refreshed_rows_carry_the_refresh_date():
     vendor_dates = {"codex-native": "2026-09-30", "openai": "2026-12-11"}
     model_dates = dict.fromkeys(("gpt-6.3-astra", "gemini-4-carbon", "gemini-3.8-flash"), "2026-12-11")
     for vendor_id, entry in table.vendors.items():
-        assert entry["as_of"] == vendor_dates.get(vendor_id, REFRESH_DATE)
+        assert entry["as_of"] == vendor_dates.get(vendor_id, REFRESH_DATE), vendor_id
     for model_id, entry in table.models.items():
         assert entry["as_of"] == model_dates.get(model_id, REFRESH_DATE), model_id
 

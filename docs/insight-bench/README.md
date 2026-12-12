@@ -152,16 +152,18 @@ enforces these rules:
    - A research run that reaches its frozen `timeout_s` is stopped through the vendor's stop endpoint
      where one exists (Exa `/stop`), and scored on what it gathered. It is never re-run with a larger
      budget.
-   - Transient failures (rate limits, timeouts without a stop endpoint, caps, missing keys) are
-     retried by the next run of the same command. Within a cell, HTTP retries use bounded backoff
-     (up to three retries), except paid async task POSTs, which make one attempt. An ambiguous
-     timeout or 5xx retains one estimated charge; reconcile vendor state before resuming. Each
-     new attempt must fit the remaining spend cap.
-8. **Hard spend caps.**
-   - A ledger in the run directory reserves each cell's estimate before the call, and records the
-     measured cost after it. Measured cost means `costDollars`, `usage.cost`, `usage.credits` or
-     `creditsUsed`; without it the list estimate is used.
-   - A cell over the arm cap or the run cap is recorded as `skipped_cap`.
+   - HTTP backoff applies to GETs only, including status and result polling. Each POST is sent
+     once. The cell records each retry's request stage, attempt number and reason. An ambiguous
+     POST retains one estimated charge when the vendor supplies no receipt. Resuming the run
+     skips ambiguous submissions and accepted async tasks. Definite rejections such as rate
+     limits can be retried on a later invocation, subject to the remaining cap.
+   - Research cells retain `vendor_stop` with the vendor's status, reason or reported limit.
+     `warnings` retains vendor warnings, including those returned by polls and fetches.
+8. **Spend caps.**
+   - A ledger in the run directory reserves the next cell's estimate against the cell, arm and
+     run caps. It settles the cell before admitting another, so at most one in-flight cell can
+     cross a cap. A cell that fails the preflight is recorded as `skipped_cap`. An overrun is
+     recorded under `cost.overshoot_usd`, by cap.
    - A run whose estimate exceeds the run cap is refused, so the arms that start first cannot use up
      the budget of the others.
 9. **Pre-registered variants only.** Variant profiles such as `exa.research.xhigh` are opt-in. They
@@ -288,7 +290,7 @@ unavailable, with any priced subtotal shown beside vendor spend.
   query-writer/<Q>.json  shared objective and keyword queries
   ledger.json            spend per arm, caps
   cells/<Q>/<arm>.json   request (headers with key slots only), raw response, items, notices,
-                         cost (measured or estimate), latency, stopped_at_timeout
+                         cost and usage receipts, latency, retries, vendor_stop, warnings
   grading/               grading.json (seed, model/auth requests and receipt descriptors), extract/, clusters/, pages/, verify/, judge/
   report/                summary.json, REPORT.md, dashboard.html
 <state>/insight/history/<set>.json
@@ -373,8 +375,8 @@ a different set through the `profile_dir` argument of `sew.insight.run.plan_run`
 | `async` | `timeout_s` sets the request timeout for synchronous profiles. Polled profiles also use `poll_endpoint` with an `{id}`-style slot and may set `result_endpoint`, `interval_s`, `terminal_states`, and `on_timeout` (a stop endpoint) |
 | `terms_gate` | Pending terms appear as `not run: vendor terms` in the plan, dry run, manifest and report. The dry run emits `not_run` only when it contains pending arms. Record the requirements, source URL and any permission in the profile |
 | `platform` | Gemini uses the Developer API by default. After permission, `gemini-platform` selects the Cloud endpoint in `gemini_platform` |
-| `top_k`, `pace_seconds`, `concurrency` | results kept, the courtesy gap after each call, and parallel runs per arm (default 4 for async arms, otherwise 1) |
-| `est_cost_usd_per_question`, `cost_model` | the reservation and dry-run estimate. Measured spend always wins; reported credits are priced at `cost_model.usd_per_credit`, or at the bench's upper-bound rate |
+| `top_k`, `pace_seconds` | results kept and the courtesy gap after each cell |
+| `est_cost_usd_per_question`, `max_usd_per_question`, `cost_model` | the reservation and dry-run estimate, optional per-cell USD cap, and pricing notes |
 | `unverified_fields`, `unverified` | fields the docs did not confirm, shown by `--dry-run` and in the report |
 | `default_arm`, `optional` | `false` or `true` respectively keep the arm out of runs that do not name it; variants are never default |
 | `docs`, `rationale` | the evidence for every choice |
@@ -387,10 +389,36 @@ arms that ran. Per question:
 - **Research arms:** $0.30 (Parallel ultra), $0.50 (Exa high, Brave research), $0.60 (Perplexity
   high), $1.00 (Tavily pro) and $1.50 (Firecrawl, 1,000-credit cap).
 
-`--dry-run` prints the estimates for the live profiles and selected questions. Measured spend or
-list-price calculations replace those estimates when the response contains enough data. Grading
-runs on harness auth: about one model call per cell to extract, one per question per 50 candidate
-pairs to cluster, one per cited page to verify, and one per question to value.
+`--dry-run` prints the reservation estimates. Live cells use these cost bases.
+
+- `measured` uses vendor dollars or observed billing units. Exa reports `costDollars`, Perplexity
+  reports `usage.cost`, Brave streams `<usage>`, and Parallel reports SKU counts or the billed
+  tier on a completed task or response. Anthropic, OpenAI and xAI use reported token and tool
+  usage at published rates when a dollar receipt is unavailable. Each call's billing fields
+  are kept in `cost.usage`.
+- Tavily `usage.credits` and Firecrawl `creditsUsed` use the rate and source in
+  [`config/price-table.yaml`](../../config/price-table.yaml). A completed paid Firecrawl Agent
+  cell that used the free allowance retains zero billed credits. Its
+  `list (free allowance used)` dollar cost uses the request's `maxCredits` at the table rate, or
+  the profile estimate if no credit bound was set. Firecrawl caps travel in the exact profile
+  body as `params.maxCredits` for Agent and `params.scrapeOptions.parsers` (PDF `maxPages`) for
+  Search.
+- `list (queries counted)` prices Gemini token usage plus distinct nonempty grounding queries
+  at the published fee. The count comes from response metadata and excludes the effect of any
+  free allowance. Reconcile it against Cloud Billing's grounding and token SKUs for the same
+  run window because Gemini's response omits the billed query count. [Google pricing](https://aistudio.google.com/docs/pricing)
+- `estimate` applies when at least one billed call has incomplete pricing evidence. The cell
+  uses the profile estimate as a floor and retains any usage it received.
+
+Run `sew insight reprice --run RUN` to print stored and recalculated spend as JSON without
+calling vendors or writing run files. It uses the current price table and the run's saved
+profiles. For Firecrawl free runs, it uses the median reported credits of the paid cells on the
+same arm when available. Legacy cells retain measured totals for receipts that were discarded.
+For example, `RUN` can be `reports/2026-11-11-software-factory-insight-bakeoff/data`. The repriced
+totals are normalized costs and can differ from billed cash spend.
+
+Grading runs on harness auth. Allow about one model call per cell to extract, one per question per
+50 candidate pairs to cluster, one per cited page to verify, and one per question to value.
 
 ## Native and Gemini arms
 
@@ -426,8 +454,8 @@ Gemini's grounded answer surface subject to its terms gate. [Custom Search](http
 - **Brave.**
   - LLM Context (`/res/v1/llm/context`) is called as profiled. Its `grounding.generic[].snippets`
     are read by the generic parser, not by a `BraveProvider` `llm_context` operation (deferred).
-  - Brave research streams SSE. The bench reads the stream as one body, and the extractor reads
-    the answer and cited URLs from it. Its cost is the estimate until `<usage>` is parsed.
+  - Brave research streams SSE. The bench reads the stream as one body and records its
+    `<usage>` receipt when present.
 - **Variants shipped.**
   - Available: `exa.research.xhigh` (EXA-R-XHIGH), `parallel.research.pro` (PAR-R-PRO),
     `tavily.research.mini` (TAV-R-MINI) and `exa.search.std` (EXA-S-STD, the fallback if dynamic

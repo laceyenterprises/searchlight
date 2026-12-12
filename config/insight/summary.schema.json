@@ -103,6 +103,12 @@
      "type": "string",
      "pattern": "^[0-9a-f]{16}$"
     },
+    "method_versions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
     "links": {
      "type": "object",
      "additionalProperties": {
@@ -399,6 +405,12 @@
      }
     },
     "off_day": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "vendor_stops": {
      "type": "array",
      "items": {
       "type": "string"

@@ -87,6 +87,12 @@ def parse_price_table(document: Any) -> PriceTable:
         meter = entry.get("meter")
         if meter == "credits":
             _require_rate(entry, "usd_per_credit", where)
+            if "usd_per_credit_upper_bound" in entry:
+                _require_rate(entry, "usd_per_credit_upper_bound", where)
+                if entry["usd_per_credit_upper_bound"] < entry["usd_per_credit"]:
+                    raise PriceTableError(
+                        f"{where}.usd_per_credit_upper_bound must cover the listed rate"
+                    )
         elif meter == "requests":
             tiers = entry.get("usd_per_request")
             if not isinstance(tiers, Mapping) or not tiers:
