@@ -1,4 +1,4 @@
-"""Render the checked brief for reading from a terminal or a phone."""
+"""Render checked briefs and playbooks for reading from a terminal or a phone."""
 
 import re
 from html import escape
@@ -141,6 +141,16 @@ def _html_list(items):
     return "<ul>" + "".join(f"<li>{item}</li>" for item in items) + "</ul>"
 
 
+def _html_page(title, limits, body):
+    return (
+        '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f"<title>{title}</title><style>{_STYLE}</style></head><body><main>"
+        f'<h1>{title}</h1><p class="limits">{escape(limits)}</p>'
+        f"{body}</main></body></html>\n"
+    )
+
+
 def render_html(brief):
     title, sources = escape(brief["title"]), brief["sources"]
     cards, experts, citations = [], [], {}
@@ -205,11 +215,87 @@ def render_html(brief):
                 f"<section><h2>{escape(summary['id'])} summary</h2>{paragraphs}</section>"
             )
     expert_list = _html_list(experts) if experts else "<p>No questions listed.</p>"
-    return (
-        '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f"<title>{title}</title><style>{_STYLE}</style></head><body><main>"
-        f'<h1>{title}</h1><p class="limits">{escape(brief["limits"])}</p>'
-        + "\n".join(summaries + cards)
-        + f"<section><h2>For an expert</h2>{expert_list}</section></main></body></html>\n"
+    body = "\n".join(summaries + cards)
+    return _html_page(
+        title,
+        brief["limits"],
+        body + f"<section><h2>For an expert</h2>{expert_list}</section>",
+    )
+
+
+def render_playbook(playbook):
+    title = f"{playbook['title']} · Playbook"
+    limits = playbook["limits"]
+    markdown = [f"# {_md(title)}", "", limits]
+    cards, vendor_md, vendor_html = [], [], []
+    numbers = {url: index for index, url in enumerate(playbook["sources"], 1)}
+
+    for cluster in playbook["clusters"]:
+        heading = cluster["id"] or "Other questions"
+        md_refs, html_refs = {}, {}
+        for key, urls in cluster["citations"].items():
+            md_refs[key] = "".join(f"[{numbers[url]}]" for url in urls)
+            html_refs[key] = "".join(
+                f'<a class="cite" href="#source-{numbers[url]}">[{numbers[url]}]</a>'
+                for url in urls
+            )
+        md_items, html_items, vendor_md_items, vendor_html_items = [], [], [], []
+        for item in cluster["items"]:
+            action = item["action"].capitalize()
+            note = f"{item['strength'].replace('_', ' ')} · {item['evidence_note']}"
+            md_item = f"**{action}** · {_marked(item['text'], _md, md_refs.__getitem__)} · {_md(note)}"
+            html_item = (
+                f"<strong>{action}</strong> · {_marked(item['text'], escape, html_refs.__getitem__)}"
+                f'<br><span class="meta">{escape(note)}</span>'
+            )
+            for pair in item["conflicts"]:
+                a, b, reason = pair["a"], pair["b"], pair["reason"]
+                md_item += f"\n  Verified conflict · {md_refs[a]} and {md_refs[b]} · {_md(reason)}"
+                html_item += (
+                    f'<br><span class="meta">Verified conflict · {html_refs[a]} and '
+                    f"{html_refs[b]} · {escape(reason)}</span>"
+                )
+            if item["strength"] == "vendor_only":
+                vendor_md_items.append(f"- {md_item}")
+                vendor_html_items.append(html_item)
+            else:
+                md_items.append(f"- {md_item}")
+                html_items.append(html_item)
+        if md_items or not vendor_md_items:
+            markdown += [
+                "",
+                f"## {_md(heading)}",
+                "",
+                *(md_items or ["No checked items."]),
+            ]
+            content = (
+                _html_list(html_items) if html_items else "<p>No checked items.</p>"
+            )
+            cards.append(f"<section><h2>{escape(heading)}</h2>{content}</section>")
+        if vendor_md_items:
+            vendor_md += ["", f"### {_md(heading)}", "", *vendor_md_items]
+            vendor_html.append(
+                f"<h3>{escape(heading)}</h3>{_html_list(vendor_html_items)}"
+            )
+    if vendor_md:
+        heading = "Vendor claims not confirmed by independent sources"
+        markdown += ["", f"## {heading}", *vendor_md]
+        cards.append(f"<section><h2>{heading}</h2>{''.join(vendor_html)}</section>")
+    if numbers:
+        markdown += ["", "## Sources", ""]
+        links = []
+        for url, source in playbook["sources"].items():
+            index = numbers[url]
+            label = source["domain"] or url
+            details = _source_details(source)
+            markdown.append(f"{index}. {_md_link(_md(label), url)} ({_md(details)})")
+            link = (
+                f'<a href="{escape(url)}">{escape(label)}</a>'
+                if _linkable(url)
+                else escape(label)
+            )
+            links.append(f'<li id="source-{index}">{link} ({escape(details)})</li>')
+        cards.append(f"<section><h2>Sources</h2><ol>{''.join(links)}</ol></section>")
+    return "\n".join(markdown) + "\n", _html_page(
+        escape(title), limits, "\n".join(cards)
     )

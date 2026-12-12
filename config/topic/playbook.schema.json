@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Searchlight topic playbook",
+  "type": "object",
+  "required": ["schema", "version", "topic_id", "title", "run_id", "run_date", "visibility", "extractor_model", "judge_model", "model_calls", "limits", "clusters", "sources"],
+  "properties": {
+    "schema": {"type": "string", "enum": ["sew-topic-playbook"]},
+    "version": {"type": "integer", "enum": [1]},
+    "topic_id": {"$ref": "#/$defs/text"},
+    "title": {"$ref": "#/$defs/text"},
+    "run_id": {"$ref": "#/$defs/text"},
+    "run_date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "visibility": {"type": "string", "enum": ["public", "private"]},
+    "extractor_model": {"$ref": "#/$defs/text"},
+    "judge_model": {"$ref": "#/$defs/text"},
+    "model_calls": {"type": "integer", "minimum": 0},
+    "limits": {"$ref": "#/$defs/text"},
+    "clusters": {"type": "array", "items": {"$ref": "#/$defs/cluster"}},
+    "sources": {"type": "object", "additionalProperties": {"$ref": "#/$defs/source"}}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "texts": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "cluster": {
+      "type": "object",
+      "required": ["id", "items", "dropped", "citations"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "items": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/item"}},
+        "dropped": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/drop"}},
+        "citations": {"type": "object", "additionalProperties": {"$ref": "#/$defs/texts"}}
+      },
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "required": ["action", "text", "cites", "strength", "evidence_note", "sources", "conflicts"],
+      "properties": {
+        "action": {"type": "string", "enum": ["do", "avoid"]},
+        "text": {"$ref": "#/$defs/text"},
+        "cites": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "strength": {"type": "string", "enum": ["settled", "supported", "thin", "contested", "vendor_only"]},
+        "evidence_note": {"$ref": "#/$defs/text"},
+        "sources": {"$ref": "#/$defs/texts"},
+        "conflicts": {"type": "array", "items": {"$ref": "#/$defs/conflict"}}
+      },
+      "additionalProperties": false
+    },
+    "drop": {
+      "type": "object",
+      "required": ["item", "reason"],
+      "properties": {
+        "item": {},
+        "reason": {"$ref": "#/$defs/text"},
+        "initial_reason": {"$ref": "#/$defs/text"},
+        "retry": {}
+      },
+      "additionalProperties": false
+    },
+    "conflict": {
+      "type": "object",
+      "required": ["a", "b", "label", "reason"],
+      "properties": {
+        "a": {"$ref": "#/$defs/text"},
+        "b": {"$ref": "#/$defs/text"},
+        "label": {"type": "string", "enum": ["conflict"]},
+        "reason": {"$ref": "#/$defs/text"}
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": ["domain", "capture_status", "capture_date", "tier"],
+      "properties": {
+        "domain": {"type": "string"},
+        "capture_status": {"type": "string", "enum": ["captured"]},
+        "capture_date": {"type": ["string", "null"]},
+        "tier": {"type": "string", "enum": ["preferred", "official", "research", "practitioner", "vendor", "aggregator", "other"]}
+      },
+      "additionalProperties": false
+    }
+  }
+}

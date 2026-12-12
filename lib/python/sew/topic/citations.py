@@ -162,7 +162,7 @@ def _blind_evidence(body, claims, allowed, redact):
     return result
 
 
-def check_answer(answer, clusters, *, judge, arms):
+def check_answer(answer, clusters, *, judge, arms, guidance=""):
     """Return sentence judgments and the first rejection, if any."""
     inputs = []
     for index, text in enumerate(answer, 1):
@@ -175,7 +175,7 @@ def check_answer(answer, clusters, *, judge, arms):
     judgments = []
     for index, (body, claims, allowed) in enumerate(inputs, 1):
         payload = {
-            "instructions": SUPPORT,
+            "instructions": SUPPORT + guidance,
             **_blind_evidence(body, claims, allowed, redact),
             "response_contract": {
                 "label": " | ".join(JUDGE_LABELS),

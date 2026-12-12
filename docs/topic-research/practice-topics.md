@@ -80,6 +80,39 @@ Each question in `brief.json` includes the counts below. Omitted categories have
 | `evidence_mix.by_claim_kind` | Each verified cluster counts once under its final kind. |
 | `evidence_mix.by_tier` | Each verified cluster counts once per tier represented by its verified sources. A cluster can count under several tiers. |
 
+## Playbook
+
+After grading a `kind: practice` run, add `--style playbook` to the brief command.
+`--style answers` is the default.
+
+```sh
+sew topic brief --run RUN_ID --extractor-model MODEL_ID --judge-model JUDGE_MODEL_ID \
+  --style playbook --max-model-calls 80
+```
+
+The writer proposes up to eight do or avoid items per topic cluster with verified
+evidence. Questions outside named clusters share an “Other questions” group.
+Each item is one imperative sentence with verified claim-cluster markers at the
+end. Avoid items start with “Avoid” or “Prefer X over Y”. The brief's citation
+checker verifies markers, numbers, links and polarity, and the blind judge
+checks that the evidence supports the action. A rejected item gets one retry.
+
+An item's strength and evidence note count its cited clusters and their sources.
+An item touched by a verified conflict is `contested` and shows that conflict.
+Each group lists `settled`, `supported`, `thin` and `contested` items in that
+order. Within each strength, items citing more `measured` and `case` clusters
+come first. Items rated `vendor_only` appear under **Vendor claims not confirmed
+by independent sources**.
+
+`playbook.json`, `PLAYBOOK.md` and `playbook.html` are written beside the normal
+brief. JSON records kept items and dropped proposals with their reasons. The
+human-readable pages carry the practice limits line and link sources at the end.
+Playbook writing, checking and retries share the run's cumulative model-call
+bound. The playbook's `model_calls` counts all calls made by this brief command.
+If the bound is reached before the command finishes, it leaves outputs untouched.
+Private artifacts are owner-only and their destination must be outside git work
+trees and free of symbolic links.
+
 ## Limits
 
 This practice brief reports what verified public sources say practitioners do and what they measured. Recommendations for your situation require a separate assessment.
