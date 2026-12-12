@@ -257,7 +257,8 @@ Poll the run, then fetch `/result`.
 ### Recommended parameters
 **search**: `search_depth: "advanced"`, `chunks_per_source: 3`, `max_results: 10`, `topic: "general"`,
 `include_answer: false`, `include_raw_content: false`, `auto_parameters: false`, `include_usage: true` and
-`session_id`. A post-step calls `/extract` on the top 3 with `extract_depth: "advanced"` and `format: "markdown"`.
+the `X-Session-Id` header. A post-step calls `/extract` on the top 3 with `extract_depth: "advanced"`,
+`format: "markdown"` and the same session header.
 - `advanced` gives the highest relevance and fits "niche topics, very recent pages, multi-faceted questions, or
   long, detailed queries".
 - `chunks_per_source` takes at most 3.
@@ -307,7 +308,7 @@ Poll the run, then fetch `/result`.
   - The docs conflict on the `max_results` default (reference 10, best-practices page 5). We pin it.
   - You can get fewer results than `max_results` under strict filters.
   - `include_domains_mode` requires `include_domains`.
-  - `session_id` appears in best practices but not in the reference table, so it is unverified.
+  - Tavily documents `X-Session-Id` for related calls. [Session headers](https://docs.tavily.com/changelog)
 
 ### What changed since 2026-09
 - July: basic search returns chunks, and `chunks_per_source` applies to basic.
@@ -396,8 +397,7 @@ quotes, `-term`, `site:` and `filetype:` inside `q`, but we don't use operators.
 |---|---|---|
 | Search | `POST https://api.firecrawl.dev/v2/search` | `sources`: web, news, images or alexandria. `categories`: research, pdf, developer or gov (github was removed). |
 | Scrape | `POST /v2/scrape` | Formats: markdown, json and others; `onlyMainContent`; `maxAge`; parsers. |
-| Agent | `POST /v2/agent`, then `GET /v2/agent/{jobId}` | Model `spark-2`; `effort` low, medium or high; `maxCredits` defaults to 2,500. "Replaces the legacy `/extract` endpoint". |
-| Deep research | none | Not in the current docs index. |
+| Agent | `POST /v2/agent`, then `GET /v2/agent/{jobId}` | Model `spark-2`; `effort` low, medium or high; `maxCredits` defaults to 2,500. |
 
 ### Recommended parameters
 **search**: `query`, `limit: 10`, `sources: [{type: web}]`,
@@ -441,10 +441,10 @@ not `site:`. Agent prompts take up to 10,000 chars.
 ### What changed since 2026-09
 - July 22: new search relevance model, with highlights on by default.
 - Agent now runs on `spark-2` with `effort`; spark-1 names route to it.
-- `/extract` is superseded by Agent.
 - New `categories`: gov and developer. The Alexandria source and tool discovery shipped in September.
-- The adapter still lists `extract: /v2/extract`, defaults to markdown (fine), and never sends `ignoreInvalidURLs`.
-  Stage C scraped the top 3 in a second pass.
+- Use Scrape with JSON format for structured extraction from one page, or Agent for searches and
+  multi-page extraction. Firecrawl documents a Search and Scrape workflow for deep research.
+  [Deep Research workflow](https://docs.firecrawl.dev/use-cases/deep-research)
 
 ---
 
@@ -454,13 +454,15 @@ not `site:`. Agent prompts take up to 10,000 chars.
 | Product | Endpoint | Notes |
 |---|---|---|
 | Search API | `POST https://api.perplexity.ai/search` | Ranked results with page content; `search_type` web, fast or people. |
+| Context API | `POST /v1/context` | Page content from known URLs. Optional search post-step, unverified in live runs. |
 | **Agent API** | `POST /v1/agent` (alias `/v1/responses`); `GET /v1/agent/{id}` (background) | Efforts: fast, low, medium, high, xhigh and ultra. `preset` was renamed to `effort` in October. |
 | Sonar Chat Completions | `/chat/completions` | **Support ended 2026-09-27.** Sync and stream calls are being reformulated into Agent API calls; async Sonar no longer works. |
 | Decisions | `POST /v1/decisions` | Not used. |
 
 ### Recommended parameters
-**search**: `query: [QUERY, kw1, kw2(, kw3)]`, `search_type: "web"`, `max_results: 10`, `max_tokens_per_page: 4096`
-and `country: "US"`.
+**search** uses `query: [QUERY, kw1, kw2(, kw3)]`, `search_type: "web"`, `max_results: 20`,
+`max_tokens_per_page: 4096` and `country: "US"`. The result limit is shared across all queries, so
+`keep_unique: 10` keeps the first 10 distinct results with text.
 - Write "specific queries that include context, time frames, and precise terminology." To cover facets, pass a
   list of up to 5 related sub-queries in one request.
   [Search Best Practices](https://docs.perplexity.ai/docs/search/best-practices.md)
@@ -468,6 +470,20 @@ and `country: "US"`.
   presets give `web_search` (4,000; October changelog).
 - `search_context_size` is **not** in the current Search API schema.
   [Search reference](https://docs.perplexity.ai/api-reference/search-post.md)
+
+**Context post-step (unverified live).** For a pre-registered profile variant, use this `post_steps`
+entry and add the post-step to the profile's `unverified_fields`. The response's `results[].markdown`
+feeds `page_text`, and a failed `results[].status` is recorded on its item. The vendor schema specifies
+`urls` and accepts `"markdown"` in `formats`. [Context API](https://docs.perplexity.ai/api-reference/context-post.md)
+
+```json
+{
+  "op": "perplexity_context",
+  "endpoint": "POST https://api.perplexity.ai/v1/context",
+  "params": {"urls": "{{TOP_K_URLS}}", "formats": ["markdown"]},
+  "top_k": 3
+}
+```
 
 **research**: Agent with `effort: "high"`, `input: RESEARCH_BRIEF` and `background: true`, polled.
 - Migration guide: `sonar-deep-research` maps to `high`.
@@ -629,23 +645,34 @@ and `country: "US"`.
 | Tavily | `/search` advanced, 3 chunks, n=10 | `/extract` advanced, top 3 | Research `pro`, long | verbatim / brief | 0.020-0.032 | 0.075-2.00 | poll 10 s |
 | Brave | `/llm/context`, 10 URLs, 16,384 tokens | none (no fetch API) | Answers `enable_research` | verbatim / brief | 0.005 | ~0.1-1+ | SSE, 330 s |
 | Firecrawl | `/v2/search`, n=10, scrape markdown on all | inline scrape | Agent spark-2 `high`, 1,000 credits | verbatim / brief | ~0.012-0.06 | <=1-5 | poll 30 s |
-| Perplexity | `/search` web, [q + kw], n=10, 4,096 tokens/page | none (content inline) | Agent `high`, background | multi-query / brief | 0.005 | ~0.3-1 | poll 10 s |
+| Perplexity | `/search` web, [q + kw], up to 20 combined, keep up to 10 | optional `/v1/context`, unverified live | Agent `high`, background | multi-query / brief | 0.005 | ~0.3-1 | poll 10 s |
 | Claude native | `claude --bare -p` harness | in-loop | Messages + web_search/web_fetch 20260318 | harness / brief | ~0.8 | ~2.0 Opus / ~1.0 Sonnet | stream, up to five resumes |
 | Codex native | `codex exec`, web_search=live, context high | in-loop | n/a | harness | ~0.5 (tokens) | n/a | none |
 | OpenAI (optional) | n/a | n/a | Responses + web_search | brief | n/a | ~6.0 | poll 10 s |
 | Gemini (pending terms) | Flash harness with google_search + url_context | in-loop | Deep Research / Max / Carbon grounding | harness / brief | ~0.12 | ~2.0 / ~5.0 / ~0.4 | agents poll 15 s |
 | xAI (optional) | n/a | n/a | Responses + web_search | brief | n/a | ~0.5 | none |
 
-Content delivered to the extractor differs by design. Exa, Parallel and Tavily return excerpts plus 3 full pages;
-Firecrawl returns 10 full pages; Brave returns a 16k-token context; Perplexity returns up to 4k tokens per page.
-Record `chars_delivered` per result so per-character efficiency can be reported beside insight counts.
+### Content delivered to the extractor
+
+The extractor reads ranked URLs, titles and result text. For dated results with text and room in the
+budget, a `Published: YYYY-MM-DD` line goes in that text. Exa, Parallel and Tavily supply excerpts
+and fetch the first three distinct results by default. Firecrawl's highlights and inline Markdown
+share the result budget. Brave supplies context snippets grouped by URL. Perplexity supplies search
+snippets and can fetch Markdown in a pre-registered Context variant.
+
+All search arms use the `bench.item_chars` and `bench.page_chars` caps from `_shared.json`, defaulting
+to 6,000 per result and 20,000 per fetched page. Caps apply after link and image labels are unwrapped
+and navigation, repeated passages and whitespace are reduced. When clipping is needed, vendor excerpts
+come first, followed by passages ranked by overlap with the question and objective. Ties keep vendor
+order. Cells record delivered and kept character counts, clipping mode, merged duplicate count, date
+coverage and per-URL fetch errors.
 
 ## 9. Fairness rules
 
-1. **Same top-k.** Every search arm returns at most 10 results to the extractor. Multi-query arms (Parallel,
-   Perplexity) keep the first 10 unique URLs in returned order. Post-step fetches use the top 3 where the vendor
-   prescribes a fetch step. Native and research arms have no top-k control; their briefs cap reading at 10 pages,
-   and transcripts are audited.
+1. **Same top-k and budgets.** Every search arm delivers at most 10 distinct results in returned order,
+   with duplicate URL text merged before top-k and fetches. Post-step fetches default to the top 3 where
+   configured. A pre-registered `top_k` can fetch up to all 10 retained results. Native and research arms
+   use a brief that caps reading at 10 pages. Their transcripts are audited.
 2. **Same day.** Arms run side by side, each walking the questions in set order; async arms may run
    several questions concurrently. Schedule the study within one UTC day; there is no question barrier
    across arms. Freshness windows use the recorded run date.
@@ -654,7 +681,7 @@ Record `chars_delivered` per result so per-character efficiency can be reported 
    PAR-R-RESP, TAV-S-SPLIT3, TAV-R-MINI, FC-S-TOP3, PPLX-S-SINGLE) run only if pre-registered, and are reported as
    variants.
 4. **Same extractor for search arms.** One fixed extractor model, one prompt and one temperature read every search
-   arm's returned text, in rank order, with vendor `notices` included (Exa) and `warnings` excluded. Claude Code,
+   arm's budgeted text, in rank order, with vendor `notices` included (Exa) and `warnings` excluded. Claude Code,
    Codex and Gemini Flash are harness arms. Claude Code's WebFetch may use a separate small model to read pages.
 5. **No hand-tuning beyond vendor docs.**
    - Questions go verbatim to every arm that accepts natural language.
@@ -674,6 +701,7 @@ Record `chars_delivered` per result so per-character efficiency can be reported 
    get one attempt: a timeout or 5xx may have created a billed task, so its estimate remains charged.
    Failed cells can be retried by the next run of the command if the remaining cap permits it;
    operators should reconcile ambiguous submissions with the vendor before resuming.
+   Empty and refused cells count as coverage failures and are excluded from scored question samples.
 9. **Pace and concurrency.** Stay under every documented rate limit, using `pace_seconds` in each profile. Never
    pace one arm to slow it relative to others.
 10. **Blind grading.** As in 2026-09: pooled, deduplicated and shuffled with a recorded seed. A claim counts only

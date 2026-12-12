@@ -49,6 +49,7 @@ _GEMINI_PLATFORM_TOOLS = {"google_search": "googleSearch", "url_context": "urlCo
 CREDIT_USD = {"tavily": 0.008, "firecrawl": 0.005}
 WRITER_SLOTS = frozenset({"OBJECTIVE", "KEYWORD_QUERIES"})
 SUCCESS_STATES = frozenset({"completed", "succeeded", "success", "done"})
+DEFAULT_BENCH = {"item_chars": 6000, "page_chars": 20000}
 _PLACEHOLDER = re.compile(r"\{\{([A-Z_]+)(\.\.\.)?\}\}")
 _KEY_SLOT = re.compile(r"<([A-Z_]+)>")
 _STOPWORDS = frozenset(
@@ -91,6 +92,11 @@ class Shared:
     extractor_brief: str
     writer_prompt: str
     raw: Mapping[str, Any] = field(default_factory=dict)
+    bench: Mapping[str, int] = field(default_factory=lambda: dict(DEFAULT_BENCH))
+
+    @property
+    def legacy_content(self) -> bool:
+        return self.raw.get("frozen_on") == "2026-11-11" and "bench" not in self.raw
 
 
 @dataclass(frozen=True)
@@ -118,6 +124,8 @@ class Profile:
     variant: str | None = None
     harness: str | None = None
     max_resumes: int | None = None
+    text_fields: tuple[str, ...] = ()
+    keep_unique: int | None = None
 
     @property
     def headers(self) -> Mapping[str, str]:
@@ -237,12 +245,26 @@ def _load_set(
 def load_shared(directory: Path | None = None) -> Shared:
     path = (directory or module_root() / PROFILE_DIR) / "_shared.json"
     doc = _read_json(path)
+    bench = doc.get("bench", {})
+    if not isinstance(bench, Mapping):
+        raise InsightError(f"{path}: bench must be an object")
+    budgets = {
+        key: _positive_int(bench.get(key, default), key, str(path))
+        for key, default in DEFAULT_BENCH.items()
+    }
     try:
-        return Shared(sha256=digest(doc), research_brief=str(doc["research_brief_template"]),
-                      extractor_brief=str(doc.get("extractor_brief_template") or ""),
-                      writer_prompt=str(doc["query_writer"]["prompt"]), raw=doc)
+        return Shared(
+            sha256=digest(doc),
+            research_brief=str(doc["research_brief_template"]),
+            extractor_brief=str(doc.get("extractor_brief_template") or ""),
+            writer_prompt=str(doc["query_writer"]["prompt"]),
+            raw=doc,
+            bench=budgets,
+        )
     except (KeyError, TypeError) as exc:
-        raise InsightError(f"{path}: needs research_brief_template and query_writer.prompt") from exc
+        raise InsightError(
+            f"{path}: needs research_brief_template and query_writer.prompt"
+        ) from exc
 
 
 def _endpoint(raw: Any) -> tuple[str, str] | None:
@@ -277,6 +299,12 @@ def _poll(spec: Any, where: str) -> tuple[dict[str, Any] | None, float | None]:
     }, timeout
 
 
+def _positive_int(value: Any, field_name: str, where: str) -> int:
+    if type(value) is not int or value < 1:
+        raise InsightError(f"{where}: {field_name} must be a positive integer")
+    return value
+
+
 def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
     arm, operation = doc.get("arm"), doc.get("operation")
     if not isinstance(arm, str) or not re.fullmatch(r"[a-z][a-z0-9-]{1,31}", arm):
@@ -292,11 +320,29 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
     kind = str(doc.get("kind") or ("results" if operation == "search" else "answer"))
     if kind not in ("results", "answer"):
         raise InsightError(f"{where}: kind must be results or answer")
+    text_fields = doc.get("text_fields", [])
+    if not isinstance(text_fields, list) or not all(
+        isinstance(key, str) and key.strip() for key in text_fields
+    ):
+        raise InsightError(
+            f"{where}: text_fields must be an ordered list of field names"
+        )
+    keep_unique = doc.get("keep_unique")
+    if keep_unique is not None:
+        keep_unique = _positive_int(keep_unique, "keep_unique", where)
     base = dict(
-        arm_id=".".join(filter(None, (arm, operation, variant))), arm=arm, operation=operation,
-        kind=kind, sha256=digest(doc), raw=copy.deepcopy(dict(doc)), est_cost_usd=float(est),
+        arm_id=".".join(filter(None, (arm, operation, variant))),
+        arm=arm,
+        operation=operation,
+        kind=kind,
+        sha256=digest(doc),
+        raw=copy.deepcopy(dict(doc)),
+        est_cost_usd=float(est),
         variant=variant,
-        default_arm=doc.get("default_arm", not doc.get("optional") and variant is None) is not False,
+        default_arm=doc.get("default_arm", not doc.get("optional") and variant is None)
+        is not False,
+        text_fields=tuple(text_fields),
+        keep_unique=keep_unique,
     )
     gate = doc.get("terms_gate")
     if "terms_gate" in doc and (
@@ -343,10 +389,22 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
         raise InsightError(f"{where}: params must carry a question or brief placeholder")
     steps = doc.get("post_steps") or []
     for step in steps:
-        if not isinstance(step, dict) or step.get("op") != "fetch" or not _endpoint(step.get("endpoint")):
-            raise InsightError(f"{where}: post_steps support only {{op: fetch, endpoint: https URL}}")
+        if (
+            not isinstance(step, dict)
+            or step.get("op") not in ("fetch", "perplexity_context")
+            or not _endpoint(step.get("endpoint"))
+        ):
+            raise InsightError(
+                f"{where}: post_steps require op fetch or perplexity_context and an HTTPS endpoint"
+            )
         if not slots(step.get("params")) & {"TOP_K_URLS", "URL"}:
-            raise InsightError(f"{where}: a fetch post_step needs {{{{TOP_K_URLS}}}} or {{{{URL}}}}")
+            raise InsightError(
+                f"{where}: a fetch post_step needs {{{{TOP_K_URLS}}}} or {{{{URL}}}}"
+            )
+        if step["op"] == "perplexity_context" and credential != "perplexity":
+            raise InsightError(f"{where}: perplexity_context requires a Perplexity key")
+        if step.get("top_k") is not None:
+            _positive_int(step["top_k"], "post_steps.top_k", where)
     async_spec = surface.get("async")
     poll, timeout = _poll(async_spec, where)
     resumes = async_spec.get("max_resumes") if isinstance(async_spec, Mapping) else None
@@ -471,6 +529,17 @@ def request_body(profile: Profile, question: Mapping[str, Any], values: Mapping[
     if question.get("freshness_days") and isinstance(overlay, Mapping):
         params = apply_overlay(params, overlay)
     body = render(params, values)
+    if (
+        profile.credential == "perplexity"
+        and profile.keep_unique
+        and isinstance(body.get("query"), list)
+    ):
+        # Search's combined result allowance is capped at 20 for web and fast.
+        requested = body.get("max_results")
+        limit = 0 if requested is None else _positive_int(
+            requested, "max_results", profile.arm_id
+        )
+        body["max_results"] = min(20, max(limit, 2 * profile.keep_unique))
     left = slots(body)
     if left:
         raise InsightError(f"{profile.arm_id}: unresolved placeholder(s) {sorted(left)}")

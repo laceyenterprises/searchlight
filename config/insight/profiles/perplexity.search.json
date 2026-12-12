@@ -11,7 +11,7 @@
       "{{KEYWORD_QUERIES...}}"
     ],
     "search_type": "web",
-    "max_results": 10,
+    "max_results": 20,
     "max_tokens_per_page": 4096,
     "country": "US"
   },
@@ -23,14 +23,11 @@
   "post_steps": [],
   "async": null,
   "top_k": 10,
+  "keep_unique": 10,
   "pace_seconds": 0.1,
   "est_cost_usd_per_question": 0.005,
   "cost_model": "$5 per 1,000 successful requests (web); no token charge. A multi-query request bills as one request (price-table note 2026-09-27) but consumes one rate-limit unit per query.",
   "unverified_fields": {
-    "query(list) response shape": {
-      "unverified": true,
-      "note": "Whether max_results applies per sub-query and how results from several queries are ordered is not documented in the reference read. Harness keeps the first 10 unique URLs in returned order and records the raw count."
-    },
     "max_tokens_per_page": {
       "unverified": true,
       "note": "No documented default or recommendation for the Search API. 4096 matches the per-page budget Perplexity's own Agent effort presets give web_search (Oct 2026 changelog: 4,000)."
@@ -64,6 +61,7 @@
   ],
   "rationale": {
     "search_type": "'web' (standard) over 'fast' for research quality.",
+    "keep_unique": "Search shares max_results across all queries. Request up to 20 and keep up to 10 unique URLs with text.",
     "max_tokens_per_page": "Gives the extractor page text; search_context_size is not in the current Search API schema (re-read 2026-12-06), and sew/providers.py no longer checks for it."
   },
   "unverified": true

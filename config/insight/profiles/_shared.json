@@ -1,5 +1,9 @@
 {
   "frozen_on": "2026-11-11",
+  "bench": {
+    "item_chars": 6000,
+    "page_chars": 20000
+  },
   "purpose": "Shared transforms and templates used by every arm profile. Arms differ only in where the vendor's docs say text goes, never in wording.",
   "placeholders": {
     "{{QUERY}}": "question.text verbatim",

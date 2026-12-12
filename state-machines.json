@@ -777,6 +777,12 @@
       "reason": "Provider result and normalized call records are mapped separately. Retrieval/agent cells project results; async pending/completed IDs belong to external providers, not a Searchlight job engine."
     },
     {
+      "field": "insight/run.py COMPLETE; insight cell status",
+      "owner": "tools/searchlight",
+      "disposition": "owned/derived",
+      "reason": "Insight cells are stored result snapshots. Resume skips ok, failed, empty and refused cells. Empty and refused cells are excluded from scored samples and count against coverage."
+    },
+    {
       "field": "EVALUATION_OUTCOMES; gap/brief_grade.py status; agreement measured/not_measured; verify JUnit statuses",
       "owner": "tools/searchlight",
       "disposition": "owned/derived",
@@ -1206,6 +1212,7 @@
       "status = _endpoint(spec['poll_endpoint'])"
     ],
     "insight/run.py": [
+      "_answer_status(final) == 'refused'",
       "counts[record['status']] = counts.get(record['status'], 0) + 1",
       "got.status_code < 300",
       "got.status_code < 500",
@@ -1213,9 +1220,14 @@
       "read_json(path).get('status') in completed_statuses",
       "response.status_code >= 500",
       "response.status_code not in RETRY_CODES",
+      "status != 'ok'",
+      "status = 'refused' if _answer_status(final) == 'refused' else 'empty'",
       "status = 'timeout' if error == 'poll_timeout' else 'failed' if error else 'ok'",
+      "status = _answer_status(final)",
       "status = classify_http_status(response.status_code) if response is not None else error",
+      "status = entry.get('status')",
       "status == 'ok'",
+      "status.get('type') not in (None, 'ok')",
       "status: 'blocked_term'",
       "status: 'error'",
       "status: 'skipped_cap'",
@@ -1230,6 +1242,7 @@
       "c.get('status') == 'ok'",
       "capture_status, resolved_url = captures.get(c.get('url'), (None, None))",
       "cells[q, a].get('status') != 'ok'",
+      "cells[q, a].get('status') not in {'empty', 'refused'}",
       "status != 'captured'",
       "status, _ = captures.get(c['url'], (None, None))"
     ],

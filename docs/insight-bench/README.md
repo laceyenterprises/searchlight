@@ -132,10 +132,24 @@ enforces these rules:
      (Parallel, and Perplexity's multi-query).
    - Freshness questions apply each profile's `freshness_overlay`, dated from the run date.
 4. **Same top-k, same evidence budget.**
-   - At most 10 unique result URLs per search arm, in returned order.
-   - Each result's returned text is cut to 6,000 characters and a post-step page to 20,000.
-     Research answer renderers have a 60,000-character budget.
-   - `chars_delivered` records what the vendor actually sent.
+   - Each search arm delivers at most 10 results in vendor order. URLs that differ only by
+     scheme, host case, `www.`, a trailing slash, fragments or tracking parameters (`utm_*`,
+     `gclid`) share a single result. The `ref` parameter is kept because it can select a document
+     revision. The first URL and rank are kept, and text is merged before top-k and page fetches.
+   - `_shared.json` sets the same `bench.item_chars` and `bench.page_chars` for every arm. The
+      defaults are 6,000 characters per result and 20,000 per fetched page. Research answer
+      renderers have a 60,000-character budget, with a 40,000-character legacy fallback.
+   - Link and image labels survive cleanup. Navigation, repeated passages and surplus whitespace
+     are removed. When a cut is needed, vendor excerpts come first, then passages with the most
+     terms in common with the question or shared objective, then the head for ties.
+   - The extractor reads the URL, title, bounded result text and any bounded fetched page text.
+     When the result has text and space permits, the ISO publication date is included as a line
+     in its text. Cells also store `published` separately, `dated_item_share`, `duplicates_merged`,
+     and any per-URL `fetch_errors`. `chars_delivered` counts the selected vendor text before
+     cleanup, and `chars_kept` and `clip` describe what the extractor sees.
+   - The manifest records the budgets and `insight-run-v3`. The November frozen profile set and
+     existing `insight-run-v2` manifests retain the original field order, exact-URL deduplication
+     and head cuts.
 5. **Strict credit.**
    - An arm is credited with a claim cluster only when one of its own claims in that cluster is
      supported by the page that claim cites.
@@ -157,6 +171,9 @@ enforces these rules:
      (up to three retries), except paid async task POSTs, which make one attempt. An ambiguous
      timeout or 5xx retains one estimated charge; reconcile vendor state before resuming. Each
      new attempt must fit the remaining spend cap.
+   - `empty` cells have no usable result or answer text. `refused` cells have an explicit refusal.
+     Both are coverage failures and are excluded from scored question samples. Resuming the same
+     run keeps these completed cells and makes no new provider call for them.
 8. **Hard spend caps.**
    - A ledger in the run directory reserves each cell's estimate before the call, and records the
      measured cost after it. Measured cost means `costDollars`, `usage.cost`, `usage.credits` or
@@ -366,10 +383,12 @@ a different set through the `profile_dir` argument of `sew.insight.run.plan_run`
 | `arm`, `operation`, `variant` | the vendor, the product and an optional pre-registered variant; together they form the arm id and the file name |
 | `endpoint` | HTTPS method and URL, or the documented CLI surface when `harness` is set |
 | `harness` | `claude-code` or `codex` for a supported native CLI arm. Its `kind` is `answer` and `params` pin the brief, model, and run settings |
-| `headers` | the exact headers. A key slot `<EXA_API_KEY>` names the `CredentialResolver` id; a profile whose slot no id serves is not runnable |
-| `params` | the request body or CLI settings, using the question, model and date slots in `_shared.json`. Harness answer arms can use `{{EXTRACTOR_BRIEF}}` |
+| `headers` | header templates, including slots such as `{{SESSION_ID}}`. A key slot `<EXA_API_KEY>` names the `CredentialResolver` id; a profile whose slot no id serves is not runnable |
+| `params` | the request body or CLI settings, using `{{QUERY}}`, `{{RESEARCH_BRIEF}}`, `{{OBJECTIVE}}`, `{{KEYWORD_QUERIES}}` (a list, or spread with `{{KEYWORD_QUERIES...}}`), `{{EXTRACTOR_MODEL}}`, `{{SESSION_ID}}` and the date slots. Harness answer arms can use `{{EXTRACTOR_BRIEF}}`. |
 | `freshness_overlay` | applied when a question has `freshness_days`. A dotted key (`advanced_settings.source_policy`) sets or merges; `<path>_suffix` (`query_suffix`, `messages[0].content_suffix`) appends text |
-| `post_steps` | `[{op: fetch, endpoint, params with {{TOP_K_URLS}} (one batch call) or {{URL}} (one call per page), top_k}]` |
+| `post_steps` | `[{op: fetch, endpoint, params with {{TOP_K_URLS}} (one batch call) or {{URL}} (one call per page), top_k}]`. Default fetch depth is 3. `op: perplexity_context` enables the opt-in Perplexity Context fetch. |
+| `text_fields` | optional ordered response fields. Selected fields and vendor `highlights`, `description`, `summary`, `excerpts` and `chunks` are joined. Profiles without this field use the adapter's usual item text. |
+| `keep_unique` | retain up to this many unique results with non-empty text, within `top_k`. For Perplexity multi-query Search, request up to twice this number, capped at 20. |
 | `async` | `timeout_s` sets the request timeout for synchronous profiles. Polled profiles also use `poll_endpoint` with an `{id}`-style slot and may set `result_endpoint`, `interval_s`, `terminal_states`, and `on_timeout` (a stop endpoint) |
 | `terms_gate` | Pending terms appear as `not run: vendor terms` in the plan, dry run, manifest and report. The dry run emits `not_run` only when it contains pending arms. Record the requirements, source URL and any permission in the profile |
 | `platform` | Gemini uses the Developer API by default. After permission, `gemini-platform` selects the Cloud endpoint in `gemini_platform` |

@@ -3,7 +3,8 @@
   "operation": "research",
   "endpoint": "POST https://api.tavily.com/research",
   "headers": {
-    "Authorization": "Bearer <TAVILY_API_KEY>"
+    "Authorization": "Bearer <TAVILY_API_KEY>",
+    "X-Session-Id": "{{SESSION_ID}}"
   },
   "params": {
     "input": "{{RESEARCH_BRIEF}}",
