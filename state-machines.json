@@ -1206,21 +1206,27 @@
       "status = _endpoint(spec['poll_endpoint'])"
     ],
     "insight/run.py": [
+      "call['status'] = 'ok'",
+      "call['status'] == 'ok'",
       "counts[record['status']] = counts.get(record['status'], 0) + 1",
       "got.status_code < 300",
       "got.status_code < 500",
       "got.status_code >= 300",
-      "read_json(path).get('status') in completed_statuses",
       "response.status_code >= 500",
       "response.status_code not in RETRY_CODES",
+      "saved_cell.get('status') == 'ok'",
+      "saved_cell.get('status') in completed_statuses",
       "status = 'timeout' if error == 'poll_timeout' else 'failed' if error else 'ok'",
       "status = classify_http_status(response.status_code) if response is not None else error",
       "status == 'ok'",
       "status: 'blocked_term'",
       "status: 'error'",
+      "status: 'failed'",
       "status: 'skipped_cap'",
+      "status: 'skipped_model_cap'",
       "status: 'unavailable'",
       "status: VENDOR_TERMS_STATUS",
+      "status='model_error'",
       "status=status"
     ],
     "insight/importer.py": [
@@ -1400,7 +1406,8 @@
       "cell.get('status') != 'ok'"
     ],
     "topic/run.py": [
-      "record['status'] == 'blocked_term'"
+      "record['status'] == 'blocked_term'",
+      "status: 'blocked_term'"
     ],
     "persona/pack.py": [
       "status_line = ', '.join((f\"{n} {status.replace('_', ' ')}\" for status, n in sorted(statuses.items())))",
@@ -1437,6 +1444,17 @@
       "status, error, cost = ('unavailable', 'harness_spawn_error', _cost(0.0, 'none'))",
       "status, error, resumes = ('failed', 'pause_turn_limit', 0)",
       "status: 'unavailable'",
+      "status: status"
+    ],
+    "insight/queries.py": [
+      "call['status'] != 'ok'",
+      "call['status'] == 'ok'",
+      "first['status'] == 'ok'",
+      "status = 'partial'",
+      "status = first['status']",
+      "status == 'ok'",
+      "status: 'invalid_reply'",
+      "status: call['status']",
       "status: status"
     ]
   },

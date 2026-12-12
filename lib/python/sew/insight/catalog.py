@@ -368,7 +368,7 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
     query_slots = WRITER_SLOTS | {"QUERY"}
     input_slots = query_slots | {"RESEARCH_BRIEF"}
     if kind == "answer" and doc.get("query_transform") == "harness-model-writes-queries":
-        input_slots.add("EXTRACTOR_BRIEF")
+        input_slots |= {"EXTRACTOR_BRIEF"}
     if not isinstance(params, dict) or not slots(params) & input_slots:
         raise InsightError(f"{where}: params must carry a question or brief placeholder")
     steps = doc.get("post_steps") or []

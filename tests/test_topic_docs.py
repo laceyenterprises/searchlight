@@ -132,7 +132,9 @@ def test_practice_example_validates_freezes_and_dry_runs(tmp_path, capsys):
     assert plan["topic"]["kind"] == "practice"
     assert plan["execution"] == "No calls made. Nothing written."
     assert plan["model_calls_used"] == 0
-    assert plan["max_model_calls"] == 4 * (3 + len(plan["arms"]))
+    # Each question gets two shared-writer attempts, one practice judgment,
+    # and up to two guard-rewrite attempts per arm in this example.
+    assert plan["max_model_calls"] == 4 * (2 + 1 + 2 * len(plan["arms"]))
     assert plan["fits_cap"]
     assert not state.exists()
     assert cli.main([*run, "--max-model-calls", "0"]) == 0
