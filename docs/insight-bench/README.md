@@ -426,7 +426,8 @@ Google-Extended cannot be cited.
 
 Clustering admits pairs with sufficient token overlap or a shared distinctive term or number.
 It judges candidates in batches of up to 50 and records `pairs_considered`, `pairs_judged`
-and whether the candidate list was truncated. A bounded run checkpoints finished batches
+and `pairs_scanned`, which includes pairs skipped because both claims already belong to
+the same cluster. A bounded run checkpoints finished batches and records whether candidates remain
 so a resume can continue under its existing model-call limit. Valuation waits for clustering
 to complete. Paraphrases without lexical overlap can still be missed.
 
@@ -473,10 +474,10 @@ with no boundary inside the budget is omitted.
 - **Parallel** renders Task content with its field-level `basis` citations and short evidence excerpts when space allows. Responses citations follow the vendor's annotation spans.
 - **Exa** renders Agent prose with grounding citations or structured findings with each row's source URL.
 - **Tavily** renders Research `content` and maps each numbered marker to the matching entry in `sources`. Structured findings are rendered one per line.
-- **Perplexity** renders the Agent's final message and resolves `[n]` and `[web:N]` against the IDs in its own search results.
+- **Perplexity** renders the Agent's final message and resolves `[n]` and `[web:N]` against search result IDs, a nonempty citation list, or a single result list by position.
 - **Brave** renders Answers content and converts `<citation>` chunks to source markers. Research answers without citation chunks have an empty source list.
 - **Firecrawl** renders the Agent's `data` with its `sources` and any explicit row-level citations in the returned data.
-- **Anthropic** renders Messages text blocks with their web search and web fetch citations.
+- **Anthropic** renders the final group of Messages text blocks with their web search and web fetch citations. A trailing tool call or result preserves the last available answer.
 - **OpenAI** renders Responses text and inserts markers at the ends of its web search citation spans.
 - **xAI** renders Responses text and uses inline citation links and the declared citation list.
 - **Native CLI** renders the final answer and any linked citations without reading tool output.
@@ -490,7 +491,7 @@ and mapped and unmapped citation counts before the budget cut. A cut records
 
 `grading/grading.json` records `answer_render_version`. Existing answer grades
 without that field use `render-v1`. Use `sew insight regrade --extraction extract-v2`
-to grade stored answers with `render-v3` in a new tree.
+to grade stored answers with the current `render-v4` in a new tree.
 
 ## Add a question set
 
@@ -508,6 +509,8 @@ Write `catalogs/insight/<set_id>.json`:
 ```
 
 - `baseline` is optional. It names a file next to the set that holds what the reader already knows.
+- `purpose` is optional set-level author context. `area` is an optional question grouping for study authors.
+  These fields are kept in the set and its digest for reference. Judges and reports use their own inputs.
 - Never edit a set after its first run. Copy it to a new `set_id` instead, so history stays comparable.
 
 ## Add or change an arm
@@ -537,7 +540,8 @@ a different set through the `profile_dir` argument of `sew.insight.run.plan_run`
 | `terms_gate` | Pending terms appear as `not run: vendor terms` in the plan, dry run, manifest and report. The dry run emits `not_run` only when it contains pending arms. Record the requirements, source URL and any permission in the profile |
 | `platform` | Gemini uses the Developer API by default. After permission, `gemini-platform` selects the Cloud endpoint in `gemini_platform` |
 | `top_k`, `pace_seconds` | results kept and the courtesy gap after each cell |
-| `est_cost_usd_per_question`, `max_usd_per_question`, `cost_model` | the reservation and dry-run estimate, optional per-cell USD cap, and pricing notes |
+| `est_cost_usd_per_question`, `max_usd_per_question`, `cost_model` | the default reservation and dry-run estimate, optional per-cell USD cap, and pricing notes. In API-key mode Claude Code reserves at least `max_budget_usd` and uses that amount as its estimate if the harness returns no cost. Measured spend always wins. Reported credits are priced at `cost_model.usd_per_credit`, or at the bench's upper-bound rate |
+| `params.max_budget_usd` | required positive finite limit for `claude-code` profiles, enforced by the CLI in API-key mode |
 | `unverified_fields`, `unverified` | fields the docs did not confirm, shown by `--dry-run` and in the report |
 | `default_arm`, `optional` | `false` or `true` respectively keep the arm out of runs that do not name it; variants are never default |
 | `docs`, `rationale` | the evidence for every choice |

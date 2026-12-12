@@ -11,12 +11,17 @@ _BODY = ("<!-- sew:kb begin -->", "<!-- sew:kb end -->")
 _YAML = ("# sew:kb begin", "# sew:kb end")
 _RECORD = "<!-- sew:kb export "
 _FRONTMATTER = re.compile(r"\A---[ \t]*\r?\n(.*?)^---[ \t]*(?:\r?\n|$)", re.M | re.S)
-# A generated question starts with a level-three heading and a Strength line.
-# Keep ordinary level-three headings inside their hand-added sections.
+QUESTION_MARKER = "<!-- sew:kb question -->"
 _HEADING_OR_FENCE = re.compile(
-    r"^#{1,2} [^\r\n]+|^### [^\r\n]+(?=\r?\n\r?\n\*\*Strength\*\* )"
+    rf"^#{{1,2}} [^\r\n]+|^### [^\r\n]+(?=\r?\n{re.escape(QUESTION_MARKER)}\r?$)"
     r"|^ {0,3}(`{3,}|~{3,})([^\r\n]*)",
     re.M,
+)
+_LEGACY_QUESTION = re.compile(
+    r"^### [^\r\n]+\r?\n\r?\n\*\*Strength\*\* [^\r\n]+"
+    r"(?:(?!^#{1,3} ).)*?^\*\*Gaps\*\*\r?$"
+    r"(?:(?!^#{1,3} ).)*?^\*\*For an expert\*\*\r?$",
+    re.M | re.S,
 )
 _GENERATED_SECTIONS = {
     "## Questions",
@@ -48,10 +53,16 @@ def _export_record(region):
     return {}
 
 
-def _manual_sections(region, markers):
+def _manual_sections(region, markers, *, legacy):
     headings, fence = [], None
-    for match in _HEADING_OR_FENCE.finditer(region):
-        if marker := match[1]:
+    matches = list(_HEADING_OR_FENCE.finditer(region))
+    if legacy:
+        matches = sorted(
+            [*matches, *_LEGACY_QUESTION.finditer(region)], key=lambda m: m.start()
+        )
+    for match in matches:
+        marker = match[1] if match.re is _HEADING_OR_FENCE else None
+        if marker:
             if fence is None:
                 if marker[0] == "`" and "`" in match[2]:
                     continue
@@ -120,7 +131,11 @@ def merge_page(old, body, closing, fields, record, changes):
             and previous["hand_added_marker"]
         ):
             markers.add(previous["hand_added_marker"].casefold())
-        manual = _manual_sections(old[start : end - len(_BODY[1])], markers)
+        manual = _manual_sections(
+            old[start : end - len(_BODY[1])],
+            markers,
+            legacy=previous.get("exporter_version", 1) == 1,
+        )
         page = old[:start] + generated + ("\n\n" + manual if manual else "") + old[end:]
     else:
         # Place the managed body before existing manual body text.

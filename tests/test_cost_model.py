@@ -719,3 +719,14 @@ def test_grok_47_prices_below_its_200k_prompt_band(table):
     priced = model_cost("grok-4.7", measured_tokens(1000, cached=1000, output=500), table)
     assert priced["amount_usd"] == pytest.approx((1000 * 2 + 1000 * 0.5 + 500 * 6) / 1e6)
     assert model_cost("grok-4.7", measured_tokens(200_000), table)["amount_usd"] is None
+
+
+def test_flash_model_rates_change_on_the_effective_date():
+    from datetime import date
+
+    table = load_price_table()
+    usage = {"accounting_source": "measured", "input": 1_000_000, "output": 1_000_000}
+    before = model_cost("gemini-3.8-flash", usage, table, on_date=date(2026, 12, 31))
+    after = model_cost("gemini-3.8-flash", usage, table, on_date=date(2027, 1, 1))
+    assert before["amount_usd"] == 4.50
+    assert after["amount_usd"] == 9.00

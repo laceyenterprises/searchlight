@@ -208,7 +208,9 @@ A topic is private unless its file says `visibility: public`. Private topics kee
     requests are checked at run time, because the query writer has not run yet.
 
 The extractor model reads the topic's text during `expand`. Research services only ever receive requests built from
-the frozen questions, after the outbound guard.
+the frozen questions, after the outbound guard. The guard also checks the titles and snippets
+from first-round results before the gap planner sees them. A matching term records
+`blocked_term` for gap planning, skips the follow-up round, and retains the first-round results.
 
 ## Strength labels
 

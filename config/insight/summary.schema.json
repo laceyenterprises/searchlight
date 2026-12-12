@@ -324,6 +324,8 @@
      "required": ["legacy_unmetered", "by_role", "known_usd", "total_usd"],
      "properties": {
       "legacy_unmetered": {"type": "boolean"},
+      "in_progress": {"type": "boolean"},
+      "interrupted": {"type": "boolean"},
       "by_role": {
        "type": "object",
        "additionalProperties": false,
@@ -620,6 +622,10 @@
      "items": {
       "type": "string"
      }
+    },
+    "cost_reasons": {
+     "type": "object",
+     "additionalProperties": {"type": "integer", "minimum": 1}
     },
     "counts": {
      "type": "object",

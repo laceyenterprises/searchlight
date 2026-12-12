@@ -1142,6 +1142,7 @@ def test_playbook_orders_cited_evidence_and_renders_outputs(
             _item("Don't share the notices.", IDS[1], action="avoid"),
             "phrase avoid items",
         ),
+        ({**SHARE, "action": "do"}, "label Avoid phrasing as avoid"),
         ({**FILE, "cites": [IDS[1]]}, "cites must match"),
     ],
 )
@@ -1264,3 +1265,61 @@ def test_private_playbook_refuses_unsafe_outputs_before_calls(
     assert message in capsys.readouterr().err
     assert writes == judges == []
     assert not (output / "BRIEF.md").exists()
+
+
+@pytest.mark.parametrize("failure", ["transport", "oversized"])
+def test_playbook_retries_a_failed_cluster_proposal(
+    practice_run, playbook_models, failure
+):
+    from sew.judge_transport import JudgeTransportError
+
+    writer, judge, _, _ = playbook_models()
+    proposals = []
+
+    def propose(payload):
+        if payload["instructions"] != PLAYBOOK_WRITE:
+            return writer(payload)
+        proposals.append(payload)
+        if "check_failure" in payload:
+            assert "previous_item" not in payload
+            return {"items": [COUNT]}
+        if failure == "transport":
+            raise JudgeTransportError("timed_out")
+        return {"items": [COUNT] * 9}
+
+    _brief(practice_run, propose, judge, style="playbook")
+    (cluster,) = read_json(practice_run / "brief/playbook.json")["clusters"]
+    assert len(proposals) == 2
+    assert not cluster["dropped"]
+    assert [item["text"] for item in cluster["items"]] == [COUNT["text"]]
+
+
+@pytest.mark.parametrize(
+    "measured_tier,expected", [("vendor", "supported"), ("research", "settled")]
+)
+def test_measurement_must_have_strong_cluster_sources(measured_tier, expected):
+    from sew.topic.brief import _question_brief
+
+    sources, clusters, kinds = {}, {}, {}
+    for number, tier in enumerate(("practitioner", "practitioner", measured_tier)):
+        domain = f"source{number}.example"
+        url = f"https://{domain}/article"
+        sources[url] = {"domain": domain, "tier": tier}
+        key = f"garden-k{number}"
+        clusters[key] = [{"url": url, "text": f"Fixture claim {number}."}]
+        kinds[key] = "measured" if number == 2 else "opinion"
+    result = _question_brief(
+        {
+            "id": "garden",
+            "text": "How many notices?",
+            "cluster": None,
+            "generated": False,
+        },
+        clusters,
+        [],
+        sources,
+        writer=lambda _: REPLY,
+        checker=lambda *_: ([], None),
+        kinds=kinds,
+    )
+    assert result["strength"] == expected

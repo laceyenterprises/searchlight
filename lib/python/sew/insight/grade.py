@@ -23,7 +23,7 @@ import threading
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
-from fcntl import LOCK_EX, flock
+from fcntl import LOCK_EX, LOCK_NB, flock
 from functools import partial
 from itertools import combinations, islice, zip_longest
 from pathlib import Path
@@ -380,7 +380,12 @@ def _extract_v2(
             else ""
         )
     )
-    reply = model(payload)
+    try:
+        reply = model(payload)
+    except JudgeTransportError:
+        if first is not None:
+            return first
+        raise
     try:
         retry = check(reply)
     except _REPLY_ERRORS as exc:
@@ -573,7 +578,7 @@ def cluster_claims(
             members.setdefault(find(i), []).append(c["id"])
         return sorted((sorted(g) for g in members.values()), key=lambda g: g[0])
 
-    judged = 0
+    judged = scanned = 0
     if checkpoint:
         indices = {c["id"]: i for i, c in enumerate(claims)}
         for cluster in checkpoint["clusters"]:
@@ -581,6 +586,7 @@ def cluster_claims(
             for member in members:
                 parent[find(member)] = find(root)
         judged = checkpoint["pairs_judged"]
+        scanned = checkpoint.get("pairs_scanned", judged)
 
     def record() -> None:
         if record_progress is not None:
@@ -589,12 +595,18 @@ def cluster_claims(
                     "groups": groups(),
                     "pairs_considered": len(pairs),
                     "pairs_judged": judged,
-                    "truncated": judged < len(pairs),
+                    "pairs_scanned": scanned,
+                    "truncated": scanned < len(pairs),
                 }
             )
 
     record()
-    for batch in _batches(pairs[judged:]):
+    for candidates in _batches(pairs[scanned:], BATCH):
+        batch = [(i, j) for i, j in candidates if find(i) != find(j)]
+        if not batch:
+            scanned += len(candidates)
+            record()
+            continue
         labels = [f"p{n + 1}" for n in range(len(batch))]
         payload = {
             "instructions": EQUIVALENT,
@@ -608,6 +620,7 @@ def cluster_claims(
             if same[lab]:
                 parent[find(j)] = find(i)
         judged += len(batch)
+        scanned += len(candidates)
         record()
     return groups(), judged
 
@@ -892,7 +905,10 @@ def grade_run(
     stats = {"model_calls": 0}
     fd = os.open(gdir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
-        flock(fd, LOCK_EX)
+        try:
+            flock(fd, LOCK_EX | LOCK_NB)
+        except BlockingIOError as exc:
+            raise InsightError(f"grading tree {grading!r} is in use") from exc
         started_at = now()
         meta_path = gdir / "grading.json"
         if meta_path.is_file():
@@ -958,6 +974,9 @@ def grade_run(
         meter = _grade_meter(meta)
         if legacy_unmetered:
             meter["legacy_unmetered"] = True
+        if meter.get("in_progress"):
+            meter["interrupted"] = True
+        meter["in_progress"] = True
         prices = load_price_table()
         warnings: list[str] = []
         if before_grading is not None:
@@ -1026,8 +1045,7 @@ def grade_run(
                 label = job if isinstance(job, str) else f"{job.parent.name}/{job.stem}"
                 with lock:
                     errors.append(f"{label}: {exc}")
-                    if topic:
-                        failed_questions.update(questions_for_job(job))
+                    failed_questions.update(questions_for_job(job))
         with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
             list(pool.map(safe, jobs))
 
@@ -1037,13 +1055,22 @@ def grade_run(
             record = read_json(path)
             out = gdir / "extract" / record["question_id"] / f"{record['arm_id']}.json"
             digest = _sha(record)
+            rendered = answers.render(record) if _has_answer_material(record) else None
+            render_sha = (
+                _sha([rendered.answer_text, rendered.sources, rendered.render])
+                if rendered
+                else None
+            )
             if out.is_file():
                 cached = read_json(out)
                 if (
                     cached.get("cell_sha") == digest
                     and cached.get("question_id") == record["question_id"]
+                    and cached.get("arm_id") == record["arm_id"]
+                    and cached.get("render_sha") == render_sha
                 ):
                     return
+                out.unlink()
             question = iset.question(record["question_id"])["text"]
             artifact = {
                 "question_id": record["question_id"],
@@ -1072,8 +1099,8 @@ def grade_run(
                         raw_path, {"cell_sha": digest, "attempts": attempts}, private=True
                     )
 
-            if _has_answer_material(record):
-                rendered = answers.render(record)
+            if rendered is not None:
+                artifact["render_sha"] = render_sha
                 artifact["render"] = rendered.render
                 record["_rendered_answer"] = rendered
             artifact["claims"] = extract_cell(
@@ -1099,22 +1126,50 @@ def grade_run(
         by_url: dict[str, set[str]] = {}
         questions_by_url: dict[str, set[str]] = {}
         late_cells: set[str] = set()
-        capture_cache_hits: dict[str, bool] = {}
+
+        def page_path(url: str) -> Path:
+            key = hashlib.sha256(url.encode()).hexdigest()[:20]
+            return gdir / "pages" / f"{key}.json"
+
+        def reusable_page(url: str) -> dict[str, Any] | None:
+            path = page_path(url)
+            if not path.is_file():
+                return None
+            page = read_json(path)
+            if page.get("version") == VERIFY_VERSION:
+                if re.fullmatch(
+                    r"fetch_failed|http_429|http_5[0-9]{2}", page.get("reason") or ""
+                ):
+                    return None
+                return page
+            if "version" in page:
+                return None
+            if page.get("status") == "captured":
+                classified = classify_text(page["text"])
+                if classified["status"] != "captured":
+                    classified["legacy_text"] = page["text"]
+            elif page.get("status") == "empty":
+                classified = capture_failed("near_empty")
+            else:
+                return None  # An older failed fetch can be attempted again.
+            page = {**page, **classified, "version": VERIFY_VERSION}
+            save(path, page)
+            return page
+
+        grounding_pages: dict[str, dict[str, Any] | None] = {}
         started_day = date.fromisoformat(started_at[:10])
         for qid, qclaims in claims.items():
+            if qid in failed_questions:
+                continue
             for c in qclaims:
                 if url := c.get("url"):
                     by_url.setdefault(url, set()).add(c["text"])
                     questions_by_url.setdefault(url, set()).add(qid)
                     if is_grounding_redirect(url):
                         cell_day = str(cell_dates.get((qid, c["arm_id"])) or "")[:10]
-                        if url not in capture_cache_hits:
-                            key = hashlib.sha256(url.encode()).hexdigest()[:20]
-                            cached = gdir / "pages" / f"{key}.json"
-                            capture_cache_hits[url] = (
-                                cached.is_file() and read_json(cached).get("version") == VERIFY_VERSION
-                            )
-                        if capture_cache_hits[url]:
+                        if url not in grounding_pages:
+                            grounding_pages[url] = reusable_page(url)
+                        if grounding_pages[url] is not None:
                             continue
                         if (
                             cell_day
@@ -1131,12 +1186,12 @@ def grade_run(
                 progress(warning)
 
         def ensure_page(url: str) -> dict[str, Any]:
-            key = hashlib.sha256(url.encode()).hexdigest()[:20]
-            path = gdir / "pages" / f"{key}.json"
-            if path.is_file():
-                page = read_json(path)
-                if page.get("version") == VERIFY_VERSION:
-                    return page
+            path = page_path(url)
+            page = (
+                grounding_pages[url] if url in grounding_pages else reusable_page(url)
+            )
+            if page is not None:
+                return page
             try:
                 result = (capture or _default_capture)(url)
                 page = classify_text(result) if isinstance(result, str) else result
@@ -1155,10 +1210,11 @@ def grade_run(
 
         # Resolve temporary links as soon as their citations are known, before
         # any equivalence or verification judge calls can delay the fetch.
+        def capture_grounding(url: str) -> None:
+            grounding_pages[url] = ensure_page(url)
+
         parallel(
-            ensure_page,
-            [url for url in sorted(by_url) if is_grounding_redirect(url)],
-            questions_by_url.__getitem__,
+            capture_grounding, sorted(grounding_pages), questions_by_url.__getitem__
         )
 
         # 2. cluster
@@ -1171,9 +1227,14 @@ def grade_run(
                 or checkpoint.get("version") != CLUSTER_VERSION
             ):
                 checkpoint = {}
+                out.unlink(missing_ok=True)
+                (gdir / "judge" / f"{qid}.json").unlink(missing_ok=True)
             if checkpoint and not checkpoint["truncated"]:
                 return
             latest = {}
+            checkpoint_batches = (
+                max_model_calls is not None or before_model_call is not None
+            )
 
             def record(stats):
                 groups = stats.pop("groups")
@@ -1187,7 +1248,7 @@ def grade_run(
                         for n, g in enumerate(groups)
                     ],
                 )
-                if before_model_call is not None:
+                if checkpoint_batches:
                     save(out, latest)
 
             cluster_claims(
@@ -1199,7 +1260,7 @@ def grade_run(
                 checkpoint=checkpoint,
                 record_progress=record,
             )
-            if before_model_call is None:
+            if not checkpoint_batches:
                 save(out, latest)
 
         parallel(cluster, sorted(claims.keys() - failed_questions), lambda qid: (qid,))
@@ -1210,7 +1271,7 @@ def grade_run(
             key = hashlib.sha256(url.encode()).hexdigest()[:20]
             out = gdir / "verify" / f"{key}.json"
             texts = sorted(by_url[url])
-            page = ensure_page(url)
+            page = grounding_pages.get(url) or ensure_page(url)
             digest = _sha([texts, page])
             if out.is_file() and read_json(out).get("digest") == digest:
                 return
@@ -1240,7 +1301,11 @@ def grade_run(
             if not path.is_file():
                 return
             cluster_doc = read_json(path)
-            if cluster_doc.get("truncated"):
+            if (
+                cluster_doc.get("truncated")
+                or cluster_doc.get("version") != CLUSTER_VERSION
+                or cluster_doc.get("digest") != _cluster_digest(claims[qid])
+            ):
                 return
             texts = {}
             for cl in cluster_doc["clusters"]:
@@ -1265,6 +1330,8 @@ def grade_run(
                 dict.fromkeys([*meta.get("capture_warnings", []), *warnings])
             )
             meta["updated_at"] = now()
+            meta["incomplete_questions"] = sorted(failed_questions)
+            meter.pop("in_progress", None)
             save(meta_path, meta)
         finally:
             os.close(fd)

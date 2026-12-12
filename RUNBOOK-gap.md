@@ -683,7 +683,7 @@ parallel-web-v2:
   Codex uses it to filter tools, and Claude Code uses it to pre-approve them.
 - **Headless verification.** The opt-in probes use a local MCP endpoint, a
   synthetic bearer key and scripted model responses. Claude Code 2.1.282 and
-  Codex 0.157.0 both authenticated and returned a `web_search` result in the
+  Codex both authenticated and returned a `web_search` result in the
   search profile. The workspace probes also require a shell command to report
   the variable absent. Codex exercises its native `workspace-write` sandbox with
   the rendered Searchlight arm config. On the remediation worker, Seatbelt

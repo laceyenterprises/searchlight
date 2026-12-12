@@ -2094,7 +2094,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--schema", type=Path, help="override the KB export schema"
     )
     topic_export.add_argument(
-        "--merge", action="store_true", help="preserve manual page content"
+        "--merge",
+        action="store_true",
+        help="preserve marked hand-added sections and text outside the export markers",
     )
     topic_export.add_argument("--state-root", help="state root (default: the host's)")
     topic_export.set_defaults(func=_topic_export)

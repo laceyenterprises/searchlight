@@ -457,7 +457,7 @@ models:
     source: https://aistudio.google.com/docs/pricing
     as_of: "2026-12-11"
   gemini-3.8-flash:
-    # Introductory rate through 2026-12-31. INS switches rates by run date.
+    # Introductory rate through 2026-12-31. Pricing selects rates by date.
     input_usd_per_mtok: 0.75
     output_usd_per_mtok: 3.75
     effective_rates: {date: "2027-01-01", input: 1.50, output: 7.50}

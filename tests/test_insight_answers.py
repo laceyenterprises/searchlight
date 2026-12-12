@@ -358,10 +358,15 @@ def test_grade_records_render_metadata_and_refuses_mixed_versions(tmp_path):
     metadata_path = tmp_path / "grading" / "grading.json"
     metadata = read_json(metadata_path)
     artifact = read_json(tmp_path / "grading" / "extract" / "Q1" / f"{arm}.json")
-    assert metadata["answer_render_version"] == "render-v3"
+    assert metadata["answer_render_version"] == "render-v4"
     assert artifact["render"]["uncitable"] is True
     assert artifact["render"]["citations_mapped"] == 0
     assert grade.grade_run(tmp_path, **kwargs)["model_calls"] == 0
+    artifact_path = tmp_path / "grading" / "extract" / "Q1" / f"{arm}.json"
+    write_json(artifact_path, {**artifact, "render_sha": "previous renderer output"})
+    assert grade.grade_run(tmp_path, **kwargs)["model_calls"] == 1
+    assert read_json(artifact_path)["render_sha"] == artifact["render_sha"]
+    metadata = read_json(metadata_path)
     metadata.pop("answer_render_version")
     write_json(metadata_path, metadata)
     with pytest.raises(grade.InsightError, match="answer rendering version changed"):
@@ -409,3 +414,142 @@ def test_legacy_search_grade_resumes_without_reextracting(tmp_path):
     metadata.pop("answer_render_version")
     write_json(metadata_path, metadata)
     assert grade.grade_run(tmp_path, **kwargs)["model_calls"] == 0
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "blog/logo-design-trends",
+        "pixel-art-guide",
+        "org/pixels/issues/3",
+        "logos/report",
+    ],
+)
+def test_asset_filter_keeps_article_paths(path):
+    url = f"https://example.org/{path}"
+    rendered = answers.render(
+        {"response": f"Article: {url} Asset: https://example.org/logo.svg"}
+    )
+    assert [source["url"] for source in rendered.sources] == [url]
+
+
+@pytest.mark.parametrize("declared", [False, True], ids=["omitted", "empty"])
+def test_perplexity_maps_an_idless_result_list_by_position(declared):
+    record = fixture_record("perplexity-agent", "perplexity.research")
+    if declared:
+        record["response"]["citations"] = []
+    record["response"]["output"] = [
+        {
+            "type": "search_results",
+            "results": [
+                {"url": "https://example.org/first"},
+                {"url": "https://example.org/second"},
+            ],
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {"type": "output_text", "text": "It happened [web:2]."},
+            ],
+        },
+    ]
+    rendered = answers.render(record)
+    assert rendered.answer_text == "It happened [2]."
+    assert rendered.sources[1]["url"] == "https://example.org/second"
+
+
+def test_anthropic_discards_citations_before_the_final_tool_call():
+    record = fixture_record("anthropic-messages", "claude-native.research")
+    expected = answers.render(record)
+    record["response"]["content"].insert(
+        3,
+        {
+            "type": "text",
+            "text": "I found preliminary evidence.",
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "url": "https://example.org/preliminary",
+                },
+                {"type": "web_search_result_location", "url": "invalid"},
+            ],
+        },
+    )
+    assert answers.render(record) == expected
+
+
+@pytest.mark.parametrize(
+    "trailing_text",
+    [[], [{"type": "text", "text": " "}]],
+    ids=["no-text", "blank-text"],
+)
+def test_anthropic_preserves_answer_after_trailing_tool_blocks(trailing_text):
+    record = fixture_record("anthropic-messages", "claude-native.research")
+    expected = answers.render(record)
+    record["response"]["content"].extend(
+        [
+            {"type": "server_tool_use", "name": "web_search"},
+            {
+                "type": "web_search_tool_result",
+                "content": {"type": "web_search_tool_error"},
+            },
+            *trailing_text,
+        ]
+    )
+    assert answers.render(record) == expected
+
+
+def test_budget_prefers_a_late_paragraph_over_an_early_heading():
+    text = (
+        "# Report\n\n## Findings\n"
+        + "The buffer retains data during restarts.\n\n" * 2_000
+    )
+    kept = answers._cut(text)
+    assert kept.startswith("# Report\n\n## Findings\nThe buffer")
+    assert kept.endswith("during restarts.")
+    assert answers.ANSWER_CHARS - 50 <= len(kept) <= answers.ANSWER_CHARS
+
+
+@pytest.mark.parametrize(
+    "endpoint,fixture",
+    [
+        (
+            "v1/projects/example/locations/global/publishers/google/models/gemini:generateContent",
+            "gemini-grounding",
+        ),
+        (
+            "v1beta1/projects/example/locations/global/interactions/example-id",
+            "gemini-interaction",
+        ),
+    ],
+)
+def test_gemini_cloud_uses_the_same_renderers(endpoint, fixture):
+    arm = "gemini-grounding.research" + (
+        ".interactions" if fixture == "gemini-interaction" else ""
+    )
+    record = fixture_record(fixture, arm)
+    expected = answers.render(record)
+    record.update(
+        arm_id="gemini.research",
+        request={"url": f"https://aiplatform.googleapis.com/{endpoint}"},
+    )
+    assert answers.render(record) == expected
+
+
+def test_claude_code_render_uses_result_text_and_excludes_envelope():
+    url = "https://example.org/answer"
+    rendered = answers.render(
+        {
+            "arm_id": "claude-native.search",
+            "request": {"url": "claude -p"},
+            "response": {
+                "type": "result",
+                "result": f"The answer is 12. {url}",
+                "usage": {"input_tokens": 1234},
+                "total_cost_usd": 0.11,
+            },
+        }
+    )
+    assert rendered.answer_text == f"The answer is 12. {url}"
+    assert [source["url"] for source in rendered.sources] == [url]

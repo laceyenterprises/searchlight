@@ -248,6 +248,17 @@ class _Validator:
         )
         source_keys = ("prefer", "avoid", *PRACTICE_TIERS)
         sources = self.mapping(doc.get("sources", {}), "sources", " ".join(source_keys))
+        kind = self.choice(
+            doc.get("kind", "reference"), "kind", ("reference", "practice")
+        )
+        domains = {
+            key: self.strings(sources.get(key, []), f"sources.{key}", domains=True)
+            for key in source_keys
+        }
+        if kind == "reference":
+            for tier in PRACTICE_TIERS:
+                if domains[tier]:
+                    self.problems.append(f"sources.{tier}: requires kind: practice")
         return Topic(
             topic=self.text(doc.get("topic"), "topic", _TOPIC_ID),
             title=self.text(doc.get("title"), "title"),
@@ -273,14 +284,7 @@ class _Validator:
                     0,
                 ),
             ),
-            sources=Sources(
-                **{
-                    key: self.strings(
-                        sources.get(key, []), f"sources.{key}", domains=True
-                    )
-                    for key in source_keys
-                }
-            ),
+            sources=Sources(**domains),
             never_send=self.strings(doc.get("never_send", []), "never_send"),
             arms=self.strings(doc.get("arms", []), "arms"),
             max_usd=self.budget(doc["max_usd"]) if "max_usd" in doc else None,
@@ -292,12 +296,7 @@ class _Validator:
             )
             if "expansion_digest" in doc
             else None,
-            kind=cast(
-                TopicKind,
-                self.choice(
-                    doc.get("kind", "reference"), "kind", ("reference", "practice")
-                ),
-            ),
+            kind=cast(TopicKind, kind),
         )
 
 

@@ -129,7 +129,7 @@ def write_queries(
 
 def variant_estimate(profile: Profile) -> float:
     """Reserve for every possible search and the optional gap check."""
-    return profile.est_cost_usd * (
+    return profile.reservation_usd * (
         (profile.fanout or 1) + (profile.followup or {}).get("max_queries", 0)
     ) + (GAP_CALL_ESTIMATE_USD if profile.followup else 0.0)
 

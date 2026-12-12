@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 from .run import _skip
 
-VERSION = "render-v3"
+VERSION = "render-v4"
 ANSWER_CHARS = 60_000
 _LEGACY_CHARS = 40_000
 
@@ -19,8 +19,8 @@ _URL = re.compile(r"https?://[^\s\"'<>\]\)}]+")
 _LINK = re.compile(r"\[([^\[\]\n]+)\]\((https?://[^\s<>]+?)\)")
 _NUMBERED = re.compile(r"(?<!\[)\[(?:web:)?([0-9]{1,10})\](?!\()")
 _ASSET = re.compile(
-    r"\.(?:ico|svg|png|jpe?g|webp|gif|avif)(?:/|$)|"
-    r"(?:^|/)(?:favicons?|apple-touch-icon|logos?|tracking[-_]?pixels?|pixels?|beacon)(?:[./_-]|$)",
+    r"\.(?:ico|svg|png|jpe?g|webp|gif|avif)$|"
+    r"^(?:favicons?|apple-touch-icon|logos?|tracking[-_]?pixels?|pixels?|beacon)$",
     re.I,
 )
 _TRACE = re.compile(r"<(queries|analyzing|thinking|progress)>.*?</\1>", re.S)
@@ -84,7 +84,11 @@ def _source_url(value: Any, domains: Iterable[str]) -> str | None:
         host = parts.hostname or ""
     except ValueError:
         return None
-    if parts.scheme not in {"http", "https"} or not host or _ASSET.search(parts.path):
+    if (
+        parts.scheme not in {"http", "https"}
+        or not host
+        or _ASSET.search(parts.path.rstrip("/").rsplit("/", 1)[-1])
+    ):
         return None
     is_google = re.fullmatch(
         r"(?:www\.)?google\.(?:com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})", host
@@ -329,6 +333,14 @@ def _perplexity(response: Mapping[str, Any], citations: _Citations) -> str | Non
                 number = citations.add(result)
                 if source_id not in numbers or numbers[source_id] is None:
                     numbers[source_id] = number
+    if not numbers:
+        declared = _list(response.get("citations"))
+        if declared:
+            numbers = _sequence(declared, citations)
+        else:
+            nonempty = [items for items in search_lists if items]
+            if len(nonempty) == 1:
+                numbers = _sequence(nonempty[0], citations)
     blocks = _response_blocks(response, last_message=True)
     return "\n\n".join(_numbered(block["text"], numbers, citations) for block in blocks)
 
@@ -548,9 +560,18 @@ def _anthropic(response: Mapping[str, Any], citations: _Citations) -> str | None
     content = response.get("content")
     if not isinstance(content, list):
         return None
+    blocks = list(_objects(content))
     fetched = []
-    for block in _objects(content):
-        if block.get("type") == "web_fetch_tool_result":
+    tools = {"server_tool_use", "web_fetch_tool_result", "web_search_tool_result"}
+    # Select the final answer span before its citations can change source numbering.
+    start = after_tool = 0
+    for index, block in enumerate(blocks):
+        kind = block.get("type")
+        if kind in tools:
+            after_tool = index + 1
+        if kind == "text" and _text(block.get("text")).strip():
+            start = after_tool
+        if kind == "web_fetch_tool_result":
             result = _object(block.get("content"))
             if result.get("type") == "web_fetch_result":
                 fetched.append(
@@ -560,7 +581,9 @@ def _anthropic(response: Mapping[str, Any], citations: _Citations) -> str | None
                     }
                 )
     parts = []
-    for block in _objects(content):
+    for block in blocks[start:]:
+        if block.get("type") in tools:
+            break
         if block.get("type") != "text":
             continue
         numbers = []
@@ -583,8 +606,10 @@ def _anthropic(response: Mapping[str, Any], citations: _Citations) -> str | None
                     "title": citation.get("document_title") or result.get("title"),
                 }
             numbers.append(citations.add(source))
-        parts.append(_text(block.get("text")) + citations.suffix(numbers))
-    return "\n\n".join(parts)
+        raw = _text(block.get("text"))
+        trimmed = raw.rstrip()
+        parts.append(trimmed + citations.suffix(numbers) + raw[len(trimmed) :])
+    return "".join(parts)
 
 
 def _gemini_content(response: Mapping[str, Any], citations: _Citations) -> str | None:
@@ -724,6 +749,7 @@ _ENDPOINTS = {
     "api.tavily.com": "tavily",
     "api.x.ai": "xai-grok",
     "generativelanguage.googleapis.com": "gemini-grounding",
+    "aiplatform.googleapis.com": "gemini-grounding",
 }
 _RENDERERS = {
     ("brave", "/res/v1/chat/completions"): ("brave-answers", _final_brave),
@@ -757,13 +783,13 @@ def _cut(text: str) -> str:
         return text
     # Prefer Markdown section breaks, then complete paragraphs, lines or sentences.
     prefix = text[: ANSWER_CHARS + 1]
+    latest = 0
     for pattern in (r"\n(?=#{1,6}[ \t])", r"\n[ \t]*\n", r"\n", r"(?<=[.!?])[ \t]+"):
-        ends = [
-            match.start() for match in re.finditer(pattern, prefix) if match.start() > 0
-        ]
-        if ends:
-            return prefix[: ends[-1]].rstrip()
-    return ""
+        end = max((match.start() for match in re.finditer(pattern, prefix)), default=0)
+        if end >= ANSWER_CHARS * 3 // 5:
+            return prefix[:end].rstrip()
+        latest = max(latest, end)
+    return prefix[:latest].rstrip()
 
 
 def render(record: Mapping[str, Any]) -> RenderedAnswer:
@@ -777,9 +803,15 @@ def render(record: Mapping[str, Any]) -> RenderedAnswer:
     arm, _, operation_and_variant = _text(record.get("arm_id")).partition(".")
     operation, _, variant = operation_and_variant.partition(".")
     vendor = _ENDPOINTS.get(endpoint.hostname, arm)
+    if re.fullmatch(r"[a-z0-9-]+-aiplatform\.googleapis\.com", endpoint.hostname or ""):
+        vendor = "gemini-grounding"
     path = endpoint.path.rstrip("/")
     if vendor == "gemini-grounding":
-        path = path.rsplit(":", 1)[-1].rsplit("/", 1)[-1]
+        path = (
+            "interactions"
+            if re.search(r"/interactions/[^/]+$", path)
+            else path.rsplit(":", 1)[-1].rsplit("/", 1)[-1]
+        )
         if not url:
             path = (
                 "generateContent"
@@ -794,6 +826,8 @@ def render(record: Mapping[str, Any]) -> RenderedAnswer:
     name, renderer = _RENDERERS.get((vendor, path), ("generic", None))
     if record.get("auth") and _object(record.get("request")).get("method") == "CLI":
         name, text = "native-cli", _cli_answer(response, citations)
+    elif arm == "claude-native" and _object(response).get("type") == "result":
+        name, text = "claude-code", _generic(_text(response.get("result")), citations)
     else:
         text = (
             renderer(response if vendor == "brave" else _object(response), citations)

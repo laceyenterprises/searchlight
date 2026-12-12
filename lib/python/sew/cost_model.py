@@ -28,7 +28,7 @@ With zero successes it is undefined (``None``), never infinity.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -143,6 +143,20 @@ def parse_price_table(document: Any) -> PriceTable:
             and any(entry.get(f"cache_write_{ttl}_usd_per_mtok") is not None for ttl in ("5m", "1h"))
         ):
             raise PriceTableError(f"{where} must declare 30m and 12h write rates together as a pair")
+        if "effective_rates" in entry:
+            rates = entry["effective_rates"]
+            if not isinstance(rates, Mapping):
+                raise PriceTableError(f"{where}.effective_rates must be a mapping")
+            try:
+                date.fromisoformat(rates.get("date"))
+            except (TypeError, ValueError):
+                raise PriceTableError(
+                    f"{where}.effective_rates.date must be an ISO date"
+                ) from None
+            for field in ("input", "output"):
+                _require_rate(rates, field, f"{where}.effective_rates")
+            if "cached" in rates:
+                _require_rate(rates, "cached", f"{where}.effective_rates")
         short_limit = entry.get("max_short_context_input_tokens")
         if short_limit is not None and (type(short_limit) is not int or short_limit <= 0):
             raise PriceTableError(
@@ -338,8 +352,26 @@ def vendor_call_cost(call: Mapping[str, Any], table: PriceTable) -> dict[str, An
     return component
 
 
+def effective_model_rates(entry: Mapping[str, Any], on_date: date) -> Mapping[str, Any]:
+    rates = entry.get("effective_rates")
+    if not rates or on_date < date.fromisoformat(rates["date"]):
+        return entry
+    return {
+        **entry,
+        "input_usd_per_mtok": rates["input"],
+        "output_usd_per_mtok": rates["output"],
+        "cached_input_usd_per_mtok": rates.get(
+            "cached", entry.get("cached_input_usd_per_mtok")
+        ),
+    }
+
+
 def model_cost(
-    model_id: str | None, token_usage: Mapping[str, Any] | None, table: PriceTable
+    model_id: str | None,
+    token_usage: Mapping[str, Any] | None,
+    table: PriceTable,
+    *,
+    on_date: date | None = None,
 ) -> dict[str, Any]:
     """Price harness model tokens at the model's published rates.
 
@@ -367,6 +399,7 @@ def model_cost(
         entry = table.models.get(STANDARD_RATE_VARIANTS.get(model_id, model_id))
     if entry is None:
         return _unknown("model", subject, "no_published_rate")
+    entry = effective_model_rates(entry, on_date or datetime.now(UTC).date())
     cached_tokens = usage.get("cached_input") or 0
     short_limit = entry.get("max_short_context_input_tokens")
     if short_limit is not None and input_tokens + cached_tokens > short_limit:

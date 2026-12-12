@@ -25,6 +25,7 @@ from typing import Any, Mapping
 
 from ..catalog import module_root
 from ..cost_model import PriceTable, load_price_table
+from ..harnesses import claude_code as claude_code_harness
 from ..schema import SchemaError
 
 SET_DIR = Path("catalogs/insight")
@@ -153,6 +154,12 @@ class Profile:
         if self.credential == "gemini-platform":
             return {"Authorization": "Bearer <GEMINI_PLATFORM_ACCESS_TOKEN>"}
         return dict(self.raw.get("headers") or {})
+
+    @property
+    def reservation_usd(self) -> float:
+        if self.harness == claude_code_harness.SPEC.id:
+            return max(self.est_cost_usd, float(self.params["max_budget_usd"]))
+        return self.est_cost_usd
 
     @property
     def terms_pending(self) -> bool:
@@ -459,6 +466,12 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
     if harness and (operation == "research" or harness == "grok"):
         for budget in ("max_turns", "max_searches", "max_fetches"):
             _positive_int(params.get(budget), f"params.{budget}", where)
+    if harness == claude_code_harness.SPEC.id:
+        budget = params.get("max_budget_usd")
+        if type(budget) not in (int, float) or not 0 < budget < math.inf:
+            raise InsightError(
+                f"{where}: max_budget_usd must be a positive finite number"
+            )
     steps = doc.get("post_steps") or []
     for step in steps:
         if (

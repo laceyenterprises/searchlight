@@ -1278,7 +1278,9 @@
       "status: 'captured'"
     ],
     "insight/grade.py": [
+      "classified['status'] != 'captured'",
       "page.get('status') == 'captured'",
+      "page.get('status') == 'empty'",
       "page['status'] == 'captured'",
       "record.get('status') == 'ok'"
     ],
