@@ -216,18 +216,20 @@ def test_uncitable_note_versions_and_pooled_headroom(tmp_path):
     extract_path = run / "grading/extract/Q1/parallel.research.json"
     extract = read_json(extract_path)
     write_json(extract_path, {**extract, "render": {"uncitable": True}, "claims": []})
+    summary = report.score(run, set_root=tmp_path)
     meta_path = run / "grading/grading.json"
     meta = read_json(meta_path)
     write_json(
         meta_path,
         {
             **meta,
-            "extraction_version": "extract-v2",
-            "answer_render_version": "render-v2",
+            "extraction_version": "extract-v1",
+            "extract_mode": "per-cell",
+            "answer_render_version": "render-v1",
         },
     )
-    summary = report.score(run, set_root=tmp_path)
-    assert before["run"]["comparable_key"] != summary["run"]["comparable_key"]
+    legacy = report.score(run, set_root=tmp_path)
+    assert legacy["run"]["comparable_key"] != summary["run"]["comparable_key"]
     assert summary["method_versions"] == {
         "extraction": "extract-v2",
         "render": "render-v2",
@@ -259,7 +261,7 @@ def test_grading_meter_counts_retry_and_caches_cost_on_resume(tmp_path):
             self.retry = True
 
         def __call__(self, payload):
-            if self.retry and payload["instructions"] == grade.EXTRACT:
+            if self.retry and "sources" in payload:
                 self.seen.append(payload)
                 self.retry = False
                 return {}
@@ -268,14 +270,14 @@ def test_grading_meter_counts_retry_and_caches_cost_on_resume(tmp_path):
     run, seen, _ = _grade(tmp_path, model=MeteredModel)
     summary = report.score(run, set_root=tmp_path)
     metered = summary["spend"]["grading"]
-    extractor_calls = sum(p["instructions"] == grade.EXTRACT for p in seen)
+    extractor_calls = sum("sources" in payload for payload in seen)
     extract = metered["by_role"]["extractor"]
-    assert extract["calls"] == extractor_calls == 7
+    assert extract["calls"] == extractor_calls == 11
     assert extract["tokens"] == {
-        "input": 980,
-        "cached_input": 420,
-        "output": 140,
-        "reasoning": 70,
+        "input": 1540,
+        "cached_input": 660,
+        "output": 220,
+        "reasoning": 110,
     }
     assert extract["pricing"][0]["basis"] == "inferred"
     per_call = model_cost(
