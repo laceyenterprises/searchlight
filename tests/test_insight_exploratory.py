@@ -293,21 +293,31 @@ def test_timed_out_structured_cell_keeps_fallback_receipt():
     assert rendered.sources[0]["url"] == SOURCE
 
 
-def test_exa_metered_auto_uses_budget_and_vendor_receipt():
+@pytest.mark.parametrize(
+    ("receipt", "expected_basis", "expected_usd"),
+    [
+        pytest.param({"costDollars": {"total": 0.71}}, "measured", 0.71, id="receipt"),
+        pytest.param({}, "estimate", 1.0, id="missing-receipt"),
+    ],
+)
+def test_exa_metered_auto_prices_receipt_or_reserved_cap(
+    receipt, expected_basis, expected_usd
+):
     record, calls = cell(
         "exa.research.auto",
         {"id": "agent-1", "status": "running"},
         {
             "status": "completed",
             "stopReason": "cost_limit_reached",
-            "costDollars": {"total": 0.71},
             "output": {"text": "The buffer holds 32 entries."},
+            **receipt,
         },
     )
     assert calls[0][2]["effort"] == "auto"
     assert calls[0][2]["budget"] == {"maxCostDollars": 1}
     assert calls[1][:2] == ("GET", "https://api.exa.ai/agent/runs/agent-1")
-    assert record["cost"]["basis"] == "measured" and record["cost"]["usd"] == 0.71
+    assert record["cost"]["basis"] == expected_basis
+    assert record["cost"]["usd"] == expected_usd
     assert record["vendor_stop"] == {
         "reason": "cost_limit_reached",
         "status": "completed",
