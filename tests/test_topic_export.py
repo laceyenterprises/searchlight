@@ -307,6 +307,39 @@ def test_merge_replaces_managed_text_preserves_manual_and_reports_diff(tmp_path)
     assert _snapshot(out) == snapshot
 
 
+def test_merge_keeps_manual_heading_after_inline_backticks(tmp_path):
+    before, after = _run(tmp_path), _run(tmp_path, 15, refreshed=True)
+    out = tmp_path / "out"
+    schema = tmp_path / "schema.json"
+    write_json(schema, {"hand_added_marker": "#"})
+    assert _export(before, out, "--schema", str(schema)) == 0
+    page = out / CLUSTER
+    page.write_text(
+        page.read_text().replace(
+            "## Sources", "```inline code```\n\n## Notes #\nKeep this.\n\n## Sources"
+        )
+    )
+
+    assert _export(after, out, "--schema", str(schema), "--merge") == 0
+    _, manual = page.read_text().split(END)
+    assert manual.strip() == "## Notes #\nKeep this."
+
+
+def test_private_export_tightens_existing_directory_on_write_and_noop(tmp_path):
+    tmp_path = tmp_path.resolve()
+    run, out = _run(tmp_path, visibility="private"), tmp_path / "out"
+    out.mkdir()
+    out.chmod(0o755)
+    assert _export(run, out) == 0
+    assert S_IMODE(out.stat().st_mode) == 0o700
+
+    snapshot = _snapshot(out)
+    out.chmod(0o755)
+    assert _export(run, out, "--merge") == 0
+    assert S_IMODE(out.stat().st_mode) == 0o700
+    assert _snapshot(out) == snapshot
+
+
 def test_unavailable_prior_run_is_explained(tmp_path):
     before, after = _run(tmp_path), _run(tmp_path, 15, refreshed=True)
     out = tmp_path / "out"

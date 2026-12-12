@@ -41,6 +41,8 @@ def _manual_sections(region, markers):
     for match in _HEADING_OR_FENCE.finditer(region):
         if marker := match[1]:
             if fence is None:
+                if marker[0] == "`" and "`" in match[2]:
+                    continue
                 fence = marker
             elif marker.startswith(fence) and not match[2].strip():
                 fence = None
@@ -49,7 +51,7 @@ def _manual_sections(region, markers):
     kept = []
     for index, heading in enumerate(headings):
         if heading[0].startswith("## ") and any(
-            marker in heading[0].casefold() for marker in markers
+            marker in heading[0][3:].casefold() for marker in markers
         ):
             end = (
                 headings[index + 1].start()

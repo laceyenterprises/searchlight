@@ -331,6 +331,9 @@ def export_kb(run, out, *, schema=None, merge=False, state_root=None):
         }
         previous_runs, updates = {}, {}
         with _lock(directory, LOCK_EX):
+            if private and S_IMODE(directory.stat().st_mode) != 0o700:
+                _no_symlinks(out)
+                directory.chmod(0o700)
             for path in destinations:
                 cid, title, urls, body, closing = pages[path.name]
                 if path.is_symlink() or (

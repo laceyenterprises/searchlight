@@ -6,6 +6,7 @@ import os
 import re
 from fcntl import LOCK_EX, flock
 from html.parser import HTMLParser
+from pathlib import Path
 from stat import S_IMODE
 
 import pytest
@@ -600,6 +601,25 @@ def test_bare_dotted_citation_terms_match_case_insensitively():
     assert blind["claims"] == [blind["sentence"]]
     with pytest.raises(CitationError, match="absent"):
         _sentence("See https://docs.example/guide [c:c1].", clusters)
+
+
+@pytest.mark.parametrize("first_days", [365, None])
+def test_brief_uses_shortest_defined_freshness(graded_run, stub_models, first_days):
+    manifest_path = graded_run / "manifest.json"
+    manifest = read_json(manifest_path)
+    set_path = Path(manifest["set_path"])
+    frozen = read_json(set_path)
+    first, second = frozen["questions"]
+    if first_days is None:
+        first.pop("freshness_days")
+    else:
+        first["freshness_days"] = first_days
+    second["freshness_days"] = 30
+    write_json(set_path, frozen)
+    manifest["set_digest"] = sha256(set_path.read_bytes())
+    write_json(manifest_path, manifest)
+
+    assert _brief(graded_run, *stub_models())["freshness_days"] == 30
 
 
 def test_retry_uses_checker_reason_and_writes_validated_brief(

@@ -673,11 +673,16 @@ def brief_topic_run(
                 for url in urls
             },
         }
-        first_question = next(iter(manifest["questions"]), None)
-        if first_question is not None:
-            days = frozen.question(first_question).get("freshness_days")
-            if days is not None:
-                brief["freshness_days"] = days
+        freshness_days = min(
+            (
+                days
+                for qid in manifest["questions"]
+                if (days := frozen.question(qid).get("freshness_days")) is not None
+            ),
+            default=None,
+        )
+        if freshness_days is not None:
+            brief["freshness_days"] = freshness_days
         schema = read_json(module_root() / "config/topic/brief.schema.json")
         if errors := validate(brief, schema):
             raise TopicError(f"brief schema validation failed ({len(errors)} errors)")
