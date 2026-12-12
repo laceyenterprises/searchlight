@@ -16,6 +16,7 @@ from sew.insight.catalog import (
 from sew.insight.grade import extract_cell
 from sew.insight.report import render, score
 from sew.insight.run import (
+    RUN_VERSION,
     _answer_status,
     execute_cell,
     items_from,
@@ -152,7 +153,7 @@ def test_run_uses_shared_caps_and_records_the_method(tmp_path):
     run_dir = tmp_path / plan["run_id"]
     manifest = read_json(run_dir / "manifest.json")
     cell = read_json(run_dir / "cells/Q1/exa.search.json")
-    assert cell["version"] == manifest["version"] == "insight-run-v5"
+    assert cell["version"] == manifest["version"] == RUN_VERSION
     assert manifest["bench"] == bench
     (item,) = cell["items"]
     assert item["clip"] == item["page_clip"] == "relevance"

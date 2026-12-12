@@ -780,7 +780,7 @@
       "field": "insight/run.py COMPLETE; insight cell status",
       "owner": "tools/searchlight",
       "disposition": "owned/derived",
-      "reason": "Insight cells are stored result snapshots. Resume skips ok, failed, empty and refused cells. Empty and refused cells are excluded from scored samples and count against coverage."
+      "reason": "Insight cells are stored result snapshots. Resume skips completed cells. An unreconciled paid submission stops the run until the ledger records verified spend. Empty and refused cells count against coverage."
     },
     {
       "field": "EVALUATION_OUTCOMES; gap/brief_grade.py status; agreement measured/not_measured; verify JUnit statuses",
@@ -1221,16 +1221,17 @@
     "insight/run.py": [
       "_answer_status(final) == 'refused'",
       "_run_status(first.body) in done",
+      "_run_status(got.body) in done | set(poll['failed'])",
       "call['status'] = 'ok'",
       "call['status'] == 'ok'",
       "cell['status'] == 'ok'",
       "counts[record['status']] = counts.get(record['status'], 0) + 1",
-      "got.status_code != 429",
       "got.status_code < 300",
       "got.status_code >= 300",
       "got.status_code not in POLL_RETRY_CODES",
       "record.get('status') == 'ok'",
       "record.get('status') in statuses",
+      "record['status'] != 'unavailable'",
       "response.status_code != 408",
       "response.status_code == 408",
       "response.status_code >= 500",
@@ -1260,10 +1261,13 @@
     "insight/report.py": [
       "c.get('status') == 'ok'",
       "capture_status, resolved_url = captures.get(c.get('url'), (None, None))",
+      "cell.get('status') != 'ok'",
       "cells[q, a].get('status') != 'ok'",
       "cells[q, a].get('status') not in {'empty', 'refused'}",
       "status != 'captured'",
       "status, _ = captures.get(c['url'], (None, None))",
+      "status: cells.get((q['id'], arm), {}).get('status')",
+      "status: entry['status']",
       "stop.get('status') in stop_statuses",
       "stop_statuses = {'partial', 'incomplete', 'stopped', 'budget_exhausted', 'failed', 'cancelled', 'canceled'}"
     ],
@@ -1274,6 +1278,7 @@
       "status: 'captured'"
     ],
     "insight/grade.py": [
+      "cell.get('status') == 'ok'",
       "classified['status'] != 'captured'",
       "page.get('status') == 'captured'",
       "page.get('status') == 'empty'",
@@ -1456,7 +1461,7 @@
       "status == 'withheld'"
     ],
     "insight/native.py": [
-      "(status := _answer_status(summary.final_text)) != 'ok'",
+      "(status := _answer_status(response if codex else summary.final_text)) != 'ok'",
       "item.get('status') == 'completed'",
       "outcome = spawn_and_capture(argv, prompt=prompt, cwd=scratch, env=env, limits=resolve_live_limits(config), protocol=protocol, contract=surface.contract)",
       "outcome.exit_code != 0",

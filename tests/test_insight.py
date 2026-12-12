@@ -969,3 +969,101 @@ def test_grade_does_not_inherit_automatic_query_model_budget(tmp_path):
     )
     assert not result["errors"]
     assert len(seen) > manifest["max_model_calls"]
+
+
+def test_report_counts_unavailable_and_refused_as_omitted_and_drops_stale_claims(
+    tmp_path,
+):
+    from sew.insight.report import score
+    from sew.insight.run import write_json
+
+    run_dir, _, _ = _graded(tmp_path)
+    manifest_path = run_dir / "manifest.json"
+    manifest = read_json(manifest_path)
+    manifest["baseline"] = {"tavily.search": {"live_arm": "exa.search"}}
+    write_json(manifest_path, manifest)
+    for qid, status in [("Q1", "unavailable"), ("Q2", "refused")]:
+        path = run_dir / "cells" / qid / "tavily.search.json"
+        write_json(path, {**read_json(path), "status": status})
+    summary = score(run_dir, set_root=tmp_path)
+    (pair,) = summary["paired_tests"]
+    assert pair["p_sign"] == 1 and not pair["questions"]
+    assert pair["omitted_questions"] == {
+        "Q1": {"tavily.search": "unavailable"},
+        "Q2": {"tavily.search": "refused"},
+    }
+    assert summary["metrics"]["tavily.search"]["weighted"]["value"] == 0
+    assert (
+        next(a for a in summary["arms"] if a["arm_id"] == "tavily.search")["counts"][
+            "claims"
+        ]
+        == 0
+    )
+
+
+def test_resume_rejects_old_receipt_method_before_calls(tmp_path):
+    from sew.insight.run import write_json
+
+    plan, _ = _run(tmp_path, arms=["exa.search"], question_ids=["Q1"])
+    path = Path(plan["run_dir"]) / "manifest.json"
+    write_json(path, {**read_json(path), "version": "insight-run-v5"})
+    transport = Transport()
+    with pytest.raises(InsightError, match="method.*start a new run"):
+        _run(tmp_path, arms=["exa.search"], question_ids=["Q2"], transport=transport)
+    assert not transport.calls
+
+
+def test_run_grade_and_report_reject_receipt_from_old_method(tmp_path):
+    from sew.insight.report import score
+    from sew.insight.run import write_json
+
+    run_dir, _, _ = _graded(tmp_path)
+    path = run_dir / "cells/Q1/exa.search.json"
+    write_json(path, {**read_json(path), "version": "insight-run-v5"})
+    transport = Transport()
+    with pytest.raises(InsightError, match="receipt method"):
+        _run(tmp_path, arms=["exa.search"], transport=transport)
+    assert not transport.calls
+    with pytest.raises(InsightError, match="receipt method"):
+        G.grade_run(
+            run_dir,
+            extractor=lambda: pytest.fail("created a model"),
+            judge=lambda: pytest.fail("created a model"),
+            set_root=tmp_path,
+        )
+    with pytest.raises(InsightError, match="receipt method"):
+        score(run_dir, set_root=tmp_path)
+
+
+def test_grading_preserves_reported_model_identity_alongside_requested_pin(tmp_path):
+    class ReportedModel(FakeModel):
+        model_id = "fixture-requested-id"
+        reported_models = ("fixture-serving-id",)
+
+    plan, _ = _run(tmp_path)
+    run_dir = Path(plan["run_dir"])
+    G.grade_run(
+        run_dir,
+        extractor=lambda: ReportedModel([]),
+        judge=lambda: ReportedModel([]),
+        capture=PAGES.__getitem__,
+        seed=20261212,
+        set_root=tmp_path,
+        progress=None,
+    )
+    method = read_json(run_dir / "grading/grading.json")
+    assert method["requests"]["extractor"]["model"] == "fixture-requested-id"
+    assert method["extractor"]["reported_models"] == ["fixture-serving-id"]
+    assert method["judge"]["reported_models"] == ["fixture-serving-id"]
+
+
+def test_report_adjusts_unrounded_sign_probabilities(tmp_path, monkeypatch):
+    from sew.insight import report
+
+    run_dir, _, _ = _graded(tmp_path)
+    # Six positive non-ties give p = 0.03125. Exercise correction across both
+    # report pairs without making the grading fixture need six full questions.
+    monkeypatch.setattr(report, "sign_test", lambda *_: 0.03125)
+    summary = report.score(run_dir, set_root=tmp_path)
+    assert len(summary["paired_tests"]) == 2
+    assert all(row["p_holm"] == 0.0625 for row in summary["paired_tests"])

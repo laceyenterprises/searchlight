@@ -1098,15 +1098,19 @@ def _insight_run(args):
             retry_non_json=False,
         )
 
-    print(
-        json.dumps(
-            run(
-                plan, writer=writer, claude_broker_provider=args.claude_broker_provider
-            ),
-            indent=2,
-            sort_keys=True,
-        )
+    result = run(
+        plan, writer=writer, claude_broker_provider=args.claude_broker_provider
     )
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return int("stopped" in result)
+
+
+def _insight_reconcile(args):
+    from .insight.run import reconcile_submission, resolve_run
+
+    run_dir = resolve_run(args.run, Path(args.state_root) if args.state_root else None)
+    receipt = reconcile_submission(run_dir, args.cell, args.actual_usd)
+    print(json.dumps(receipt, indent=2, sort_keys=True))
     return 0
 
 
@@ -1863,8 +1867,7 @@ def build_parser() -> argparse.ArgumentParser:
     insight_run.add_argument(
         "--max-usd",
         type=float,
-        default=25.0,
-        help="run spend cap checked before submission",
+        help="run spend cap checked before submission (default: saved cap or $25)",
     )
     insight_run.add_argument(
         "--arm-max-usd", type=float, help="arm spend cap checked before submission"
@@ -1891,6 +1894,17 @@ def build_parser() -> argparse.ArgumentParser:
         "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
     )
     insight_run.set_defaults(func=_insight_run)
+    insight_reconcile = insight_sub.add_parser(
+        "reconcile",
+        help="record verified spend for an ambiguous cell without replaying it",
+    )
+    insight_reconcile.add_argument("--run", required=True)
+    insight_reconcile.add_argument("--state-root")
+    insight_reconcile.add_argument(
+        "--cell", required=True, help="question/arm from the stopped run"
+    )
+    insight_reconcile.add_argument("--actual-usd", required=True, type=float)
+    insight_reconcile.set_defaults(func=_insight_reconcile)
     insight_grade = insight_sub.add_parser(
         "grade", help="extract, cluster, verify and value claims (resumable; live models)"
     )

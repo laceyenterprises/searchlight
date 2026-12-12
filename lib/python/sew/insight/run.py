@@ -23,7 +23,8 @@ import ssl
 import threading
 import time
 import urllib.error
-from collections import Counter, deque
+from collections import deque
+from contextlib import contextmanager
 from dataclasses import replace
 from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
@@ -49,6 +50,7 @@ from ..backoff import (
 from ..bakeoff_report import _priceable_usage
 from ..catalog import module_root
 from ..cost_model import PriceTable, PriceTableError, load_price_table, model_cost
+from ..harnesses import grok as grok_harness
 from ..providers import (
     CredentialResolver,
     CredentialUnavailable,
@@ -113,7 +115,7 @@ from .http_receipts import (
 )
 
 LEGACY_RUN_VERSION = "insight-run-v2"
-RUN_VERSION = "insight-run-v5"
+RUN_VERSION = "insight-run-v6"
 NOVEMBER_REPORT = Path("reports/2026-11-11-software-factory-insight-bakeoff/data")
 ITEM_CHARS = DEFAULT_BENCH["item_chars"]
 PAGE_CHARS = DEFAULT_BENCH["page_chars"]
@@ -129,7 +131,9 @@ def now() -> str:
     return datetime.now(UTC).isoformat().replace("+00:00", "Z")
 
 
-def write_json(path: Path, data: Any, *, private: bool = False) -> None:
+def write_json(
+    path: Path, data: Any, *, private: bool = False, durable: bool = False
+) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.parent / f".{uuid4().hex}.tmp"
     fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600 if private else 0o666)
@@ -138,7 +142,16 @@ def write_json(path: Path, data: Any, *, private: bool = False) -> None:
             json.dump(
                 data, stream, indent=1, sort_keys=True, ensure_ascii=False, default=str
             )
+            if durable:
+                stream.flush()
+                os.fsync(stream.fileno())
         tmp.replace(path)
+        if durable:
+            fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
     finally:
         tmp.unlink(missing_ok=True)
 
@@ -162,6 +175,21 @@ def resolve_run(run: str, state_root: Path | None = None) -> Path:
 
 def cell_path(run_dir: Path, qid: str, arm_id: str) -> Path:
     return run_dir / "cells" / qid / f"{arm_id}.json"
+
+
+def read_cells(run_dir: Path, manifest: Mapping[str, Any]):
+    """Read cell receipts and refuse mixed method versions in a new run."""
+    for path in sorted((run_dir / "cells").glob("*/*.json")):
+        record = read_json(path)
+        if (
+            manifest.get("version") == RUN_VERSION
+            and record.get("version") != RUN_VERSION
+        ):
+            raise InsightError(
+                f"receipt method differs for {path.parent.name}/{path.stem}; "
+                "use the receipts from this run"
+            )
+        yield path, record
 
 
 class ModelCallLimit(RuntimeError):
@@ -222,6 +250,9 @@ class QueryModel:
             if call["model_calls"]:
                 usage = getattr(self.model, "usage", None)
                 call["usage"] = usage
+                if getattr(self.model, "auth_source", None) in {"account", "broker"}:
+                    call["cost"] = {"usd": 0.0, "basis": "subscription"}
+                    return reply, call
                 try:
                     priced_usage, reason = _priceable_usage(usage or {})
                     call["cost"] = {"usd": None, "basis": "unknown", "reason": reason}
@@ -314,6 +345,8 @@ class Ledger:
             else {}
         )
         self.pending = data.get("pending")
+        self.unreconciled = data.get("unreconciled")
+        self.reconciled = data.get("reconciled", {})
 
     def _save(self) -> None:
         data = {"spent": self.spent, "max_usd": self.max_usd, "arm_caps": self.arm_caps}
@@ -325,7 +358,13 @@ class Ledger:
             }
         if self.pending is not None:
             data["pending"] = self.pending
-        write_json(self.path, data, private=self.private)
+        if self.unreconciled is not None:
+            data["unreconciled"] = self.unreconciled
+        if self.reconciled:
+            data["reconciled"] = self.reconciled
+        write_json(
+            self.path, data, private=self.private, durable=self.persist_reservations
+        )
 
     def total(self) -> float:
         return sum(self.spent.values()) + sum(self.reserved.values())
@@ -335,7 +374,11 @@ class Ledger:
     ) -> bool:
         with self._lock:
             arm_total = self.spent.get(arm, 0.0) + self.reserved.get(arm, 0.0) + usd
-            if self.pending is not None or self.total() + usd > self.max_usd + 1e-9:
+            if (
+                self.pending is not None
+                or self.unreconciled is not None
+                or self.total() + usd > self.max_usd + 1e-9
+            ):
                 return False
             if arm_total > self.arm_caps.get(arm, self.max_usd) + 1e-9:
                 return False
@@ -363,6 +406,8 @@ class Ledger:
         *,
         credits: float | None = None,
         reservation_id: str | None = None,
+        subscription: bool = False,
+        unreconciled: Mapping[str, Any] | None = None,
     ) -> None:
         with self._lock:
             if self.pending is not None:
@@ -370,10 +415,28 @@ class Ledger:
                     raise InsightError("settlement does not match the pending cell")
                 self.pending = None
             self.reserved[arm] = max(0.0, self.reserved.get(arm, 0.0) - reserved)
-            self.spent[arm] = self.spent.get(arm, 0.0) + usd
+            if not subscription:
+                self.spent[arm] = self.spent.get(arm, 0.0) + usd
             if credits is not None:
                 self.credits[arm] = self.credits.get(arm, 0.0) + credits
+            self.unreconciled = unreconciled
             self._save()
+
+    def reconcile(self, cell: str, actual_usd: float) -> dict[str, Any]:
+        held = self.unreconciled
+        if held is None or cell != f"{held['question_id']}/{held['arm_id']}":
+            raise InsightError(
+                "cell does not match the ledger's unreconciled submission"
+            )
+        if number(actual_usd) is None:
+            raise InsightError("actual spend must be a finite non-negative number")
+        arm = held["arm_id"]
+        self.spent[arm] += actual_usd - held["estimated_usd"]
+        receipt = {**held, "actual_usd": actual_usd, "reconciled_at": now()}
+        self.reconciled[cell] = receipt
+        self.unreconciled = None
+        self._save()
+        return receipt
 
     def overshoot(
         self, arm: str, usd: float, cell_cap: float | None
@@ -506,6 +569,13 @@ def send_http_request(
 _send = send_http_request
 
 
+def _ambiguous_http(response: HttpResponse | None, error: str | None) -> bool:
+    return error in {"timeout", "transport_error"} or (
+        response is not None
+        and (response.status_code == 408 or response.status_code >= 500)
+    )
+
+
 _ASYNC_GUARD_ERRORS = frozenset(
     {
         "async_status_blocked_term",
@@ -583,12 +653,12 @@ def _poll(
                     return response, "async_stop_blocked_term", False
                 got, error = send("poll", "GET", poll["status_url"], 60.0)
                 if error == "blocked_term":
-                    return response, "async_status_blocked_term", True
-                return (
-                    (got if got is not None and got.status_code < 300 else response),
-                    None,
-                    True,
-                )
+                    return response, "async_status_blocked_term", False
+                if got is not None and got.status_code < 300:
+                    response = got
+                    if _run_status(got.body) in done | set(poll["failed"]):
+                        return response, None, True
+                return response, "poll_timeout", False
             sleep(poll["interval_seconds"])
             got, error = send("poll", "GET", poll["status_url"], 60.0)
             if error == "blocked_term":
@@ -1180,7 +1250,7 @@ def _post_steps(
     query="",
     limit,
     legacy=False,
-) -> int:
+) -> tuple[int, bool]:
     """Fetch the top results' pages: one batch call for {{TOP_K_URLS}}, else one per {{URL}}."""
     calls = 0
     terms = _terms(query)
@@ -1214,14 +1284,18 @@ def _post_steps(
                 on_retry=partial(trace, "post_step"),
                 retry_post_429=True,
                 on_response=on_response,
+                retries=0 if method == "GET" else 3,
             )
-            if got is None or got.status_code != 429:
+            ambiguous = _ambiguous_http(got, error)
+            if ambiguous or (got is not None and got.status_code < 300):
                 calls += 1
             if got is None or got.status_code >= 300:
                 for t in batch:
                     t["post_step"] = (
                         f"fetch_failed_{getattr(got, 'status_code', error)}"
                     )
+                if ambiguous:
+                    return calls, True
                 continue
             cost_calls.append(
                 {
@@ -1266,7 +1340,7 @@ def _post_steps(
                         page_chars_kept=len(text),
                         page_clip=clip,
                     )
-    return calls
+    return calls, False
 
 
 _REFUSAL = re.compile(
@@ -1568,7 +1642,8 @@ def execute_cell(
         timeout=180.0 if profile.poll else profile.timeout_seconds,
         sleep=sleep,
         on_retry=partial(trace, "submit"),
-        retry_post_429=True,
+        retry_post_429=not profile.poll and not body.get("stream"),
+        retries=0 if profile.method == "GET" else 3,
         on_submission=on_submission,
         on_response=on_response,
     )
@@ -1586,14 +1661,7 @@ def execute_cell(
             on_async_handle(handle)
     if response is not None:
         observe(response.body)
-    # A lost POST response may hide a paid call.
-    uncertain_submission = profile.method == "POST" and (
-        error in {"timeout", "transport_error"}
-        or (
-            response is not None
-            and (response.status_code >= 500 or response.status_code == 408)
-        )
-    )
+    uncertain_submission = _ambiguous_http(response, error)
     accepted, stopped = status == "ok" or uncertain_submission, False
     if status == "ok" and profile.poll:
         response, error, stopped = _poll(
@@ -1614,6 +1682,9 @@ def execute_cell(
         elif is_valid_async_run_handle(handle):
             record["async_run_handle"] = handle
         status = "timeout" if error == "poll_timeout" else ("failed" if error else "ok")
+        uncertain_submission = bool(
+            error and error not in {f"run_{state}" for state in profile.poll["failed"]}
+        )
     final = response.body if response is not None else None
     cost_calls, billed, items = (
         [{"request": billing_request(profile.endpoint, body), "response": receipt}],
@@ -1633,7 +1704,7 @@ def execute_cell(
         )
         if avoid_domains:
             items = [item for item in items if not _skip(item["url"], avoid_domains)]
-        billed += _post_steps(
+        post_calls, uncertain_submission = _post_steps(
             profile,
             items,
             values,
@@ -1647,6 +1718,7 @@ def execute_cell(
             limit=bench["page_chars"],
             legacy=legacy_content,
         )
+        billed += post_calls
         if not legacy_content:
             record["dated_item_share"] = (
                 sum(bool(i["published"]) for i in items) / len(items) if items else 0.0
@@ -1784,9 +1856,14 @@ def _execute_query_variant(
         secret, _ = resolver.resolve(profile.credential)
     except CredentialUnavailable:
         secret = ""
-    if profile.post_steps and record["items"] and secret:
+    if (
+        profile.post_steps
+        and record["items"]
+        and secret
+        and not record.get("uncertain_submission")
+    ):
         calls = []
-        post_calls = _post_steps(
+        post_calls, uncertain_submission = _post_steps(
             profile,
             record["items"],
             values,
@@ -1803,6 +1880,8 @@ def _execute_query_variant(
             limit=bench["page_chars"],
             legacy=legacy_content,
         )
+        if uncertain_submission:
+            record["uncertain_submission"] = True
         if post_calls:
             # Search estimates already budget for one set of post-steps. Add
             # known fetch charges and keep that floor when any fetch is unpriced.
@@ -1818,7 +1897,8 @@ def _execute_query_variant(
     if gap_call.get("model_calls"):
         gap_usd = (gap_call.get("cost") or {}).get("usd")
         usd += GAP_CALL_ESTIMATE_USD if gap_usd is None else gap_usd
-        basis = "estimate"  # Model list rates or a flat estimate.
+        if (gap_cost or {}).get("basis") != "subscription":
+            basis = "estimate"  # Model list rates or a flat estimate.
     record.update(
         auth="api-key",
         started_at=started_at,
@@ -1847,7 +1927,7 @@ def _execute_query_variant(
 
 
 def _native_auth(profile: Profile, requested: str | None) -> str:
-    if profile.harness == "grok" and requested != "api-key":
+    if profile.harness == grok_harness.SPEC.id and requested != "api-key":
         return "account"
     return (requested or "api-key") if profile.harness else "api-key"
 
@@ -1930,9 +2010,8 @@ def _november_baseline(directory, iset, profiles, qids):
                 writer=writer,
                 extractor_model=source["extractor_model"],
             )
-            if (
-                request_body(profile, question, inputs)
-                != read_json(archived_cell)["request"]["body"]
+            if digest(request_body(profile, question, inputs)) != digest(
+                read_json(archived_cell)["request"]["body"]
             ):
                 raise InsightError(
                     f"baseline request {arm_id}/{qid} differs from the published request"
@@ -1961,6 +2040,13 @@ def _manifest(
     path = run_dir / "manifest.json"
     if path.is_file():
         manifest = read_json(path)
+        expected = LEGACY_RUN_VERSION if shared.legacy_content else RUN_VERSION
+        if manifest.get("version", LEGACY_RUN_VERSION) != expected and not manifest.get(
+            "topic"
+        ):
+            raise InsightError(
+                "run method changed; start a new run to submit more cells"
+            )
         if manifest["set_sha256"] != iset.sha256:
             raise InsightError(
                 f"set {iset.set_id} changed since run {run_dir.name} began"
@@ -2043,7 +2129,7 @@ def plan_run(
     *,
     arms: list[str] | None = None,
     question_ids: list[str] | None = None,
-    max_usd: float = 25.0,
+    max_usd: float | None = None,
     arm_max_usd: float | None = None,
     arm_cap_multiplier: float | None = None,
     max_model_calls: int | None = None,
@@ -2059,18 +2145,6 @@ def plan_run(
     completed_statuses: frozenset[str] = COMPLETE,
 ) -> dict[str, Any]:
     """Plan a catalog ID or explicit Path, without any calls or writes."""
-    if number(max_usd) is None or (
-        arm_max_usd is not None and number(arm_max_usd) is None
-    ):
-        raise InsightError("spend caps must be finite non-negative numbers")
-    if arm_cap_multiplier is not None and (
-        arm_max_usd is not None
-        or not math.isfinite(arm_cap_multiplier)
-        or arm_cap_multiplier < 1
-    ):
-        raise InsightError(
-            "--arm-cap-multiplier must be finite and at least 1, and excludes --arm-max-usd"
-        )
     if isinstance(set_id, InsightSet):
         iset = set_id
     else:
@@ -2084,7 +2158,7 @@ def plan_run(
     every = load_profiles(arms, directory=profile_dir, include_pending=True)
     profiles = {k: p for k, p in every.items() if p.runnable}
     check_sponsor(iset, profiles)
-    qids = question_ids or [q["id"] for q in iset.questions]
+    qids = list(dict.fromkeys(question_ids or [q["id"] for q in iset.questions]))
     for qid in qids:
         iset.question(qid)
     today = today or datetime.now(UTC).date()
@@ -2092,6 +2166,23 @@ def plan_run(
     run_dir = (run_root or runs_root(state_root)) / run_id
     manifest_path = run_dir / "manifest.json"
     saved = read_json(manifest_path) if manifest_path.is_file() else {}
+    budget = saved.get("budget", {})
+    max_usd = budget.get("max_usd", 25.0) if max_usd is None else max_usd
+    if arm_max_usd is None and arm_cap_multiplier is None:
+        arm_max_usd = budget.get("arm_max_usd")
+        arm_cap_multiplier = budget.get("arm_cap_multiplier")
+    if number(max_usd) is None or (
+        arm_max_usd is not None and number(arm_max_usd) is None
+    ):
+        raise InsightError("spend caps must be finite non-negative numbers")
+    if arm_cap_multiplier is not None and (
+        arm_max_usd is not None
+        or not math.isfinite(arm_cap_multiplier)
+        or arm_cap_multiplier < 1
+    ):
+        raise InsightError(
+            "--arm-cap-multiplier must be finite and at least 1, and excludes --arm-max-usd"
+        )
     baseline_values, baseline_entries, baseline_date = {}, {}, None
     if baseline_profile_dir is not None:
         if saved and not saved.get("baseline"):
@@ -2117,6 +2208,11 @@ def plan_run(
         arm: variant_estimate(profile) if auth_modes[arm] == "api-key" else 0.0
         for arm, profile in profiles.items()
     }
+    for arm, estimate in cell_estimates.items():
+        if auth_modes[arm] == "api-key" and (number(estimate) is None or estimate <= 0):
+            raise InsightError(
+                f"{arm}: paid retrieval requires a finite positive estimate"
+            )
     for arm_id, profile in profiles.items():
         for qid in qids:
             if arm_id in baseline_entries and (arm_id, qid) not in baseline_values:
@@ -2136,7 +2232,16 @@ def plan_run(
         a: round(sum(c["est_usd"] for c in cells if c["arm_id"] == a), 4)
         for a in profiles
     }
-    assigned = Counter(c["arm_id"] for c in cells)
+    assignments = {
+        arm: [cell["question_id"] for cell in cells if cell["arm_id"] == arm]
+        for arm in profiles
+    }
+    assignments.update({arm: qids for arm, p in every.items() if p.terms_pending})
+    previous = saved.get("assignments", {})
+    assigned = {
+        arm: len(set(questions) | set(previous.get(arm, ())))
+        for arm, questions in assignments.items()
+    }
     caps = {
         a: float(arm_max_usd)
         if arm_max_usd is not None
@@ -2188,6 +2293,7 @@ def plan_run(
         "baseline_values": baseline_values,
         "baseline_date": baseline_date,
         "questions": qids,
+        "assignments": assignments,
         "cells": cells,
         "today": today,
         "extractor_model": extractor_model,
@@ -2195,6 +2301,11 @@ def plan_run(
         "est_usd_by_arm": est,
         "est_usd_total": round(sum(est.values()), 4),
         "max_usd": float(max_usd),
+        "budget": {
+            "max_usd": float(max_usd),
+            "arm_max_usd": arm_max_usd,
+            "arm_cap_multiplier": arm_cap_multiplier,
+        },
         "arm_caps_usd": caps,
         "max_model_calls": max_model_calls,
         "model_call_cap_explicit": explicit,
@@ -2228,6 +2339,7 @@ def dry_run_view(plan: Mapping[str, Any]) -> dict[str, Any]:
         "run_dir",
         "set_id",
         "questions",
+        "assignments",
         "est_usd_by_arm",
         "est_usd_total",
         "max_usd",
@@ -2253,6 +2365,11 @@ def dry_run_view(plan: Mapping[str, Any]) -> dict[str, Any]:
         "profile_sha256_by_arm": {
             arm: profile.sha256 for arm, profile in plan["profiles"].items()
         },
+        "run_version": LEGACY_RUN_VERSION
+        if plan["shared"].legacy_content
+        else RUN_VERSION,
+        "writer_version": plan["shared"].writer_version,
+        "run_date": plan["today"].isoformat(),
         **(
             {
                 "groups": {
@@ -2315,17 +2432,43 @@ def run(
         return execute()  # The topic runner already owns the run directory lock.
     run_dir = Path(plan["run_dir"])
     run_dir.mkdir(parents=True, exist_ok=True)
+    with _run_lock(run_dir):
+        return execute()
+
+
+@contextmanager
+def _run_lock(run_dir: Path):
     fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY)
     try:
         try:
             flock(fd, LOCK_EX | LOCK_NB)
         except BlockingIOError:
             raise InsightError(
-                f"insight run {plan['run_id']} is already active"
+                f"insight run {run_dir.name} is already active"
             ) from None
-        return execute()
+        yield
     finally:
         os.close(fd)
+
+
+def reconcile_submission(run_dir: Path, cell: str, actual_usd: float) -> dict[str, Any]:
+    """Record verified spend for an ambiguous cell without submitting it again."""
+    with _run_lock(run_dir):
+        manifest = read_json(run_dir / "manifest.json")
+        if manifest.get("topic"):
+            raise InsightError("topic runs use their own hold release command")
+        path = run_dir / "ledger.json"
+        if not path.is_file():
+            raise InsightError("the run has no spend ledger")
+        data = read_json(path)
+        ledger = Ledger(
+            path,
+            max_usd=data["max_usd"],
+            arm_caps=data["arm_caps"],
+            persist_reservations=True,
+            private=manifest.get("visibility") == "private",
+        )
+        return ledger.reconcile(cell, actual_usd)
 
 
 def _run_plan(
@@ -2342,7 +2485,7 @@ def _run_plan(
     followup_model,
     claude_broker_provider,
 ):
-    save_json = partial(write_json, private=private)
+    save_json = partial(write_json, private=private, durable=prepare_cell is None)
     run_dir = Path(plan["run_dir"])
     profiles: Mapping[str, Profile] = plan["profiles"]
     iset, shared = plan["set"], plan["shared"]
@@ -2353,22 +2496,10 @@ def _run_plan(
             f"estimated ${plan['est_usd_total']:.2f} exceeds --max-usd "
             f"{plan['max_usd']:.2f}; raise the cap or narrow --arms/--questions"
         )
-    if plan["query_writer_questions"] and writer is None:
-        raise InsightError(
-            "these profiles need the shared query-writer; pin --extractor-model"
-        )
-    if prepare_cell is not None and any(p.harness for p in profiles.values()):
-        raise InsightError(
-            "native CLI arms require the insight bench's per-question runner"
-        )
     baseline = plan.get("baseline", {})
     if baseline and prepare_cell is not None:
         raise InsightError(
             "the November baseline requires the insight bench's per-question runner"
-        )
-    if plan.get("followup_cells") and followup_model is None and writer is None:
-        raise InsightError(
-            "followup requires the shared query model; pin --extractor-model"
         )
     if (
         any(p.query_variant for p in profiles.values())
@@ -2385,6 +2516,13 @@ def _run_plan(
         plan["extractor_model"],
         plan.get("not_run", {}),
     )
+    if manifest.get("version") == RUN_VERSION and prepare_cell is None:
+        manifest["budget"] = plan["budget"]
+        assignments = manifest.setdefault("assignments", {})
+        for arm_id, question_ids in plan["assignments"].items():
+            assignments[arm_id] = sorted(
+                set(assignments.get(arm_id, ())) | set(question_ids)
+            )
     auth_modes = plan["auth_modes"]
     for arm_id, profile in profiles.items():
         if not profile.harness:
@@ -2430,38 +2568,14 @@ def _run_plan(
             plan["max_model_calls"],
             private=private,
         )
-        if followup_model is None:
-            followup_model = model.gap
     if manifest_fields:
         manifest.update(manifest_fields)
+    if prepare_cell is None and manifest.get("version") == RUN_VERSION:
+        for _ in read_cells(run_dir, manifest):
+            pass
     save_json(run_dir / "manifest.json", manifest)
     version = manifest.get("version", LEGACY_RUN_VERSION)
     run_date = date.fromisoformat(manifest["run_date"])
-    invalid_questions = set()
-    if plan["query_writer_questions"]:
-        for qid in plan["query_writer_questions"]:
-            try:
-                out = write_queries(model, shared, iset.question(qid))
-            except ModelCallLimit:
-                raise InsightError(
-                    "query writer reached --max-model-calls for this run"
-                ) from None
-            except WriterReplyError:
-                invalid_questions.add(qid)
-                continue
-            save_json(
-                run_dir / "query-writer" / f"{qid}.json",
-                {
-                    **out,
-                    "question_id": qid,
-                    "shared_sha256": shared.sha256,
-                    "model": {
-                        "harness": getattr(model.model, "harness_id", None),
-                        "model": getattr(model.model, "model_id", None)
-                        or manifest["extractor_model"],
-                    },
-                },
-            )
     transport = transport or UrllibTransport()
     resolver = resolver or CredentialResolver()
     table = load_price_table()
@@ -2475,14 +2589,47 @@ def _run_plan(
     )
     counts: dict[str, int] = {}
 
+    def summary():
+        return {
+            "run_id": manifest["run_id"],
+            "run_dir": str(run_dir),
+            "status_counts": counts,
+            **({"model_calls_used": model.calls} if model is not None else {}),
+            "spent_usd": {k: round(v, 4) for k, v in ledger.spent.items()},
+            "spent_usd_total": round(sum(ledger.spent.values()), 4),
+            **({"not_run": manifest["not_run"]} if manifest.get("not_run") else {}),
+            **({"stopped": ledger.unreconciled} if ledger.unreconciled else {}),
+        }
+
+    def marginal(cost):
+        if prepare_cell is None:
+            return float(cost.get("marginal_usd", cost["usd"]))
+        return float(cost["usd"])
+
     def settle(record, estimate):
         cost = record["cost"]
+        subscription = record.get("auth") == "subscription"
+        usd = marginal(cost)
+        held = None
+        if (
+            prepare_cell is None
+            and not subscription
+            and record.get("uncertain_submission")
+        ):
+            held = {
+                "reason": "unreconciled_submission",
+                "question_id": record["question_id"],
+                "arm_id": record["arm_id"],
+                "estimated_usd": usd,
+            }
         ledger.settle(
             record["arm_id"],
             estimate,
-            float(cost["usd"]),
+            usd,
             credits=cost.get("credits") if "credit_usd" in cost else None,
             reservation_id=record.get("reservation_id"),
+            subscription=subscription,
+            unreconciled=held,
         )
 
     if ledger.pending is not None:
@@ -2504,6 +2651,51 @@ def _run_plan(
                     record["cost"] = {**pending["cost"], "usd": 0.0, "basis": "none"}
             save_json(path, record)
         settle(record, estimate)
+
+    if ledger.unreconciled:
+        return summary()
+    if plan["query_writer_questions"] and writer is None:
+        raise InsightError(
+            "these profiles need the shared query-writer; pin --extractor-model"
+        )
+    if prepare_cell is not None and any(p.harness for p in profiles.values()):
+        raise InsightError(
+            "native CLI arms require the insight bench's per-question runner"
+        )
+    if plan.get("followup_cells") and followup_model is None and writer is None:
+        raise InsightError(
+            "followup requires the shared query model; pin --extractor-model"
+        )
+    if followup_model is None and model is not None:
+        followup_model = model.gap
+    invalid_questions = set()
+    for qid in plan["query_writer_questions"]:
+        path = run_dir / "query-writer" / f"{qid}.json"
+        if path.is_file():
+            continue  # The plan may predate a concurrent invocation that completed.
+        try:
+            out = write_queries(model, shared, iset.question(qid))
+        except ModelCallLimit:
+            raise InsightError(
+                "query writer reached --max-model-calls for this run"
+            ) from None
+        except WriterReplyError:
+            invalid_questions.add(qid)
+            continue
+        save_json(
+            path,
+            {
+                **out,
+                "question_id": qid,
+                "shared_sha256": shared.sha256,
+                "model": {
+                    "harness": getattr(model.model, "harness_id", None),
+                    "model": getattr(model.model, "model_id", None)
+                    or manifest["extractor_model"],
+                    "reported_models": getattr(model.model, "reported_models", []),
+                },
+            },
+        )
 
     def save(record):
         arm_id, qid = record["arm_id"], record["question_id"]
@@ -2569,7 +2761,9 @@ def _run_plan(
             "version": version,
             "arm_id": arm_id,
             "question_id": qid,
+            "profile_sha256": profile.sha256,
             "auth": "subscription" if subscription else "api-key",
+            "auth_source": auth_mode,
         }
         credit_price = profile.credit_price(table)
         estimate = 0.0 if subscription else variant_estimate(profile)
@@ -2618,13 +2812,15 @@ def _run_plan(
             )
             return
         possibly_billed = False
+        attempted = False
 
         def track_submission(value):
-            nonlocal possibly_billed
+            nonlocal attempted, possibly_billed
             if reservation is not None:
                 reservation["submitted"] = value
                 ledger._save()
             possibly_billed = value
+            attempted = attempted or value
 
         def save_async_handle(handle):
             if reservation is not None:
@@ -2662,12 +2858,16 @@ def _run_plan(
                     **credit_price,
                 },
             }
-            if profile.method == "POST" and possibly_billed:
+            if possibly_billed:
                 record["uncertain_submission"] = True
             record.pop("submitted", None)
         if reservation:
             record["reservation_id"] = reservation["reservation_id"]
-        overshoot = ledger.overshoot(arm_id, record["cost"]["usd"], cell_cap)
+            record["auth_source"] = auth_mode
+            record["attempted"] = attempted and record["status"] != "unavailable"
+            if attempted:
+                record.setdefault("date", datetime.now(UTC).date().isoformat())
+        overshoot = ledger.overshoot(arm_id, marginal(record["cost"]), cell_cap)
         if overshoot:
             record["cost"]["overshoot_usd"] = overshoot
         save(record)
@@ -2691,12 +2891,6 @@ def _run_plan(
                 and not _completed(cell_path(run_dir, qid, arm_id), statuses)
             ):
                 one(arm_id, qid)
-    return {
-        "run_id": manifest["run_id"],
-        "run_dir": str(run_dir),
-        "status_counts": counts,
-        **({"model_calls_used": model.calls} if model is not None else {}),
-        "spent_usd": {k: round(v, 4) for k, v in ledger.spent.items()},
-        "spent_usd_total": round(sum(ledger.spent.values()), 4),
-        **({"not_run": manifest["not_run"]} if manifest.get("not_run") else {}),
-    }
+                if ledger.unreconciled:
+                    return summary()
+    return summary()

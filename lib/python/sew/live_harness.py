@@ -265,6 +265,27 @@ class HarnessSummary:
     harness_budget_hit: bool
 
 
+def reported_model_ids(events: list[dict[str, Any]]) -> list[str]:
+    """Model identities carried by harness metadata, when the CLI exposes them."""
+    models = set()
+    for event in events:
+        kind = event.get("type")
+        candidates = []
+        if kind == "assistant" and isinstance(message := event.get("message"), Mapping):
+            candidates.append(message.get("model"))
+        if kind in {"thread.started", "turn.completed"}:
+            candidates.append(event.get("model"))
+        if kind == "result" and isinstance(usage := event.get("modelUsage"), Mapping):
+            candidates.extend(usage)
+        models.update(
+            model
+            for model in candidates
+            if isinstance(model, str)
+            and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}", model)
+        )
+    return sorted(models)
+
+
 class HarnessProtocol:
     """Per-harness argv and stream-event vocabulary."""
 

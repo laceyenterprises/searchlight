@@ -280,7 +280,11 @@ def retrieve_rounds(
     first = next((call for call in rounds[0] if call["status"] == "ok"), rounds[0][0])
     items, duplicates = merge_rounds(rounds)
     gap = None
-    if profile.followup and first["status"] == "ok":
+    if (
+        profile.followup
+        and first["status"] == "ok"
+        and not any(call.get("uncertain_submission") for call in rounds[0])
+    ):
         queries, gap = gap_queries(
             facets, question["text"], items, profile.followup["max_queries"], gap_model
         )
@@ -303,6 +307,11 @@ def retrieve_rounds(
                 "cost": call["cost"],
                 "billed_calls": int(call["cost"]["basis"] != "none"),
                 **({"retries": call["retries"]} if call.get("retries") else {}),
+                **(
+                    {"uncertain_submission": True}
+                    if call.get("uncertain_submission")
+                    else {}
+                ),
             }
             for query, call in zip(queries, round_)
         ]
@@ -327,4 +336,7 @@ def retrieve_rounds(
         "search_rounds": audit,
         "warnings": warnings,
         "gap_call": gap,
+        "uncertain_submission": any(
+            call.get("uncertain_submission") for round_ in rounds for call in round_
+        ),
     }
