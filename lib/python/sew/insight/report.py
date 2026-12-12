@@ -582,6 +582,11 @@ def score(
         "insight-cluster-v1",
     ):
         key_inputs.append([method_versions, extract_mode, cluster_version])
+    versions = {cell.get("version") for cell in cells.values() if not cell.get("imported")}
+    versions.add(manifest.get("version"))
+    run_versions = sorted(v for v in versions if isinstance(v, str) and v.startswith("insight-run-"))
+    if set(run_versions) - {"insight-run-v1", "insight-run-v2"}:
+        key_inputs.append(run_versions)
     key = hashlib.sha256(json.dumps(key_inputs, sort_keys=True).encode()).hexdigest()[
         :16
     ]
@@ -592,6 +597,15 @@ def score(
                 for r in arm_rows if r["imported"]]
     off_day = sorted(f"{q}/{a}" for (q, a), c in cells.items() if c.get("date") and c["date"] != manifest["run_date"])
     incomplete = sorted(f"{q}/{a}" for q in qids for a in arms if (q, a) in cells and cells[(q, a)].get("status") != "ok")
+    stop_statuses = {"partial", "incomplete", "stopped", "budget_exhausted", "failed", "cancelled", "canceled"}
+    vendor_stops = sorted(
+        f"{q}/{a}"
+        for (q, a), cell in cells.items()
+        if (stop := cell.get("vendor_stop")) and (
+            stop.get("reason") not in (None, "schema_satisfied", "end_turn", "stop")
+            or stop.get("status") in stop_statuses
+        )
+    )
     subset = sorted(a for a in arms if len(ran[a]) < len(qids))
     unverified = sum(len(r["unverified"]) for r in arm_rows)
     caveats = [f"One run on one day: n = {len(qids)} questions at most; treat small gaps as noise.",
@@ -650,6 +664,7 @@ def score(
             "extractor": models["extractor"],
             "judge": models["judge"],
             "comparable_key": key,
+            "method_versions": run_versions,
             "links": {
                 "manifest": link("manifest.json"),
                 "ledger": link("ledger.json"),
@@ -687,7 +702,7 @@ def score(
         },
         "imported": imported,
         "caveats": caveats,
-        "cells_to_note": {"incomplete": incomplete, "off_day": off_day},
+        "cells_to_note": {"incomplete": incomplete, "off_day": off_day, "vendor_stops": vendor_stops},
         "comparable_runs": [h for h in history if h.get("comparable_key") == key],
     }
 
@@ -924,6 +939,10 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
         lines.append(f"- Not ok (no claims, no credit): {', '.join(notes['incomplete'])}")
     if notes["off_day"]:
         lines.append(f"- Ran on a different day from the run date: {', '.join(notes['off_day'])}")
+    if notes.get("vendor_stops"):
+        lines.append(
+            f"- Vendor-reported stops: {', '.join(notes['vendor_stops'])}. See `vendor_stop` in each cell."
+        )
     return "\n".join(lines) + "\n"
 
 

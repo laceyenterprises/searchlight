@@ -1159,6 +1159,14 @@ def _insight_report(args):
     return 0
 
 
+def _insight_reprice(args):
+    from .insight.run import reprice, resolve_run
+
+    run_dir = resolve_run(args.run, Path(args.state_root) if args.state_root else None)
+    print(json.dumps(reprice(run_dir), indent=2, sort_keys=True))
+    return 0
+
+
 def _gap_run(args):
     from .gap.runner import run
     from .cost_model import load_price_table
@@ -1810,9 +1818,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="arm ids (exa.search) or vendors (exa), comma-separated or repeated",
     )
     insight_run.add_argument("--questions", help="comma-separated question ids, e.g. Q01,Q02")
-    insight_run.add_argument("--max-usd", type=float, default=25.0, help="hard cap for the run")
+    insight_run.add_argument("--max-usd", type=float, default=25.0, help="run spend cap checked before submission")
     insight_run.add_argument(
-        "--arm-max-usd", type=float, help="hard cap per arm (default: twice its estimate)"
+        "--arm-max-usd", type=float, help="arm spend cap checked before submission"
     )
     insight_run.add_argument("--run", help="run id to create or resume (default <set>-<UTC date>)")
     insight_run.add_argument("--state-root", help="state root (default: the host's)")
@@ -1911,6 +1919,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--grading", default="grading", help="grading directory name within the run"
     )
     insight_report.set_defaults(func=_insight_report)
+    insight_reprice = insight_sub.add_parser(
+        "reprice", help="recompute a stored insight run's spend offline"
+    )
+    insight_reprice.add_argument("--run", required=True, help="run id or run directory")
+    insight_reprice.add_argument("--state-root")
+    insight_reprice.set_defaults(func=_insight_reprice)
     topic = sub.add_parser("topic", help="prepare and run a research topic")
     topic_sub = topic.add_subparsers(dest="topic_command", required=True)
     topic_init = topic_sub.add_parser("init", help="write a commented topic template")

@@ -626,15 +626,22 @@ and `country: "US"`.
 |---|---|---|---|---|---|---|---|
 | Exa (3.0) | `/search` auto, dynamic highlights, n=10 | `/contents` text 20k, top 3 | Agent `high` | verbatim / brief | ~0.010 | 0.50 | poll 10 s, `/stop` |
 | Parallel | `/v1/search` advanced, client_model, n=10 | `/v1/extract` full_content, top 3 | Task `ultra` + auto schema | objective + 2-3 kw / brief | 0.008 | 0.30 | poll 15 s, up to 45 min |
-| Tavily | `/search` advanced, 3 chunks, n=10 | `/extract` advanced, top 3 | Research `pro`, long | verbatim / brief | 0.020-0.032 | 0.075-2.00 | poll 10 s |
-| Brave | `/llm/context`, 10 URLs, 16,384 tokens | none (no fetch API) | Answers `enable_research` | verbatim / brief | 0.005 | ~0.1-1+ | SSE, 330 s |
-| Firecrawl | `/v2/search`, n=10, scrape markdown on all | inline scrape | Agent spark-2 `high`, 1,000 credits | verbatim / brief | ~0.012-0.06 | <=1-5 | poll 30 s |
-| Perplexity | `/search` web, [q + kw], n=10, 4,096 tokens/page | none (content inline) | Agent `high`, background | multi-query / brief | 0.005 | ~0.3-1 | poll 10 s |
-| Claude native | `claude --bare -p` harness | in-loop | Messages + web_search/web_fetch 20260318 | harness / brief | ~0.8 | ~2.0 Opus / ~1.0 Sonnet | stream, up to five resumes |
+| Tavily | `/search` advanced, 3 chunks, n=10 | `/extract` advanced, top 3 | Research `pro`, long | verbatim / brief | 0.026 observed mean | 1.49 observed mean | poll 10 s |
+| Brave | `/llm/context`, 10 URLs, 16,384 tokens | none (no fetch API) | Answers `enable_research` | verbatim / brief | 0.005 | 1.18 observed mean | SSE, 330 s |
+| Firecrawl | `/v2/search`, n=10, scrape markdown on all | inline scrape | Agent spark-2 `high`, 1,000 credits | verbatim / brief | 0.011 repriced mean | 0.40 repriced mean | poll 30 s |
+| Perplexity | `/search` web, [q + kw], n=10, 4,096 tokens/page | none (content inline) | Agent `high`, background | multi-query / brief | 0.005 | 0.246 observed mean | poll 10 s |
+| Claude native | `claude --bare -p` harness | in-loop | Messages + web_search/web_fetch 20260318 | harness / brief | ~0.8 (tokens) | ~2.0 Opus / ~1.0 Sonnet | stream, up to five resumes |
 | Codex native | `codex exec`, web_search=live, context high | in-loop | n/a | harness | ~0.5 (tokens) | n/a | none |
 | OpenAI (optional) | n/a | n/a | Responses + web_search | brief | n/a | ~6.0 | poll 10 s |
 | Gemini (pending terms) | Flash harness with google_search + url_context | in-loop | Deep Research / Max / Carbon grounding | harness / brief | ~0.12 | ~2.0 / ~5.0 / ~0.4 | agents poll 15 s |
 | xAI (optional) | n/a | n/a | Responses + web_search | brief | n/a | ~0.5 | none |
+
+The 2026-11-11 Firecrawl search cells used 315 credits, or $0.26145 at the Standard plan rate of
+$0.00083 per credit. The research mean applies the same rate and values five free runs at the
+paid-cell median of 501.5 credits (HAR-07, FC-04, FC-08). Brave research spent $10.64 across nine
+calls (HAR-07). Parallel Search is $0.005 per advanced request with up to 10 results, plus $0.001
+per Extract URL or additional search result (PAR-13). Gemini's count is a list-price proxy that
+can be reconciled with Cloud Billing SKU totals (GOOG-05). [Price table](../../config/price-table.yaml)
 
 Content delivered to the extractor differs by design. Exa, Parallel and Tavily return excerpts plus 3 full pages;
 Firecrawl returns 10 full pages; Brave returns a 16k-token context; Perplexity returns up to 4k tokens per page.
@@ -646,9 +653,8 @@ Record `chars_delivered` per result so per-character efficiency can be reported 
    Perplexity) keep the first 10 unique URLs in returned order. Post-step fetches use the top 3 where the vendor
    prescribes a fetch step. Native and research arms have no top-k control; their briefs cap reading at 10 pages,
    and transcripts are audited.
-2. **Same day.** Arms run side by side, each walking the questions in set order; async arms may run
-   several questions concurrently. Schedule the study within one UTC day; there is no question barrier
-   across arms. Freshness windows use the recorded run date.
+2. **Same day.** Schedule the study within one UTC day. The bench settles each cell before sending
+   another and rotates through the arms in question order. Freshness windows use the recorded run date.
 3. **Frozen params.** The profiles in `config/insight/profiles/` are hashed into the pre-registration before the first paid call.
    No parameter changes after results are seen. Variants (EXA-S-STD, EXA-S-OBJ, EXA-D, EXA-R-XHIGH, PAR-R-PRO,
    PAR-R-RESP, TAV-S-SPLIT3, TAV-R-MINI, FC-S-TOP3, PPLX-S-SINGLE) run only if pre-registered, and are reported as
@@ -667,13 +673,12 @@ Record `chars_delivered` per result so per-character efficiency can be reported 
    brief-level freshness suffix when a vendor has no reliable date filter.
 7. **Vendor-recommended tier, cost reported.** Each research arm runs its vendor's documented deep-research tier.
    Price-matched variants are pre-registered because tiers span $0.30 to several dollars. Every table reports $
-   per question and $ per verified unique insight. Measured spend (`costDollars`, `usage.credits`, `creditsUsed`,
-   `<usage>`, `usage.total_cost`) wins over list prices.
+   per question and $ per verified unique insight. Vendor dollar receipts and priced usage take
+   precedence over estimates. Free-allowance and counted-query list prices have explicit cost bases.
 8. **Caps and failures.** A run that hits its frozen cap (Firecrawl `maxCredits`, Brave seconds, our timeouts) is
-   scored on what it returned, never re-run with a larger budget. Transient HTTP errors use bounded backoff (up to three retries). Paid async task POSTs
-   get one attempt: a timeout or 5xx may have created a billed task, so its estimate remains charged.
-   Failed cells can be retried by the next run of the command if the remaining cap permits it;
-   operators should reconcile ambiguous submissions with the vendor before resuming.
+   scored on what it returned. Transient GET errors use bounded backoff with up to three retries.
+   Each POST gets one attempt. An ambiguous POST response keeps the estimate when no receipt is
+   available. A resumed run skips that submission and any already accepted async task.
 9. **Pace and concurrency.** Stay under every documented rate limit, using `pace_seconds` in each profile. Never
    pace one arm to slow it relative to others.
 10. **Blind grading.** As in 2026-09: pooled, deduplicated and shuffled with a recorded seed. A claim counts only

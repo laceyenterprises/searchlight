@@ -1,0 +1,483 @@
+"""Synthetic receipts and transport fixtures for Insight's spend accounting."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+from conftest import KEYS, Transport, _plan, _run
+
+from sew.cli import main
+from sew.cost_model import load_price_table
+from sew.insight.catalog import load_profiles
+from sew.insight.run import _cost, execute_cell, read_json, run, write_json
+from sew.providers import CredentialResolver, HttpResponse
+
+
+def profile(arm):
+    return load_profiles([arm])[arm]
+
+
+@pytest.mark.parametrize(
+    ("arm", "response", "usd"),
+    [
+        (
+            "exa.search",
+            {"costDollars": {"search": {"neural": 0.007}, "total": 0.007}},
+            0.007,
+        ),
+        ("tavily.research", {"usage": {"credits": 123}}, 0.984),
+        ("firecrawl.search", {"creditsUsed": 12}, 0.00996),
+        (
+            "perplexity.research",
+            {"usage": {"cost": {"total_cost": 0.21, "currency": "USD"}}},
+            0.21,
+        ),
+        ("parallel.search", {"usage": [{"count": 1, "name": "sku_search"}]}, 0.005),
+        (
+            "parallel.search",
+            {"usage": [{"count": 1, "name": "sku_search"}], "results": [{}] * 13},
+            0.008,
+        ),
+        (
+            "parallel.search",
+            {
+                "usage": [
+                    {"count": 1, "name": "sku_search"},
+                    {"count": 3, "name": "sku_extract"},
+                ]
+            },
+            0.008,
+        ),
+        (
+            "parallel.research",
+            {
+                "run": {"status": "completed", "processor": "pro"},
+                "output": {"content": "Answer"},
+            },
+            0.100,
+        ),
+        ("parallel.research", {"run": {"status": "failed", "processor": "pro"}}, 0),
+        (
+            "parallel.research.responses",
+            {"status": "completed", "effort_used": "medium", "usage": None},
+            0.05,
+        ),
+    ],
+)
+def test_measured_vendor_receipts(arm, response, usd):
+    cost = _cost(profile(arm), [response], 1)
+    assert cost["basis"] == "measured" and cost["usd"] == pytest.approx(usd)
+    evidence = cost["usage"][0]["response"]
+    for field in ("costDollars", "creditsUsed", "usage", "effort_used"):
+        if response.get(field) is not None:
+            assert evidence[field] == response[field]
+
+
+def test_parallel_provided_dollars_win_and_unknown_sku_requires_estimate():
+    arm = profile("parallel.search")
+    billed = _cost(
+        arm, [{"usage": [{"name": "sku_new", "count": 2, "cost_usd": 0.012}]}], 1
+    )
+    assert billed["basis"] == "measured" and billed["usd"] == 0.012
+    unknown = _cost(arm, [{"usage": [{"name": "sku_new", "count": 2}]}], 1)
+    assert unknown["basis"] == "estimate" and unknown["usd"] == arm.est_cost_usd
+
+
+def test_native_usage_prices_cache_and_tool_counts():
+    anthropic = _cost(
+        profile("claude-native.research"),
+        [
+            {
+                "model": "claude-opus-5-5",
+                "usage": {
+                    "input_tokens": 1000,
+                    "output_tokens": 200,
+                    "cache_read_input_tokens": 500,
+                    "cache_creation_input_tokens": 200,
+                    "cache_creation": {
+                        "ephemeral_5m_input_tokens": 100,
+                        "ephemeral_1h_input_tokens": 100,
+                    },
+                    "server_tool_use": {
+                        "web_search_requests": 2,
+                        "web_fetch_requests": 4,
+                    },
+                },
+            }
+        ],
+        1,
+    )
+    assert anthropic["basis"] == "measured"
+    assert anthropic["usd"] == pytest.approx(0.004 + 0.004 + 0.0001 + 0.0013 + 0.02)
+    assert anthropic["tool_counts"] == {"searches": 2, "fetches": 4}
+
+    openai_arm = replace(profile("claude-native.research"), arm="openai-responses")
+    openai = _cost(
+        openai_arm,
+        [
+            {
+                "model": "gpt-6.2-sol",
+                "usage": {
+                    "input_tokens": 1000,
+                    "output_tokens": 300,
+                    "input_tokens_details": {"cached_tokens": 500},
+                    "output_tokens_details": {"reasoning_tokens": 150},
+                },
+                "output": [
+                    {"type": "web_search_call", "action": {"type": "search"}},
+                    {"type": "web_search_call", "action": {"type": "open_page"}},
+                    {"type": "web_search_call", "action": {"type": "find_in_page"}},
+                    {
+                        "type": "web_search_call",
+                        "action": {"type": "search"},
+                        "status": "failed",
+                    },
+                ],
+            }
+        ],
+        1,
+    )
+    assert openai["basis"] == "measured"
+    assert openai["usd"] == pytest.approx(0.001 + 0.00005 + 0.003 + 0.01)
+    assert openai["tool_counts"] == {
+        "searches": 1,
+        "pages_opened": 1,
+        "find_in_page": 1,
+    }
+
+    xai = profile("xai-grok.research")
+    response = {
+        "model": "grok-4.7",
+        "usage": {"input_tokens": 1000, "output_tokens": 100},
+        "server_side_tool_usage": {"web_search": 2},
+    }
+    cost = _cost(xai, [response], 1)
+    assert cost["basis"] == "measured" and cost["usd"] == pytest.approx(
+        0.002 + 0.0006 + 0.01
+    )
+    assert cost["tool_counts"] == {"searches": 2}
+    response["usage"]["cost_in_usd_ticks"] = 200_000_000
+    assert _cost(xai, [response], 1)["usd"] == 0.02
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        {
+            "modelVersion": "gemini-4-carbon",
+            "usageMetadata": {
+                "promptTokenCount": 1000,
+                "cachedContentTokenCount": 500,
+                "candidatesTokenCount": 100,
+                "thoughtsTokenCount": 200,
+            },
+            "candidates": [
+                {"groundingMetadata": {"webSearchQueries": ["query A", "query B"]}},
+                {"groundingMetadata": {"webSearchQueries": ["query A", " ", ""]}},
+            ],
+        },
+        {
+            "model": "gemini-4-argon",
+            "usage": {
+                "total_input_tokens": 1000,
+                "total_cached_tokens": 500,
+                "total_output_tokens": 100,
+                "total_thought_tokens": 200,
+            },
+            "steps": [
+                {
+                    "type": "google_search_call",
+                    "arguments": {"queries": ["query A", "query B"]},
+                },
+                {
+                    "type": "google_search_call",
+                    "arguments": {"queries": ["query A", ""]},
+                },
+            ],
+        },
+    ],
+)
+def test_gemini_cost_uses_unique_queries_cache_and_thinking(response):
+    cost = _cost(profile("gemini-grounding.research"), [response], 1)
+    assert cost["basis"] == "list (queries counted)"
+    assert cost["tool_counts"] == {"searches": 2}
+    assert cost["usd"] == pytest.approx(2 * 0.014 + 0.002 + 0.0001 + 0.006)
+
+
+def test_credit_rate_comes_from_price_table_and_free_allowance_uses_list_price():
+    arm = profile("firecrawl.research")
+    table = load_price_table()
+    assert arm.usd_per_credit == table.vendors["firecrawl"]["usd_per_credit"]
+    arm = replace(arm, raw={**arm.raw, "cost_model": {"usd_per_credit": 0.999}})
+    table = replace(
+        table,
+        vendors={
+            **table.vendors,
+            "firecrawl": {
+                **table.vendors["firecrawl"],
+                "usd_per_credit": 0.001,
+                "source": "https://example.com/pricing",
+            },
+        },
+    )
+    cost = _cost(arm, [{"creditsUsed": 0, "status": "completed"}], 1, table=table)
+    assert cost["basis"] == "list (free allowance used)" and cost["credits"] == 0
+    assert (
+        cost["credit_usd"] == 0.001
+        and cost["credit_usd_source"] == "https://example.com/pricing"
+    )
+    assert cost["usd"] == arm.params["maxCredits"] * 0.001
+    assert _cost(arm, [{"creditsUsed": 25}], 1, table=table)["usd"] == 0.025
+    assert (
+        _cost(arm, [{"creditsUsed": 0, "status": "failed"}], 1)["basis"] == "measured"
+    )
+    assert _cost(profile("firecrawl.search"), [{"creditsUsed": 0}], 1)["usd"] == 0
+
+
+def test_reprice_legacy_without_network_or_writing(tmp_path, monkeypatch, capsys):
+    search, research = profile("firecrawl.search"), profile("firecrawl.research")
+    write_json(
+        tmp_path / "manifest.json",
+        {
+            "run_id": "synthetic",
+            "profiles": {p.arm_id: {"profile": p.raw} for p in (search, research)},
+        },
+    )
+    for qid, arm, credits in (
+        ("Q1", search, 20),
+        ("Q1", research, 300),
+        ("Q2", research, 0),
+    ):
+        write_json(
+            tmp_path / "cells" / qid / f"{arm.arm_id}.json",
+            {
+                "arm_id": arm.arm_id,
+                "question_id": qid,
+                "status": "ok",
+                "response": {"local_only": True},
+                "cost": {
+                    "usd": credits * 0.005,
+                    "basis": "measured",
+                    "credits": credits,
+                },
+            },
+        )
+    write_json(
+        tmp_path / "ledger.json",
+        {"spent": {search.arm_id: 0.10, research.arm_id: 1.50}},
+    )
+    files = {p: p.read_bytes() for p in tmp_path.rglob("*.json")}
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("reprice opened a network connection")
+
+    monkeypatch.setattr("sew.providers.UrllibTransport.request", unexpected)
+    assert main(["insight", "reprice", "--run", str(tmp_path)]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["by_arm"][search.arm_id] == {
+        "stored_usd": 0.1,
+        "usd": pytest.approx(0.0166),
+    }
+    assert result["by_arm"][research.arm_id]["usd"] == pytest.approx(0.498)
+    assert result["cells"][-1]["cost"]["basis"] == "list (free allowance used)"
+    assert result["cells"][-1]["cost"]["list_credits"] == 300
+    assert {p: p.read_bytes() for p in tmp_path.rglob("*.json")} == files
+
+
+def test_profile_cell_cap_prevents_submission(tmp_path):
+    plan = _plan(tmp_path, arms=["exa.search"])
+    arm = plan["profiles"]["exa.search"]
+    plan["profiles"][arm.arm_id] = replace(arm, max_usd_per_question=0.009)
+    transport = Transport()
+    summary = run(plan, transport=transport, progress=None)
+    assert not transport.calls
+    assert summary["status_counts"] == {"skipped_cap": 2}
+
+
+def test_single_cell_can_overshoot_and_stops_new_submissions(tmp_path):
+    class Expensive(Transport):
+        def request(self, *args, **kwargs):
+            self.calls.append(args)
+            return HttpResponse(200, {"costDollars": {"total": 0.07}})
+
+    plan = _plan(
+        tmp_path, arms=["exa.search", "tavily.search"], max_usd=0.06, arm_max_usd=0.02
+    )
+    arm = plan["profiles"]["exa.search"]
+    plan["profiles"][arm.arm_id] = replace(
+        arm, max_usd_per_question=0.03, concurrency=4
+    )
+    transport = Expensive()
+    summary = run(
+        plan,
+        transport=transport,
+        resolver=CredentialResolver(environ=KEYS),
+        sleep=lambda _: None,
+        progress=None,
+    )
+    assert summary["status_counts"] == {"ok": 1, "skipped_cap": 3}
+    assert [method for method, _ in transport.calls] == ["POST"]
+    cell = read_json(Path(plan["run_dir"]) / "cells/Q1/exa.search.json")
+    assert cell["cost"]["overshoot_usd"] == {"run": 0.01, "arm": 0.05, "cell": 0.04}
+
+
+@pytest.mark.parametrize("arm", ["brave.research", "exa.research"])
+@pytest.mark.parametrize("failure", [HttpResponse(503, {}), TimeoutError()])
+def test_paid_post_has_one_attempt(arm, failure):
+    class Uncertain:
+        methods = []
+
+        def request(self, method, *args, **kwargs):
+            self.methods.append(method)
+            if isinstance(failure, Exception):
+                raise failure
+            return failure
+
+    transport = Uncertain()
+    cell = execute_cell(
+        profile(arm),
+        {"id": "Q1"},
+        values={"RESEARCH_BRIEF": "Test"},
+        transport=transport,
+        resolver=CredentialResolver(
+            environ={
+                **KEYS,
+                "SEW_BRAVE_ANSWERS_API_KEY": "synthetic-key",
+            }
+        ),
+        sleep=lambda _: pytest.fail("POST retried"),
+    )
+    assert transport.methods == ["POST"] and cell["retries"] == []
+    assert cell["uncertain_submission"] and cell["cost"]["basis"] == "estimate"
+
+
+def test_async_get_retries_keep_usage_and_warnings_from_poll_and_result():
+    responses = iter(
+        [
+            HttpResponse(
+                202,
+                {"run_id": "run_1", "status": "queued", "warnings": ["submit warning"]},
+            ),
+            HttpResponse(503, {}),
+            TimeoutError(),
+            HttpResponse(
+                200,
+                {
+                    "status": "completed",
+                    "processor": "pro",
+                    "warnings": ["poll warning"],
+                    "usage": [{"name": "sku_task_run", "count": 1, "cost_usd": 0.09}],
+                },
+            ),
+            HttpResponse(
+                200,
+                {
+                    "run": {
+                        "status": "completed",
+                        "warnings": ["poll warning", "result warning"],
+                    },
+                    "stopped_reason": "budget_exhausted",
+                    "output": {"content": "Partial answer"},
+                },
+            ),
+        ]
+    )
+
+    class Polling:
+        methods = []
+
+        def request(self, method, *args, **kwargs):
+            self.methods.append(method)
+            response = next(responses)
+            if isinstance(response, Exception):
+                raise response
+            return response
+
+    transport = Polling()
+    cell = execute_cell(
+        profile("parallel.research"),
+        {"id": "Q1"},
+        values={"RESEARCH_BRIEF": "Test"},
+        transport=transport,
+        resolver=CredentialResolver(environ=KEYS),
+        sleep=lambda _: None,
+    )
+    assert transport.methods == ["POST", "GET", "GET", "GET", "GET"]
+    assert cell["retries"] == [
+        {"attempt": 2, "reason": "http_503", "request": "poll"},
+        {"attempt": 3, "reason": "timeout", "request": "poll"},
+    ]
+    assert cell["vendor_stop"] == {"reason": "budget_exhausted", "status": "completed"}
+    assert cell["warnings"] == ["submit warning", "poll warning", "result warning"]
+    assert cell["cost"]["basis"] == "measured" and cell["cost"]["usd"] == 0.09
+
+
+def test_firecrawl_spend_controls_pass_through_to_requests():
+    class Firecrawl:
+        bodies = []
+
+        def request(self, method, url, *, json_body, **kwargs):
+            self.bodies.append(json_body)
+            return HttpResponse(
+                200, {"status": "completed", "creditsUsed": 10, "results": []}
+            )
+
+    transport = Firecrawl()
+    resolver = CredentialResolver(environ={"SEW_FIRECRAWL_API_KEY": "synthetic-key"})
+    pdf = [{"type": "pdf", "maxPages": 5}]
+    for arm, params in (
+        ("firecrawl.research", {"prompt": "{{RESEARCH_BRIEF}}", "maxCredits": 400}),
+        ("firecrawl.search", {"query": "{{QUERY}}", "scrapeOptions": {"parsers": pdf}}),
+    ):
+        execute_cell(
+            replace(profile(arm), params=params),
+            {"id": "Q1"},
+            values={"QUERY": "Test", "RESEARCH_BRIEF": "Test"},
+            transport=transport,
+            resolver=resolver,
+        )
+    assert transport.bodies[0]["maxCredits"] == 400
+    assert transport.bodies[1]["scrapeOptions"]["parsers"] == pdf
+
+
+def test_interrupted_paid_post_is_reserved_and_not_sent_again(tmp_path):
+    class Interrupted:
+        def request(self, method, *args, **kwargs):
+            assert method == "POST"
+            raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        _run(
+            tmp_path, arms=["exa.search"], question_ids=["Q1"], transport=Interrupted()
+        )
+
+    transport = Transport()
+    plan, result = _run(
+        tmp_path, arms=["exa.search"], question_ids=["Q1"], transport=transport
+    )
+    assert not transport.calls
+    path = Path(plan["run_dir"])
+    cell = read_json(path / "cells/Q1/exa.search.json")
+    assert (
+        cell["uncertain_submission"] and cell["error_class"] == "interrupted_submission"
+    )
+    assert "pending" not in read_json(path / "ledger.json")
+    assert result["spent_usd"] == {"exa.search": 0.01}
+
+
+def test_resume_skips_legacy_paid_post_with_ambiguous_outcome(tmp_path):
+    options = {"arms": ["exa.search"], "question_ids": ["Q1"]}
+    plan = _plan(tmp_path, **options)
+    write_json(
+        Path(plan["run_dir"]) / "cells/Q1/exa.search.json",
+        {
+            "version": "insight-run-v2",
+            "status": "timeout",
+            "error_class": "http_504",
+            "request": {"method": "POST"},
+        },
+    )
+    assert _plan(tmp_path, **options)["cells"][0]["done"]
