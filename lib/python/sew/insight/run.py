@@ -72,7 +72,7 @@ LEGACY_RUN_VERSION = "insight-run-v2"
 RUN_VERSION = "insight-run-v3"
 RAW_CHARS = 1_000_000
 RETRY_CODES = frozenset({429, 500, 502, 503, 504})
-COMPLETE = frozenset({"ok", "failed"})  # a rerun skips these; anything else is retried
+COMPLETE = frozenset({"ok", "failed", "empty", "refused"})
 Model = Callable[[Mapping[str, Any]], Mapping[str, Any]]
 
 
@@ -544,7 +544,11 @@ def _passages(text: str) -> Iterable[str]:
 
 
 def _text_parts(
-    item: Mapping[str, Any], fields: tuple[str, ...], *, page: bool = False
+    item: Mapping[str, Any],
+    fields: tuple[str, ...],
+    *,
+    page: bool = False,
+    snippet_is_excerpt: bool = True,
 ):
     """Select text and flag vendor excerpts so they keep priority when clipped."""
     excerpts = [text for key in _EXCERPT_KEYS if (text := _text(item, (key,)))]
@@ -561,7 +565,7 @@ def _text_parts(
         return [(excerpt, True) for excerpt in excerpts if excerpt != text] + [
             (text, text in excerpts)
         ]
-    snippet = text == _text(item, ("snippet", "snippets"))
+    snippet = snippet_is_excerpt and text == _text(item, ("snippet", "snippets"))
     full_page = text == _text(item, ("full_content", "raw_content", "markdown"))
     return [(text, text in excerpts or (snippet and not full_page))]
 
@@ -632,7 +636,14 @@ def items_from(
         else:
             items[key] = {"url": url, "title": title, "published": published}
             passages[key] = []
-        passages[key].extend(_text_parts(item, profile.text_fields))
+        passages[key].extend(
+            _text_parts(
+                item,
+                profile.text_fields,
+                # Perplexity Search returns page text in the snippet field.
+                snippet_is_excerpt=profile.credential != "perplexity",
+            )
+        )
     if metrics is not None:
         metrics["duplicates_merged"] = duplicates
 
@@ -706,8 +717,9 @@ def _fetch_errors(body: Any, op: str) -> dict[str, Any]:
                     key := _url_key(str(entry.get("url") or ""))
                 ):
                     errors[key] = dict(entry)
-    if op == "perplexity_context":
-        for entry in body.get("results") or ():
+    results = body.get("results")
+    if op == "perplexity_context" and isinstance(results, list):
+        for entry in results:
             if isinstance(entry, Mapping) and (
                 key := _url_key(str(entry.get("url") or ""))
             ):
@@ -819,6 +831,8 @@ _ANSWER_FIELDS = (
     "output",
     "data",
     "choices",
+    "candidates",
+    "parts",
     "message",
     "result",
     "response",
@@ -826,31 +840,22 @@ _ANSWER_FIELDS = (
     "report",
     "structured",
 )
-_STRUCTURED_ANSWER_FIELDS = frozenset({"answer", "content", "findings", "structured"})
+_STRUCTURED_ANSWER_FIELDS = frozenset({"answer", "content", "data", "findings", "structured"})
 
 
 def _answer_status(body: Any) -> str:
     """Identify an absent answer or an explicit refusal in JSON or an answer stream."""
-    if isinstance(body, str):
-        if body.lstrip().startswith("data:"):
-            chunks = []
-            for line in body.splitlines():
-                if line.startswith("data: {"):
-                    try:
-                        chunk = json.loads(line[6:])
-                    except ValueError:
-                        continue
+    if isinstance(body, str) and body.lstrip().startswith("data:"):
+        chunks = []
+        for line in body.splitlines():
+            if line.startswith("data:"):
+                try:
+                    chunk = json.loads(line[5:])
+                except ValueError:
+                    continue
+                if isinstance(chunk, Mapping):
                     chunks.extend(_answer_text(chunk, stream=True))
-            body = "".join(chunks)
-        if match := _ANSWER_TAG.search(body):
-            body = match[1].strip()
-        else:
-            body = _ANSWER_TRACE.sub("", body)
-        if body.lstrip().startswith(("{", "[")):
-            try:
-                body = json.loads(body)
-            except ValueError:
-                pass
+        body = "".join(chunks)
     texts = list(_answer_text(body))
     if not texts:
         return "empty"
@@ -867,15 +872,37 @@ def _is_refusal(text: str) -> bool:
 def _answer_text(
     node: Any, *, stream: bool = False, structured: bool = False
 ) -> Iterable[str]:
-    if isinstance(node, str) and node.strip():
-        yield node
-    elif structured and isinstance(node, (float, int)):
+    if isinstance(node, str):
+        if stream:
+            if node:
+                yield node
+            return
+        if match := _ANSWER_TAG.search(node):
+            node = match[1]
+        else:
+            node = _ANSWER_TRACE.sub("", node)
+        node = node.strip()
+        if node.startswith(("{", "[")):
+            try:
+                decoded = json.loads(node)
+            except ValueError:
+                pass
+            else:
+                yield from _answer_text(decoded, structured=structured)
+                return
+        if node:
+            yield node
+    elif structured and type(node) in (float, int):
         yield str(node)
     elif isinstance(node, list):
         for value in node:
             yield from _answer_text(value, stream=stream, structured=structured)
     elif isinstance(node, Mapping):
-        if node.get("type") in ("reasoning", "search_results", "fetch_url_results"):
+        if node.get("thought") is True or node.get("type") in (
+            "reasoning",
+            "search_results",
+            "fetch_url_results",
+        ):
             return
         if node.get("refusal"):
             yield "I cannot answer."

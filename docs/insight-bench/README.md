@@ -172,7 +172,8 @@ enforces these rules:
      timeout or 5xx retains one estimated charge; reconcile vendor state before resuming. Each
      new attempt must fit the remaining spend cap.
    - `empty` cells have no usable result or answer text. `refused` cells have an explicit refusal.
-     Both are coverage failures and are excluded from scored question samples.
+     Both are coverage failures and are excluded from scored question samples. Resuming the same
+     run keeps these completed cells and makes no new provider call for them.
 8. **Hard spend caps.**
    - A ledger in the run directory reserves each cell's estimate before the call, and records the
      measured cost after it. Measured cost means `costDollars`, `usage.cost`, `usage.credits` or

@@ -535,9 +535,11 @@ def request_body(profile: Profile, question: Mapping[str, Any], values: Mapping[
         and isinstance(body.get("query"), list)
     ):
         # Search's combined result allowance is capped at 20 for web and fast.
-        body["max_results"] = min(
-            20, max(body.get("max_results", 0), 2 * profile.keep_unique)
+        requested = body.get("max_results")
+        limit = 0 if requested is None else _positive_int(
+            requested, "max_results", profile.arm_id
         )
+        body["max_results"] = min(20, max(limit, 2 * profile.keep_unique))
     left = slots(body)
     if left:
         raise InsightError(f"{profile.arm_id}: unresolved placeholder(s) {sorted(left)}")
