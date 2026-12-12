@@ -1,0 +1,61 @@
+{
+  "arm": "parallel",
+  "operation": "research",
+  "endpoint": "POST https://api.parallel.ai/v1/tasks/runs",
+  "headers": {"x-api-key": "<PARALLEL_API_KEY>"},
+  "params": {
+    "input": "{{RESEARCH_BRIEF}}",
+    "processor": "pro",
+    "task_spec": {
+      "output_schema": {
+        "type": "json",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "findings": {
+              "type": "array",
+              "description": "Distinct, specific, verifiable findings. Give one fact per item, with its supporting source.",
+              "items": {
+                "type": "string"
+              }
+            },
+            "not_disclosed": {
+              "type": "array",
+              "description": "Aspects that sources state are not publicly disclosed.",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "findings",
+            "not_disclosed"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "freshness_overlay": {"input_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
+  "query_transform": "research_brief",
+  "post_steps": [],
+  "async": {"poll_endpoint": "GET https://api.parallel.ai/v1/tasks/runs/{run_id}", "result_endpoint": "GET https://api.parallel.ai/v1/tasks/runs/{run_id}/result", "interval_s": 15, "timeout_s": 2700},
+  "top_k": null,
+  "pace_seconds": 0.2,
+  "est_cost_usd_per_question": 0.1,
+  "cost_model": "Task 'pro' $100/1k successful runs = $0.10, one charge per run regardless of output fields.",
+  "unverified_fields": {
+    "freshness_overlay": {"unverified": true, "note": "The published source policy accepts a date floor with enforcement undocumented. Use the brief-level date window."},
+    "async": {"unverified": true, "note": "Poll/result paths are from our 2026-09 harness (verified then); not re-read on 2026-11-11."}
+  },
+  "variant": "structured",
+  "variant_of": "parallel.research.pro",
+  "optional": true,
+  "default_arm": false,
+  "terms_gate": {"status": "allowed"},
+  "query_transform_notes": "Use Pro with described findings and the vendor citation basis for each row.",
+  "structured_answer": true,
+  "docs": [
+    {"url": "https://docs.parallel.ai/task-api/guides/specify-a-task.md", "read_on": "2026-12-11", "supports": "Task JSON output schemas and citation basis"}
+  ]
+}

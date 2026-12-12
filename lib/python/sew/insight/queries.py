@@ -9,6 +9,7 @@ from typing import Any, Callable, Mapping
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
 from .catalog import InsightError, Profile, Shared, slots
+from .http_receipts import collect_warnings
 
 WRITER_VERSION = "writer-v2"
 MAX_QUERY_CHARS = 200
@@ -301,6 +302,7 @@ def retrieve_rounds(
                 "error_class": call.get("error_class"),
                 "cost": call["cost"],
                 "billed_calls": int(call["cost"]["basis"] != "none"),
+                **({"retries": call["retries"]} if call.get("retries") else {}),
             }
             for query, call in zip(queries, round_)
         ]
@@ -309,6 +311,10 @@ def retrieve_rounds(
     status = first["status"]
     if status == "ok" and any(call["status"] != "ok" for call in rounds[0]):
         status = "partial"
+    warnings = []
+    for round_ in rounds:
+        for call in round_:
+            collect_warnings(call, warnings)
     return {
         **first,
         "status": status,
@@ -319,5 +325,6 @@ def retrieve_rounds(
         "items": items,
         "duplicates_merged": duplicates,
         "search_rounds": audit,
+        "warnings": warnings,
         "gap_call": gap,
     }

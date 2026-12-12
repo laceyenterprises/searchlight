@@ -119,6 +119,15 @@ The 2026-09 harness used `type: auto` with `highlights: true`. That stays on fil
 `x-exa-lifecycle: beta` and rejects `dynamic` without the `Exa-Beta: dynamic-highlights-2026-08-28` header. We send
 the header. If Exa retires the header, a request could fail; the profile flags this.
 
+**Dynamic Highlights verbosity.** The saved REST reference evidence for `/search` and `/contents`
+identifies `dynamic` on `highlights` and the `compact`, `standard` and `full` presets on `text`.
+Exa's help page describes `low`, `medium` and `high` for Dynamic Highlights. The current published
+REST pages could not be retrieved for this check. Support for `contents.highlights.verbosity`
+therefore remains unverified and the profiles omit it.
+[Search reference](https://docs.exa.ai/reference/search),
+[Contents reference](https://exa.ai/docs/reference/get-contents.md),
+[Dynamic Highlights help](https://tpc-search.exa.ai/getting-short-excerpts-from-exa-within-a-token-budget)
+
 **Does it change the cost model?**
 - Auto is still $7 per 1k, and Dynamic Highlights carries "no additional charge".
 - The post also says Auto's price covers "candidate generation, highlights, and ranking". That suggests highlights
@@ -210,7 +219,11 @@ Poll the run, then fetch `/result`.
 - Cache: `fetch_policy.max_age_seconds` (minimum 600), `timeout_seconds` and `disable_cache_fallback`. Live
   fetching "noticeably increases latency", so leave it unset.
 - Content: excerpts are on by default. `max_chars_total` is top-level and sized dynamically by default.
-  Extract `full_content` returns the whole page as Markdown. Search and Extract settings are separate.
+  The generic Search adapter translates the old per-result budget into a total based on the requested
+  result count. Extract `full_content` returns the whole page as Markdown. The focused Extract profile
+  uses the same objective, query list and session as Search, with 20,000 excerpt characters across
+  up to ten distinct URLs. Search and Extract settings are separate.
+  [Extract best practices](https://docs.parallel.ai/extract/best-practices.md)
 
 ### Rate limits, pricing and pitfalls
 - Search and Extract allow 600 per minute each; Task runs 2,000 per minute; FindAll 300 per hour; Chat 300 per
@@ -495,6 +508,10 @@ feeds `page_text`, and a failed `results[].status` is recorded on its item. The 
 - `high` is a dynamic preset. December High includes Code Mode and can incur sandbox charges. Record
   the resolved preset and tools. The effect of explicit tool lists on preset composition is unverified.
   [Effort levels](https://docs.perplexity.ai/docs/agent-api/effort.md)
+- The historical High pin remains unverified. The November request recorded the moving `high` name.
+  The public effort documentation describes date-stamped presets, but the stored request provides no
+  versioned identifier to match against that list.
+  [Effort levels](https://docs.perplexity.ai/docs/agent-api/effort.md)
 - `xhigh` now runs `openai/gpt-6.2-sol` (`xhigh@2026-11-18.0`; it ran `anthropic/claude-opus-5-5` before). `ultra` prioritizes coverage and has its own variant.
   [Changelog](https://docs.perplexity.ai/changelog), read 2026-12-06.
 
@@ -570,7 +587,11 @@ feeds `page_text`, and a failed `results[].status` is recorded on its item. The 
 - The default session cap is 200 searches. In `-p` mode the cap applies per turn, and the refill default is zero.
   The profile sets `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION=20`. [Environment variables](https://code.claude.com/docs/en/env-vars)
 - WebFetch runs a prompt-driven small-model extraction over each page ("lossy by design"). It reads up to 100k
-  chars per call and caches for 15 minutes.
+  chars per call and caches for 15 minutes. The tools reference describes the `web-fetch` subagent's
+  Haiku alias and the background-task model used when that subagent is unavailable. The exact resolved
+  model for the benchmark's fetch reader remains unverified.
+  [Tools reference](https://code.claude.com/docs/en/tools-reference),
+  [Model configuration](https://code.claude.com/docs/en/model-config)
 - The `mode: standard|extended` field seen in this session's WebSearch tool schema is not described on the
   tools-reference page, so it is unverified and we don't rely on it.
 - Source: [Tools reference](https://code.claude.com/docs/en/tools-reference)
@@ -733,7 +754,8 @@ coverage and per-URL fetch errors.
    dollar receipts and priced usage before falling back to estimates. Record explicit cost bases for
    free-allowance and counted-query list prices.
 8. **Caps and failures.** Submit paid streamed and asynchronous research once. Use bounded backoff for
-   transient GET errors, up to three retries. Submission and fetch POSTs back off only after HTTP 429.
+   transient GET errors, up to three retries. Retryable codes are 408, 429, 500, 502, 503 and 504.
+   Submission and fetch POSTs back off only after a rate-limit rejection (HTTP 429).
    Keep the estimate for ambiguous POSTs without receipts and retain interrupted async run handles
    when available. A resume skips an ambiguous submission or an accepted async task. Score partial
    output at vendor stops, and record attempts, empty results and refusals. Empty and refused cells
@@ -748,3 +770,22 @@ coverage and per-URL fetch errors.
 11. **Terms gate.** Run an arm only if terms allow the storage, automated grading including source
     verification, and publication the study requires, or if the vendor has given written permission.
     Otherwise show `not run: vendor terms` and cite the reason.
+
+## Exploratory profiles
+
+Select these profiles explicitly with `--arms` in a separate exploratory run.
+
+- `parallel.search.focused` requests focused Extract for up to ten canonical results, matching the
+  page count of Tavily's focused fetch and Exa's inline text. The common text caps still apply.
+- `parallel.research.structured`, `exa.research.structured`, and `tavily.research.structured` use
+  the shared research brief with structured findings. The usual cited-page verification applies.
+- `exa.research.auto` caps metered Auto at $1 per question. `tavily.research.auto` requests Auto
+  with the standard output length. `tavily.research.filtered` tries Tavily's hard research source
+  filter at the Pro tier. Treat it as a vendor-specific comparison against Pro.
+- `exa.search.filtered`, `parallel.search.filtered`, `tavily.search.filtered`, `brave.search.filtered`,
+  `firecrawl.search.filtered`, and `perplexity.search.filtered` share the same fixed exclusion list.
+  Use all six for a cross-vendor filtering comparison. The benchmark filters returned domains and
+  subdomains before the rank cap and follow-up fetches. Vendor requests and candidate budgets match the
+  unfiltered profiles, so an excluded inline result may still be billed.
+- `brave.search.large-context` requests 32,768 tokens overall and 8,192 per URL. The shared extractor
+  cap and ten-URL budget still apply.

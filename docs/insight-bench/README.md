@@ -229,6 +229,9 @@ enforces these rules:
    - The manifest records the budgets and `insight-run-v5`. Standalone November frozen profile runs and
      existing `insight-run-v2` manifests retain the original field order, exact-URL deduplication
      and head cuts.
+   - HTTP cells record `http_receipt_version`, retry attempts, vendor warnings, and any reported
+     stop or finish reason. Warnings from submissions, polling, results and fetches remain available
+     in the cell receipt. Per-URL fetch errors stay attached to their result.
 5. **Strict credit.**
    - An arm is credited with a claim cluster only when one of its own claims in that cluster is
      supported by the page that claim cites.
@@ -483,6 +486,11 @@ with no boundary inside the budget is omitted.
 - **Native CLI** renders the final answer and any linked citations without reading tool output.
 - **Google** renders Gemini grounded text with markers at the ends of supported segments. Deep Research Interactions use the final report and its citations.
 
+The optional structured research profiles record `structured_output` with the parser version and
+selected format. If the structured payload cannot be decoded, the renderer uses the available
+vendor prose and citations and records the fallback reason.
+[Exploratory profiles](provider-best-practices.md#exploratory-profiles)
+
 Unknown response shapes fall back to the legacy 40,000-character view and URL
 scan. Answer extracts record the renderer, input and output character counts,
 and mapped and unmapped citation counts before the budget cut. A cut records
@@ -536,6 +544,8 @@ a different set through the `profile_dir` argument of `sew.insight.run.plan_run`
 | `post_steps` | `[{op: fetch, endpoint, params with {{TOP_K_URLS}} (one batch call) or {{URL}} (one call per page), top_k}]`. Default fetch depth is 3. `op: perplexity_context` enables the opt-in Perplexity Context fetch. |
 | `text_fields` | optional ordered response fields. Selected fields and vendor `highlights`, `description`, `summary`, `excerpts` and `chunks` are joined. Profiles without this field use the adapter's usual item text. |
 | `keep_unique` | retain up to this many unique results with non-empty text, within `top_k`. For Perplexity multi-query Search, request up to twice this number, capped at 20. |
+| `source_exclude_domains` | Optional profile hostnames to exclude, including subdomains. The bench applies these before the result cap and fetches, or when rendering answer citations. |
+| `structured_answer` | Opt-in research profile field that enables the versioned structured parser for Exa, Parallel or Tavily. |
 | `async` | `timeout_s` sets the request timeout for synchronous profiles. Polled profiles also use `poll_endpoint` with an `{id}`-style slot and may set `result_endpoint`, `interval_s`, `terminal_states`, and `on_timeout` (a stop endpoint) |
 | `terms_gate` | Pending terms appear as `not run: vendor terms` in the plan, dry run, manifest and report. The dry run emits `not_run` only when it contains pending arms. Record the requirements, source URL and any permission in the profile |
 | `platform` | Gemini uses the Developer API by default. After permission, `gemini-platform` selects the Cloud endpoint in `gemini_platform` |

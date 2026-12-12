@@ -1078,8 +1078,7 @@
       "observed_status is not None",
       "status = body.get('status')",
       "status='ok'",
-      "status_code >= 500",
-      "status_code in {408, 429}",
+      "status_code in RETRY_CODES",
       "status_path, result_path = paths",
       "status_response = fetched.response",
       "status_response is None",
@@ -1228,7 +1227,6 @@
       "counts[record['status']] = counts.get(record['status'], 0) + 1",
       "got.status_code != 429",
       "got.status_code < 300",
-      "got.status_code < 500",
       "got.status_code >= 300",
       "got.status_code not in RETRY_CODES",
       "record.get('status') == 'ok'",
@@ -1240,9 +1238,7 @@
       "status != 'ok'",
       "status = 'refused' if _answer_status(final) == 'refused' else 'empty'",
       "status = 'timeout' if error == 'poll_timeout' else 'failed' if error else 'ok'",
-      "status = _answer_status(final)",
-      "status = _field(body, 'run.status') or _field(body, 'status')",
-      "status = _run_status(response)",
+      "status = _answer_status(answer)",
       "status = classify_http_status(response.status_code) if response is not None else error",
       "status = entry.get('status')",
       "status == 'ok'",
@@ -1504,6 +1500,9 @@
       "status, error = ('unavailable', 'harness_spawn_error')",
       "status: 'unavailable'",
       "status: status"
+    ],
+    "insight/http_receipts.py": [
+      "stop['status'] = state"
     ]
   },
   "inventoryNotes": [

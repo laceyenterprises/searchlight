@@ -39,7 +39,12 @@ from uuid import uuid4
 from yaml import YAMLError
 
 from ..async_poll import is_valid_async_run_handle
-from ..backoff import bounded_exponential_delay
+from ..backoff import (
+    HTTP_RETRY_BASE_SECONDS,
+    HTTP_RETRY_MAX_SECONDS,
+    RETRY_CODES,
+    bounded_exponential_delay,
+)
 from ..bakeoff_report import _priceable_usage
 from ..catalog import module_root
 from ..cost_model import PriceTable, PriceTableError, load_price_table, model_cost
@@ -93,10 +98,17 @@ from .cost import (
     COUNTED_QUERIES,
     FREE_ALLOWANCE,
     billing_request,
-    brave_event,
     number,
     price_usage,
     usage_evidence,
+)
+
+from .http_receipts import (
+    VERSION as HTTP_RECEIPT_VERSION,
+    collect_warnings,
+    field as _field,
+    run_status as _run_status,
+    vendor_stop as _vendor_stop,
 )
 
 LEGACY_RUN_VERSION = "insight-run-v2"
@@ -105,7 +117,6 @@ NOVEMBER_REPORT = Path("reports/2026-11-11-software-factory-insight-bakeoff/data
 ITEM_CHARS = DEFAULT_BENCH["item_chars"]
 PAGE_CHARS = DEFAULT_BENCH["page_chars"]
 RAW_CHARS = 1_000_000
-RETRY_CODES = frozenset({429, 500, 502, 503, 504})
 COMPLETE = frozenset({"ok", "failed", "empty", "refused"})
 
 
@@ -391,6 +402,7 @@ def send_http_request(
     on_retry: Callable[[int, str], None] | None = None,
     retry_post_429: bool = False,
     on_submission: Callable[[bool], None] | None = None,
+    on_response: Callable[[Any], None] | None = None,
 ) -> tuple[HttpResponse | None, str | None]:
     """Back off on transient GET failures and, when enabled, rejected POSTs."""
     url, body = request_target(method, url, body)
@@ -429,8 +441,14 @@ def send_http_request(
                     error = "pre_send_error"
                     if on_submission is not None:
                         on_submission(False)
-        if response is not None and on_submission is not None:
-            if 300 <= response.status_code < 500 and response.status_code != 408:
+        if response is not None:
+            if on_response is not None:
+                on_response(response.body)
+            if (
+                on_submission is not None
+                and 300 <= response.status_code < 500
+                and response.status_code != 408
+            ):
                 on_submission(False)
         if response is not None and response.status_code not in retryable_codes:
             return response, None
@@ -444,18 +462,18 @@ def send_http_request(
                     else error or "transport_error"
                 )
                 on_retry(attempt + 2, reason)
-            sleep(bounded_exponential_delay(attempt, base_seconds=4.0, max_seconds=30.0))
+            sleep(
+                bounded_exponential_delay(
+                    attempt,
+                    base_seconds=HTTP_RETRY_BASE_SECONDS,
+                    max_seconds=HTTP_RETRY_MAX_SECONDS,
+                )
+            )
     return response, error
 
 
 # Persona search still uses the original transport helper name.
 _send = send_http_request
-
-
-def _field(body: Any, dotted: str) -> Any:
-    for part in dotted.split("."):
-        body = body.get(part) if isinstance(body, Mapping) else None
-    return body
 
 
 _ASYNC_GUARD_ERRORS = frozenset({
@@ -476,11 +494,6 @@ def _run_handle(poll, body):
     )
 
 
-def _run_status(body):
-    status = _field(body, "run.status") or _field(body, "status")
-    return status if isinstance(status, str) else None
-
-
 _PARTIAL_STATES = frozenset({"partial", "incomplete", "stopped", "budget_exhausted"})
 
 
@@ -494,6 +507,7 @@ def _poll(
     clock,
     *,
     observe=None,
+    on_response=None,
     trace=None,
 ):
     """Poll an accepted run. Returns (final response, error class, stopped at timeout)."""
@@ -513,9 +527,10 @@ def _poll(
             timeout=timeout,
             sleep=sleep,
             on_retry=partial(trace, stage) if trace is not None else None,
+            on_response=on_response,
         )
-        if got is not None and observe is not None:
-            observe(got.body, include_usage=stage != "stop" and got.status_code < 300)
+        if got is not None and got.status_code < 300 and observe is not None:
+            observe(got.body, include_usage=stage != "stop")
         return got, error
 
     if state not in done:
@@ -541,11 +556,7 @@ def _poll(
             if error == "blocked_term":
                 return response, "async_status_blocked_term", False
             if got is None or got.status_code >= 300:
-                if (
-                    got is not None
-                    and got.status_code < 500
-                    and got.status_code not in RETRY_CODES
-                ):
+                if got is not None and got.status_code not in RETRY_CODES:
                     return got, f"poll_http_{got.status_code}", False
                 continue
             response = got
@@ -896,6 +907,7 @@ def items_from(
     limit: int = DEFAULT_BENCH["item_chars"],
     legacy: bool = False,
     metrics: dict[str, Any] | None = None,
+    exclude_domains: tuple[str, ...] = (),
 ) -> list[dict[str, Any]]:
     """Merge canonical duplicates before cutting or taking the first results in vendor order."""
     if legacy:
@@ -903,11 +915,14 @@ def items_from(
     dates = _brave_dates(profile, body)
     items: dict[str, dict[str, Any]] = {}
     passages: dict[str, list[tuple[str, bool]]] = {}
-    duplicates = 0
+    duplicates, excluded = 0, 0
     for item in _normalized(profile, body):
         url = str(item.get("url") or item.get("link") or "")
         key = _url_key(url)
         if not key:
+            continue
+        if exclude_domains and _skip(url, exclude_domains):
+            excluded += 1
             continue
         title = str(item.get("title") or "")[:300]
         published = dates.get(key) or _published(profile, item)
@@ -928,6 +943,8 @@ def items_from(
         )
     if metrics is not None:
         metrics["duplicates_merged"] = duplicates
+        if exclude_domains:
+            metrics["results_excluded_by_domain"] = excluded
 
     terms = _terms(query)
     results = []
@@ -1094,70 +1111,6 @@ def _fetch_errors(body: Any, op: str) -> dict[str, Any]:
     return errors
 
 
-def _vendor_stop(profile, response, request):
-    if profile.operation != "research":
-        return None
-    if profile.arm == "brave" and isinstance(response, str):
-        progress = brave_event(response, "progress")
-        iterations = number(progress.get("number_of_iterations"))
-        limit = number(request.get("research_maximum_number_of_iterations"))
-        if limit and iterations is not None and iterations >= limit:
-            return {
-                "reason": "iteration_limit_reached",
-                "iterations": iterations,
-                "limit": limit,
-            }
-        seconds = number(
-            progress.get("elapsed_seconds", progress.get("elasped_seconds"))
-        )
-        limit = number(request.get("research_maximum_number_of_seconds"))
-        if limit and seconds is not None and seconds >= limit:
-            return {
-                "reason": "time_limit_reached",
-                "elapsed_seconds": seconds,
-                "limit": limit,
-            }
-    status = _run_status(response)
-    message = _field(response, "message")
-    reason = next(
-        (
-            value
-            for key in (
-                "stopReason",
-                "stopped_reason",
-                "stop_reason",
-                "incomplete_details.reason",
-                "run.stopped_reason",
-                "run.stop_reason",
-            )
-            if (value := _field(response, key))
-        ),
-        None,
-    )
-    if not reason and profile.arm == "firecrawl" and isinstance(message, str):
-        words = message.casefold()
-        if "credit" in words and any(
-            s in words for s in ("exhaust", "limit", "budget")
-        ):
-            reason = "credit_limit_reached"
-    if not reason and (
-        _field(response, "partial") is True
-        or _field(response, "partialSchemaValid") is True
-    ):
-        reason = "partial"
-    if reason is not None or status:
-        return {
-            key: value
-            for key, value in (
-                ("reason", reason),
-                ("status", status),
-                ("message", message),
-            )
-            if value is not None
-        }
-    return None
-
-
 def _post_steps(
     profile,
     items,
@@ -1166,7 +1119,7 @@ def _post_steps(
     headers,
     sleep,
     cost_calls,
-    observe,
+    on_response,
     trace,
     *,
     query="",
@@ -1196,11 +1149,10 @@ def _post_steps(
                 sleep=sleep,
                 on_retry=partial(trace, "post_step"),
                 retry_post_429=True,
+                on_response=on_response,
             )
             if got is None or got.status_code != 429:
                 calls += 1
-            if got is not None:
-                observe(got.body, include_usage=False)
             if got is None or got.status_code >= 300:
                 for t in batch:
                     t["post_step"] = f"fetch_failed_{getattr(got, 'status_code', error)}"
@@ -1510,30 +1462,29 @@ def execute_cell(
             profile, record, transport=transport, headers=headers, secret=secret, sleep=sleep, clock=clock,
         )
     native_http = profile.arm in ("openai-responses", "xai-grok", "gemini")
+    profile_exclusions = tuple(profile.raw.get("source_exclude_domains", ()))
+    excluded_domains = list(
+        dict.fromkeys([*(avoid_domains or ()), *profile_exclusions])
+    )
+    if excluded_domains:
+        record.update(avoid_domains=excluded_domains, kind=profile.kind)
     retries, warnings = [], []
     receipt, vendor_stop = {}, None
+    on_response = partial(collect_warnings, warnings=warnings)
 
     def trace(stage, attempt, reason):
         retries.append({"request": stage, "attempt": attempt, "reason": reason})
 
     def observe(payload, *, include_usage=True):
         nonlocal vendor_stop
-        for reported in (_field(payload, "warnings"), _field(payload, "run.warnings")):
-            for warning in (
-                reported
-                if isinstance(reported, list)
-                else ([] if reported is None else [reported])
-            ):
-                if warning not in warnings:
-                    warnings.append(warning)
         if include_usage:
             evidence = usage_evidence(payload)
             if "run" in evidence:
                 evidence["run"] = {**receipt.get("run", {}), **evidence["run"]}
             receipt.update(evidence)
-            stop = _vendor_stop(profile, payload, body)
-            if stop is not None:
-                vendor_stop = {**(vendor_stop or {}), **stop}
+        stop = _vendor_stop(profile, payload, body)
+        if stop is not None:
+            vendor_stop = {**(vendor_stop or {}), **stop}
 
     t0 = clock()
     response, error = send_http_request(
@@ -1547,6 +1498,7 @@ def execute_cell(
         on_retry=partial(trace, "submit"),
         retry_post_429=True,
         on_submission=on_submission,
+        on_response=on_response,
     )
     status = (
         classify_http_status(response.status_code) if response is not None else error
@@ -1577,6 +1529,7 @@ def execute_cell(
             sleep,
             clock,
             observe=observe,
+            on_response=on_response,
             trace=trace,
         )
         record["submission_accepted"] = True
@@ -1600,6 +1553,7 @@ def execute_cell(
             limit=bench["item_chars"],
             legacy=legacy_content,
             metrics=record,
+            exclude_domains=profile_exclusions,
         )
         if avoid_domains:
             items = [item for item in items if not _skip(item["url"], avoid_domains)]
@@ -1611,7 +1565,7 @@ def execute_cell(
             headers,
             sleep,
             cost_calls,
-            observe,
+            on_response,
             trace,
             query=query,
             limit=bench["page_chars"],
@@ -1625,12 +1579,23 @@ def execute_cell(
                 status = "refused" if _answer_status(final) == "refused" else "empty"
                 error = status
     elif status == "ok" and not legacy_content:
-        status = _answer_status(final)
+        answer = final
+        if profile.raw.get("structured_answer"):
+            from .answers import render as render_answer
+
+            rendered = render_answer(
+                {**record, "response": final}, structured_answer=True
+            )
+            record["structured_output"] = rendered.render["structured_output"]
+            answer = rendered.answer_text
+        status = _answer_status(answer)
         if status != "ok":
             error = status
     notices = final.get("notices") if isinstance(final, Mapping) else None
     raw = json.dumps(final, default=str)
-    redact_before_truncation = avoid_domains is not None or native_http
+    redact_before_truncation = (
+        avoid_domains is not None or profile_exclusions or native_http
+    )
     redaction = json.dumps(secret)[1:-1] if redact_before_truncation else secret
     if redact_before_truncation and redaction:
         # Scrub before truncating a response and embedding it as a JSON string.
@@ -1649,6 +1614,7 @@ def execute_cell(
         response=final if len(raw) <= RAW_CHARS else {"_truncated": raw[:RAW_CHARS]},
         retries=retries,
         warnings=warnings,
+        http_receipt_version=HTTP_RECEIPT_VERSION,
     )
     if vendor_stop is not None:
         record["vendor_stop"] = vendor_stop
@@ -1661,9 +1627,6 @@ def execute_cell(
 
             record.update(http_metadata(profile, final, str(values.get("RUN_DATE", record["date"])),
                                         record["cost"]))
-    if avoid_domains:
-        record["avoid_domains"] = list(avoid_domains)
-        record["kind"] = profile.kind
     text = json.dumps(record, default=str)
     if redaction and redaction in text:
         record = json.loads(text.replace(redaction, "<redacted:credential>"))
@@ -1726,11 +1689,6 @@ def _execute_query_variant(
     post_calls = 0
     warnings, retries = record.setdefault("warnings", []), record.setdefault("retries", [])
 
-    def observe(payload, *, include_usage):
-        reported = _field(payload, "warnings")
-        if reported is not None:
-            warnings.extend(reported if isinstance(reported, list) else [reported])
-
     def trace(stage, attempt, reason):
         retries.append({"request": stage, "attempt": attempt, "reason": reason})
 
@@ -1745,10 +1703,13 @@ def _execute_query_variant(
             record["items"],
             values,
             transport,
-            _headers(render(profile.headers, values) or {"Authorization": "Bearer <KEY>"}, secret),
+            _headers(
+                render(profile.headers, values) or {"Authorization": "Bearer <KEY>"},
+                secret,
+            ),
             sleep,
             calls,
-            observe,
+            partial(collect_warnings, warnings=warnings),
             trace,
             query=f"{question['text']}\n{values.get('OBJECTIVE') or ''}",
             limit=bench["page_chars"],

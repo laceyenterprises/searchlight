@@ -7,6 +7,10 @@ from typing import Callable
 
 __all__ = ["FULL_JITTER", "NO_JITTER", "bounded_exponential_delay"]
 
+RETRY_CODES = frozenset({408, 429, 500, 502, 503, 504})
+HTTP_RETRY_BASE_SECONDS = 4.0
+HTTP_RETRY_MAX_SECONDS = 30.0
+
 #: AWS-style full jitter: sample uniformly from ``[0, ceiling]``. Spreads a
 #: thundering herd; the right default for anything retrying against a shared
 #: service.

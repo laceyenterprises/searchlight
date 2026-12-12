@@ -137,9 +137,29 @@ def test_parallel_uses_api_key_header_and_objective_body() -> None:
     assert "max_results" not in call["body"]
     assert call["body"]["advanced_settings"]["max_results"] == 5
     assert call["body"]["advanced_settings"]["excerpt_settings"] == {
-        "max_chars_per_result": 4000,
         "num_excerpts": 2,
     }
+    assert call["body"]["max_chars_total"] == 20000
+
+
+def test_parallel_explicit_total_excerpt_budget_takes_precedence() -> None:
+    provider, _ = _provider("parallel-web", {"results": []})
+    for operation in ("search", "fetch", "findall"):
+        _, _, body = provider.build_http_request(
+            ProviderRequest(
+                operation=operation,
+                run_id="fixture",
+                query="buffer history",
+                url="https://example.test/buffer",
+                options={"max_chars_total": 50000, "max_chars_per_result": 4000},
+            ),
+            "synthetic-key",
+        )
+        if operation == "findall":
+            assert "max_chars_total" not in body
+        else:
+            assert body["max_chars_total"] == 50000
+        assert "advanced_settings" not in body
 
 
 def test_parallel_excerpt_list_becomes_snippet() -> None:

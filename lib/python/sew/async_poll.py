@@ -19,9 +19,17 @@ import re
 import socket
 import urllib.error
 from dataclasses import dataclass, replace
+from http.client import IncompleteRead
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Any, Mapping
 from urllib.parse import quote as urlquote
+
+from .backoff import (
+    HTTP_RETRY_BASE_SECONDS,
+    HTTP_RETRY_MAX_SECONDS,
+    RETRY_CODES,
+    bounded_exponential_delay,
+)
 
 if TYPE_CHECKING:
     from .providers import HttpResponse, ProviderRequest, ProviderResult
@@ -95,8 +103,8 @@ class AsyncRunPollingMixin:
     # Both are still bounded by the same wall-clock deadline as the poll
     # itself, so retrying cannot extend the operator's budget.
     ASYNC_RESULT_MAX_ATTEMPTS: int = 4
-    ASYNC_RETRY_BACKOFF_SECONDS: float = 1.0
-    ASYNC_RETRY_BACKOFF_MAX_SECONDS: float = 15.0
+    ASYNC_RETRY_BACKOFF_SECONDS: float = HTTP_RETRY_BASE_SECONDS
+    ASYNC_RETRY_BACKOFF_MAX_SECONDS: float = HTTP_RETRY_MAX_SECONDS
 
     def resolve_async_run(
         self,
@@ -227,7 +235,6 @@ class AsyncRunPollingMixin:
         result_response: HttpResponse | None = None
         result_failure: FetchOutcome | None = None
         result_attempts = max(1, self.ASYNC_RESULT_MAX_ATTEMPTS)
-        backoff = self.ASYNC_RETRY_BACKOFF_SECONDS
         for attempt in range(result_attempts):
             if monotonic() >= deadline:
                 return self._async_poll_failure(
@@ -248,6 +255,11 @@ class AsyncRunPollingMixin:
             result_failure = fetched
             if not fetched.retryable or attempt + 1 >= result_attempts:
                 break
+            backoff = bounded_exponential_delay(
+                attempt,
+                base_seconds=self.ASYNC_RETRY_BACKOFF_SECONDS,
+                max_seconds=self.ASYNC_RETRY_BACKOFF_MAX_SECONDS,
+            )
             if monotonic() + backoff >= deadline:
                 return self._async_poll_failure(
                     submission,
@@ -256,7 +268,6 @@ class AsyncRunPollingMixin:
                     last_error=fetched.error_class,
                 )
             sleep(backoff)
-            backoff = min(backoff * 2, self.ASYNC_RETRY_BACKOFF_MAX_SECONDS)
         if result_response is None:
             # Distinct prefix from the status poll: "the run finished and we
             # could not collect it" is a different operator problem from "we
@@ -436,7 +447,7 @@ class AsyncRunPollingMixin:
             return FetchOutcome(
                 error_class=f"http_{exc.code}", retryable=self._http_retryable(exc.code)
             )
-        except OSError as exc:
+        except (OSError, IncompleteRead) as exc:
             if is_timeout_error(exc):
                 return FetchOutcome(error_class="timeout", retryable=True)
             return FetchOutcome(error_class="transport_error", retryable=True)
@@ -451,12 +462,9 @@ class AsyncRunPollingMixin:
     def _http_retryable(status_code: int) -> bool:
         """Is another attempt plausible, or is the vendor telling us to stop?
 
-        429 and 5xx are transient by construction; 408 is the server saying the
-        request itself timed out. Every other 4xx -- 401 stale credential, 403
-        entitlement, 404 run not found -- returns the same answer however many
-        times it is asked, and retrying only burns the poll budget.
+        Use the same transient HTTP codes as the Insight adapters.
         """
-        return status_code in {408, 429} or status_code >= 500
+        return status_code in RETRY_CODES
 
     def _async_run_settled(self, body: Mapping[str, Any] | list[Any] | str | None) -> bool:
         """Has the run stopped doing work (successfully or not)?"""

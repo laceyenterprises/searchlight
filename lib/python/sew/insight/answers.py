@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from typing import Any, Callable, Iterable, Mapping
 from urllib.parse import urlsplit
 
+from . import structured
 from .run import _skip
 
 VERSION = "render-v4"
@@ -792,7 +793,9 @@ def _cut(text: str) -> str:
     return prefix[:latest].rstrip()
 
 
-def render(record: Mapping[str, Any]) -> RenderedAnswer:
+def render(
+    record: Mapping[str, Any], *, structured_answer: bool = False
+) -> RenderedAnswer:
     """Return the rendered answer, positional source list and grading metadata."""
     response = record.get("response")
     url = _text(_object(record.get("request")).get("url"))
@@ -823,6 +826,18 @@ def render(record: Mapping[str, Any]) -> RenderedAnswer:
         if vendor == "parallel" and variant == "responses":
             path = "/v1/responses"
     citations = _Citations(record.get("avoid_domains") or ())
+    structured_result = record.get("structured_output")
+    structured_receipt = None
+    if (
+        structured_answer
+        or _object(structured_result).get("version") == structured.VERSION
+    ):
+        response, reason = structured.normalize(vendor, response)
+        structured_receipt = {
+            "version": structured.VERSION,
+            "format": "text" if reason else "structured",
+            **({"reason": reason} if reason else {}),
+        }
     name, renderer = _RENDERERS.get((vendor, path), ("generic", None))
     if record.get("auth") and _object(record.get("request")).get("method") == "CLI":
         name, text = "native-cli", _cli_answer(response, citations)
@@ -846,6 +861,8 @@ def render(record: Mapping[str, Any]) -> RenderedAnswer:
         "citations_mapped": citations.mapped,
         "citations_unmapped": citations.unmapped,
     }
+    if structured_receipt is not None:
+        stats["structured_output"] = structured_receipt
     if len(answer) != len(text):
         stats["chars_dropped"] = len(text) - len(answer)
     if not citations.sources and (

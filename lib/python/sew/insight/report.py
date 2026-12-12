@@ -646,8 +646,10 @@ def score(
     vendor_stops = sorted(
         f"{q}/{a}"
         for (q, a), cell in cells.items()
-        if (stop := cell.get("vendor_stop")) and (
-            stop.get("reason") not in (None, "schema_satisfied", "end_turn", "stop")
+        if (stop := cell.get("vendor_stop"))
+        and (
+            str(stop.get("reason") or "").casefold()
+            not in ("", "schema_satisfied", "end_turn", "stop")
             or stop.get("status") in stop_statuses
         )
     )

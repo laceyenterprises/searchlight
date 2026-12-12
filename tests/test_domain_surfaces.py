@@ -724,11 +724,8 @@ def test_findall_run_that_fails_does_not_fetch_results() -> None:
 
 
 def test_parallel_source_policy_nests_under_advanced_settings_with_sizing() -> None:
-    # The interaction that can actually break is the merge order in
-    # `_request_body`: `advanced_settings` is popped, then max_results and
-    # excerpt_settings are layered in. Nothing exercised that with a
-    # surface-supplied source_policy until now. Nesting verified against
-    # docs.parallel.ai 2026-09-21.
+    # Source policy and result count share advanced_settings while the
+    # translated excerpt budget goes at the top level.
     transport = RecordingTransport()
     provider = _parallel(transport)
 
@@ -742,11 +739,14 @@ def test_parallel_source_policy_nests_under_advanced_settings_with_sizing() -> N
     )
 
     body = transport.calls[0]["json_body"]
-    assert "source_policy" not in body, "a stray top-level source_policy is not the wire shape"
+    assert "source_policy" not in body, (
+        "a stray top-level source_policy is not the wire shape"
+    )
     advanced = body["advanced_settings"]
     assert advanced["source_policy"] == {"include_domains": ["curia.europa.eu"]}
     assert advanced["max_results"] == 5
-    assert "excerpt_settings" in advanced
+    assert "excerpt_settings" not in advanced
+    assert body["max_chars_total"] == 20000
 
 
 def test_endpoint_is_absent_when_no_request_was_issued() -> None:
@@ -1322,4 +1322,4 @@ def test_poll_failure_does_not_mutate_the_receipt_it_was_handed() -> None:
 def test_http_retryable_separates_transient_status_codes_from_terminal_ones() -> None:
     retryable = HttpProvider._http_retryable
     assert [retryable(code) for code in (408, 429, 500, 502, 503, 504)] == [True] * 6
-    assert [retryable(code) for code in (400, 401, 403, 404, 422, 451)] == [False] * 6
+    assert not any(retryable(code) for code in (400, 401, 403, 404, 422, 451, 501, 505))

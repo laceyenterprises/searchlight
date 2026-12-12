@@ -1,0 +1,34 @@
+{
+  "arm": "tavily",
+  "operation": "research",
+  "endpoint": "POST https://api.tavily.com/research",
+  "headers": {"Authorization": "Bearer <TAVILY_API_KEY>", "X-Session-Id": "{{SESSION_ID}}"},
+  "params": {
+    "input": "{{RESEARCH_BRIEF}}",
+    "model": "auto",
+    "citation_format": "numbered",
+    "output_length": "standard",
+    "stream": false
+  },
+  "freshness_overlay": {"input_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
+  "query_transform": "research_brief",
+  "post_steps": [],
+  "async": {"poll_endpoint": "GET https://api.tavily.com/research/{request_id}?include_usage=true", "interval_s": 10, "timeout_s": 1200},
+  "top_k": null,
+  "pace_seconds": 3.0,
+  "est_cost_usd_per_question": 1.0,
+  "cost_model": "Auto selects Mini or Pro. Reserve $1 per question and settle from returned usage credits.",
+  "unverified_fields": {
+    "output_length": {"unverified": true, "note": "'long' is a target, not a cap; effect on credits not documented."}
+  },
+  "variant": "auto",
+  "variant_of": "tavily.research",
+  "optional": true,
+  "default_arm": false,
+  "terms_gate": {"status": "allowed"},
+  "query_transform_notes": "Use automatic tier selection and standard-length prose with the shared brief.",
+  "docs": [
+    {"url": "https://docs.tavily.com/documentation/api-reference/endpoint/research", "read_on": "2026-12-11", "supports": "Auto and standard output length"},
+    {"url": "https://docs.tavily.com/documentation/api-reference/endpoint/research-get", "read_on": "2026-12-11", "supports": "GET result path and include_usage"}
+  ]
+}

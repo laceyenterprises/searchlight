@@ -1,0 +1,31 @@
+{
+  "arm": "parallel",
+  "operation": "search",
+  "endpoint": "POST https://api.parallel.ai/v1/search",
+  "headers": {"x-api-key": "<PARALLEL_API_KEY>"},
+  "params": {
+    "objective": "{{OBJECTIVE}}",
+    "search_queries": "{{KEYWORD_QUERIES}}",
+    "mode": "advanced",
+    "client_model": "{{EXTRACTOR_MODEL}}",
+    "session_id": "{{SESSION_ID}}",
+    "max_chars_total": 50000,
+    "advanced_settings": {"max_results": 10}
+  },
+  "freshness_overlay": {"advanced_settings.source_policy": {"after_date": "{{AFTER_DATE}}"}},
+  "query_transform": "objective+subqueries",
+  "post_steps": [{"op": "fetch", "endpoint": "POST https://api.parallel.ai/v1/extract", "params": {"urls": "{{TOP_K_URLS}}", "objective": "{{OBJECTIVE}}", "search_queries": "{{KEYWORD_QUERIES}}", "client_model": "{{EXTRACTOR_MODEL}}", "session_id": "{{SESSION_ID}}", "max_chars_total": 20000}, "top_k": 10, "why": "Reuse the Search objective, keyword queries and session. Request focused excerpts for up to ten distinct results."}],
+  "async": null,
+  "top_k": 10,
+  "pace_seconds": 0.2,
+  "est_cost_usd_per_question": 0.015,
+  "cost_model": "Advanced Search at $0.005 and up to ten Extract URLs at $0.001 each.",
+  "unverified_fields": {"client_model": {"unverified": true, "note": "Docs give examples (claude-opus-4-7, gpt-5.4, gemini-3.1-pro); whether newer ids are recognised is not stated."}},
+  "variant": "focused",
+  "variant_of": "parallel.search",
+  "optional": true,
+  "default_arm": false,
+  "terms_gate": {"status": "allowed"},
+  "query_transform_notes": "Reuse the shared Search objective and queries for focused Extract.",
+  "docs": [{"url": "https://docs.parallel.ai/extract/best-practices.md", "read_on": "2026-12-11", "supports": "Query-focused Extract and excerpt budgets"}]
+}
