@@ -29,6 +29,7 @@
   "query_transform": "verbatim",
   "query_transform_notes": "Docs: 'Use plain, specific queries.' query max 500 chars; all questions fit. 2026-09 harness sent a separately written keyword_query; current docs do not prescribe keyword rewriting, so verbatim.",
   "post_steps": [],
+  "text_fields": ["highlights", "description", "summary", "markdown"],
   "async": null,
   "top_k": 10,
   "pace_seconds": 0.2,
@@ -70,7 +71,7 @@
   "rationale": {
     "scrapeOptions": "Docs: one-step search+scrape is 'simpler and faster'; 'Don't summarize from search snippets alone.'",
     "onlyMainContent": "Default true; strips nav/boilerplate.",
-    "limit": "Fixed top-k 10; scraping all 10 gives each result page text (the two-step top-3 variant is FC-S-TOP3).",
+    "limit": "Fixed top-k 10. Inline Markdown shares each result's item budget with its highlights (the two-step top-3 variant is FC-S-TOP3).",
     "sources": "web only; tbs filters only apply to web."
   },
   "unverified": true

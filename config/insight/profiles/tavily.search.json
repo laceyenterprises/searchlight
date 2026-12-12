@@ -3,7 +3,8 @@
   "operation": "search",
   "endpoint": "POST https://api.tavily.com/search",
   "headers": {
-    "Authorization": "Bearer <TAVILY_API_KEY>"
+    "Authorization": "Bearer <TAVILY_API_KEY>",
+    "X-Session-Id": "{{SESSION_ID}}"
   },
   "params": {
     "query": "{{QUERY}}",
@@ -14,8 +15,7 @@
     "include_answer": false,
     "include_raw_content": false,
     "auto_parameters": false,
-    "include_usage": true,
-    "session_id": "{{SESSION_ID}}"
+    "include_usage": true
   },
   "freshness_overlay": {
     "start_date": "{{AFTER_DATE}}"
@@ -42,10 +42,6 @@
   "est_cost_usd_per_question": 0.032,
   "cost_model": "advanced search 2 credits + advanced extract 2 credits per 5 successful URLs (3 URLs) = up to 4 credits; $0.005-$0.008/credit by plan (PAYG $0.008) = $0.020-$0.032. usage.credits is authoritative.",
   "unverified_fields": {
-    "session_id": {
-      "unverified": true,
-      "note": "Named in Search Best Practices (session tracking) but not shown in the /search API reference table read on 2026-11-11. Drop it if the API rejects it."
-    },
     "max_results": {
       "unverified": true,
       "note": "API reference says default 10 (0-20); the best-practices page says default 5. We pin 10 explicitly, so the conflict does not matter."
@@ -80,7 +76,7 @@
     {
       "url": "https://docs.tavily.com/changelog",
       "read_on": "2026-11-11",
-      "supports": "Jul chunked basic; Aug include_domains_mode/language; Oct max_age_hours; Nov per-org limits"
+      "supports": "X-Session-Id for related requests; Jul chunked basic; Aug include_domains_mode/language; Oct max_age_hours; Nov per-org limits"
     }
   ],
   "rationale": {

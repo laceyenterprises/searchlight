@@ -870,7 +870,9 @@ def grade_run(
         run_dir = run_dir.parent.resolve() / run_dir.name
         _check_run_path(run_dir.absolute(), run_dir.absolute().parent, "private")
     save = partial(write_json, private=private)
-    if max_model_calls is None and not topic:
+    # The automatic run budget covers query writing and follow-up planning.
+    # Keep honoring saved caps on older manifests without an explicitness flag.
+    if max_model_calls is None and not topic and manifest.get("model_call_cap_explicit", True):
         max_model_calls = manifest.get("max_model_calls")
     if max_model_calls is not None and max_model_calls < 0:
         raise InsightError("--max-model-calls must be non-negative")
