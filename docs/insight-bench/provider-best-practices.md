@@ -633,7 +633,7 @@ and `country: "US"`.
 | Claude native | `claude --bare -p` harness | in-loop | Messages + web_search/web_fetch 20260318 | harness / brief | ~0.8 (tokens) | ~2.0 Opus / ~1.0 Sonnet | stream, up to five resumes |
 | Codex native | `codex exec`, web_search=live, context high | in-loop | n/a | harness | ~0.5 (tokens) | n/a | none |
 | OpenAI (optional) | n/a | n/a | Responses + web_search | brief | n/a | ~6.0 | poll 10 s |
-| Gemini (pending terms) | Flash harness with google_search + url_context | in-loop | Deep Research / Max / Carbon grounding | harness / brief | ~0.12 | ~2.0 / ~5.0 / ~0.4 | agents poll 15 s |
+| Gemini (pending terms) | Flash harness with google_search + url_context | in-loop | Deep Research / Max / Carbon grounding | harness / brief | ~0.12 (tokens + $0.014 per counted query) | ~2.0 / ~5.0 / ~0.4 | agents poll 15 s |
 | xAI (optional) | n/a | n/a | Responses + web_search | brief | n/a | ~0.5 | none |
 
 The 2026-11-11 Firecrawl search cells used 315 credits, or $0.26145 at the Standard plan rate of

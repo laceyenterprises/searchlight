@@ -880,7 +880,7 @@ def test_report_notes_vendor_stops_and_run_method(tmp_path):
     write_json(path, cell)
     write_report(run_dir, set_root=tmp_path)
     summary = read_json(run_dir / "report/summary.json")
-    assert summary["run"]["method_versions"] == [RUN_VERSION]
+    assert summary["run"]["run_versions"] == [RUN_VERSION]
     assert summary["cells_to_note"]["vendor_stops"] == ["Q1/parallel.research"]
     assert (
         "Vendor-reported stops: Q1/parallel.research"

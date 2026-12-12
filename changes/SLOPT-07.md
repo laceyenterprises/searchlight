@@ -12,3 +12,4 @@
 - `sew insight reprice --run RUN` compares stored and recalculated spend offline. At the
   current Firecrawl Standard rate, search in the 2026-11-11 run reprices from $1.575 to
   $0.26145. Research reprices to $3.634155, including a list equivalent for five free runs.
+- The report summary records cell execution method versions in `run.run_versions`.

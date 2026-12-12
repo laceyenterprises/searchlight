@@ -664,7 +664,7 @@ def score(
             "extractor": models["extractor"],
             "judge": models["judge"],
             "comparable_key": key,
-            "method_versions": run_versions,
+            "run_versions": run_versions,
             "links": {
                 "manifest": link("manifest.json"),
                 "ledger": link("ledger.json"),

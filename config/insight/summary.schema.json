@@ -103,7 +103,7 @@
      "type": "string",
      "pattern": "^[0-9a-f]{16}$"
     },
-    "method_versions": {
+    "run_versions": {
      "type": "array",
      "items": {
       "type": "string"

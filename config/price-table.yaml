@@ -190,13 +190,6 @@ vendors:
     usd_per_request:
       search:request: 0.01
       fetch:request: 0.0
-  openai:
-    meter: requests
-    rate_basis: published_list_price
-    source: https://developers.openai.com/api/docs/pricing
-    as_of: "2026-12-11"
-    usd_per_request:
-      web_search: 0.01
   codex-native:
     # OpenAI publishes no per-call price for the Codex CLI's built-in web search.
     # Operator decision (2026-09-30): price it at the Brave Search plan's
