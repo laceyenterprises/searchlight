@@ -1059,6 +1059,7 @@ def _insight_run(args):
         question_ids=questions or None,
         max_usd=args.max_usd,
         arm_max_usd=args.arm_max_usd,
+        max_model_calls=args.max_model_calls,
         run_id=args.run,
         state_root=Path(args.state_root) if args.state_root else None,
         extractor_model=args.extractor_model,
@@ -1068,13 +1069,17 @@ def _insight_run(args):
         return 0
     if os.environ.get(LIVE_ENV) != "1":
         raise SchemaError(f"an insight run makes paid provider calls; set {LIVE_ENV}=1 (or --dry-run)")
-    if plan["query_writer_questions"] and not args.extractor_model:
+    model_id = plan.get("extractor_model", args.extractor_model)
+    if (plan["query_writer_questions"] or plan.get("followup_cells")) and not model_id:
         raise SchemaError("pin --extractor-model: it writes the shared queries and is the extractor")
     selected_auth = _claude_provider_auth(args, [args.extractor_harness])
     writer = lambda: HarnessJudgeTransport(  # noqa: E731 - the shared query-writer
-        harness_id=args.extractor_harness, model_id=args.extractor_model,
-        contract="json", harness_auth=selected_auth,
+        harness_id=args.extractor_harness,
+        model_id=model_id,
+        contract="json",
+        harness_auth=selected_auth,
         claude_broker_provider=args.claude_broker_provider,
+        retry_non_json=False,  # The query layer counts every attempt.
     )
     print(json.dumps(run(plan, writer=writer), indent=2, sort_keys=True))
     return 0
@@ -1813,6 +1818,11 @@ def build_parser() -> argparse.ArgumentParser:
     insight_run.add_argument("--max-usd", type=float, default=25.0, help="hard cap for the run")
     insight_run.add_argument(
         "--arm-max-usd", type=float, help="hard cap per arm (default: twice its estimate)"
+    )
+    insight_run.add_argument(
+        "--max-model-calls",
+        type=int,
+        help="run-wide cap for query writing and follow-up planning",
     )
     insight_run.add_argument("--run", help="run id to create or resume (default <set>-<UTC date>)")
     insight_run.add_argument("--state-root", help="state root (default: the host's)")

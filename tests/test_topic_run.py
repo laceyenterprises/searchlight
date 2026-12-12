@@ -30,9 +30,10 @@ from sew.topic.run import (
 TERM = "restricted turnip"
 CLEAN = {
     "objective": "Find the published garden hours.",
-    "keyword_queries": ["garden hours"],
+    "keyword_queries": ["published garden hours", "garden opening schedule"],
+    "facets": ["When does the garden open?", "When does the garden close?"],
 }
-HIT = {"objective": "Find the restricted turnip.", "keyword_queries": ["garden hours"]}
+HIT = {**CLEAN, "objective": "Find the restricted turnip."}
 
 
 @pytest.fixture
@@ -375,6 +376,37 @@ def test_second_guard_hit_blocks_without_vendor_calls_or_spend(topic_file, offli
     assert len(writer.seen) == 2 and not transport.calls
 
 
+def test_invalid_guard_rewrite_does_not_abort_other_cells(topic_file, offline):
+    path, _ = topic_file()
+    plan, execute, writer, transport, _ = offline
+    prepared = plan(path)
+    invalid = {**CLEAN, "facets": ["Only one facet"]}
+
+    result = execute(prepared, HIT, invalid, invalid, CLEAN)
+    assert result["status_counts"] == {"failed": 1, "ok": 1}
+    assert "Correct these violations" in writer.seen[2]["instructions"]
+    run_dir = Path(result["run_dir"])
+    cell = read_json(cell_path(run_dir, "hours-01", "parallel.search"))
+    assert cell["error_class"] == "writer_invalid" and cell["cost"]["usd"] == 0
+    assert transport.calls
+    assert execute(prepared)["status_counts"] == {}
+    assert len(writer.seen) == 4
+
+
+def test_facet_only_guard_hit_keeps_baseline_inputs_across_resume(topic_file, offline):
+    path, _ = topic_file()
+    plan, execute, writer, _, _ = offline
+    prepared = plan(path, questions=["hours-01"])
+    result = execute(prepared, {**CLEAN, "facets": [TERM, CLEAN["facets"][1]]})
+    assert result["status_counts"] == {"ok": 1}
+    run_dir = Path(result["run_dir"])
+    cached = (run_dir / "query-writer" / "hours-01.json").read_text()
+    assert TERM not in cached and json.loads(cached)["facets_blocked_term_index"] == 0
+    cell_path(run_dir, "hours-01", "parallel.search").unlink()
+    assert execute(prepared)["status_counts"] == {"ok": 1}
+    assert len(writer.seen) == 1
+
+
 def test_keys_stay_off_disk_and_avoided_results_are_skipped(topic_file, offline):
     path, _ = topic_file(arms=["exa.search"], sources={"avoid": ["a.example"]})
     plan, execute, writer, transport, _ = offline
@@ -565,6 +597,27 @@ def test_model_bound_counts_rewrite_attempt_across_resume(topic_file, offline):
             execute(prepared, *replies)
     assert len(writer.seen) == 1 and not transport.calls
     assert topic_dry_run(prepared)["model_calls_used"] == 1
+
+
+@pytest.mark.parametrize("limit", [1, 2])
+def test_search_followup_uses_the_topic_model_allowance(
+    topic_file, offline, tmp_path, limit
+):
+    plan, execute, writer, _, _ = offline
+    arm = "parallel.search.loop"
+    directory = tmp_path / "profiles"
+    profile = read_json(directory / "parallel.search.json")
+    profile.update(
+        variant="loop", followup={"max_queries": 2, "model": "{{EXTRACTOR_MODEL}}"}
+    )
+    (directory / f"{arm}.json").write_text(json.dumps(profile))
+    path, _ = topic_file(arms=[arm])
+    prepared = plan(path, questions=["hours-01"], max_model_calls=limit)
+    summary = execute(prepared, CLEAN, {"queries": []})
+    cell = read_json(cell_path(Path(prepared["run_dir"]), "hours-01", arm))
+    assert summary["model_calls_used"] == len(writer.seen) == limit
+    assert cell["gap_call"]["status"] == ("ok" if limit == 2 else "skipped_model_cap")
+    assert cell["billed_calls"] == 1 and cell["post_step_calls"] == 1
 
 
 def test_query_writer_counts_malformed_harness_responses(

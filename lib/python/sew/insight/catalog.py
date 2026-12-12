@@ -47,7 +47,7 @@ _GEMINI_PLATFORM_TOOLS = {"google_search": "googleSearch", "url_context": "urlCo
 # USD per reported credit when a profile's cost_model gives none: Tavily
 # pay-as-you-go, Firecrawl at its highest plan rate (an upper bound).
 CREDIT_USD = {"tavily": 0.008, "firecrawl": 0.005}
-WRITER_SLOTS = frozenset({"OBJECTIVE", "KEYWORD_QUERIES"})
+WRITER_SLOTS = frozenset({"OBJECTIVE", "KEYWORD_QUERIES", "FACETS"})
 SUCCESS_STATES = frozenset({"completed", "succeeded", "success", "done"})
 _PLACEHOLDER = re.compile(r"\{\{([A-Z_]+)(\.\.\.)?\}\}")
 _KEY_SLOT = re.compile(r"<([A-Z_]+)>")
@@ -92,6 +92,10 @@ class Shared:
     writer_prompt: str
     raw: Mapping[str, Any] = field(default_factory=dict)
 
+    @property
+    def writer_version(self) -> str:
+        return self.raw.get("query_writer", {}).get("version", "writer-v1")
+
 
 @dataclass(frozen=True)
 class Profile:
@@ -118,6 +122,8 @@ class Profile:
     variant: str | None = None
     harness: str | None = None
     max_resumes: int | None = None
+    fanout: int = 0
+    followup: Mapping[str, Any] | None = None
 
     @property
     def headers(self) -> Mapping[str, str]:
@@ -139,7 +145,16 @@ class Profile:
 
     @property
     def needs_writer(self) -> bool:
-        return bool(slots([self.params, list(self.post_steps)]) & WRITER_SLOTS)
+        return self.query_variant or bool(
+            slots(
+                [self.params, list(self.post_steps), self.raw.get("freshness_overlay")]
+            )
+            & WRITER_SLOTS
+        )
+
+    @property
+    def query_variant(self) -> bool:
+        return bool(self.fanout or self.followup)
 
     @property
     def unverified(self) -> list[str]:
@@ -234,15 +249,20 @@ def _load_set(
                       questions=tuple(questions), baseline=baseline, raw=doc)
 
 
-def load_shared(directory: Path | None = None) -> Shared:
-    path = (directory or module_root() / PROFILE_DIR) / "_shared.json"
-    doc = _read_json(path)
+def parse_shared(doc: Mapping[str, Any], where: str) -> Shared:
     try:
         return Shared(sha256=digest(doc), research_brief=str(doc["research_brief_template"]),
                       extractor_brief=str(doc.get("extractor_brief_template") or ""),
                       writer_prompt=str(doc["query_writer"]["prompt"]), raw=doc)
     except (KeyError, TypeError) as exc:
-        raise InsightError(f"{path}: needs research_brief_template and query_writer.prompt") from exc
+        raise InsightError(
+            f"{where}: needs research_brief_template and query_writer.prompt"
+        ) from exc
+
+
+def load_shared(directory: Path | None = None) -> Shared:
+    path = (directory or module_root() / PROFILE_DIR) / "_shared.json"
+    return parse_shared(_read_json(path), str(path))
 
 
 def _endpoint(raw: Any) -> tuple[str, str] | None:
@@ -275,6 +295,15 @@ def _poll(spec: Any, where: str) -> tuple[dict[str, Any] | None, float | None]:
         "stop": stop, "interval_seconds": float(spec.get("interval_s") or 10),
         "done": done, "failed": [s for s in terminal if s not in done] or ["failed", "cancelled"],
     }, timeout
+
+
+def _query_limit(spec: Any, field: str, upper: int, where: str) -> int:
+    limit = spec.get("max_queries") if isinstance(spec, Mapping) else None
+    if type(limit) is not int or not 1 <= limit <= upper:
+        raise InsightError(
+            f"{where}: {field}.max_queries must be an integer from 1 to {upper}"
+        )
+    return limit
 
 
 def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
@@ -336,9 +365,10 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
         )
         return Profile(**{"runnable": False, "not_runnable": reason, **base})
     params = doc.get("params")
-    input_slots = {"QUERY", "RESEARCH_BRIEF", "OBJECTIVE"}
+    query_slots = WRITER_SLOTS | {"QUERY"}
+    input_slots = query_slots | {"RESEARCH_BRIEF"}
     if kind == "answer" and doc.get("query_transform") == "harness-model-writes-queries":
-        input_slots.add("EXTRACTOR_BRIEF")
+        input_slots |= {"EXTRACTOR_BRIEF"}
     if not isinstance(params, dict) or not slots(params) & input_slots:
         raise InsightError(f"{where}: params must carry a question or brief placeholder")
     steps = doc.get("post_steps") or []
@@ -356,10 +386,40 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
     ):
         raise InsightError(f"{where}: max_resumes must be 0 to 5 for streamed Anthropic Messages")
     method, url = endpoint or ("CLI", str(doc.get("endpoint") or harness))
+    fanout, followup = doc.get("fanout"), doc.get("followup")
+    fanout_limit = 0
+    if fanout is not None or followup is not None:
+        if (
+            not variant
+            or base["default_arm"]
+            or kind != "results"
+            or operation != "search"
+            or poll
+        ):
+            raise InsightError(
+                f"{where}: fanout and followup require an opt-in synchronous search variant"
+            )
+        if not slots(params) & query_slots:
+            raise InsightError(
+                f"{where}: query variants need a search query placeholder in params"
+            )
+    if fanout is not None:
+        fanout_limit = _query_limit(fanout, "fanout", 4, where)
+        if fanout.get("source") != "facets" or fanout.get("merge") != "round_robin":
+            raise InsightError(
+                f"{where}: fanout requires source=facets and merge=round_robin"
+            )
+    if followup is not None:
+        _query_limit(followup, "followup", 2, where)
+        if followup.get("model") != "{{EXTRACTOR_MODEL}}":
+            raise InsightError(
+                f"{where}: followup.model must be {{{{EXTRACTOR_MODEL}}}}"
+            )
     return Profile(
         **base, method=method, endpoint=url, credential=credential, params=params,
         harness=harness, max_resumes=resumes,
         post_steps=tuple(steps), poll=poll,
+        fanout=fanout_limit, followup=copy.deepcopy(followup),
         top_k=int(doc.get("top_k") or 10), pace_seconds=float(doc.get("pace_seconds") or 0.0),
         timeout_seconds=timeout or (1800.0 if poll else 120.0),
         concurrency=int(doc.get("concurrency") or (4 if poll else 1)),
@@ -408,6 +468,8 @@ def placeholders(
     }
     if writer:
         values.update(OBJECTIVE=writer["objective"], KEYWORD_QUERIES=list(writer["keyword_queries"]))
+        if "facets" in writer:
+            values["FACETS"] = list(writer["facets"])
     return values
 
 

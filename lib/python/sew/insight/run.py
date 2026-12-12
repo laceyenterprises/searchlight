@@ -7,14 +7,12 @@ latency, and writes one file. A rerun skips cells already ``ok`` or
 deterministically ``failed``. Credentials come only from ``CredentialResolver``;
 a resolved key fills the profile's header slot and is scrubbed from every file.
 
-Before any arm runs, the shared query-writer runs once per question when a
-selected profile asks for ``{{OBJECTIVE}}`` or ``{{KEYWORD_QUERIES}}``, and its
-output is stored with the run.
+The shared query-writer stores one set of inputs per question before any arm
+runs. Opt-in search variants can fan out over its facets or plan a second round.
 """
 
 from __future__ import annotations
 
-import copy
 import json
 import os
 import re
@@ -22,15 +20,20 @@ import threading
 import time
 import urllib.error
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from datetime import UTC, date, datetime
-from functools import partial
+from functools import cached_property, partial
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 from urllib.parse import urlencode, urlsplit
 from uuid import uuid4
 
+from yaml import YAMLError
+
 from ..async_poll import is_valid_async_run_handle
 from ..backoff import bounded_exponential_delay
+from ..bakeoff_report import _priceable_usage
+from ..cost_model import PriceTableError, load_price_table, model_cost
 from ..meter_pricing import measured_spend
 from ..providers import (
     CredentialResolver,
@@ -47,22 +50,33 @@ from ..state import default_state_root
 from .catalog import _KEY_SLOT, VENDOR_TERMS_STATUS, InsightError, InsightSet, Profile, Shared
 from .catalog import (
     check_sponsor,
+    digest,
     load_profiles,
     load_set,
     load_set_file,
     load_shared,
+    parse_shared,
     placeholders,
     render,
     request_body,
 )
+from .queries import (
+    GAP_CALL_ESTIMATE_USD,
+    WRITER_VERSION,
+    GapModel,
+    Model as Model,
+    WriterReplyError,
+    retrieve_rounds,
+    variant_estimate,
+    write_queries as write_queries,
+)
 
-RUN_VERSION = "insight-run-v2"
+RUN_VERSION = "insight-run-v3"
 ITEM_CHARS = 6000  # per-result returned text kept for extraction, the same for every arm
 PAGE_CHARS = 20000  # per-page text from a fetch post-step
 RAW_CHARS = 1_000_000
 RETRY_CODES = frozenset({429, 500, 502, 503, 504})
 COMPLETE = frozenset({"ok", "failed"})  # a rerun skips these; anything else is retried
-Model = Callable[[Mapping[str, Any]], Mapping[str, Any]]
 
 
 class RequestBlocked(Exception):
@@ -104,6 +118,83 @@ def resolve_run(run: str, state_root: Path | None = None) -> Path:
 
 def cell_path(run_dir: Path, qid: str, arm_id: str) -> Path:
     return run_dir / "cells" / qid / f"{arm_id}.json"
+
+
+class ModelCallLimit(RuntimeError):
+    """The run has used its model-call allowance."""
+
+
+class QueryModel:
+    """Share and persist one model-call allowance for writing and gap checks."""
+
+    def __init__(self, run_dir, writer, model_id, limit, *, private=False):
+        self.path = run_dir / "model-calls.json"
+        self.calls = read_json(self.path)["calls"] if self.path.is_file() else 0
+        self.writer, self.model_id, self.limit, self.private = (
+            writer,
+            model_id,
+            limit,
+            private,
+        )
+        self.model = None
+        self.lock = threading.Lock()
+
+    def _call(self, payload):
+        if self.calls >= self.limit:
+            raise ModelCallLimit
+        if self.writer is None:
+            raise InsightError("a query model is required")
+        if self.model is None:
+            self.model = self.writer()
+        self.calls += 1
+        write_json(self.path, {"calls": self.calls}, private=self.private)
+        return self.model(payload)
+
+    def __call__(self, payload):
+        with self.lock:
+            return self._call(payload)
+
+    @cached_property
+    def price_table(self):
+        try:
+            return load_price_table()
+        except (OSError, UnicodeError, PriceTableError, YAMLError):
+            return None
+
+    def gap(self, payload):
+        with self.lock:
+            call = {"model": self.model_id, "model_calls": 0}
+            before = self.calls
+            try:
+                reply = self._call(payload)
+                call["status"] = "ok"
+            except ModelCallLimit:
+                return None, {**call, "status": "skipped_model_cap"}
+            except Exception as exc:
+                # A failed gap check still leaves round-one evidence.
+                reply = None
+                call.update(status="model_error", error_class=type(exc).__name__)
+            call["model_calls"] = self.calls - before
+            if call["model_calls"]:
+                usage = getattr(self.model, "usage", None)
+                call["usage"] = usage
+                try:
+                    priced_usage, reason = _priceable_usage(usage or {})
+                    call["cost"] = {"usd": None, "basis": "unknown", "reason": reason}
+                    if priced_usage is not None and self.price_table is None:
+                        call["cost"]["reason"] = "price_table_unavailable"
+                    elif priced_usage is not None:
+                        price = model_cost(
+                            self.model_id, priced_usage, self.price_table
+                        )
+                        call["cost"] = {
+                            "usd": price["amount_usd"],
+                            "basis": price["basis"],
+                            "reason": price["reason"],
+                        }
+                except Exception:  # Pricing must preserve already-paid search evidence.
+                    call["cost"] = {"usd": None, "basis": "unknown", "reason": "pricing_error"}
+            return reply, call
 
 
 # --------------------------------------------------------------------------
@@ -477,6 +568,7 @@ def execute_cell(
     sleep: Callable[[float], None] = time.sleep,
     clock: Callable[[], float] = time.monotonic,
     avoid_domains: tuple[str, ...] | None = None,
+    followup_model: GapModel | None = None,
 ) -> dict[str, Any]:
     if profile.terms_pending:
         return {
@@ -488,6 +580,18 @@ def execute_cell(
         from .native import resolve_gemini_project
 
         profile = resolve_gemini_project(profile)
+    if profile.query_variant:
+        return _execute_query_variant(
+            profile,
+            question,
+            values,
+            transport,
+            resolver,
+            sleep,
+            clock,
+            avoid_domains,
+            followup_model,
+        )
     body = request_body(profile, question, values)
     record: dict[str, Any] = {
         "version": RUN_VERSION, "arm_id": profile.arm_id, "question_id": question["id"],
@@ -578,42 +682,122 @@ def execute_cell(
     return record
 
 
-# --------------------------------------------------------------------------
-# The shared query-writer
-# --------------------------------------------------------------------------
+def _execute_query_variant(
+    profile,
+    question,
+    values,
+    transport,
+    resolver,
+    sleep,
+    clock,
+    avoid_domains,
+    followup_model,
+):
+    single = replace(profile, fanout=0, followup=None, post_steps=())
+    started_at, t0 = now(), clock()
 
+    def search(inputs):
+        return execute_cell(
+            single,
+            question,
+            values=inputs,
+            transport=transport,
+            resolver=resolver,
+            sleep=sleep,
+            clock=clock,
+            avoid_domains=avoid_domains,
+        )
 
-def write_queries(
-    model: Model,
-    shared: Shared,
-    question: Mapping[str, Any],
-    *,
-    instruction: str = "",
-    attempts: int = 2,
-) -> dict[str, Any]:
-    """One objective and 2-3 keyword queries, for the vendors whose docs prescribe them."""
-    payload = {
-        "instructions": shared.writer_prompt.replace("{{QUERY}}", str(question["text"]))
-        + instruction,
-        "response_contract": {"objective": "<string>", "keyword_queries": ["<string>"]},
-    }
-    error: Exception | None = None
-    for _ in range(attempts):
-        try:
-            reply = model(copy.deepcopy(payload))
-            objective = str(reply["objective"]).strip()
-            queries = [str(q).strip()[:200] for q in reply["keyword_queries"] if str(q).strip()][:3]
-            if objective and queries:
-                return {"objective": objective[:5000], "keyword_queries": queries}
-            error = ValueError("empty objective or keyword_queries")
-        except (KeyError, TypeError, ValueError) as exc:
-            error = exc
-    raise InsightError(f"query-writer reply unusable for {question['id']}: {error}")
+    record = retrieve_rounds(profile, question, values, search, followup_model, sleep)
+    costs = [
+        call["cost"]
+        for round_ in record["search_rounds"]
+        for call in round_
+        if call["billed_calls"]
+    ]
+    usd = sum(cost["usd"] for cost in costs)
+    credits = sum(cost.get("credits", 0.0) for cost in costs)
+    basis = (
+        "estimate" if any(cost["basis"] == "estimate" for cost in costs) else "measured"
+    )
+    post_calls = 0
+    try:
+        secret, _ = resolver.resolve(profile.credential)
+    except CredentialUnavailable:
+        secret = ""
+    if profile.post_steps and record["items"] and secret:
+        bodies = []
+        post_calls = _post_steps(
+            profile,
+            record["items"],
+            values,
+            transport,
+            _headers(profile, secret),
+            sleep,
+            bodies,
+        )
+        if post_calls:
+            # Search estimates already budget for one set of post-steps. Add
+            # known fetch charges and keep that floor when any fetch is unpriced.
+            cost = _cost(replace(profile, est_cost_usd=0.0), bodies, post_calls)
+            usd += cost["usd"]
+            credits += cost["credits"]
+            if cost["basis"] == "estimate":
+                basis, usd = "estimate", max(usd, profile.est_cost_usd)
+    gap_call = record["gap_call"] or {}
+    gap_cost = gap_call.get("cost")
+    if gap_call.get("model_calls"):
+        gap_usd = (gap_call.get("cost") or {}).get("usd")
+        usd += GAP_CALL_ESTIMATE_USD if gap_usd is None else gap_usd
+        basis = "estimate"  # Model list rates or a flat estimate.
+    record.update(
+        started_at=started_at,
+        ended_at=now(),
+        latency_ms=round((clock() - t0) * 1000.0, 1),
+        billed_calls=len(costs),
+        post_step_calls=post_calls,
+        cost={
+            "usd": usd,
+            "basis": basis if costs or post_calls or gap_cost else "none",
+            "credits": credits,
+        },
+    )
+    redaction = json.dumps(secret)[1:-1]
+    if redaction:
+        record = json.loads(
+            json.dumps(record, default=str).replace(redaction, "<redacted:credential>")
+        )
+    return record
 
 
 # --------------------------------------------------------------------------
 # A run
 # --------------------------------------------------------------------------
+
+
+def _resume_shared(shared: Shared, manifest: Mapping[str, Any]) -> Shared:
+    """Allow the writer-v1 snapshot when only the live writer was upgraded."""
+    saved = manifest.get("shared")
+    if shared.writer_version != WRITER_VERSION or not isinstance(saved, dict):
+        return shared
+    if digest(saved) != manifest.get("shared_sha256") or saved == shared.raw:
+        return shared
+    pinned = parse_shared(saved, "run manifest")
+
+    def without_writer(doc):
+        rest = {key: value for key, value in doc.items() if key != "query_writer"}
+        rest["placeholders"] = {
+            key: value
+            for key, value in rest.get("placeholders", {}).items()
+            if key not in {"{{FACETS}}", "{{FACETS...}}"}
+        }
+        return rest
+
+    if pinned.writer_version == "writer-v1" and without_writer(saved) == without_writer(
+        shared.raw
+    ):
+        return pinned
+    return shared
 
 
 def _manifest(run_dir, iset: InsightSet, shared: Shared, profiles, qids, run_date, extractor_model,
@@ -639,11 +823,20 @@ def _manifest(run_dir, iset: InsightSet, shared: Shared, profiles, qids, run_dat
                 raise InsightError(f"profile {arm_id} changed since run {run_dir.name} began; "
                                    "start a new run")
     else:
-        manifest = {"version": RUN_VERSION, "run_id": run_dir.name, "set_id": iset.set_id,
-                    "set_sha256": iset.sha256, "shared_sha256": shared.sha256,
-                    "shared": shared.raw, "run_date": run_date.isoformat(), "created_at": now(),
-                    "questions": [], "profiles": {},
-                    "bench": {"item_chars": ITEM_CHARS, "page_chars": PAGE_CHARS}}
+        manifest = {
+            "version": RUN_VERSION,
+            "run_id": run_dir.name,
+            "set_id": iset.set_id,
+            "set_sha256": iset.sha256,
+            "shared_sha256": shared.sha256,
+            "shared": shared.raw,
+            "run_date": run_date.isoformat(),
+            "created_at": now(),
+            "writer_version": shared.writer_version,
+            "questions": [],
+            "profiles": {},
+            "bench": {"item_chars": ITEM_CHARS, "page_chars": PAGE_CHARS},
+        }
     manifest["extractor_model"] = manifest.get("extractor_model") or extractor_model
     manifest["questions"] = sorted(set(manifest["questions"]) | set(qids))
     for arm_id, profile in profiles.items():
@@ -664,6 +857,7 @@ def plan_run(
     question_ids: list[str] | None = None,
     max_usd: float = 25.0,
     arm_max_usd: float | None = None,
+    max_model_calls: int | None = None,
     run_id: str | None = None,
     state_root: Path | None = None,
     today: date | None = None,
@@ -693,40 +887,119 @@ def plan_run(
     today = today or datetime.now(UTC).date()
     run_id = run_id or f"{set_id}-{today:%Y%m%d}"
     run_dir = (run_root or runs_root(state_root)) / run_id
+    manifest_path = run_dir / "manifest.json"
+    saved = read_json(manifest_path) if manifest_path.is_file() else {}
+    shared = _resume_shared(shared, saved)
+    extractor_model = extractor_model or saved.get("extractor_model")
     cells = []
     for arm_id, profile in profiles.items():
         for qid in qids:
             path = cell_path(run_dir, qid, arm_id)
-            done = (
-                path.is_file() and read_json(path).get("status") in completed_statuses
+            saved_cell = read_json(path) if path.is_file() else {}
+            done = saved_cell.get("status") in completed_statuses
+            if done and profile.fanout and saved_cell.get("status") == "ok":
+                # Older cells used the first successful facet's status.
+                rounds = saved_cell.get("search_rounds")
+                if rounds:
+                    done = all(call["status"] == "ok" for call in rounds[0])
+            cells.append(
+                {
+                    "question_id": qid,
+                    "arm_id": arm_id,
+                    "done": done,
+                    "est_usd": 0.0 if done else variant_estimate(profile),
+                }
             )
-            cells.append({"question_id": qid, "arm_id": arm_id, "done": done,
-                          "est_usd": 0.0 if done else profile.est_cost_usd})
     est = {a: round(sum(c["est_usd"] for c in cells if c["arm_id"] == a), 4) for a in profiles}
-    caps = {a: float(arm_max_usd) if arm_max_usd is not None
-            else round(max(2 * profiles[a].est_cost_usd * len(qids), 0.05), 4) for a in profiles}
-    needs_writer = any(p.needs_writer for p in profiles.values())
+    caps = {
+        a: float(arm_max_usd)
+        if arm_max_usd is not None
+        else round(max(2 * variant_estimate(profiles[a]) * len(qids), 0.05), 4)
+        for a in profiles
+    }
+    writer_questions = {
+        c["question_id"] for c in cells
+        if not c["done"] and profiles[c["arm_id"]].needs_writer
+    }
+    followup_cells = [
+        c for c in cells if not c["done"] and profiles[c["arm_id"]].followup
+    ]
+    if max_model_calls is None:
+        # Budget for both writer attempts and one gap check per opted-in cell.
+        all_qids = set(qids) | set(saved.get("questions", []))
+        followup_arms = {a for a, p in profiles.items() if p.followup}
+        followup_arms.update(
+            a
+            for a, p in saved.get("profiles", {}).items()
+            if p.get("profile", {}).get("followup")
+        )
+        max_model_calls = (
+            saved.get("max_model_calls")
+            if saved.get("model_call_cap_explicit")
+            else ((2 + len(followup_arms)) * len(all_qids))
+        )
+        explicit = bool(saved.get("model_call_cap_explicit"))
+    else:
+        explicit = True
+    if type(max_model_calls) is not int or max_model_calls < 0:
+        raise InsightError("max_model_calls must be a non-negative integer")
     return {
-        "run_id": run_id, "run_dir": str(run_dir), "set_id": set_id, "set": iset, "shared": shared,
-        "profiles": profiles, "questions": qids, "cells": cells, "today": today,
+        "run_id": run_id,
+        "run_dir": str(run_dir),
+        "set_id": set_id,
+        "set": iset,
+        "shared": shared,
+        "profiles": profiles,
+        "questions": qids,
+        "cells": cells,
+        "today": today,
         "extractor_model": extractor_model,
-        "est_usd_by_arm": est, "est_usd_total": round(sum(est.values()), 4),
-        "max_usd": float(max_usd), "arm_caps_usd": caps,
+        "est_usd_by_arm": est,
+        "est_usd_total": round(sum(est.values()), 4),
+        "max_usd": float(max_usd),
+        "arm_caps_usd": caps,
+        "max_model_calls": max_model_calls,
+        "model_call_cap_explicit": explicit,
         "not_runnable": {k: p.not_runnable for k, p in every.items() if not p.runnable},
         "not_run": {
             k: {"status": VENDOR_TERMS_STATUS, "reason": p.not_runnable,
                 "sha256": p.sha256, "terms_gate": p.raw["terms_gate"]}
             for k, p in every.items() if p.terms_pending
         },
-        "unverified_fields": {k: p.unverified for k, p in profiles.items() if p.unverified},
-        "query_writer_questions": [q for q in qids if needs_writer
-                                   and not (run_dir / "query-writer" / f"{q}.json").is_file()],
+        "unverified_fields": {
+            k: p.unverified for k, p in profiles.items() if p.unverified
+        },
+        "query_writer_questions": [
+            q
+            for q in qids
+            if q in writer_questions and not (run_dir / "query-writer" / f"{q}.json").is_file()
+        ],
+        "followup_cells": len(followup_cells),
     }
 
 
 def dry_run_view(plan: Mapping[str, Any]) -> dict[str, Any]:
-    keys = ("run_id", "run_dir", "set_id", "questions", "est_usd_by_arm", "est_usd_total", "max_usd",
-            "arm_caps_usd", "not_runnable", "unverified_fields", "query_writer_questions")
+    keys = (
+        "run_id",
+        "run_dir",
+        "set_id",
+        "questions",
+        "est_usd_by_arm",
+        "est_usd_total",
+        "max_usd",
+        "arm_caps_usd",
+        "not_runnable",
+        "unverified_fields",
+        "query_writer_questions",
+    )
+    if plan["followup_cells"]:
+        keys += ("followup_cells",)
+    if (
+        plan["followup_cells"]
+        or plan["query_writer_questions"]
+        or plan["model_call_cap_explicit"]
+    ):
+        keys += ("max_model_calls",)
     todo = [c for c in plan["cells"] if not c["done"]]
     return {**{k: plan[k] for k in keys},
             **({"not_run": plan["not_run"]} if plan.get("not_run") else {}),
@@ -749,6 +1022,7 @@ def run(
     | None = None,
     avoid_domains: tuple[str, ...] | None = None,
     private: bool = False,
+    followup_model: GapModel | None = None,
 ) -> dict[str, Any]:
     """Execute a prepared plan or plan and execute a set path with defaults."""
     save_json = partial(write_json, private=private)
@@ -766,20 +1040,61 @@ def run(
         raise InsightError("these profiles need the shared query-writer; pin --extractor-model")
     if prepare_cell is not None and any(p.harness for p in profiles.values()):
         raise InsightError("native CLI arms require the insight bench's per-question runner")
+    if plan.get("followup_cells") and followup_model is None and writer is None:
+        raise InsightError(
+            "followup requires the shared query model; pin --extractor-model"
+        )
+    if (
+        any(p.query_variant for p in profiles.values())
+        and shared.writer_version != WRITER_VERSION
+    ):
+        raise InsightError("query variants require a run with writer-v2")
     manifest = _manifest(run_dir, iset, shared, profiles, plan["questions"], plan["today"],
                          plan["extractor_model"], plan.get("not_run", {}))
+    model = None
+    if prepare_cell is None or plan["query_writer_questions"]:
+        manifest.update(
+            max_model_calls=plan["max_model_calls"],
+            model_call_cap_explicit=plan["model_call_cap_explicit"],
+        )
+        model = QueryModel(
+            run_dir,
+            writer,
+            manifest["extractor_model"],
+            plan["max_model_calls"],
+            private=private,
+        )
+        if followup_model is None:
+            followup_model = model.gap
     if manifest_fields:
         manifest.update(manifest_fields)
     save_json(run_dir / "manifest.json", manifest)
     run_date = date.fromisoformat(manifest["run_date"])
+    invalid_questions = set()
     if plan["query_writer_questions"]:
-        model = writer()
         for qid in plan["query_writer_questions"]:
-            out = write_queries(model, shared, iset.question(qid))
-            save_json(run_dir / "query-writer" / f"{qid}.json", {
-                **out, "question_id": qid, "shared_sha256": shared.sha256,
-                "model": {"harness": getattr(model, "harness_id", None),
-                          "model": getattr(model, "model_id", None) or manifest["extractor_model"]}})
+            try:
+                out = write_queries(model, shared, iset.question(qid))
+            except ModelCallLimit:
+                raise InsightError(
+                    "query writer reached --max-model-calls for this run"
+                ) from None
+            except WriterReplyError:
+                invalid_questions.add(qid)
+                continue
+            save_json(
+                run_dir / "query-writer" / f"{qid}.json",
+                {
+                    **out,
+                    "question_id": qid,
+                    "shared_sha256": shared.sha256,
+                    "model": {
+                        "harness": getattr(model.model, "harness_id", None),
+                        "model": getattr(model.model, "model_id", None)
+                        or manifest["extractor_model"],
+                    },
+                },
+            )
     transport = transport or UrllibTransport()
     resolver = resolver or CredentialResolver()
     ledger = Ledger(
@@ -803,13 +1118,27 @@ def run(
                 f"{record.get('latency_ms', 0):>9.0f}ms ${record['cost']['usd']:.4f}"
             )
 
+    def save_writer_failure(arm_id, qid):
+        save({
+            "version": RUN_VERSION,
+            "arm_id": arm_id,
+            "question_id": qid,
+            "status": "failed",
+            "error_class": "writer_invalid",
+            "cost": {"usd": 0.0, "basis": "none"},
+        })
+
     prepared = {}
     if prepare_cell is not None:
         # Prepare serially so query caches and the model budget have a single writer.
         for cell in plan["cells"]:
             if not cell["done"]:
                 arm_id, qid = cell["arm_id"], cell["question_id"]
-                values, hit = prepare_cell(profiles[arm_id], iset.question(qid))
+                try:
+                    values, hit = prepare_cell(profiles[arm_id], iset.question(qid))
+                except WriterReplyError:
+                    save_writer_failure(arm_id, qid)
+                    continue
                 if hit is None:
                     prepared[arm_id, qid] = values
                 else:
@@ -830,6 +1159,9 @@ def run(
         if prepare_cell is not None:
             values = prepared[arm_id, qid]
         else:
+            if profile.needs_writer and qid in invalid_questions:
+                save_writer_failure(arm_id, qid)
+                return
             written = run_dir / "query-writer" / f"{qid}.json"
             values = placeholders(
                 question,
@@ -839,7 +1171,8 @@ def run(
                 writer=read_json(written) if written.is_file() else None,
                 extractor_model=manifest["extractor_model"],
             )
-        if not ledger.reserve(arm_id, profile.est_cost_usd):
+        estimate = variant_estimate(profile)
+        if not ledger.reserve(arm_id, estimate):
             record = {"version": RUN_VERSION, "arm_id": arm_id, "question_id": qid,
                       "status": "skipped_cap", "error_class": "spend_cap",
                       "cost": {"usd": 0.0, "basis": "none"}}
@@ -853,6 +1186,7 @@ def run(
                     resolver=resolver,
                     sleep=sleep,
                     avoid_domains=avoid_domains,
+                    followup_model=followup_model,
                 )
             except Exception as exc:  # noqa: BLE001 - one bad cell must not end the run
                 record = {
@@ -861,11 +1195,11 @@ def run(
                     "question_id": qid,
                     "status": "error",
                     "error_class": f"runner_exception:{type(exc).__name__}",
-                    "cost": {"usd": profile.est_cost_usd, "basis": "estimate"},
+                    "cost": {"usd": estimate, "basis": "estimate"},
                 }
                 if prepare_cell is None:
                     record["detail"] = str(exc)[:300]
-            ledger.settle(arm_id, profile.est_cost_usd, float(record["cost"]["usd"]))
+            ledger.settle(arm_id, estimate, float(record["cost"]["usd"]))
             if profile.pace_seconds:
                 sleep(profile.pace_seconds)
         save(record)
@@ -879,7 +1213,12 @@ def run(
             and not c["done"]
             and (prepare_cell is None or (arm_id, c["question_id"]) in prepared)
         ]
-        with ThreadPoolExecutor(max_workers=max(1, profiles[arm_id].concurrency)) as pool:
+        profile = profiles[arm_id]
+        # Variant requests overlap within a round. Keep rounds from different
+        # questions from multiplying the arm's request rate.
+        with ThreadPoolExecutor(
+            max_workers=1 if profile.query_variant else max(1, profile.concurrency)
+        ) as pool:
             list(pool.map(lambda qid: one(arm_id, qid), todo))
 
     threads = [threading.Thread(target=drive, args=(a,)) for a in profiles]
@@ -887,7 +1226,12 @@ def run(
         thread.start()
     for thread in threads:
         thread.join()
-    return {"run_id": manifest["run_id"], "run_dir": str(run_dir), "status_counts": counts,
-            "spent_usd": {k: round(v, 4) for k, v in ledger.spent.items()},
-            "spent_usd_total": round(sum(ledger.spent.values()), 4),
-            **({"not_run": manifest["not_run"]} if manifest.get("not_run") else {})}
+    return {
+        "run_id": manifest["run_id"],
+        "run_dir": str(run_dir),
+        "status_counts": counts,
+        **({"model_calls_used": model.calls} if model is not None else {}),
+        "spent_usd": {k: round(v, 4) for k, v in ledger.spent.items()},
+        "spent_usd_total": round(sum(ledger.spent.values()), 4),
+        **({"not_run": manifest["not_run"]} if manifest.get("not_run") else {}),
+    }

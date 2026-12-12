@@ -184,15 +184,16 @@ enforces these rules:
    - Search arms and research arms are separate arms: `exa.search` and `exa.research` each earn their
      own credit.
 3. **The same question, the same shared transforms.**
-   - Questions go verbatim (`{{QUERY}}`) to every arm that takes natural language.
+   - Baseline arms that take natural language receive the verbatim question (`{{QUERY}}`).
    - Research arms get the one shared `{{RESEARCH_BRIEF}}`.
-   - The only rewrite is the shared query-writer. It runs once per question, before any arm, with a
-     frozen prompt and the pinned model, and its output is stored in `query-writer/<Q>.json`.
-     `{{OBJECTIVE}}` and `{{KEYWORD_QUERIES}}` reach only the arms whose docs prescribe them
-     (Parallel, and Perplexity's multi-query).
+   - The shared query-writer prepares inputs before the first arm runs, using the pinned model and
+     prompt. Parallel and Perplexity consume its objective or keyword queries through their
+     existing profile slots. A study can also pre-register search variants that use the stored
+     facets for separate queries or request a bounded follow-up round.
    - Freshness questions apply each profile's `freshness_overlay`, dated from the run date.
 4. **Same top-k, same evidence budget.**
-   - At most 10 unique result URLs per search arm, in returned order.
+   - At most 10 unique result URLs per search arm, in returned order for the baseline and
+     interleaved by rank within each round for the [query variants](#query-writing-and-search-variants).
    - Each result's returned text is cut to 6,000 characters and a post-step page to 20,000.
      Research answer renderers have a 60,000-character budget.
    - `chars_delivered` records what the vendor actually sent.
@@ -226,6 +227,49 @@ enforces these rules:
      the budget of the others.
 9. **Pre-registered variants only.** Variant profiles such as `exa.research.xhigh` are opt-in. They
    are named on the command line and reported beside their primary arm.
+
+### Query writing and search variants
+
+`writer-v2` writes one shared output per question. The objective restates the question, describes
+the pages that would answer it, and preserves any explicit time horizon. It has a 1,000-character
+limit. There are two or three keyword queries of three to six words each, and two to four focused
+sub-questions called facets. Both kinds of query have a 200-character limit. The prompt asks for the
+question's key entity in each search. The runner checks the structure and limits, and retries an
+invalid reply once with the failed checks in the prompt. It saves the output and `writer_version` in
+`query-writer/<Q>.json`. Resumes reuse the saved output, including `writer-v1` files. If both
+attempts produce unusable replies, cells that need that question's writer output end with
+`writer_invalid` and other cells continue.
+
+Profile values can route the objective with `{{OBJECTIVE}}`, use the facets as a list with
+`{{FACETS}}`, or splice them into an array with `{{FACETS...}}`. Register either search variant
+before running the study. Both are opt-in and excluded from baseline arms.
+
+- **Facet fan-out.** `fanout: {"source": "facets", "merge": "round_robin", "max_queries": 4}`
+  sends one request per selected facet, with starts spaced by the profile's `pace_seconds`.
+  All participating arms read the same stored list in the same order. Requests overlap and the
+  merge takes rank 1 from every query, then rank 2, and continues in that order, removing duplicate
+  URLs and keeping at most 10. A mix of successful and failed first-round requests records the
+  cell as `partial` so it can be retried on resume. Use `{{QUERY}}` in the profile for a single-query field, including
+  `["{{QUERY}}"]` for an array.
+  On resume, the runner retries the whole partial cell. It re-sends even successful facets
+  and can pay for them again. The new attempt replaces the saved cell, while the ledger
+  retains spend from both attempts.
+- **Gap-driven follow-up.** `followup: {"max_queries": 2, "model": "{{EXTRACTOR_MODEL}}"}`
+  gives the pinned model the question, the facets and short title and snippet excerpts from the
+  first round's retained results. It can propose up to two searches for uncovered facets or
+  return an empty list. Any new results are interleaved within the second round and appended after
+  the first, within the same limit of 10 unique URLs. A full first round can leave no room for new
+  results. The runner makes at most one planning call per cell and counts it, including failures,
+  against `--max-model-calls`. Once the bound is reached the cell keeps its first-round results.
+  Gap-planning calls serialize across arms because the shared harness transport stores usage and
+  error details on the instance. Serial calls keep those details associated with the correct cell.
+
+Each variant cell records the rendered requests, ranked result URLs per query, duplicates of
+retained URLs, and billed search calls. Post-steps fetch from the final list. Before starting a
+cell the ledger reserves for the maximum number of searches using the profile's estimate, plus
+$0.01 for a possible gap-planning call. It settles each search's observed cost or estimate,
+any priced fetches, and the gap call's list-price cost when available. A gap call with unknown
+pricing settles at the $0.01 estimate. A skipped gap call adds no cost.
 
 ## Scores
 
@@ -345,8 +389,9 @@ unavailable, with any priced subtotal shown beside vendor spend.
 
 ```
 <state>/insight/runs/<run-id>/
-  manifest.json          set, _shared and profile hashes and bodies, run date, extractor model
-  query-writer/<Q>.json  shared objective and keyword queries
+  manifest.json          set, _shared and profile hashes and bodies, run date, writer and extractor versions
+  query-writer/<Q>.json  writer version, shared objective, keyword queries and facets
+  model-calls.json       cumulative query-writing and gap-planning calls
   ledger.json            spend per arm, caps
   cells/<Q>/<arm>.json   request (headers with key slots only), raw response, items, notices,
                          cost (measured or estimate), latency, stopped_at_timeout
@@ -483,8 +528,8 @@ Gemini's grounded answer surface subject to its terms gate. [Custom Search](http
 
 ## Deviations and deferred work
 
-- **Query-writer temperature.** Harness transports cannot set temperature 0. The writer runs once
-  per question and its output is stored, so every arm and every resume sees the same text.
+- **Query-writer temperature.** Harness transports cannot set temperature 0. Every arm and every
+  resume reads the same stored writer output for a question.
 - **Brave.**
   - LLM Context (`/res/v1/llm/context`) is called as profiled. Its `grounding.generic[].snippets`
     are read by the generic parser, not by a `BraveProvider` `llm_context` operation (deferred).

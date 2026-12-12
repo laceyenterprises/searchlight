@@ -11,10 +11,13 @@ from pathlib import Path
 from uuid import uuid4
 
 from ..catalog import module_root
-from ..insight.catalog import InsightError, placeholders, request_body
+from ..insight.catalog import placeholders, request_body, slots
+from ..insight.queries import WRITER_VERSION, WriterReplyError
 from ..insight.run import (
     COMPLETE,
     Ledger,
+    ModelCallLimit as ModelCallLimit,
+    QueryModel,
     RequestBlocked,
     cell_path,
     dry_run_view,
@@ -47,10 +50,6 @@ class GuardedTransport:
             json_body=json_body,
             timeout_seconds=timeout_seconds,
         )
-
-
-class ModelCallLimit(RuntimeError):
-    """Stop query preparation when the run's model-call budget is exhausted."""
 
 
 def _selected_questions(frozen, clusters, questions):
@@ -188,8 +187,8 @@ def _plan_frozen_run(
         raise TopicError("--max-usd must be finite and non-negative")
     use_saved_model_cap = max_model_calls is None
     if use_saved_model_cap:
-        # Two attempts per shared query and one guard rewrite per cell.
-        calls_per_question = 2 + len(set(arms))
+        # Two attempts at the shared query.
+        calls_per_question = 2
         if topic.kind == "practice":
             calls_per_question += 1  # One batched claim-kind judgment.
         max_model_calls = len(frozen.questions) * calls_per_question
@@ -235,6 +234,12 @@ def _plan_frozen_run(
     plan = plan_run(frozen, **options)
     if set(plan["profiles"]) != set(arms):
         raise TopicError("topic arms must name exact runnable INS profile IDs")
+    if use_saved_model_cap:
+        rewrite_attempts = 2 if plan["shared"].writer_version == WRITER_VERSION else 1
+        max_model_calls += len(frozen.questions) * sum(
+            int(bool(profile.followup)) + rewrite_attempts * (not profile.query_variant)
+            for profile in plan["profiles"].values()
+        )
     plan.update(
         options=options,
         topic=topic,
@@ -268,33 +273,35 @@ class QueryWriter:
 
     def __init__(self, plan, writer=None):
         self.plan = plan
-        self.directory = Path(plan["run_dir"]) / "query-writer"
-        self.count_path = self.directory.parent / "model-calls.json"
-        self.calls = (
-            read_json(self.count_path)["calls"] if self.count_path.is_file() else 0
-        )
+        run_dir = Path(plan["run_dir"])
+        self.directory = run_dir / "query-writer"
         self.guard = OutboundGuard(plan["topic"].never_send)
         self.private = plan["topic"].visibility == "private"
-        self.writer = writer
-        self.model = None
+        self.model = QueryModel(
+            run_dir,
+            writer,
+            plan["extractor_model"],
+            plan["max_model_calls"],
+            private=self.private,
+        )
         self.shared_queries = {}
+        self.invalid_questions = set()
 
-    def _call(self, payload):
-        if self.calls >= self.plan["max_model_calls"]:
-            raise ModelCallLimit
-        if self.model is None:
-            self.model = self.writer()
-        # Count even failed calls and preserve the bound across resumes.
-        self.calls += 1
-        write_json(self.count_path, {"calls": self.calls}, private=self.private)
-        return self.model(payload)
+    @property
+    def calls(self):
+        return self.model.calls
+
+    def gap(self, payload):
+        if self.guard.match(payload) is not None:
+            return None, {"status": "blocked_term", "model_calls": 0}
+        return self.model.gap(payload)
 
     def _write(self, path, question, *, rewrite=False):
-        if self.writer is None:
+        if self.model.writer is None:
             raise TopicError("this topic requires a query writer")
         try:
             out = write_queries(
-                self._call,
+                self.model,
                 self.plan["shared"],
                 question,
                 instruction=(
@@ -304,17 +311,20 @@ class QueryWriter:
                     if rewrite
                     else ""
                 ),
-                attempts=1 if rewrite else 2,
+                attempts=(
+                    1 if rewrite and self.plan["shared"].writer_version != WRITER_VERSION else 2
+                ),
             )
         except ModelCallLimit:
             raise TopicError(
                 "query writer reached --max-model-calls for this run"
             ) from None
-        except InsightError:
-            raise TopicError(
-                f"query-writer reply unusable for {question['id']}"
-            ) from None
-        if self.guard.match(out) is None:
+        baseline = {key: value for key, value in out.items() if key != "facets"}
+        if self.guard.match(baseline) is None:
+            facet_hit = self.guard.match(out.get("facets", []))
+            if facet_hit is not None:
+                # Keep reusable baseline inputs without retaining blocked text.
+                out = {**baseline, "facets_blocked_term_index": facet_hit}
             write_json(
                 path,
                 {
@@ -322,8 +332,8 @@ class QueryWriter:
                     "question_id": question["id"],
                     "shared_sha256": self.plan["shared"].sha256,
                     "model": {
-                        "harness": getattr(self.model, "harness_id", None),
-                        "model": getattr(self.model, "model_id", None)
+                        "harness": getattr(self.model.model, "harness_id", None),
+                        "model": getattr(self.model.model, "model_id", None)
                         or self.plan["extractor_model"],
                     },
                 },
@@ -340,6 +350,9 @@ class QueryWriter:
 
     def _render(self, profile, question, written, *, rewrite=False):
         # Verbatim and research-brief profiles also get one chance to use a safe rewrite.
+        facet_hit = (written or {}).get("facets_blocked_term_index")
+        if facet_hit is not None and (profile.query_variant or "FACETS" in slots(profile.params)):
+            return {}, facet_hit
         effective = {**question, "text": written["objective"]} if rewrite else question
         values = placeholders(
             effective,
@@ -360,13 +373,19 @@ class QueryWriter:
         written = None
         if profile.needs_writer:
             qid = question["id"]
+            if qid in self.invalid_questions:
+                raise WriterReplyError(f"query-writer reply unusable for {qid}")
             if qid not in self.shared_queries:
-                self.shared_queries[qid] = (
-                    read_json(base) if base.is_file() else self._write(base, question)
-                )
+                try:
+                    self.shared_queries[qid] = (
+                        read_json(base) if base.is_file() else self._write(base, question)
+                    )
+                except WriterReplyError:
+                    self.invalid_questions.add(qid)
+                    raise
             written = self.shared_queries[qid]
         values, hit = self._render(profile, question, written)
-        if hit is None:
+        if hit is None or profile.query_variant:
             return values, hit
         return self._render(
             profile, question, self._write(retry, question, rewrite=True), rewrite=True
@@ -507,7 +526,7 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
         if private:
             os.fchmod(fd, 0o700)
         fresh = plan_run(plan["set"], **plan["options"])
-        plan = {**plan, **fresh}
+        plan = {**plan, **fresh, "max_model_calls": plan["max_model_calls"]}
         previous = _resume_manifest(plan)
         _apply_resume_settings(plan, previous)
         _check_cap(plan)
@@ -545,6 +564,7 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
                 },
             },
             prepare_cell=queries.prepare,
+            followup_model=queries.gap,
             avoid_domains=topic.sources.avoid,
             private=private,
             transport=GuardedTransport(transport or UrllibTransport(), queries.guard),
