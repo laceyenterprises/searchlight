@@ -1221,7 +1221,7 @@
       "response.status_code >= 500",
       "response.status_code not in RETRY_CODES",
       "status != 'ok'",
-      "status = 'refused' if evidence or _answer_status(final) == 'refused' else 'empty'",
+      "status = 'refused' if _answer_status(final) == 'refused' else 'empty'",
       "status = 'timeout' if error == 'poll_timeout' else 'failed' if error else 'ok'",
       "status = _answer_status(final)",
       "status = classify_http_status(response.status_code) if response is not None else error",

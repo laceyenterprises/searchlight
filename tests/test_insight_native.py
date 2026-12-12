@@ -620,7 +620,10 @@ def test_gemini_platform_switch_uses_cloud_shape_and_bearer_auth(monkeypatch):
     doc["terms_gate"]["status"] = "granted"
     doc["platform"] = "gemini-platform"
     profile = parse_profile(doc, "fixture")
-    transport = Transport({"modelVersion": "gemini-3.8-flash", "candidates": []})
+    transport = Transport({
+        "modelVersion": "gemini-3.8-flash",
+        "candidates": [{"content": {"parts": [{"text": "Synthesis."}]}}],
+    })
     result = _execute(
         profile.arm_id,
         _resolver(SEW_GEMINI_PLATFORM_ACCESS_TOKEN=KEY),
@@ -647,7 +650,8 @@ def test_permitted_gemini_agent_polls_without_resubmitting_and_prices_known_mode
         "status": "completed",
         "model": "gemini-4-carbon",
         "steps": [
-            {"type": "google_search_call", "arguments": {"queries": ["synthetic"]}}
+            {"type": "google_search_call", "arguments": {"queries": ["synthetic"]}},
+            {"type": "model_output", "content": [{"type": "text", "text": "Synthesis."}]},
         ],
         "usage": {
             "total_input_tokens": 1000,
