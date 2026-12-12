@@ -247,6 +247,18 @@ def test_clustering_merges_duplicates_and_confirmed_pairs():
     assert checked == 1 and len(seen) == 1  # the exact duplicate needed no model call
 
 
+def test_grade_inherits_explicit_run_model_call_budget(tmp_path):
+    plan, _ = _run(tmp_path, max_model_calls=0)
+    seen = []
+    summary = G.grade_run(
+        Path(plan["run_dir"]), extractor=lambda: FakeModel(seen), judge=lambda: FakeModel(seen),
+        capture=PAGES.__getitem__, workers=1, set_root=tmp_path, progress=None,
+    )
+    assert summary["errors"]
+    assert all("grading reached --max-model-calls (0)" in error for error in summary["errors"])
+    assert not seen
+
+
 def test_blinding_and_seeded_order(tmp_path):
     run_dir, seen, summary = _graded(tmp_path)
     assert summary["model_calls"] == len(seen)

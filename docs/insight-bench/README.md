@@ -136,6 +136,8 @@ Regrade makes zero search or research API calls and spends nothing from the vend
 It uses the run's pinned extractor and the same live model controls as `grade`. Use
 `--max-model-calls N` to bound all extractor attempts and judge calls. Verification uses saved
 page captures when available, and can fetch cited pages directly when a capture is missing.
+Without a grading override, grading and regrading inherit a cap explicitly set on the run.
+The automatic run cap applies to query writing and gap planning only.
 Full stored cells are needed for a faithful replay. Private runs stay local and cannot be
 published as insight studies. Topic runs use `sew topic grade`.
 
