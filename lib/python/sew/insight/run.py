@@ -2124,6 +2124,22 @@ def _manifest(
     return manifest
 
 
+def _check_other_run_holds(run_dir: Path, set_id: str) -> None:
+    for path in sorted(run_dir.parent.glob("*/ledger.json")):
+        other = path.parent
+        if other.resolve() == run_dir.resolve():
+            continue
+        ledger = read_json(path)
+        if ledger.get("pending") is None and ledger.get("unreconciled") is None:
+            continue
+        manifest = read_json(other / "manifest.json")
+        if manifest.get("set_id") == set_id and not manifest.get("topic"):
+            raise InsightError(
+                f"run {other.name} has a pending or unreconciled submission for {set_id}; "
+                f"recover it with --run {other.name} before running {run_dir.name}"
+            )
+
+
 def plan_run(
     set_id: str | Path | InsightSet,
     *,
@@ -2161,9 +2177,11 @@ def plan_run(
     qids = list(dict.fromkeys(question_ids or [q["id"] for q in iset.questions]))
     for qid in qids:
         iset.question(qid)
+    today_override = today
     today = today or datetime.now(UTC).date()
     run_id = run_id or f"{set_id}-{today:%Y%m%d}"
     run_dir = (run_root or runs_root(state_root)) / run_id
+    _check_other_run_holds(run_dir, set_id)
     manifest_path = run_dir / "manifest.json"
     saved = read_json(manifest_path) if manifest_path.is_file() else {}
     budget = saved.get("budget", {})
@@ -2296,6 +2314,8 @@ def plan_run(
         "assignments": assignments,
         "cells": cells,
         "today": today,
+        "today_override": today_override,
+        "run_date": date.fromisoformat(saved["run_date"]) if saved else today,
         "extractor_model": extractor_model,
         "completed_statuses": completed_statuses,
         "est_usd_by_arm": est,
@@ -2358,6 +2378,7 @@ def dry_run_view(plan: Mapping[str, Any]) -> dict[str, Any]:
         keys += ("max_model_calls",)
     todo = [c for c in plan["cells"] if not c["done"]]
     baseline = plan.get("baseline", {})
+    run_date = plan["run_date"]
     return {
         **{k: plan[k] for k in keys},
         "set_sha256": plan["set"].sha256,
@@ -2369,7 +2390,14 @@ def dry_run_view(plan: Mapping[str, Any]) -> dict[str, Any]:
         if plan["shared"].legacy_content
         else RUN_VERSION,
         "writer_version": plan["shared"].writer_version,
-        "run_date": plan["today"].isoformat(),
+        "run_date": run_date.isoformat(),
+        **(
+            {
+                "execution_blocked": f"November comparison calls are limited to {run_date} UTC"
+            }
+            if baseline and todo and plan["today"] != run_date
+            else {}
+        ),
         **(
             {
                 "groups": {
@@ -2432,19 +2460,26 @@ def run(
         return execute()  # The topic runner already owns the run directory lock.
     run_dir = Path(plan["run_dir"])
     run_dir.mkdir(parents=True, exist_ok=True)
+    set_id = plan["set_id"]
+    set_lock = run_dir.parent / ".locks" / digest(set_id)
+    set_lock.mkdir(parents=True, exist_ok=True)
     with _run_lock(run_dir):
-        return execute()
+        # Serialize sibling runs so a second invocation cannot slip in before
+        # the first one persists its reservation or hold.
+        with _run_lock(set_lock, label=f"set {set_id}"):
+            _check_other_run_holds(run_dir, set_id)
+            return execute()
 
 
 @contextmanager
-def _run_lock(run_dir: Path):
+def _run_lock(run_dir: Path, *, label: str | None = None):
     fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY)
     try:
         try:
             flock(fd, LOCK_EX | LOCK_NB)
         except BlockingIOError:
             raise InsightError(
-                f"insight run {run_dir.name} is already active"
+                f"insight {label or f'run {run_dir.name}'} is already active"
             ) from None
         yield
     finally:
@@ -2489,97 +2524,8 @@ def _run_plan(
     run_dir = Path(plan["run_dir"])
     profiles: Mapping[str, Profile] = plan["profiles"]
     iset, shared = plan["set"], plan["shared"]
-    if plan["est_usd_total"] > plan["max_usd"]:
-        # Refuse rather than let whichever arms start first spend the budget:
-        # a partial run would hand later arms fewer questions.
-        raise InsightError(
-            f"estimated ${plan['est_usd_total']:.2f} exceeds --max-usd "
-            f"{plan['max_usd']:.2f}; raise the cap or narrow --arms/--questions"
-        )
-    baseline = plan.get("baseline", {})
-    if baseline and prepare_cell is not None:
-        raise InsightError(
-            "the November baseline requires the insight bench's per-question runner"
-        )
-    if (
-        any(p.query_variant for p in profiles.values())
-        and shared.writer_version != WRITER_VERSION
-    ):
-        raise InsightError("query variants require a run with writer-v2")
-    manifest = _manifest(
-        run_dir,
-        iset,
-        shared,
-        profiles,
-        plan["questions"],
-        plan["today"],
-        plan["extractor_model"],
-        plan.get("not_run", {}),
-    )
-    if manifest.get("version") == RUN_VERSION and prepare_cell is None:
-        manifest["budget"] = plan["budget"]
-        assignments = manifest.setdefault("assignments", {})
-        for arm_id, question_ids in plan["assignments"].items():
-            assignments[arm_id] = sorted(
-                set(assignments.get(arm_id, ())) | set(question_ids)
-            )
-    auth_modes = plan["auth_modes"]
-    for arm_id, profile in profiles.items():
-        if not profile.harness:
-            continue
-        entry = manifest["profiles"][arm_id]
-        mode = auth_modes[arm_id]
-        if (
-            "harness_auth" in entry
-            or manifest.get("version") not in ("insight-run-v4", RUN_VERSION)
-        ) and entry.get("harness_auth", "api-key") != mode:
-            raise InsightError(f"harness auth for {arm_id} changed; start a new run")
-        entry["harness_auth"] = mode
-    if baseline:
-        pinned = manifest.setdefault("baseline", {})
-        for arm_id, entry in baseline.items():
-            previous = pinned.get(arm_id, entry)
-            existing = previous["inputs_sha256_by_question"]
-            requested = entry["inputs_sha256_by_question"]
-            if previous["live_arm"] != entry["live_arm"] or any(
-                existing[qid] != requested[qid]
-                for qid in existing.keys() & requested.keys()
-            ):
-                raise InsightError(
-                    f"baseline inputs or counterpart for {arm_id} changed; start a new run"
-                )
-            # Keep the union of assignments when adding questions on resume.
-            assignments = sorted(set(entry["questions"]) | set(previous["questions"]))
-            pinned[arm_id] = {
-                "live_arm": entry["live_arm"],
-                "questions": assignments,
-                "inputs_sha256_by_question": {**existing, **requested},
-            }
+    manifest_path = run_dir / "manifest.json"
     model = None
-    if prepare_cell is None or plan["query_writer_questions"]:
-        manifest.update(
-            max_model_calls=plan["max_model_calls"],
-            model_call_cap_explicit=plan["model_call_cap_explicit"],
-        )
-        model = QueryModel(
-            run_dir,
-            writer,
-            manifest["extractor_model"],
-            plan["max_model_calls"],
-            private=private,
-        )
-    if manifest_fields:
-        manifest.update(manifest_fields)
-    if prepare_cell is None and manifest.get("version") == RUN_VERSION:
-        for _ in read_cells(run_dir, manifest):
-            pass
-    save_json(run_dir / "manifest.json", manifest)
-    version = manifest.get("version", LEGACY_RUN_VERSION)
-    run_date = date.fromisoformat(manifest["run_date"])
-    transport = transport or UrllibTransport()
-    resolver = resolver or CredentialResolver()
-    table = load_price_table()
-    statuses = plan.get("completed_statuses", COMPLETE)
     ledger = Ledger(
         run_dir / "ledger.json",
         max_usd=plan["max_usd"],
@@ -2653,6 +2599,14 @@ def _run_plan(
         settle(record, estimate)
 
     if ledger.unreconciled:
+        manifest = read_json(manifest_path)
+        if prepare_cell is None:
+            model = QueryModel(
+                run_dir,
+                writer,
+                manifest.get("extractor_model"),
+                plan["max_model_calls"],
+            )
         return summary()
     if plan["query_writer_questions"] and writer is None:
         raise InsightError(
@@ -2666,6 +2620,106 @@ def _run_plan(
         raise InsightError(
             "followup requires the shared query model; pin --extractor-model"
         )
+    if plan["est_usd_total"] > plan["max_usd"]:
+        # Refuse rather than let whichever arms start first spend the budget:
+        # a partial run would hand later arms fewer questions.
+        raise InsightError(
+            f"estimated ${plan['est_usd_total']:.2f} exceeds --max-usd "
+            f"{plan['max_usd']:.2f}; raise the cap or narrow --arms/--questions"
+        )
+    baseline = plan.get("baseline", {})
+    if baseline and prepare_cell is not None:
+        raise InsightError(
+            "the November baseline requires the insight bench's per-question runner"
+        )
+    if (
+        any(p.query_variant for p in profiles.values())
+        and shared.writer_version != WRITER_VERSION
+    ):
+        raise InsightError("query variants require a run with writer-v2")
+    manifest = _manifest(
+        run_dir,
+        iset,
+        shared,
+        profiles,
+        plan["questions"],
+        plan["today"],
+        plan["extractor_model"],
+        plan.get("not_run", {}),
+    )
+    if manifest.get("version") == RUN_VERSION and prepare_cell is None:
+        manifest["budget"] = plan["budget"]
+        assignments = manifest.setdefault("assignments", {})
+        for arm_id, question_ids in plan["assignments"].items():
+            assignments[arm_id] = sorted(
+                set(assignments.get(arm_id, ())) | set(question_ids)
+            )
+    auth_modes = plan["auth_modes"]
+    for arm_id, profile in profiles.items():
+        if not profile.harness:
+            continue
+        entry = manifest["profiles"][arm_id]
+        mode = auth_modes[arm_id]
+        if (
+            "harness_auth" in entry
+            or manifest.get("version") not in ("insight-run-v4", RUN_VERSION)
+        ) and entry.get("harness_auth", "api-key") != mode:
+            raise InsightError(f"harness auth for {arm_id} changed; start a new run")
+        entry["harness_auth"] = mode
+    if baseline:
+        pinned = manifest.setdefault("baseline", {})
+        for arm_id, entry in baseline.items():
+            previous = pinned.get(arm_id, entry)
+            existing = previous["inputs_sha256_by_question"]
+            requested = entry["inputs_sha256_by_question"]
+            if previous["live_arm"] != entry["live_arm"] or any(
+                existing[qid] != requested[qid]
+                for qid in existing.keys() & requested.keys()
+            ):
+                raise InsightError(
+                    f"baseline inputs or counterpart for {arm_id} changed; start a new run"
+                )
+            # Keep the union of assignments when adding questions on resume.
+            assignments = sorted(set(entry["questions"]) | set(previous["questions"]))
+            pinned[arm_id] = {
+                "live_arm": entry["live_arm"],
+                "questions": assignments,
+                "inputs_sha256_by_question": {**existing, **requested},
+            }
+    if prepare_cell is None or plan["query_writer_questions"]:
+        manifest.update(
+            max_model_calls=plan["max_model_calls"],
+            model_call_cap_explicit=plan["model_call_cap_explicit"],
+        )
+        model = QueryModel(
+            run_dir,
+            writer,
+            manifest["extractor_model"],
+            plan["max_model_calls"],
+            private=private,
+        )
+    if manifest_fields:
+        manifest.update(manifest_fields)
+    if prepare_cell is None and manifest.get("version") == RUN_VERSION:
+        for _ in read_cells(run_dir, manifest):
+            pass
+    version = manifest.get("version", LEGACY_RUN_VERSION)
+    run_date = date.fromisoformat(manifest["run_date"])
+
+    def check_study_day():
+        current_date = plan.get("today_override") or datetime.now(UTC).date()
+        if manifest.get("baseline") and current_date != run_date:
+            raise InsightError(
+                f"November comparison calls are limited to {run_date} UTC"
+            )
+
+    if any(not cell["done"] for cell in plan["cells"]):
+        check_study_day()
+    transport = transport or UrllibTransport()
+    resolver = resolver or CredentialResolver()
+    table = load_price_table()
+    save_json(manifest_path, manifest)
+    statuses = plan.get("completed_statuses", COMPLETE)
     if followup_model is None and model is not None:
         followup_model = model.gap
     invalid_questions = set()
@@ -2673,6 +2727,7 @@ def _run_plan(
         path = run_dir / "query-writer" / f"{qid}.json"
         if path.is_file():
             continue  # The plan may predate a concurrent invocation that completed.
+        check_study_day()
         try:
             out = write_queries(model, shared, iset.question(qid))
         except ModelCallLimit:
@@ -2890,6 +2945,7 @@ def _run_plan(
                 and (prepare_cell is None or key in prepared)
                 and not _completed(cell_path(run_dir, qid, arm_id), statuses)
             ):
+                check_study_day()
                 one(arm_id, qid)
                 if ledger.unreconciled:
                     return summary()

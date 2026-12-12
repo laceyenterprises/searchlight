@@ -903,7 +903,8 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
              f"judge {_model(run['judge'])}; seed {run['seed']}; comparable key `{run['comparable_key']}`. "
              f"{md_link('Interactive dashboard', base + 'dashboard.html')} | "
              f"{md_link('summary.json', base + 'summary.json')}", ""]
-    if versions := summary.get("method_versions"):
+    versions = summary.get("method_versions") or {}
+    if versions:
         lines += [_method_versions_line(versions), ""]
     if summary["set"]["sponsor"]:
         s = summary["set"]["sponsor"]

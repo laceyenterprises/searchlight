@@ -8,15 +8,25 @@ import socket
 import ssl
 import urllib.error
 from dataclasses import replace
+from datetime import date
 from pathlib import Path
 
 import pytest
-from conftest import KEYS, Transport, _plan, _run
+from conftest import KEYS, MODULE_ROOT, Transport, _plan, _run
 
 from sew.cli import main
 from sew.cost_model import load_price_table
-from sew.insight.catalog import load_profiles
-from sew.insight.run import _cost, execute_cell, read_json, run, write_json
+from sew.insight.catalog import InsightError, load_profiles
+from sew.insight.run import (
+    _cost,
+    dry_run_view,
+    execute_cell,
+    plan_run,
+    read_json,
+    reconcile_submission,
+    run,
+    write_json,
+)
 from sew.providers import CredentialResolver, HttpResponse
 
 
@@ -675,6 +685,91 @@ def test_ambiguous_submit_stops_budget_and_resume_before_other_cells(tmp_path):
     assert result["spent_usd"]["exa.search"] == 0.03
 
 
+def test_other_run_cannot_bypass_pending_or_unreconciled_spend(tmp_path):
+    class Interrupted(BaseException):
+        pass
+
+    class InterruptedResponse:
+        def request(self, *args, **kwargs):
+            raise Interrupted
+
+    options = {"arms": ["exa.search"], "question_ids": ["Q1"]}
+    original = _plan(tmp_path, **options)
+
+    def next_day_plan():
+        return plan_run(
+            original["set"],
+            **options,
+            profile_dir=tmp_path / "profiles",
+            state_root=tmp_path / "state",
+            today=date(2026, 11, 12),
+        )
+
+    alternate = next_day_plan()
+    assert alternate["run_id"] != original["run_id"]
+    with pytest.raises(Interrupted):
+        run(
+            original,
+            transport=InterruptedResponse(),
+            resolver=CredentialResolver(environ=KEYS),
+            progress=None,
+        )
+    run_dir = Path(original["run_dir"])
+    manifest = (run_dir / "manifest.json").read_bytes()
+    assert read_json(run_dir / "ledger.json")["pending"]["submitted"]
+    with pytest.raises(InsightError, match=f"--run {original['run_id']}"):
+        next_day_plan()
+    transport = Transport()
+    with pytest.raises(InsightError, match=f"--run {original['run_id']}"):
+        run(alternate, transport=transport)
+    assert not Path(alternate["run_dir"], "manifest.json").exists()
+
+    recovered = run(original, transport=transport)
+    assert recovered["stopped"]["question_id"] == "Q1"
+    assert (run_dir / "manifest.json").read_bytes() == manifest
+    with pytest.raises(InsightError, match=f"--run {original['run_id']}"):
+        next_day_plan()
+    assert not transport.calls
+    reconcile_submission(run_dir, "Q1/exa.search", 0.01)
+    assert next_day_plan()["run_id"] == alternate["run_id"]
+
+
+def test_baseline_resume_shows_saved_date_and_refuses_later_calls(tmp_path):
+    class UnchargedFailure:
+        def request(self, *args, **kwargs):
+            return HttpResponse(429, {})
+
+    options = {
+        "arms": ["brave.search"],
+        "question_ids": ["Q01"],
+        "baseline_profile_dir": MODULE_ROOT / "config/insight/profiles@2026-11",
+        "state_root": tmp_path,
+        "run_id": "study",
+    }
+    original = plan_run(
+        "software-factories-2026-11", today=date(2026, 12, 12), **options
+    )
+    run(
+        original,
+        transport=UnchargedFailure(),
+        resolver=CredentialResolver(environ={"SEW_BRAVE_API_KEY": "fixture-key"}),
+        progress=None,
+    )
+    path = Path(original["run_dir"]) / "manifest.json"
+    manifest = path.read_bytes()
+    resumed = plan_run(
+        "software-factories-2026-11", today=date(2026, 12, 13), **options
+    )
+    preview = dry_run_view(resumed)
+    assert preview["run_date"] == "2026-12-12"
+    assert "2026-12-12 UTC" in preview["execution_blocked"]
+    transport = Transport()
+    with pytest.raises(InsightError, match="limited to 2026-12-12 UTC"):
+        run(resumed, transport=transport)
+    assert not transport.calls
+    assert path.read_bytes() == manifest
+
+
 def test_ambiguous_post_step_stops_before_the_next_cell(tmp_path):
     class LostFetch(Transport):
         def request(self, method, url, **kwargs):
@@ -711,10 +806,13 @@ def test_rejected_streamed_or_async_submit_is_one_attempt(arm):
     assert not cell["retries"] and cell["cost"]["usd"] == 0
 
 
-def test_paid_get_with_lost_response_is_not_retried():
+@pytest.mark.parametrize("server_response", [None, HttpResponse(503, {})])
+def test_paid_get_with_ambiguous_response_is_not_retried(server_response):
     class LostResponse:
         def request(self, method, *args, **kwargs):
             assert method == "GET"
+            if server_response is not None:
+                return server_response
             raise TimeoutError
 
     cell = execute_cell(

@@ -1078,13 +1078,9 @@ def _insight_run(args):
         raise SchemaError(f"an insight run makes paid provider calls; set {LIVE_ENV}=1 (or --dry-run)")
     model_id = plan.get("extractor_model", args.extractor_model)
     needs_writer = plan["query_writer_questions"] or plan.get("followup_cells")
-    if needs_writer and not model_id:
-        raise SchemaError(
-            "pin --extractor-model: it writes the shared queries and is the extractor"
-        )
     selected_auth = (
         _claude_provider_auth(args, [args.extractor_harness])
-        if needs_writer or args.claude_broker_provider
+        if (needs_writer and model_id) or args.claude_broker_provider
         else None
     )
 
@@ -1099,7 +1095,9 @@ def _insight_run(args):
         )
 
     result = run(
-        plan, writer=writer, claude_broker_provider=args.claude_broker_provider
+        plan,
+        writer=writer if model_id else None,
+        claude_broker_provider=args.claude_broker_provider,
     )
     print(json.dumps(result, indent=2, sort_keys=True))
     return int("stopped" in result)

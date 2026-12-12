@@ -62,8 +62,8 @@ sew insight publish --run software-factories-2026-11-20261111 --to reports/2026-
   - `--questions Q01,Q24` limits the questions.
   - `--arm-max-usd` caps each arm; the default cap is twice the arm's estimate.
   - `--arm-cap-multiplier 1.3` sets the pre-submission arm cap at 130% of the estimate for its
-    assigned questions. Resume includes the arm's earlier assignments and reuses the saved
-    run cap and arm cap settings when the flags are omitted.
+    assigned questions. It excludes `--arm-max-usd`. Resume includes the arm's earlier
+    assignments and reuses the saved run cap and arm cap settings when the flags are omitted.
   - Start with one question across the selected arms (`--questions Q01`). The dry run shows its
     estimated cost and lists the unverified fields to check.
 - **The extractor model** (`--extractor-model`) is fixed for the whole run. It is recorded in the
@@ -91,7 +91,10 @@ arm and hash. Add `--baseline-profile-dir config/insight/profiles@2026-11` in a 
 selected live search arms with the published November search requests. The baseline uses the original
 question assignments and stored transforms, including the Q24 publication window, and adds `.nov26`
 to its cell ids. Use the same flags when resuming. Both groups receive the live content budgets and
-grading. [December pre-registration](preregistration-2026-12.md)
+grading. The runner starts new cells and query writing only on the UTC date saved in the manifest.
+Dry runs show that saved date and flag a later-day resume with work left. You can still recover
+an interrupted reservation, reconcile spend, grade and report after that date.
+[December pre-registration](preregistration-2026-12.md)
 
 Supply the study's seed and both model identities explicitly when grading:
 
@@ -265,17 +268,22 @@ enforces these rules:
      where one exists (Exa `/stop`), and scored on what it gathered. It is never re-run with a larger
      budget.
    - Status and result polling GETs back off on transient failures. Paid search and fetch GETs
-     get one attempt. Streamed and asynchronous submissions get one attempt. Other synchronous
-     POSTs may retry HTTP 429. Receipts record each retry's stage, attempt and reason.
+     get one attempt. A 5xx on a paid GET deliberately stops the run for reconciliation because
+     it does not establish whether the vendor charged for the request. Streamed and asynchronous
+     submissions get one attempt. Other synchronous POSTs may retry HTTP 429. Receipts record each
+     retry's stage, attempt and reason.
    - The runner saves the reservation and submission marker before the provider call. On interruption
      it settles a saved receipt once or retains the estimate for an ambiguous cell. An async receipt
      preserves the vendor run handle when available. Definite pre-send failures are uncharged and
      remain eligible on resume.
-   - An ambiguous submission stops the run. If a process interrupted it, resume the original command
-     to settle the interrupted reservation and surface the stopped cell. Confirm the total charge and
-     that any queued or active work has ended with the vendor. Record the verified cell total with
+   - An ambiguous submission stops the run. The runner blocks other runs of the same set in the
+     same runs directory while a reservation is pending or spend is unreconciled. If a process
+     interrupted the run, repeat the original command with `--run RUN` using the original run ID
+     to settle the interrupted reservation and surface the stopped cell. Confirm the total charge
+     and that any queued or active work has ended with the vendor. Record the verified cell total with
      `sew insight reconcile --run RUN --cell Q01/ARM --actual-usd AMOUNT`. The command preserves
-     the original receipt, records the adjustment in the ledger and permits resuming the other cells.
+     the original receipt and records the adjustment in the ledger. To resume eligible cells, use
+     `--run RUN` again so the command keeps the original ledger and assignments across UTC dates.
    - `empty` cells have no usable result or answer text. `refused` cells have an explicit refusal.
      Both are coverage failures and are excluded from scored question samples. Resuming the same
      run keeps these completed cells and makes no new provider call for them.

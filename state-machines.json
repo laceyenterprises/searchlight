@@ -780,7 +780,7 @@
       "field": "insight/run.py COMPLETE; insight cell status",
       "owner": "tools/searchlight",
       "disposition": "owned/derived",
-      "reason": "Insight cells are stored result snapshots. Resume skips completed cells. An unreconciled paid submission stops the run until the ledger records verified spend. Empty and refused cells count against coverage."
+      "reason": "Insight cells are stored result snapshots. Resume skips completed cells. A pending reservation or unreconciled paid submission blocks other runs of the same set in the same runs directory. Recover the original reservation before resuming and record verified spend for ambiguous submissions. November comparisons admit new cells only on the saved UTC study date. Empty and refused cells count against coverage."
     },
     {
       "field": "EVALUATION_OUTCOMES; gap/brief_grade.py status; agreement measured/not_measured; verify JUnit statuses",

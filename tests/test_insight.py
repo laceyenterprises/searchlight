@@ -126,8 +126,10 @@ def test_run_records_cells_and_never_writes_a_key(tmp_path):
 
 
 def test_query_writer_runs_once_and_feeds_only_its_arms(tmp_path):
+    rejected = _plan(tmp_path, arms=["parallel.search"])
     with pytest.raises(InsightError, match="query-writer"):
-        _run(tmp_path, arms=["parallel.search"])
+        run(rejected)
+    assert not (Path(rejected["run_dir"]) / "manifest.json").exists()
     calls: list[dict] = []
 
     def writer():
@@ -150,6 +152,18 @@ def test_query_writer_runs_once_and_feeds_only_its_arms(tmp_path):
     assert cell["items"][0]["page_text"] == PAGES["https://b.example/2"].strip()
     _run(tmp_path, arms=["parallel.search"], writer=writer)  # resume: no rewrite
     assert len(calls) == 2
+
+
+def test_failed_resume_precondition_keeps_manifest(tmp_path):
+    plan, _ = _run(tmp_path, arms=["exa.search"], question_ids=["Q1"])
+    manifest_path = Path(plan["run_dir"]) / "manifest.json"
+    original = manifest_path.read_bytes()
+    rejected = _plan(
+        tmp_path, arms=["parallel.search"], question_ids=["Q2"], max_usd=99
+    )
+    with pytest.raises(InsightError, match="query-writer"):
+        run(rejected)
+    assert manifest_path.read_bytes() == original
 
 
 def test_resume_skips_complete_cells_and_retries_the_rest(tmp_path):
@@ -351,6 +365,7 @@ def test_statistics():
 
 
 def test_frozen_group_pairs_only_jointly_scored_questions(tmp_path):
+    from sew.insight.report import render as render_report
     from sew.insight.run import write_json
 
     run_dir, _, _ = _graded(tmp_path)
@@ -370,6 +385,9 @@ def test_frozen_group_pairs_only_jointly_scored_questions(tmp_path):
     )
     assert pair["coverage_excluded"] == {"exa.search": 0, "tavily.search": 1}
     assert "### Frozen 2026-11" in Path(bundle["report"]).read_text()
+    summary.pop("method_versions")
+    assert "### Frozen 2026-11" in render_report(summary)
+    assert "### Frozen 2026-11" in render_report({**summary, "method_versions": None})
 
 
 def test_entirely_uncited_arm_explains_zero_on_report_and_site(tmp_path, monkeypatch):
