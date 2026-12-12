@@ -229,9 +229,9 @@ def _step_cost(cell, arm, search, tools):
         if _identity(account)[0] in {"linkedin", "x"}
         for kind in _groups(cell.task)
     )
-    from ..insight.catalog import CREDIT_USD
+    from ..insight.catalog import credit_reservation_rate
 
-    return credits * Decimal(str(CREDIT_USD["firecrawl"]))
+    return credits * Decimal(str(credit_reservation_rate("firecrawl")))
 
 
 def plan_run(

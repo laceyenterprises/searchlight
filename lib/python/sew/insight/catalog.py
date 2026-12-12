@@ -19,6 +19,7 @@ import math
 import re
 from dataclasses import dataclass, field
 from datetime import date, timedelta
+from functools import cache
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -46,13 +47,6 @@ KEY_SLOTS = {
 NATIVE_HARNESSES = {"claude-native": "claude-code", "codex-native": "codex"}
 VENDOR_TERMS_STATUS = "not run: vendor terms"
 _GEMINI_PLATFORM_TOOLS = {"google_search": "googleSearch", "url_context": "urlContext"}
-# Legacy reservation callers use the account-independent bound from the table.
-# Insight prices observed credits using Profile.credit_price.
-CREDIT_USD = {
-    vendor: row.get("usd_per_credit_upper_bound", row["usd_per_credit"])
-    for vendor, row in load_price_table().vendors.items()
-    if row["meter"] == "credits"
-}
 WRITER_SLOTS = frozenset({"OBJECTIVE", "KEYWORD_QUERIES"})
 SUCCESS_STATES = frozenset({"completed", "succeeded", "success", "done"})
 _PLACEHOLDER = re.compile(r"\{\{([A-Z_]+)(\.\.\.)?\}\}")
@@ -63,6 +57,17 @@ _STOPWORDS = frozenset(
     were what when where which who whom why will with within without about across any each
     other our your you we us also both more most some very""".split()
 )
+
+
+@cache
+def _default_price_table() -> PriceTable:
+    return load_price_table()
+
+
+def credit_reservation_rate(vendor: str) -> float:
+    """Use the account-independent upper bound for legacy reservations."""
+    row = _default_price_table().vendors[vendor]
+    return row.get("usd_per_credit_upper_bound", row["usd_per_credit"])
 
 
 class InsightError(SchemaError):
@@ -119,7 +124,6 @@ class Profile:
     top_k: int = 10
     pace_seconds: float = 0.0
     timeout_seconds: float = 120.0
-    concurrency: int = 1
     default_arm: bool = True
     variant: str | None = None
     harness: str | None = None
@@ -138,7 +142,7 @@ class Profile:
 
     @property
     def usd_per_credit(self) -> float | None:
-        return self.credit_price(load_price_table()).get("credit_usd")
+        return self.credit_price(_default_price_table()).get("credit_usd")
 
     def credit_price(self, table: PriceTable) -> dict[str, Any]:
         entry = table.vendors.get(self.credential or self.arm, {})
@@ -392,7 +396,6 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
         post_steps=tuple(steps), poll=poll,
         top_k=int(doc.get("top_k") or 10), pace_seconds=float(doc.get("pace_seconds") or 0.0),
         timeout_seconds=timeout or (1800.0 if poll else 120.0),
-        concurrency=int(doc.get("concurrency") or (4 if poll else 1)),
     )
 
 

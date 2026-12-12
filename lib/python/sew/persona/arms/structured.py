@@ -15,7 +15,7 @@ from uuid import uuid4
 
 from ...async_poll import is_valid_async_run_handle
 from ...domain_surfaces import resolve_domain_surface
-from ...insight.catalog import CREDIT_USD, KEY_SLOTS
+from ...insight.catalog import KEY_SLOTS, credit_reservation_rate
 from ...insight.run import send_http_request
 from ...meter_pricing import measured_spend
 from ...providers import (
@@ -522,7 +522,7 @@ class StructuredArms:
         ):
             credits = fallback.credits
         if usd is None and firecrawl and credits is not None:
-            usd = credits * CREDIT_USD["firecrawl"]
+            usd = credits * credit_reservation_rate("firecrawl")
         if usd is None or not math.isfinite(usd):
             return replace(fallback, credits=credits)
         return Cost(usd, credits, "measured")
@@ -652,7 +652,7 @@ class StructuredArms:
         ]
         options = {"alexandria": [call for _, _, call in selected]}
         bound = (
-            sum(tool.max_credits for _, tool, _ in selected) * CREDIT_USD["firecrawl"]
+            sum(tool.max_credits for _, tool, _ in selected) * credit_reservation_rate("firecrawl")
         )
         key, _ = self.resolver.resolve(KEY_SLOTS["FIRECRAWL_API_KEY"])
         response, cost = self._paid_request(

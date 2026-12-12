@@ -17,6 +17,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import socket
 import threading
 import time
 import urllib.error
@@ -270,27 +271,44 @@ def send_http_request(
     sleep: Callable[[float], None],
     retries: int = 3,
     on_retry: Callable[[int, str], None] | None = None,
+    retry_post_429: bool = False,
+    on_submission: Callable[[bool], None] | None = None,
 ) -> tuple[HttpResponse | None, str | None]:
-    """Retry only idempotent GETs, with backoff on transient failures."""
+    """Back off on transient GET failures and, when enabled, rejected POSTs."""
     url, body = request_target(method, url, body)
-    retries = retries if method == "GET" else 0
+    retryable_codes = (
+        RETRY_CODES if method == "GET" else {429} if method == "POST" and retry_post_429 else ()
+    )
     response, error = None, None
     for attempt in range(retries + 1):
         try:
+            if on_submission is not None:
+                on_submission(True)
             response, error = transport.request(
                 method, url, headers=headers, json_body=body, timeout_seconds=timeout
             ), None
         except urllib.error.HTTPError as exc:
             response, error = HttpResponse(exc.code, http_error_body(exc)), None
         except RequestBlocked:
+            if on_submission is not None:
+                on_submission(False)
             return None, "blocked_term"
         except (OSError, IncompleteRead) as exc:
-            response, error = (
-                None,
-                ("timeout" if is_timeout_error(exc) else "transport_error"),
-            )
-        if response is not None and response.status_code not in RETRY_CODES:
+            response = None
+            cause = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+            if isinstance(cause, (socket.gaierror, ConnectionRefusedError)):
+                error = "pre_send_error"
+                if on_submission is not None:
+                    on_submission(False)
+            else:
+                error = "timeout" if is_timeout_error(exc) else "transport_error"
+        if response is not None and on_submission is not None:
+            if 300 <= response.status_code < 500 and response.status_code != 408:
+                on_submission(False)
+        if response is not None and response.status_code not in retryable_codes:
             return response, None
+        if response is None and method != "GET":
+            return None, error
         if attempt < retries:
             if on_retry is not None:
                 reason = (
@@ -677,8 +695,10 @@ def _post_steps(
                 timeout=120.0,
                 sleep=sleep,
                 on_retry=partial(trace, "post_step"),
+                retry_post_429=True,
             )
-            calls += 1
+            if got is None or got.status_code != 429:
+                calls += 1
             if got is not None:
                 observe(got.body, include_usage=False)
             if got is None or got.status_code >= 300:
@@ -719,6 +739,8 @@ def execute_cell(
     clock: Callable[[], float] = time.monotonic,
     avoid_domains: tuple[str, ...] | None = None,
     price_table: PriceTable | None = None,
+    on_submission: Callable[[bool], None] | None = None,
+    on_async_handle: Callable[[str], None] | None = None,
 ) -> dict[str, Any]:
     if profile.terms_pending:
         return {
@@ -753,6 +775,10 @@ def execute_cell(
     except CredentialUnavailable as exc:
         return {**record, "status": "unavailable", "error_class": "missing_credential",
                 "detail": str(exc)[:200]}
+    if on_submission is not None and (profile.harness or profile.max_resumes is not None):
+        # Native helpers manage their own multi-step submissions. Once entered,
+        # an interrupt can leave paid work in flight.
+        on_submission(True)
     if profile.harness:
         from .native import harness_cell
 
@@ -800,12 +826,19 @@ def execute_cell(
         timeout=180.0 if profile.poll else profile.timeout_seconds,
         sleep=sleep,
         on_retry=partial(trace, "submit"),
+        retry_post_429=True,
+        on_submission=on_submission,
     )
-    if response is not None:
-        observe(response.body)
     status = (
         classify_http_status(response.status_code) if response is not None else error
     )
+    handle = None
+    if status == "ok" and profile.poll:
+        handle = _run_handle(profile.poll, response.body)
+        if on_async_handle is not None and is_valid_async_run_handle(handle) and secret not in handle:
+            on_async_handle(handle)
+    if response is not None:
+        observe(response.body)
     # A lost POST response may hide a paid call.
     uncertain_submission = profile.method == "POST" and (
         error in {"timeout", "transport_error"}
@@ -816,10 +849,9 @@ def execute_cell(
     )
     accepted, stopped = status == "ok" or uncertain_submission, False
     if status == "ok" and profile.poll:
-        first = response
         response, error, stopped = _poll(
             profile,
-            first,
+            response,
             transport,
             headers,
             t0 + profile.timeout_seconds,
@@ -830,7 +862,7 @@ def execute_cell(
         )
         record["submission_accepted"] = True
         if error in _ASYNC_GUARD_ERRORS:
-            record["async_run_handle"] = _run_handle(profile.poll, first.body)
+            record["async_run_handle"] = handle
         status = "timeout" if error == "poll_timeout" else ("failed" if error else "ok")
     final = response.body if response is not None else None
     cost_calls, billed, items = (
@@ -1249,6 +1281,17 @@ def _run_plan(
                 "cost": {"usd": 0.0, "basis": "none", **credit_price},
             })
             return
+        possibly_billed = False
+
+        def track_submission(value):
+            nonlocal possibly_billed
+            possibly_billed = value
+
+        def save_async_handle(handle):
+            if reservation is not None:
+                reservation["async_run_handle"] = handle
+                ledger._save()
+
         try:
             record = execute_cell(
                 profile,
@@ -1259,15 +1302,19 @@ def _run_plan(
                 sleep=sleep,
                 avoid_domains=avoid_domains,
                 price_table=table,
+                on_submission=track_submission,
+                on_async_handle=save_async_handle,
             )
         except Exception as exc:  # noqa: BLE001 - one bad cell must not end the run
             record = {
-                **identity,
+                **(reservation or identity),
                 "status": "error",
                 "error_class": f"runner_exception:{type(exc).__name__}",
-                "cost": estimate_cost,
+                "cost": estimate_cost if possibly_billed else {
+                    "usd": 0.0, "basis": "none", **credit_price,
+                },
             }
-            if profile.method == "POST":
+            if profile.method == "POST" and possibly_billed:
                 record["uncertain_submission"] = True
         if reservation:
             record["reservation_id"] = reservation["reservation_id"]
