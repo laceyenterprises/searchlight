@@ -1,0 +1,18 @@
+{
+  "arm": "firecrawl",
+  "operation": "search",
+  "endpoint": "POST https://api.firecrawl.dev/v2/search",
+  "headers": {"Authorization": "Bearer <FIRECRAWL_API_KEY>"},
+  "params": {"query": "{{QUERY}}", "limit": 10, "sources": [{"type": "web"}], "scrapeOptions": {"formats": [{"type": "markdown"}], "onlyMainContent": true, "parsers": [{"type": "pdf", "maxPages": 10}]}, "ignoreInvalidURLs": true},
+  "freshness_overlay": {"tbs": "cdr:1,cd_min:{{AFTER_DATE_MDY}},cd_max:{{RUN_DATE_MDY}}"},
+  "query_transform": "verbatim",
+  "text_fields": ["highlights", "description", "summary", "markdown"],
+  "pace_seconds": 0.2,
+  "est_cost_usd_per_question": 0.036,
+  "unverified_fields": {"scrapeOptions.parsers": {"unverified": true, "note": "The V2 server schema accepts the PDF parser maxPages option. Confirm credits and evidence on a PDF in smoke if returned."}},
+  "variant": "loop2",
+  "variant_of": "firecrawl.search",
+  "query_transform_notes": "Gap-directed follow-ups should add verified evidence beyond the first Search and Scrape request.",
+  "followup": {"model": "{{EXTRACTOR_MODEL}}", "max_queries": 2},
+  "docs": [{"url": "https://docs.firecrawl.dev/features/search", "read_on": "2026-11-11", "supports": "one-step scrapeOptions, don't answer from snippets, tbs, credits"}]
+}

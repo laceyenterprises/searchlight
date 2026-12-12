@@ -1,14 +1,14 @@
 # Search API best practices for the unique-insight bake-off
 
-Read on 2026-11-11. Every doc cited below was read on that day unless a row says otherwise. The frozen request
-bodies are in `config/insight/profiles/<arm>.<operation>.json`, and the shared transforms and templates (query-writer, research
-brief, extractor brief) are in `config/insight/profiles/_shared.json`. Any field we could not confirm from the docs carries an
+The November requests and shared prompts are in `config/insight/profiles@2026-11/`. The live profiles
+and their shared prompts are in `config/insight/profiles/`. The December audit records the vendor-document
+read dates for the updated settings. Any field we could not confirm from the docs carries an
 `unverified_fields` entry in its profile.
 
 **Workload.** Natural-language research questions of 154 to 328 characters and 19 to 44 words
 (`catalogs/insight/software-factories-2026-11.json`). Most are multi-part. One (Q24) carries `freshness_days: 60`. Every
 question fits every vendor's query limit verbatim. The tightest limits are Firecrawl (500 chars) and Brave LLM
-Context (600 chars, 75 words).
+Context (400 characters, 50 words).
 
 **Two operations per vendor:**
 - **search**: the vendor's retrieval, plus any page-fetch step its docs prescribe. Our fixed extractor model then
@@ -27,13 +27,13 @@ Context (600 chars, 75 words).
 | Answer | `POST /answer` | Models `exa`, `exa-pro`, `exa-research` and `exa-fast`. $5 per 1k. Not deprecated. |
 | Agent | `POST /agent/runs`, `GET /agent/runs/{id}`, `/cancel`, `/stop`, `/events` | Efforts: `minimal`, `low`, `medium`, `high`, `xhigh`, `auto` (the default) and `ultra`. |
 | findSimilar | `POST /findSimilar` | **Deprecated.** The spec says to "prefer `/search` with a query describing the source". |
-| Research (`/research/v1`) | none | Not in the current docs index or OpenAPI. Agent and Deep Search replace it. |
+| Research (`/research/v1`) | retired | Retired April 1, 2026. Use Agent or Deep Search. |
 | Websets, Monitors, Batches | `/v0/websets/*`, `/monitors`, `/batches` (beta) | Not relevant to this workload. |
 
 ### Recommended parameters
 **search** (`exa.search.json`): `type: "auto"`, `numResults: 10` and `contents.highlights: {dynamic: true}`, sent with
-the header `Exa-Beta: dynamic-highlights-2026-08-28`. A post-step then calls `/contents` with
-`text.maxCharacters: 20000` on the top 3 results.
+the header `Exa-Beta: dynamic-highlights-2026-08-28`. The live request also includes `contents.text` for
+all ten results. Verify stacked content billing with `costDollars.total`. [Contents](https://exa.ai/docs/contents/quickstart.md)
 - `auto` is the type for "ranked pages from a well-formed query" when the application does its own reasoning.
   Use `deep` for synthesis or structured outputs, and `lite` only when cost or latency matters most. Exa's advice
   is to change the search mode last, because "a different mode can't fix an underspecified query".
@@ -58,27 +58,25 @@ the header `Exa-Beta: dynamic-highlights-2026-08-28`. A post-step then calls `/c
 - Use natural language: "Describe the pages you want rather than listing keywords. Include the subject, source
   type, and time period." Put domain limits in `includeDomains`, never `site:`.
 - `objective` (up to 4,096 chars) is optional on `/search`. It says "which documents should rank first, which
-  should be excluded, and what specific facts or figures to pull". The primary profile omits it; variant EXA-S-OBJ
-  adds the shared objective.
-- `additionalQueries` (1 to 10) works only with the deep types, and Exa warns against "minor rephrasings".
+  should be excluded, and what specific facts or figures to pull". The `exa.search.deep` variant adds the shared objective and keyword queries.
+- `additionalQueries` (up to 5 in the published SDK) works only with the deep types, and Exa warns against "minor rephrasings".
   [Deep Search](https://exa.ai/docs/search/deep-search.md)
 
 ### Freshness and content controls
 - **Recency:** use `startPublishedDate`/`endPublishedDate`. Don't use `maxAgeHours` for recency; it controls cache
   age (`0` = live, `-1` = cache only). `lite` rejects `maxAgeHours`. `livecrawl` is deprecated, so never send it
   together with `maxAgeHours`.
-- **Content:** highlights are relevance-sized. On SimpleQA, 500 chars of highlights matched the accuracy of the
-  first 8,000 chars of text. `text` is positional, reading from the top of the page (`maxCharacters` 1 to 1M;
+- **Content:** highlights are relevance-sized. On SimpleQA, 500 characters of standard per-page highlights matched the accuracy of the first
+  8,000 characters of text. `text` is positional, reading from the top of the page (`maxCharacters` 1 to 1M;
   `verbosity` compact, standard or full). Use `/contents` for depth.
 
 ### Rate limits, pricing and pitfalls
-- `/search` and `/answer` allow 10 QPS; the deep types 5 QPS; `/contents` 100 QPS. `/agent/runs` allows 5 QPS and
-  50 active runs. Each POST counts as 2 requests, and polling is free.
+- Rate limits depend on plan and search tier. Check the Search, Deep and Agent limits against the account
+  before choosing request pace.
   [Billing and Rate Limits](https://exa.ai/docs/admin/billing.md)
 - Prices per 1k: lite $4; auto and fast $7; deep-lite and deep $12; deep-reasoning $15 (legacy). Each result
   beyond 10 adds $1. Contents cost $1 per 1k pages per content type. Answer costs $5.
-- Per question at the chosen settings: about **$0.010** for search (up to $0.020 if highlights bill per page) and
-  **$0.50** for research.
+- Budget **$0.017** for the live search while confirming stacked views. The fixed Agent Medium effort is **$0.10**.
 - Pitfalls: remove deprecated fields (`numSentences`, `highlightsPerUrl`, `livecrawl`, `startCrawlDate`,
   `includeText`, `useAutoprompt`). Log `warnings` but never pass them to a model; pass `notices` to the model.
   `resolvedSearchType` is deprecated and may be empty. `highlights.maxCharacters` is incompatible with
@@ -96,7 +94,7 @@ day, ["Lite search, recommended search types, and warnings"](https://docs.exa.ai
 - a larger embedding model ("more compute and data than any previous model"), applied to all search types;
 - billions of new documents, with Exa claiming 2T+ URLs tracked and 100B pages served;
 - **Exa Lite**, a new type at $4 per 1k on the same index as Auto ($7) with less compute per query;
-- **Dynamic Highlights announced as GA "at no additional charge"**;
+- **Dynamic Highlights available as a research preview**;
 - recommended types `lite`/`auto`/`deep`, with `fast`/`instant`/`deep-reasoning` kept as legacy at their old prices
   (suggested moves: `instant` to `lite`, `fast` to `lite` or `auto`, `deep-reasoning` to `deep` or Exa Agent);
 - new `warnings` and `notices` arrays on responses.
@@ -108,7 +106,7 @@ Exa's own benchmarks (vs. Perplexity, Brave and Parallel) are self-run, and the 
 - The research arm stays the Exa Agent, which predates 3.0 (June 2026), with `ultra` and `/stop` added on
   2026-09-24.
 - Deep Search (`type: "deep"` with `systemPrompt`, `outputSchema` and `additionalQueries`) sits between search and
-  research. We pre-register it as variant EXA-D, not a third arm. It returns `output.content` and `output.grounding`
+  research. The December matrix includes it as `exa.search.deep`. It returns `output.content` and `output.grounding`
   and is synchronous, at $12 per 1k.
 
 **Does it change the search profile?** Yes, in two ways:
@@ -124,8 +122,7 @@ the header. If Exa retires the header, a request could fail; the profile flags t
 **Does it change the cost model?**
 - Auto is still $7 per 1k, and Dynamic Highlights carries "no additional charge".
 - The post also says Auto's price covers "candidate generation, highlights, and ranking". That suggests highlights
-  on `/search` may not bill per page, but the pricing page doesn't say so. The estimate is $0.010, with $0.020 as
-  the upper bound.
+  on `/search` may not bill per page, but pricing guidance differs for stacked views. The search profile declares a provisional estimate.
 - `price-table.yaml` needs `search:lite: 0.004`, and `instant`, `fast` and `deep-reasoning` relabelled as legacy.
 - Agent pricing is unchanged by 3.0: fixed efforts plus metered `auto`/`ultra`.
 
@@ -180,7 +177,7 @@ stays synchronous (`stream: true` works only with `outputSchema`).
 
 ### Recommended parameters
 **search** (`parallel.search.json`): `objective` plus 2 to 3 `search_queries`, `mode: "advanced"`, `client_model`,
-`session_id` and `advanced_settings.max_results: 10`. A post-step calls `/v1/extract` on the top 3 with the same
+`session_id`, top-level `max_chars_total: 50000` and `advanced_settings.max_results: 10`. A post-step calls `/v1/extract` on the top 3 with the same
 objective, queries and `session_id`, and `advanced_settings.full_content: true`.
 - `advanced` is for "multi-hop background agents that can tolerate extra latency", with deep research as an
   example. [Modes](https://docs.parallel.ai/search/modes.md)
@@ -196,7 +193,7 @@ Poll the run, then fetch `/result`.
 - The auto schema produces Deep Research-style output, with nested FieldBasis citations, only on `pro` and above.
   [Task Spec](https://docs.parallel.ai/task-api/guides/specify-a-task.md)
 - The Responses API at `high` ($0.25) is the documented synchronous alternative, pre-registered as variant
-  PAR-R-RESP.
+  `parallel.research.responses`. Medium and Auto are documented. The usage field can be null.
 
 ### Query writing
 - `objective`: a natural-language goal of up to 5,000 chars that includes context and source or freshness needs.
@@ -209,11 +206,11 @@ Poll the run, then fetch `/result`.
 ### Freshness and content controls
 - Recency: `advanced_settings.source_policy.after_date` (YYYY-MM-DD). `include_domains` and `exclude_domains`
   together allow at most 200 entries.
+- Task accepts a date floor with enforcement undocumented. Responses documents domain filters.
 - Cache: `fetch_policy.max_age_seconds` (minimum 600), `timeout_seconds` and `disable_cache_fallback`. Live
   fetching "noticeably increases latency", so leave it unset.
 - Content: excerpts are on by default. `max_chars_total` is top-level and sized dynamically by default.
-  `excerpt_settings.max_chars_per_result` caps each result. Extract `full_content` returns the whole page as
-  markdown.
+  Extract `full_content` returns the whole page as Markdown. Search and Extract settings are separate.
 
 ### Rate limits, pricing and pitfalls
 - Search and Extract allow 600 per minute each; Task runs 2,000 per minute; FindAll 300 per hour; Chat 300 per
@@ -236,7 +233,9 @@ Poll the run, then fetch `/result`.
 - `client_model`, `session_id` and a top-level `max_chars_total` are now documented, and the response gains
   `usage[]` SKU counts and `warnings`.
 - The Responses API launched (2026-07-16) and gained domain filters and `data_sources` in September.
-- Per-element basis reached GA (2026-08-21), and MCP 2.0 shipped (2026-11-05).
+- Per-element basis reached GA on 2026-08-21. The newer connector tools default to Fast. Lookback
+  supports as-of search. Parallel also documents vertical search APIs, task follow-ups and usage.
+  [Changelog](https://docs.parallel.ai/resources/changelog.md)
 - Prices are unchanged versus `price-table.yaml`, which still lacks the Responses API row.
 - Adapter: `ParallelWebProvider.DEFAULT_MODE = "fast"`, so the bake-off must pin `advanced`. The adapter sends
   neither `client_model` nor `session_id`.
@@ -256,12 +255,13 @@ Poll the run, then fetch `/result`.
 
 ### Recommended parameters
 **search**: `search_depth: "advanced"`, `chunks_per_source: 3`, `max_results: 10`, `topic: "general"`,
-`include_answer: false`, `include_raw_content: false`, `auto_parameters: false`, `include_usage: true` and
-the `X-Session-Id` header. A post-step calls `/extract` on the top 3 with `extract_depth: "advanced"`,
-`format: "markdown"` and the same session header.
+`include_answer: false`, `include_raw_content: false`, `auto_parameters: false`, `include_usage: true`,
+`include_published_date: true` and the `X-Session-Id` header. The live profile calls query-focused Basic
+Extract on up to ten retained URLs with the same session header. `tavily.search.raw` requests Markdown in Search.
 - `advanced` gives the highest relevance and fits "niche topics, very recent pages, multi-faceted questions, or
   long, detailed queries".
-- `chunks_per_source` takes at most 3.
+- Search accepts 0–20 results, defaults to 10, and allows up to three chunks of about 800 characters
+  each in Advanced. Extract supports up to five chunks.
 - "For thorough extraction, search first, then pass the URLs to the Extract API."
 - `auto_parameters` "can silently raise your cost by selecting `advanced`".
 - Sources: [Search Best Practices](https://docs.tavily.com/documentation/best-practices/best-practices-search),
@@ -270,13 +270,15 @@ the `X-Session-Id` header. A post-step calls `/extract` on the top 3 with `extra
 **research**: `model: "pro"`, `citation_format: "numbered"`, `output_length: "long"`, then poll.
 - `pro` is "multi-agent research for complex, multi-domain topics" and suits "maximum accuracy".
   [Research Best Practices](https://docs.tavily.com/documentation/best-practices/best-practices-research)
-- Stage C used `mini`, kept as variant TAV-R-MINI.
+- The December matrix uses `tavily.research.mini`. Research supports schemas, file inputs and hard domain
+  exclusions. Output length is a target with uncertain credit impact. Polling includes usage. Map charges per
+  ten pages and Crawl adds extraction charges.
 
 ### Query writing
 - Keep queries **under 1,500 chars** and write them as short search queries, not prompts.
 - For multi-topic questions, send separate focused searches. Ours are multi-facet questions about one subject,
-  which the docs map to `advanced`. Splitting into 3 sub-queries is pre-registered as variant TAV-S-SPLIT3, at 3x
-  the credits and merged to the top 10.
+  which the docs map to `advanced`. `tavily.search.split` sends up to three shared facets and merges
+  to ten retained results.
 - Use `exact_match` only for phrases that must appear verbatim.
 - For research prompts: state a clear goal, the known context, any baseline assumptions and the output format;
   avoid contradictory constraints; end with "Include citations."
@@ -305,7 +307,7 @@ the `X-Session-Id` header. A post-step calls `/extract` on the top 3 with `extra
 - Per question: **$0.020 to $0.032** for search (up to 4 credits) and **$0.075 to $2.00** for research (about $1
   assumed).
 - Pitfalls:
-  - The docs conflict on the `max_results` default (reference 10, best-practices page 5). We pin it.
+  - The live profile pins `max_results: 10`.
   - You can get fewer results than `max_results` under strict filters.
   - `include_domains_mode` requires `include_domains`.
   - Tavily documents `X-Session-Id` for related calls. [Session headers](https://docs.tavily.com/changelog)
@@ -329,13 +331,13 @@ the `X-Session-Id` header. A post-step calls `/extract` on the top 3 with `extra
 | Product | Endpoint | Notes |
 |---|---|---|
 | Web Search | `GET`/`POST https://api.search.brave.com/res/v1/web/search` | Results for human consumption: `count` up to 20, `extra_snippets` (up to 5 per result). |
-| **LLM Context** | `GET`/`POST /res/v1/llm/context` | Built for agents. A new content pipeline is the default; pin `Api-Version: 2026-02-06` to keep the old one. |
-| Answers (AI Grounding) | `POST /res/v1/chat/completions` (OpenAI-compatible, model `brave`) | `enable_research` (multi-search) or single-search with `enable_citations`. |
-| Summarizer (`summary=1`) | | Absent from the current docs pages; not used. |
+| **LLM Context** | `GET`/`POST /res/v1/llm/context` | Built for agents. Uses the current content pipeline. The old pipeline and its version pin are retired. |
+| Answers (AI Grounding) | `POST /res/v1/chat/completions` (OpenAI-compatible, default model `brave-pro`) | `enable_research` (multi-search) or single-search with `enable_citations`. |
+| Summarizer (`summary=1`) | | Deprecated in favor of Answers. |
 
 ### Recommended parameters
 **search**: LLM Context with `q`, `count: 20`, `maximum_number_of_urls: 10`, `maximum_number_of_tokens: 16384`,
-`country: us` and `search_lang: en`. All other settings stay at their defaults.
+`country: us` and `search_lang: en`. The live profile disables spellcheck and operators.
 - Brave says: "For agents or chatbots, use the LLM Context endpoint"; Web Search results "are intended for human
   consumption". [Web Search](https://api-dashboard.search.brave.com/documentation/services/web-search)
 - Its Context Size Guidelines: 2,048 tokens for simple facts, 8,192 standard and **16,384 for complex research**.
@@ -358,13 +360,13 @@ the `X-Session-Id` header. A post-step calls `/extract` on the top 3 with `extra
   - `research_allow_thinking` defaults to true.
 
 ### Query writing
-LLM Context `q` takes 1 to 600 chars and at most 75 words; Brave publishes no style guidance. Web Search supports
-quotes, `-term`, `site:` and `filetype:` inside `q`, but we don't use operators.
+Use the stricter LLM Context limit of 400 characters and 50 words.
+[Brave LLM Context skill](https://raw.githubusercontent.com/brave/brave-search-skills/main/skills/llm-context/SKILL.md)
 
 ### Freshness and content controls
 - `freshness`: `pd`, `pw`, `pm`, `py`, or a range `YYYY-MM-DDtoYYYY-MM-DD`.
 - `context_threshold_mode` (strict, balanced, lenient or disabled): use `strict` "when precision matters more
-  than recall". We keep the default.
+  than recall". The default is `lenient`. The old snippet-count fields are accepted and ignored.
 - `goggles` re-rank by domain; not used, as that would be hand-tuning.
 - Handle an empty `grounding.generic` gracefully, since it means no relevant content was found.
 
@@ -383,8 +385,8 @@ quotes, `-term`, `site:` and `filetype:` inside `q`, but we don't use operators.
 ### What changed since 2026-09
 - The `BraveProvider` adapter calls `/web/search` with `extra_snippets`. Brave's docs now steer AI use to LLM
   Context, which is a different endpoint and response shape (`grounding.generic[]` with `snippets`, plus
-  `sources{}`).
-- The LLM Context pipeline changed (pin header `2026-02-06`).
+  `sources{}`). Source ages reach extraction when they can be normalized.
+- Answers currently ignores `enable_entities`.
 - In Answers research, the results-per-query default fell from 60 to 30 (2026-08-21).
 - The adapter needs an `llm_context` operation.
 
@@ -401,7 +403,7 @@ quotes, `-term`, `site:` and `filetype:` inside `q`, but we don't use operators.
 
 ### Recommended parameters
 **search**: `query`, `limit: 10`, `sources: [{type: web}]`,
-`scrapeOptions: {formats: [{type: markdown}], onlyMainContent: true}` and `ignoreInvalidURLs: true`.
+`scrapeOptions` with Markdown, `onlyMainContent: true` and a ten-page PDF parser cap. Set `ignoreInvalidURLs: true`.
 - One-step search plus scrape "is simpler and faster". "Don't summarize from search snippets alone."
   [Search feature](https://docs.firecrawl.dev/features/search)
 - `highlights: true` is the default (query-relevant snippets from the new relevance model of 2026-07-22).
@@ -421,15 +423,18 @@ not `site:`. Agent prompts take up to 10,000 chars.
 ### Freshness and content controls
 - Recency: `tbs` with `qdr:h|d|w|m|y`, a custom range `cdr:1,cd_min:M/D/YYYY,cd_max:M/D/YYYY`, or `sbd:1` (sort by
   date). `tbs` filters **web only**, not news or images.
-- Content: `scrapeOptions.maxAge` defaults to 2 days of cache. Parsers default to `["pdf","image"]` (PDFs cost 1
-  credit per page). `onlyCleanContent` is a beta LLM pass that strips boilerplate.
+- Content: `scrapeOptions.maxAge` defaults to two days of cache. PDF parsing costs one credit per page.
+  The v2 server schema supports `parsers: [{type: "pdf", maxPages: 10}]`. Highlights alone have their own variant.
+  [Server schema](https://github.com/firecrawl/firecrawl/blob/main/apps/api/src/controllers/v2/types.ts)
 
 ### Rate limits, pricing and pitfalls
 - Search per minute: Free 10, Hobby 100, Standard 500, Growth 5,000. Agent per minute: 2, 20, 100 and 1,000.
   [Rate limits](https://docs.firecrawl.dev/rate-limits.md)
 - Credits: search costs 2 per 10 results, rounded up; each scraped page costs 1, each PDF page 1, and JSON mode
-  +4. Agent is dynamic, with 5 free runs a day and failed runs not billed.
-- PAYG dollar value per credit: Hobby $0.005, Standard $0.0025, Growth $0.002, Scale $0.001.
+  +4. Agent is metered. Five historical zero-credit receipts are consistent with a daily allowance,
+  with no receipt establishing which allowance applied.
+- The price table assumes $0.00083 per credit for the Standard subscription billed annually. PAYG
+  top-ups cost $0.005 per credit on Hobby, $0.0025 on Standard, $0.002 on Growth and $0.001 on Scale.
   [Billing](https://docs.firecrawl.dev/billing.md)
 - Per question: about **12 credits** for search (plus PDF pages) and **at most 1,000 credits** for research.
 - Pitfalls:
@@ -442,7 +447,8 @@ not `site:`. Agent prompts take up to 10,000 chars.
 - July 22: new search relevance model, with highlights on by default.
 - Agent now runs on `spark-2` with `effort`; spark-1 names route to it.
 - New `categories`: gov and developer. The Alexandria source and tool discovery shipped in September.
-- Use Scrape with JSON format for structured extraction from one page, or Agent for searches and
+- The v2 Extract endpoint was scheduled for retirement on December 10. Use Scrape with JSON format for
+  structured extraction from one page, or Agent for searches and
   multi-page extraction. Firecrawl documents a Search and Scrape workflow for deep research.
   [Deep Research workflow](https://docs.firecrawl.dev/use-cases/deep-research)
 
@@ -460,15 +466,13 @@ not `site:`. Agent prompts take up to 10,000 chars.
 | Decisions | `POST /v1/decisions` | Not used. |
 
 ### Recommended parameters
-**search** uses `query: [QUERY, kw1, kw2(, kw3)]`, `search_type: "web"`, `max_results: 20`,
+**search** uses `query: [kw1, kw2(, kw3)]`, `search_type: "web"`, `max_results: 20`,
 `max_tokens_per_page: 4096` and `country: "US"`. The result limit is shared across all queries, so
 `keep_unique: 10` keeps the first 10 distinct results with text.
-- Write "specific queries that include context, time frames, and precise terminology." To cover facets, pass a
-  list of up to 5 related sub-queries in one request.
+- Pass short, related keyword queries as a list of up to five in one request.
   [Search Best Practices](https://docs.perplexity.ai/docs/search/best-practices.md)
-- `max_tokens_per_page` has no documented default. 4,096 mirrors the per-page budget that Perplexity's own effort
-  presets give `web_search` (4,000; October changelog).
-- `search_context_size` is **not** in the current Search API schema.
+- `max_tokens_per_page: 4096` caps relevance excerpts. Global `max_tokens` and `search_context_size`
+  differ across the public SDK and REST reference and are omitted here.
   [Search reference](https://docs.perplexity.ai/api-reference/search-post.md)
 
 **Context post-step (unverified live).** For a pre-registered profile variant, use this `post_steps`
@@ -488,15 +492,14 @@ feeds `page_text`, and a failed `results[].status` is recorded on its item. The 
 **research**: Agent with `effort: "high"`, `input: RESEARCH_BRIEF` and `background: true`, polled.
 - Migration guide: `sonar-deep-research` maps to `high`.
   [Migrate from Sonar](https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview.md)
-- Effort page: `high` is for "deep, source-heavy research without code execution, where completeness matters more
-  than latency". It runs `openai/gpt-6.1-terra` for up to 40 steps, with `web_search` and `fetch_url`.
+- `high` is a dynamic preset. December High includes Code Mode and can incur sandbox charges. Record
+  the resolved preset and tools. The effect of explicit tool lists on preset composition is unverified.
   [Effort levels](https://docs.perplexity.ai/docs/agent-api/effort.md)
-- `xhigh` now runs `openai/gpt-6.2-sol` (`xhigh@2026-11-18.0`; it ran `anthropic/claude-opus-5-5` before). `ultra`
-  was not re-read in December. Both are variants only.
+- `xhigh` now runs `openai/gpt-6.2-sol` (`xhigh@2026-11-18.0`; it ran `anthropic/claude-opus-5-5` before). `ultra` prioritizes coverage and has its own variant.
   [Changelog](https://docs.perplexity.ai/changelog), read 2026-12-06.
 
 ### Query writing
-- Search: natural language with precise terminology, plus multi-query lists for facets.
+- Search uses the shared short keywords. Agent uses the shared research brief.
 - Agent: `input` plus optional `instructions`. Old Sonar fields move as follows:
   - `search_domain_filter`, `search_recency_filter` and the date filters go into `tools[].filters` on `web_search`.
   - `search_context_size` becomes `max_tokens` and `max_tokens_per_page`.
@@ -509,10 +512,10 @@ feeds `page_text`, and a failed `results[].status` is recorded on its item. The 
   - `search_recency_filter`: hour, day, week, month or year.
   - `search_after_date_filter` and `search_before_date_filter` (MM/DD/YYYY).
   - `last_updated_after_filter` and `last_updated_before_filter`.
-  - `search_domain_filter` (at most 20; prefix `-` to exclude).
+  - `search_domain_filter` (at most 200; prefix `-` to exclude).
   - `search_language_filter`.
-- Content: `max_tokens` covers all results (up to 1M) and `max_tokens_per_page` covers each page (up to 1M).
-  `max_results` takes 1 to 20 for web search; values up to 50 require `search_type: people`.
+- Content: `max_results` is shared across the combined list. Some queries can contribute no results.
+  Requests for more than 20 are reserved for People Search.
 
 ### Rate limits, pricing and pitfalls
 - Search allows 50 query units per second, where each query in a multi-query request is one unit. The Agent API
@@ -524,7 +527,6 @@ feeds `page_text`, and a failed `results[].status` is recorded on its item. The 
   [Pricing](https://docs.perplexity.ai/docs/getting-started/pricing.md)
 - Per question: **$0.005** for search and **about $0.3 to $1** for research (unverified).
 - Pitfalls:
-  - Response semantics for multi-query (per-query `max_results`, ordering) are undocumented.
   - The `fast` preset bills at priority token rates (2x).
   - The `ultra` name errored in October and returned in November (`ultra@2026-11-05.0`).
   - Older OpenAI model IDs retired on 2026-10-24.
@@ -533,9 +535,8 @@ feeds `page_text`, and a failed `results[].status` is recorded on its item. The 
 - Sonar Chat Completions support ended (2026-09-27). Any Sonar or `sonar-pro`/`sonar-reasoning`/`sonar-deep-research`
   profile is obsolete; use Agent efforts.
 - `preset` became `effort`; Fast Search defaults apply to presets; `max_steps` now goes up to 500.
-- The adapter `PerplexityProvider` maps `max_chars` to `max_tokens_per_page` (fine). It checks for
-  `search_context_size`, which the current Search schema no longer has; that branch is gone. It sends a single
-  string, never a query list.
+- In the generic adapter, `max_chars` maps to `max_tokens_per_page`. Insight sends its profile body directly.
+  The vendor's Search Evals harness uses background Responses. [Search Evals](https://github.com/perplexityai/search_evals)
 - The agent lane sends `effort`. `preset` is a deprecated alias the vendor still accepts.
 
 ---
@@ -575,12 +576,14 @@ feeds `page_text`, and a failed `results[].status` is recorded on its item. The 
 - Source: [Tools reference](https://code.claude.com/docs/en/tools-reference)
 
 **Profiles:**
-- `claude-native.search` runs `claude --bare -p` with Sonnet, `WebSearch,WebFetch` and the extractor brief.
-  It caps the run at 40 turns and $2 and records `total_cost_usd`, usage, and tool counts from JSON.
+- `claude-native.search` uses Sonnet and the extractor brief. `claude-native.research.cli` uses Opus
+  and the research brief. Both restrict the CLI to WebSearch and WebFetch and record usage and tool counts.
+  API-key mode keeps `--bare`, `--max-budget-usd` and the JSON cost receipt.
   [CLI reference](https://code.claude.com/docs/en/cli-reference)
 - `claude-native.research` and its Sonnet variant stream Messages at high effort and resume `pause_turn` at
   most five times. The two `20260318` server tools set `max_uses: 20` and `response_inclusion: "excluded"`.
-  Web fetch enables citations and caps text at 30,000 tokens. PDFs can exceed that token cap, and dynamic
+  These HTTP API arms are optional. Web fetch enables citations and caps text at 30,000 tokens. PDFs can
+  exceed that token cap, and dynamic
   filtering means tool caps may vary across resumes. The cell records measured usage across all requests.
 
 **Changes since 2026-09:**
@@ -602,15 +605,20 @@ feeds `page_text`, and a failed `results[].status` is recorded on its item. The 
   learn.chatgpt.com.
 - `codex-native.search` writes `web_search = "live"` at the top level of the isolated config and
   `context_size = "high"` under `[tools.web_search]`. Its spend proxy uses OpenAI's published API rate
-  of $0.01 per search plus model tokens. [Pricing](https://developers.openai.com/api/docs/pricing)
+  of $0.01 per search plus model tokens in API-key mode. `codex-native.research` uses the same model
+  at high reasoning effort with the bounded research brief. [Pricing](https://developers.openai.com/api/docs/pricing)
 - Changes since 2026-09: the 4-value enum including `indexed`, the `tools.web_search` object form, and the
   deprecated `features.*` toggles.
 
-### 7c. Optional arms
+### 7c. Grok CLI and other arms
+
+- **Grok CLI** runs `grok-build` with the operator's login under `GROK_HOME`. The headless runner records
+  the reported model, usage, search and fetch calls, and final answer citations. Web search and fetch are
+  enabled. Subagents are disabled. [Grok CLI](https://www.npmjs.com/package/@xai-official/grok)
 
 - **OpenAI Responses** (`openai-responses.research`) runs `gpt-6.3-astra` in background mode with required
   `web_search`, high search context and a 30-call tool budget. Raw output retains consulted sources and
-  `url_citation` annotations. [Web search](https://developers.openai.com/api/docs/guides/tools-web-search)
+  `url_citation` annotations. The older deep-research models are omitted from live profiles. [Web search](https://developers.openai.com/api/docs/guides/tools-web-search)
 - **Gemini** has Deep Research and Max Interactions agents, a single-turn Carbon grounding variant, and a Flash
   answer harness with `google_search` and `url_context`. All four have pending terms. Google's terms restrict
   storage, analysis, programmatic access to cited links, and display beyond the submitting user. The Gemini
@@ -618,6 +626,8 @@ feeds `page_text`, and a failed `results[].status` is recorded on its item. The 
   [Gemini API terms](https://aistudio.google.com/docs/terms#grounding-with-google-search) ·
   [Cloud terms §7 and §20(k)](https://cloud.google.com/terms/service-terms)
   - Gemini keeps the brief-level freshness suffix. The audit did not establish reliable date filtering.
+    Vertex AI is now the Gemini platform, and Vertex AI Search is Agent Search. Interactions returns
+    URL annotations. `generateContent` returns grounding metadata.
   - Grounding links can be temporary redirects. Keep the returned citation and available domain metadata.
     Permission must expressly cover automated verification. [Grounded results](https://docs.cloud.google.com/generative-ai-app-builder/docs/grounded-gen)
   - Google-Extended opt-outs limit grounding coverage even when a publisher appears in Google Search.
@@ -630,7 +640,8 @@ feeds `page_text`, and a failed `results[].status` is recorded on its item. The 
     [Web Search Service](https://developers.google.com/web-search-service)
 - **xAI Grok** (`xai-grok.research`, optional):
   - Responses uses `grok-4.7`, ten assistant turns, inline citations enabled by default, and a source
-    inclusion field marked unverified. The headline arm uses only `web_search` at $5 per 1k calls.
+    inclusion field marked unverified. The HTTP profile uses `web_search` at $5 per 1k calls.
+    `x_search` has separate date bounds and billing. [X Search](https://docs.grok.com/developers/tools/x-search)
     [Web search](https://docs.grok.com/developers/tools/web-search) ·
     [Citations](https://docs.grok.com/developers/tools/citations) · [Pricing](https://docs.grok.com/developers/pricing)
 
@@ -640,30 +651,38 @@ feeds `page_text`, and a failed `results[].status` is recorded on its item. The 
 
 | Arm | Search endpoint and key settings | Fetch post-step | Research endpoint and tier | Query transform | Search $/q | Research $/q | Async |
 |---|---|---|---|---|---|---|---|
-| Exa (3.0) | `/search` auto, dynamic highlights, n=10 | `/contents` text 20k, top 3 | Agent `high` | verbatim / brief | ~0.010 | 0.50 | poll 10 s, `/stop` |
+| Exa | Auto, dynamic highlights and text, n=10 | inline text | Agent Medium | verbatim / brief | 0.017 estimate | 0.10 | poll 10 s, `/stop` |
 | Parallel | `/v1/search` advanced, client_model, n=10 | `/v1/extract` full_content, top 3 | Task `ultra` + auto schema | objective + 2-3 kw / brief | 0.008 | 0.30 | poll 15 s, up to 45 min |
-| Tavily | `/search` advanced, 3 chunks, n=10 | `/extract` advanced, top 3 | Research `pro`, long | verbatim / brief | 0.026 observed mean | 1.49 observed mean | poll 10 s |
-| Brave | `/llm/context`, 10 URLs, 16,384 tokens | none (no fetch API) | Answers `enable_research` | verbatim / brief | 0.005 | 1.18 observed mean | SSE, 330 s |
-| Firecrawl | `/v2/search`, n=10, scrape markdown on all | inline scrape | Agent spark-2 `high`, 1,000 credits | verbatim / brief | 0.011 repriced mean | 0.40 repriced mean | poll 30 s |
-| Perplexity | `/search` web, [q + kw], up to 20 combined, keep up to 10 | optional `/v1/context`, unverified live | Agent `high`, background | multi-query / brief | 0.005 | 0.246 observed mean | poll 10 s |
-| Claude native | `claude --bare -p` harness | in-loop | Messages + web_search/web_fetch 20260318 | harness / brief | ~0.8 (tokens) | ~2.0 Opus / ~1.0 Sonnet | stream, up to five resumes |
-| Codex native | `codex exec`, web_search=live, context high | in-loop | n/a | harness | ~0.5 (tokens) | n/a | none |
+| Tavily | Advanced, dates, 3 chunks, n=10 | focused Basic Extract, up to 10 | Research Mini | verbatim / brief | 0.020–0.032 | 0.30 estimate | poll 10 s |
+| Brave | `/llm/context`, 10 URLs, 16,384 tokens | none (no fetch API) | Answers `enable_research` | verbatim / brief | 0.005 | ~0.1-1+ | SSE, 330 s |
+| Firecrawl | `/v2/search`, n=10, scrape markdown on all | inline scrape | Agent spark-2 `high`, 1,000 credits | verbatim / brief | ~0.012-0.06 | <=1-5 | poll 30 s |
+| Perplexity | Web, shared keywords, 20 candidates | Context variant | Agent Ultra | multi-query / brief | 0.005 | 1.50 estimate | poll 10 s |
+| Claude Code | Sonnet CLI | WebFetch | Opus CLI | harness / brief | subscription | subscription | headless |
+| Codex | CLI, live search, high context | hosted web tool | CLI, high reasoning | harness / brief | subscription | subscription | headless |
+| Grok | `grok-build` CLI | web fetch | `grok-build` CLI | harness / brief | subscription | subscription | headless |
 | OpenAI (optional) | n/a | n/a | Responses + web_search | brief | n/a | ~6.0 | poll 10 s |
 | Gemini (pending terms) | Flash harness with google_search + url_context | in-loop | Deep Research / Max / Carbon grounding | harness / brief | ~0.12 (tokens + $0.014 per counted query) | ~2.0 / ~5.0 / ~0.4 | agents poll 15 s |
 | xAI (optional) | n/a | n/a | Responses + web_search | brief | n/a | ~0.5 | none |
 
-The 2026-11-11 Firecrawl search cells used 315 credits, or $0.26145 at the Standard plan rate of
-$0.00083 per credit. The research mean applies the same rate and values five free runs at the
-paid-cell median of 501.5 credits (HAR-07, FC-04, FC-08). Brave research spent $10.64 across nine
-calls (HAR-07). Parallel Search is $0.005 per advanced request with up to 10 results, plus $0.001
-per Extract URL or additional search result (PAR-13). Gemini's count is a list-price proxy that
-can be reconciled with Cloud Billing SKU totals (GOOG-05). [Price table](../../config/price-table.yaml)
+The November controls had different settings and costs. Tavily averaged $0.026 for Advanced Search
+with top-three Advanced Extract and $1.49 for Pro Research with long output. Perplexity's background
+High Agent averaged $0.246. Brave research spent $10.64 across nine calls, a mean of $1.18 (HAR-07).
+Firecrawl search used 315 credits, or $0.26145 at the assumed Standard subscription rate of $0.00083
+per credit ($0.011 per cell). The repriced Firecrawl research mean of $0.40 uses that rate and values
+five zero-credit runs at the paid-cell median of 501.5 credits (HAR-07, FC-04, FC-08).
+
+Parallel Search is $0.005 per advanced request with up to 10 results, plus $0.001 per Extract URL or
+additional search result (PAR-13). Gemini's count is a list-price proxy that can be reconciled with
+Cloud Billing SKU totals (GOOG-05). Metered native API-key paths include token and tool usage. The
+November table estimated about $0.80 for Claude Code search, $0.50 for Codex search, and $2.00 for
+Opus or $1.00 for Sonnet Messages research with web tools and up to five stream resumes.
+[Price table](../../config/price-table.yaml)
 
 ### Content delivered to the extractor
 
 The extractor reads ranked URLs, titles and result text. For dated results with text and room in the
-budget, a `Published: YYYY-MM-DD` line goes in that text. Exa, Parallel and Tavily supply excerpts
-and fetch the first three distinct results by default. Firecrawl's highlights and inline Markdown
+budget, a `Published: YYYY-MM-DD` line goes in that text. Exa supplies inline text, Parallel fetches
+three pages, and Tavily can fetch up to ten. Firecrawl's highlights and inline Markdown
 share the result budget. Brave supplies context snippets grouped by URL. Perplexity supplies search
 snippets and can fetch Markdown in a pre-registered Context variant.
 
@@ -676,50 +695,56 @@ coverage and per-URL fetch errors.
 
 ## 9. Fairness rules
 
-1. **Same top-k and budgets.** Every search arm delivers at most 10 distinct results in returned order for the baseline.
-   Opt-in query variants interleave ranks within each round. Duplicate URLs are merged before top-k
-   and fetches. Post-step fetches default to the top 3 where
-   configured. A pre-registered `top_k` can fetch up to all 10 retained results. Native and research arms
-   use a brief that caps reading at 10 pages. Their transcripts are audited.
-2. **Same day.** Schedule the study within one UTC day. The bench settles each cell before sending
-   another and rotates through the arms in question order. Freshness windows use the recorded run date.
-3. **Frozen params.** The profiles in `config/insight/profiles/` are hashed into the pre-registration before the first paid call.
-   No parameter changes after results are seen. Variants (EXA-S-STD, EXA-S-OBJ, EXA-D, EXA-R-XHIGH, PAR-R-PRO,
-   PAR-R-RESP, TAV-S-SPLIT3, TAV-R-MINI, FC-S-TOP3, PPLX-S-SINGLE) run only if pre-registered, and are reported as
-   variants.
-4. **Same extractor for search arms.** A fixed model and extraction method read every search
-   arm's budgeted text, in rank order, with vendor `notices` included (Exa) and `warnings` excluded. Claude Code,
-   Codex and Gemini Flash are harness arms. Claude Code's WebFetch may use a separate small model to read pages.
-5. **No hand-tuning beyond vendor docs.**
-   - Baseline arms receive the verbatim question where they accept natural language. Parallel uses the shared
-     writer's objective and keyword queries. Perplexity appends its keyword queries to the verbatim question.
-   - `writer-v2` shares one saved output per question. It produces an objective of up to 1,000 characters,
-     two or three 3–6-word keyword queries, and two to four focused facets that each name the key entity.
-     The runner checks structure and limits and can retry once with the violations. Stored `writer-v1`
-     inputs serve their pinned runs.
-   - A pre-registered facet fan-out variant sends separate, paced requests from the same ordered facet list
-     for each participating arm. A pre-registered follow-up variant uses a single bounded model call to ask
-     for at most two searches on gaps in the first-round results. Its new results follow the first round.
-     Both variants are opt-in and excluded from baselines. The cell records the requests and costs.
-   - No `site:` operators, goggles, domain lists or per-question tweaks.
-6. **Same research brief.** Every research arm gets the identical brief text. Arms differ only in which field
-   carries it (`query`, `input`, `prompt` or `messages`). Native research arms use that brief and the same
-   brief-level freshness suffix when a vendor has no reliable date filter.
-7. **Vendor-recommended tier, cost reported.** Each research arm runs its vendor's documented deep-research tier.
-   Price-matched variants are pre-registered because tiers span $0.30 to several dollars. Every table reports $
-   per question and $ per verified unique insight. Vendor dollar receipts and priced usage take
-   precedence over estimates. Free-allowance and counted-query list prices have explicit cost bases.
-8. **Caps and failures.** A run that hits its frozen cap (Firecrawl `maxCredits`, Brave seconds, our timeouts) is
-   scored on what it returned. Transient GET errors use bounded backoff with up to three retries.
-   Submission and fetch POSTs use bounded backoff only after HTTP 429. An ambiguous POST response
-   keeps the estimate when no receipt is available. A resumed run skips that submission and any
-   already accepted async task. An interrupted async cell retains its vendor run handle when available.
-   Empty and refused cells count as coverage failures and are excluded from scored question samples.
-9. **Pace and concurrency.** Stay under every documented rate limit, using `pace_seconds` in each profile. Sum the cell
-   runtimes and pacing delays across all arms when scheduling a study because cells execute serially. Requests within a query variant round may overlap. Never
-   pace one arm to slow it relative to others.
-10. **Blind grading.** As in 2026-09: pooled, deduplicated and shuffled with a recorded seed. A claim counts only
-    when its own cited page states it.
-11. **Terms gate.** An arm runs only when its vendor's terms allow storage, automated grading and publication,
-    or the vendor has granted this in writing. Otherwise it is reported as `not run: vendor terms`, with the reason.
-    This rule applies to every vendor.
+1. **Same top-k and budgets.** Send at most ten canonical results to the search grader. Disclose any
+   larger candidate pool, in-search page text, or fetch depth up to ten. Apply common text budgets.
+   Merge duplicates before top-k and fetches. Opt-in query variants interleave ranks within each
+   round and record paid calls and costs. Audit native and research transcripts for the brief's
+   ten-page reading budget.
+2. **Same day.** Run each matched comparison on one UTC day. Use the same freshness window on each
+   side and record which vendors enforce it. Separate publication dates from modification dates.
+   Add hard filters only for explicit date windows. Run filter-on and filter-off as separate
+   exploratory conditions. The bench settles each cell before submitting another and rotates
+   through arms in question order. Freshness uses the recorded run date or the pinned window for
+   a frozen control.
+3. **Frozen params.** Hash each profile, shared prompt and question set before provider calls. Pin
+   excerpt, retrieval, query, output and effort variants in the pre-registration. Keep the archived
+   request and query transform for each frozen control. Report resolved model and preset changes.
+   Freeze parameters before reviewing results.
+4. **Same extractor.** Use the same model, excerpt selection, per-result extraction and caps across
+   search arms. Preserve answer annotations and measure text delivered and retained. Include Exa
+   notices and omit vendor warnings from extraction. Claude Code WebFetch may use a separate model
+   to read pages. Report direct native-citation scoring separately if tested.
+5. **Documented tuning only.** Apply frozen shared facets, keyword queries, planner budgets and any
+   exploratory filtering policy consistently. Pin vendor-specific additions before execution. Prohibit
+   hand-picked domains, `site:` operators, Goggles and per-question tuning in the main comparison.
+   - Use the verbatim question where supported. Parallel uses the shared objective and keywords.
+     Perplexity appends shared keywords to the question.
+   - `writer-v2` saves one output per question with a 1,000-character objective, two or three
+     3–6-word keyword queries, and two to four focused facets naming the key entity. The runner may
+     retry once after validation fails. Stored `writer-v1` inputs serve their pinned runs.
+   - Pre-register fan-out over the shared ordered facets and follow-up with one bounded gap check and
+     up to two searches. Follow-up results follow the first round. Frozen controls use their archived
+     requests.
+6. **Same research brief.** Send the common question and core brief. Declare any structured output or
+   planning variants in advance. Use comparable fact-and-source fields and verify each cited page equally.
+   Apply the same brief-level freshness suffix where vendors lack a reliable date filter.
+7. **Recommended tiers and visible cost.** Pre-register cheaper and deeper tiers as variants. Report paid
+   units, declared rates, subscription usage, and dollars per question and verified insight. Use vendor
+   dollar receipts and priced usage before falling back to estimates. Record explicit cost bases for
+   free-allowance and counted-query list prices.
+8. **Caps and failures.** Submit paid streamed and asynchronous research once. Use bounded backoff for
+   transient GET errors, up to three retries. Submission and fetch POSTs back off only after HTTP 429.
+   Keep the estimate for ambiguous POSTs without receipts and retain interrupted async run handles
+   when available. A resume skips an ambiguous submission or an accepted async task. Score partial
+   output at vendor stops, and record attempts, empty results and refusals. Empty and refused cells
+   count against coverage and are excluded from scored question samples. Pre-declare any same-request
+   empty retry within the original cap. Score changed query text as a separate variant.
+9. **Pace and concurrency.** Stay within each documented rate limit and apply the declared profile pace.
+   Budget for serial cell runtimes and pacing delays across arms. Requests within a query variant round
+   may overlap. Apply pacing consistently across arms.
+10. **Blind grading and strict credit.** Pool, deduplicate and shuffle with a recorded seed. Credit a claim
+    only when its own cited page supports it. Any exploratory pool verification uses the same cap for
+    every uncitable arm. Publish any direct native-citation metric separately.
+11. **Terms gate.** Run an arm only if terms allow the storage, automated grading including source
+    verification, and publication the study requires, or if the vendor has given written permission.
+    Otherwise show `not run: vendor terms` and cite the reason.

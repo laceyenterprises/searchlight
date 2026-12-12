@@ -1,0 +1,14 @@
+{
+  "arm": "grok-native",
+  "operation": "search",
+  "kind": "answer",
+  "optional": true,
+  "harness": "grok",
+  "params": {"model": "grok-build", "brief": "{{EXTRACTOR_BRIEF}}", "max_turns": 12, "max_searches": 6, "max_fetches": 10},
+  "freshness_overlay": {"brief_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
+  "query_transform": "harness-model-writes-queries",
+  "query_transform_notes": "Use the fixed brief and record tool usage, limits and reported model.",
+  "est_cost_usd_per_question": 0,
+  "async": {"timeout_s": 600},
+  "docs": [{"url": "https://www.npmjs.com/package/@xai-official/grok", "supports": "Grok CLI and account login"}]
+}

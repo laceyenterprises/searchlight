@@ -13,6 +13,7 @@
     "max_results": 10,
     "topic": "general",
     "include_answer": false,
+    "include_published_date": true,
     "include_raw_content": false,
     "auto_parameters": false,
     "include_usage": true
@@ -21,26 +22,28 @@
     "start_date": "{{AFTER_DATE}}"
   },
   "query_transform": "verbatim",
-  "query_transform_notes": "Under the 1,500-char limit. Tavily: keep queries short and send separate searches for multi-topic questions; 'advanced' is for 'multi-faceted questions, or long, detailed queries', so the single question is kept. Variant TAV-S-SPLIT3 (3 focused sub-queries, merged to top 10) pre-registered.",
+  "query_transform_notes": "One request per question. Test the shared facets in tavily.search.split.",
   "post_steps": [
     {
       "op": "fetch",
       "endpoint": "POST https://api.tavily.com/extract",
       "params": {
         "urls": "{{TOP_K_URLS}}",
-        "extract_depth": "advanced",
+        "extract_depth": "basic",
+        "query": "{{QUERY}}",
+        "chunks_per_source": 3,
         "format": "markdown",
         "include_usage": true
       },
-      "top_k": 3,
-      "why": "Best practices: 'For thorough extraction, search first, then pass the URLs to the Extract API.'"
+      "top_k": 10,
+      "why": "Query-focused Extract across all ten pages should improve evidence depth beyond the first three."
     }
   ],
   "async": null,
   "top_k": 10,
   "pace_seconds": 0.1,
   "est_cost_usd_per_question": 0.032,
-  "cost_model": "advanced search 2 credits + advanced extract 2 credits per 5 successful URLs (3 URLs) = up to 4 credits; $0.005-$0.008/credit by plan (PAYG $0.008) = $0.020-$0.032. usage.credits is authoritative.",
+  "cost_model": "Two Search credits plus one Basic Extract credit per five successful URLs, up to four credits total.",
   "unverified_fields": {
     "max_results": {
       "unverified": true,
@@ -84,7 +87,7 @@
     "chunks_per_source": "Max (3): more query-relevant text per source for the extractor.",
     "auto_parameters": "Off: explicit params are frozen; auto may silently upgrade cost.",
     "include_answer": "Off for the search arm: the fixed extractor reads content, not a vendor answer.",
-    "include_raw_content": "Off: docs prescribe Extract for thorough reading; post-step fetches top 3."
+    "include_raw_content": "Off when using focused Extract. The raw variant requests Markdown in Search."
   },
   "unverified": true
 }

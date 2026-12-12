@@ -61,12 +61,14 @@ sew insight publish --run software-factories-2026-11-20261111 --to reports/2026-
     `parallel.research.pro`).
   - `--questions Q01,Q24` limits the questions.
   - `--arm-max-usd` caps each arm; the default cap is twice the arm's estimate.
+  - `--arm-cap-multiplier 1.3` sets the pre-submission arm cap at 130% of the estimate for its
+    selected questions. It excludes `--arm-max-usd`.
   - Start with one question across the selected arms (`--questions Q01`). The dry run shows its
     estimated cost and lists the unverified fields to check.
 - **The extractor model** (`--extractor-model`) is fixed for the whole run. It is recorded in the
   manifest, writes the shared queries, fills Parallel's `client_model`, and extracts claims.
   `grade` refuses a different extractor.
-- **Keys** reach the run only through `CredentialResolver`.
+- **Provider API keys** reach the run through `CredentialResolver`.
   - A resolved key fills the profile's header slot (for example `<EXA_API_KEY>`), is scrubbed from
     every file written, and is never printed.
   - **Standalone:** `op run --env-file keys.refs.env -- sew insight run ...`. The env file holds
@@ -77,7 +79,18 @@ sew insight publish --run software-factories-2026-11-20261111 --to reports/2026-
     the broker.
   - `brave.research` uses the plan-scoped Answers key (`brave-answers`).
 - **Query writing, extraction and judging** use judge harness auth (`--harness-auth broker` or `account`).
-  The per-question native arms use their provider keys.
+  The `run` flag also selects subscription auth for per-question Claude Code and Codex. Those cells
+  require no API key, record `auth: "subscription"` and keep tool and token usage with $0 marginal
+  API charge. `--harness-auth api-key` selects their metered API path, which remains the default when
+  the flag is omitted. Grok uses the CLI login through `GROK_HOME` with account or broker selection.
+
+`--profile-dir DIR` loads the request profiles and `_shared.json` from a frozen set or local
+operator directory without editing the live profiles. Dry runs and manifests identify profiles by
+arm and hash. Add `--baseline-profile-dir config/insight/profiles@2026-11` in a source checkout to pair
+selected live search arms with the published November search requests. The baseline uses the original
+question assignments and stored transforms, including the Q24 publication window, and adds `.nov26`
+to its cell ids. Use the same flags when resuming. Both groups receive the live content budgets and
+grading. [December pre-registration](preregistration-2026-12.md)
 
 ## Extraction
 
@@ -213,7 +226,7 @@ enforces these rules:
      in its text. Cells also store `published` separately, `dated_item_share`, `duplicates_merged`,
      and any per-URL `fetch_errors`. `chars_delivered` counts the selected vendor text before
      cleanup, and `chars_kept` and `clip` describe what the extractor sees.
-   - The manifest records the budgets and `insight-run-v3`. The November frozen profile set and
+   - The manifest records the budgets and `insight-run-v5`. Standalone November frozen profile runs and
      existing `insight-run-v2` manifests retain the original field order, exact-URL deduplication
      and head cuts.
 5. **Strict credit.**
@@ -466,6 +479,7 @@ with no boundary inside the budget is omitted.
 - **Anthropic** renders Messages text blocks with their web search and web fetch citations.
 - **OpenAI** renders Responses text and inserts markers at the ends of its web search citation spans.
 - **xAI** renders Responses text and uses inline citation links and the declared citation list.
+- **Native CLI** renders the final answer and any linked citations without reading tool output.
 - **Google** renders Gemini grounded text with markers at the ends of supported segments. Deep Research Interactions use the final report and its citations.
 
 Unknown response shapes fall back to the legacy 40,000-character view and URL
@@ -476,7 +490,7 @@ and mapped and unmapped citation counts before the budget cut. A cut records
 
 `grading/grading.json` records `answer_render_version`. Existing answer grades
 without that field use `render-v1`. Use `sew insight regrade --extraction extract-v2`
-to grade stored answers with `render-v2` in a new tree.
+to grade stored answers with `render-v3` in a new tree.
 
 ## Add a question set
 

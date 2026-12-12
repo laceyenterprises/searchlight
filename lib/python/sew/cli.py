@@ -644,7 +644,10 @@ def _agent(args: argparse.Namespace) -> int:
 
 
 def _claude_provider_auth(args, harnesses):
-    selected = broker_auth.auth_source(args.harness_auth)
+    # The insight run's API-key choice applies to retrieval, not grading or writing.
+    selected = broker_auth.auth_source(
+        None if args.harness_auth == "api-key" else args.harness_auth
+    )
     if args.claude_broker_provider and (
         selected != "broker" or any(h != CLAUDE_CODE_SPEC.id for h in harnesses)
     ):
@@ -1059,10 +1062,14 @@ def _insight_run(args):
         question_ids=questions or None,
         max_usd=args.max_usd,
         arm_max_usd=args.arm_max_usd,
+        arm_cap_multiplier=args.arm_cap_multiplier,
         max_model_calls=args.max_model_calls,
         run_id=args.run,
         state_root=Path(args.state_root) if args.state_root else None,
         extractor_model=args.extractor_model,
+        profile_dir=args.profile_dir,
+        baseline_profile_dir=args.baseline_profile_dir,
+        harness_auth=args.harness_auth,
     )
     if args.dry_run:
         print(json.dumps(dry_run_view(plan), indent=2, sort_keys=True))
@@ -1070,18 +1077,36 @@ def _insight_run(args):
     if os.environ.get(LIVE_ENV) != "1":
         raise SchemaError(f"an insight run makes paid provider calls; set {LIVE_ENV}=1 (or --dry-run)")
     model_id = plan.get("extractor_model", args.extractor_model)
-    if (plan["query_writer_questions"] or plan.get("followup_cells")) and not model_id:
-        raise SchemaError("pin --extractor-model: it writes the shared queries and is the extractor")
-    selected_auth = _claude_provider_auth(args, [args.extractor_harness])
-    writer = lambda: HarnessJudgeTransport(  # noqa: E731 - the shared query-writer
-        harness_id=args.extractor_harness,
-        model_id=model_id,
-        contract="json",
-        harness_auth=selected_auth,
-        claude_broker_provider=args.claude_broker_provider,
-        retry_non_json=False,  # The query layer counts every attempt.
+    needs_writer = plan["query_writer_questions"] or plan.get("followup_cells")
+    if needs_writer and not model_id:
+        raise SchemaError(
+            "pin --extractor-model: it writes the shared queries and is the extractor"
+        )
+    selected_auth = (
+        _claude_provider_auth(args, [args.extractor_harness])
+        if needs_writer or args.claude_broker_provider
+        else None
     )
-    print(json.dumps(run(plan, writer=writer), indent=2, sort_keys=True))
+
+    def writer():
+        return HarnessJudgeTransport(
+            harness_id=args.extractor_harness,
+            model_id=model_id,
+            contract="json",
+            harness_auth=selected_auth,
+            claude_broker_provider=args.claude_broker_provider,
+            retry_non_json=False,
+        )
+
+    print(
+        json.dumps(
+            run(
+                plan, writer=writer, claude_broker_provider=args.claude_broker_provider
+            ),
+            indent=2,
+            sort_keys=True,
+        )
+    )
     return 0
 
 
@@ -1822,10 +1847,32 @@ def build_parser() -> argparse.ArgumentParser:
         "--arms", dest="arm", action="append",
         help="arm ids (exa.search) or vendors (exa), comma-separated or repeated",
     )
-    insight_run.add_argument("--questions", help="comma-separated question ids, e.g. Q01,Q02")
-    insight_run.add_argument("--max-usd", type=float, default=25.0, help="run spend cap checked before submission")
+    insight_run.add_argument(
+        "--questions", help="comma-separated question ids, e.g. Q01,Q02"
+    )
+    insight_run.add_argument(
+        "--profile-dir",
+        type=Path,
+        help="load profiles and _shared.json from this directory",
+    )
+    insight_run.add_argument(
+        "--baseline-profile-dir",
+        type=Path,
+        help="add the matching published November search requests as .nov26 arms",
+    )
+    insight_run.add_argument(
+        "--max-usd",
+        type=float,
+        default=25.0,
+        help="run spend cap checked before submission",
+    )
     insight_run.add_argument(
         "--arm-max-usd", type=float, help="arm spend cap checked before submission"
+    )
+    insight_run.add_argument(
+        "--arm-cap-multiplier",
+        type=float,
+        help="cap each arm at this multiple of its full estimate",
     )
     insight_run.add_argument(
         "--max-model-calls",
@@ -1839,7 +1886,7 @@ def build_parser() -> argparse.ArgumentParser:
     insight_run.add_argument(
         "--extractor-model", help="the fixed extractor model: writes shared queries, fills client_model"
     )
-    insight_run.add_argument("--harness-auth", choices=("broker", "account"))
+    insight_run.add_argument("--harness-auth", choices=("broker", "account", "api-key"))
     insight_run.add_argument(
         "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
     )

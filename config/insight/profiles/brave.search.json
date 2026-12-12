@@ -11,6 +11,8 @@
     "count": 20,
     "maximum_number_of_urls": 10,
     "maximum_number_of_tokens": 16384,
+    "spellcheck": false,
+    "operators": false,
     "country": "us",
     "search_lang": "en"
   },
@@ -18,7 +20,7 @@
     "freshness": "{{AFTER_DATE}}to{{RUN_DATE}}"
   },
   "query_transform": "verbatim",
-  "query_transform_notes": "LLM Context q accepts 1-600 chars, max 75 words; all questions fit (max 328 chars / 44 words). No query-style guidance in docs.",
+  "query_transform_notes": "Use the stricter documented limit of 400 characters and 50 words. Both study sets fit.",
   "post_steps": [],
   "async": null,
   "top_k": 10,
@@ -57,7 +59,8 @@
     "maximum_number_of_tokens": "Context Size Guidelines: 16384 for complex research.",
     "maximum_number_of_urls": "Fixed top-k 10 (default 20).",
     "count": "Default 20 candidates searched; only 10 URLs kept in context.",
-    "context_threshold_mode": "Left at default: 'Keep the defaults for most queries; size the context with maximum_number_of_tokens only.'"
+    "context_threshold_mode": "Retain the lenient default.",
+    "query_parsing": "Disabling spellcheck and operators should preserve names and literal wording."
   },
   "unverified": true
 }

@@ -232,7 +232,7 @@ def test_uncitable_note_versions_and_pooled_headroom(tmp_path):
     assert legacy["run"]["comparable_key"] != summary["run"]["comparable_key"]
     assert summary["method_versions"] == {
         "extraction": "extract-v2",
-        "render": "render-v2",
+        "render": "render-v3",
         "verify": grade.VERIFY_VERSION,
         "report": report.REPORT_VERSION,
     }
@@ -240,7 +240,7 @@ def test_uncitable_note_versions_and_pooled_headroom(tmp_path):
     assert arm["counts"]["uncitable_cells"] == 1
     assert "answer carried no citations" in arm["note"]
     rendered = report.render(summary)
-    assert "extraction `extract-v2`, render `render-v2`" in rendered
+    assert "extraction `extract-v2`, render `render-v3`" in rendered
     assert "| Pooled insights | Share by arm |" in rendered
     assert "| Uncited | Unsupported | Unverifiable | Uncitable cells |" in rendered
 

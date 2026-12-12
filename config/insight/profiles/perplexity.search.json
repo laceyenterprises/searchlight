@@ -6,10 +6,7 @@
     "Authorization": "Bearer <PERPLEXITY_API_KEY>"
   },
   "params": {
-    "query": [
-      "{{QUERY}}",
-      "{{KEYWORD_QUERIES...}}"
-    ],
+    "query": "{{KEYWORD_QUERIES}}",
     "search_type": "web",
     "max_results": 20,
     "max_tokens_per_page": 4096,
@@ -18,8 +15,8 @@
   "freshness_overlay": {
     "search_after_date_filter": "{{AFTER_DATE_MDY}}"
   },
-  "query_transform": "multi-query:verbatim+subqueries(<=5)",
-  "query_transform_notes": "Best practices: specific queries with context and precise terminology; pass related sub-queries as a list to cover facets, up to 5 per request. The verbatim question plus the shared query-writer's 2-3 keyword queries (same ones Parallel gets). Variant PPLX-S-SINGLE sends the question alone.",
+  "query_transform": "shared keywords",
+  "query_transform_notes": "Use only the shared short keyword list. Removing the long verbatim question should improve coverage across facets.",
   "post_steps": [],
   "async": null,
   "top_k": 10,
@@ -46,7 +43,7 @@
     {
       "url": "https://docs.perplexity.ai/api-reference/search-post.md",
       "read_on": "2026-11-11",
-      "supports": "request schema: query string|array, max_tokens(_per_page), search_type web/fast/people, filters"
+      "supports": "Request shape for multi-query, per-page token ceiling and date filters"
     },
     {
       "url": "https://docs.perplexity.ai/docs/getting-started/pricing.md",
@@ -62,7 +59,7 @@
   "rationale": {
     "search_type": "'web' (standard) over 'fast' for research quality.",
     "keep_unique": "Search shares max_results across all queries. Request up to 20 and keep up to 10 unique URLs with text.",
-    "max_tokens_per_page": "Gives the extractor page text; search_context_size is not in the current Search API schema (re-read 2026-12-06), and sew/providers.py no longer checks for it."
+    "max_tokens_per_page": "Ceiling on each page's relevance excerpts. It does not request the full page."
   },
   "unverified": true
 }

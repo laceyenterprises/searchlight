@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 from .run import _skip
 
-VERSION = "render-v2"
+VERSION = "render-v3"
 ANSWER_CHARS = 60_000
 _LEGACY_CHARS = 40_000
 
@@ -690,6 +690,28 @@ def _generic(response: Any, citations: _Citations) -> str:
     return body
 
 
+def _cli_answer(response: Any, citations: _Citations) -> str:
+    text = (
+        response
+        if isinstance(response, str)
+        else _text(_object(response).get("result"))
+    )
+    linked = _links(
+        _XAI_MARKER.sub(
+            lambda match: (
+                citations.marker(citations.add(match[1])) if match[1] else match[0]
+            ),
+            text,
+        ),
+        citations,
+        add=True,
+    )
+    return _URL.sub(
+        lambda match: citations.marker(citations.add(match[0].rstrip(".,;:"))),
+        linked,
+    )
+
+
 # Records store their arm and the request URL, including for polled jobs.
 _ENDPOINTS = {
     "api.search.brave.com": "brave",
@@ -770,11 +792,14 @@ def render(record: Mapping[str, Any]) -> RenderedAnswer:
             path = "/v1/responses"
     citations = _Citations(record.get("avoid_domains") or ())
     name, renderer = _RENDERERS.get((vendor, path), ("generic", None))
-    text = (
-        renderer(response if vendor == "brave" else _object(response), citations)
-        if renderer
-        else None
-    )
+    if record.get("auth") and _object(record.get("request")).get("method") == "CLI":
+        name, text = "native-cli", _cli_answer(response, citations)
+    else:
+        text = (
+            renderer(response if vendor == "brave" else _object(response), citations)
+            if renderer
+            else None
+        )
     if text is None:
         name = "generic"
         citations = _Citations(citations.domains)

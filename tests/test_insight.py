@@ -350,6 +350,28 @@ def test_statistics():
     assert (lo, hi) == bootstrap_ci([1, 2, 3, 0], seed=1) and 0 <= lo <= 6 <= hi <= 12
 
 
+def test_frozen_group_pairs_only_jointly_scored_questions(tmp_path):
+    from sew.insight.run import write_json
+
+    run_dir, _, _ = _graded(tmp_path)
+    manifest_path = run_dir / "manifest.json"
+    manifest = read_json(manifest_path)
+    manifest["baseline"] = {"tavily.search": {"live_arm": "exa.search"}}
+    write_json(manifest_path, manifest)
+    cell_path = run_dir / "cells/Q2/tavily.search.json"
+    write_json(cell_path, {**read_json(cell_path), "status": "empty"})
+    bundle = write_report(run_dir, set_root=tmp_path)
+    summary = read_json(Path(bundle["summary"]))
+    (pair,) = summary["paired_tests"]
+    assert (pair["leader"], pair["other"], pair["questions"]) == (
+        "exa.search",
+        "tavily.search",
+        ["Q1"],
+    )
+    assert pair["coverage_excluded"] == {"exa.search": 0, "tavily.search": 1}
+    assert "### Frozen 2026-11" in Path(bundle["report"]).read_text()
+
+
 def test_entirely_uncited_arm_explains_zero_on_report_and_site(tmp_path, monkeypatch):
     from sew.insight.dashboard import render_dashboard
     from sew.insight.report import (

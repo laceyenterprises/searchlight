@@ -1,6 +1,7 @@
 {
   "arm": "claude-native",
   "operation": "research",
+  "optional": true,
   "endpoint": "POST https://api.anthropic.com/v1/messages",
   "headers": {"x-api-key": "<ANTHROPIC_API_KEY>", "anthropic-version": "2026-10-21"},
   "params": {

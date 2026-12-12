@@ -96,8 +96,9 @@ def test_insight_run_cli_forwards_broker_selection(monkeypatch):
     calls, sentinel = _record_transports(monkeypatch)
     monkeypatch.setattr(R, "plan_run", lambda *a, **kw: {"query_writer_questions": ["Q1"]})
 
-    def run(plan, *, writer):
+    def run(plan, *, writer, claude_broker_provider):
         assert writer() is sentinel
+        assert claude_broker_provider == "claude-code-corp"
         return {}
 
     monkeypatch.setattr(R, "run", run)

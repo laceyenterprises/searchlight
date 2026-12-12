@@ -358,7 +358,7 @@ def test_grade_records_render_metadata_and_refuses_mixed_versions(tmp_path):
     metadata_path = tmp_path / "grading" / "grading.json"
     metadata = read_json(metadata_path)
     artifact = read_json(tmp_path / "grading" / "extract" / "Q1" / f"{arm}.json")
-    assert metadata["answer_render_version"] == "render-v2"
+    assert metadata["answer_render_version"] == "render-v3"
     assert artifact["render"]["uncitable"] is True
     assert artifact["render"]["citations_mapped"] == 0
     assert grade.grade_run(tmp_path, **kwargs)["model_calls"] == 0
