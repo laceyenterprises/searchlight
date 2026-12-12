@@ -825,12 +825,16 @@ _ANSWER_TAG = re.compile(r"<answer>(.*?)</answer>", re.S)
 _ANSWER_TRACE = re.compile(
     r"<(queries|analyzing|thinking|progress|usage|blindspots)>.*?</\1>", re.S
 )
+_ANSWER_STREAM_START = re.compile(
+    r"\A\ufeff?(?:(?:[ \t]*|(?::|event:|id:|retry:)[^\r\n]*)\r?\n)*data:"
+)
 _ANSWER_FIELDS = (
     "answer",
     "output_text",
     "text",
     "content",
     "output",
+    "outputs",
     "data",
     "choices",
     "candidates",
@@ -842,21 +846,25 @@ _ANSWER_FIELDS = (
     "report",
     "structured",
 )
-_STRUCTURED_ANSWER_FIELDS = frozenset({"answer", "content", "data", "findings", "structured"})
+_STRUCTURED_ANSWER_FIELDS = frozenset(
+    {"answer", "content", "data", "findings", "structured"}
+)
+_ANSWER_METADATA = frozenset({"annotations", "status", "status_code", "type"})
 
 
 def _answer_status(body: Any) -> str:
     """Identify an absent answer or an explicit refusal in JSON or an answer stream."""
-    if isinstance(body, str) and body.lstrip().startswith("data:"):
+    if isinstance(body, str) and _ANSWER_STREAM_START.match(body):
         chunks = []
-        for line in body.splitlines():
-            if line.startswith("data:"):
-                try:
-                    chunk = json.loads(line[5:])
-                except ValueError:
-                    continue
-                if isinstance(chunk, Mapping):
-                    chunks.extend(_answer_text(chunk, stream=True))
+        for line in body.removeprefix("\ufeff").splitlines():
+            if not line.startswith("data:"):
+                continue
+            try:
+                chunk = json.loads(line[5:])
+            except ValueError:
+                continue
+            if isinstance(chunk, Mapping):
+                chunks.extend(_answer_text(chunk, stream=True))
         body = "".join(chunks)
     texts = list(_answer_text(body))
     if not texts:
@@ -881,9 +889,7 @@ def _answer_text(
             return
         if match := _ANSWER_TAG.search(node):
             node = match[1]
-        else:
-            node = _ANSWER_TRACE.sub("", node)
-        node = node.strip()
+        node = _ANSWER_TRACE.sub("", node).strip()
         if node.startswith(("{", "[")):
             try:
                 decoded = json.loads(node)
@@ -901,6 +907,7 @@ def _answer_text(
             yield from _answer_text(value, stream=stream, structured=structured)
     elif isinstance(node, Mapping):
         if node.get("thought") is True or node.get("type") in (
+            "image",
             "reasoning",
             "search_results",
             "fetch_url_results",
@@ -911,13 +918,19 @@ def _answer_text(
         keys = (*_ANSWER_FIELDS, "delta") if stream else _ANSWER_FIELDS
         # Structured answers can have vendor-generated field names inside the content.
         if structured and not any(key in node for key in (*keys, "refusal")):
-            keys = tuple(key for key in node if key not in ("type", "annotations"))
+            keys = tuple(key for key in node if key not in _ANSWER_METADATA)
         for key in keys:
             yield from _answer_text(
                 node.get(key),
                 stream=stream,
                 structured=structured or key in _STRUCTURED_ANSWER_FIELDS,
             )
+        # Gemini Interactions also exposes tool calls and results in steps.
+        steps = node.get("steps")
+        if node.get("outputs") is None and isinstance(steps, list):
+            for step in steps:
+                if isinstance(step, Mapping) and step.get("type") == "model_output":
+                    yield from _answer_text(step, stream=stream)
 
 
 def _headers(templates: Profile | Mapping[str, Any], secret: str) -> dict[str, str]:

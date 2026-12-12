@@ -103,8 +103,9 @@ def test_run_records_cells_and_never_writes_a_key(tmp_path):
     assert exa["request"]["body"] == {"query": "How do background coding agents work?", "numResults": 10}
     assert exa["request"]["headers"] == {"x-api-key": "<EXA_API_KEY>", "Exa-Beta": "dyn"}
     assert [i["url"] for i in exa["items"]] == ["https://a.example/1", "https://b.example/2"]
-    assert (
-        exa["items"][0]["page_text"] == (PAGES["https://a.example/1"] + LONG).rstrip()
+    page = PAGES["https://a.example/1"] + LONG
+    assert exa["items"][0]["page_text"] == "\n".join(
+        " ".join(line.split()) for line in page.splitlines() if line.strip()
     )
     assert "page_text" not in exa["items"][1]
     assert exa["notices"] == ["site: operator dropped"]
@@ -138,9 +139,12 @@ def test_query_writer_runs_once_and_feeds_only_its_arms(tmp_path):
     run_dir = Path(plan["run_dir"])
     assert read_json(run_dir / "query-writer" / "Q1.json")["keyword_queries"] == WRITTEN["keyword_queries"]
     cell = read_json(run_dir / "cells" / "Q1" / "parallel.search.json")
-    assert cell["request"]["body"] == {"objective": WRITTEN["objective"],
-                                       "search_queries": WRITTEN["keyword_queries"], "client_model": "m-1"}
-    assert cell["items"][0]["page_text"] == PAGES["https://b.example/2"]  # full_content, not excerpts
+    assert cell["request"]["body"] == {
+        "objective": WRITTEN["objective"],
+        "search_queries": WRITTEN["keyword_queries"],
+        "client_model": "m-1",
+    }
+    assert cell["items"][0]["page_text"] == PAGES["https://b.example/2"].strip()
     _run(tmp_path, arms=["parallel.search"], writer=writer)  # resume: no rewrite
     assert len(calls) == 2
 
