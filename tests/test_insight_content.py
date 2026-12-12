@@ -259,7 +259,7 @@ def test_canonical_duplicates_merge_before_top_k_and_fetch(depth):
     results.insert(
         1,
         {
-            "url": "https://example.test/article?ref=a&keep=1&gclid=b",
+            "url": "https://example.test/article?keep=1&gclid=b",
             "excerpts": ["Other text"],
         },
     )
@@ -479,6 +479,16 @@ def test_perplexity_context_ignores_non_list_results():
     assert cell["items"][0]["post_step"] == "fetch_empty"
 
 
+def test_distinct_refs_remain_separate_results():
+    root = "https://example.test/article"
+    urls = [f"{root}?ref=main", f"{root}?ref=v1"]
+    items = items_from(
+        _profile("parallel.search"),
+        {"results": [{"url": url, "excerpts": [url]} for url in urls]},
+    )
+    assert [item["url"] for item in items] == urls
+
+
 def _answer_stream(*chunks, separator=" "):
     return "".join(
         f"data:{separator}{json.dumps({'choices': [{'delta': {'content': chunk}}]})}\n\n"
@@ -495,7 +505,29 @@ def _answer_stream(*chunks, separator=" "):
             {"data": {"web": [{"url": URL, "title": "Only a title"}]}},
             "empty",
         ),
+        (
+            "firecrawl.search",
+            {"data": {"web": [{"url": URL, "description": "We cannot access the full text."}]}},
+            "ok",
+        ),
+        ("firecrawl.search", {"refusal": "Request declined"}, "refused"),
         ("brave.research", {"answer": "I cannot answer this question."}, "refused"),
+        ("brave.research", {"answer": "Sorry, but I cannot help with this request."}, "refused"),
+        (
+            "brave.research",
+            {"answer": "I cannot provide exact figures, but measured load capacity reached 600 N."},
+            "ok",
+        ),
+        (
+            "brave.research",
+            {"answer": "We cannot access the full paper; the abstract reports 600 N."},
+            "ok",
+        ),
+        (
+            "brave.research",
+            {"answer": "I cannot provide exact figures. " + "The measured load reached 600 N. " * 6},
+            "ok",
+        ),
         (
             "brave.research",
             (
