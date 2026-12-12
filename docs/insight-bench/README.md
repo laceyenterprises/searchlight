@@ -25,6 +25,8 @@ use [topic research](../topic-research/README.md).
 
 The newest published study ranks each service by useful findings per question, with its 95% range; where ranges
 overlap, the test cannot separate them. Every study is in the [reports index](../../reports/README.md).
+The [December 2026 optimization audit](optimization-audit-2026-12.md) explains how the November grading
+affected scores, what each vendor could improve, and why the proposed Google arms require permission.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../readme/study-tall-dark.svg">
