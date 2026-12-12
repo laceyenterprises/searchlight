@@ -25,6 +25,7 @@ from typing import Any, Mapping
 
 from ..catalog import module_root
 from ..cost_model import PriceTable, load_price_table
+from ..harnesses import claude_code as claude_code_harness
 from ..schema import SchemaError
 
 SET_DIR = Path("catalogs/insight")
@@ -156,7 +157,7 @@ class Profile:
 
     @property
     def reservation_usd(self) -> float:
-        if self.harness == "claude-code":
+        if self.harness == claude_code_harness.SPEC.id:
             return max(self.est_cost_usd, float(self.params["max_budget_usd"]))
         return self.est_cost_usd
 
@@ -465,7 +466,7 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
     if harness and (operation == "research" or harness == "grok"):
         for budget in ("max_turns", "max_searches", "max_fetches"):
             _positive_int(params.get(budget), f"params.{budget}", where)
-    if harness == "claude-code":
+    if harness == claude_code_harness.SPEC.id:
         budget = params.get("max_budget_usd")
         if (
             type(budget) not in (int, float)
