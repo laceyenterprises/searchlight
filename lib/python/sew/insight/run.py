@@ -15,9 +15,11 @@ output is stored with the run.
 from __future__ import annotations
 
 import copy
+import errno
 import json
 import os
 import socket
+import ssl
 import threading
 import time
 import urllib.error
@@ -302,6 +304,15 @@ def send_http_request(
                     on_submission(False)
             else:
                 error = "timeout" if is_timeout_error(exc) else "transport_error"
+                # Certificate validation happens during connection setup. Other
+                # TLS failures can also occur after a POST has been transmitted.
+                if isinstance(cause, ssl.SSLCertVerificationError) or (
+                    isinstance(cause, OSError)
+                    and cause.errno in {errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ENETDOWN}
+                ):
+                    error = "pre_send_error"
+                    if on_submission is not None:
+                        on_submission(False)
         if response is not None and on_submission is not None:
             if 300 <= response.status_code < 500 and response.status_code != 408:
                 on_submission(False)
@@ -427,6 +438,8 @@ def _poll(
                 return response, f"run_{state}", False
     if poll.get("result_url"):
         if not is_valid_async_run_handle(handle):
+            if _run_status(first.body) in done:
+                return first, None, False
             return response, "async_run_handle_missing", False
         got, error = send("result", "GET", poll["result_url"], 120.0)
         if error == "blocked_term":
@@ -863,6 +876,8 @@ def execute_cell(
         record["submission_accepted"] = True
         if error in _ASYNC_GUARD_ERRORS:
             record["async_run_handle"] = handle
+        elif is_valid_async_run_handle(handle):
+            record["async_run_handle"] = handle
         status = "timeout" if error == "poll_timeout" else ("failed" if error else "ok")
     final = response.body if response is not None else None
     cost_calls, billed, items = (
@@ -1215,6 +1230,10 @@ def _run_plan(
                 "error_class": "interrupted_submission",
                 "uncertain_submission": True,
             }
+            if record.pop("submitted", None) is False:
+                record.pop("uncertain_submission")
+                record["error_class"] = "interrupted_before_submission"
+                record["cost"] = {**pending["cost"], "usd": 0.0, "basis": "none"}
             save_json(path, record)
         settle(record, estimate)
 
@@ -1273,6 +1292,7 @@ def _run_plan(
         reservation = None
         if prepare_cell is None:
             reservation = {**identity, "reservation_id": uuid4().hex, "cost": estimate_cost}
+            reservation["submitted"] = False
         if (cell_cap is not None and estimate > cell_cap + 1e-9) or not ledger.reserve(
             arm_id, estimate, cell=reservation
         ):
@@ -1285,6 +1305,9 @@ def _run_plan(
 
         def track_submission(value):
             nonlocal possibly_billed
+            if reservation is not None:
+                reservation["submitted"] = value
+                ledger._save()
             possibly_billed = value
 
         def save_async_handle(handle):
@@ -1316,6 +1339,7 @@ def _run_plan(
             }
             if profile.method == "POST" and possibly_billed:
                 record["uncertain_submission"] = True
+            record.pop("submitted", None)
         if reservation:
             record["reservation_id"] = reservation["reservation_id"]
         overshoot = ledger.overshoot(arm_id, record["cost"]["usd"], cell_cap)
