@@ -134,8 +134,8 @@ enforces these rules:
 4. **Same top-k, same evidence budget.**
    - Each search arm delivers at most 10 results in vendor order. URLs that differ only by
      scheme, host case, `www.`, a trailing slash, fragments or tracking parameters (`utm_*`,
-     `ref`, `gclid`) share a single result. The first URL and rank are kept, and text is merged
-     before top-k and page fetches.
+     `gclid`) share a single result. The `ref` parameter is kept because it can select a document
+     revision. The first URL and rank are kept, and text is merged before top-k and page fetches.
    - `_shared.json` sets the same `bench.item_chars` and `bench.page_chars` for every arm. The
       defaults are 6,000 characters per result and 20,000 per fetched page. Research answer
       renderers have a 60,000-character budget, with a 40,000-character legacy fallback.

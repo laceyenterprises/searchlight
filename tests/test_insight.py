@@ -470,12 +470,20 @@ def _snapshot(run_dir):
     return {p.relative_to(run_dir): p.read_bytes() for p in (run_dir / "cells").rglob("*.json")}
 
 
-def test_import_adds_an_arm_without_touching_other_cells(tmp_path, capsys, monkeypatch):
+@pytest.mark.parametrize("version", [None, "insight-run-v2", "insight-run-v3"])
+def test_import_adds_an_arm_without_touching_other_cells(tmp_path, capsys, monkeypatch, version):
     import sew.insight.importer as importer
 
     monkeypatch.setattr(importer, "load_set", lambda set_id, root=None: load_set(set_id, tmp_path))
     plan, _ = _run(tmp_path)
     run_dir = Path(plan["run_dir"])
+    manifest_path = run_dir / "manifest.json"
+    manifest = read_json(manifest_path)
+    if version is None:
+        manifest.pop("version")
+    else:
+        manifest["version"] = version
+    manifest_path.write_text(json.dumps(manifest))
     before = _snapshot(run_dir)
     claims = _claims_file(tmp_path, [
         {"qid": "Q1", "claim": "Kiro uses spec files.", "source_url": "https://d.example/4", "retrieved_via": "WebFetch"},
@@ -489,6 +497,7 @@ def test_import_adds_an_arm_without_touching_other_cells(tmp_path, capsys, monke
     assert entry["imported"] and entry["label"] == "Claude Code native search" and entry["note"] == CAVEAT
     assert entry["cost_basis"] == "unknown" and len(entry["source_sha256"]) == 64
     cell = read_json(run_dir / "cells" / "Q1" / "claude-native.agent.json")
+    assert cell["version"] == (version or "insight-run-v2")
     assert cell["status"] == "ok" and cell["response"].startswith("Kiro uses spec files.\nSource: https://d.example/4")
     assert not (run_dir / "cells" / "Q2" / "claude-native.agent.json").exists()
     after = _snapshot(run_dir)

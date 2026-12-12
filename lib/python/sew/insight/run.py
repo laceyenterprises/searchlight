@@ -447,7 +447,7 @@ def _url_key(url: str) -> str | None:
     query = []
     for param in parts.query.split("&"):
         name = unquote_plus(param.partition("=")[0]).lower()
-        if param and name not in ("ref", "gclid") and not name.startswith("utm_"):
+        if param and name != "gclid" and not name.startswith("utm_"):
             query.append(param)
     return urlunsplit(("https", authority, parts.path.rstrip("/"), "&".join(query), ""))
 
@@ -818,6 +818,7 @@ def _post_steps(
 _REFUSAL = re.compile(
     r"^(?:(?:i['’]m sorry|sorry)[,.]?\s*(?:but\s+)?)?"
     r"(?:(?:i|we) (?:can(?:not|['’]t)|(?:am|are) unable to)|i['’]m unable to) "
+    r"(?![^\r\n]*(?:\b(?:but|however)\b[\s,]+|;\s*)\w)"
     r"(?:answer|provide|comply|help|assist|complete|fulfill|fulfil|search|access|respond)\b",
     re.I,
 )
@@ -876,6 +877,8 @@ def _is_refusal(text: str) -> bool:
     text = text.strip()
     if text.startswith("Published: "):
         _, _, text = text.partition("\n\n")
+    if len(text) > 200:
+        return False
     return "\n" not in text and bool(_REFUSAL.match(text))
 
 
@@ -1058,15 +1061,8 @@ def execute_cell(
             record["dated_item_share"] = (
                 sum(bool(i["published"]) for i in items) / len(items) if items else 0.0
             )
-            evidence = [
-                i[key] for i in items for key in ("text", "page_text") if i.get(key)
-            ]
-            if not evidence or all(_is_refusal(text) for text in evidence):
-                status = (
-                    "refused"
-                    if evidence or _answer_status(final) == "refused"
-                    else "empty"
-                )
+            if not any(i.get("text") or i.get("page_text") for i in items):
+                status = "refused" if _answer_status(final) == "refused" else "empty"
                 error = status
     elif status == "ok" and not legacy_content:
         status = _answer_status(final)

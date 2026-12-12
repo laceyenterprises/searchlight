@@ -17,7 +17,7 @@ from typing import Any
 
 from ..catalog import module_root
 from .catalog import PROFILE_DIR, InsightError, load_set
-from .run import RUN_VERSION, cell_path, now, read_json, write_json
+from .run import LEGACY_RUN_VERSION, cell_path, now, read_json, write_json
 
 _ARM_ID = re.compile(r"[a-z][a-z0-9-]{1,31}\.[a-z][a-z-]{1,23}")
 
@@ -88,7 +88,8 @@ def import_arm(
             stale.unlink()
     for qid, rows in by_q.items():
         write_json(cell_path(run_dir, qid, arm_id), {
-            "version": RUN_VERSION, "arm_id": arm_id, "question_id": qid, "status": "ok",
+            "version": manifest.get("version", LEGACY_RUN_VERSION),
+            "arm_id": arm_id, "question_id": qid, "status": "ok",
             "imported": True, "date": None, "latency_ms": None, "items": [],
             "response": _response_text(rows), "source_sha256": source_sha,
             "retrieved_via": sorted({str(r.get("retrieved_via")) for r in rows if r.get("retrieved_via")}),
