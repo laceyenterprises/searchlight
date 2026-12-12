@@ -108,3 +108,12 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   `insight-run-v6` and `insight-report-v4`. The `render-v4` pin records the renderer already
   present on `main` before PR #152, from PR #150. Operator approval of the recorded pins is
   pending and must be recorded before paid smoke.
+- **2026-12-12, shared research brief.** A practice comparison observed fewer searches and page
+  actions and shorter answers in the research arm. The brief asked for short findings and left
+  search and follow-up implicit. Before paid data collection, we amended the brief to ask all
+  research arms to search as needed, read primary sources, run further searches on material gaps
+  or conflicts, and give each supported finding the people or entities, event or mechanism, dates,
+  numbers and cited page needed to verify it. December research arms use the amended brief.
+  November controls retain their archived brief. The report must disclose that December-vs-November
+  research deltas include the brief change. The comparisons, method and grader pins, seed, budget
+  and stopping rules remain as specified above.

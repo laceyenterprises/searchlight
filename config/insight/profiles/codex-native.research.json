@@ -7,7 +7,12 @@
   "params": {"model": "gpt-6.2-sol", "brief": "{{RESEARCH_BRIEF}}", "max_turns": 24, "max_searches": 15, "max_fetches": 20, "context_size": "high", "reasoning_effort": "high"},
   "freshness_overlay": {"brief_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
   "query_transform": "harness-model-writes-queries",
-  "query_transform_notes": "Use the fixed brief and record tool usage, limits and reported model.",
+  "query_transform_notes": "Use the fixed brief, append advisory turn, search and fetch counts, and record observed usage. The harness enforces the wall-clock timeout.",
+  "unverified_fields": {
+    "params.max_turns": {"unverified": true, "note": "Advisory prompt text only. A Codex exec turn covers the full prompt and can include multiple tool actions."},
+    "params.max_searches": {"unverified": true, "note": "Advisory prompt text only. Neither Codex CLI nor the bench enforces this cap."},
+    "params.max_fetches": {"unverified": true, "note": "Advisory prompt text only. Neither Codex CLI nor the bench enforces this cap."}
+  },
   "est_cost_usd_per_question": 0.5,
   "async": {"timeout_s": 1200}
 }

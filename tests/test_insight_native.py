@@ -111,6 +111,16 @@ def test_claude_code_dry_run_reserves_the_harness_budget(tmp_path):
     assert not preview["fits_cap"]
 
 
+def test_codex_research_dry_run_discloses_advisory_caps(tmp_path):
+    arm = "codex-native.research"
+    plan = plan_run(SET_ID, arms=[arm], question_ids=["Q01"], state_root=tmp_path)
+    assert dry_run_view(plan)["unverified_fields"][arm] == [
+        "params.max_fetches",
+        "params.max_searches",
+        "params.max_turns",
+    ]
+
+
 @pytest.mark.parametrize("vendor", ["anthropic", "openai", "xai", "gemini"])
 def test_key_slots_resolve_direct_values_and_refs(vendor):
     slot = f"{vendor.upper()}_API_KEY"
@@ -512,7 +522,7 @@ def test_harnesses_run_the_brief_with_isolated_config_and_metering(
     assert codex["kind"] == claude["kind"] == "answer"
     assert codex["response"] == "Synthetic result."
     assert (
-        codex["tool_counts"] == {"searches": 1, "fetches": 1}
+        codex["tool_counts"] == {"searches": 1, "fetches": 1, "turns": 1}
         and codex["context_size"] == "high"
     )
     assert (
@@ -560,7 +570,7 @@ def test_cli_subscription_research_skips_key_resolution(
         ),
     )
 
-    def spawn(argv, *, prompt, env, protocol, **_):
+    def spawn(argv, *, prompt, env, protocol, limits, **_):
         assert "Use at most 24 turns, 15 web searches and 20 page fetches" in prompt
         assert all(
             name not in env
@@ -583,6 +593,13 @@ def test_cli_subscription_research_skips_key_resolution(
                 }
             ]
         else:
+            assert argv[1:3] == ["--search", "exec"]
+            assert {"--max-turns", "--max-searches", "--max-fetches"}.isdisjoint(argv)
+            assert limits.timeout_seconds == 1200
+            assert limits.max_provider_calls is None and limits.max_total_tokens is None
+            ini = tomllib.loads((Path(env["CODEX_HOME"]) / "config.toml").read_text())
+            assert ini["model_reasoning_effort"] == "high"
+            assert ini["tools"]["web_search"] == {"context_size": "high"}
             assert (Path(env["CODEX_HOME"]) / "auth.json").is_file() == (
                 mode == "broker"
             )
@@ -620,6 +637,20 @@ def test_cli_subscription_research_skips_key_resolution(
     assert cell["auth"] == cell["cost"]["basis"] == "subscription"
     assert cell["cost"]["usd"] == 0 and cell["usage"]["output"] == 5
     assert cell["budget"]["timeout_s"] == 1200
+    if arm == "codex-native.research":
+        assert cell["budget"] == {
+            "max_turns": 24,
+            "max_searches": 15,
+            "max_fetches": 20,
+            "timeout_s": 1200,
+        }
+        assert cell["budget_enforcement"] == {
+            "max_turns": "advisory",
+            "max_searches": "advisory",
+            "max_fetches": "advisory",
+            "timeout_s": "enforced",
+        }
+        assert cell["tool_counts"]["turns"] == 1
     missing = _execute(arm, _resolver(), harness_auth="api-key")
     assert (missing["auth"], missing["error_class"]) == (
         "api-key",

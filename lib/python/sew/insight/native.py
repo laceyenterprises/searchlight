@@ -290,12 +290,19 @@ def harness_cell(
             "error_class": "live_harness_disabled",
         }
     params = record["request"]["body"]
+    codex = profile.harness == codex_harness.SPEC.id
     record["timeout_s"] = profile.timeout_seconds
     if profile.operation == "research" or profile.harness == grok_harness.SPEC.id:
         budget = {
             key: params[key] for key in ("max_turns", "max_searches", "max_fetches")
         }
         record["budget"] = {**budget, "timeout_s": profile.timeout_seconds}
+        if codex:
+            # Codex receives the counts in the prompt. The driver enforces the deadline.
+            record["budget_enforcement"] = {
+                **dict.fromkeys(budget, "advisory"),
+                "timeout_s": "enforced",
+            }
         prompt = (
             f"{params['brief']}\n\nUse at most {budget['max_turns']} turns, "
             f"{budget['max_searches']} web searches and {budget['max_fetches']} page fetches. "
@@ -308,7 +315,6 @@ def harness_cell(
         from .grok import grok_cell
 
         return grok_cell(profile, record, prompt=prompt, clock=clock)
-    codex = profile.harness == codex_harness.SPEC.id
     config = HarnessRunConfig(
         harness_id=profile.harness,
         provider_id="native",
@@ -469,11 +475,12 @@ def harness_cell(
         fetches = sum(
             action in ("open_page", "find_in_page") for action in actions.values()
         )
-        tool_counts = {"searches": len(actions) - fetches, "fetches": fetches}
-        if profile.operation == "research":
-            tool_counts["turns"] = sum(
-                event.get("type") == "turn.completed" for event in events
-            )
+        tool_counts = {
+            "searches": len(actions) - fetches,
+            "fetches": fetches,
+            # An exec turn spans one prompt and all of its tool activity.
+            "turns": sum(event.get("type") == "turn.completed" for event in events),
+        }
         if auth_mode == "api-key":
             table = load_price_table()
             unit_price = table.vendors["openai"]
