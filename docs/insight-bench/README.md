@@ -158,6 +158,17 @@ enforces these rules:
      supplies no receipt. Resuming skips ambiguous submissions and accepted async tasks.
      An interrupted async cell retains its vendor run handle when available. Definite
      connection failures leave the cell uncharged and retryable on resume.
+     An interrupted cell also remains retryable if its saved reservation shows that no
+     submission was in flight.
+   - To retry a reconciled cell, first confirm with the vendor that the original call
+     incurred zero charges and has no queued or active work. Stop all commands using
+     the run, confirm `ledger.json` has no `pending` reservation, and back up the run
+     directory. Archive the single `cells/<question>/<arm>.json` file outside the
+     `cells` directory. Subtract its recorded `cost.usd` from `ledger.json` under
+     `spent[<arm>]`, and subtract any recorded `cost.credits` that were counted under
+     `credits[<arm>]` (cost records with `credit_usd`). Verify both the file move and
+     the ledger totals before resuming the same run for that question and arm with
+     its original profile and budgets. Restore the backup if reconciliation fails.
    - Research cells retain `vendor_stop` with the vendor's status, reason or reported limit.
      `warnings` retains vendor warnings, including those returned by polls and fetches.
 8. **Spend caps.**

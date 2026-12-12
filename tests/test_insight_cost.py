@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import errno
 import json
 import socket
+import ssl
 import urllib.error
 from dataclasses import replace
 from pathlib import Path
@@ -491,9 +493,65 @@ def test_interrupted_async_cell_keeps_vendor_run_handle(tmp_path):
     assert cell["async_run_handle"] == "run_123"
 
 
+def test_interrupted_post_429_backoff_releases_reservation(tmp_path):
+    class Rejected:
+        def request(self, *args, **kwargs):
+            return HttpResponse(429, {})
+
+    def interrupt(_seconds):
+        raise KeyboardInterrupt
+
+    options = {"arms": ["exa.search"], "question_ids": ["Q1"]}
+    plan = _plan(tmp_path, **options)
+    with pytest.raises(KeyboardInterrupt):
+        run(
+            plan,
+            transport=Rejected(),
+            resolver=CredentialResolver(environ=KEYS),
+            sleep=interrupt,
+            progress=None,
+        )
+
+    transport = Transport()
+    _, result = _run(tmp_path, transport=transport, **options)
+    assert len(transport.calls) == 1
+    assert result["spent_usd"] == {"exa.search": 0.01}
+
+
+@pytest.mark.parametrize(
+    ("submission", "expected_status", "expected_handle"),
+    [
+        ({"status": "completed", "output": {"content": "Done"}}, "ok", None),
+        ({"status": "queued", "run_id": "run_123"}, "failed", "run_123"),
+    ],
+)
+def test_async_terminal_cell_preserves_result_or_handle(
+    tmp_path, submission, expected_status, expected_handle
+):
+    class Vendor:
+        def request(self, method, *args, **kwargs):
+            if method == "POST":
+                return HttpResponse(202, submission)
+            assert expected_handle is not None
+            return HttpResponse(404, {})
+
+    plan, _ = _run(
+        tmp_path, arms=["parallel.research"], question_ids=["Q1"], transport=Vendor()
+    )
+    cell = read_json(Path(plan["run_dir"]) / "cells/Q1/parallel.research.json")
+    assert cell["status"] == expected_status
+    assert cell.get("async_run_handle") == expected_handle
+    if expected_handle is None:
+        assert cell["response"] == submission
+
+
 @pytest.mark.parametrize("failure", [
     urllib.error.URLError(socket.gaierror(socket.EAI_NONAME, "unknown host")),
     ConnectionRefusedError(),
+    *(urllib.error.URLError(OSError(code, "offline")) for code in (
+        errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ENETDOWN,
+    )),
+    urllib.error.URLError(ssl.SSLCertVerificationError("certificate verification failed")),
 ])
 def test_definite_connection_failure_is_free_and_retryable(tmp_path, failure):
     class Offline:
