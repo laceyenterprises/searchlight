@@ -1,6 +1,8 @@
 import json
 import subprocess
+from datetime import UTC, datetime
 from textwrap import dedent
+from unittest.mock import patch
 
 import pytest
 
@@ -275,7 +277,9 @@ def test_run_accepts_set_path(insight_set, insight_helpers, tmp_path, monkeypatc
     assert seen == []
 
 
-def test_insight_cli_dry_run_is_byte_identical(insight_set, capsys, tmp_path):
+@patch("sew.insight.run.datetime", wraps=datetime)
+def test_insight_cli_dry_run_is_byte_identical(clock, insight_set, capsys, tmp_path):
+    clock.now.return_value = datetime(2026, 12, 1, tzinfo=UTC)
     state = tmp_path / "state"
     assert (
         cli.main(
@@ -301,6 +305,12 @@ def test_insight_cli_dry_run_is_byte_identical(insight_set, capsys, tmp_path):
 {
   "arm_caps_usd": {
     "exa.search": 0.05
+  },
+  "assignments": {
+    "exa.search": [
+      "Q1",
+      "Q2"
+    ]
   },
   "cells": [
     {
@@ -333,8 +343,10 @@ def test_insight_cli_dry_run_is_byte_identical(insight_set, capsys, tmp_path):
     "Q1",
     "Q2"
   ],
+  "run_date": "2026-12-01",
   "run_dir": "/synthetic-state/insight/runs/regression",
   "run_id": "regression",
+  "run_version": "insight-run-v6",
   "set_id": "demo-set",
   "set_sha256": "ed60fb4349210c225a4281c67edae537b2e95d620f9c9cfeddb1d642fa96f1f8",
   "shared_sha256": "fd9eb6fb8a6b02815d9832be26dc6216b358ef133f6c59fb2b01ffac6f36eb92",
@@ -342,7 +354,8 @@ def test_insight_cli_dry_run_is_byte_identical(insight_set, capsys, tmp_path):
     "exa.search": [
       "contents.highlights.dynamic"
     ]
-  }
+  },
+  "writer_version": "writer-v2"
 }
 """
     assert captured.out.replace(str(state), "/synthetic-state") == expected

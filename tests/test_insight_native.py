@@ -1018,3 +1018,86 @@ def test_permitted_gemini_agent_polls_without_resubmitting_and_prices_known_mode
     assert cell["status"] == "ok" and cell["response"] == response
     assert cell["cost"]["basis"] == "computed_list"
     assert cell["cost"]["usd"] == pytest.approx(0.01962)
+
+
+def test_codex_whitespace_last_message_cannot_be_stored_as_a_successful_answer(
+    monkeypatch,
+):
+    from sew.insight.answers import render
+
+    def spawn(argv, **_):
+        output = Path(argv[argv.index("--output-last-message") + 1])
+        output.write_text(" \n", encoding="utf-8")
+        return live_harness.ProcessOutcome(
+            events=[
+                {
+                    "event": {
+                        "type": "item.completed",
+                        "item": {"type": "agent_message", "text": "Synthetic answer."},
+                    }
+                }
+            ],
+            exit_code=0,
+        )
+
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    monkeypatch.setattr(live_harness, "spawn_and_capture", spawn)
+    cell = _execute("codex-native.research", _resolver(), harness_auth="account")
+    assert cell["status"] == "ok" and render(cell).answer_text == "Synthetic answer."
+
+
+def test_grok_citations_without_text_do_not_count_as_an_answer(monkeypatch, tmp_path):
+    def spawn(*_, **__):
+        events = [
+            {"type": "message_start", "message": {"model": "fixture-model"}},
+            {
+                "type": "content_block_start",
+                "index": 0,
+                "content_block": {
+                    "type": "text",
+                    "text": " ",
+                    "citations": [{"url": "https://example.test/source"}],
+                },
+            },
+            {"type": "message_delta", "delta": {"stop_reason": "end_turn"}},
+            {"type": "message_stop"},
+        ]
+        return live_harness.ProcessOutcome(
+            events=[{"event": event} for event in events], exit_code=0
+        )
+
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    monkeypatch.setenv("GROK_HOME", str(tmp_path))
+    monkeypatch.setattr(live_harness, "spawn_and_capture", spawn)
+    cell = _execute("grok-native.research", _resolver(), harness_auth="account")
+    assert (cell["status"], cell["cited_urls"]) == ("empty", [])
+
+
+def test_cli_receipt_preserves_requested_and_reported_model_ids(monkeypatch):
+    def spawn(*_, **__):
+        events = [
+            {"type": "assistant", "message": {"model": "fixture-serving-id"}},
+            {"type": "result", "subtype": "success", "result": "Synthetic answer."},
+        ]
+        return live_harness.ProcessOutcome(
+            events=[{"event": event} for event in events], exit_code=0
+        )
+
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    monkeypatch.setattr(live_harness, "spawn_and_capture", spawn)
+    cell = _execute("claude-native.research.cli", _resolver(), harness_auth="account")
+    assert cell["request"]["body"]["model"] == "claude-opus-5-5"
+    assert cell["reported_models"] == ["fixture-serving-id"]
+
+
+def test_public_cli_cell_omits_raw_events_and_response():
+    from sew.insight.publish import sanitize_cell
+
+    cell = {
+        "auth": "subscription",
+        "harness_events": [{"trace": "synthetic-private"}],
+        "response": "synthetic-private",
+    }
+    public = sanitize_cell(cell)
+    assert "synthetic-private" not in json.dumps(public)
+    assert public["harness_event_count"] == 1

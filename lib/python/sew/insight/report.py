@@ -26,11 +26,18 @@ from ..catalog import module_root
 from ..retrieval_lane import pct, wilson
 from .catalog import InsightError, load_set
 from .capture import page_capture_status
-from .grade import EXTRACT_V1, _answer_material, grading_tree, load_claims, supported_claims
-from .run import LEGACY_RUN_VERSION, now, read_json, write_json
+from .grade import (
+    EXTRACT_V1,
+    _answer_material,
+    extract_matches_cell,
+    grading_tree,
+    load_claims,
+    supported_claims,
+)
+from .run import LEGACY_RUN_VERSION, RUN_VERSION, now, read_cells, read_json, write_json
 
 SCHEMA_VERSION = 3
-REPORT_VERSION = "insight-report-v3"
+REPORT_VERSION = "insight-report-v4"
 SCHEMA_PATH = Path("config/insight/summary.schema.json")
 BOOTSTRAP = 2000
 LOCAL_ONLY = "local-only:"
@@ -236,6 +243,9 @@ def score(
     if not (gdir / "grading.json").is_file():
         raise InsightError(f"grading tree {grading!r} has no grading manifest")
     method = read_json(gdir / "grading.json")
+    version = manifest.get("version", LEGACY_RUN_VERSION)
+    audited = version == RUN_VERSION and not manifest.get("topic")
+    baseline = manifest.get("baseline", {})
     arms = sorted(manifest["profiles"])
     qids = list(manifest["questions"])
     try:
@@ -251,17 +261,24 @@ def score(
     def links(*items: str | None) -> list[str]:
         return sorted({i for i in items if i})
 
-    cells = {}
-    for path in (run_dir / "cells").glob("*/*.json"):
-        doc = read_json(path)
-        cells[(doc["question_id"], doc["arm_id"])] = doc
-    claims = load_claims(run_dir, grading=grading)
+    cells = {
+        (doc["question_id"], doc["arm_id"]): doc
+        for _, doc in read_cells(run_dir, manifest)
+    }
+    claims = load_claims(
+        run_dir, grading=grading, current_cells=cells if audited else None
+    )
     support = supported_claims(run_dir, claims, grading=grading)
     by_id = {(qid, c["id"]): c for qid, qc in claims.items() for c in qc}
-    renders = {}
+    renders, graded_cells = {}, set()
     for path in (gdir / "extract").glob("*/*.json"):
-        if stats := read_json(path).get("render"):
-            renders[path.parent.name, path.stem] = stats
+        extract = read_json(path)
+        key = path.parent.name, path.stem
+        if audited and not extract_matches_cell(extract, cells.get(key, {})):
+            continue
+        graded_cells.add(key)
+        if stats := extract.get("render"):
+            renders[key] = stats
     source_indices = {
         key: _source_indices({**cell, "render": renders.get(key, cell.get("render"))})
         for key, cell in cells.items()
@@ -382,9 +399,31 @@ def score(
     arm_rows, metrics = [], {}
     # A set may run some arms on a subset of questions; score each arm on the questions it ran.
     ran = {a: [q for q in qids if (q, a) in cells] for a in arms}
-    version = manifest.get("version", LEGACY_RUN_VERSION)
     scored = ran
-    if version != LEGACY_RUN_VERSION:
+    omissions = {}
+    if audited:
+        assignments = manifest.get("assignments", {})
+        assigned = {a: set(assignments.get(a, ran[a])) for a in arms}
+        same_day = any("questions" in entry for entry in baseline.values())
+
+        def omitted(q, a):
+            cell = cells.get((q, a))
+            if cell is None:
+                return "no_receipt" if q in assigned[a] else "not_assigned"
+            if same_day and cell.get("date") not in (None, manifest["run_date"]):
+                return "off_day"
+            if cell.get("status") != "ok":
+                return cell.get("status", "unknown")
+            if (
+                q in method.get("incomplete_questions", ())
+                or (q, a) not in graded_cells
+            ):
+                return "grading_incomplete"
+            return None
+
+        omissions = {a: {q: omitted(q, a) for q in qids} for a in arms}
+        scored = {a: [q for q in qids if omissions[a][q] is None] for a in arms}
+    elif version != LEGACY_RUN_VERSION:
         scored = {
             a: [q for q in ran[a] if cells[q, a].get("status") not in {"empty", "refused"}]
             for a in arms
@@ -418,12 +457,28 @@ def score(
                 if c.get("status") == "ok"
             ),
         )
+        if audited:
+            counts["questions_assigned"] = len(assigned[arm])
+            counts["questions_attempted"] = sum(
+                bool(c.get("attempted", c.get("status") == "ok")) for _, c in arm_cells
+            )
         checked = counts["supported"] + counts["unsupported"]
         cost_known = not (imported and entry.get("cost_basis") == "unknown")
-        cost = sum(float(c.get("cost", {}).get("usd") or 0.0) for _, c in arm_cells)
-        latency = [float(c["latency_ms"]) for c in ok if c.get("latency_ms") is not None]
-        cell_links = links(*(link("cells", q, f"{arm}.json") for q, _ in arm_cells),
-                           link("ledger.json"))
+        cost = sum(
+            float(
+                ledger.get("reconciled", {})
+                .get(f"{q}/{arm}", {})
+                .get("actual_usd", c.get("cost", {}).get("usd") or 0.0)
+            )
+            for q, c in arm_cells
+        )
+        latency = [
+            float(c["latency_ms"]) for c in ok if c.get("latency_ms") is not None
+        ]
+        cell_links = links(
+            *(link("cells", q, f"{arm}.json") for q, _ in arm_cells),
+            link("ledger.json"),
+        )
         extract_links = [link(grading, "extract", q, f"{arm}.json") for q in qids]
         insight_links = links(*extract_links, *(link(grading, n, f"{q}.json")
                                                 for q in qids for n in ("clusters", "judge")))
@@ -553,8 +608,27 @@ def score(
                 },
             },
         )
+        if audited:
+            q["cells"] = {
+                arm: {
+                    "assigned": q["id"] in assigned[arm],
+                    "status": cells.get((q["id"], arm), {}).get("status"),
+                    "omitted": omissions[arm][q["id"]],
+                }
+                for arm in arms
+            }
+            q["cells"].update(
+                {
+                    arm: {
+                        "assigned": True,
+                        "status": entry["status"],
+                        "omitted": entry["status"],
+                    }
+                    for arm, entry in manifest.get("not_run", {}).items()
+                    if q["id"] in assignments.get(arm, ())
+                }
+            )
 
-    baseline = manifest.get("baseline", {})
     pairs = (
         [(entry["live_arm"], frozen) for frozen, entry in sorted(baseline.items())]
         if baseline
@@ -573,11 +647,19 @@ def score(
                 "n_questions": len(shared),
                 "ahead": wins,
                 "behind": losses,
-                "p_sign": round(sign_test(wins, losses), 4),
+                "p_sign": sign_test(wins, losses)
+                if audited
+                else round(sign_test(wins, losses), 4),
                 "ci95_total_diff": [lo, hi],
                 **({"questions": shared} if baseline else {}),
             }
         )
+        if audited:
+            tests[-1]["omitted_questions"] = {
+                q: {a: omissions[a][q] for a in (leader, other) if omissions[a][q]}
+                for q in qids
+                if q in assigned[leader] | assigned[other] and q not in shared
+            }
     if version != LEGACY_RUN_VERSION:
         for test in tests:
             leader, other = test["leader"], test["other"]
@@ -586,7 +668,7 @@ def score(
                 arm: len(joint.difference(scored[arm])) for arm in (leader, other)
             }
     for test, adj in zip(tests, holm([t["p_sign"] for t in tests])):
-        test["p_holm"] = round(adj, 4)
+        test["p_holm"] = adj if audited else round(adj, 4)
 
     shas = {a: manifest["profiles"][a]["sha256"] for a in arms}
     models = {k: method.get(k) for k in ("extractor", "judge")}
@@ -603,7 +685,7 @@ def score(
         "extraction": method.get("extraction_version", EXTRACT_V1),
         "render": ", ".join(sorted(render_versions)) or default_render,
         "verify": method.get("verify_version", "insight-verify-v1"),
-        "report": REPORT_VERSION,
+        "report": REPORT_VERSION if audited else "insight-report-v3",
     }
     extract_mode = method.get("extract_mode", "per-cell")
     cluster_version = method.get("cluster_version", "insight-cluster-v1")
@@ -821,7 +903,8 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
              f"judge {_model(run['judge'])}; seed {run['seed']}; comparable key `{run['comparable_key']}`. "
              f"{md_link('Interactive dashboard', base + 'dashboard.html')} | "
              f"{md_link('summary.json', base + 'summary.json')}", ""]
-    if versions := summary.get("method_versions"):
+    versions = summary.get("method_versions") or {}
+    if versions:
         lines += [_method_versions_line(versions), ""]
     if summary["set"]["sponsor"]:
         s = summary["set"]["sponsor"]
@@ -960,9 +1043,16 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
         f"| {'Live | Frozen' if baseline else 'Leader | Other'} | n | Ahead / behind | Sign p | Holm p | 95% CI of difference |",
         "| --- | --- | ---: | --- | ---: | ---: | --- |",
     ]
-    lines += [f"| {t['leader']} | {t['other']} | {t['n_questions']} | {t['ahead']} / {t['behind']} | {t['p_sign']:.3f} "
-              f"| {t['p_holm']:.3f} | {t['ci95_total_diff'][0]:g} to {t['ci95_total_diff'][1]:g} |"
-              for t in summary["paired_tests"]]
+    lines += [
+        f"| {t['leader']} | {t['other']} | {t['n_questions']} | {t['ahead']} / {t['behind']} | {t['p_sign']:.3f} "
+        f"| {t['p_holm']:.3f} | {t['ci95_total_diff'][0]:g} to {t['ci95_total_diff'][1]:g} |"
+        for t in summary["paired_tests"]
+    ]
+    if baseline and versions.get("report") == REPORT_VERSION:
+        lines += [
+            "",
+            "Holm p uses the pairs shown here. The December confirmatory analysis uses the full 11-pair family.",
+        ]
     coverage_notes = []
     for test in summary["paired_tests"]:
         excluded = test.get("coverage_excluded", {})
@@ -970,9 +1060,26 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
             counts = ", ".join(f"{arm} {count}" for arm, count in excluded.items())
             coverage_notes.append(f"- {test['leader']} vs {test['other']} ({counts})")
     if coverage_notes:
-        lines += ["", "Coverage exclusions among questions both arms ran. A question can count for both arms.",
-                  "", *coverage_notes]
-    lines += ["", "## Profiles", "", "| Arm | Profile sha256 | Docs | Unverified fields |", "| --- | --- | --- | --- |"]
+        lines += [
+            "",
+            "Coverage exclusions among questions both arms ran. A question can count for both arms.",
+            "",
+            *coverage_notes,
+        ]
+    omitted_notes = [
+        f"- {test['leader']} vs {test['other']}, {qid} ({', '.join(f'{a} {reason}' for a, reason in reasons.items())})"
+        for test in summary["paired_tests"]
+        for qid, reasons in test.get("omitted_questions", {}).items()
+    ]
+    if omitted_notes:
+        lines += ["", "Omitted pairs by question and reason.", "", *omitted_notes]
+    lines += [
+        "",
+        "## Profiles",
+        "",
+        "| Arm | Profile sha256 | Docs | Unverified fields |",
+        "| --- | --- | --- | --- |",
+    ]
     for arm in summary["ranked"]:
         row = arms[arm]
         docs = ", ".join(md_link(str(i + 1), d) for i, d in enumerate(row["docs"][:3])) or "-"

@@ -8,15 +8,25 @@ import socket
 import ssl
 import urllib.error
 from dataclasses import replace
+from datetime import date
 from pathlib import Path
 
 import pytest
-from conftest import KEYS, Transport, _plan, _run
+from conftest import KEYS, MODULE_ROOT, Transport, _plan, _run
 
 from sew.cli import main
 from sew.cost_model import load_price_table
-from sew.insight.catalog import load_profiles
-from sew.insight.run import _cost, execute_cell, read_json, run, write_json
+from sew.insight.catalog import InsightError, load_profiles
+from sew.insight.run import (
+    _cost,
+    dry_run_view,
+    execute_cell,
+    plan_run,
+    read_json,
+    reconcile_submission,
+    run,
+    write_json,
+)
 from sew.providers import CredentialResolver, HttpResponse
 
 
@@ -632,3 +642,307 @@ def test_resume_skips_legacy_paid_post_with_ambiguous_outcome(tmp_path):
         },
     )
     assert _plan(tmp_path, **options)["cells"][0]["done"]
+
+
+def test_ambiguous_submit_stops_budget_and_resume_before_other_cells(tmp_path):
+    class LostResponse(Transport):
+        def request(self, *args, **kwargs):
+            self.calls.append(args)
+            raise TimeoutError
+
+    options = {"arms": ["exa.search", "tavily.search"]}
+    lost = LostResponse()
+    plan, result = _run(tmp_path, transport=lost, **options)
+    assert len(lost.calls) == 1
+    assert result["stopped"]["reason"] == "unreconciled_submission"
+    run_dir = Path(plan["run_dir"])
+    assert read_json(run_dir / "ledger.json")["spent"] == {"exa.search": 0.01}
+    transport = Transport()
+    _, result = _run(tmp_path, transport=transport, **options)
+    assert not transport.calls and result["stopped"]["question_id"] == "Q1"
+    assert (
+        main(
+            [
+                "insight",
+                "reconcile",
+                "--run",
+                str(run_dir),
+                "--cell",
+                "Q1/exa.search",
+                "--actual-usd",
+                "0.015",
+            ]
+        )
+        == 0
+    )
+    _, result = _run(tmp_path, transport=transport, **options)
+    assert all(
+        not (url.endswith("/search") and body.get("query", "").startswith("How"))
+        for _, url, _, body in transport.calls
+        if "api.exa.ai" in url
+    )
+    assert "stopped" not in result
+    assert result["spent_usd"]["exa.search"] == 0.03
+
+
+def test_other_run_cannot_bypass_pending_or_unreconciled_spend(tmp_path):
+    class Interrupted(BaseException):
+        pass
+
+    class InterruptedResponse:
+        def request(self, *args, **kwargs):
+            raise Interrupted
+
+    options = {"arms": ["exa.search"], "question_ids": ["Q1"]}
+    original = _plan(tmp_path, **options)
+
+    def next_day_plan():
+        return plan_run(
+            original["set"],
+            **options,
+            profile_dir=tmp_path / "profiles",
+            state_root=tmp_path / "state",
+            today=date(2026, 11, 12),
+        )
+
+    alternate = next_day_plan()
+    assert alternate["run_id"] != original["run_id"]
+    with pytest.raises(Interrupted):
+        run(
+            original,
+            transport=InterruptedResponse(),
+            resolver=CredentialResolver(environ=KEYS),
+            progress=None,
+        )
+    run_dir = Path(original["run_dir"])
+    manifest = (run_dir / "manifest.json").read_bytes()
+    assert read_json(run_dir / "ledger.json")["pending"]["submitted"]
+    with pytest.raises(InsightError, match=f"--run {original['run_id']}"):
+        next_day_plan()
+    transport = Transport()
+    with pytest.raises(InsightError, match=f"--run {original['run_id']}"):
+        run(alternate, transport=transport)
+    assert not Path(alternate["run_dir"], "manifest.json").exists()
+
+    recovered = run(original, transport=transport)
+    assert recovered["stopped"]["question_id"] == "Q1"
+    assert (run_dir / "manifest.json").read_bytes() == manifest
+    with pytest.raises(InsightError, match=f"--run {original['run_id']}"):
+        next_day_plan()
+    assert not transport.calls
+    reconcile_submission(run_dir, "Q1/exa.search", 0.01)
+    assert next_day_plan()["run_id"] == alternate["run_id"]
+
+
+def test_baseline_resume_shows_saved_date_and_refuses_later_calls(tmp_path):
+    class UnchargedFailure:
+        def request(self, *args, **kwargs):
+            return HttpResponse(429, {})
+
+    options = {
+        "arms": ["brave.search"],
+        "question_ids": ["Q01"],
+        "baseline_profile_dir": MODULE_ROOT / "config/insight/profiles@2026-11",
+        "state_root": tmp_path,
+        "run_id": "study",
+    }
+    original = plan_run(
+        "software-factories-2026-11", today=date(2026, 12, 12), **options
+    )
+    run(
+        original,
+        transport=UnchargedFailure(),
+        resolver=CredentialResolver(environ={"SEW_BRAVE_API_KEY": "fixture-key"}),
+        progress=None,
+    )
+    path = Path(original["run_dir"]) / "manifest.json"
+    manifest = path.read_bytes()
+    resumed = plan_run(
+        "software-factories-2026-11", today=date(2026, 12, 13), **options
+    )
+    preview = dry_run_view(resumed)
+    assert preview["run_date"] == "2026-12-12"
+    assert "2026-12-12 UTC" in preview["execution_blocked"]
+    transport = Transport()
+    with pytest.raises(InsightError, match="limited to 2026-12-12 UTC"):
+        run(resumed, transport=transport)
+    assert not transport.calls
+    assert path.read_bytes() == manifest
+
+
+def test_ambiguous_post_step_stops_before_the_next_cell(tmp_path):
+    class LostFetch(Transport):
+        def request(self, method, url, **kwargs):
+            if url.endswith("/contents"):
+                self.calls.append((method, url))
+                raise TimeoutError
+            return super().request(method, url, **kwargs)
+
+    transport = LostFetch()
+    plan, result = _run(tmp_path, arms=["exa.search"], transport=transport)
+    assert len(transport.calls) == 2
+    cell = read_json(Path(plan["run_dir"]) / "cells/Q1/exa.search.json")
+    assert cell["items"] and cell["uncertain_submission"]
+    assert cell["cost"]["billed_calls"] == 2
+    assert result["stopped"]["reason"] == "unreconciled_submission"
+
+
+@pytest.mark.parametrize("arm", ["brave.research", "exa.research"])
+def test_rejected_streamed_or_async_submit_is_one_attempt(arm):
+    class Rejected:
+        def request(self, *args, **kwargs):
+            return HttpResponse(429, {})
+
+    cell = execute_cell(
+        profile(arm),
+        {"id": "Q1"},
+        values={"RESEARCH_BRIEF": "Synthetic prompt"},
+        transport=Rejected(),
+        resolver=CredentialResolver(
+            environ={**KEYS, "SEW_BRAVE_ANSWERS_API_KEY": "fixture-key"}
+        ),
+        sleep=lambda _: pytest.fail("billed submission retried"),
+    )
+    assert not cell["retries"] and cell["cost"]["usd"] == 0
+
+
+@pytest.mark.parametrize("server_response", [None, HttpResponse(503, {})])
+def test_paid_get_with_ambiguous_response_is_not_retried(server_response):
+    class LostResponse:
+        def request(self, method, *args, **kwargs):
+            assert method == "GET"
+            if server_response is not None:
+                return server_response
+            raise TimeoutError
+
+    cell = execute_cell(
+        replace(profile("brave.search"), method="GET"),
+        {"id": "Q1"},
+        values={"QUERY": "Synthetic prompt"},
+        transport=LostResponse(),
+        resolver=CredentialResolver(environ={"SEW_BRAVE_API_KEY": "fixture-key"}),
+        sleep=lambda _: pytest.fail("billed GET retried"),
+    )
+    assert cell["uncertain_submission"] and cell["cost"]["usd"] == 0.005
+
+
+def test_free_allowance_keeps_list_cost_out_of_api_ledger(tmp_path):
+    from sew.insight.run import plan_run
+
+    class FreeRun:
+        def request(self, *args, **kwargs):
+            return HttpResponse(
+                200,
+                {"status": "completed", "data": "Synthetic finding", "creditsUsed": 0},
+            )
+
+    arm = "firecrawl.research.structured"
+    plan = plan_run(
+        "software-factories-2026-11",
+        arms=[arm],
+        question_ids=["Q01"],
+        state_root=tmp_path,
+    )
+    result = run(
+        plan,
+        transport=FreeRun(),
+        resolver=CredentialResolver(environ={"SEW_FIRECRAWL_API_KEY": "fixture-key"}),
+        progress=None,
+    )
+    cell = read_json(Path(plan["run_dir"]) / "cells/Q01" / f"{arm}.json")
+    assert cell["cost"]["basis"] == "list (free allowance used)"
+    assert cell["cost"]["usd"] > 0 and result["spent_usd_total"] == 0
+
+
+def test_reported_dollars_do_not_discard_receipted_credits():
+    cost = _cost(
+        profile("tavily.search"),
+        [{"usage": {"credits": 2, "cost": {"total_cost": 0.016}}}],
+        1,
+    )
+    assert cost["usd"] == 0.016 and cost["credits"] == 2
+
+
+def test_zero_estimate_cannot_submit_paid_search(tmp_path):
+    _plan(tmp_path, arms=["exa.search"])
+    path = tmp_path / "profiles/exa.search.json"
+    write_json(path, {**read_json(path), "est_cost_usd_per_question": 0})
+    transport = Transport()
+    from sew.insight.catalog import InsightError
+
+    with pytest.raises(InsightError, match="positive estimate"):
+        _run(tmp_path, arms=["exa.search"], max_usd=0, transport=transport)
+    assert not transport.calls
+
+
+def test_omitting_cap_flags_on_resume_keeps_the_run_budget(tmp_path):
+    options = {"arms": ["exa.search"]}
+    _run(tmp_path, question_ids=["Q1"], max_usd=0.02, arm_cap_multiplier=1.3, **options)
+    transport = Transport()
+    _, result = _run(tmp_path, question_ids=["Q2"], transport=transport, **options)
+    assert not transport.calls and result["status_counts"] == {"skipped_cap": 1}
+    assert result["spent_usd_total"] == 0.015
+
+
+def test_crash_after_cell_write_settles_the_saved_receipt_once(tmp_path):
+    def interrupt(_message):
+        raise KeyboardInterrupt
+
+    options = {"arms": ["exa.search"], "question_ids": ["Q1"]}
+    plan = _plan(tmp_path, **options)
+    with pytest.raises(KeyboardInterrupt):
+        run(
+            plan,
+            resolver=CredentialResolver(environ=KEYS),
+            transport=Transport(),
+            progress=interrupt,
+        )
+    path = Path(plan["run_dir"])
+    assert read_json(path / "ledger.json")["pending"]
+    transport = Transport()
+    for _ in range(2):
+        _, result = _run(tmp_path, transport=transport, **options)
+        assert result["spent_usd_total"] == 0.015 and "stopped" not in result
+    assert not transport.calls
+
+
+@pytest.mark.parametrize(("max_usd", "arm_cap"), [(2, 10), (10, 2)])
+def test_concurrent_reservations_cannot_overbook_either_cap(tmp_path, max_usd, arm_cap):
+    from concurrent.futures import ThreadPoolExecutor
+    from sew.insight.run import Ledger
+
+    ledger = Ledger(
+        tmp_path / "ledger.json", max_usd=max_usd, arm_caps={"fixture": arm_cap}
+    )
+    with ThreadPoolExecutor(max_workers=8) as workers:
+        assert sum(workers.map(lambda _: ledger.reserve("fixture", 1), range(16))) == 2
+    assert ledger.total() == 2
+
+
+def test_async_stop_must_be_confirmed_before_releasing_submission(tmp_path):
+    class StillRunning:
+        def request(self, method, url, **kwargs):
+            if url.endswith("/stop"):
+                return HttpResponse(503, {})
+            return HttpResponse(
+                200,
+                {
+                    "id": "run_fixture",
+                    "status": "running",
+                    "output": {"text": "Synthetic partial result"},
+                },
+            )
+
+    ticks = iter([0, 1801, 1802])
+    cell = execute_cell(
+        profile("exa.research.medium"),
+        {"id": "Q1"},
+        values={"RESEARCH_BRIEF": "Synthetic prompt"},
+        transport=StillRunning(),
+        resolver=CredentialResolver(environ=KEYS),
+        sleep=lambda _: None,
+        clock=lambda: next(ticks),
+    )
+    assert cell["status"] == "timeout" and cell["uncertain_submission"]
+    assert cell["async_run_handle"] == "run_fixture"
+    assert cell["response"]["output"]["text"] == "Synthetic partial result"

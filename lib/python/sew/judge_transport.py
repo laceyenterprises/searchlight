@@ -21,6 +21,7 @@ from .live_harness import (
     codex_profile_model,
     LiveLimits,
     child_environment,
+    reported_model_ids,
     resolve_binary,
     scrub_text,
     spawn_and_capture,
@@ -124,6 +125,7 @@ class HarnessJudgeTransport:
         self.usage: dict[str, int] | None = None
         self.attempts = 0
         self.last_error: str | None = None
+        self.reported_models: list[str] = []
 
     def __call__(
         self,
@@ -149,6 +151,7 @@ class HarnessJudgeTransport:
             if not self.retry_non_json or self.last_error != "response_not_json":
                 raise
             first_usage = self.usage
+            first_models = self.reported_models
             # Without a usage row, the first attempt may have spent the full
             # allowance. Do not allocate another full budget on a guess.
             if not first_usage:
@@ -177,6 +180,9 @@ class HarnessJudgeTransport:
                 )
             finally:
                 self.usage = _sum_usage(first_usage, self.usage)
+                self.reported_models = sorted(
+                    set(first_models) | set(self.reported_models)
+                )
 
     def _call_once(
         self,
@@ -192,6 +198,7 @@ class HarnessJudgeTransport:
         # One transport serves every cell in a suite: never report the previous
         # cell's usage or failure against this one.
         self.usage = None
+        self.reported_models = []
         self.last_error = None
         self.broker_provider = None
         if self.harness_id == "codex" and not self.model_id:
@@ -281,8 +288,12 @@ class HarnessJudgeTransport:
             # (live_harness: [captured["event"] for captured in outcome.events]).
             # Passing the wrappers left the claude judge's final text and usage
             # unset, so every live rubric grade failed response_not_json.
+            events = _redact_tokens(
+                [captured["event"] for captured in outcome.events], secrets
+            )
+            self.reported_models = reported_model_ids(events)
             summary = protocol.summarize(
-                _redact_tokens([captured["event"] for captured in outcome.events], secrets),
+                events,
                 _redact_tokens(
                     (cwd / "last.txt").read_text() if (cwd / "last.txt").exists() else None,
                     secrets,

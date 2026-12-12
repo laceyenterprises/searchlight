@@ -17,6 +17,7 @@ from .. import broker_auth
 from ..arms import audit_transcript, prepare_arm_spawn, provider_tool_calls
 from ..cost_model import effective_model_rates, load_price_table, model_cost
 from ..harnesses import codex as codex_harness
+from ..harnesses import grok as grok_harness
 from ..providers import classify_http_status
 from .catalog import InsightError
 
@@ -274,6 +275,7 @@ def harness_cell(
         PROTOCOLS,
         child_environment,
         live_enabled,
+        reported_model_ids,
         resolve_binary,
         resolve_live_limits,
         scrub_value,
@@ -290,7 +292,7 @@ def harness_cell(
     params = record["request"]["body"]
     codex = profile.harness == codex_harness.SPEC.id
     record["timeout_s"] = profile.timeout_seconds
-    if profile.operation == "research" or profile.harness == "grok":
+    if profile.operation == "research" or profile.harness == grok_harness.SPEC.id:
         budget = {
             key: params[key] for key in ("max_turns", "max_searches", "max_fetches")
         }
@@ -309,7 +311,7 @@ def harness_cell(
     else:
         prompt = params["brief"]
     record["request"]["body"] = {**params, "brief": prompt}
-    if profile.harness == "grok":
+    if profile.harness == grok_harness.SPEC.id:
         from .grok import grok_cell
 
         return grok_cell(profile, record, prompt=prompt, clock=clock)
@@ -450,7 +452,7 @@ def harness_cell(
         "fetches": unique["webfetch"],
     }
     response = (
-        last or summary.final_text
+        (last if last and last.strip() else summary.final_text)
         if codex
         else next(
             (event for event in reversed(events) if event.get("type") == "result"), None
@@ -524,7 +526,7 @@ def harness_cell(
         status, error = "failed", "harness_capture_or_isolation"
     elif outcome.exit_code != 0 or summary.reported_error:
         status, error = "failed", "harness_failed"
-    elif (status := _answer_status(summary.final_text)) != "ok":
+    elif (status := _answer_status(response if codex else summary.final_text)) != "ok":
         error = status
     if auth_mode != "api-key":
         cost = _cost(0.0, "subscription")
@@ -535,6 +537,7 @@ def harness_cell(
         "error_class": error,
         "items": [],
         "model": config.model_id,
+        "reported_models": reported_model_ids(events),
         "response": scrub_value(response),
         "harness_events": scrub_value(events),
         "tool_counts": tool_counts,

@@ -4,14 +4,14 @@ import json
 from dataclasses import replace
 from pathlib import Path
 from time import monotonic
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import urlsplit
 
 import pytest
 from conftest import KEYS
 
 from sew.insight import answers
 from sew.insight.catalog import load_profiles
-from sew.insight.run import execute_cell
+from sew.insight.run import execute_cell, plan_run, read_json, reconcile_submission, run
 from sew.providers import CredentialResolver, HttpResponse
 
 QUESTION = {"id": "Q1", "text": "How does the buffer work?"}
@@ -67,7 +67,7 @@ def cell(arm, *responses, sleep=lambda _: None, clock=monotonic):
         clock=clock,
     )
     assert record["http_receipt_version"] == "insight-http-v1"
-    assert record["version"] == "insight-run-v5"
+    assert record["version"] == "insight-run-v6"
     assert list(transport.replies) == []
     return record, transport.calls
 
@@ -349,6 +349,25 @@ def test_exa_metered_auto_stops_at_timeout_and_keeps_partial_output():
     assert record["cost"]["usd"] == 0.43
 
 
+def test_exa_stop_get_has_one_attempt_and_requires_terminal_status():
+    arm = profile("exa.research.auto")
+    _, stop_url = arm.poll["stop"]
+    arm = replace(arm, poll={**arm.poll, "stop": ("GET", stop_url)})
+    ticks = iter((0, 1800, 1800))
+    record, calls = cell(
+        arm,
+        {"id": "agent-1", "status": "running"},
+        HttpResponse(504, {"warning": "Stop response lost"}),
+        {"status": "running"},
+        clock=lambda: next(ticks),
+    )
+    url = "https://api.exa.ai/agent/runs/agent-1"
+    assert [call[:2] for call in calls[1:]] == [("GET", url + "/stop"), ("GET", url)]
+    assert record["error_class"] == "poll_timeout"
+    assert record["uncertain_submission"] and not record["stopped_at_timeout"]
+    assert record["warnings"] == ["Stop response lost"]
+
+
 @pytest.mark.parametrize("variant", ["auto", "filtered"])
 def test_tavily_research_variants(variant):
     record, calls = cell(
@@ -390,25 +409,98 @@ def test_brave_large_context_keeps_common_result_caps():
     assert record["cost"]["usd"] == 0.005
 
 
-def test_get_search_retries_transient_codes_with_shared_backoff():
+def test_paid_get_search_keeps_warning_and_does_not_retry():
     sleeps = []
     record, calls = cell(
-        replace(profile("brave.search"), method="GET"),
+        replace(profile("brave.search.large-context"), method="GET"),
         HttpResponse(408, {"warning": "Request deadline"}),
-        HttpResponse(429, {}),
-        TimeoutError(),
-        {"grounding": [{"url": SOURCE, "snippets": ["Evidence."]}]},
         sleep=sleeps.append,
     )
-    assert record["status"] == "ok" and len(calls) == 4 and sleeps == [4, 8, 16]
-    assert all(method == "GET" and body is None for method, _, body in calls)
-    assert parse_qs(urlsplit(calls[0][1]).query)["q"] == [QUESTION["text"]]
-    assert [retry["reason"] for retry in record["retries"]] == [
-        "http_408",
-        "http_429",
-        "timeout",
-    ]
+    assert len(calls) == 1 and calls[0][0] == "GET" and calls[0][2] is None
+    assert record["uncertain_submission"] and not record["retries"] and not sleeps
     assert record["warnings"] == ["Request deadline"]
+
+
+@pytest.mark.parametrize(
+    ("arm", "prefix", "requests"),
+    [
+        ("exa.research.auto", (), [("POST", "/agent/runs")]),
+        (
+            "parallel.search.focused",
+            ({"results": [{"url": SOURCE, "excerpts": ["Search evidence."]}]},),
+            [("POST", "/v1/search"), ("POST", "/v1/extract")],
+        ),
+        (
+            "parallel.research.structured",
+            (
+                {"run_id": "run-1", "status": "queued"},
+                {"run_id": "run-1", "status": "completed"},
+            ),
+            [
+                ("POST", "/v1/tasks/runs"),
+                ("GET", "/v1/tasks/runs/run-1"),
+                ("GET", "/v1/tasks/runs/run-1/result"),
+            ],
+        ),
+    ],
+)
+def test_optional_profile_halts_until_lost_response_is_reconciled(
+    tmp_path, arm, prefix, requests
+):
+    # A terminal result read can retry for the accepted run. The paid POST
+    # must never be repeated, even when the result remains unavailable.
+    failure = HttpResponse(404, {}) if requests[-1][0] == "GET" else TimeoutError()
+    plan = plan_run(
+        "software-factories-2026-11",
+        arms=[arm],
+        question_ids=["Q01", "Q02"],
+        state_root=tmp_path,
+        extractor_model="fixture-model",
+    )
+    run_dir = Path(plan["run_dir"])
+    ledger_path = run_dir / "ledger.json"
+
+    class ReservedTransport(ScriptedTransport):
+        def request(self, method, url, **kwargs):
+            ledger = read_json(ledger_path)
+            assert ledger["pending"]["question_id"] == "Q01"
+            assert ledger["pending"]["arm_id"] == arm
+            assert ledger["pending"]["submitted"] is True
+            assert ledger["reserved"][arm] == plan["cells"][0]["est_usd"] > 0
+            return super().request(method, url, **kwargs)
+
+    writer = {
+        "objective": VALUES["OBJECTIVE"],
+        "keyword_queries": ["buffer capacity limits", "buffer maintenance guide"],
+        "facets": ["What is the buffer capacity?", "How is the buffer maintained?"],
+    }
+    transport = ReservedTransport(*prefix, failure)
+    result = run(
+        plan,
+        transport=transport,
+        writer=lambda: lambda _: writer,
+        resolver=CredentialResolver(environ=KEYS),
+        sleep=lambda _: None,
+        progress=None,
+    )
+    assert [
+        (method, urlsplit(url).path) for method, url, _ in transport.calls
+    ] == requests
+    held = result["stopped"]
+    assert held == read_json(ledger_path)["unreconciled"]
+    assert held["question_id"] == "Q01" and held["arm_id"] == arm
+    assert not (run_dir / "cells/Q02").exists()
+    record = read_json(run_dir / "cells/Q01" / f"{arm}.json")
+    assert record["uncertain_submission"]
+    if requests[-1][0] == "GET":
+        assert record["async_run_handle"] == "run-1"
+
+    resumed = ScriptedTransport()
+    assert run(plan, transport=resumed, progress=None)["stopped"] == held
+    assert not resumed.calls
+    receipt = reconcile_submission(run_dir, f"Q01/{arm}", 0.01)
+    assert receipt["actual_usd"] == 0.01
+    assert "unreconciled" not in read_json(ledger_path)
 
 
 def test_poll_recovers_from_a_522_after_acceptance():
