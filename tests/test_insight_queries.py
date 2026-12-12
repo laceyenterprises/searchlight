@@ -6,6 +6,7 @@ from datetime import date
 from pathlib import Path
 
 import pytest
+import yaml
 from conftest import KEYS, WRITTEN, Transport, _plan, _profiles, _run
 
 from sew.insight.catalog import (
@@ -17,7 +18,8 @@ from sew.insight.catalog import (
     request_body,
 )
 from sew.insight.publish import sanitize_cell
-from sew.insight.run import cell_path, read_json, run, write_queries
+from sew.insight.queries import merge_rounds
+from sew.insight.run import QueryModel, cell_path, read_json, run, write_queries
 from sew.providers import CredentialResolver, HttpResponse
 
 QUESTION = {"id": "Q1", "text": "How do background coding agents work?"}
@@ -284,6 +286,70 @@ def test_fanout_runs_concurrently_and_merges_in_planned_rank_order(tmp_path):
     assert [call["cost"]["usd"] for call in calls] == [0.02, 0.01, 0.01, 0.01]
     assert calls[0]["result_urls"] == [urls[letter] for letter in "aei"]
     assert sanitize_cell(cell)["response"]["local_only"] is True
+
+
+def test_partial_fanout_retries_on_resume(tmp_path):
+    _variant(tmp_path, fanout=FANOUT)
+    first, second = WRITTEN["facets"]
+    model = Model(WRITTEN)
+    results = {
+        first: _results("https://example.test/a"),
+        second: HttpResponse(400, {}),
+    }
+    options = {"arms": [ARM], "question_ids": ["Q1"], "extractor_model": MODEL}
+    plan, summary = _run(
+        tmp_path, **options, writer=lambda: model, transport=SearchTransport(results)
+    )
+    assert summary["status_counts"] == {"partial": 1}
+    assert _cell(plan)["items"][0]["url"] == "https://example.test/a"
+
+    results[second] = _results("https://example.test/b")
+    _, summary = _run(tmp_path, **options, transport=SearchTransport(results))
+    assert summary["status_counts"] == {"ok": 1}
+    assert len(model.calls) == 1
+
+
+def test_duplicates_only_count_retained_urls():
+    items = [{"url": f"https://example.test/{n}"} for n in range(11)]
+    merged, duplicate_count = merge_rounds([[{"items": [*items, items[-1], items[0]]}]])
+    assert merged == items[:10]
+    assert duplicate_count == 1
+
+
+def test_unpriced_followup_uses_the_reserved_model_estimate(tmp_path):
+    _variant(tmp_path, followup=FOLLOWUP)
+    model = Model(WRITTEN, {"queries": []})
+    model.usage = {}
+    transport = SearchTransport({QUESTION["text"]: _results("https://example.test/a")})
+    plan, summary = _run(
+        tmp_path,
+        arms=[ARM],
+        question_ids=["Q1"],
+        extractor_model=MODEL,
+        writer=lambda: model,
+        transport=transport,
+    )
+    assert plan["est_usd_total"] == pytest.approx(0.04)
+    assert _cell(plan)["gap_call"]["cost"]["basis"] == "unknown"
+    assert summary["spent_usd_total"] == pytest.approx(0.02)
+
+
+def test_gap_pricing_caches_malformed_table(monkeypatch, tmp_path):
+    loads = []
+
+    def broken_table():
+        loads.append(True)
+        raise yaml.YAMLError("invalid table")
+
+    monkeypatch.setattr("sew.insight.run.load_price_table", broken_table)
+    model = QueryModel(tmp_path, lambda: Model({}, {}), MODEL, 2)
+    for _ in range(2):
+        reply, call = model.gap({})
+        assert reply == {} and call["status"] == "ok"
+        assert call["cost"] == {
+            "usd": None, "basis": "unknown", "reason": "price_table_unavailable"
+        }
+    assert loads == [True]
 
 
 def test_two_arms_use_the_same_facets_in_their_own_request_fields(tmp_path):

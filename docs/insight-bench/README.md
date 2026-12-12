@@ -165,6 +165,8 @@ enforces these rules:
    - A cell over the arm cap or the run cap is recorded as `skipped_cap`.
    - A run whose estimate exceeds the run cap is refused, so the arms that start first cannot use up
      the budget of the others.
+9. **Pre-registered variants only.** Variant profiles such as `exa.research.xhigh` are opt-in. They
+   are named on the command line and reported beside their primary arm.
 
 ### Query writing and search variants
 
@@ -174,7 +176,9 @@ limit. There are two or three keyword queries of three to six words each, and tw
 sub-questions called facets. Both kinds of query have a 200-character limit. The prompt asks for the
 question's key entity in each search. The runner checks the structure and limits, and retries an
 invalid reply once with the failed checks in the prompt. It saves the output and `writer_version` in
-`query-writer/<Q>.json`. Resumes reuse the saved output, including `writer-v1` files.
+`query-writer/<Q>.json`. Resumes reuse the saved output, including `writer-v1` files. If both
+attempts produce unusable replies, cells that need that question's writer output end with
+`writer_invalid` and other cells continue.
 
 Profile values can route the objective with `{{OBJECTIVE}}`, use the facets as a list with
 `{{FACETS}}`, or splice them into an array with `{{FACETS...}}`. Register either search variant
@@ -184,7 +188,8 @@ before running the study. Both are opt-in and excluded from baseline arms.
   sends one request per selected facet, with starts spaced by the profile's `pace_seconds`.
   All participating arms read the same stored list in the same order. Requests overlap and the
   merge takes rank 1 from every query, then rank 2, and continues in that order, removing duplicate
-  URLs and keeping at most 10. Use `{{QUERY}}` in the profile for a single-query field, including
+  URLs and keeping at most 10. A mix of successful and failed first-round requests records the
+  cell as `partial` so it can be retried on resume. Use `{{QUERY}}` in the profile for a single-query field, including
   `["{{QUERY}}"]` for an array.
 - **Gap-driven follow-up.** `followup: {"max_queries": 2, "model": "{{EXTRACTOR_MODEL}}"}`
   gives the pinned model the question, the facets and short title and snippet excerpts from the
@@ -194,12 +199,12 @@ before running the study. Both are opt-in and excluded from baseline arms.
   results. The runner makes at most one planning call per cell and counts it, including failures,
   against `--max-model-calls`. Once the bound is reached the cell keeps its first-round results.
 
-Each variant cell records the rendered requests, ranked result URLs per query, merged duplicates,
-and billed search calls. Post-steps fetch from the final list. Planning reserves for the maximum
-number of searches using the profile's estimate. The ledger then records each search's observed
-cost or estimate, any priced fetches, and the follow-up model cost when usage can be priced.
-9. **Pre-registered variants only.** Variant profiles such as `exa.research.xhigh` are opt-in. They
-   are named on the command line and reported beside their primary arm.
+Each variant cell records the rendered requests, ranked result URLs per query, duplicates of
+retained URLs, and billed search calls. Post-steps fetch from the final list. Before starting a
+cell the ledger reserves for the maximum number of searches using the profile's estimate, plus
+$0.01 for a possible gap-planning call. It settles each search's observed cost or estimate,
+any priced fetches, and the gap call's list-price cost when available. A gap call with unknown
+pricing settles at the $0.01 estimate. A skipped gap call adds no cost.
 
 ## Scores
 

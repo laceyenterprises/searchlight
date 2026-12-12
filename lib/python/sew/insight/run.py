@@ -22,11 +22,13 @@ import urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import UTC, date, datetime
-from functools import partial
+from functools import cached_property, partial
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 from urllib.parse import urlencode, urlsplit
 from uuid import uuid4
+
+from yaml import YAMLError
 
 from ..async_poll import is_valid_async_run_handle
 from ..backoff import bounded_exponential_delay
@@ -59,9 +61,11 @@ from .catalog import (
     request_body,
 )
 from .queries import (
+    GAP_CALL_ESTIMATE_USD,
     WRITER_VERSION,
     GapModel,
     Model as Model,
+    WriterReplyError,
     retrieve_rounds,
     variant_estimate,
     write_queries as write_queries,
@@ -150,6 +154,13 @@ class QueryModel:
         with self.lock:
             return self._call(payload)
 
+    @cached_property
+    def price_table(self):
+        try:
+            return load_price_table()
+        except (OSError, UnicodeError, PriceTableError, YAMLError):
+            return None
+
     def gap(self, payload):
         with self.lock:
             call = {"model": self.model_id, "model_calls": 0}
@@ -167,20 +178,22 @@ class QueryModel:
             if call["model_calls"]:
                 usage = getattr(self.model, "usage", None)
                 call["usage"] = usage
-                priced_usage, reason = _priceable_usage(usage or {})
-                call["cost"] = {"usd": None, "basis": "unknown", "reason": reason}
-                if priced_usage is not None:
-                    try:
+                try:
+                    priced_usage, reason = _priceable_usage(usage or {})
+                    call["cost"] = {"usd": None, "basis": "unknown", "reason": reason}
+                    if priced_usage is not None and self.price_table is None:
+                        call["cost"]["reason"] = "price_table_unavailable"
+                    elif priced_usage is not None:
                         price = model_cost(
-                            self.model_id, priced_usage, load_price_table()
+                            self.model_id, priced_usage, self.price_table
                         )
                         call["cost"] = {
                             "usd": price["amount_usd"],
                             "basis": price["basis"],
                             "reason": price["reason"],
                         }
-                    except (OSError, PriceTableError):
-                        call["cost"]["reason"] = "price_table_unavailable"
+                except Exception:  # Pricing must preserve already-paid search evidence.
+                    call["cost"] = {"usd": None, "basis": "unknown", "reason": "pricing_error"}
             return reply, call
 
 
@@ -731,10 +744,11 @@ def _execute_query_variant(
             credits += cost["credits"]
             if cost["basis"] == "estimate":
                 basis, usd = "estimate", max(usd, profile.est_cost_usd)
-    gap_cost = (record["gap_call"] or {}).get("cost")
-    if gap_cost:
-        usd += gap_cost["usd"] or 0.0
-        basis = "estimate"  # Token usage priced at list rates, or missing a price.
+    gap_call = record["gap_call"] or {}
+    if gap_call.get("model_calls"):
+        gap_usd = (gap_call.get("cost") or {}).get("usd")
+        usd += GAP_CALL_ESTIMATE_USD if gap_usd is None else gap_usd
+        basis = "estimate"  # Model list rates or a flat estimate.
     record.update(
         started_at=started_at,
         ended_at=now(),
@@ -880,9 +894,13 @@ def plan_run(
     for arm_id, profile in profiles.items():
         for qid in qids:
             path = cell_path(run_dir, qid, arm_id)
-            done = (
-                path.is_file() and read_json(path).get("status") in completed_statuses
-            )
+            saved_cell = read_json(path) if path.is_file() else {}
+            done = saved_cell.get("status") in completed_statuses
+            if done and profile.fanout and saved_cell.get("status") == "ok":
+                # Older cells used the first successful facet's status.
+                rounds = saved_cell.get("search_rounds")
+                if rounds:
+                    done = all(call["status"] == "ok" for call in rounds[0])
             cells.append(
                 {
                     "question_id": qid,
@@ -898,7 +916,10 @@ def plan_run(
         else round(max(2 * variant_estimate(profiles[a]) * len(qids), 0.05), 4)
         for a in profiles
     }
-    needs_writer = any(p.needs_writer for p in profiles.values())
+    writer_questions = {
+        c["question_id"] for c in cells
+        if not c["done"] and profiles[c["arm_id"]].needs_writer
+    }
     followup_cells = [
         c for c in cells if not c["done"] and profiles[c["arm_id"]].followup
     ]
@@ -950,7 +971,7 @@ def plan_run(
         "query_writer_questions": [
             q
             for q in qids
-            if needs_writer and not (run_dir / "query-writer" / f"{q}.json").is_file()
+            if q in writer_questions and not (run_dir / "query-writer" / f"{q}.json").is_file()
         ],
         "followup_cells": len(followup_cells),
     }
@@ -969,9 +990,15 @@ def dry_run_view(plan: Mapping[str, Any]) -> dict[str, Any]:
         "not_runnable",
         "unverified_fields",
         "query_writer_questions",
-        "followup_cells",
-        "max_model_calls",
     )
+    if plan["followup_cells"]:
+        keys += ("followup_cells",)
+    if (
+        plan["followup_cells"]
+        or plan["query_writer_questions"]
+        or plan["model_call_cap_explicit"]
+    ):
+        keys += ("max_model_calls",)
     todo = [c for c in plan["cells"] if not c["done"]]
     return {**{k: plan[k] for k in keys},
             **({"not_run": plan["not_run"]} if plan.get("not_run") else {}),
@@ -1042,6 +1069,7 @@ def run(
         manifest.update(manifest_fields)
     save_json(run_dir / "manifest.json", manifest)
     run_date = date.fromisoformat(manifest["run_date"])
+    invalid_questions = set()
     if plan["query_writer_questions"]:
         for qid in plan["query_writer_questions"]:
             try:
@@ -1050,6 +1078,9 @@ def run(
                 raise InsightError(
                     "query writer reached --max-model-calls for this run"
                 ) from None
+            except WriterReplyError:
+                invalid_questions.add(qid)
+                continue
             save_json(
                 run_dir / "query-writer" / f"{qid}.json",
                 {
@@ -1086,13 +1117,27 @@ def run(
                 f"{record.get('latency_ms', 0):>9.0f}ms ${record['cost']['usd']:.4f}"
             )
 
+    def save_writer_failure(arm_id, qid):
+        save({
+            "version": RUN_VERSION,
+            "arm_id": arm_id,
+            "question_id": qid,
+            "status": "failed",
+            "error_class": "writer_invalid",
+            "cost": {"usd": 0.0, "basis": "none"},
+        })
+
     prepared = {}
     if prepare_cell is not None:
         # Prepare serially so query caches and the model budget have a single writer.
         for cell in plan["cells"]:
             if not cell["done"]:
                 arm_id, qid = cell["arm_id"], cell["question_id"]
-                values, hit = prepare_cell(profiles[arm_id], iset.question(qid))
+                try:
+                    values, hit = prepare_cell(profiles[arm_id], iset.question(qid))
+                except WriterReplyError:
+                    save_writer_failure(arm_id, qid)
+                    continue
                 if hit is None:
                     prepared[arm_id, qid] = values
                 else:
@@ -1113,6 +1158,9 @@ def run(
         if prepare_cell is not None:
             values = prepared[arm_id, qid]
         else:
+            if profile.needs_writer and qid in invalid_questions:
+                save_writer_failure(arm_id, qid)
+                return
             written = run_dir / "query-writer" / f"{qid}.json"
             values = placeholders(
                 question,

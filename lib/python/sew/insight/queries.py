@@ -13,9 +13,14 @@ from .catalog import InsightError, Profile, Shared, slots
 WRITER_VERSION = "writer-v2"
 MAX_QUERY_CHARS = 200
 MAX_RESULTS = 10
+GAP_CALL_ESTIMATE_USD = 0.01
 SITE_OPERATOR = re.compile(r"\bsite\s*:", re.IGNORECASE)
 Model = Callable[[Mapping[str, Any]], Mapping[str, Any]]
 GapModel = Callable[[Mapping[str, Any]], tuple[Any, dict[str, Any]]]
+
+
+class WriterReplyError(InsightError):
+    """The writer exhausted its attempts without a usable reply."""
 
 GAP_PROMPT = (
     "Decide which facets of the question the first-round search results leave uncovered. "
@@ -119,14 +124,14 @@ def write_queries(
                 correction = (
                     f"\n\nCorrect these violations from the previous reply: {error}."
                 )
-    raise InsightError(f"query-writer reply unusable for {question['id']}: {error}")
+    raise WriterReplyError(f"query-writer reply unusable for {question['id']}: {error}")
 
 
 def variant_estimate(profile: Profile) -> float:
-    """Reserve the per-call estimate for every possible search in a cell."""
+    """Reserve for every possible search and the optional gap check."""
     return profile.est_cost_usd * (
         (profile.fanout or 1) + (profile.followup or {}).get("max_queries", 0)
-    )
+    ) + (GAP_CALL_ESTIMATE_USD if profile.followup else 0.0)
 
 
 def query_values(
@@ -196,8 +201,8 @@ def merge_rounds(
                 if key in seen:
                     duplicates += 1
                     continue
-                seen.add(key)
                 if len(merged) < MAX_RESULTS:
+                    seen.add(key)
                     merged.append(dict(item))
     return merged, duplicates
 
@@ -301,8 +306,12 @@ def retrieve_rounds(
         ]
         for queries, round_ in zip(texts, rounds)
     ]
+    status = first["status"]
+    if status == "ok" and any(call["status"] != "ok" for call in rounds[0]):
+        status = "partial"
     return {
         **first,
+        "status": status,
         "kind": "results",
         "response": {
             "rounds": [[call.get("response") for call in round_] for round_ in rounds]

@@ -11,7 +11,8 @@ from pathlib import Path
 from uuid import uuid4
 
 from ..catalog import module_root
-from ..insight.catalog import InsightError, placeholders, request_body
+from ..insight.catalog import placeholders, request_body, slots
+from ..insight.queries import WRITER_VERSION, WriterReplyError
 from ..insight.run import (
     COMPLETE,
     Ledger,
@@ -186,8 +187,8 @@ def _plan_frozen_run(
         raise TopicError("--max-usd must be finite and non-negative")
     use_saved_model_cap = max_model_calls is None
     if use_saved_model_cap:
-        # Two attempts per shared query and one guard rewrite per cell.
-        calls_per_question = 2 + len(set(arms))
+        # Two attempts at the shared query.
+        calls_per_question = 2
         if topic.kind == "practice":
             calls_per_question += 1  # One batched claim-kind judgment.
         max_model_calls = len(frozen.questions) * calls_per_question
@@ -234,8 +235,10 @@ def _plan_frozen_run(
     if set(plan["profiles"]) != set(arms):
         raise TopicError("topic arms must name exact runnable INS profile IDs")
     if use_saved_model_cap:
+        rewrite_attempts = 2 if plan["shared"].writer_version == WRITER_VERSION else 1
         max_model_calls += len(frozen.questions) * sum(
-            bool(profile.followup) for profile in plan["profiles"].values()
+            int(bool(profile.followup)) + rewrite_attempts * (not profile.query_variant)
+            for profile in plan["profiles"].values()
         )
     plan.update(
         options=options,
@@ -282,6 +285,7 @@ class QueryWriter:
             private=self.private,
         )
         self.shared_queries = {}
+        self.invalid_questions = set()
 
     @property
     def calls(self):
@@ -307,17 +311,20 @@ class QueryWriter:
                     if rewrite
                     else ""
                 ),
-                attempts=1 if rewrite else 2,
+                attempts=(
+                    1 if rewrite and self.plan["shared"].writer_version != WRITER_VERSION else 2
+                ),
             )
         except ModelCallLimit:
             raise TopicError(
                 "query writer reached --max-model-calls for this run"
             ) from None
-        except InsightError:
-            raise TopicError(
-                f"query-writer reply unusable for {question['id']}"
-            ) from None
-        if self.guard.match(out) is None:
+        baseline = {key: value for key, value in out.items() if key != "facets"}
+        if self.guard.match(baseline) is None:
+            facet_hit = self.guard.match(out.get("facets", []))
+            if facet_hit is not None:
+                # Keep reusable baseline inputs without retaining blocked text.
+                out = {**baseline, "facets_blocked_term_index": facet_hit}
             write_json(
                 path,
                 {
@@ -343,6 +350,9 @@ class QueryWriter:
 
     def _render(self, profile, question, written, *, rewrite=False):
         # Verbatim and research-brief profiles also get one chance to use a safe rewrite.
+        facet_hit = (written or {}).get("facets_blocked_term_index")
+        if facet_hit is not None and (profile.query_variant or "FACETS" in slots(profile.params)):
+            return {}, facet_hit
         effective = {**question, "text": written["objective"]} if rewrite else question
         values = placeholders(
             effective,
@@ -363,10 +373,16 @@ class QueryWriter:
         written = None
         if profile.needs_writer:
             qid = question["id"]
+            if qid in self.invalid_questions:
+                raise WriterReplyError(f"query-writer reply unusable for {qid}")
             if qid not in self.shared_queries:
-                self.shared_queries[qid] = (
-                    read_json(base) if base.is_file() else self._write(base, question)
-                )
+                try:
+                    self.shared_queries[qid] = (
+                        read_json(base) if base.is_file() else self._write(base, question)
+                    )
+                except WriterReplyError:
+                    self.invalid_questions.add(qid)
+                    raise
             written = self.shared_queries[qid]
         values, hit = self._render(profile, question, written)
         if hit is None or profile.query_variant:
