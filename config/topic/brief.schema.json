@@ -13,6 +13,8 @@
     "visibility": {"type": "string", "enum": ["public", "private"]},
     "extractor_model": {"$ref": "#/$defs/text"},
     "judge_model": {"$ref": "#/$defs/text"},
+    "arms_count": {"type": "integer", "minimum": 0},
+    "freshness_days": {"type": "integer", "minimum": 1},
     "model_calls": {"type": "integer", "minimum": 0},
     "limits": {"$ref": "#/$defs/text"},
     "questions": {"type": "array", "items": {"$ref": "#/$defs/question"}},
@@ -42,7 +44,7 @@
         "sources": {"$ref": "#/$defs/texts"},
         "conflicts": {"type": "array", "items": {"$ref": "#/$defs/conflict"}}
       },
-      "additionalProperties": false
+      "additionalProperties": true
     },
     "cluster_count": {"type": "integer", "minimum": 0},
     "evidence_mix": {

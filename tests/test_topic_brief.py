@@ -628,6 +628,8 @@ def test_retry_uses_checker_reason_and_writes_validated_brief(
     ]
     assert empty["strength"] == "unanswered" and empty["attempts"] == []
     assert empty["unanswered_reason"] == "No verified claims."
+    assert result["arms_count"] == 1
+    assert result["freshness_days"] == 365
     assert result["clusters"][0]["answer"] == ANSWER
     assert len(judge.seen) == 4  # Two answer and two summary judgments.
     assert (

@@ -655,6 +655,7 @@ def brief_topic_run(
             "visibility": "private" if private else "public",
             "extractor_model": extractor_model,
             "judge_model": judge_model,
+            "arms_count": len(manifest["profiles"]),
             "model_calls": count - started,
             "limits": PRACTICE_LIMITS if practice else LIMITS,
             "questions": questions,
@@ -672,6 +673,11 @@ def brief_topic_run(
                 for url in urls
             },
         }
+        first_question = next(iter(manifest["questions"]), None)
+        if first_question is not None:
+            days = frozen.question(first_question).get("freshness_days")
+            if days is not None:
+                brief["freshness_days"] = days
         schema = read_json(module_root() / "config/topic/brief.schema.json")
         if errors := validate(brief, schema):
             raise TopicError(f"brief schema validation failed ({len(errors)} errors)")

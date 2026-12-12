@@ -17,7 +17,8 @@ Use a practice topic to distinguish measured outcomes and firsthand reports from
 **Contents:** [60 seconds](#the-pipeline-in-60-seconds) · [The topic file](#the-topic-file) ·
 [From topic to brief](#from-topic-to-brief) · [Private topics](#private-topics) ·
 [Strength labels](#strength-labels) · [Spend cap and model calls](#the-spend-cap-and-the-model-call-bound) ·
-[Refresh and diff](#refresh-and-diff) · [Limits](#limits) · [Layout](#layout) · [Practice topics](practice-topics.md)
+[Refresh and diff](#refresh-and-diff) · [KB export](kb-export.md) · [Limits](#limits) ·
+[Layout](#layout) · [Practice topics](practice-topics.md)
 
 ## The pipeline in 60 seconds
 
@@ -267,6 +268,8 @@ sew topic diff --run gpai-obligations-2026-12-20261208 --run gpai-obligations-20
 ```
 
 A refresh run's id adds a short random suffix to `<topic>-<yyyymmdd>`. The dry-run ID is provisional. Use the ID from the live refresh to resume or diff.
+
+Use `sew topic export` to carry verified answers and their provenance into a Markdown knowledge base.
 
 ## Limits
 
