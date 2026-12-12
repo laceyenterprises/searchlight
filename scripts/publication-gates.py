@@ -121,15 +121,14 @@ def findings(data, patterns, *, depth=0, budget=None):
 
 
 def tree_audit(root, patterns):
-    failures = []
-    for raw in git(root, 'ls-files', '-z').split(b'\0'):
-        if raw:
-            path = raw.decode()
-            # Read the staged blob, including a symlink's target text. Host files
-            # and unstaged edits must not mask what is about to be published.
-            failures.extend(f'{path}: {name}' for name in findings(
-                git(root, 'cat-file', '-p', f':{path}'), patterns))
-    return failures
+    paths = git(root, "ls-files", "-z").split(b"\0")
+    # Read staged blobs, including symlink target text, even when the worktree differs.
+    try:
+        return batch_audit(
+            root, (b":" + path for path in paths if path), patterns, index=True
+        )
+    except BrokenPipeError as exc:
+        raise ValueError("index batch process failed") from exc
 
 
 def history_audit(root, patterns=SECRETS):
@@ -143,17 +142,33 @@ def history_audit(root, patterns=SECRETS):
     objects = list(dict.fromkeys(objects))
     if not objects:
         raise ValueError('history audit requires reachable commits')
+    return batch_audit(root, objects, patterns)
+
+
+def batch_audit(root, objects, patterns, *, index=False):
+    scope = "index" if index else "history"
+    command = ["git", "-C", str(root), "cat-file"]
+    options = ["--batch", "-z"] if index else ["--batch"]
+    delimiter = b"\0" if index else b"\n"
     failures = []
-    # One batch Git process replaces two subprocesses per historical object.
-    with subprocess.Popen(['git', '-C', str(root), 'cat-file', '--batch'],
-                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as process:
-        for oid in objects:
-            process.stdin.write(oid + b'\n')
+    with subprocess.Popen(
+        [*command, *options], stdin=subprocess.PIPE, stdout=subprocess.PIPE
+    ) as process:
+        for object_name in objects:
+            location = (object_name[1:] if index else object_name).decode()
+            process.stdin.write(object_name + delimiter)
             process.stdin.flush()
-            header = process.stdout.readline().split()
-            if len(header) != 3:
-                raise ValueError('history object could not be read')
-            _, kind, size = header
+            header = process.stdout.readline()
+            fields = header.split()
+            # With -z a missing :path can contain newlines in the echoed name.
+            if len(fields) != 3 or header.startswith(b":"):
+                if index and header:
+                    # Keep the error reported by the previous per-path read.
+                    raise subprocess.CalledProcessError(
+                        128, [*command, "-p", f":{location}"]
+                    )
+                raise ValueError(f"{scope} object could not be read")
+            _, kind, size = fields
             size = int(size)
             if size > MAX_SCAN_BYTES:
                 # Drain in bounded chunks; oversized blobs cannot silently pass.
@@ -161,21 +176,23 @@ def history_audit(root, patterns=SECRETS):
                 while remaining:
                     block = process.stdout.read(min(remaining, 65536))
                     if not block:
-                        raise ValueError('truncated history object')
+                        raise ValueError(f"truncated {scope} object")
                     remaining -= len(block)
-                if kind in {b'blob', b'commit', b'tag'}:
-                    failures.append(f'{oid.decode()}: archive-limit')
+                data = None
             else:
                 data = process.stdout.read(size)
                 if len(data) != size:
-                    raise ValueError('truncated history object')
-                if kind in {b'blob', b'commit', b'tag'}:
-                    failures.extend(f'{oid.decode()}: {name}' for name in findings(data, patterns))
-            if process.stdout.read(1) != b'\n':
-                raise ValueError('invalid batch history framing')
+                    raise ValueError(f"truncated {scope} object")
+            if process.stdout.read(1) != b"\n":
+                raise ValueError(f"invalid batch {scope} framing")
+            if index or kind in {b"blob", b"commit", b"tag"}:
+                matches = (
+                    ["archive-limit"] if data is None else findings(data, patterns)
+                )
+                failures.extend(f"{location}: {name}" for name in matches)
         process.stdin.close()
         if process.wait() != 0:
-            raise ValueError('history batch process failed')
+            raise ValueError(f"{scope} batch process failed")
     return failures
 
 
