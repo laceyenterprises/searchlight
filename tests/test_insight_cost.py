@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import socket
+import urllib.error
 from dataclasses import replace
 from pathlib import Path
 
@@ -159,6 +161,8 @@ def test_native_usage_prices_cache_and_tool_counts():
         0.002 + 0.0006 + 0.01
     )
     assert cost["tool_counts"] == {"searches": 2}
+    missing_search_count = {k: v for k, v in response.items() if k != "server_side_tool_usage"}
+    assert _cost(xai, [missing_search_count], 1)["basis"] == "estimate"
     response["usage"]["cost_in_usd_ticks"] = 200_000_000
     assert _cost(xai, [response], 1)["usd"] == 0.02
 
@@ -170,6 +174,7 @@ def test_native_usage_prices_cache_and_tool_counts():
             "modelVersion": "gemini-4-carbon",
             "usageMetadata": {
                 "promptTokenCount": 1000,
+                "toolUsePromptTokenCount": 100,
                 "cachedContentTokenCount": 500,
                 "candidatesTokenCount": 100,
                 "thoughtsTokenCount": 200,
@@ -204,7 +209,8 @@ def test_gemini_cost_uses_unique_queries_cache_and_thinking(response):
     cost = _cost(profile("gemini-grounding.research"), [response], 1)
     assert cost["basis"] == "list (queries counted)"
     assert cost["tool_counts"] == {"searches": 2}
-    assert cost["usd"] == pytest.approx(2 * 0.014 + 0.002 + 0.0001 + 0.006)
+    tool_tokens_usd = 0.0004 if "usageMetadata" in response else 0
+    assert cost["usd"] == pytest.approx(2 * 0.014 + 0.002 + 0.0001 + 0.006 + tool_tokens_usd)
 
 
 def test_credit_rate_comes_from_price_table_and_free_allowance_uses_list_price():
@@ -307,9 +313,7 @@ def test_single_cell_can_overshoot_and_stops_new_submissions(tmp_path):
         tmp_path, arms=["exa.search", "tavily.search"], max_usd=0.06, arm_max_usd=0.02
     )
     arm = plan["profiles"]["exa.search"]
-    plan["profiles"][arm.arm_id] = replace(
-        arm, max_usd_per_question=0.03, concurrency=4
-    )
+    plan["profiles"][arm.arm_id] = replace(arm, max_usd_per_question=0.03)
     transport = Expensive()
     summary = run(
         plan,
@@ -466,6 +470,92 @@ def test_interrupted_paid_post_is_reserved_and_not_sent_again(tmp_path):
     )
     assert "pending" not in read_json(path / "ledger.json")
     assert result["spent_usd"] == {"exa.search": 0.01}
+
+
+def test_interrupted_async_cell_keeps_vendor_run_handle(tmp_path):
+    class Interrupted:
+        def request(self, method, *args, **kwargs):
+            if method == "POST":
+                return HttpResponse(202, {"run_id": "run_123", "status": "queued"})
+            raise KeyboardInterrupt
+
+    options = {"arms": ["parallel.research"], "question_ids": ["Q1"]}
+    with pytest.raises(KeyboardInterrupt):
+        _run(tmp_path, transport=Interrupted(), **options)
+
+    transport = Transport()
+    plan, _ = _run(tmp_path, transport=transport, **options)
+    assert not transport.calls
+    cell = read_json(Path(plan["run_dir"]) / "cells/Q1/parallel.research.json")
+    assert cell["error_class"] == "interrupted_submission"
+    assert cell["async_run_handle"] == "run_123"
+
+
+@pytest.mark.parametrize("failure", [
+    urllib.error.URLError(socket.gaierror(socket.EAI_NONAME, "unknown host")),
+    ConnectionRefusedError(),
+])
+def test_definite_connection_failure_is_free_and_retryable(tmp_path, failure):
+    class Offline:
+        def request(self, *args, **kwargs):
+            raise failure
+
+    options = {"arms": ["exa.search"], "question_ids": ["Q1"]}
+    plan, _ = _run(tmp_path, transport=Offline(), **options)
+    path = Path(plan["run_dir"]) / "cells/Q1/exa.search.json"
+    cell = read_json(path)
+    assert cell["error_class"] == "pre_send_error" and cell["cost"]["usd"] == 0
+    assert not cell.get("uncertain_submission")
+
+    transport = Transport()
+    _run(tmp_path, transport=transport, **options)
+    assert transport.calls and read_json(path)["status"] == "ok"
+
+
+def test_request_render_exception_leaves_an_uncharged_cell(tmp_path, monkeypatch):
+    def fail_render(*args, **kwargs):
+        raise ValueError("cannot render request")
+
+    monkeypatch.setattr("sew.insight.run.request_body", fail_render)
+    transport = Transport()
+    plan, _ = _run(tmp_path, arms=["exa.search"], question_ids=["Q1"], transport=transport)
+    cell = read_json(Path(plan["run_dir"]) / "cells/Q1/exa.search.json")
+    assert not transport.calls
+    assert cell["error_class"] == "runner_exception:ValueError" and cell["cost"]["usd"] == 0
+    assert not cell.get("uncertain_submission")
+
+
+def test_rate_limited_submission_retries_and_rejected_fetch_is_free():
+    class RateLimited:
+        def __init__(self):
+            self.submissions = 0
+            self.fetches = 0
+
+        def request(self, method, url, **kwargs):
+            assert method == "POST"
+            if url.endswith("/contents"):
+                self.fetches += 1
+                return HttpResponse(429, {})
+            self.submissions += 1
+            if self.submissions == 1:
+                return HttpResponse(429, {})
+            return HttpResponse(200, {
+                "costDollars": {"total": 0.007},
+                "results": [{"url": "https://example.test/page", "text": "result"}],
+            })
+
+    arm = replace(profile("exa.search"), post_steps=({
+        "endpoint": "POST https://api.exa.ai/contents",
+        "params": {"urls": "{{TOP_K_URLS}}"},
+    },))
+    transport = RateLimited()
+    cell = execute_cell(
+        arm, {"id": "Q1"}, values={"QUERY": "test"}, transport=transport,
+        resolver=CredentialResolver(environ=KEYS), sleep=lambda _: None,
+    )
+    assert (transport.submissions, transport.fetches) == (2, 4)
+    assert cell["retries"][0] == {"request": "submit", "attempt": 2, "reason": "http_429"}
+    assert cell["cost"]["basis"] == "measured" and cell["cost"]["usd"] == 0.007
 
 
 def test_resume_skips_legacy_paid_post_with_ambiguous_outcome(tmp_path):

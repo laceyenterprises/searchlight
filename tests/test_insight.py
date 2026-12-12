@@ -853,10 +853,17 @@ def test_arms_run_on_a_subset_are_scored_on_their_questions(tmp_path):
     assert not any("did not return ok" in c for c in summary["caveats"])
 
 
-def test_streamed_usage_cost_is_measured():
+@pytest.mark.parametrize("chunks", [
+    ['<usage>{"X-Request-Total-Cost": 1.25}</usage>'],
+    ['<usage>{"X-Request-', 'Total-Cost": 1.', '25}</usage>'],
+    ['<usage>{"X-Request-Total-Cost": 1.25'],
+])
+def test_streamed_usage_cost_is_measured(chunks):
     from sew.insight import run as R
-    chunk = {"choices": [{"delta": {"content": '<usage>{"X-Request-Total-Cost": 1.25}</usage>'}}]}
-    sse = "data: " + json.dumps(chunk) + "\ndata: [DONE]"
+    sse = "\n".join(
+        "data: " + json.dumps({"choices": [{"delta": {"content": chunk}}]})
+        for chunk in chunks
+    ) + "\ndata: [DONE]"
     profile = load_profiles(["brave.research"])["brave.research"]
     cost = R._cost(profile, [sse], 1)
     assert cost["usd"] == 1.25 and cost["basis"] == "measured"
