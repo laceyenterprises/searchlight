@@ -1214,6 +1214,7 @@
       "status: item.get('status')"
     ],
     "insight/run.py": [
+      "_run_status(first.body) in done",
       "cell['status'] == 'ok'",
       "counts[record['status']] = counts.get(record['status'], 0) + 1",
       "got.status_code != 429",
