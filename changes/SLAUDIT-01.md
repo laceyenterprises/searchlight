@@ -3,6 +3,9 @@
 - Insight retains a durable reservation before sending each cell. It stops at an ambiguous
   paid submission, keeps the receipt or estimated debit, and resumes other cells after
   `sew insight reconcile` records verified spend. Streamed and async submissions get one attempt.
+- Optional profiles use the same reservation and reconciliation flow for search, extraction
+  and research. After a research timeout, the runner sends one stop request and checks for
+  a terminal vendor status before settling the cell.
 - Resumes keep the saved budget settings. Free Firecrawl allowances keep their list equivalent
   in receipts and contribute zero marginal spend. Subscription cells retain auth, usage and the
   reported model when available, with zero marginal API spend.

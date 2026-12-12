@@ -630,6 +630,7 @@ def _poll(
             None if method == "GET" else {},
             timeout=timeout,
             sleep=sleep,
+            retries=0 if stage == "stop" else 3,
             on_retry=partial(trace, stage) if trace is not None else None,
             on_response=on_response,
         )

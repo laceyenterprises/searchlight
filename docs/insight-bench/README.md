@@ -245,7 +245,7 @@ enforces these rules:
      and any per-URL `fetch_errors`. `chars_delivered` counts the selected vendor text before
      cleanup, and `chars_kept` and `clip` describe what the extractor sees.
      Filtered search cells count `results_excluded_by_domain` once per canonical URL.
-   - The manifest records the budgets and `insight-run-v5`. Standalone November frozen profile runs and
+   - The manifest records the budgets and `insight-run-v6`. Standalone November frozen profile runs and
      existing `insight-run-v2` manifests retain the original field order, exact-URL deduplication
      and head cuts.
    - HTTP cells record `http_receipt_version`, retry attempts, vendor warnings, and any reported
@@ -264,9 +264,9 @@ enforces these rules:
    - Clusters are valued against the set's reader context, and against its baseline knowledge file if
      there is one. A finding the baseline already states scores 0.
 7. **Frozen budgets, scored as returned.**
-   - A research run that reaches its frozen `timeout_s` is stopped through the vendor's stop endpoint
-     where one exists (Exa `/stop`), and scored on what it gathered. It is never re-run with a larger
-     budget.
+   - When a research run reaches its frozen `timeout_s`, the runner calls the vendor's stop endpoint
+     once where one exists (Exa `/stop`). It checks the vendor status before settling and scores
+     the output collected by a confirmed stop. An unconfirmed stop requires reconciliation.
    - Status and result polling GETs back off on transient failures. Paid search and fetch GETs
      get one attempt. A 5xx on a paid GET deliberately stops the run for reconciliation because
      it does not establish whether the vendor charged for the request. Streamed and asynchronous
