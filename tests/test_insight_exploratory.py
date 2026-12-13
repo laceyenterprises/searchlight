@@ -515,7 +515,7 @@ def test_poll_recovers_from_a_522_after_acceptance():
     assert record["status"] == "ok"
     assert record["vendor_stop"] == {"status": "completed"}
     assert record["warnings"] == ["CDN connection timed out"]
-    assert record["retries"] == [{"request": "poll", "attempt": 1, "reason": "http_522"}]
+    assert record["retries"] == [{"request": "poll_status", "attempt": 1, "reason": "http_522"}]
 
 
 @pytest.mark.parametrize("code", [501, 505])
@@ -591,3 +591,18 @@ def test_firecrawl_budget_message_and_warning_are_receipted():
         "reason": "credit_limit_reached",
     }
     assert record["warnings"] == ["Credit limit"]
+
+
+@pytest.mark.parametrize("failure,reason", [(HttpResponse(503, {}), "http_503"), (TimeoutError(), "timeout")])
+def test_poll_records_exhausted_request_retries_separately(failure, reason):
+    record, _ = cell(
+        "exa.research.auto",
+        {"id": "agent-1", "status": "running"},
+        *([failure] * 4),
+        {"status": "completed", "output": {"text": "The buffer holds 32 entries."}},
+    )
+    assert record["status"] == "ok"
+    assert record["retries"] == [
+        *({"request": "poll", "attempt": n, "reason": reason} for n in (2, 3, 4)),
+        {"request": "poll_status", "attempt": 1, "reason": reason},
+    ]

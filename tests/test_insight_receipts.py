@@ -323,30 +323,49 @@ def test_resume_finalizes_a_sidecar_published_before_the_cell_was_committed(
     ]
 
 
-def _stop_after_first_stage_write(monkeypatch):
-    """Stop the process right after the staged body reached disk, before the receipt."""
-    from sew.insight import receipts
+def interrupt_receipt_stage(monkeypatch, *, legacy_files=None):
+    """Stop at stage publication, optionally leaving the previous on-disk layout."""
+    replace = Path.replace
 
-    real, writes = receipts._write_atomic, []
-
-    def stop(path, data, **kwargs):
-        real(path, data, **kwargs)
-        writes.append(Path(path).name)
+    def interrupt(path, target):
+        target = Path(target)
+        if not target.name.endswith(".staged") or not path.is_dir():
+            return replace(path, target)
+        if legacy_files is None:
+            replace(path, target)
+        else:
+            stem = target.name.removeprefix(".").removesuffix(".staged")
+            replace(path / "body", target.with_name(f"{stem}.body.staged"))
+            if legacy_files == 2:
+                replace(path / "receipt", target.with_name(f"{stem}.cell.staged"))
         raise KeyboardInterrupt
 
-    monkeypatch.setattr(receipts, "_write_atomic", stop)
-    return real, writes
+    monkeypatch.setattr(Path, "replace", interrupt)
+
+
+def test_resume_at_first_published_stage_keeps_the_successful_receipt(tmp_path, monkeypatch):
+    options = {"arms": ["parallel.research"], "question_ids": ["Q1"]}
+    with monkeypatch.context() as patch:
+        interrupt_receipt_stage(patch)
+        with pytest.raises(KeyboardInterrupt):
+            _run(tmp_path, transport=OversizedAnswers(), **options)
+    transport = OversizedAnswers()
+    plan, result = _run(tmp_path, transport=transport, **options)
+    cell = read_cell(Path(plan["run_dir"]) / "cells/Q1/parallel.research.json")
+    assert not transport.calls
+    assert cell["status"] == "ok" and cell.get("error_class") is None
+    assert load_response(cell)["output"]["content"] == BIG_ANSWER
+    assert "stopped" not in result
 
 
 def test_resume_keeps_a_staged_body_whose_receipt_was_never_written(
     tmp_path, monkeypatch
 ):
     options = {"arms": ["parallel.research"], "question_ids": ["Q1"]}
-    real, writes = _stop_after_first_stage_write(monkeypatch)
-    with pytest.raises(KeyboardInterrupt):
-        _run(tmp_path, transport=OversizedAnswers(), **options)
-    assert [name.endswith(".body.staged") for name in writes] == [True]  # No receipt.
-    monkeypatch.setattr("sew.insight.receipts._write_atomic", real)
+    with monkeypatch.context() as patch:
+        interrupt_receipt_stage(patch, legacy_files=1)
+        with pytest.raises(KeyboardInterrupt):
+            _run(tmp_path, transport=OversizedAnswers(), **options)
 
     transport = OversizedAnswers()
     plan, result = _run(tmp_path, transport=transport, **options)
@@ -370,10 +389,10 @@ def test_a_stop_while_recovering_a_bare_body_is_itself_recoverable(
     tmp_path, monkeypatch
 ):
     options = {"arms": ["parallel.research"], "question_ids": ["Q1"]}
-    real, _ = _stop_after_first_stage_write(monkeypatch)
-    with pytest.raises(KeyboardInterrupt):
-        _run(tmp_path, transport=OversizedAnswers(), **options)
-    monkeypatch.setattr("sew.insight.receipts._write_atomic", real)
+    with monkeypatch.context() as patch:
+        interrupt_receipt_stage(patch, legacy_files=1)
+        with pytest.raises(KeyboardInterrupt):
+            _run(tmp_path, transport=OversizedAnswers(), **options)
     run_dir = next(tmp_path.rglob("ledger.json")).parent
     cell_file = run_dir / "cells" / "Q1" / "parallel.research.json"
     real_json = run_module.write_json
@@ -584,3 +603,60 @@ def test_damaged_deflate_block_is_a_receipt_error_not_a_crash(tmp_path):
     sidecar_path(path).write_bytes(bytes(damaged))
     with pytest.raises(ReceiptError, match="cannot be read"):
         load_response(cell)
+
+
+def test_legacy_report_and_replay_exclude_truncated_answers_and_stale_valuation(tmp_path):
+    from sew.insight.publish import publish
+    from sew.insight.report import score
+
+    run_dir = _graded_oversized(tmp_path)
+    manifest_path = run_dir / "manifest.json"
+    manifest = run_module.read_json(manifest_path)
+    write_json(manifest_path, {**manifest, "version": run_module.LEGACY_RUN_VERSION})
+    grading = run_dir / "grading"
+    claims = grade.load_claims(run_dir)["Q1"]
+    search = next(c for c in claims if c["arm_id"] == "exa.search" and c.get("url"))
+    answer = next(c for c in claims if c["arm_id"] == "parallel.research" and c.get("url"))
+    write_json(grading / "clusters/Q1.json", {
+        "clusters": [{"id": "old", "members": [search["id"], answer["id"]]}],
+    })
+    write_json(grading / "judge/Q1.json", {
+        "values": {"old": {"score": 3, "reason": "Based on the lost answer"}},
+    })
+    before = score(run_dir, set_root=tmp_path)
+    assert before["questions"][0]["clusters"][0]["value"] == 3
+    for arm in ("parallel.research", "exa.search"):
+        _legacy_truncated(run_dir / "cells/Q1" / f"{arm}.json", run_dir)
+    to = tmp_path / "repo/reports/2026-11-11-demo-insight"
+    publish(run_dir, to, set_root=tmp_path)
+    data = to / "data"
+    published = run_module.read_json(to / "summary.json")
+    replay = score(data, set_root=tmp_path)
+    assert replay["pool"] == published["pool"]
+    assert replay["pool"]["weighted"] == before["pool"]["weighted"] - 3
+    assert replay["questions"][0]["clusters"] == []
+    assert replay["metrics"]["exa.search"]["weighted"]["n"] == 1
+    assert not (data / "grading/extract/Q1/parallel.research.json").exists()
+    assert (data / "grading/extract/Q1/exa.search.json").is_file()
+    assert grade.load_claims(data)["Q1"]
+    assert "data/grading/extract/Q1/parallel.research.json" not in json.dumps(published)
+    cell = read_cell(data / "cells/Q1/parallel.research.json")
+    assert cell["response"].get("truncated_receipt") is True
+    assert not grade.extract_matches_cell({}, cell)
+
+
+def test_report_versions_incomplete_grading_for_a_non_audited_run(tmp_path):
+    from sew.insight.report import REPORT_VERSION, score
+
+    run_dir = _graded_oversized(tmp_path)
+    manifest_path = run_dir / "manifest.json"
+    manifest = run_module.read_json(manifest_path)
+    write_json(manifest_path, {**manifest, "topic": {"id": "example"}})
+    method_path = run_dir / "grading/grading.json"
+    method = run_module.read_json(method_path)
+    write_json(method_path, {**method, "incomplete_questions": ["Q1"]})
+    summary = score(run_dir, set_root=tmp_path)
+    assert summary["method_versions"]["report"] == REPORT_VERSION
+    assert summary["metrics"]["exa.search"]["weighted"]["n"] == 1
+    assert any("Excluded from scoring because grading is incomplete: Q1" in c
+               for c in summary["caveats"])

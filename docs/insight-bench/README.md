@@ -609,7 +609,7 @@ and mapped and unmapped citation counts before the budget cut. A cut records
 
 `grading/grading.json` records `answer_render_version`. Existing answer grades
 without that field use `render-v1`. Use `sew insight regrade --extraction extract-v2`
-to grade stored answers with the current `render-v5` in a new tree.
+to grade stored answers with the current `render-v6` in a new tree.
 
 ## Add a question set
 

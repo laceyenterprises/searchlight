@@ -682,11 +682,12 @@ def _poll(
             if got is None or got.status_code >= 300:
                 if got is not None and got.status_code not in POLL_RETRY_CODES:
                     return got, f"poll_http_{got.status_code}", False
-                if (
-                    got is not None and trace is not None
-                    and got.status_code not in RETRY_CODES
-                ):
-                    trace("poll", poll_attempt, f"http_{got.status_code}")
+                if trace is not None:
+                    reason = (
+                        f"http_{got.status_code}" if got is not None
+                        else error or "transport_error"
+                    )
+                    trace("poll_status", poll_attempt, reason)
                 continue
             response = got
             state = _run_status(got.body)

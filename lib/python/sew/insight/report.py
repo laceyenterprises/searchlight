@@ -33,13 +33,14 @@ from .grade import (
     grading_tree,
     judged_texts,
     load_claims,
+    lost_answer,
     stale_valuation,
     supported_claims,
 )
 from .run import LEGACY_RUN_VERSION, RUN_VERSION, now, read_cells, read_json, write_json
 
 SCHEMA_VERSION = 3
-REPORT_VERSION = "insight-report-v4"
+REPORT_VERSION = "insight-report-v5"
 SCHEMA_PATH = Path("config/insight/summary.schema.json")
 BOOTSTRAP = 2000
 LOCAL_ONLY = "local-only:"
@@ -280,7 +281,8 @@ def score(
     for path in (gdir / "extract").glob("*/*.json"):
         extract = read_json(path)
         key = path.parent.name, path.stem
-        if audited and not extract_matches_cell(extract, cells.get(key, {})):
+        cell = cells.get(key, {})
+        if lost_answer(cell) or (audited and not extract_matches_cell(extract, cell)):
             continue
         graded_cells.add(key)
         if stats := extract.get("render"):
@@ -343,6 +345,7 @@ def score(
     # Clusters per question, un-blinded: which arms found and which earned each one.
     questions, insights = [], {}
     grading_incomplete = set(method.get("incomplete_questions", ()))
+    lost_cells = {key for key, cell in cells.items() if lost_answer(cell)}
     for qid in qids:
         cpath, jpath = gdir / "clusters" / f"{qid}.json", gdir / "judge" / f"{qid}.json"
         judge_doc = read_json(jpath) if jpath.is_file() else {}
@@ -350,7 +353,14 @@ def score(
         cluster_doc = (
             read_json(cpath) if qid not in grading_incomplete and cpath.is_file() else {}
         )
-        if (
+        # Legacy reports may lack the pinned set or a judge digest. A cluster
+        # containing an unavailable answer cannot support its saved valuation.
+        lost_member = (not audited or not set_doc) and any(
+            (qid, member.rsplit("#", 1)[0]) in lost_cells
+            for cluster in cluster_doc.get("clusters", [])
+            for member in cluster["members"]
+        )
+        invalid_checkpoint = lost_member or (
             audited
             and set_doc
             and cluster_doc
@@ -361,7 +371,8 @@ def score(
                 judged_texts(cluster_doc, claims.get(qid, []), support, qid),
                 iset,
             )
-        ):
+        )
+        if invalid_checkpoint:
             # A claim this valuation scored was rejected, so its score and reason are
             # void. Report the question as ungraded until the value step reruns.
             values, cluster_doc = {}, {}
@@ -397,8 +408,8 @@ def score(
                     if k in cluster_doc
                 },
                 "links": {
-                    "clusters": link(grading, "clusters", f"{qid}.json"),
-                    "judge": link(grading, "judge", f"{qid}.json"),
+                    "clusters": None if invalid_checkpoint else link(grading, "clusters", f"{qid}.json"),
+                    "judge": None if invalid_checkpoint else link(grading, "judge", f"{qid}.json"),
                     "query_writer": link("query-writer", f"{qid}.json"),
                 },
             }
@@ -502,9 +513,14 @@ def score(
             *(link("cells", q, f"{arm}.json") for q, _ in arm_cells),
             link("ledger.json"),
         )
-        extract_links = [link(grading, "extract", q, f"{arm}.json") for q in qids]
-        insight_links = links(*extract_links, *(link(grading, n, f"{q}.json")
-                                                for q in qids for n in ("clusters", "judge")))
+        extract_links = [
+            link(grading, "extract", q, f"{arm}.json")
+            for q in qids if (q, arm) in graded_cells
+        ]
+        insight_links = links(
+            *extract_links,
+            *(q["links"][name] for q in questions for name in ("clusters", "judge")),
+        )
         claim_links = links(*extract_links, *(link(grading, "verify", f"{_verify_key(c['url'])}.json")
                                               for c in own if c.get("url")))
 
@@ -704,17 +720,22 @@ def score(
         for c in cells.values()
         if (c.get("render") or {}).get("version")
     )
+    marginal_costs = any(
+        cost.get("marginal_usd", cost.get("usd")) != cost.get("usd")
+        for cell in cells.values() if (cost := cell.get("cost"))
+    )
+    updated_report = version != LEGACY_RUN_VERSION or bool(grading_incomplete) or marginal_costs
     method_versions = {
         "extraction": method.get("extraction_version", EXTRACT_V1),
         "render": ", ".join(sorted(render_versions)) or default_render,
         "verify": method.get("verify_version", "insight-verify-v1"),
-        "report": REPORT_VERSION if audited else "insight-report-v3",
+        "report": REPORT_VERSION if updated_report else "insight-report-v3",
     }
     extract_mode = method.get("extract_mode", "per-cell")
     cluster_version = method.get("cluster_version", "insight-cluster-v1")
     key_inputs = [manifest["set_sha256"], shas, models]
     # The frozen v1 score keys can still be reconstructed from published data.
-    if (
+    if updated_report or (
         method_versions["extraction"],
         method_versions["render"],
         method_versions["verify"],
@@ -772,8 +793,7 @@ def score(
     caveats.extend(method.get("capture_warnings", []))
     if grading_incomplete:
         caveats.append(f"Excluded from scoring because grading is incomplete: {', '.join(sorted(grading_incomplete))}.")
-    costs = (c.get("cost", {}) for c in cells.values())
-    if any(cost.get("marginal_usd", cost.get("usd")) != cost.get("usd") for cost in costs):
+    if marginal_costs:
         caveats.append("Arm costs include list-price equivalents for free allowance. Ledger spend uses marginal charges.")
     if truncated := [q["id"] for q in questions if q["dedup"].get("truncated")]:
         caveats.append(
@@ -1076,7 +1096,7 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
         f"| {t['p_holm']:.3f} | {t['ci95_total_diff'][0]:g} to {t['ci95_total_diff'][1]:g} |"
         for t in summary["paired_tests"]
     ]
-    if baseline and versions.get("report") == REPORT_VERSION:
+    if baseline and versions.get("report") in ("insight-report-v4", REPORT_VERSION):
         lines += [
             "",
             "Holm p uses the pairs shown here. The December confirmatory analysis uses the full 11-pair family.",

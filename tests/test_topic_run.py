@@ -539,28 +539,20 @@ def _run_topic(prepared, writer, transport):
 
 
 def _stop_a_staged_topic_cell(topic_file, offline, monkeypatch, *, after):
-    """Stop an oversized topic cell after its first (body) or second (receipt) stage."""
-    from sew.insight import receipts
+    """Stop after publishing a new stage or either part of an old one."""
+    from test_insight_receipts import interrupt_receipt_stage
 
     path, _ = topic_file(arms=["parallel.research"])
     plan, _, writer, _, _ = offline
     prepared = plan(path, questions=["hours-01"])
-    real, writes = receipts._write_atomic, []
-
-    def stop(file, data, **kwargs):
-        real(file, data, **kwargs)
-        writes.append(Path(file).name)
-        if len(writes) == after:
-            raise KeyboardInterrupt
-
-    monkeypatch.setattr(receipts, "_write_atomic", stop)
-    with pytest.raises(KeyboardInterrupt):
-        _run_topic(prepared, writer, OversizedAnswers())
-    monkeypatch.setattr(receipts, "_write_atomic", real)
+    with monkeypatch.context() as patch:
+        interrupt_receipt_stage(patch, legacy_files=after)
+        with pytest.raises(KeyboardInterrupt):
+            _run_topic(prepared, writer, OversizedAnswers())
     return plan, path, writer, prepared
 
 
-@pytest.mark.parametrize("after", [1, 2])
+@pytest.mark.parametrize("after", [None, 1, 2])
 def test_topic_resume_recovers_a_staged_oversized_answer(
     topic_file, offline, monkeypatch, after
 ):
@@ -582,7 +574,7 @@ def test_topic_resume_recovers_a_staged_oversized_answer(
     assert load_response(cell)["output"]["content"] == BIG_ANSWER
     assert sidecar_path(cell_file).is_file()
     assert (cell["status"], cell.get("error_class")) == (
-        ("ok", None) if after == 2 else ("error", "recovered_staged_response")
+        ("error", "recovered_staged_response") if after == 1 else ("ok", None)
     )
     ledger = read_json(run_dir / "ledger.json")
     assert not ledger["reserved"] and ledger["spent"]["parallel.research"] > 0

@@ -656,7 +656,7 @@ def test_cli_subscription_research_skips_key_resolution(
         assert cell["tool_counts"]["turns"] == 1
     else:
         assert cell["budget_enforcement"] == {
-            "max_turns": "enforced", "max_searches": "enforced",
+            "max_turns": "enforced", "max_searches": "advisory",
             "max_fetches": "advisory", "timeout_s": "enforced",
         }
     missing = _execute(arm, _resolver(), harness_auth="api-key")

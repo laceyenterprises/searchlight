@@ -16,7 +16,6 @@ from tempfile import TemporaryDirectory
 from .. import broker_auth
 from ..arms import audit_transcript, prepare_arm_spawn, provider_tool_calls
 from ..cost_model import load_price_table, model_cost
-from ..harnesses import claude_code
 from ..harnesses import codex as codex_harness
 from ..harnesses import grok as grok_harness
 from ..providers import classify_http_status
@@ -302,8 +301,6 @@ def harness_cell(
         enforcement = {**dict.fromkeys(budget, "advisory"), "timeout_s": "enforced"}
         if not codex:
             enforcement["max_turns"] = "enforced"
-        if profile.harness == claude_code.SPEC.id:
-            enforcement["max_searches"] = "enforced"
         record["budget_enforcement"] = enforcement
         prompt = (
             f"{params['brief']}\n\nUse at most {budget['max_turns']} turns, "

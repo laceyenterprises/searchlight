@@ -1229,7 +1229,6 @@
       "got.status_code < 300",
       "got.status_code >= 300",
       "got.status_code not in POLL_RETRY_CODES",
-      "got.status_code not in RETRY_CODES",
       "record.get('status') == 'ok'",
       "record.get('status') in statuses",
       "record['status'] != 'unavailable'",

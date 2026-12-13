@@ -358,7 +358,7 @@ def test_grade_records_render_metadata_and_refuses_mixed_versions(tmp_path):
     metadata_path = tmp_path / "grading" / "grading.json"
     metadata = read_json(metadata_path)
     artifact = read_json(tmp_path / "grading" / "extract" / "Q1" / f"{arm}.json")
-    assert metadata["answer_render_version"] == "render-v5"
+    assert metadata["answer_render_version"] == "render-v6"
     assert artifact["render"]["uncitable"] is True
     assert artifact["render"]["citations_mapped"] == 0
     assert grade.grade_run(tmp_path, **kwargs)["model_calls"] == 0
@@ -497,7 +497,7 @@ def test_perplexity_agent_maps_inline_links_and_reuses_repeated_urls():
     assert rendered.render["citations_mapped"] == 4
     assert rendered.render["citations_unmapped"] == 0
     assert "uncitable" not in rendered.render
-    assert answers.VERSION == "render-v5"
+    assert answers.VERSION == "render-v6"
 
 
 def test_perplexity_agent_link_reuses_a_declared_search_result_number():
@@ -707,3 +707,17 @@ def test_anthropic_joins_adjacent_final_blocks_without_merging_words():
         ]},
     }
     assert answers.render(record).answer_text == "The count rose in 2025. [1] Next, it fell."
+
+
+@pytest.mark.parametrize("opening", ['(', '"', '-'])
+def test_anthropic_preserves_opening_punctuation_across_blocks(opening):
+    record = {
+        "arm_id": "claude-native.research",
+        "response": {"content": [
+            {"type": "text", "text": f"Revenue {opening}"},
+            {"type": "text", "text": "about $5B", "citations": [
+                {"type": "web_search_result_location", "url": "https://example.org/page"},
+            ]},
+        ]},
+    }
+    assert answers.render(record).answer_text == f"Revenue {opening}about $5B [1]"
