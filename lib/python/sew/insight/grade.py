@@ -47,7 +47,7 @@ from .receipts import is_truncated_receipt, read_cell
 from .run import RUN_VERSION, now, read_cells, read_json, write_json
 
 GRADE_VERSION = "insight-grade-v1"
-CLUSTER_VERSION = "insight-cluster-v5"
+CLUSTER_VERSION = "insight-cluster-v6"
 VERIFY_VERSION = "insight-verify-v2"
 EXTRACT_V1 = "extract-v1"
 EXTRACT_V2 = "extract-v2"
@@ -74,6 +74,9 @@ BATCH = 50
 # A cluster round judges up to BATCH * ROUND_BATCHES candidates. It does not depend on
 # --workers, which only sets how many of the round's batches run at once.
 ROUND_BATCHES = 8
+# Merge probe (insight-cluster-v6): before a merge applies, the surviving representative
+# must also be judged equivalent to up to this many other members of the absorbed cluster.
+PROBE_MEMBERS = 2
 
 Model = Callable[[Mapping[str, Any]], Mapping[str, Any]]
 
@@ -519,6 +522,32 @@ def extract_cell(
 # --------------------------------------------------------------------------
 
 
+def _similarity_model(claims: Sequence[Mapping[str, Any]]):
+    """IDF-weighted Jaccard over the given claims, shared by candidates and merge probes.
+
+    Returns ``(tokens, postings, idf, similarity, pair_similarity)``. ``similarity(i, j,
+    shared)`` scores a pair from the summed IDF of its shared tokens; ``pair_similarity(i,
+    j)`` computes that sum itself.
+    """
+    n = len(claims)
+    tokens = [content_tokens(c["text"]) for c in claims]
+    postings: dict[str, list[int]] = defaultdict(list)
+    for i in range(n):
+        for token in tokens[i]:
+            postings[token].append(i)
+    idf = {t: math.log((n + 1) / len(ix)) for t, ix in postings.items()}
+    weight = [math.fsum(idf[t] for t in toks) for toks in tokens]
+
+    def similarity(i: int, j: int, shared: float) -> float:
+        union = weight[i] + weight[j] - shared
+        return shared / union if union > 0 else 0.0
+
+    def pair_similarity(i: int, j: int) -> float:
+        return similarity(i, j, math.fsum(idf[t] for t in tokens[i] & tokens[j]))
+
+    return tokens, postings, idf, similarity, pair_similarity
+
+
 def candidate_pairs(claims: Sequence[Mapping[str, Any]]) -> list[tuple[int, int, float]]:
     """Bounded candidate pairs: nearest neighbours by IDF-weighted Jaccard plus rare numbers.
 
@@ -529,20 +558,11 @@ def candidate_pairs(claims: Sequence[Mapping[str, Any]]) -> list[tuple[int, int,
     most ``NUMBER_POSTING_CAP`` claims are added at any score.
     """
     n = len(claims)
-    tokens = [content_tokens(c["text"]) for c in claims]
-    postings: dict[str, list[int]] = defaultdict(list)
+    tokens, postings, idf, similarity, _ = _similarity_model(claims)
     numbers: dict[str, list[int]] = defaultdict(list)
     for i, claim in enumerate(claims):
-        for token in tokens[i]:
-            postings[token].append(i)
         for number in {m.replace(",", "") for m in re.findall(r"\d+(?:[.,]\d+)*", claim["text"])}:
             numbers[number].append(i)
-    idf = {t: math.log((n + 1) / len(ix)) for t, ix in postings.items()}
-    weight = [math.fsum(idf[t] for t in toks) for toks in tokens]
-
-    def similarity(i: int, j: int, shared: float) -> float:
-        union = weight[i] + weight[j] - shared
-        return shared / union if union > 0 else 0.0
 
     kept: dict[tuple[int, int], float] = {}
     for i in range(n):
@@ -623,7 +643,7 @@ def cluster_claims(
     announce: Callable[[str], None] | None = None,
     workers: int = 1,
 ) -> tuple[list[list[str]], int]:
-    """Agglomerative clustering through representatives (insight-cluster-v5).
+    """Agglomerative clustering through representatives and merge probes (insight-cluster-v6).
 
     Exact duplicates fold first. Every cluster then has one representative claim,
     and two clusters merge only when the judge says their two representatives are
@@ -641,8 +661,21 @@ def cluster_claims(
     clusters do not either. ``rng`` is unused: the order is fully determined.
     Progress is recorded after every round. If a batch fails, the checkpoint
     saves successful verdicts and resumes from the start of that round.
+
+    Merge probe (v6). Representatives alone still chain across merge levels: a member
+    joined its cluster because it matched that cluster's representative, and that
+    representative then matched another. So a merge also needs the surviving
+    representative to be judged equivalent to up to ``PROBE_MEMBERS`` other members of
+    the absorbed cluster Y: the members least similar to it by the ``candidate_pairs``
+    measure, ties going to the lower claim index. Exact-duplicate members are not
+    probed, since they carry the text of one already probed. A Y with no other member
+    needs no probe. Each round judges its representative pairs, then the probes of
+    the accepted ones, then applies merges in candidate order. A merge is blocked
+    when any probe is judged not equivalent. It is re-queued when the absorbed
+    cluster changed or the surviving representative no longer survives since the probes
+    were chosen. Probe verdicts share the verdict cache and the checkpoint.
     """
-    del rng  # kept for the caller's signature; v5 has no random step
+    del rng  # kept for the caller's signature; there is no random step
     parent = list(range(len(claims)))
 
     def find(i: int) -> int:
@@ -680,7 +713,9 @@ def cluster_claims(
 
     ids = {c["id"]: i for i, c in enumerate(claims)}
     verdicts: dict[tuple[int, int], int] = {}
-    judged = scanned = requeued = 0
+    judged = probes_judged = scanned = requeued = 0
+    # (survivor, absorbed, probed members) of every merge a probe blocked, by claim index.
+    blocked: dict[tuple[int, int, tuple[int, ...]], None] = {}
     requeue: list[int] = []  # candidate positions taken earlier and still unresolved
     if checkpoint:
         # Restore clusters and their representatives from the checkpoint.
@@ -698,6 +733,9 @@ def cluster_claims(
         for a, b, same in checkpoint.get("verdicts", []):
             verdicts[_key(ids[a], ids[b])] = int(same)
         judged = checkpoint.get("rep_pairs_judged", checkpoint["pairs_judged"])
+        probes_judged = checkpoint.get("probe_pairs_judged", 0)
+        for survivor, absorbed, probed in checkpoint.get("blocked_merges", []):
+            blocked[(ids[survivor], ids[absorbed], tuple(ids[m] for m in probed))] = None
         scanned = checkpoint.get("pairs_scanned", 0)
         requeued = checkpoint.get("requeued", 0)
         requeue = list(checkpoint.get("requeue", []))
@@ -728,8 +766,14 @@ def cluster_claims(
                 "groups": [g for g, _ in groups],
                 "representatives": [r for _, r in groups],
                 "pairs_considered": len(pairs),
-                "pairs_judged": judged,
+                "pairs_judged": judged + probes_judged,
                 "rep_pairs_judged": judged,
+                "probe_pairs_judged": probes_judged,
+                "merges_blocked_by_probe": len(blocked),
+                "blocked_merges": [
+                    [claims[a]["id"], claims[b]["id"], [claims[m]["id"] for m in probed]]
+                    for a, b, probed in blocked
+                ],
                 "requeued": requeued,
                 "pairs_scanned": scanned,
                 "requeue": list(requeue),
@@ -771,6 +815,23 @@ def cluster_claims(
         size[rk] += size[rd]
         del is_rep[drop], rep_of[rd]
 
+    def survivor(a: int, b: int) -> tuple[int, int]:
+        """The representative that survives a merge of ``a`` and ``b``, then the absorbed one."""
+        return (a, b) if (-size[is_rep[a]], a) < (-size[is_rep[b]], b) else (b, a)
+
+    position_of = {claim: n for n, claim in enumerate(distinct)}
+    _, _, _, _, pair_similarity = _similarity_model([claims[i] for i in distinct])
+
+    def probe_plan(
+        a: int, b: int, by_root: Mapping[int, Sequence[int]]
+    ) -> tuple[int, int, int, tuple[int, ...]]:
+        """Survivor, absorbed representative, absorbed size and the members to probe."""
+        keep, drop = survivor(a, b)
+        root = is_rep[drop]
+        others = [m for m in by_root.get(root, ()) if m != drop]
+        others.sort(key=lambda m: (pair_similarity(position_of[m], position_of[keep]), m))
+        return keep, drop, size[root], tuple(others[:PROBE_MEMBERS])
+
     if announce is not None:
         remaining = -(-(len(pairs) - scanned + len(requeue)) // BATCH)
         announce(
@@ -781,6 +842,40 @@ def cluster_claims(
     record()
     width = max(1, workers)
     pool = ThreadPoolExecutor(max_workers=width) if width > 1 else None
+
+    def judge(todo: Sequence[tuple[int, int]]) -> tuple[int, BaseException | None]:
+        """Judge pairs in batches; return how many were judged and the first failure."""
+        batches = [todo[start : start + BATCH] for start in range(0, len(todo), BATCH)]
+        jobs = [(batch, *request(batch)) for batch in batches]
+        outcomes: list[tuple[Any, BaseException | None]] = []
+        if pool is None:
+            for _, labels, payload in jobs:
+                try:
+                    outcomes.append((_ask(model, payload, _binary_map("same", labels)), None))
+                except Exception as exc:
+                    outcomes.append((None, exc))
+                    break
+        else:
+            futures = [
+                pool.submit(_ask, model, payload, _binary_map("same", labels))
+                for _, labels, payload in jobs
+            ]
+            for future in futures:
+                try:
+                    outcomes.append((future.result(), None))
+                except Exception as exc:
+                    outcomes.append((None, exc))
+        failure = None
+        done = 0
+        for (batch, labels, _), (same, error) in zip(jobs, outcomes):
+            if error is not None:
+                failure = failure or error
+                continue
+            for lab, pair in zip(labels, batch):
+                verdicts[pair] = same[lab]
+            done += len(batch)
+        return done, failure
+
     try:
         while scanned < len(pairs) or requeue:
             fresh = min(len(pairs), scanned + max(0, BATCH * ROUND_BATCHES - len(requeue)))
@@ -797,36 +892,34 @@ def cluster_claims(
                 if rep_pair not in verdicts and rep_pair not in queued:
                     queued.add(rep_pair)
                     to_judge.append(rep_pair)
-            batches = [to_judge[start : start + BATCH] for start in range(0, len(to_judge), BATCH)]
-            jobs = [(batch, *request(batch)) for batch in batches]
-            outcomes: list[tuple[Any, BaseException | None]] = []
-            if pool is None:
-                for _, labels, payload in jobs:
-                    try:
-                        outcomes.append((_ask(model, payload, _binary_map("same", labels)), None))
-                    except Exception as exc:
-                        outcomes.append((None, exc))
-                        break
-            else:
-                futures = [
-                    pool.submit(_ask, model, payload, _binary_map("same", labels))
-                    for _, labels, payload in jobs
-                ]
-                for future in futures:
-                    try:
-                        outcomes.append((future.result(), None))
-                    except Exception as exc:
-                        outcomes.append((None, exc))
-            failure = None
-            for (batch, labels, _), (same, error) in zip(jobs, outcomes):
-                if error is not None:
-                    failure = failure or error
+            # Phase 1: the representative pairs. Keep the round's starting clusters and
+            # candidate positions until all verdicts are available. Resume maps the same
+            # round and reuses the cache.
+            done, failure = judge(to_judge)
+            judged += done
+            if failure is not None:
+                record()
+                raise failure
+
+            # Phase 2: probe the merges the judge accepted. No merge has applied yet, so
+            # each plan reads the clusters as they stood when the round began.
+            by_root: dict[int, list[int]] = {}
+            for member in distinct:
+                by_root.setdefault(find(member), []).append(member)
+            plans: dict[tuple[int, int], tuple[int, int, int, tuple[int, ...]]] = {}
+            probe_todo: list[tuple[int, int]] = []
+            probe_queued: set[tuple[int, int]] = set()
+            for rep_pair in mapped.values():
+                if rep_pair in plans or not verdicts[rep_pair]:
                     continue
-                for lab, rep_pair in zip(labels, batch):
-                    verdicts[rep_pair] = same[lab]
-                judged += len(batch)
-            # Keep the round's starting clusters and candidate positions until all
-            # verdicts are available. Resume maps the same round and reuses the cache.
+                plans[rep_pair] = plan = probe_plan(*rep_pair, by_root)
+                for member in plan[3]:
+                    probe = _key(plan[0], member)
+                    if probe not in verdicts and probe not in probe_queued:
+                        probe_queued.add(probe)
+                        probe_todo.append(probe)
+            done, failure = judge(probe_todo)
+            probes_judged += done
             if failure is not None:
                 record()
                 raise failure
@@ -839,11 +932,20 @@ def cluster_claims(
                 if not verdicts[rep_pair]:
                     continue
                 a, b = rep_pair
-                if a in is_rep and b in is_rep:
-                    merge(a, b)
-                else:
+                if a not in is_rep or b not in is_rep:
                     requeued += 1
                     left.append(position)
+                    continue
+                keep, drop, drop_size, probed = plans[rep_pair]
+                # The probes hold only while the absorbed cluster is as it was and the
+                # same representative still survives. The survivor may have grown.
+                if survivor(a, b) != (keep, drop) or size[is_rep[drop]] != drop_size:
+                    requeued += 1
+                    left.append(position)
+                elif any(not verdicts[_key(keep, member)] for member in probed):
+                    blocked[(keep, drop, probed)] = None
+                else:
+                    merge(a, b)
             requeue = sorted(left)
             scanned = fresh
             record()
@@ -855,9 +957,10 @@ def cluster_claims(
         announce(
             f"{len(pairs)} candidate pairs, {judged} representative pairs judged, "
             f"{requeued} requeued; largest clusters {sizes['largest']}, "
-            f"{sizes['singletons']} singletons"
+            f"{sizes['singletons']} singletons; {probes_judged} probe pairs judged, "
+            f"{len(blocked)} merges blocked by probe"
         )
-    return [g for g, _ in clusters()], judged
+    return [g for g, _ in clusters()], judged + probes_judged
 
 
 def _key(i: int, j: int) -> tuple[int, int]:

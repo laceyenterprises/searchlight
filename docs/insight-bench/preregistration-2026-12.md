@@ -62,9 +62,10 @@ separate drift comparison.
 
 Pin Claude Code with `claude-sonnet-5-5` for the writer and extractor and `claude-opus-5-5` for the
 judge. Set the blind seed to **20261212**. The method pins below reflect the implementation and
-were approved by the operator as recorded under "Amendments before data collection". Use
+were approved by the operator as recorded under "Amendments before data collection", except the
+cluster pin `insight-cluster-v6`, whose approval is pending (see the SLOPT-18 amendment). Use
 `writer-v3`, `insight-run-v6`, `insight-native-v2`, `extract-v2` in per-result mode, `render-v5`,
-`insight-grade-v1`, `insight-cluster-v5`,
+`insight-grade-v1`, `insight-cluster-v6`,
 `insight-verify-v2` and `insight-report-v4`. Save the exact supplied and reported model identities and
 all method versions. Search uses at most eight claims per result and 60 per cell. Answers use 60.
 
@@ -198,6 +199,30 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   `insight-cluster-v5`; the pin list in "Grading and budgets" is updated. No study data had been
   graded. On 2026-12-13 at 16:24Z, before any study data was collected or graded, the
   operator approved the changed pin `insight-cluster-v5`: "approve cluster-v5".
+- **2026-12-13, merge probe in clustering (SLOPT-18).** The operator validated
+  `insight-cluster-v5` on an offline sample of the 34-arm smoke question (1,565 claims, Opus
+  judge). The largest cluster fell from 82% of claims under v4 to 11.4%, so the fix for long chains
+  worked. But 17.7% of within-cluster pairs were judged different facts, concentrated in three broad
+  clusters (140, 159 and 96 claims) at 50%, 22% and 21%; the other clusters were 0 to 5%, about the
+  judge's own noise. In the worst cluster the surviving representative was judged equivalent to only
+  22 of 40 sampled members, so the cause is the merge history, not a lenient judge. v5 merges two
+  clusters when their representatives are equivalent, but the absorbed cluster's other members are
+  never compared with the surviving representative: a member joined because it matched its own
+  representative, and that representative then matched another. In addition, 13.6% of equivalent
+  candidate pairs were left in different clusters. Specific details, such as a stopping rule or named
+  principles, were folded into a broad summary cluster and earned no separate credit, which biases the
+  benchmark against depth. The grader now adds a merge probe. A merge of cluster Y into the cluster
+  whose representative survives applies only if the surviving representative is also judged equivalent
+  to up to two other members of Y, the members least similar to it by the candidate-pair measure (ties
+  to the lower claim index). A Y with no other member needs no probe, and a blocked merge is recorded
+  with its verdicts cached. Probes use the same blinded `EQUIVALENT` payload and batch size, in a
+  second phase of each round. Candidate order, representatives, the verdict cache, re-queuing,
+  checkpoints and resume are unchanged. A stricter `EQUIVALENT` prompt was tested and rejected: it
+  rejected obvious paraphrases (40 of 40 fell to 25 of 40 in a clean cluster) and kept only 62.5% of
+  genuine equivalences. The `EQUIVALENT` prompt is therefore unchanged. The cluster pin changes from
+  `insight-cluster-v5` to `insight-cluster-v6`; the pin list in "Grading and budgets" is updated. No
+  study data had been collected or graded. Operator approval of the changed pin is pending until the
+  v6 validation is reviewed.
 - **2026-12-13, Perplexity research arm swap.** The Q01 smoke measured `perplexity.research.ultra`
   (Agent API, effort `ultra`) at $5.28 on software-factories Q01 and $11.60 on practice Q01,
   against a $1.50 per-question estimate. At the mean of $8.44 per question, its 18 research cells
