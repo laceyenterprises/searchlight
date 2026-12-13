@@ -43,7 +43,7 @@ from .capture import (
     page_capture_status,
 )
 from .catalog import _STOPWORDS, InsightError, InsightSet, load_set
-from .receipts import read_cell
+from .receipts import is_truncated_receipt, read_cell
 from .run import RUN_VERSION, now, read_cells, read_json, write_json
 
 GRADE_VERSION = "insight-grade-v1"
@@ -905,11 +905,21 @@ def grading_tree(run_dir: Path, name: str, *, for_write: bool = False) -> Path:
     return path
 
 
+def _lost_answer(cell: Mapping[str, Any]) -> bool:
+    """A legacy answer cell whose receipt was cut. Its answer cannot be read back.
+
+    A cell that kept result items is not one: those items were the extraction input.
+    """
+    return _has_answer_material(cell) and is_truncated_receipt(cell.get("response"))
+
+
 def extract_matches_cell(extract: Mapping[str, Any], cell: Mapping[str, Any]) -> bool:
     response = cell.get("response")
     public_stub = isinstance(response, Mapping) and response.get("local_only") is True
-    return cell.get("status") == "ok" and (
-        public_stub or _sha(cell) == extract.get("cell_sha")
+    return (
+        cell.get("status") == "ok"
+        and not _lost_answer(cell)
+        and (public_stub or _sha(cell) == extract.get("cell_sha"))
     )
 
 
@@ -934,10 +944,14 @@ def load_claims(
     )
     for path in sorted(paths):
         doc = read_json(path)
-        if current_cells is not None and not extract_matches_cell(
-            doc, current_cells.get((doc["question_id"], doc["arm_id"]), {})
-        ):
-            continue
+        key = doc["question_id"], doc["arm_id"]
+        if current_cells is not None:
+            if not extract_matches_cell(doc, current_cells.get(key, {})):
+                continue
+        else:
+            stored = run_dir / "cells" / key[0] / f"{key[1]}.json"
+            if stored.is_file() and _lost_answer(read_json(stored)):
+                continue  # An older extract must not keep credit for a lost answer.
         out.setdefault(doc["question_id"], []).extend(
             {"id": f"{doc['arm_id']}#{n + 1}", "arm_id": doc["arm_id"], "question_id": doc["question_id"], **c}
             for n, c in enumerate(doc["claims"])

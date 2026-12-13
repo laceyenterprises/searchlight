@@ -180,8 +180,12 @@ def _verify_key(url: str) -> str:
     return hashlib.sha256(url.encode()).hexdigest()[:20]  # the key grade.py files pages under
 
 
-def _source_indices(cell: Mapping[str, Any]) -> dict[str, int]:
-    render = cell.get("render") or {}
+def _source_indices(
+    cell: Mapping[str, Any], render: Mapping[str, Any] | None = None
+) -> dict[str, int]:
+    """Source numbers for a cell. ``cell`` stays the stored ``Cell``: it knows where
+    its response sidecar is, which a copy of it would not."""
+    render = (render if render is not None else cell.get("render")) or {}
     source_rows = render.get("sources")
     if source_rows is not None:
         return {
@@ -280,7 +284,7 @@ def score(
         if stats := extract.get("render"):
             renders[key] = stats
     source_indices = {
-        key: _source_indices({**cell, "render": renders.get(key, cell.get("render"))})
+        key: _source_indices(cell, renders.get(key, cell.get("render")))
         for key, cell in cells.items()
         if key[0] in claims
     }

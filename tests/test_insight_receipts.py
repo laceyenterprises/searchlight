@@ -2,16 +2,19 @@
 
 import gzip
 import json
+from pathlib import Path
 from time import monotonic
 
 import pytest
-from conftest import KEYS
+from conftest import KEYS, PAGES, FakeModel, Transport, _run
 from sew.insight import answers, grade
+from sew.insight import run as run_module
 from sew.insight.catalog import load_profiles
 from sew.insight.receipts import (
     FULL_KEY,
     PENDING_KEY,
     ReceiptError,
+    is_stub,
     load_response,
     read_cell,
     save_cell,
@@ -249,3 +252,205 @@ def test_sidecar_is_scrubbed_of_the_credential(tmp_path):
     text = gzip.decompress(sidecar_path(path).read_bytes()).decode()
     assert "pplx-fixture-key" not in text and "<redacted:credential>" in text
     assert load_response(read_cell(path))["usage"] == USAGE
+
+
+# -- review follow-ups: interrupted writes, reports, fan-out, legacy extracts, damage ---
+
+ANSWER_TEXT = "Kiro uses spec files. See https://d.example/4"
+BIG_ANSWER = ANSWER_TEXT + "\n\n" + "padding " * 150_000
+
+
+class OversizedAnswers(Transport):
+    """The fixture vendors, except that the async research answer is over the cap."""
+
+    def request(self, method, url, **kwargs):
+        if url.endswith("/result"):
+            self.calls.append((method, url, dict(kwargs["headers"]), None))
+            return HttpResponse(200, {"output": {"content": BIG_ANSWER}})
+        return super().request(method, url, **kwargs)
+
+
+def _graded_oversized(tmp_path):
+    plan, _ = _run(tmp_path, transport=OversizedAnswers())
+    run_dir = Path(plan["run_dir"])
+    seen = []
+    grade.grade_run(
+        run_dir,
+        extractor=lambda: FakeModel(seen),
+        judge=lambda: FakeModel(seen),
+        capture=PAGES.__getitem__,
+        seed=7,
+        workers=2,
+        set_root=tmp_path,
+        progress=None,
+    )
+    return run_dir
+
+
+def test_resume_finalizes_a_sidecar_published_before_the_cell_was_committed(
+    tmp_path, monkeypatch
+):
+    options = {"arms": ["parallel.research"], "question_ids": ["Q1"]}
+    real = run_module.write_json
+
+    def crash_on_the_cell(path, data, **kwargs):
+        if (
+            Path(path).name == "parallel.research.json"
+            and Path(path).parent.name == "Q1"
+        ):
+            raise KeyboardInterrupt  # The process stops after the body reached disk.
+        return real(path, data, **kwargs)
+
+    monkeypatch.setattr(run_module, "write_json", crash_on_the_cell)
+    with pytest.raises(KeyboardInterrupt):
+        _run(tmp_path, transport=OversizedAnswers(), **options)
+    monkeypatch.setattr(run_module, "write_json", real)
+
+    transport = OversizedAnswers()
+    plan, _ = _run(tmp_path, transport=transport, **options)
+    assert not transport.calls  # The one paid attempt is never sent again.
+    run_dir = Path(plan["run_dir"])
+    path = run_dir / "cells" / "Q1" / "parallel.research.json"
+    cell = read_cell(path)
+    assert cell["status"] == "ok" and cell.get("error_class") is None
+    assert sidecar_path(path).is_file()
+    assert load_response(cell)["output"]["content"] == BIG_ANSWER
+    assert "Kiro uses spec files." in answers.render(cell).answer_text
+    assert "pending" not in json.loads((run_dir / "ledger.json").read_text())
+    assert sorted(p.name for p in path.parent.iterdir()) == [
+        path.name,
+        sidecar_path(path).name,
+    ]
+
+
+def test_report_and_publish_find_the_sidecar_of_a_graded_answer_cell(tmp_path):
+    from sew.insight.publish import publish
+    from sew.insight.report import write_report
+
+    run_dir = _graded_oversized(tmp_path)
+    cell_file = run_dir / "cells" / "Q1" / "parallel.research.json"
+    assert is_stub(json.loads(cell_file.read_text())["response"])
+    extract = json.loads(
+        (run_dir / "grading" / "extract" / "Q1" / "parallel.research.json").read_text()
+    )
+    assert extract["claims"]  # The oversized answer cell was graded.
+
+    write_report(run_dir, set_root=tmp_path)
+    to = tmp_path / "repo" / "reports" / "2026-11-11-demo-insight"
+    to.parent.mkdir(parents=True)
+    publish(run_dir, to, set_root=tmp_path)
+    assert (to / "summary.json").is_file()
+    assert not [p for p in to.rglob("*") if p.name.endswith(".gz")]
+
+
+class FacetTransport:
+    def __init__(self, bodies):
+        self.bodies, self.calls = bodies, []
+
+    def request(self, method, url, *, headers, json_body, timeout_seconds):
+        self.calls.append(json_body["query"])
+        return HttpResponse(200, self.bodies[json_body["query"]])
+
+
+@pytest.mark.parametrize("oversized", [0, 2])
+def test_fanout_receipt_keeps_an_oversized_facet_whole(tmp_path, oversized):
+    import test_insight_queries as q
+
+    q._variant(tmp_path, fanout=q.FANOUT)
+    pad = "padding " * 150_000
+    bodies = {
+        facet: {
+            "results": [
+                {"url": f"https://example.test/{n}", "title": "T", "text": "Snippet"}
+            ],
+            **({"debug": pad} if n == oversized else {}),
+        }
+        for n, facet in enumerate(q.FACETS)
+    }
+    model = q.Model({**q.WRITTEN, "facets": q.FACETS})
+    plan = q._plan(tmp_path, arms=[q.ARM], question_ids=["Q1"], extractor_model=q.MODEL)
+    summary = run_module.run(
+        plan,
+        writer=lambda: model,
+        transport=FacetTransport(bodies),
+        sleep=lambda _: None,
+        resolver=CredentialResolver(environ=KEYS),
+        progress=None,
+    )
+    assert summary["status_counts"] == {"ok": 1}
+    path = Path(plan["run_dir"]) / "cells" / "Q1" / f"{q.ARM}.json"
+    stub = json.loads(path.read_text())["response"]
+    assert set(stub) == {FULL_KEY, "sha256", "chars"}
+    rounds = load_response(read_cell(path))["rounds"]
+    assert [len(r) for r in rounds] == [4]
+    assert rounds[0][oversized]["debug"] == pad  # Whole, not a nested stub.
+    assert all(FULL_KEY not in call for call in rounds[0])
+    assert [sidecar.name for sidecar in path.parent.glob("*.gz")] == [
+        sidecar_path(path).name
+    ]
+
+
+def _legacy_truncated(path, run_dir):
+    cell = json.loads(path.read_text())
+    cell["response"] = {"_truncated": '{"output": [{"type": "code_mode_call"'}
+    run_module.write_json(path, cell)
+    key = path.parent.name, path.stem
+    extract_file = run_dir / "grading" / "extract" / key[0] / f"{key[1]}.json"
+    extract = json.loads(extract_file.read_text())
+    extract["cell_sha"] = grade._sha(read_cell(path))
+    run_module.write_json(extract_file, extract)
+
+
+def test_extract_of_a_legacy_truncated_answer_loses_credit_but_items_keep_it(tmp_path):
+    from sew.insight.report import write_report
+
+    run_dir = _graded_oversized(tmp_path)
+    answer = run_dir / "cells" / "Q1" / "parallel.research.json"
+    search = run_dir / "cells" / "Q1" / "exa.search.json"
+
+    def current():
+        return {
+            (p.parent.name, p.stem): read_cell(p)
+            for p in sorted((run_dir / "cells").glob("*/*.json"))
+        }
+
+    before = {
+        c["arm_id"] for c in grade.load_claims(run_dir, current_cells=current())["Q1"]
+    }
+    assert {"parallel.research", "exa.search"} <= before
+    _legacy_truncated(answer, run_dir)
+    _legacy_truncated(search, run_dir)  # Its items were the extraction input.
+    for cells in (current(), None):  # Without current cells the files are read.
+        arms = {
+            c["arm_id"] for c in grade.load_claims(run_dir, current_cells=cells)["Q1"]
+        }
+        assert "parallel.research" not in arms and "exa.search" in arms
+    extract = json.loads(
+        (run_dir / "grading" / "extract" / "Q1" / "parallel.research.json").read_text()
+    )
+    assert not grade.extract_matches_cell(
+        extract, current()[("Q1", "parallel.research")]
+    )
+    kept = json.loads(
+        (run_dir / "grading" / "extract" / "Q1" / "exa.search.json").read_text()
+    )
+    assert grade.extract_matches_cell(kept, current()[("Q1", "exa.search")])
+    write_report(run_dir, set_root=tmp_path)
+    summary = json.loads((run_dir / "report" / "summary.json").read_text())
+    cells = {q["id"]: q["cells"] for q in summary["questions"]}["Q1"]
+    assert cells["parallel.research"]["omitted"] == "grading_incomplete"
+    assert cells["exa.search"]["omitted"] is None
+
+
+def test_damaged_deflate_block_is_a_receipt_error_not_a_crash(tmp_path):
+    import zlib
+
+    _, path = stored(tmp_path, agent_response())
+    cell = read_cell(path)
+    damaged = bytearray(sidecar_path(path).read_bytes())
+    damaged[10] = 0x07  # A valid gzip header, then a block type that does not exist.
+    with pytest.raises(zlib.error):
+        gzip.decompress(bytes(damaged))
+    sidecar_path(path).write_bytes(bytes(damaged))
+    with pytest.raises(ReceiptError, match="cannot be read"):
+        load_response(cell)

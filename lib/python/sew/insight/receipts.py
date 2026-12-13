@@ -9,6 +9,12 @@ cell and the cell keeps a small parseable stub::
 ``load_response`` is the one way to read a cell's response back. Old cells keep loading:
 an inline response is returned as it is, and a legacy ``{"_truncated": ...}`` stub is
 returned unchanged so callers can disclose it with ``is_truncated_receipt``.
+
+An oversized cell is written in two steps so that no stop can lose the body. The body and
+the whole receipt are first staged beside the cell under the reservation ID; the sidecar
+is then published and the cell committed. A run that stops in between is finished by
+``finalize_staged`` when it resumes the same reservation, and a sidecar is deleted only
+after a committed small cell has replaced the oversized one.
 """
 
 from __future__ import annotations
@@ -17,6 +23,7 @@ import gzip
 import hashlib
 import json
 import os
+import zlib
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
@@ -68,6 +75,12 @@ def is_truncated_receipt(response: Any) -> bool:
     return isinstance(response, Mapping) and isinstance(response.get("_truncated"), str)
 
 
+def full_response(record: Mapping[str, Any]) -> Any:
+    """The whole response of a record ``execute_cell`` just returned, before it is saved."""
+    body = record.get(PENDING_KEY)
+    return json.loads(body) if body is not None else record.get("response")
+
+
 def _text_sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -94,28 +107,72 @@ def _write_atomic(path: Path, data: bytes, *, private: bool) -> None:
         tmp.unlink(missing_ok=True)
 
 
+def _staged(path: Path, reservation_id: str) -> tuple[Path, Path]:
+    """The staged receipt and body for one reservation. Neither name ends in ``.json``."""
+    stem = f"{path.stem}.{reservation_id}"
+    return path.with_name(f"{stem}.cell.staged"), path.with_name(f"{stem}.body.staged")
+
+
+def _publish(
+    path: Path, record: dict[str, Any], staged: tuple[Path, Path], save_json
+) -> None:
+    receipt, body = staged
+    sidecar = sidecar_path(path)
+    if body.is_file():
+        body.replace(sidecar)
+    elif not sidecar.is_file():
+        raise ReceiptError(f"{path.name}: staged response body is missing")
+    save_json(path, record)
+    receipt.unlink(missing_ok=True)
+
+
 def save_cell(
     path: Path, record: dict[str, Any], save_json, *, private: bool = False
 ) -> None:
-    """Write a cell, and its response sidecar first when ``execute_cell`` left a body."""
+    """Write a cell; stage and then publish its response sidecar when it has a body."""
     record = dict(record)
     body = record.pop(PENDING_KEY, None)
     sidecar = sidecar_path(path)
     if body is not None:
-        name = sidecar.name
-        # The mtime is fixed so the same body always gives the same file.
-        _write_atomic(
-            sidecar,
-            gzip.compress(body.encode("utf-8"), mtime=0),
-            private=private,
-        )
-        if record.get("response") != stub_for(name, body):
+        if record.get("response") != stub_for(sidecar.name, body):
             raise ReceiptError(
                 f"{path.name}: response stub does not match its sidecar body"
             )
+        staged = _staged(path, str(record.get("reservation_id") or uuid4().hex))
+        # The body goes first and the receipt last: once the receipt exists, a resume
+        # can finish the pair, and until then nothing at the cell's own names changed.
+        _write_atomic(
+            staged[1], gzip.compress(body.encode("utf-8"), mtime=0), private=private
+        )
+        _write_atomic(
+            staged[0],
+            json.dumps(record, default=str, sort_keys=True).encode("utf-8"),
+            private=private,
+        )
+        _publish(path, record, staged, save_json)
+        return
     save_json(path, record)
-    if body is None:
+    response = record.get("response")
+    if not (is_stub(response) and response[FULL_KEY] == sidecar.name):
         sidecar.unlink(missing_ok=True)  # A rerun replaced an oversized cell.
+
+
+def finalize_staged(
+    path: Path, reservation_id: str, save_json
+) -> dict[str, Any] | None:
+    """Finish a write that stopped after the receipt was staged; None if none was."""
+    staged = _staged(path, reservation_id)
+    if not staged[0].is_file():
+        return None
+    record = json.loads(staged[0].read_text(encoding="utf-8"))
+    _publish(path, record, staged, save_json)
+    return record
+
+
+def discard_staged(path: Path, reservation_id: str) -> None:
+    """Drop what a committed cell left behind for its reservation."""
+    for leftover in _staged(path, reservation_id):
+        leftover.unlink(missing_ok=True)
 
 
 def load_response(cell: Mapping[str, Any], path: Path | None = None) -> Any:
@@ -138,7 +195,7 @@ def load_response(cell: Mapping[str, Any], path: Path | None = None) -> Any:
         raise ReceiptError(
             f"response file {name} is missing next to the cell"
         ) from None
-    except (OSError, EOFError) as exc:
+    except (OSError, EOFError, zlib.error) as exc:  # Damage can sit past the header.
         raise ReceiptError(f"response file {name} cannot be read: {exc}") from exc
     if _text_sha(data) != response["sha256"]:
         raise ReceiptError(f"response file {name} does not match the cell's sha256")
