@@ -539,6 +539,38 @@ def test_unannotated_vendor_prose_maps_inline_links(arm):
     assert rendered.render["citations_mapped"] == 1
 
 
+@pytest.mark.parametrize(
+    "arm, envelope",
+    [
+        ("claude-native.research", lambda text: {"content": [{"type": "text", "text": text}]}),
+        ("gemini-grounding.research", lambda text: {"candidates": [{"content": {"parts": [{"text": text}]}}]}),
+        ("gemini-grounding.research.interactions", lambda text: {"outputs": [{"type": "text", "text": text}]}),
+    ],
+)
+def test_unannotated_anthropic_and_gemini_prose_maps_inline_links(arm, envelope):
+    url = "https://example.org/page"
+    record = _agent_record(arm, "")
+    record["response"] = envelope(f"Finding [source]({url}) holds.")
+    rendered = answers.render(record)
+    assert rendered.answer_text == "Finding source [1] holds."
+    assert [source["url"] for source in rendered.sources] == [url]
+    assert rendered.render["citations_mapped"] == 1
+
+
+def test_parallel_task_inline_links_only_append_unmentioned_basis_citations():
+    inline = "https://example.org/inline"
+    basis_only = "https://example.org/basis"
+    record = _agent_record("parallel.research", "")
+    record["response"] = {"output": {
+        "content": f"Finding [source]({inline}) holds.",
+        "basis": [{"field": "output", "citations": [{"url": inline}, {"url": basis_only}]}],
+    }}
+    rendered = answers.render(record)
+    assert rendered.answer_text == "Finding source [1] holds. [2]"
+    assert [source["url"] for source in rendered.sources] == [inline, basis_only]
+    assert rendered.render["citations_mapped"] == 2
+
+
 def test_annotated_response_text_keeps_its_annotation_markers_only():
     text = "Finding [source](https://example.org/page) holds."
     record = _agent_record("openai.research", text)

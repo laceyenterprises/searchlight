@@ -169,7 +169,9 @@ def _sequence(items: Any, citations: _Citations) -> dict[int, int | None]:
     return {i: citations.add(item) for i, item in enumerate(_list(items), 1)}
 
 
-def _links(text: str, citations: _Citations, *, add: bool = False) -> str:
+def _links(
+    text: str, citations: _Citations, *, add: bool = False, used: set[int] | None = None
+) -> str:
     def replace(match: re.Match[str]) -> str:
         number = (
             citations.add({"url": match[2], "title": match[1]})
@@ -178,6 +180,8 @@ def _links(text: str, citations: _Citations, *, add: bool = False) -> str:
         )
         if number is None and not add:
             return match[0]
+        if number is not None and used is not None:
+            used.add(number)
         if match[1].isdecimal():
             return citations.marker(number)
         return match[1] + citations.suffix([number])
@@ -428,7 +432,9 @@ def _parallel_task(response: Mapping[str, Any], citations: _Citations) -> str | 
             )
         else:
             text = (
-                _links(_PARALLEL_MARKER.sub(field_marker, value), citations, add=True)
+                _links(
+                    _PARALLEL_MARKER.sub(field_marker, value), citations, add=True, used=used
+                )
                 if isinstance(value, str)
                 else json.dumps(value)
             )

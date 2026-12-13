@@ -525,8 +525,8 @@ def candidate_pairs(claims: Sequence[Mapping[str, Any]]) -> list[tuple[int, int,
             postings[token].append(i)
         for number in {m.replace(",", "") for m in re.findall(r"\d+(?:[.,]\d+)*", claim["text"])}:
             numbers[number].append(i)
-    idf = {t: math.log(n / len(ix)) for t, ix in postings.items()}
-    weight = [sum(idf[t] for t in toks) for toks in tokens]
+    idf = {t: math.log((n + 1) / len(ix)) for t, ix in postings.items()}
+    weight = [math.fsum(idf[t] for t in toks) for toks in tokens]
 
     def similarity(i: int, j: int, shared: float) -> float:
         union = weight[i] + weight[j] - shared
@@ -535,11 +535,10 @@ def candidate_pairs(claims: Sequence[Mapping[str, Any]]) -> list[tuple[int, int,
     kept: dict[tuple[int, int], float] = {}
     for i in range(n):
         shared: dict[int, float] = defaultdict(float)
-        for token in tokens[i]:
-            if idf[token] > 0:
-                for j in postings[token]:
-                    if j != i:
-                        shared[j] += idf[token]
+        for token in sorted(tokens[i]):
+            for j in postings[token]:
+                if j != i:
+                    shared[j] += idf[token]
         scored = [(similarity(i, j, w), j) for j, w in shared.items()]
         scored = [(s, j) for s, j in scored if s >= PAIR_FLOOR]
         scored.sort(key=lambda sj: (-sj[0], sj[1]))
@@ -550,7 +549,7 @@ def candidate_pairs(claims: Sequence[Mapping[str, Any]]) -> list[tuple[int, int,
             for i, j in combinations(indices, 2):
                 if (i, j) not in kept:
                     common = tokens[i] & tokens[j]
-                    kept[(i, j)] = similarity(i, j, sum(idf[t] for t in common))
+                    kept[(i, j)] = similarity(i, j, math.fsum(idf[t] for t in common))
     pairs = [(i, j, score) for (i, j), score in kept.items()]
     pairs.sort(key=lambda p: (-p[2], p[0], p[1]))
     return pairs
@@ -938,7 +937,7 @@ def load_claims(
 
 
 def _cluster_digest(claims):
-    return _sha([(claim["id"], claim["text"]) for claim in claims])
+    return _sha([CLUSTER_VERSION, [(claim["id"], claim["text"]) for claim in claims]])
 
 
 def _meter_call(meter, instance, prices):
@@ -1153,8 +1152,6 @@ def grade_run(
                 setattr(local, kind, (extractor if kind == "extractor" else judge)())
             return getattr(local, kind)
 
-        instance_for_thread()
-
         def count_attempt():
             if before_model_call is not None:
                 before_model_call()
@@ -1205,6 +1202,8 @@ def grade_run(
         fn: Callable[[Any], None],
         jobs: Sequence[Any],
         questions_for_job: Callable[[Any], Iterable[str]],
+        *,
+        worker_limit: int = workers,
     ) -> None:
         def safe(job: Any) -> None:
             try:
@@ -1214,7 +1213,7 @@ def grade_run(
                 with lock:
                     errors.append(f"{label}: {exc}")
                     failed_questions.update(questions_for_job(job))
-        with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        with ThreadPoolExecutor(max_workers=max(1, worker_limit)) as pool:
             list(pool.map(safe, jobs))
 
     try:
@@ -1384,6 +1383,14 @@ def grade_run(
         )
 
         # 2. cluster
+        cluster_questions = sorted(claims.keys() - failed_questions)
+        # A judge batch may retry. Apply call limits in batch order, including retries.
+        cluster_slots = (
+            1 if max_model_calls is not None or before_model_call is not None else max(1, workers)
+        )
+        question_workers = min(cluster_slots, max(1, len(cluster_questions)))
+        cluster_workers = cluster_slots // question_workers
+
         def cluster(qid: str) -> None:
             out = gdir / "clusters" / f"{qid}.json"
             digest = _cluster_digest(claims[qid])
@@ -1426,10 +1433,12 @@ def grade_run(
                     if progress
                     else None
                 ),
-                workers=workers,
+                workers=cluster_workers,
             )
 
-        parallel(cluster, sorted(claims.keys() - failed_questions), lambda qid: (qid,))
+        parallel(
+            cluster, cluster_questions, lambda qid: (qid,), worker_limit=question_workers,
+        )
         meta["cluster_version"] = CLUSTER_VERSION
 
         # 3. verify, once per cited page

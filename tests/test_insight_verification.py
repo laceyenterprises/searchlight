@@ -750,7 +750,7 @@ def test_bounded_grading_resumes_from_persisted_scanned_pairs(tmp_path, monkeypa
         "capture": PAGES.__getitem__,
         "set_root": tmp_path,
         "progress": None,
-        "workers": 1,
+        "workers": 3,
     }
     partial = grade.grade_run(run, max_model_calls=2, **options)
     assert partial["errors"] == ["Q1: grading reached --max-model-calls (2)"]

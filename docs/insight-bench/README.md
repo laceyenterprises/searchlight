@@ -455,13 +455,15 @@ capture, the grader records a warning. The capture records `resolved_url` when t
 reaches a publisher. Reports with Google arms disclose that publishers who opt out via
 Google-Extended cannot be cited.
 
-Clustering (`insight-cluster-v4`) weights each token by `log(n / df)` over the question's distinct
+Clustering (`insight-cluster-v4`) weights each token by `log((n + 1) / df)` over the question's distinct
 claims, so shared topic words count for little. Each claim keeps its 8 most similar partners at an
 IDF-weighted Jaccard of at least 0.15. Pairs sharing a number carried by at most 6 claims are
 added at any score. The candidate count is therefore at most `8 * n` plus those anchors. The run
 prints the distinct claims, candidate pairs and maximum judge calls before the first call.
-It judges candidates in batches of up to 50, `--workers` batches at a time. Each round filters
-its batches against the clusters at the start of the round and applies the merges in batch order,
+It judges candidates in batches of up to 50 and divides `--workers` across questions and
+batches. When a model-call limit or a per-call budget guard is active, clustering judges one
+batch at a time so a batch and its retries finish before the next batch can use the budget.
+Each round filters its batches against the clusters at the start of the round and applies the merges in batch order,
 so the clusters do not depend on thread timing. It records `pairs_considered`, `pairs_judged`
 and `pairs_scanned`, which includes pairs skipped because both claims already belong to
 the same cluster. Every round writes a checkpoint and records whether candidates remain,

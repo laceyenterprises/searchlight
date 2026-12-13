@@ -65,6 +65,14 @@ def test_topic_words_alone_make_no_candidates():
     assert grade.candidate_pairs(claims) == []
 
 
+@pytest.mark.parametrize("size", [2, 5])
+def test_consensus_claims_keep_lexical_candidates(size):
+    claims = [{"text": "The pipeline validates releases" + "!" * i} for i in range(size)]
+    pairs = grade.candidate_pairs(claims)
+    assert [(i, j) for i, j, _ in pairs] == list(combinations(range(size), 2))
+    assert [score for _, _, score in pairs] == pytest.approx([1.0] * len(pairs))
+
+
 def test_each_claim_keeps_at_most_k_neighbours():
     # Every claim resembles every other, yet each keeps only its nearest K.
     pool = "alpha bravo charlie delta echo foxtrot golf hotel".split()
@@ -229,6 +237,38 @@ def test_failed_batch_stops_the_round_and_is_rejudged_on_resume(small_batches):
     assert stats["truncated"] and stats["pairs_scanned"] == 6 * 4
     checkpoint = {**stats, "clusters": [{"members": g} for g in stats["groups"]]}
     assert _cluster(claims, Judge(truth), 3, checkpoint=checkpoint)[0] == expected
+
+
+def test_concurrent_round_checkpoints_only_the_prefix_before_failure(monkeypatch):
+    claims = [{"id": str(i), "text": f"Claim {i}."} for i in range(6)]
+    monkeypatch.setattr(grade, "BATCH", 1)
+    monkeypatch.setattr(grade, "candidate_pairs", lambda _: [(0, 1, 1), (2, 3, 1), (4, 5, 1)])
+    monkeypatch.setattr(random.Random, "shuffle", lambda self, pairs: None)
+    calls, saved = [], []
+
+    def flaky(payload):
+        text = payload["pairs"][0]["a"]
+        calls.append(text)
+        if text == "Claim 2.":
+            raise grade.InsightError("fixture failure")
+        return {"same": {"p1": 1}}
+
+    with pytest.raises(grade.InsightError, match="fixture failure"):
+        _cluster(claims, flaky, 3, record_progress=saved.append)
+    assert sorted(calls) == ["Claim 0.", "Claim 2.", "Claim 4."]
+    stats = saved[-1]
+    assert stats["truncated"] and stats["pairs_scanned"] == stats["pairs_judged"] == 1
+    checkpoint = {**stats, "clusters": [{"members": group} for group in stats["groups"]]}
+    calls.clear()
+
+    def recovered(payload):
+        calls.append(payload["pairs"][0]["a"])
+        return {"same": {"p1": 1}}
+
+    assert _cluster(claims, recovered, 3, checkpoint=checkpoint) == (
+        [["0", "1"], ["2", "3"], ["4", "5"]], 3
+    )
+    assert sorted(calls) == ["Claim 2.", "Claim 4."]
 
 
 def test_scale_line_precedes_the_first_judge_call(small_batches):
