@@ -23,8 +23,6 @@ import gzip
 import hashlib
 import json
 import os
-import shutil
-import tempfile
 import zlib
 from collections.abc import Mapping
 from pathlib import Path
@@ -115,13 +113,9 @@ def _write_atomic(path: Path, data: bytes, *, private: bool) -> None:
 
 
 def _staged(path: Path, reservation_id: str) -> tuple[Path, Path]:
-    """The receipt and body paths used by the previous staging format."""
+    """The staged receipt and body for one reservation. Neither name ends in ``.json``."""
     stem = f"{path.stem}.{reservation_id}"
     return path.with_name(f"{stem}.cell.staged"), path.with_name(f"{stem}.body.staged")
-
-
-def _stage_dir(path: Path, reservation_id: str) -> Path:
-    return path.with_name(f".{path.stem}.{reservation_id}.staged")
 
 
 def _publish(
@@ -149,22 +143,18 @@ def save_cell(
             raise ReceiptError(
                 f"{path.name}: response stub does not match its sidecar body"
             )
-        reservation_id = str(record.get("reservation_id") or UNRESERVED)
-        stage = _stage_dir(path, reservation_id)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=path.parent, prefix=".cell-") as tmp:
-            staging = Path(tmp)
-            _write_atomic(
-                staging / "receipt", json.dumps(record, default=str).encode("utf-8"),
-                private=private,
-            )
-            _write_atomic(
-                staging / "body", gzip.compress(body.encode("utf-8"), mtime=0),
-                private=private,
-            )
-            # The first visible stage contains both files.
-            staging.replace(stage)
-        finalize_staged(path, reservation_id, save_json, private=private)
+        staged = _staged(path, str(record.get("reservation_id") or UNRESERVED))
+        # The body goes first and the receipt last: once the receipt exists, a resume
+        # can finish the pair, and until then nothing at the cell's own names changed.
+        _write_atomic(
+            staged[1], gzip.compress(body.encode("utf-8"), mtime=0), private=private
+        )
+        _write_atomic(
+            staged[0],
+            json.dumps(record, default=str, sort_keys=True).encode("utf-8"),
+            private=private,
+        )
+        _publish(path, record, staged, save_json)
         return
     save_json(path, record)
     response = record.get("response")
@@ -218,11 +208,7 @@ def finalize_staged(
     built from ``fallback``. Without a fallback the body cannot be attached, so the
     stop is reported rather than hidden.
     """
-    stage = _stage_dir(path, reservation_id)
-    staged = (
-        (stage / "receipt", stage / "body") if stage.is_dir()
-        else _staged(path, reservation_id)
-    )
+    staged = _staged(path, reservation_id)
     if staged[0].is_file():
         record = json.loads(staged[0].read_text(encoding="utf-8"))
     elif staged[1].is_file():
@@ -234,16 +220,11 @@ def finalize_staged(
     else:
         return None
     _publish(path, record, staged, save_json)
-    if stage.is_dir():
-        stage.rmdir()
     return record
 
 
 def discard_staged(path: Path, reservation_id: str) -> None:
     """Drop what a committed cell left behind for its reservation."""
-    stage = _stage_dir(path, reservation_id)
-    if stage.is_dir():
-        shutil.rmtree(stage)
     for leftover in _staged(path, reservation_id):
         leftover.unlink(missing_ok=True)
 

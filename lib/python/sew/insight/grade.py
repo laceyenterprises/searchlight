@@ -1112,7 +1112,7 @@ def grading_tree(run_dir: Path, name: str, *, for_write: bool = False) -> Path:
     return path
 
 
-def lost_answer(cell: Mapping[str, Any]) -> bool:
+def _lost_answer(cell: Mapping[str, Any]) -> bool:
     """A legacy answer cell whose receipt was cut. Its answer cannot be read back.
 
     A cell that kept result items is not one: those items were the extraction input.
@@ -1132,7 +1132,7 @@ def extract_matches_cell(extract: Mapping[str, Any], cell: Mapping[str, Any]) ->
     public_stub = isinstance(response, Mapping) and response.get("local_only") is True
     return (
         cell.get("status") == "ok"
-        and not lost_answer(cell)
+        and not _lost_answer(cell)
         and (public_stub or _sha(cell) == extract.get("cell_sha"))
     )
 
@@ -1164,7 +1164,7 @@ def load_claims(
                 continue
         else:
             stored = run_dir / "cells" / key[0] / f"{key[1]}.json"
-            if stored.is_file() and lost_answer(read_json(stored)):
+            if stored.is_file() and _lost_answer(read_json(stored)):
                 continue  # An older extract must not keep credit for a lost answer.
         out.setdefault(doc["question_id"], []).extend(
             {"id": f"{doc['arm_id']}#{n + 1}", "arm_id": doc["arm_id"], "question_id": doc["question_id"], **c}

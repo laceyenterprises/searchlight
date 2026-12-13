@@ -27,7 +27,7 @@ from typing import Any
 from ..catalog import module_root
 from ..harnesses import claude_code, codex
 from .catalog import SET_DIR, InsightError, Profile, load_set, parse_profile
-from .grade import EXTRACT_V1, RAW_REPLIES, extract_matches_cell, lost_answer
+from .grade import EXTRACT_V1, RAW_REPLIES, extract_matches_cell
 from .receipts import is_stub, is_truncated_receipt, load_response, read_cell
 from .report import LOCAL_ONLY, _method_versions_line, score, write_bundle
 from .run import RUN_VERSION, _normalized, _text, read_json, write_json
@@ -344,8 +344,7 @@ def publish(run_dir: Path, to: Path, *, set_root: Path | None = None) -> dict[st
                 doc = sanitize_cell(doc, profiles.get(doc["arm_id"]))
             if name == "grading/extract":
                 qid, arm = doc["question_id"], doc["arm_id"]
-                cell = local_cells.get((qid, arm), {})
-                if lost_answer(cell) or (audited and not extract_matches_cell(doc, cell)):
+                if audited and not extract_matches_cell(doc, local_cells.get((qid, arm), {})):
                     continue  # The report rejects it, so the bundle must not restore it.
                 doc["claims"] = [
                     {**claim, **claim_metadata.get((qid, f"{arm}#{n}"), {})}

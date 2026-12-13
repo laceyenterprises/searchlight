@@ -174,10 +174,9 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   harness cells. One loader reads either form back and refuses a missing or altered gzip file.
   Responses remain local only, and the gzip files are never published. This changes storage, not the method: the grading pins, render
   rules, prompts and models are unchanged, and the only pin that changes is the HTTP receipt
-  version, from `insight-http-v1` to `insight-http-v2`. A legacy answer with a cut response is
-  rendered as "answer unavailable: receipt truncated", flagged `truncated_receipt`, and yields no
-  claims. Stored search result items remain eligible for extraction. The lost smoke cell is
-  reported as a smoke receipt whose answer is
+  version, from `insight-http-v1` to `insight-http-v2`. A legacy cell with a cut response is
+  rendered as "answer unavailable: receipt truncated", flagged `truncated_receipt`, and its claims
+  are not extracted. The lost smoke cell is reported as a smoke receipt whose answer is
   unavailable.
 - **2026-12-13, clustering by representatives (SLOPT-15).** The Q01 smoke of the
   software-factories set graded one 34-arm question under `insight-cluster-v4`: 1,605 claims, 6,581
@@ -238,8 +237,8 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   `render-v6` records those changes and preserves adjacency after opening punctuation. Existing
   grading trees retain their renderer pin. Use a new tree to regrade stored answers.
   `insight-report-v5` records the exclusion of incomplete grading from score denominators and
-  the marginal-spend disclosure for cells with free allowances. Questions with a saved cluster
-  that includes claims from an unavailable legacy answer require regrading before scoring.
+  the marginal-spend disclosure for cells with free allowances. Operator approval of the
+  `render-v6` and `insight-report-v5` pins is pending.
 - **2026-12-13, profile receipt corrections from PR #157.** The `tavily.search.split` estimate
   now reserves $0.016 for the shared Extract step once per question. Each of its three searches
   reserves $0.016, for a total of $0.064 per question, previously $0.096. The 1.3× cap for a

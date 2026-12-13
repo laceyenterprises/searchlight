@@ -33,7 +33,6 @@ from .grade import (
     grading_tree,
     judged_texts,
     load_claims,
-    lost_answer,
     stale_valuation,
     supported_claims,
 )
@@ -281,8 +280,7 @@ def score(
     for path in (gdir / "extract").glob("*/*.json"):
         extract = read_json(path)
         key = path.parent.name, path.stem
-        cell = cells.get(key, {})
-        if lost_answer(cell) or (audited and not extract_matches_cell(extract, cell)):
+        if audited and not extract_matches_cell(extract, cells.get(key, {})):
             continue
         graded_cells.add(key)
         if stats := extract.get("render"):
@@ -345,7 +343,6 @@ def score(
     # Clusters per question, un-blinded: which arms found and which earned each one.
     questions, insights = [], {}
     grading_incomplete = set(method.get("incomplete_questions", ()))
-    lost_cells = {key for key, cell in cells.items() if lost_answer(cell)}
     for qid in qids:
         cpath, jpath = gdir / "clusters" / f"{qid}.json", gdir / "judge" / f"{qid}.json"
         judge_doc = read_json(jpath) if jpath.is_file() else {}
@@ -353,14 +350,7 @@ def score(
         cluster_doc = (
             read_json(cpath) if qid not in grading_incomplete and cpath.is_file() else {}
         )
-        # Legacy reports may lack the pinned set or a judge digest. A cluster
-        # containing an unavailable answer cannot support its saved valuation.
-        lost_member = (not audited or not set_doc) and any(
-            (qid, member.rsplit("#", 1)[0]) in lost_cells
-            for cluster in cluster_doc.get("clusters", [])
-            for member in cluster["members"]
-        )
-        invalid_checkpoint = lost_member or (
+        if (
             audited
             and set_doc
             and cluster_doc
@@ -371,8 +361,7 @@ def score(
                 judged_texts(cluster_doc, claims.get(qid, []), support, qid),
                 iset,
             )
-        )
-        if invalid_checkpoint:
+        ):
             # A claim this valuation scored was rejected, so its score and reason are
             # void. Report the question as ungraded until the value step reruns.
             values, cluster_doc = {}, {}
@@ -408,8 +397,8 @@ def score(
                     if k in cluster_doc
                 },
                 "links": {
-                    "clusters": None if invalid_checkpoint else link(grading, "clusters", f"{qid}.json"),
-                    "judge": None if invalid_checkpoint else link(grading, "judge", f"{qid}.json"),
+                    "clusters": link(grading, "clusters", f"{qid}.json"),
+                    "judge": link(grading, "judge", f"{qid}.json"),
                     "query_writer": link("query-writer", f"{qid}.json"),
                 },
             }
@@ -513,14 +502,9 @@ def score(
             *(link("cells", q, f"{arm}.json") for q, _ in arm_cells),
             link("ledger.json"),
         )
-        extract_links = [
-            link(grading, "extract", q, f"{arm}.json")
-            for q in qids if (q, arm) in graded_cells
-        ]
-        insight_links = links(
-            *extract_links,
-            *(q["links"][name] for q in questions for name in ("clusters", "judge")),
-        )
+        extract_links = [link(grading, "extract", q, f"{arm}.json") for q in qids]
+        insight_links = links(*extract_links, *(link(grading, n, f"{q}.json")
+                                                for q in qids for n in ("clusters", "judge")))
         claim_links = links(*extract_links, *(link(grading, "verify", f"{_verify_key(c['url'])}.json")
                                               for c in own if c.get("url")))
 
