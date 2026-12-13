@@ -92,6 +92,8 @@ selected live search arms with the published November search requests. The basel
 question assignments and stored transforms, including the Q24 publication window, and adds `.nov26`
 to its cell ids. Use the same flags when resuming. Both groups receive the live content budgets and
 grading. The runner starts new cells and query writing only on the UTC date saved in the manifest.
+At UTC midnight, it stops starting new work in that comparison. If planning crosses midnight
+before a new comparison starts, rerun the command to plan it for the new date.
 Dry runs show that saved date and flag a later-day resume with work left. You can still recover
 an interrupted reservation, reconcile spend, grade and report after that date.
 [December pre-registration](preregistration-2026-12.md)
@@ -351,8 +353,9 @@ before running the study. Both are opt-in and excluded from baseline arms.
 Each variant cell records the rendered requests, ranked result URLs per query, duplicates of
 retained URLs, and billed search calls. Post-steps fetch from the final list. Before starting a
 cell the ledger reserves for the maximum number of searches using the profile's estimate, plus
-$0.01 for a possible gap-planning call. It settles each search's observed cost or estimate,
-any priced fetches, and the gap call's list-price cost when available. A gap call with unknown
+$0.01 for a possible gap-planning call. When a profile declares `est_cost_usd_post_steps`, that
+portion of its estimate is reserved once for the final fetches. The ledger settles each search's
+observed cost or estimate, the fetch cost, and the gap call's list-price cost when available. A gap call with unknown
 pricing settles at the $0.01 estimate. A skipped gap call adds no cost.
 
 ## Scores

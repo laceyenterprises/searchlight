@@ -633,7 +633,11 @@ def _anthropic(response: Mapping[str, Any], citations: _Citations) -> str | None
         if not numbers:
             raw = _links(raw, citations, add=True)
             trimmed = raw.rstrip()
-        parts.append(trimmed + citations.suffix(numbers) + raw[len(trimmed) :])
+        part = trimmed + citations.suffix(numbers) + raw[len(trimmed) :]
+        if part:
+            if parts and raw and raw[0].isalnum() and not parts[-1][-1].isspace():
+                parts.append(" ")
+            parts.append(part)
     return "".join(parts)
 
 
@@ -760,10 +764,13 @@ def _cli_answer(response: Any, citations: _Citations) -> str:
         citations,
         add=True,
     )
-    return _URL.sub(
-        lambda match: citations.marker(citations.add(match[0].rstrip(".,;:"))),
-        linked,
-    )
+
+    def cite_url(match):
+        raw = match[0]
+        url = raw.rstrip(".,;:")
+        return citations.marker(citations.add(url)) + raw[len(url):]
+
+    return _URL.sub(cite_url, linked)
 
 
 # Records store their arm and the request URL, including for polled jobs.

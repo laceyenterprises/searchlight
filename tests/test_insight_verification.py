@@ -812,3 +812,25 @@ def test_cluster_checkpoint_is_saved_every_round_without_a_call_limit(
     batches.clear()
     resumed = grade.grade_run(run, progress=None, **options)
     assert not resumed["errors"] and not read_json(path)["truncated"]
+
+
+
+def test_resume_assigns_all_cluster_workers_to_the_only_unfinished_question(tmp_path, monkeypatch):
+    run, _, _ = _grade(tmp_path)
+    clusters = run / "grading" / "clusters"
+    assert (clusters / "Q2.json").is_file()
+    (clusters / "Q1.json").unlink()
+    original = grade.cluster_claims
+    assigned = []
+
+    def observe(*args, workers, **kwargs):
+        assigned.append(workers)
+        return original(*args, workers=workers, **kwargs)
+
+    monkeypatch.setattr(grade, "cluster_claims", observe)
+    result = grade.grade_run(
+        run, extractor=lambda: FakeModel([]), judge=lambda: FakeModel([]),
+        capture=PAGES.__getitem__, set_root=tmp_path, progress=None, workers=4,
+    )
+    assert not result["errors"]
+    assert assigned == [4]

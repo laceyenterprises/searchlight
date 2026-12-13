@@ -336,12 +336,12 @@ def score(
 
     # Clusters per question, un-blinded: which arms found and which earned each one.
     questions, insights = [], {}
-    incomplete = set(method.get("incomplete_questions", ()))
+    grading_incomplete = set(method.get("incomplete_questions", ()))
     for qid in qids:
         cpath, jpath = gdir / "clusters" / f"{qid}.json", gdir / "judge" / f"{qid}.json"
         values = read_json(jpath)["values"] if jpath.is_file() else {}
         cluster_doc = (
-            read_json(cpath) if qid not in incomplete and cpath.is_file() else {}
+            read_json(cpath) if qid not in grading_incomplete and cpath.is_file() else {}
         )
         views = []
         for cl in cluster_doc.get("clusters", []):
@@ -399,7 +399,7 @@ def score(
     arm_rows, metrics = [], {}
     # A set may run some arms on a subset of questions; score each arm on the questions it ran.
     ran = {a: [q for q in qids if (q, a) in cells] for a in arms}
-    scored = ran
+    scored = {a: [q for q in ran[a] if q not in grading_incomplete] for a in arms}
     omissions = {}
     if audited:
         assignments = manifest.get("assignments", {})
@@ -415,7 +415,7 @@ def score(
             if cell.get("status") != "ok":
                 return cell.get("status", "unknown")
             if (
-                q in method.get("incomplete_questions", ())
+                q in grading_incomplete
                 or (q, a) not in graded_cells
             ):
                 return "grading_incomplete"
@@ -425,7 +425,7 @@ def score(
         scored = {a: [q for q in qids if omissions[a][q] is None] for a in arms}
     elif version != LEGACY_RUN_VERSION:
         scored = {
-            a: [q for q in ran[a] if cells[q, a].get("status") not in {"empty", "refused"}]
+            a: [q for q in scored[a] if cells[q, a].get("status") not in {"empty", "refused"}]
             for a in arms
         }
     for arm in arms:
@@ -747,6 +747,11 @@ def score(
     ):
         caveats.append(GOOGLE_COVERAGE)
     caveats.extend(method.get("capture_warnings", []))
+    if grading_incomplete:
+        caveats.append(f"Excluded from scoring because grading is incomplete: {', '.join(sorted(grading_incomplete))}.")
+    costs = (c.get("cost", {}) for c in cells.values())
+    if any(cost.get("marginal_usd", cost.get("usd")) != cost.get("usd") for cost in costs):
+        caveats.append("Arm costs include list-price equivalents for free allowance. Ledger spend uses marginal charges.")
     if truncated := [q["id"] for q in questions if q["dedup"].get("truncated")]:
         caveats.append(
             f"Deduplication stopped before judging every candidate for {', '.join(truncated)}."

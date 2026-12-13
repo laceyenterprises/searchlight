@@ -52,7 +52,7 @@ import math
 import statistics
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
@@ -70,6 +70,7 @@ from .cost_model import (
     cell_cost,
     load_price_table,
     model_cost,
+    pricing_date,
     summarize_arm_costs,
     vendor_call,
     vendor_call_from_record,
@@ -415,6 +416,11 @@ def render_bakeoff_markdown(report: Mapping[str, Any]) -> str:
 # --------------------------------------------------------------------------
 
 
+def _run_pricing_date(run_record, spawn):
+    records = (run_record or {}, spawn or {})
+    return pricing_date(*(r.get(key) for key in ("started_at", "ended_at") for r in records))
+
+
 def _bakeoff_run(row: RunRow, table: PriceTable, link_base: Path) -> BakeoffRun:
     run_record = _optional_record(row.run_dir, "run.json")
     spawn = _optional_record(row.run_dir, SPAWN_METADATA_REF)
@@ -442,6 +448,7 @@ def _bakeoff_run(row: RunRow, table: PriceTable, link_base: Path) -> BakeoffRun:
         run_record,
         table,
         token_status=token_status,
+        on_date=_run_pricing_date(run_record, spawn),
         model_id=model_id,
         search_calls=search_calls,
         native_tools=_native_tools(row.run_dir) if row.provider_id == "native" else [],
@@ -493,6 +500,7 @@ def _run_cost(
     table: PriceTable,
     *,
     token_status: str,
+    on_date: date | None = None,
     model_id: str | None,
     search_calls: int,
     native_tools: list[tuple[str, bool]],
@@ -561,7 +569,7 @@ def _run_cost(
                         completed.add(item["id"])
             if started - completed:
                 reasons.append("codex-native:uncompleted_search_items")
-        model = model_cost(model_id, usage, table)
+        model = model_cost(model_id, usage, table, on_date=on_date)
         if model["basis"] == "unknown":
             reasons.append(model["reason"])
         return None, reasons
@@ -572,6 +580,7 @@ def _run_cost(
             has_harness=True,
             model_id=model_id,
             token_usage=usage,
+            on_date=on_date,
         ),
         [],
     )

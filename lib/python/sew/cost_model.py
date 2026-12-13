@@ -352,6 +352,19 @@ def vendor_call_cost(call: Mapping[str, Any], table: PriceTable) -> dict[str, An
     return component
 
 
+def pricing_date(*timestamps: object) -> date | None:
+    """Use the first recorded ISO date or timestamp available for a receipt."""
+    for stamp in timestamps:
+        if not isinstance(stamp, str):
+            continue
+        try:
+            value = datetime.fromisoformat(stamp)
+        except ValueError:
+            continue
+        return (value.astimezone(UTC) if value.tzinfo else value).date()
+    return None
+
+
 def effective_model_rates(entry: Mapping[str, Any], on_date: date) -> Mapping[str, Any]:
     rates = entry.get("effective_rates")
     if not rates or on_date < date.fromisoformat(rates["date"]):
@@ -503,6 +516,7 @@ def cell_cost(
     has_harness: bool = True,
     model_id: str | None = None,
     token_usage: Mapping[str, Any] | None = None,
+    on_date: date | None = None,
 ) -> dict[str, Any]:
     """Build the cost record for one cell.
 
@@ -513,7 +527,7 @@ def cell_cost(
 
     components = [vendor_call_cost(call, table) for call in vendor_calls]
     if has_harness:
-        components.append(model_cost(model_id, token_usage, table))
+        components.append(model_cost(model_id, token_usage, table, on_date=on_date))
     return {
         "currency": "USD",
         "total_usd": _subtotal(components),

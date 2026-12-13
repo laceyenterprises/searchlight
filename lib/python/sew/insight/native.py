@@ -16,6 +16,7 @@ from tempfile import TemporaryDirectory
 from .. import broker_auth
 from ..arms import audit_transcript, prepare_arm_spawn, provider_tool_calls
 from ..cost_model import effective_model_rates, load_price_table, model_cost
+from ..harnesses import claude_code
 from ..harnesses import codex as codex_harness
 from ..harnesses import grok as grok_harness
 from ..providers import classify_http_status
@@ -297,12 +298,12 @@ def harness_cell(
             key: params[key] for key in ("max_turns", "max_searches", "max_fetches")
         }
         record["budget"] = {**budget, "timeout_s": profile.timeout_seconds}
-        if codex:
-            # Codex receives the counts in the prompt. The driver enforces the deadline.
-            record["budget_enforcement"] = {
-                **dict.fromkeys(budget, "advisory"),
-                "timeout_s": "enforced",
-            }
+        enforcement = {**dict.fromkeys(budget, "advisory"), "timeout_s": "enforced"}
+        if not codex:
+            enforcement["max_turns"] = "enforced"
+        if profile.harness == claude_code.SPEC.id:
+            enforcement["max_searches"] = "enforced"
+        record["budget_enforcement"] = enforcement
         prompt = (
             f"{params['brief']}\n\nUse at most {budget['max_turns']} turns, "
             f"{budget['max_searches']} web searches and {budget['max_fetches']} page fetches. "
@@ -515,7 +516,7 @@ def harness_cell(
         )
 
     status, error = "ok", None
-    if outcome.spawn_error:
+    if outcome.spawn_error is not None:
         status, error, cost = "unavailable", "harness_spawn_error", _cost(0.0, "none")
     elif outcome.timed_out or outcome.boot_timed_out:
         status, error = "timeout", "harness_timeout"
@@ -528,7 +529,7 @@ def harness_cell(
         status, error = "failed", "harness_failed"
     elif (status := _answer_status(response if codex else summary.final_text)) != "ok":
         error = status
-    if auth_mode != "api-key":
+    if auth_mode != "api-key" and outcome.spawn_error is None:
         cost = _cost(0.0, "subscription")
     result = {
         **record,

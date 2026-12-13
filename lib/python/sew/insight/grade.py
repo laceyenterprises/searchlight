@@ -510,8 +510,8 @@ def extract_cell(
 def candidate_pairs(claims: Sequence[Mapping[str, Any]]) -> list[tuple[int, int, float]]:
     """Bounded candidate pairs: nearest neighbours by IDF-weighted Jaccard plus rare numbers.
 
-    ``idf(t) = log(n / df(t))`` over the given claims, so words every claim shares
-    carry no weight. ``sim = sum idf(shared) / sum idf(union)``. Each claim keeps its
+    ``idf(t) = log((n + 1) / df(t))`` over the given claims. Terms in every claim
+    receive the smallest positive weight. ``sim = sum idf(shared) / sum idf(union)``. Each claim keeps its
     ``K_NEIGHBORS`` best partners with ``sim >= PAIR_FLOOR`` (ties broken by index);
     a pair is kept when either end keeps it. Pairs sharing a number carried by at
     most ``NUMBER_POSTING_CAP`` claims are added at any score.
@@ -1383,15 +1383,8 @@ def grade_run(
         )
 
         # 2. cluster
-        cluster_questions = sorted(claims.keys() - failed_questions)
-        # A judge batch may retry. Apply call limits in batch order, including retries.
-        cluster_slots = (
-            1 if max_model_calls is not None or before_model_call is not None else max(1, workers)
-        )
-        question_workers = min(cluster_slots, max(1, len(cluster_questions)))
-        cluster_workers = cluster_slots // question_workers
-
-        def cluster(qid: str) -> None:
+        pending_clusters = {}
+        for qid in sorted(claims.keys() - failed_questions):
             out = gdir / "clusters" / f"{qid}.json"
             digest = _cluster_digest(claims[qid])
             checkpoint = read_json(out) if out.is_file() else {}
@@ -1402,8 +1395,18 @@ def grade_run(
                 checkpoint = {}
                 out.unlink(missing_ok=True)
                 (gdir / "judge" / f"{qid}.json").unlink(missing_ok=True)
-            if checkpoint and not checkpoint["truncated"]:
-                return
+            if not checkpoint or checkpoint["truncated"]:
+                pending_clusters[qid] = (out, digest, checkpoint)
+
+        # A judge batch may retry. Apply call limits in batch order, including retries.
+        cluster_slots = (
+            1 if max_model_calls is not None or before_model_call is not None else max(1, workers)
+        )
+        question_workers = min(cluster_slots, max(1, len(pending_clusters)))
+        cluster_workers = cluster_slots // question_workers
+
+        def cluster(qid: str) -> None:
+            out, digest, checkpoint = pending_clusters[qid]
             latest = {}
 
             def record(stats):
@@ -1437,7 +1440,7 @@ def grade_run(
             )
 
         parallel(
-            cluster, cluster_questions, lambda qid: (qid,), worker_limit=question_workers,
+            cluster, pending_clusters, lambda qid: (qid,), worker_limit=question_workers,
         )
         meta["cluster_version"] = CLUSTER_VERSION
 

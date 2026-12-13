@@ -651,6 +651,11 @@ def test_cli_subscription_research_skips_key_resolution(
             "timeout_s": "enforced",
         }
         assert cell["tool_counts"]["turns"] == 1
+    else:
+        assert cell["budget_enforcement"] == {
+            "max_turns": "enforced", "max_searches": "enforced",
+            "max_fetches": "advisory", "timeout_s": "enforced",
+        }
     missing = _execute(arm, _resolver(), harness_auth="api-key")
     assert (missing["auth"], missing["error_class"]) == (
         "api-key",
@@ -771,13 +776,17 @@ def test_grok_research_parses_final_messages_cites_and_meters(monkeypatch, tmp_p
         )
 
     monkeypatch.setattr(live_harness, "spawn_and_capture", spawn)
-    cell = _execute("grok-native.research", NoKeys(), harness_auth="broker")
+    cell = _execute("grok-native.research", NoKeys())
     assert cell["status"] == "ok" and cell["model"] == "grok-build-resolved"
     assert (
         cell["cited_urls"] == [source] and render(cell).render["citations_mapped"] == 1
     )
     assert cell["tool_counts"] == {"searches": 1, "fetches": 0, "turns": 2}
     assert cell["usage"] == {"input_tokens": 10, "output_tokens": 6}
+    assert cell["budget_enforcement"] == {
+        "max_turns": "enforced", "max_searches": "advisory",
+        "max_fetches": "advisory", "timeout_s": "enforced",
+    }
     assert cell["tools_enabled"] == ["web_search", "web_fetch"]
     assert cell["auth"] == cell["cost"]["basis"] == "subscription"
 
@@ -1101,3 +1110,36 @@ def test_public_cli_cell_omits_raw_events_and_response():
     public = sanitize_cell(cell)
     assert "synthetic-private" not in json.dumps(public)
     assert public["harness_event_count"] == 1
+
+
+@pytest.mark.parametrize("arm", ["claude-native.research.cli", "codex-native.research", "grok-native.research"])
+def test_subscription_spawn_failure_has_no_cost(monkeypatch, tmp_path, arm):
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("GROK_HOME", str(tmp_path / "login"))
+    monkeypatch.setattr(
+        live_harness, "spawn_and_capture",
+        lambda *a, **kw: live_harness.ProcessOutcome(spawn_error="fixture missing executable"),
+    )
+    cell = _execute(arm, _resolver(), harness_auth="account")
+    assert cell["error_class"] == "harness_spawn_error"
+    assert cell["cost"]["basis"] == "none"
+
+
+def test_documented_codex_comparison_matches_spawn_prompts(monkeypatch, tmp_path):
+    guide = Path(__file__).resolve().parents[1] / "docs/insight-bench/provider-best-practices.md"
+    table = guide.read_text().split("| Search (`EXTRACTOR_BRIEF`) | Research (`RESEARCH_BRIEF`) |\n", 1)[1]
+    rows = [row.strip("|").split("|") for row in table.split("\n\n", 1)[0].splitlines()[1:]]
+    documented = [[cell.strip() for cell in column if cell.strip()] for column in zip(*rows)]
+    prompts = []
+
+    def spawn(*args, prompt, **kwargs):
+        prompts.append([line for line in prompt.splitlines() if line])
+        return live_harness.ProcessOutcome(exit_code=0)
+
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setattr(live_harness, "spawn_and_capture", spawn)
+    for arm in ("codex-native.search", "codex-native.research"):
+        _execute(arm, _resolver(), harness_auth="account")
+    assert prompts == documented

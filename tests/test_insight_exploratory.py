@@ -515,6 +515,7 @@ def test_poll_recovers_from_a_522_after_acceptance():
     assert record["status"] == "ok"
     assert record["vendor_stop"] == {"status": "completed"}
     assert record["warnings"] == ["CDN connection timed out"]
+    assert record["retries"] == [{"request": "poll", "attempt": 1, "reason": "http_522"}]
 
 
 @pytest.mark.parametrize("code", [501, 505])

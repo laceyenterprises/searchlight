@@ -763,17 +763,19 @@ def run_live_harness(
     auth_source = broker_auth.auth_source(config.harness_auth, source_env, model_id=config.model_id)
     auth_metadata: dict[str, str] = {"source": auth_source}
     broker_tokens: list[str] = []
+    header_tokens: set[str] = set()
 
     def record_header_secrets(value: str) -> None:
         if value:
             broker_tokens.append(value)
         parts = value.split(None, 1)
-        if (
-            len(parts) == 2
-            and parts[0].casefold() in {"bearer", "basic", "token"}
-            and len(parts[1].strip()) >= 16
-        ):
-            broker_tokens.append(parts[1].strip())
+        if len(parts) == 2:
+            scheme, token = parts[0].casefold(), parts[1].strip()
+            if scheme in {"bearer", "basic", "token", "apikey", "bot", "key"} or (
+                len(token) >= 16 and not re.search(r"[\s/;]", token)
+            ):
+                if token:
+                    header_tokens.add(token)
 
     exposure = config.external_provider
     header = (exposure.mcp_server_config or {}).get("header_from_env") if exposure else None
@@ -1073,7 +1075,7 @@ def run_live_harness(
                         pristine,
                         workspace_path,
                         run_dir / "artifacts" / "workspace.diff",
-                        forbidden_values=broker_tokens
+                        forbidden_values=broker_tokens + [t for t in header_tokens if len(t) >= 16]
                         + [
                             value
                             for key, value in child_env.items()
@@ -1124,7 +1126,14 @@ def run_live_harness(
                     # An unreadable or unwritable log cannot enter the bundle
                     # unsanitized. Drop it and retain the terminal cell result.
                     path.unlink(missing_ok=True)
-    if broker_tokens:
+    if broker_tokens or header_tokens:
+        short_header_tokens = sorted((t for t in header_tokens if len(t) < 16), key=len, reverse=True)
+        broker_tokens.extend(sorted(header_tokens - set(short_header_tokens), key=len, reverse=True))
+        # Match short credentials as whole tokens to preserve ordinary prose.
+        short_pattern = (
+            r"(?<![\w\\-])(?:" + "|".join(map(re.escape, short_header_tokens)) + r")(?![\w-])"
+            if short_header_tokens else None
+        )
         # A child can echo credentials. Remove exact header values and broker
         # tokens before any artifact or summary is built.
         def remove_token(value: Any) -> Any:
@@ -1132,6 +1141,8 @@ def run_live_harness(
                 for token in broker_tokens:
                     if token:
                         value = value.replace(token, "<redacted:broker-token>")
+                if short_pattern:
+                    value = re.sub(short_pattern, "<redacted:broker-token>", value)
                 return value
             if isinstance(value, dict):
                 return {key: remove_token(item) for key, item in value.items()}
@@ -1152,6 +1163,8 @@ def run_live_harness(
                     redacted = raw
                     for token in token_bytes:
                         redacted = redacted.replace(token, b"<redacted:broker-token>")
+                    if short_pattern:
+                        redacted = re.sub(short_pattern.encode(), b"<redacted:broker-token>", redacted)
                     if redacted != raw:
                         artifact.write_bytes(redacted)
                 except OSError:

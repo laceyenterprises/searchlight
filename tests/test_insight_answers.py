@@ -682,3 +682,28 @@ def test_claude_code_render_uses_result_text_and_excludes_envelope():
     )
     assert rendered.answer_text == f"The answer is 12. {url}"
     assert [source["url"] for source in rendered.sources] == [url]
+
+
+@pytest.mark.parametrize("suffix", [".", ",", ";", ":"])
+def test_cli_bare_citation_preserves_trailing_punctuation(suffix):
+    rendered = answers.render({
+        "arm_id": "codex-native.research",
+        "auth": "subscription",
+        "request": {"method": "CLI"},
+        "response": f"See https://example.org/page{suffix} Next",
+    })
+    assert rendered.answer_text == f"See [1]{suffix} Next"
+    assert rendered.sources[0]["url"] == "https://example.org/page"
+
+
+def test_anthropic_joins_adjacent_final_blocks_without_merging_words():
+    record = {
+        "arm_id": "claude-native.research",
+        "response": {"content": [
+            {"type": "text", "text": "The count rose in 2025.", "citations": [
+                {"type": "web_search_result_location", "url": "https://example.org/page"},
+            ]},
+            {"type": "text", "text": "Next, it fell."},
+        ]},
+    }
+    assert answers.render(record).answer_text == "The count rose in 2025. [1] Next, it fell."

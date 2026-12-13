@@ -1,6 +1,6 @@
 """Publication gates must reject damaged reports, without access to private evidence."""
 
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import importlib.util
 import json
 from pathlib import Path
@@ -39,13 +39,15 @@ def publication(tmp_path_factory):
     return tmp_path
 
 
-@pytest.fixture
-def edit_publication(publication, tmp_path):
+@contextmanager
+def publication_edits(publication, tmp_path):
     """Copy only the files a test edits, then restore the session template."""
+    publication = publication.resolve()
     saved = set()
     with ExitStack() as cleanup:
 
         def edit(target):
+            target = target.resolve()
             if target in saved:
                 return target
             backup = tmp_path / target.relative_to(publication)
@@ -68,6 +70,33 @@ def edit_publication(publication, tmp_path):
             return target
 
         yield edit
+
+
+@pytest.fixture
+def edit_publication(publication, tmp_path):
+    with publication_edits(publication, tmp_path) as edit:
+        yield edit
+
+
+def test_publication_edits_restore_modified_deleted_and_created_paths(tmp_path):
+    publication = tmp_path / "publication"
+    publication.mkdir()
+    modified = publication / "modified"
+    deleted = publication / "deleted"
+    added = publication / "added"
+    added_dir = publication / "added-dir"
+    modified.write_text("original")
+    deleted.write_text("restore me")
+    with publication_edits(publication, tmp_path / "backup") as edit:
+        edit(modified).write_text("first edit")
+        edit(publication / ".." / "publication" / modified.name).write_text("second edit")
+        edit(deleted).unlink()
+        edit(added).touch()
+        edit(added_dir).mkdir()
+        (added_dir / "file").touch()
+    assert modified.read_text() == "original"
+    assert deleted.read_text() == "restore me"
+    assert not added.exists() and not added_dir.exists()
 
 
 def test_numeric_drift_rejected(publication, edit_publication):

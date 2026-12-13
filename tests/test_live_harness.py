@@ -294,7 +294,10 @@ def test_every_terminal_status_is_a_valid_run_status() -> None:
     "header,token,expected",
     [
         ("Bearer", "synthetic-bare-token", "<redacted:broker-token>"),
-        ("Bearer", "a", "a"),
+        ("Bearer", "a", "<redacted:broker-token>"),
+        ("ApiKey", "short-fixture", "<redacted:broker-token>"),
+        ("Bot", "synthetic-bot-value", "<redacted:broker-token>"),
+        ("Custom", "synthetic-custom-value", "<redacted:broker-token>"),
         ("Accept", "text/plain", "text/plain"),
     ],
 )
@@ -319,7 +322,7 @@ def test_native_http_header_env_redacts_bare_token(
         environ=_live_env(TEST_MCP_AUTHORIZATION=f"{header} {token}"),
     )
     assert result.status == "succeeded"
-    if expected != token:
+    if expected != token and len(token) > 1:
         assert token not in _bundle_text(result.bundle_dir)
     for artifact in ("transcript.json", "harness-stderr.txt"):
         assert (

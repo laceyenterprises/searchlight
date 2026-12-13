@@ -1,6 +1,7 @@
 """Offline checks for the shared writer inputs and pre-registered search rounds."""
 
 import json
+import socket
 import threading
 from datetime import date
 from pathlib import Path
@@ -473,3 +474,48 @@ def test_followup_is_bounded_and_appends_novel_results(
     )
     assert resumed["max_model_calls"] == max_model_calls
     assert summary["status_counts"] == {} and summary["model_calls_used"] == calls
+
+
+@pytest.mark.parametrize("accepted", [False, True])
+def test_variant_only_keeps_hold_if_a_search_could_have_been_billed(tmp_path, monkeypatch, accepted):
+    from sew.insight import run as runner
+
+    _variant(tmp_path, fanout=FANOUT)
+    results = dict.fromkeys(WRITTEN["facets"], socket.gaierror("fixture failed before send"))
+    if accepted:
+        results[WRITTEN["facets"][0]] = _results("https://example.test/a")
+
+    class Search(SearchTransport):
+        def request(self, *args, **kwargs):
+            reply = super().request(*args, **kwargs)
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+
+    retrieve = runner.retrieve_rounds
+
+    def fail_after_searches(*args, **kwargs):
+        retrieve(*args, **kwargs)
+        raise RuntimeError("fixture failure before saving the cell")
+
+    monkeypatch.setattr(runner, "retrieve_rounds", fail_after_searches)
+    plan, result = _run(
+        tmp_path, arms=[ARM], question_ids=["Q1"], extractor_model=MODEL,
+        writer=lambda: Model(WRITTEN), transport=Search(results, gate=threading.Barrier(len(results))),
+    )
+    cell = _cell(plan)
+    assert cell["error_class"] == "runner_exception:RuntimeError"
+    assert bool(cell.get("uncertain_submission")) is accepted
+    assert result["spent_usd_total"] == pytest.approx(plan["est_usd_total"] if accepted else 0)
+
+
+def test_split_arm_caps_count_searches_and_a_single_tavily_extract(tmp_path):
+    from sew.insight.run import plan_run
+
+    plan = plan_run(
+        "software-factories-2026-11", arms=["tavily.search.split", "brave.search.split"],
+        question_ids=["Q01"], state_root=tmp_path, arm_cap_multiplier=1.3,
+    )
+    expected = {"tavily.search.split": 0.064, "brave.search.split": 0.015}
+    assert plan["est_usd_by_arm"] == expected
+    assert plan["arm_caps_usd"] == pytest.approx({arm: 1.3 * usd for arm, usd in expected.items()})
