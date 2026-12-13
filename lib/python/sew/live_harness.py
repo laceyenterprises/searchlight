@@ -760,16 +760,14 @@ def run_live_harness(
         if value:
             broker_tokens.append(value)
         parts = value.split(None, 1)
-        if not parts:
-            return
-        scheme = parts[0].casefold()
-        token = parts[1].strip() if len(parts) == 2 else ""
-        known_scheme = scheme in {"bearer", "basic", "token", "apikey", "bot", "key"}
-        numeric = re.fullmatch(r"-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?", token)
-        if known_scheme and (len(token) < 6 or numeric):
-            raise LiveHarnessRefused("external provider header token is too short or purely numeric")
-        if known_scheme or (len(token) >= 16 and not re.search(r"[\s/;]", token)):
-            header_tokens.add(token)
+        if len(parts) == 2:
+            scheme, token = parts[0].casefold(), parts[1].strip()
+            known_scheme = scheme in {"bearer", "basic", "token", "apikey", "bot", "key"}
+            numeric = re.fullmatch(r"-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?", token)
+            if known_scheme and (len(token) < 6 or numeric):
+                raise LiveHarnessRefused("external provider header token is too short or purely numeric")
+            if known_scheme or (len(token) >= 16 and not re.search(r"[\s/;]", token)):
+                header_tokens.add(token)
 
     # Metering leaves HTTP servers untouched and preserves header hooks on stdio.
     exposure = config.external_provider

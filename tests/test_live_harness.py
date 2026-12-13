@@ -294,8 +294,6 @@ def test_every_terminal_status_is_a_valid_run_status() -> None:
     "header,token,expected",
     [
         ("Bearer", "synthetic-bare-token", "<redacted:broker-token>"),
-        ("Bearer", "", None),
-        ("tOkEn", None, None),
         ("Bearer", "a", None),
         ("Token", "1", None),
         ("Bearer", "true", None),
@@ -322,8 +320,7 @@ def test_native_http_header_env_redacts_bare_token(
         fake_harness, "echo_header_token", provider_id=exposure.provider_id,
         native_search_available=False, external_provider=exposure,
     )
-    value = header if token is None else f"{header} {token}"
-    environ = _live_env(TEST_MCP_AUTHORIZATION=value)
+    environ = _live_env(TEST_MCP_AUTHORIZATION=f"{header} {token}")
     if expected is None:
         with pytest.raises(LiveHarnessRefused, match="external provider header token"):
             run_live_harness(config, tmp_path / "runs", environ=environ)

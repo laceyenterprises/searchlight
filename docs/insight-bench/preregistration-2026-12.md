@@ -238,8 +238,10 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   separates words across blocks after closing parentheses, braces, and percent signs.
   Existing grading trees retain their renderer pin. Use a new tree to regrade stored answers.
   `insight-report-v5` records the exclusion of incomplete grading from score denominators and
-  the marginal-spend disclosure for cells with free allowances. Operator approval of the
-  `render-v6` and `insight-report-v5` pins is pending.
+  the marginal-spend disclosure for cells with free allowances. On 2026-12-13 at 20:00Z, before
+  any study data was collected or graded, the operator approved the changed pins `render-v6` and
+  `insight-report-v5` and the `tavily.search.split` estimate correction: "approve render-v6,
+  report-v5 and the tavily estimate fix".
 - **2026-12-13, profile receipt corrections from PR #157.** The `tavily.search.split` estimate
   now reserves $0.016 for the shared Extract step once per question. Each of its three searches
   reserves $0.016, for a total of $0.064 per question, previously $0.096. The 1.3× cap for a
