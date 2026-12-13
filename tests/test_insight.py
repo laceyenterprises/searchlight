@@ -38,6 +38,13 @@ def _graded(tmp, seed=7):
     return Path(plan["run_dir"]), seen, summary
 
 
+def _regrade(run_dir, tmp, seed=7):
+    """Grade again after a cell changed, as the report asks when a valuation went stale."""
+    seen: list[dict] = []
+    return G.grade_run(run_dir, extractor=lambda: FakeModel(seen), judge=lambda: FakeModel(seen),
+                       capture=PAGES.__getitem__, seed=seed, workers=2, set_root=tmp, progress=None)
+
+
 # -- catalog and profiles --------------------------------------------------
 
 
@@ -375,6 +382,7 @@ def test_frozen_group_pairs_only_jointly_scored_questions(tmp_path):
     write_json(manifest_path, manifest)
     cell_path = run_dir / "cells/Q2/tavily.search.json"
     write_json(cell_path, {**read_json(cell_path), "status": "empty"})
+    _regrade(run_dir, tmp_path)
     bundle = write_report(run_dir, set_root=tmp_path)
     summary = read_json(Path(bundle["summary"]))
     (pair,) = summary["paired_tests"]
@@ -1019,6 +1027,7 @@ def test_report_counts_unavailable_and_refused_as_omitted_and_drops_stale_claims
     for qid, status in [("Q1", "unavailable"), ("Q2", "refused")]:
         path = run_dir / "cells" / qid / "tavily.search.json"
         write_json(path, {**read_json(path), "status": status})
+    _regrade(run_dir, tmp_path)
     summary = score(run_dir, set_root=tmp_path)
     (pair,) = summary["paired_tests"]
     assert pair["p_sign"] == 1 and not pair["questions"]
@@ -1033,6 +1042,54 @@ def test_report_counts_unavailable_and_refused_as_omitted_and_drops_stale_claims
         ]
         == 0
     )
+
+
+def test_a_valuation_of_a_rejected_claim_is_void_until_the_value_step_reruns(tmp_path):
+    from sew.insight.report import score
+    from sew.insight.run import write_json
+
+    run_dir, _, _ = _graded(tmp_path)
+
+    def omitted(summary):
+        return {
+            arm: cell["omitted"]
+            for question in summary["questions"]
+            if question["id"] == "Q1"
+            for arm, cell in question["cells"].items()
+        }
+
+    assert omitted(score(run_dir, set_root=tmp_path))["exa.search"] is None
+    judge_before = read_json(run_dir / "grading/judge/Q1.json")
+    assert judge_before["text_digests"]
+
+    path = run_dir / "cells/Q1/tavily.search.json"
+    write_json(path, {**read_json(path), "status": "empty"})  # Its extract is rejected.
+    stale = score(run_dir, set_root=tmp_path)
+    # The judge scored a claim that no longer counts, so its scores cannot be reused.
+    assert omitted(stale)["exa.search"] == "grading_incomplete"
+    assert next(q for q in stale["questions"] if q["id"] == "Q1")["clusters"] == []
+
+    _regrade(run_dir, tmp_path)  # The value step recomputes from the surviving claims.
+    judge_after = read_json(run_dir / "grading/judge/Q1.json")
+    assert judge_after["digest"] != judge_before["digest"]
+    assert omitted(score(run_dir, set_root=tmp_path))["exa.search"] is None
+
+
+def test_a_valuation_saved_before_cluster_digests_is_checked_as_a_whole(tmp_path):
+    from sew.insight.report import score
+    from sew.insight.run import write_json
+
+    run_dir, _, _ = _graded(tmp_path)
+    judge = run_dir / "grading/judge/Q1.json"
+    legacy = read_json(judge)
+    legacy.pop("text_digests")
+    write_json(judge, legacy)
+    cells = lambda: next(  # noqa: E731
+        q for q in score(run_dir, set_root=tmp_path)["questions"] if q["id"] == "Q1"
+    )["cells"]
+    assert cells()["exa.search"]["omitted"] is None
+    write_json(judge, {**legacy, "digest": "0" * 16})
+    assert cells()["exa.search"]["omitted"] == "grading_incomplete"
 
 
 def test_resume_rejects_old_receipt_method_before_calls(tmp_path):

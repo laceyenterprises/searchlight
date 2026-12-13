@@ -261,7 +261,9 @@ enforces these rules:
      response inline at any size. `sew.insight.receipts.load_response` returns the inline or
      sidecar response and raises on a missing or damaged file. Sidecars are local only and are
      not published. A legacy cell with a `_truncated` response renders as "answer unavailable:
-     receipt truncated" with `truncated_receipt: true` and yields no claims.
+     receipt truncated" with `truncated_receipt: true`. Its **answer** yields no claims, but any
+     stored result items stay eligible for extraction. A published bundle keeps the flag on the
+     cell and leaves out the answer's extract, so replaying the bundle rejects the same claims.
 5. **Strict credit.**
    - An arm is credited with a claim cluster only when one of its own claims in that cluster is
      supported by the page that claim cites.
@@ -295,6 +297,11 @@ enforces these rules:
      `sew insight reconcile --run RUN --cell Q01/ARM --actual-usd AMOUNT`. The command preserves
      the original receipt and records the adjustment in the ledger. To resume eligible cells, use
      `--run RUN` again so the command keeps the original ledger and assignments across UTC dates.
+   - An oversized response is staged beside its cell before the cell is committed. A resume
+     finishes whatever it finds, for an insight cell and for a topic cell alike. If only the staged
+     body survived, the resume publishes it as the cell's sidecar and records the cell as an
+     uncertain `recovered_staged_response` error, never as `interrupted_submission`. The stopped
+     cell then needs the same spend reconciliation as any ambiguous submission.
    - `empty` cells have no usable result or answer text. `refused` cells have an explicit refusal.
      Both are coverage failures and are excluded from scored question samples. Resuming the same
      run keeps these completed cells and makes no new provider call for them.
@@ -672,8 +679,10 @@ arms that ran. Per question:
 - `list (queries counted)` prices Gemini token usage plus Google Search calls at the published
   fee. The call count is the `grounding_tool_count` entry of type `google_search` in the usage
   block when it is valid, which is also what `cost.tool_counts.searches` reports. Otherwise it
-  is the distinct nonempty grounding queries in the response. An invalid counter without any
-  visible queries leaves the cost estimated. The count excludes the effect of any
+  is the distinct nonempty grounding queries in the response. An invalid or missing counter
+  without visible queries leaves the cost estimated, including when the response has a Google
+  Search step with no query text; the count is never assumed to be zero. An explicit zero
+  counter stays valid and is priced at list. The count excludes the effect of any
   free allowance. Reconcile it against Cloud Billing's grounding and token SKUs for the same
   run window. [Google pricing](https://aistudio.google.com/docs/pricing)
   - Live Gemini receipts retain per-call billing evidence in `cost.usage` and the number of
@@ -690,6 +699,16 @@ arms that ran. Per question:
     the lower bound. Repricing can recover missing tool traces for a single call from its saved
     full response.
     Cloud `usageMetadata.toolUsePromptTokenCount` bills as input independently of URL Context.
+  - The cache rule above is an assumption, not a measurement. This repository holds no
+    Interactions usage schema and no billed amount for any Interactions call. Its three recorded
+    usage blocks, from the 2026-12 smoke on Q01 (`SMOKE_USAGE` in `tests/test_insight_cost.py`),
+    do not settle the overlap. The `gemini.search` block (127,193 cached tokens against 3,236
+    input tokens) cannot be cache-inclusive, so a prompt count does not always include cache. The
+    two Deep Research blocks have a cache count within the prompt count (15,573 of 313,073 and
+    55,054 of 614,996) and read the same under either rule. Pricing therefore switches abruptly
+    at the boundary: a cache count equal to the prompt count is an estimate, and one token more
+    is priced as separate cached input. Reconcile one partial-cache call against Cloud Billing
+    before relying on list pricing for that band.
   - Live settlement and repricing select Gemini tariffs using the saved study date. A historical
     freshness date still controls request rendering for November comparisons.
   - List-priced receipts record `price_source` and `price_as_of`, the older verification date

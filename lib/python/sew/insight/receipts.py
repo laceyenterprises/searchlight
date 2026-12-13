@@ -35,6 +35,11 @@ FULL_KEY = "_full_response"
 SUFFIX = ".response.json.gz"
 # Carries the body from ``execute_cell`` to the cell writer. ``save_cell`` removes it.
 PENDING_KEY = "_response_body"
+# A cell without a reservation (a topic cell) stages under one fixed name per cell, so a
+# resume can find what a stopped run left. Insight cells stage under their reservation ID.
+UNRESERVED = "unreserved"
+# The error class of a cell rebuilt around a staged body that had lost its receipt.
+RECOVERED_BODY_ERROR = "recovered_staged_response"
 
 
 class ReceiptError(InsightError):
@@ -138,7 +143,7 @@ def save_cell(
             raise ReceiptError(
                 f"{path.name}: response stub does not match its sidecar body"
             )
-        staged = _staged(path, str(record.get("reservation_id") or uuid4().hex))
+        staged = _staged(path, str(record.get("reservation_id") or UNRESERVED))
         # The body goes first and the receipt last: once the receipt exists, a resume
         # can finish the pair, and until then nothing at the cell's own names changed.
         _write_atomic(
@@ -157,14 +162,63 @@ def save_cell(
         sidecar.unlink(missing_ok=True)  # A rerun replaced an oversized cell.
 
 
+def _recovered_from_body(
+    path: Path, staged: tuple[Path, Path], fallback: Mapping[str, Any], *, private: bool
+) -> dict[str, Any]:
+    """Stage a receipt for a body that reached disk without one.
+
+    Only the response survived, so the recovered cell keeps what the reservation knew
+    (its identity and estimated cost), marks the submission uncertain so spend is
+    reconciled, and points at the body. The receipt is staged before anything is
+    published, so a stop during recovery is itself recoverable.
+    """
+    receipt, body = staged
+    try:
+        text = gzip.decompress(body.read_bytes()).decode("utf-8")
+    except (OSError, EOFError, zlib.error, ValueError) as exc:
+        raise ReceiptError(
+            f"{path.name}: staged response body {body.name} cannot be read: {exc}"
+        ) from exc
+    record = {key: value for key, value in fallback.items() if key not in {"submitted"}}
+    record.update(
+        status="error",
+        error_class=RECOVERED_BODY_ERROR,
+        uncertain_submission=True,
+        response=stub_for(sidecar_name(path.stem), text),
+    )
+    _write_atomic(
+        receipt,
+        json.dumps(record, default=str, sort_keys=True).encode("utf-8"),
+        private=private,
+    )
+    return record
+
+
 def finalize_staged(
-    path: Path, reservation_id: str, save_json
+    path: Path,
+    reservation_id: str,
+    save_json,
+    *,
+    fallback: Mapping[str, Any] | None = None,
+    private: bool = False,
 ) -> dict[str, Any] | None:
-    """Finish a write that stopped after the receipt was staged; None if none was."""
+    """Finish a write that stopped after staging began; None if nothing was staged.
+
+    A staged body without its receipt is never dropped: it is published beside a cell
+    built from ``fallback``. Without a fallback the body cannot be attached, so the
+    stop is reported rather than hidden.
+    """
     staged = _staged(path, reservation_id)
-    if not staged[0].is_file():
+    if staged[0].is_file():
+        record = json.loads(staged[0].read_text(encoding="utf-8"))
+    elif staged[1].is_file():
+        if fallback is None:
+            raise ReceiptError(
+                f"{path.name}: staged response body {staged[1].name} has no receipt"
+            )
+        record = _recovered_from_body(path, staged, fallback, private=private)
+    else:
         return None
-    record = json.loads(staged[0].read_text(encoding="utf-8"))
     _publish(path, record, staged, save_json)
     return record
 

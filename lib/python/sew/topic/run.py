@@ -20,6 +20,7 @@ from ..insight.run import (
     QueryModel,
     RequestBlocked,
     cell_path,
+    recover_unreserved_cells,
     dry_run_view,
     plan_run,
     read_json,
@@ -547,6 +548,12 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
         plan = {**plan, **fresh, "max_model_calls": plan["max_model_calls"]}
         previous = _resume_manifest(plan)
         _apply_resume_settings(plan, previous)
+        # A response staged by a stopped run is finished before the cap is checked or
+        # any cell is admitted: its held estimate is replaced by its recorded cost.
+        if recover_unreserved_cells(plan, private=private):
+            fresh = plan_run(plan["set"], **plan["options"])  # Finished cells are done.
+            plan = {**plan, **fresh, "max_model_calls": plan["max_model_calls"]}
+            _apply_resume_settings(plan, previous)
         _check_cap(plan)
         queries = QueryWriter(plan, writer)
         if queries.calls > plan["max_model_calls"]:

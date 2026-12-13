@@ -264,7 +264,7 @@ def test_writer_v3_keeps_compliant_phrases_and_records_the_dropped_one():
             "keyword_queries",
             3,
             "LinkedIn organic reach post type analysis millions of posts",
-            "has 9 words, expected 3–6",
+            "has 9 words, accepted range 3–8 (target 3–6)",
         )
     ]
     # A non-compliant phrase ahead of compliant ones is skipped, never edited.
@@ -304,7 +304,9 @@ def test_writer_v3_without_two_compliant_phrases_fails_with_the_final_violation(
     assert len(model.calls) == 2
     first = reply["keyword_queries"]
     assert 'keyword_queries phrase 2 of 3 ("' + first[1] in model.calls[1]["instructions"]
-    assert "has 9 words, expected 3–6" in str(caught.value)
+    assert "has 9 words, accepted range 3–8 (target 3–6)" in str(caught.value)
+    assert "accepted range 3–8" in model.calls[1]["instructions"]  # The retry says it too.
+    assert "expected 3–6" not in str(caught.value)
     assert "needs at least 2 compliant phrases but 1 of 3 complied" in str(caught.value)
     assert "[" not in str(caught.value).split("unusable for Q1:")[1]
 
@@ -319,8 +321,8 @@ def test_writer_v3_word_band_is_three_to_eight():
     )
     assert out["keyword_queries"] == keep
     assert [d["reason"] for d in out["dropped"]] == [
-        "has 2 words, expected 3–6",
-        "has 9 words, expected 3–6",
+        "has 2 words, accepted range 3–8 (target 3–6)",
+        "has 9 words, accepted range 3–8 (target 3–6)",
     ]
 
 

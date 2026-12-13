@@ -514,6 +514,105 @@ def test_blocked_async_poll_preserves_vendor_handle(topic_file, offline):
     assert len(transport.calls) == 1
 
 
+BIG_ANSWER = "Gardens open at nine. " + "padding " * 150_000
+
+
+class OversizedAnswers(Transport):
+    """The fixture vendors, except that the async research answer is over the cap."""
+
+    def request(self, method, url, **kwargs):
+        if url.endswith("/result"):
+            self.calls.append((method, url, dict(kwargs["headers"]), None))
+            return HttpResponse(200, {"output": {"content": BIG_ANSWER}})
+        return super().request(method, url, **kwargs)
+
+
+def _run_topic(prepared, writer, transport):
+    return execute_topic_run(
+        prepared,
+        writer=lambda: writer,
+        transport=transport,
+        resolver=CredentialResolver(environ=KEYS),
+        sleep=lambda _: None,
+        progress=None,
+    )
+
+
+def _stop_a_staged_topic_cell(topic_file, offline, monkeypatch, *, after):
+    """Stop an oversized topic cell after its first (body) or second (receipt) stage."""
+    from sew.insight import receipts
+
+    path, _ = topic_file(arms=["parallel.research"])
+    plan, _, writer, _, _ = offline
+    prepared = plan(path, questions=["hours-01"])
+    real, writes = receipts._write_atomic, []
+
+    def stop(file, data, **kwargs):
+        real(file, data, **kwargs)
+        writes.append(Path(file).name)
+        if len(writes) == after:
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr(receipts, "_write_atomic", stop)
+    with pytest.raises(KeyboardInterrupt):
+        _run_topic(prepared, writer, OversizedAnswers())
+    monkeypatch.setattr(receipts, "_write_atomic", real)
+    return plan, path, writer, prepared
+
+
+@pytest.mark.parametrize("after", [1, 2])
+def test_topic_resume_recovers_a_staged_oversized_answer(
+    topic_file, offline, monkeypatch, after
+):
+    from sew.insight.receipts import load_response, read_cell, sidecar_path
+
+    plan, path, writer, prepared = _stop_a_staged_topic_cell(
+        topic_file, offline, monkeypatch, after=after
+    )
+    run_dir = Path(prepared["run_dir"])
+    assert Ledger(
+        run_dir / "ledger.json", max_usd=1, arm_caps={}, persist_reservations=True
+    ).reserved  # The interrupted request is still held.
+
+    transport = OversizedAnswers()
+    result = _run_topic(plan(path, questions=["hours-01"]), writer, transport)
+    assert not transport.calls  # The paid answer is never bought a second time.
+    cell_file = cell_path(run_dir, "hours-01", "parallel.research")
+    cell = read_cell(cell_file)
+    assert load_response(cell)["output"]["content"] == BIG_ANSWER
+    assert sidecar_path(cell_file).is_file()
+    assert (cell["status"], cell.get("error_class")) == (
+        ("ok", None) if after == 2 else ("error", "recovered_staged_response")
+    )
+    ledger = read_json(run_dir / "ledger.json")
+    assert not ledger["reserved"] and ledger["spent"]["parallel.research"] > 0
+    assert result["held_usd"] == 0
+    assert sorted(p.name for p in cell_file.parent.iterdir()) == [
+        cell_file.name,
+        sidecar_path(cell_file).name,
+    ]
+
+
+def test_topic_recovery_runs_before_a_held_estimate_can_block_the_cap(
+    topic_file, offline, monkeypatch
+):
+    plan, path, writer, prepared = _stop_a_staged_topic_cell(
+        topic_file, offline, monkeypatch, after=2
+    )
+    held = sum(
+        Ledger(
+            Path(prepared["run_dir"]) / "ledger.json",
+            max_usd=1,
+            arm_caps={},
+            persist_reservations=True,
+        ).reserved.values()
+    )
+    tight = plan(path, questions=["hours-01"], max_usd=held + 0.001)
+    transport = OversizedAnswers()
+    _run_topic(tight, writer, transport)  # Held plus a new estimate would not fit.
+    assert not transport.calls
+
+
 def test_blocked_async_stop_preserves_vendor_handle(topic_file, offline):
     path, _ = topic_file(arms=["parallel.research"])
     plan, _, _, transport, _ = offline

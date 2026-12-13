@@ -110,6 +110,7 @@ from .cost import (
 
 from .receipts import (
     PENDING_KEY,
+    UNRESERVED,
     discard_staged,
     finalize_staged,
     load_response,
@@ -2610,6 +2611,64 @@ def reconcile_submission(run_dir: Path, cell: str, actual_usd: float) -> dict[st
         return ledger.reconcile(cell, actual_usd)
 
 
+def recover_unreserved_cells(plan, *, private: bool = False) -> list[str]:
+    """Finish topic cells whose paid response was staged by a run that then stopped.
+
+    A topic cell has no pending reservation, so nothing else looks for what it staged.
+    Each finished cell replaces the estimate held for it with its recorded cost. Call
+    this before the spend cap is checked or any cell is admitted, so the held estimate
+    never blocks work or pays for a cell twice.
+    """
+    run_dir = Path(plan["run_dir"])
+    manifest_path = run_dir / "manifest.json"
+    version = (
+        read_json(manifest_path).get("version", LEGACY_RUN_VERSION)
+        if manifest_path.is_file()
+        else None
+    )
+    save_json = partial(write_json, private=private, durable=False)
+    ledger, recovered = None, []
+    for cell in plan["cells"]:
+        arm_id, qid = cell["arm_id"], cell["question_id"]
+        profile = plan["profiles"][arm_id]
+        estimate = variant_estimate(profile)
+        path = cell_path(run_dir, qid, arm_id)
+        record = finalize_staged(
+            path,
+            UNRESERVED,
+            save_json,
+            fallback={
+                "version": version,
+                "arm_id": arm_id,
+                "question_id": qid,
+                "profile_sha256": profile.sha256,
+                "auth": "api-key",
+                "auth_source": "api-key",
+                "attempted": True,
+                "cost": {"usd": estimate, "basis": "estimate"},
+            },
+            private=private,
+        )
+        if record is None:
+            continue
+        ledger = ledger or Ledger(
+            run_dir / "ledger.json",
+            max_usd=plan["max_usd"],
+            arm_caps=plan["arm_caps_usd"],
+            persist_reservations=True,
+            private=private,
+        )
+        cost = record["cost"]
+        ledger.settle(
+            arm_id,
+            estimate,
+            float(cost["usd"]),
+            credits=cost.get("credits") if "credit_usd" in cost else None,
+        )
+        recovered.append(f"{qid}/{arm_id}")
+    return recovered
+
+
 def _run_plan(
     plan,
     writer,
@@ -2690,7 +2749,13 @@ def _run_plan(
         if record.get("reservation_id") == pending["reservation_id"]:
             discard_staged(path, pending["reservation_id"])
         elif (
-            staged := finalize_staged(path, pending["reservation_id"], save_json)
+            staged := finalize_staged(
+                path,
+                pending["reservation_id"],
+                save_json,
+                fallback=pending,  # A body that lost its receipt is attached to this.
+                private=private,
+            )
         ) is not None:
             record = staged  # The answer reached disk; finish it, never replace it.
         else:

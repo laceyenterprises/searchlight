@@ -31,7 +31,9 @@ from .grade import (
     _answer_material,
     extract_matches_cell,
     grading_tree,
+    judged_texts,
     load_claims,
+    stale_valuation,
     supported_claims,
 )
 from .run import LEGACY_RUN_VERSION, RUN_VERSION, now, read_cells, read_json, write_json
@@ -343,10 +345,27 @@ def score(
     grading_incomplete = set(method.get("incomplete_questions", ()))
     for qid in qids:
         cpath, jpath = gdir / "clusters" / f"{qid}.json", gdir / "judge" / f"{qid}.json"
-        values = read_json(jpath)["values"] if jpath.is_file() else {}
+        judge_doc = read_json(jpath) if jpath.is_file() else {}
+        values = judge_doc.get("values", {})
         cluster_doc = (
             read_json(cpath) if qid not in grading_incomplete and cpath.is_file() else {}
         )
+        if (
+            audited
+            and set_doc
+            and cluster_doc
+            and judge_doc
+            and not cluster_doc.get("truncated")
+            and stale_valuation(
+                judge_doc,
+                judged_texts(cluster_doc, claims.get(qid, []), support, qid),
+                iset,
+            )
+        ):
+            # A claim this valuation scored was rejected, so its score and reason are
+            # void. Report the question as ungraded until the value step reruns.
+            values, cluster_doc = {}, {}
+            grading_incomplete.add(qid)
         views = []
         for cl in cluster_doc.get("clusters", []):
             members = [by_id[(qid, m)] for m in cl["members"] if (qid, m) in by_id]
