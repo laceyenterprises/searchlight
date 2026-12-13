@@ -674,6 +674,16 @@ def cluster_claims(
     when any probe is judged not equivalent. It is re-queued when the absorbed
     cluster changed or the surviving representative no longer survives since the probes
     were chosen. Probe verdicts share the verdict cache and the checkpoint.
+
+    Known negatives. The probes cover only the two least similar members, and the
+    absorbed cluster can change after a block. So a merge never applies while any cached
+    verdict says the surviving representative differs from any current member of the
+    absorbed cluster. The check runs when probes are planned, so a merge already known
+    to fail is not probed again, and again when merges apply. It reads a per-claim set
+    of cached negative verdicts, rebuilt from the checkpoint's verdicts on resume, and
+    resolves each member's cluster at that moment, which stays correct as clusters
+    grow by union. Each blocked (survivor, absorbed) pair is recorded once, with the
+    members whose verdicts blocked it.
     """
     del rng  # kept for the caller's signature; there is no random step
     parent = list(range(len(claims)))
@@ -713,9 +723,19 @@ def cluster_claims(
 
     ids = {c["id"]: i for i, c in enumerate(claims)}
     verdicts: dict[tuple[int, int], int] = {}
+    # Claims each claim was judged not equivalent to, in both directions.
+    negatives: dict[int, set[int]] = defaultdict(set)
     judged = probes_judged = scanned = requeued = 0
-    # (survivor, absorbed, probed members) of every merge a probe blocked, by claim index.
-    blocked: dict[tuple[int, int, tuple[int, ...]], None] = {}
+    # (survivor, absorbed) representative pair of every blocked merge, by claim index,
+    # mapped to the absorbed members whose verdicts blocked it.
+    blocked: dict[tuple[int, int], tuple[int, ...]] = {}
+
+    def learn(pair: tuple[int, int], same: int) -> None:
+        verdicts[pair] = same
+        if not same:
+            negatives[pair[0]].add(pair[1])
+            negatives[pair[1]].add(pair[0])
+
     requeue: list[int] = []  # candidate positions taken earlier and still unresolved
     if checkpoint:
         # Restore clusters and their representatives from the checkpoint.
@@ -731,11 +751,11 @@ def cluster_claims(
             rep_of[root] = rep
             is_rep[rep] = root
         for a, b, same in checkpoint.get("verdicts", []):
-            verdicts[_key(ids[a], ids[b])] = int(same)
+            learn(_key(ids[a], ids[b]), int(same))
         judged = checkpoint.get("rep_pairs_judged", checkpoint["pairs_judged"])
         probes_judged = checkpoint.get("probe_pairs_judged", 0)
-        for survivor, absorbed, probed in checkpoint.get("blocked_merges", []):
-            blocked[(ids[survivor], ids[absorbed], tuple(ids[m] for m in probed))] = None
+        for kept, dropped, probed in checkpoint.get("blocked_merges", []):
+            blocked.setdefault((ids[kept], ids[dropped]), tuple(ids[m] for m in probed))
         scanned = checkpoint.get("pairs_scanned", 0)
         requeued = checkpoint.get("requeued", 0)
         requeue = list(checkpoint.get("requeue", []))
@@ -772,7 +792,7 @@ def cluster_claims(
                 "merges_blocked_by_probe": len(blocked),
                 "blocked_merges": [
                     [claims[a]["id"], claims[b]["id"], [claims[m]["id"] for m in probed]]
-                    for a, b, probed in blocked
+                    for (a, b), probed in blocked.items()
                 ],
                 "requeued": requeued,
                 "pairs_scanned": scanned,
@@ -787,7 +807,7 @@ def cluster_claims(
         )
 
     def request(batch: Sequence[tuple[int, int]]) -> tuple[list[str], dict[str, Any]]:
-        """Labels and the blinded payload for one batch of representative pairs."""
+        """Labels and the blinded payload for one batch of pairs, representative or probe."""
         labels = [f"p{n + 1}" for n in range(len(batch))]
         payload = {
             "instructions": EQUIVALENT,
@@ -807,9 +827,7 @@ def cluster_claims(
 
     def merge(a: int, b: int) -> None:
         """Join the clusters represented by ``a`` and ``b``; the larger one keeps its representative."""
-        ra, rb = is_rep[a], is_rep[b]
-        # Larger cluster wins; ties go to the lower claim index.
-        keep, drop = (a, b) if (-size[ra], a) < (-size[rb], b) else (b, a)
+        keep, drop = survivor(a, b)
         rk, rd = is_rep[keep], is_rep[drop]
         parent[rd] = rk
         size[rk] += size[rd]
@@ -818,6 +836,11 @@ def cluster_claims(
     def survivor(a: int, b: int) -> tuple[int, int]:
         """The representative that survives a merge of ``a`` and ``b``, then the absorbed one."""
         return (a, b) if (-size[is_rep[a]], a) < (-size[is_rep[b]], b) else (b, a)
+
+    def known_negatives(keep: int, drop: int) -> tuple[int, ...]:
+        """Current members of the absorbed cluster that ``keep`` was judged not equivalent to."""
+        root = is_rep[drop]
+        return tuple(sorted(m for m in negatives[keep] if find(m) == root))
 
     position_of = {claim: n for n, claim in enumerate(distinct)}
     _, _, _, _, pair_similarity = _similarity_model([claims[i] for i in distinct])
@@ -872,7 +895,7 @@ def cluster_claims(
                 failure = failure or error
                 continue
             for lab, pair in zip(labels, batch):
-                verdicts[pair] = same[lab]
+                learn(pair, same[lab])
             done += len(batch)
         return done, failure
 
@@ -912,6 +935,8 @@ def cluster_claims(
             for rep_pair in mapped.values():
                 if rep_pair in plans or not verdicts[rep_pair]:
                     continue
+                if known_negatives(*survivor(*rep_pair)):
+                    continue  # already known to fail: judge no new probes for it
                 plans[rep_pair] = plan = probe_plan(*rep_pair, by_root)
                 for member in plan[3]:
                     probe = _key(plan[0], member)
@@ -936,14 +961,17 @@ def cluster_claims(
                     requeued += 1
                     left.append(position)
                     continue
-                keep, drop, drop_size, probed = plans[rep_pair]
+                keep, drop = survivor(a, b)
+                failing = known_negatives(keep, drop)
+                if failing:
+                    blocked.setdefault((keep, drop), failing)
+                    continue
                 # The probes hold only while the absorbed cluster is as it was and the
                 # same representative still survives. The survivor may have grown.
-                if survivor(a, b) != (keep, drop) or size[is_rep[drop]] != drop_size:
+                plan = plans.get(rep_pair)
+                if plan is None or plan[:2] != (keep, drop) or size[is_rep[drop]] != plan[2]:
                     requeued += 1
                     left.append(position)
-                elif any(not verdicts[_key(keep, member)] for member in probed):
-                    blocked[(keep, drop, probed)] = None
                 else:
                     merge(a, b)
             requeue = sorted(left)
