@@ -17,6 +17,7 @@ from conftest import KEYS, MODULE_ROOT, Transport, _plan, _run
 from sew.cli import main
 from sew.cost_model import load_price_table, model_cost
 from sew.insight.catalog import InsightError, load_profiles
+from sew.insight.cost import grounding_search_count
 from sew.insight.run import (
     _cost,
     dry_run_view,
@@ -376,6 +377,23 @@ def test_gemini_search_count_prefers_the_vendor_tool_count():
     assert _cost(profile("gemini.research"), [bare], 1)["tool_counts"] == {"searches": 2}
     mapped = {"usage": {"grounding_tool_count": {"google_search": 4, "google_maps": 9}}}
     assert _cost(profile("gemini.research"), [mapped], 1)["tool_counts"] == {"searches": 4}
+
+
+@pytest.mark.parametrize(
+    ("counter", "expected"),
+    [
+        ([{"type": "google_search", "count": 12}, None], 12),
+        ([None, {"type": "google_search", "count": 12}, "x"], 12),
+        ([{"type": "google_search", "count": 12}, {"type": "google_maps", "count": "x"}], 12),
+        ([{"type": "google_search", "count": "12"}, None], None),
+        ([None], None),
+        ([{"type": "google_maps", "count": 1}, None], None),
+        ([{"type": "google_maps", "count": 1}], 0),
+        ([], 0),
+    ],
+)
+def test_grounding_search_count_ignores_malformed_siblings(counter, expected):
+    assert grounding_search_count({"grounding_tool_count": counter}) == expected
 
 
 @pytest.mark.parametrize(

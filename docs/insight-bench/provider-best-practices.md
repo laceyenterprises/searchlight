@@ -723,7 +723,7 @@ explains strict credit and cluster values and leaves the breadth-versus-synthesi
 | Tavily | Advanced, dates, 3 chunks, n=10 | focused Basic Extract, up to 10 | Research Mini | verbatim / brief | 0.020–0.032 | 0.30 estimate | poll 10 s |
 | Brave | `/llm/context`, 10 URLs, 16,384 tokens | none (no fetch API) | Answers `enable_research` | verbatim / brief | 0.005 | ~0.1-1+ | SSE, 330 s |
 | Firecrawl | `/v2/search`, n=10, scrape markdown on all | inline scrape | Agent spark-2 `high`, 1,000 credits | verbatim / brief | ~0.012-0.06 | <=1-5 | poll 30 s |
-| Perplexity | Web, shared keywords, 20 candidates | Context variant | Agent Ultra | multi-query / brief | 0.005 | 1.50 estimate | poll 10 s |
+| Perplexity | Web, shared keywords, 20 candidates | Context variant | Agent High | multi-query / brief | 0.005 | 0.60 estimate | poll 10 s |
 | Claude Code | Sonnet CLI | WebFetch | Opus CLI | harness / brief | subscription | subscription | headless |
 | Codex | CLI, live search, high context | hosted web tool | CLI, high reasoning | harness / brief | subscription | subscription | headless |
 | Grok | `grok-build` CLI | web fetch | `grok-build` CLI | harness / brief | subscription | subscription | headless |

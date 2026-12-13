@@ -285,7 +285,8 @@ class QueryWriter:
             private=self.private,
         )
         self.shared_queries = {}
-        self.invalid_questions = set()
+        # Sanitized final violation text by question, shared by every affected arm.
+        self.invalid_questions = {}
 
     @property
     def calls(self):
@@ -383,14 +384,14 @@ class QueryWriter:
         if profile.needs_writer:
             qid = question["id"]
             if qid in self.invalid_questions:
-                raise WriterReplyError(f"query-writer reply unusable for {qid}")
+                raise WriterReplyError(self.invalid_questions[qid])
             if qid not in self.shared_queries:
                 try:
                     self.shared_queries[qid] = (
                         read_json(base) if base.is_file() else self._write(base, question)
                     )
-                except WriterReplyError:
-                    self.invalid_questions.add(qid)
+                except WriterReplyError as exc:
+                    self.invalid_questions[qid] = str(exc)
                     raise
             written = self.shared_queries[qid]
         values, hit = self._render(profile, question, written)

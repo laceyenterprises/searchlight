@@ -1217,6 +1217,8 @@ def test_gemini_malformed_counter_keeps_known_live_and_repriced_charges(
             {"type": "google_maps", "count": "bad"},
             {"type": "google_search", "count": 7},
         ],
+        [{"type": "google_search", "count": 12}, None],
+        [None, {"type": "google_search", "count": 12}, "bad", 3],
     ],
 )
 def test_gemini_mixed_grounding_counter_keeps_live_and_repriced_search_fees(

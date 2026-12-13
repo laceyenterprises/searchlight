@@ -260,24 +260,36 @@ def grounding_search_count(usage: Any) -> int | None:
 
     The field is a list of ``{"type", "count"}`` entries. A mapping of type to
     count and a bare integer are read too. Explicit Google Search entries are
-    validated independently. A valid counter for other tools only means zero
-    searches. If the search count is unavailable, callers can use visible queries.
+    validated independently of malformed siblings. A valid counter for other
+    tools only means zero searches. If the search count is unavailable, callers can use visible queries.
     """
     value = _mapping(usage).get("grounding_tool_count")
     if type(value) is int:
         return value if value >= 0 else None
     if isinstance(value, Mapping):
         entries = [{"type": kind, "count": count} for kind, count in value.items()]
-    elif isinstance(value, list) and all(isinstance(entry, Mapping) for entry in value):
+    elif isinstance(value, list):
         entries = value
     else:
         return None
-    search_entries = [entry for entry in entries if entry.get("type") == "google_search"]
+    search_entries = [
+        entry
+        for entry in entries
+        if isinstance(entry, Mapping) and entry.get("type") == "google_search"
+    ]
+    # Siblings are only validated when no Google Search entry was found, so an
+    # unrelated malformed element cannot discard an established search count.
     if any(
-        not isinstance(kind := entry.get("type"), str)
-        or not kind.strip()
-        or not valid_token_counts(entry.get("count"))
-        for entry in (search_entries or entries)
+        not valid_token_counts(entry.get("count")) for entry in search_entries
+    ) or (
+        not search_entries
+        and any(
+            not isinstance(entry, Mapping)
+            or not isinstance(entry.get("type"), str)
+            or not entry["type"].strip()
+            or not valid_token_counts(entry.get("count"))
+            for entry in entries
+        )
     ):
         return None
     return sum(entry["count"] for entry in search_entries)

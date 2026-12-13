@@ -35,3 +35,9 @@ so its hash changes and the prompt text is untouched. An approved persona plan
 pinned to the previous shared profile hash must be regenerated and approved again.
 
 See the [insight bench methodology](../docs/insight-bench/README.md#query-writing-and-search-variants).
+
+A malformed sibling in `grounding_tool_count` no longer discards an established
+Google Search count: entries typed `google_search` are validated on their own,
+and visible queries are used only when that count cannot be established. Topic
+runs keep the sanitized final writer violation by question, so every arm that
+shares a failing question records the same diagnostic.

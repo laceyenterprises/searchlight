@@ -409,6 +409,29 @@ def test_writer_correction_and_failure_omit_blocked_phrase_text(topic_file, offl
     assert all(TERM not in artifact.read_text() for artifact in run_dir.rglob("*.json"))
 
 
+def test_arms_sharing_a_failing_question_keep_the_writer_diagnostic(
+    topic_file, offline, tmp_path
+):
+    # A second arm that uses the shared writer, copied from the first.
+    folder = tmp_path / "profiles"
+    doc = json.loads((folder / "parallel.search.json").read_text())
+    (folder / "parallel.search.alt.json").write_text(json.dumps({**doc, "variant": "alt"}))
+    path, _ = topic_file(arms=["parallel.search", "parallel.search.alt"])
+    plan, execute, writer, transport, _ = offline
+    invalid = {**CLEAN, "keyword_queries": [TERM, CLEAN["keyword_queries"][0]]}
+    result = execute(plan(path, questions=["hours-01"]), invalid, invalid)
+    assert result["status_counts"] == {"failed": 2}
+    assert len(writer.seen) == 2 and not transport.calls
+    run_dir = Path(result["run_dir"])
+    errors = [
+        read_json(cell_path(run_dir, "hours-01", arm))["error"]
+        for arm in ("parallel.search", "parallel.search.alt")
+    ]
+    assert errors[0] == errors[1]
+    assert "keyword_queries phrase 1 of 2" in errors[1]
+    assert all(TERM not in artifact.read_text() for artifact in run_dir.rglob("*.json"))
+
+
 def test_dropped_blocked_phrase_preserves_clean_writer_cache(topic_file, offline):
     path, _ = topic_file()
     plan, execute, writer, _, _ = offline
