@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from . import structured
 from .run import _skip
 
-VERSION = "render-v4"
+VERSION = "render-v5"
 ANSWER_CHARS = 60_000
 _LEGACY_CHARS = 40_000
 
@@ -311,7 +311,9 @@ def _tavily(response: Mapping[str, Any], citations: _Citations) -> str | None:
         return None
     numbers = _sequence(response.get("sources"), citations)
     return _structured(
-        content, citations, lambda text: _numbered(text, numbers, citations)
+        content,
+        citations,
+        lambda text: _links(_numbered(text, numbers, citations), citations, add=True),
     )
 
 
@@ -343,7 +345,10 @@ def _perplexity(response: Mapping[str, Any], citations: _Citations) -> str | Non
             if len(nonempty) == 1:
                 numbers = _sequence(nonempty[0], citations)
     blocks = _response_blocks(response, last_message=True)
-    return "\n\n".join(_numbered(block["text"], numbers, citations) for block in blocks)
+    return "\n\n".join(
+        _links(_numbered(block["text"], numbers, citations), citations, add=True)
+        for block in blocks
+    )
 
 
 def _exa(response: Mapping[str, Any], citations: _Citations) -> str | None:
@@ -378,7 +383,7 @@ def _firecrawl(response: Mapping[str, Any], citations: _Citations) -> str | None
     return _structured(
         content,
         citations,
-        lambda text: _links(_numbered(text, numbers, citations), citations),
+        lambda text: _links(_numbered(text, numbers, citations), citations, add=True),
     )
 
 
@@ -423,7 +428,7 @@ def _parallel_task(response: Mapping[str, Any], citations: _Citations) -> str | 
             )
         else:
             text = (
-                _PARALLEL_MARKER.sub(field_marker, value)
+                _links(_PARALLEL_MARKER.sub(field_marker, value), citations, add=True)
                 if isinstance(value, str)
                 else json.dumps(value)
             )
@@ -506,11 +511,17 @@ def _url_annotations(block: Mapping[str, Any]) -> Iterable[Mapping[str, Any]]:
 
 
 def _annotated(
-    block: Mapping[str, Any], citations: _Citations, *, byte_offsets: bool = False
+    block: Mapping[str, Any],
+    citations: _Citations,
+    *,
+    byte_offsets: bool = False,
+    links: bool = True,
 ) -> str:
+    """Insert annotation markers; map inline links when the block has no annotations."""
     text = _text(block.get("text"))
     markers = defaultdict(list)
-    for annotation in _url_annotations(block):
+    annotations = list(_url_annotations(block))
+    for annotation in annotations:
         end = _end_offset(
             text,
             annotation.get("start_index", 0),
@@ -521,7 +532,8 @@ def _annotated(
         marker = citations.marker(number if end is not None else None)
         if marker:
             markers[end].append(marker)
-    return _insert(text, markers)
+    text = _insert(text, markers)
+    return text if annotations or not links else _links(text, citations, add=True)
 
 
 def _responses(response: Mapping[str, Any], citations: _Citations) -> str | None:
@@ -554,7 +566,10 @@ def _xai(response: Mapping[str, Any], citations: _Citations) -> str | None:
             citations.add(match[1]) if match[1] else numbers.get(int(match[2]))
         )
 
-    return "\n\n".join(_XAI_MARKER.sub(marker, block["text"]) for block in blocks)
+    return "\n\n".join(
+        _links(_XAI_MARKER.sub(marker, block["text"]), citations, add=True)
+        for block in blocks
+    )
 
 
 def _anthropic(response: Mapping[str, Any], citations: _Citations) -> str | None:
@@ -609,6 +624,9 @@ def _anthropic(response: Mapping[str, Any], citations: _Citations) -> str | None
             numbers.append(citations.add(source))
         raw = _text(block.get("text"))
         trimmed = raw.rstrip()
+        if not numbers:
+            raw = _links(raw, citations, add=True)
+            trimmed = raw.rstrip()
         parts.append(trimmed + citations.suffix(numbers) + raw[len(trimmed) :])
     return "".join(parts)
 
@@ -651,6 +669,8 @@ def _gemini_content(response: Mapping[str, Any], citations: _Citations) -> str |
             )
             if marker := citations.marker(number):
                 markers[part][end].append(marker)
+    if not _list(grounding.get("groundingSupports")):
+        return "".join(_links(text, citations, add=True) for text in texts.values())
     return "".join(_insert(text, markers[i]) for i, text in texts.items())
 
 
@@ -673,9 +693,11 @@ def _gemini_interaction(
     for block in _objects(outputs):
         if block.get("type") != "text" or block.get("thought"):
             continue
-        text = _annotated(block, citations, byte_offsets=True)
-        if numbers and not block.get("annotations"):
-            text = _numbered(text, numbers, citations)
+        text = _annotated(block, citations, byte_offsets=True, links=False)
+        if not any(_url_annotations(block)):
+            if numbers and not block.get("annotations"):
+                text = _numbered(text, numbers, citations)
+            text = _links(text, citations, add=True)
         parts.append(text)
     return "\n\n".join(parts)
 

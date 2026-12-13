@@ -63,7 +63,7 @@ separate drift comparison.
 Pin Claude Code with `claude-sonnet-5-5` for the writer and extractor and `claude-opus-5-5` for the
 judge. Set the blind seed to **20261212**. The method pins below reflect the implementation and
 are pending operator approval before paid smoke. Use `writer-v2`, `insight-run-v6`, `insight-native-v2`,
-`extract-v2` in per-result mode, `render-v4`, `insight-grade-v1`, `insight-cluster-v3`,
+`extract-v2` in per-result mode, `render-v5`, `insight-grade-v1`, `insight-cluster-v4`,
 `insight-verify-v2` and `insight-report-v4`. Save the exact supplied and reported model identities and
 all method versions. Search uses at most eight claims per result and 60 per cell. Answers use 60.
 
@@ -117,3 +117,19 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   November controls retain their archived brief. The report must disclose that December-vs-November
   research deltas include the brief change. The comparisons, method and grader pins, seed, budget
   and stopping rules remain as specified above.
+- **2026-12-12, grading at study scale (SLOPT-13).** The Q01 smoke of the software-factories set
+  graded one 34-arm question with the pinned extractor and judge. Extraction finished, but
+  clustering did not: one 34-arm question produced 215,663 candidate pairs from 1,462 distinct
+  claims, which needed up to 4,314 judge calls on a single thread, and the run was stopped after
+  2 h 45 min. The same smoke showed one Perplexity agent cell mapping 0 of 105 inline links,
+  because the final message carried markdown links and no annotations, so all 29 of its extracted
+  claims lost their citation. We changed the grader before any study data was graded:
+  clustering uses IDF-weighted Jaccard, keeps each claim's 8 nearest partners at a similarity of
+  at least 0.15, and adds only number anchors shared by at most 6 claims, which bounds the
+  candidates at 8 per claim plus those anchors. It judges batches in deterministic parallel rounds
+  and checkpoints after every round. The renderer now maps inline markdown links in vendor answers
+  that carry no annotations. The cluster pin changes from `insight-cluster-v3` to
+  `insight-cluster-v4` and the render pin from `render-v4` to `render-v5`; the pin list in
+  "Grading and budgets" is updated. No study data had been graded. The extractor and judge models,
+  `extract-v2`, per-result mode and the verify step are unchanged. Operator approval of the changed
+  pins is pending and must be recorded before paid smoke.

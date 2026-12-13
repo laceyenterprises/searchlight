@@ -455,12 +455,18 @@ capture, the grader records a warning. The capture records `resolved_url` when t
 reaches a publisher. Reports with Google arms disclose that publishers who opt out via
 Google-Extended cannot be cited.
 
-Clustering admits pairs with sufficient token overlap or a shared distinctive term or number.
-It judges candidates in batches of up to 50 and records `pairs_considered`, `pairs_judged`
+Clustering (`insight-cluster-v4`) weights each token by `log(n / df)` over the question's distinct
+claims, so shared topic words count for little. Each claim keeps its 8 most similar partners at an
+IDF-weighted Jaccard of at least 0.15. Pairs sharing a number carried by at most 6 claims are
+added at any score. The candidate count is therefore at most `8 * n` plus those anchors. The run
+prints the distinct claims, candidate pairs and maximum judge calls before the first call.
+It judges candidates in batches of up to 50, `--workers` batches at a time. Each round filters
+its batches against the clusters at the start of the round and applies the merges in batch order,
+so the clusters do not depend on thread timing. It records `pairs_considered`, `pairs_judged`
 and `pairs_scanned`, which includes pairs skipped because both claims already belong to
-the same cluster. A bounded run checkpoints finished batches and records whether candidates remain
-so a resume can continue under its existing model-call limit. Valuation waits for clustering
-to complete. Paraphrases without lexical overlap can still be missed.
+the same cluster. Every round writes a checkpoint and records whether candidates remain,
+so a stopped run resumes where it stopped and under its model-call limit. Valuation waits for
+clustering to complete. Paraphrases without lexical overlap can still be missed.
 
 New bundles use summary schema v3. The report and dashboard renderers preserve the v2
 format for existing bundles.
@@ -529,7 +535,7 @@ and mapped and unmapped citation counts before the budget cut. A cut records
 
 `grading/grading.json` records `answer_render_version`. Existing answer grades
 without that field use `render-v1`. Use `sew insight regrade --extraction extract-v2`
-to grade stored answers with the current `render-v4` in a new tree.
+to grade stored answers with the current `render-v5` in a new tree.
 
 ## Add a question set
 

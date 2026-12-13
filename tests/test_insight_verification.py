@@ -147,7 +147,7 @@ def test_capture_failure_is_not_judged_and_rates_are_distinct(tmp_path):
     assert report.validate(summary, report.load_schema()) == []
 
 
-def test_lexical_anchors_add_low_overlap_and_single_digit_matches():
+def test_number_anchors_add_low_overlap_single_digit_matches_only():
     texts = [
         "Photoforge issues an encrypted admission code for temporary visitors.",
         "External reviewers enter by presenting a one-use Photoforge credential.",
@@ -156,10 +156,9 @@ def test_lexical_anchors_add_low_overlap_and_single_digit_matches():
         "Completely unrelated evidence",
     ]
     pairs = grade.candidate_pairs([{"text": text} for text in texts])
-    assert {(i, j) for i, j, score in pairs if score < grade.PAIR_JACCARD} == {
-        (0, 1),
-        (2, 3),
-    }
+    # A single shared word no longer anchors a pair; a rare number still does.
+    assert {(i, j) for i, j, score in pairs if score < grade.PAIR_FLOOR} == {(2, 3)}
+    assert (0, 1) not in {(i, j) for i, j, _ in pairs}
 
 
 def test_excerpt_from_one_long_line_keeps_relevant_text():
@@ -168,11 +167,19 @@ def test_excerpt_from_one_long_line_keeps_relevant_text():
     assert "Twelve jobs passed" in excerpt and len(excerpt) <= 600
 
 
-def test_clustering_finishes_more_than_400_pairs_and_resumes_within_bound():
+def test_clustering_finishes_more_than_400_pairs_and_resumes_within_bound(monkeypatch):
     claims = [
         {"id": str(i), "text": f"Retry cap backoff profile setting variant {i}."}
         for i in range(34)
     ]
+    # Every pair is a candidate: 34 * 33 / 2.
+    monkeypatch.setattr(
+        grade,
+        "candidate_pairs",
+        lambda items: [
+            (i, j, 1.0) for i in range(len(items)) for j in range(i + 1, len(items))
+        ],
+    )
     progress, calls = [], []
 
     def model(payload):
@@ -232,7 +239,7 @@ def test_uncitable_note_versions_and_pooled_headroom(tmp_path):
     assert legacy["run"]["comparable_key"] != summary["run"]["comparable_key"]
     assert summary["method_versions"] == {
         "extraction": "extract-v2",
-        "render": "render-v4",
+        "render": "render-v5",
         "verify": grade.VERIFY_VERSION,
         "report": report.REPORT_VERSION,
     }
@@ -240,7 +247,7 @@ def test_uncitable_note_versions_and_pooled_headroom(tmp_path):
     assert arm["counts"]["uncitable_cells"] == 1
     assert "answer carried no citations" in arm["note"]
     rendered = report.render(summary)
-    assert "extraction `extract-v2`, render `render-v4`" in rendered
+    assert "extraction `extract-v2`, render `render-v5`" in rendered
     assert "| Pooled insights | Share by arm |" in rendered
     assert "| Uncited | Unsupported | Unverifiable | Uncitable cells |" in rendered
 
@@ -410,6 +417,7 @@ def test_bare_login_navigation_vs_gate():
 
 def test_common_number_does_not_anchor_low_overlap_pairs():
     texts = [
+        "golf checks maritime ports 2026",
         "alpha forms winter aurora 2026",
         "bravo prices copper futures 2026",
         "charlie grows coastal orchids 2026",
@@ -660,7 +668,9 @@ def test_failed_reclustering_cannot_value_or_report_an_obsolete_cluster(tmp_path
         progress=None,
     )
     assert result["errors"] == ["Q1: model reply unusable: timed_out"]
-    assert not path.exists()
+    # The stale checkpoint is replaced by a fresh one that records unfinished work.
+    assert read_json(path)["version"] == grade.CLUSTER_VERSION
+    assert read_json(path)["truncated"]
     assert not (run / "grading/judge/Q1.json").exists()
     assert not any(payload["instructions"] == grade.VALUE for payload in seen)
     assert report.score(run, set_root=tmp_path)["questions"][0]["clusters"] == []
@@ -740,6 +750,7 @@ def test_bounded_grading_resumes_from_persisted_scanned_pairs(tmp_path, monkeypa
         "capture": PAGES.__getitem__,
         "set_root": tmp_path,
         "progress": None,
+        "workers": 1,
     }
     partial = grade.grade_run(run, max_model_calls=2, **options)
     assert partial["errors"] == ["Q1: grading reached --max-model-calls (2)"]
@@ -754,3 +765,50 @@ def test_bounded_grading_resumes_from_persisted_scanned_pairs(tmp_path, monkeypa
     final = read_json(path)
     assert not final["truncated"]
     assert (final["pairs_scanned"], final["pairs_judged"]) == (5, 4)
+
+
+def test_cluster_checkpoint_is_saved_every_round_without_a_call_limit(
+    tmp_path, monkeypatch
+):
+    fail = False
+    batches = []
+
+    class ClusterModel(FakeModel):
+        def __call__(self, payload):
+            if not fail or payload["instructions"] != grade.EQUIVALENT:
+                return super().__call__(payload)
+            if len(batches) == 2:
+                raise grade.InsightError("fixture stop")
+            batches.append(payload["pairs"])
+            return {"same": dict.fromkeys((p["p"] for p in payload["pairs"]), 0)}
+
+    run, _, _ = _grade(tmp_path, model=ClusterModel)
+    path = run / "grading/clusters/Q1.json"
+    path.unlink()
+    fail = True
+    monkeypatch.setattr(grade, "BATCH", 2)
+    monkeypatch.setattr(Random, "shuffle", lambda self, values: None)
+    monkeypatch.setattr(
+        grade,
+        "candidate_pairs",
+        lambda _: [(0, 1, 1), (1, 2, 1), (0, 2, 1), (0, 3, 1), (2, 3, 1)],
+    )
+    lines = []
+    options = {
+        "extractor": lambda: ClusterModel([]),
+        "judge": lambda: ClusterModel([]),
+        "capture": PAGES.__getitem__,
+        "set_root": tmp_path,
+        "workers": 1,
+    }
+    partial = grade.grade_run(run, progress=lines.append, **options)
+    assert partial["errors"] == ["Q1: fixture stop"]
+    checkpoint = read_json(path)
+    assert checkpoint["truncated"] and checkpoint["version"] == grade.CLUSTER_VERSION
+    assert (checkpoint["pairs_scanned"], checkpoint["pairs_judged"]) == (4, 4)
+    scale = [line for line in lines if line.startswith("cluster Q1:")]
+    assert len(scale) == 1 and "5 candidate pairs, up to 3 judge calls" in scale[0]
+    fail = False
+    batches.clear()
+    resumed = grade.grade_run(run, progress=None, **options)
+    assert not resumed["errors"] and not read_json(path)["truncated"]

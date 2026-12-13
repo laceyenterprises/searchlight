@@ -358,7 +358,7 @@ def test_grade_records_render_metadata_and_refuses_mixed_versions(tmp_path):
     metadata_path = tmp_path / "grading" / "grading.json"
     metadata = read_json(metadata_path)
     artifact = read_json(tmp_path / "grading" / "extract" / "Q1" / f"{arm}.json")
-    assert metadata["answer_render_version"] == "render-v4"
+    assert metadata["answer_render_version"] == "render-v5"
     assert artifact["render"]["uncitable"] is True
     assert artifact["render"]["citations_mapped"] == 0
     assert grade.grade_run(tmp_path, **kwargs)["model_calls"] == 0
@@ -457,6 +457,103 @@ def test_perplexity_maps_an_idless_result_list_by_position(declared):
     rendered = answers.render(record)
     assert rendered.answer_text == "It happened [2]."
     assert rendered.sources[1]["url"] == "https://example.org/second"
+
+
+def _agent_record(arm, text, url=None):
+    return {
+        "arm_id": arm,
+        "request": {"url": url or ENDPOINTS[arm]},
+        "response": {
+            "object": "response",
+            "status": "completed",
+            "output": [
+                {
+                    "type": "message",
+                    "role": "assistant",
+                    "content": [
+                        {"type": "output_text", "text": text, "annotations": []}
+                    ],
+                }
+            ],
+        },
+    }
+
+
+def test_perplexity_agent_maps_inline_links_and_reuses_repeated_urls():
+    text = (
+        "Jobs retry after a timeout [Retry policy](https://example.org/retry). "
+        "The cap is four ([cap](https://example.org/cap)) and retries stop "
+        "([again](https://example.org/retry)). A bare [2](https://example.org/cap) link."
+    )
+    rendered = answers.render(_agent_record("perplexity.research", text))
+    assert [s["url"] for s in rendered.sources] == [
+        "https://example.org/retry",
+        "https://example.org/cap",
+    ]
+    assert rendered.answer_text == (
+        "Jobs retry after a timeout Retry policy [1]. "
+        "The cap is four (cap [2]) and retries stop (again [1]). A bare [2] link."
+    )
+    assert rendered.render["citations_mapped"] == 4
+    assert rendered.render["citations_unmapped"] == 0
+    assert "uncitable" not in rendered.render
+    assert answers.VERSION == "render-v5"
+
+
+def test_perplexity_agent_link_reuses_a_declared_search_result_number():
+    record = _agent_record(
+        "perplexity.research",
+        "Known [a](https://example.org/known) and new [b](https://example.org/new).",
+    )
+    record["response"]["search_results"] = [
+        {"id": 1, "url": "https://example.org/known", "title": "Known"}
+    ]
+    rendered = answers.render(record)
+    assert [s["url"] for s in rendered.sources] == [
+        "https://example.org/known",
+        "https://example.org/new",
+    ]
+    assert rendered.answer_text == "Known a [1] and new b [2]."
+
+
+@pytest.mark.parametrize(
+    "arm",
+    [
+        "tavily.research",
+        "firecrawl.research",
+        "openai.research",
+        "xai-grok.research",
+        "parallel.research.responses",
+    ],
+)
+def test_unannotated_vendor_prose_maps_inline_links(arm):
+    text = "Finding [source](https://example.org/page) holds."
+    record = _agent_record(arm, text)
+    if arm == "tavily.research":
+        record["response"] = {"content": text, "sources": []}
+    elif arm == "firecrawl.research":
+        record["response"] = {"data": text, "sources": []}
+    rendered = answers.render(record)
+    assert rendered.answer_text == "Finding source [1] holds."
+    assert [s["url"] for s in rendered.sources] == ["https://example.org/page"]
+    assert rendered.render["citations_mapped"] == 1
+
+
+def test_annotated_response_text_keeps_its_annotation_markers_only():
+    text = "Finding [source](https://example.org/page) holds."
+    record = _agent_record("openai.research", text)
+    block = record["response"]["output"][0]["content"][0]
+    block["annotations"] = [
+        {
+            "type": "url_citation",
+            "url": "https://example.org/page",
+            "start_index": 0,
+            "end_index": len(text),
+        }
+    ]
+    rendered = answers.render(record)
+    assert rendered.answer_text == text + " [1]"
+    assert rendered.render["citations_mapped"] == 1
 
 
 def test_anthropic_discards_citations_before_the_final_tool_call():
