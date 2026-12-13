@@ -253,10 +253,13 @@ enforces these rules:
    - HTTP cells record `http_receipt_version`, retry attempts, vendor warnings, and any reported
      stop or finish reason. Warnings from submissions, polling, results and fetches remain available
      in the cell receipt. Per-URL fetch errors stay attached to their result.
-   - A response over 1,000,000 serialized characters is never cut. The cell holds
-     `{"_full_response": "<cell>.response.json.gz", "sha256": ..., "chars": ...}` and the full body
-     sits in that gzip file next to the cell. `sew.insight.receipts.load_response` returns the inline
-     or sidecar response and raises on a missing or altered file. Sidecars are local only and are
+   - A response is never cut. On the general HTTP path (single requests, asynchronous research and
+     the aggregate of a split search), one over 1,000,000 serialized characters is stored as
+     `{"_full_response": "<cell>.response.json.gz", "sha256": ..., "chars": ...}` in the cell, and
+     the full body sits in that gzip file next to the cell. Streamed Anthropic cells
+     (`anthropic_cell`) and native harness cells return before that check and keep the full
+     response inline at any size. `sew.insight.receipts.load_response` returns the inline or
+     sidecar response and raises on a missing or damaged file. Sidecars are local only and are
      not published. A legacy cell with a `_truncated` response renders as "answer unavailable:
      receipt truncated" with `truncated_receipt: true` and yields no claims.
 5. **Strict credit.**

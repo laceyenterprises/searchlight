@@ -139,10 +139,13 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   mid-JSON, so the final answer message was lost; the renderer fell back to its generic reader and
   grading extracted claims from tool traces. Other agentic research arms can return responses of
   that size, and each such cell is paid and gets one attempt. Every cell now keeps its full response
-  locally: a response over 1,000,000 serialized characters is written, uncut, to a gzip file beside
-  the cell, and the cell holds a small stub with the file name, sha256 and size. One loader reads
-  the response back and refuses a missing or altered file. Responses remain local only, and the
-  gzip files are never published. This changes storage, not the method: the grading pins, render
+  locally, by one of two routes. Cells from the general HTTP path (single requests, asynchronous
+  research, and the aggregate of a split search) write a response over 1,000,000 serialized
+  characters, uncut, to a gzip file beside the cell, and the cell holds a small stub with the file
+  name, sha256 and size. Cells that return before that size check keep the full response inline in
+  the cell file at any size: streamed Anthropic cells (through `anthropic_cell`) and native
+  harness cells. One loader reads either form back and refuses a missing or altered gzip file.
+  Responses remain local only, and the gzip files are never published. This changes storage, not the method: the grading pins, render
   rules, prompts and models are unchanged, and the only pin that changes is the HTTP receipt
   version, from `insight-http-v1` to `insight-http-v2`. A legacy cell with a cut response is
   rendered as "answer unavailable: receipt truncated", flagged `truncated_receipt`, and its claims

@@ -10,6 +10,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit
 
 from .catalog import InsightError, Profile, Shared, slots
 from .http_receipts import collect_warnings
+from .receipts import PENDING_KEY, full_response
 
 WRITER_VERSION = "writer-v2"
 MAX_QUERY_CHARS = 200
@@ -329,11 +330,12 @@ def retrieve_rounds(
         for call in round_:
             collect_warnings(call, warnings)
     return {
-        **first,
+        **{k: v for k, v in first.items() if k != PENDING_KEY},
         "status": status,
         "kind": "results",
+        # Each facet's whole response, whatever its size. The caller caps the aggregate.
         "response": {
-            "rounds": [[call.get("response") for call in round_] for round_ in rounds]
+            "rounds": [[full_response(call) for call in round_] for round_ in rounds]
         },
         "items": items,
         "duplicates_merged": duplicates,

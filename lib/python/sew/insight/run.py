@@ -108,6 +108,8 @@ from .cost import (
 
 from .receipts import (
     PENDING_KEY,
+    discard_staged,
+    finalize_staged,
     load_response,
     read_cell,
     save_cell,
@@ -1965,6 +1967,11 @@ def _execute_query_variant(
         record = json.loads(
             json.dumps(record, default=str).replace(redaction, "<redacted:credential>")
         )
+    # The facets arrive whole, so the cap applies to the aggregate, as for any cell.
+    body = json.dumps(record["response"], default=str)
+    if len(body) > RAW_CHARS:
+        record["response"] = stub_for(sidecar_name(profile.arm_id), body)
+        record[PENDING_KEY] = body
     return record
 
 
@@ -2635,7 +2642,13 @@ def _run_plan(
         path = cell_path(run_dir, pending["question_id"], pending["arm_id"])
         record = read_json(path) if path.is_file() else {}
         estimate = pending["cost"]["usd"]
-        if record.get("reservation_id") != pending["reservation_id"]:
+        if record.get("reservation_id") == pending["reservation_id"]:
+            discard_staged(path, pending["reservation_id"])
+        elif (
+            staged := finalize_staged(path, pending["reservation_id"], save_json)
+        ) is not None:
+            record = staged  # The answer reached disk; finish it, never replace it.
+        else:
             record = {
                 **pending,
                 "status": "error",
