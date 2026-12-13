@@ -106,6 +106,14 @@ from .cost import (
     usage_evidence,
 )
 
+from .receipts import (
+    PENDING_KEY,
+    load_response,
+    read_cell,
+    save_cell,
+    sidecar_name,
+    stub_for,
+)
 from .http_receipts import (
     VERSION as HTTP_RECEIPT_VERSION,
     collect_warnings,
@@ -180,7 +188,7 @@ def cell_path(run_dir: Path, qid: str, arm_id: str) -> Path:
 def read_cells(run_dir: Path, manifest: Mapping[str, Any]):
     """Read cell receipts and refuse mixed method versions in a new run."""
     for path in sorted((run_dir / "cells").glob("*/*.json")):
-        record = read_json(path)
+        record = read_cell(path)
         if (
             manifest.get("version") == RUN_VERSION
             and record.get("version") != RUN_VERSION
@@ -1126,7 +1134,7 @@ def reprice(run_dir: Path, *, table: PriceTable | None = None) -> dict[str, Any]
         for arm, entry in manifest["profiles"].items()
         if not entry.get("imported") and entry.get("profile")
     }
-    cells = [read_json(path) for path in sorted((run_dir / "cells").glob("*/*.json"))]
+    cells = [read_cell(path) for path in sorted((run_dir / "cells").glob("*/*.json"))]
     paid_credits: dict[str, list[float]] = {}
     for cell in cells:
         cost = cell["cost"]
@@ -1151,7 +1159,7 @@ def reprice(run_dir: Path, *, table: PriceTable | None = None) -> dict[str, Any]
             else:
                 request = cell.get("request") or {}
                 params = request.get("body") or profile.raw.get("params") or {}
-                response = usage_evidence(cell.get("response"))
+                response = usage_evidence(load_response(cell))
                 call = {
                     "request": billing_request(
                         request.get("url", profile.endpoint), params
@@ -1752,6 +1760,8 @@ def execute_cell(
     if redact_before_truncation and redaction:
         # Scrub before truncating a response and embedding it as a JSON string.
         raw = raw.replace(redaction, "<redacted:credential>")
+    # An oversized body is kept whole: the cell holds a stub, the sidecar the text.
+    body = raw.replace(redaction, "<redacted:credential>") if redaction else raw
     record.update(
         status=status,
         error_class=None
@@ -1763,7 +1773,9 @@ def execute_cell(
         items=items,
         notices=notices or None,
         stopped_at_timeout=stopped,
-        response=final if len(raw) <= RAW_CHARS else {"_truncated": raw[:RAW_CHARS]},
+        response=final
+        if len(body) <= RAW_CHARS
+        else stub_for(sidecar_name(profile.arm_id), body),
         retries=retries,
         warnings=warnings,
         http_receipt_version=HTTP_RECEIPT_VERSION,
@@ -1788,6 +1800,9 @@ def execute_cell(
     text = json.dumps(record, default=str)
     if redaction and redaction in text:
         record = json.loads(text.replace(redaction, "<redacted:credential>"))
+    if len(body) > RAW_CHARS:
+        # The cell stays small; the writer puts this body, uncut, in the sidecar.
+        record[PENDING_KEY] = body
     return record
 
 
@@ -2596,7 +2611,7 @@ def _run_plan(
                 record["error_class"] = "interrupted_before_submission"
                 if record.get("auth") != "subscription":
                     record["cost"] = {**pending["cost"], "usd": 0.0, "basis": "none"}
-            save_json(path, record)
+            save_cell(path, record, save_json, private=private)
         settle(record, estimate)
 
     if ledger.unreconciled:
@@ -2761,7 +2776,7 @@ def _run_plan(
         )
         if record["auth"] == "subscription":
             record["cost"] = {"usd": 0.0, "basis": "subscription", "credits": 0.0}
-        save_json(cell_path(run_dir, qid, arm_id), record)
+        save_cell(cell_path(run_dir, qid, arm_id), record, save_json, private=private)
         counts[record["status"]] = counts.get(record["status"], 0) + 1
         if progress:
             progress(

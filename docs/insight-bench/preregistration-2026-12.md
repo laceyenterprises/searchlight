@@ -133,3 +133,18 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   "Grading and budgets" is updated. No study data had been graded. The extractor and judge models,
   `extract-v2`, per-result mode and the verify step are unchanged. Operator approval of the changed
   pins is pending and must be recorded before paid smoke.
+- **2026-12-13, full responses kept locally (SLOPT-14).** The smoke found one paid asynchronous
+  research cell, a Perplexity agent run at the highest effort that cost $11.60, whose final response
+  was 1,009,147 characters, mostly tool traces. The run stored only the first 1,000,000 characters, cut
+  mid-JSON, so the final answer message was lost; the renderer fell back to its generic reader and
+  grading extracted claims from tool traces. Other agentic research arms can return responses of
+  that size, and each such cell is paid and gets one attempt. Every cell now keeps its full response
+  locally: a response over 1,000,000 serialized characters is written, uncut, to a gzip file beside
+  the cell, and the cell holds a small stub with the file name, sha256 and size. One loader reads
+  the response back and refuses a missing or altered file. Responses remain local only, and the
+  gzip files are never published. This changes storage, not the method: the grading pins, render
+  rules, prompts and models are unchanged, and the only pin that changes is the HTTP receipt
+  version, from `insight-http-v1` to `insight-http-v2`. A legacy cell with a cut response is
+  rendered as "answer unavailable: receipt truncated", flagged `truncated_receipt`, and its claims
+  are not extracted. The lost smoke cell is reported as a smoke receipt whose answer is
+  unavailable.

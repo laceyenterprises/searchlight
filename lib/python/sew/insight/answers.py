@@ -10,10 +10,12 @@ from typing import Any, Callable, Iterable, Mapping
 from urllib.parse import urlsplit
 
 from . import structured
+from .receipts import is_truncated_receipt, load_response
 from .run import _skip
 
 VERSION = "render-v5"
 ANSWER_CHARS = 60_000
+TRUNCATED_RECEIPT_ANSWER = "answer unavailable: receipt truncated"
 _LEGACY_CHARS = 40_000
 
 _URL = re.compile(r"https?://[^\s\"'<>\]\)}]+")
@@ -825,7 +827,21 @@ def render(
     record: Mapping[str, Any], *, structured_answer: bool = False
 ) -> RenderedAnswer:
     """Return the rendered answer, positional source list and grading metadata."""
-    response = record.get("response")
+    response = load_response(record)
+    if is_truncated_receipt(response):
+        # A legacy cell kept a cut string, not the answer. Do not read tool traces as one.
+        return RenderedAnswer(
+            TRUNCATED_RECEIPT_ANSWER,
+            [],
+            {
+                "renderer": "truncated-receipt",
+                "chars_in": 0,
+                "chars_out": 0,
+                "citations_mapped": 0,
+                "citations_unmapped": 0,
+                "truncated_receipt": True,
+            },
+        )
     url = _text(_object(record.get("request")).get("url"))
     try:
         endpoint = urlsplit(url)

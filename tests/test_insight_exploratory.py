@@ -66,7 +66,7 @@ def cell(arm, *responses, sleep=lambda _: None, clock=monotonic):
         sleep=sleep,
         clock=clock,
     )
-    assert record["http_receipt_version"] == "insight-http-v1"
+    assert record["http_receipt_version"] == "insight-http-v2"
     assert record["version"] == "insight-run-v6"
     assert list(transport.replies) == []
     return record, transport.calls
