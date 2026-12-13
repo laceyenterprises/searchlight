@@ -326,15 +326,33 @@ enforces these rules:
 
 ### Query writing and search variants
 
-`writer-v2` writes one shared output per question. The objective restates the question, describes
+`writer-v3` writes one shared output per question. The objective restates the question, describes
 the pages that would answer it, and preserves any explicit time horizon. It has a 1,000-character
-limit. There are two or three keyword queries of three to six words each, and two to four focused
-sub-questions called facets. Both kinds of query have a 200-character limit. The prompt asks for the
+limit. There are two or three keyword queries and two to four focused sub-questions called facets.
+Both kinds of query have a 200-character limit and omit `site:` operators. The prompt asks for the
 question's key entity in each search. The runner checks the structure and limits, and retries an
-invalid reply once with the failed checks in the prompt. It saves the output and `writer_version` in
-`query-writer/<Q>.json`. Resumes reuse the saved output, including `writer-v1` files. If both
-attempts produce unusable replies, cells that need that question's writer output end with
-`writer_invalid` and other cells continue.
+invalid reply once with the failed checks in the prompt. Each correction quotes the offending
+phrase and names it as "phrase N of M". It saves the output and `writer_version` in
+`query-writer/<Q>.json`. Resumes reuse the saved output, including `writer-v1` and `writer-v2` files,
+and a run pinned to either version keeps that version's validator. If both attempts produce unusable
+replies, cells that need that question's writer output end with `writer_invalid`, and the cell's
+`error` holds the final violation text. Other cells continue.
+
+`writer-v3` differs from `writer-v2` in two ways. Both rest on an offline sweep of the production
+writer over both study sets, in which the strict `writer-v2` limits left 15 of 48 questions usable
+within two attempts.
+
+- **Word tolerance band.** The shared prompt still asks for 3 to 6 words per keyword phrase and
+  targets 6. The validator accepts 3 to 8, because the model regularly writes 7 or 8 words and
+  those phrases are sound. The prompt text is unchanged, so the writer's instructions and its
+  recorded measurements stay the same.
+- **Compliant phrases are kept.** When a list has surplus phrases, or some phrases break a limit,
+  the validator keeps the first compliant, distinct phrases exactly as written, up to 3
+  keyword phrases or 4 facets. It does this only when at least two remain. It never truncates or
+  rewrites a phrase. Each phrase it drops is listed under `dropped` in the saved output as
+  `{"field", "index", "text", "reason"}`, where `index` is the zero-based position in the reply's
+  array. A reply with nothing to drop has no `dropped` key. The objective limit is unchanged and
+  still rejects the whole reply.
 
 Profile values can route the objective with `{{OBJECTIVE}}`, use the facets as a list with
 `{{FACETS}}`, or splice them into an array with `{{FACETS...}}`. Register either search variant
@@ -646,10 +664,20 @@ arms that ran. Per question:
   credits, the charge uses the dollars and the receipt keeps the credit count. Firecrawl caps travel in the exact profile
   body as `params.maxCredits` for Agent and `params.scrapeOptions.parsers` (PDF `maxPages`) for
   Search.
-- `list (queries counted)` prices Gemini token usage plus distinct nonempty grounding queries
-  at the published fee. The count comes from response metadata and excludes the effect of any
+- `list (queries counted)` prices Gemini token usage plus Google Search calls at the published
+  fee. The call count is the `grounding_tool_count` entry of type `google_search` in the usage
+  block when it is present, which is also what `cost.tool_counts.searches` reports. Otherwise it
+  is the distinct nonempty grounding queries in the response. The count excludes the effect of any
   free allowance. Reconcile it against Cloud Billing's grounding and token SKUs for the same
-  run window because Gemini's response omits the billed query count. [Google pricing](https://aistudio.google.com/docs/pricing)
+  run window. [Google pricing](https://aistudio.google.com/docs/pricing)
+  - Cached tokens price at the cached rate. When they exceed the prompt count, they are priced
+    apart from it. Tool-use tokens bill as input only when URL Context is enabled, because the
+    usage block does not separate them from search-retrieved tokens, which Google does not bill.
+  - The receipt records `price_source` and `price_as_of`, the date the pricing page was read.
+  - The pricing page lists per-token rates for `gemini-3.8-flash` and per-query search fees. It
+    bills Deep Research agent inference at standard list rates without naming the agent's model or
+    giving an agent rate, so Deep Research cells keep the estimate and record the reason under
+    `estimate_reason`. Their search counts still come from the usage block.
 - `estimate` applies when at least one billed call has incomplete pricing evidence. The cell
   uses the profile estimate as a floor and retains any usage it received.
 
@@ -681,9 +709,9 @@ Gemini Deep Research, Deep Research Max, Carbon grounding and the Flash harness 
 permission covering raw storage, automated grading and citation fetches, and publication. The Gemini
 platform option takes `GOOGLE_CLOUD_PROJECT` and a short-lived OAuth bearer token from
 `SEW_GEMINI_PLATFORM_ACCESS_TOKEN` or its `_REF`. The Cloud Interactions route for Deep Research
-still needs confirmation. Gemini list-price accounting counts distinct observed grounding queries
-at the published rate and ignores the free allowance. Deep Research uses the profile estimate when
-the serving model and its token rates are unavailable.
+still needs confirmation. Gemini list-price accounting counts Google Search calls at the published
+rate and ignores the free allowance. Deep Research uses the profile estimate when the serving model
+and its token rates are unavailable.
 
 Google's self-serve Custom Search API is closed to new customers and ends on January 1, 2027.
 Web Search Service requires a negotiated partner ID and a human end user's IP. Scraper-based

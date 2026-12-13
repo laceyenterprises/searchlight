@@ -108,7 +108,7 @@ def test_writer_accepts_exact_limits_and_records_version():
     model = Model(reply)
     assert write_queries(model, load_shared(), QUESTION) == {
         **reply,
-        "writer_version": "writer-v2",
+        "writer_version": "writer-v3",
     }
     assert len(model.calls) == 1
 
@@ -119,7 +119,7 @@ def test_writer_accepts_exact_limits_and_records_version():
         ({"objective": "x" * 1001}, "objective"),
         ({"objective": 10}, "objective"),
         ({"keyword_queries": "background agents setup"}, "keyword_queries"),
-        ({"keyword_queries": ["background agents setup"]}, "array of 2–3"),
+        ({"keyword_queries": ["background agents setup"]}, "at least 2 compliant"),
         (
             {"keyword_queries": ["background agents", WRITTEN["keyword_queries"][1]]},
             "has 2 words",
@@ -127,16 +127,16 @@ def test_writer_accepts_exact_limits_and_records_version():
         (
             {
                 "keyword_queries": [
-                    "background agents monitoring failures status tools logs",
+                    "background agents monitoring failures status tools logs alerts dashboards",
                     "more concise query",
                 ]
             },
-            "has 7 words",
+            "has 9 words",
         ),
-        ({"facets": ["one"]}, "array of 2–4"),
-        ({"facets": ["x" * 201, FACETS[1]]}, "facets[1]"),
-        ({"facets": [None, FACETS[1]]}, "facets[1]"),
-        ({"facets": [FACETS[0], FACETS[0].upper()]}, "duplicates an earlier entry"),
+        ({"facets": ["one"]}, "at least 2 compliant"),
+        ({"facets": ["x" * 201, FACETS[1]]}, 'facets phrase 1 of 2 ("' + "x" * 57),
+        ({"facets": [None, FACETS[1]]}, 'facets phrase 1 of 2 ("None")'),
+        ({"facets": [FACETS[0], FACETS[0].upper()]}, "duplicates an earlier phrase"),
         (
             {
                 "facets": [
@@ -204,6 +204,161 @@ def test_writer_v1_cached_outputs_are_reused_after_live_prompt_update(tmp_path):
         body["objective"] == legacy["objective"]
         and body["search_queries"] == legacy["keyword_queries"]
     )
+
+
+REPLIES = json.loads(
+    (Path(__file__).parent / "fixtures" / "writer_v3_replies.json").read_text()
+)
+
+
+def _dropped(field, index, text, reason):
+    return {"field": field, "index": index, "text": text, "reason": reason}
+
+
+def test_writer_v3_accepts_seven_word_phrases_and_keeps_four_facets():
+    # Recorded replies: 7-word phrases, four keyword phrases and four facets.
+    reply = REPLIES["seven_word_phrases_and_four_phrases"]
+    model = Model(reply)
+    out = write_queries(model, load_shared(), QUESTION)
+    assert len(model.calls) == 1
+    assert out["writer_version"] == "writer-v3"
+    assert out["keyword_queries"] == reply["keyword_queries"][:3]
+    assert out["facets"] == reply["facets"]
+    assert out["dropped"] == [
+        _dropped(
+            "keyword_queries",
+            3,
+            reply["keyword_queries"][3],
+            "is beyond the first 3 compliant phrases",
+        )
+    ]
+
+
+def test_writer_v3_keeps_compliant_phrases_and_records_the_dropped_one():
+    reply = REPLIES["nine_word_phrase_dropped"]
+    # Three phrases comply and the fourth has nine words, so it is dropped.
+    out = write_queries(Model(reply), load_shared(), QUESTION)
+    assert out["keyword_queries"] == reply["keyword_queries"][:3]
+    assert out["dropped"] == [
+        _dropped(
+            "keyword_queries",
+            3,
+            "LinkedIn organic reach post type analysis millions of posts",
+            "has 9 words, expected 3–6",
+        )
+    ]
+    # A non-compliant phrase ahead of compliant ones is skipped, never edited.
+    early = {**reply, "keyword_queries": ["site:example.test one two three", *reply["keyword_queries"][:3]]}
+    out = write_queries(Model(early), load_shared(), QUESTION)
+    assert out["keyword_queries"] == reply["keyword_queries"][:3]
+    assert out["dropped"] == [
+        _dropped("keyword_queries", 0, "site:example.test one two three", "must omit site: operators")
+    ]
+
+
+def test_writer_v3_keeps_up_to_four_compliant_facets_when_two_remain():
+    reply = {
+        **WRITTEN,
+        "facets": [
+            "x" * 201,
+            FACETS[0],
+            FACETS[0].upper(),
+            FACETS[1],
+            FACETS[2],
+            FACETS[3],
+        ],
+    }
+    out = write_queries(Model(reply), load_shared(), QUESTION)
+    assert out["facets"] == FACETS
+    assert out["dropped"] == [
+        _dropped("facets", 0, "x" * 201, "is over 200 characters"),
+        _dropped("facets", 2, FACETS[0].upper(), "duplicates an earlier phrase"),
+    ]
+
+
+def test_writer_v3_without_two_compliant_phrases_fails_with_the_final_violation():
+    reply = REPLIES["one_compliant_phrase"]
+    model = Model(reply, reply)
+    with pytest.raises(InsightError) as caught:
+        write_queries(model, load_shared(), QUESTION)
+    assert len(model.calls) == 2
+    first = reply["keyword_queries"]
+    assert 'keyword_queries phrase 2 of 3 ("' + first[1] in model.calls[1]["instructions"]
+    assert "has 9 words, expected 3–6" in str(caught.value)
+    assert "needs at least 2 compliant phrases but 1 of 3 complied" in str(caught.value)
+    assert "[" not in str(caught.value).split("unusable for Q1:")[1]
+
+
+def test_writer_v3_word_band_is_three_to_eight():
+    eight = " ".join(["word"] * 8)
+    keep = ["a b c", eight]
+    out = write_queries(
+        Model({**WRITTEN, "keyword_queries": [*keep, "a b", " ".join(["w"] * 9)]}),
+        load_shared(),
+        QUESTION,
+    )
+    assert out["keyword_queries"] == keep
+    assert [d["reason"] for d in out["dropped"]] == [
+        "has 2 words, expected 3–6",
+        "has 9 words, expected 3–6",
+    ]
+
+
+def test_writer_v3_second_attempt_recovers_and_clean_replies_record_no_drops():
+    out = write_queries(Model(REPLIES["one_compliant_phrase"], WRITTEN), load_shared(), QUESTION)
+    assert out == {**WRITTEN, "writer_version": "writer-v3"}
+
+
+@pytest.mark.parametrize("version", ["writer-v1", "writer-v2"])
+def test_pinned_older_writers_keep_their_validators_and_saved_files(tmp_path, version):
+    directory = _profiles(tmp_path)
+    config = directory / "_shared.json"
+    live = config.read_bytes()
+    shared = read_json(config)
+    shared["query_writer"] = {**shared["query_writer"], "version": version}
+    if version == "writer-v1":
+        shared["query_writer"].pop("version")
+        for slot in ("{{FACETS}}", "{{FACETS...}}"):
+            del shared["placeholders"][slot]
+    config.write_text(json.dumps(shared))
+    wide = {**WRITTEN, "keyword_queries": ["one two three four five six seven", "short query here"]}
+    model = Model(wide) if version == "writer-v1" else Model(wide, WRITTEN)
+    plan, _ = _run(
+        tmp_path,
+        arms=["parallel.search"],
+        question_ids=["Q1"],
+        writer=lambda: model,
+        extractor_model=MODEL,
+    )
+    run_dir = Path(plan["run_dir"])
+    writer_file = run_dir / "query-writer" / "Q1.json"
+    saved = json.loads(writer_file.read_text())
+    # writer-v2 still rejects the 7-word phrase, writer-v1 never validated it.
+    assert len(model.calls) == (1 if version == "writer-v1" else 2)
+    assert "dropped" not in saved
+    assert saved.get("writer_version", "writer-v1") == version
+    cell_path(run_dir, "Q1", "parallel.search").unlink()
+    config.write_bytes(live)
+    resumed, summary = _run(tmp_path, arms=["parallel.search"], question_ids=["Q1"])
+    assert summary["status_counts"] == {"ok": 1}
+    assert len(model.calls) == (1 if version == "writer-v1" else 2)
+    assert json.loads(writer_file.read_text()) == saved
+    assert read_json(run_dir / "manifest.json")["shared_sha256"] == digest(shared)
+
+
+def test_writer_failure_cell_records_the_final_violation(tmp_path):
+    bad = {**WRITTEN, "keyword_queries": ["only one phrase here"]}
+    model = Model(bad, bad)
+    plan, summary = _run(
+        tmp_path,
+        arms=["parallel.search"],
+        question_ids=["Q1"],
+        writer=lambda: model,
+        extractor_model=MODEL,
+    )
+    cell = read_json(cell_path(Path(plan["run_dir"]), "Q1", "parallel.search"))
+    assert cell["error_class"] == "writer_invalid" and cell["cost"]["usd"] == 0
+    assert "needs at least 2 compliant phrases but 1 of 1 complied" in cell["error"]
 
 
 def test_writer_slots_render_in_any_request_value(tmp_path):

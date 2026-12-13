@@ -240,7 +240,7 @@ right for you.
 - **Model-call bound.** Every model call for a run, failed ones included, is counted in `<run>/model-calls.json`,
   across `run`, `grade` and `brief` and across resumes. Each command stops with a clear message when the count
   reaches its `--max-model-calls`. The default budgets two shared-writer attempts per question, up to two
-  writer-v2 attempts for each eligible guard rewrite, and one gap call per follow-up cell. `grade` and `brief` default to the run's
+  writer-v3 attempts for each eligible guard rewrite, and one gap call per follow-up cell. `grade` and `brief` default to the run's
   limit, which leaves no room for extraction, clustering, stance and writing, so give them a larger cumulative
   `--max-model-calls`. A grade or brief override applies to that invocation. When resuming `topic run`, pass a
   limit that covers the cumulative calls already made if they exceed the run’s original bound. The dry run prints

@@ -88,8 +88,10 @@ from .catalog import (
     slots,
 )
 from .queries import (
+    FACET_WRITERS,
     GAP_CALL_ESTIMATE_USD,
     WRITER_VERSION,
+    WRITER_VERSIONS,
     GapModel,
     Model as Model,
     WriterReplyError,
@@ -1987,7 +1989,7 @@ def _native_auth(profile: Profile, requested: str | None) -> str:
 
 
 def _resume_shared(shared: Shared, manifest: Mapping[str, Any]) -> Shared:
-    """Allow the writer-v1 snapshot when only the live writer was upgraded."""
+    """Allow an older writer snapshot when only the live writer was upgraded."""
     saved = manifest.get("shared")
     if shared.writer_version != WRITER_VERSION or not isinstance(saved, dict):
         return shared
@@ -2004,9 +2006,9 @@ def _resume_shared(shared: Shared, manifest: Mapping[str, Any]) -> Shared:
         }
         return rest
 
-    if pinned.writer_version == "writer-v1" and without_writer(saved) == without_writer(
-        shared.raw
-    ):
+    if pinned.writer_version in WRITER_VERSIONS[:-1] and without_writer(
+        saved
+    ) == without_writer(shared.raw):
         return pinned
     return shared
 
@@ -2699,9 +2701,9 @@ def _run_plan(
         )
     if (
         any(p.query_variant for p in profiles.values())
-        and shared.writer_version != WRITER_VERSION
+        and shared.writer_version not in FACET_WRITERS
     ):
-        raise InsightError("query variants require a run with writer-v2")
+        raise InsightError("query variants require a run with writer-v2 or later")
     manifest = _manifest(
         run_dir,
         iset,
@@ -2787,7 +2789,7 @@ def _run_plan(
     statuses = plan.get("completed_statuses", COMPLETE)
     if followup_model is None and model is not None:
         followup_model = model.gap
-    invalid_questions = set()
+    invalid_questions = {}
     for qid in plan["query_writer_questions"]:
         path = run_dir / "query-writer" / f"{qid}.json"
         if path.is_file():
@@ -2799,8 +2801,8 @@ def _run_plan(
             raise InsightError(
                 "query writer reached --max-model-calls for this run"
             ) from None
-        except WriterReplyError:
-            invalid_questions.add(qid)
+        except WriterReplyError as exc:
+            invalid_questions[qid] = str(exc)
             continue
         save_json(
             path,
@@ -2833,7 +2835,7 @@ def _run_plan(
                 f"{record.get('latency_ms', 0):>9.0f}ms ${record['cost']['usd']:.4f}"
             )
 
-    def save_writer_failure(arm_id, qid):
+    def save_writer_failure(arm_id, qid, error):
         save(
             {
                 "version": RUN_VERSION,
@@ -2841,6 +2843,8 @@ def _run_plan(
                 "question_id": qid,
                 "status": "failed",
                 "error_class": "writer_invalid",
+                # The final violation text, so a lost question stays diagnosable.
+                "error": error,
                 "cost": {"usd": 0.0, "basis": "none"},
             }
         )
@@ -2855,8 +2859,8 @@ def _run_plan(
                     continue
                 try:
                     values, hit = prepare_cell(profiles[arm_id], iset.question(qid))
-                except WriterReplyError:
-                    save_writer_failure(arm_id, qid)
+                except WriterReplyError as exc:
+                    save_writer_failure(arm_id, qid, str(exc))
                     continue
                 if hit is None:
                     prepared[arm_id, qid] = values
@@ -2899,7 +2903,7 @@ def _run_plan(
             values = plan["baseline_values"][arm_id, qid]
         else:
             if profile.needs_writer and qid in invalid_questions:
-                save_writer_failure(arm_id, qid)
+                save_writer_failure(arm_id, qid, invalid_questions[qid])
                 return
             written = run_dir / "query-writer" / f"{qid}.json"
             values = placeholders(

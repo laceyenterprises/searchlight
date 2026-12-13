@@ -12,7 +12,7 @@ from uuid import uuid4
 
 from ..catalog import module_root
 from ..insight.catalog import placeholders, request_body, slots
-from ..insight.queries import WRITER_VERSION, WriterReplyError
+from ..insight.queries import FACET_WRITERS, WriterReplyError
 from ..insight.run import (
     COMPLETE,
     Ledger,
@@ -235,7 +235,7 @@ def _plan_frozen_run(
     if set(plan["profiles"]) != set(arms):
         raise TopicError("topic arms must name exact runnable INS profile IDs")
     if use_saved_model_cap:
-        rewrite_attempts = 2 if plan["shared"].writer_version == WRITER_VERSION else 1
+        rewrite_attempts = 2 if plan["shared"].writer_version in FACET_WRITERS else 1
         max_model_calls += len(frozen.questions) * sum(
             int(bool(profile.followup)) + rewrite_attempts * (not profile.query_variant)
             for profile in plan["profiles"].values()
@@ -312,7 +312,7 @@ class QueryWriter:
                     else ""
                 ),
                 attempts=(
-                    1 if rewrite and self.plan["shared"].writer_version != WRITER_VERSION else 2
+                    1 if rewrite and self.plan["shared"].writer_version not in FACET_WRITERS else 2
                 ),
             )
         except ModelCallLimit:

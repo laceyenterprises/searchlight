@@ -21,6 +21,7 @@ from ..harnesses import codex as codex_harness
 from ..harnesses import grok as grok_harness
 from ..providers import classify_http_status
 from .catalog import InsightError
+from .cost import grounding_search_count
 
 
 def resolve_gemini_project(profile):
@@ -581,11 +582,16 @@ def _gemini_metadata(profile, body, run_date):
     model = body.get("model") or body.get("modelVersion") or profile.params.get("model")
     cloud_usage = _dict(body.get("usageMetadata"))
     terms = profile.raw["cost_model"]
-    query_fee = len(queries) * terms["grounding_usd_per_query"]
+    # The vendor's own count of Google Search calls outranks the distinct
+    # queries visible in the response, which Deep Research does not return.
+    searches = grounding_search_count(usage)
+    if searches is None:
+        searches = len(queries)
+    query_fee = searches * terms["grounding_usd_per_query"]
     fields = {
         "model": model,
         "usage": usage or cloud_usage,
-        "tool_counts": {"unique_queries": len(queries)},
+        "tool_counts": {"unique_queries": len(queries), "searches": searches},
         "grounding_list_usd": query_fee,
     }
     price = profile.raw.get("model_price_usd_per_1m_tokens")
@@ -615,15 +621,29 @@ def _gemini_metadata(profile, body, run_date):
     thinking = _count(
         usage.get("total_thought_tokens", cloud_usage.get("thoughtsTokenCount"))
     )
+    if cached > prompt and not cloud_usage:
+        # Cached tokens cannot be part of a smaller prompt count, so this
+        # response reports them apart from the prompt tokens.
+        prompt += cached
+    # URL Context tokens bill as input. Search-retrieved tokens do not, and the
+    # usage block cannot tell the two apart, so count them only with URL Context.
+    tool_use = _count(cloud_usage.get("toolUsePromptTokenCount"))
+    if any(
+        tool.get("type") == "url_context" for tool in _objects(profile.params.get("tools"))
+    ):
+        tool_use += _count(usage.get("total_tool_use_tokens"))
     # Gemini reports thought tokens separately from output content tokens.
     usd = (
-        (max(0, prompt - cached) + _count(cloud_usage.get("toolUsePromptTokenCount")))
+        (max(0, prompt - cached) + tool_use)
         * price["input"]
         + cached * (price["cached"] or 0)
         + (output + thinking) * price["output"]
     ) / 1_000_000
     fields["cost"] = _cost(
-        usd + query_fee, "computed_list", price_source=terms["source"]
+        usd + query_fee,
+        "computed_list",
+        price_source=terms["source"],
+        price_as_of=load_price_table().vendors.get("gemini", {}).get("as_of"),
     )
     return fields
 

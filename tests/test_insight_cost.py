@@ -226,6 +226,96 @@ def test_gemini_cost_uses_unique_queries_cache_and_thinking(response):
     assert cost["usd"] == pytest.approx(2 * 0.014 + 0.002 + 0.0001 + 0.006 + tool_tokens_usd)
 
 
+# Usage blocks returned by the 2026-12 smoke on software-factories Q01.
+SMOKE_USAGE = {
+    "gemini.search": {
+        "total_input_tokens": 3_236,
+        "total_cached_tokens": 127_193,
+        "total_output_tokens": 3_459,
+        "total_thought_tokens": 6_058,
+        "total_tool_use_tokens": 166_060,
+        "grounding_tool_count": [{"type": "google_search", "count": 8}],
+    },
+    "gemini.research": {
+        "total_input_tokens": 313_073,
+        "total_cached_tokens": 15_573,
+        "total_output_tokens": 28_488,
+        "total_thought_tokens": 29_595,
+        "total_tool_use_tokens": 36_294,
+        "grounding_tool_count": [{"type": "google_search", "count": 12}],
+    },
+    "gemini.research.max": {
+        "total_input_tokens": 614_996,
+        "input_tokens_by_modality": [
+            {"modality": "text", "tokens": 593_396},
+            {"modality": "image", "tokens": 21_600},
+        ],
+        "total_cached_tokens": 55_054,
+        "total_output_tokens": 22_506,
+        "total_thought_tokens": 65_394,
+        "total_tool_use_tokens": 194_811,
+        "grounding_tool_count": [{"type": "google_search", "count": 59}],
+    },
+}
+
+
+def _stable_flash_table():
+    # Flash input and output rates change on 2027-01-01. Price on the first rates.
+    table = load_price_table()
+    flash = {
+        k: v for k, v in table.models["gemini-3.8-flash"].items() if k != "effective_rates"
+    }
+    return replace(table, models={**table.models, "gemini-3.8-flash": flash})
+
+
+def test_gemini_search_is_priced_from_usage_with_cached_and_tool_use_tokens():
+    response = {
+        "status": "completed",
+        "usage": SMOKE_USAGE["gemini.search"],
+        "steps": [{"type": "model_output"}],
+    }
+    cost = _cost(profile("gemini.search"), [response], 1, table=_stable_flash_table())
+    # Cached tokens exceed the prompt count, so they are priced apart from it.
+    # URL Context is enabled, so the tool-use tokens bill as input.
+    tokens = (3_236 + 166_060) * 0.75 + 127_193 * 0.075 + (3_459 + 6_058) * 3.75
+    assert cost["basis"] == "list (queries counted)"
+    assert cost["usd"] == pytest.approx(tokens / 1e6 + 8 * 0.014)
+    assert cost["tool_counts"] == {"searches": 8}
+    assert cost["price_source"] == "https://aistudio.google.com/docs/pricing"
+    assert cost["price_as_of"] == "2026-12-12" and "estimate_reason" not in cost
+
+
+@pytest.mark.parametrize(
+    ("arm", "searches", "estimate"),
+    [("gemini.research", 12, 2.0), ("gemini.research.max", 59, 5.0)],
+)
+def test_gemini_agents_keep_the_estimate_and_say_why(arm, searches, estimate):
+    response = {
+        "status": "completed",
+        "agent": profile(arm).params["agent"],
+        "usage": SMOKE_USAGE[arm],
+    }
+    cost = _cost(profile(arm), [response], 1)
+    assert cost["basis"] == "estimate" and cost["usd"] == estimate
+    assert f"no published rate for agent {profile(arm).params['agent']}" in cost["estimate_reason"]
+    # The vendor's tool count survives the estimate.
+    assert cost["tool_counts"] == {"searches": searches}
+
+
+def test_gemini_search_count_prefers_the_vendor_tool_count():
+    base = {"usage": SMOKE_USAGE["gemini.research"], "steps": []}
+    assert _cost(profile("gemini.research"), [base], 1)["tool_counts"] == {"searches": 12}
+    # A response that lists no queries still reports the vendor's count.
+    queries = [{"type": "google_search_call", "arguments": {"queries": ["a", "b"]}}]
+    both = {**base, "steps": queries}
+    assert _cost(profile("gemini.research"), [both], 1)["tool_counts"] == {"searches": 12}
+    # Without the vendor count, the distinct queries are counted as before.
+    bare = {"usage": {"total_input_tokens": 10}, "steps": queries}
+    assert _cost(profile("gemini.research"), [bare], 1)["tool_counts"] == {"searches": 2}
+    mapped = {"usage": {"grounding_tool_count": {"google_search": 4, "google_maps": 9}}}
+    assert _cost(profile("gemini.research"), [mapped], 1)["tool_counts"] == {"searches": 4}
+
+
 def test_credit_rate_comes_from_price_table_and_free_allowance_uses_list_price():
     arm = profile("firecrawl.research")
     table = load_price_table()

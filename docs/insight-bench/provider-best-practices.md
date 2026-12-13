@@ -782,9 +782,11 @@ coverage and per-URL fetch errors.
    hand-picked domains, `site:` operators, Goggles and per-question tuning in the main comparison.
    - Use the verbatim question where supported. Parallel uses the shared objective and keywords.
      Perplexity appends shared keywords to the question.
-   - `writer-v2` saves one output per question with a 1,000-character objective, two or three
-     3–6-word keyword queries, and two to four focused facets naming the key entity. The runner may
-     retry once after validation fails. Stored `writer-v1` inputs serve their pinned runs.
+   - `writer-v3` saves one output per question with a 1,000-character objective, two or three
+     keyword queries, and two to four focused facets naming the key entity. The prompt asks for 3–6
+     words per keyword query and the validator accepts 3–8. It keeps the first compliant phrases
+     verbatim when at least two comply and records the rest as dropped. The runner may retry once
+     after validation fails. Stored `writer-v1` and `writer-v2` inputs serve their pinned runs.
    - Pre-register fan-out over the shared ordered facets and follow-up with one bounded gap check and
      up to two searches. Follow-up results follow the first round. Frozen controls use their archived
      requests.

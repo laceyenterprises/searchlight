@@ -1029,6 +1029,36 @@ def test_permitted_gemini_agent_polls_without_resubmitting_and_prices_known_mode
     assert cell["cost"]["usd"] == pytest.approx(0.01962)
 
 
+def test_permitted_gemini_search_prices_the_smoke_usage_block():
+    arm = "gemini.search"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    response = {
+        "status": "completed",
+        "model": "gemini-3.8-flash",
+        "steps": [{"type": "model_output", "content": [{"type": "text", "text": "Answer."}]}],
+        "usage": {
+            "total_input_tokens": 3_236,
+            "total_cached_tokens": 127_193,
+            "total_output_tokens": 3_459,
+            "total_thought_tokens": 6_058,
+            "total_tool_use_tokens": 166_060,
+            "grounding_tool_count": [{"type": "google_search", "count": 8}],
+        },
+    }
+    cell = _execute(
+        arm,
+        _resolver(SEW_GEMINI_API_KEY=KEY),
+        Transport(response),
+        profile=parse_profile(doc, "fixture"),
+    )
+    tokens = (3_236 + 166_060) * 0.75 + 127_193 * 0.075 + (3_459 + 6_058) * 3.75
+    assert cell["cost"]["basis"] == "computed_list"
+    assert cell["cost"]["usd"] == pytest.approx(tokens / 1e6 + 8 * 0.014)
+    assert cell["cost"]["price_as_of"] == "2026-12-12"
+    assert cell["tool_counts"]["searches"] == 8
+
+
 def test_codex_whitespace_last_message_cannot_be_stored_as_a_successful_answer(
     monkeypatch,
 ):

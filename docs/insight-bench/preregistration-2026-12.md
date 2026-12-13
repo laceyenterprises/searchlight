@@ -62,7 +62,7 @@ separate drift comparison.
 
 Pin Claude Code with `claude-sonnet-5-5` for the writer and extractor and `claude-opus-5-5` for the
 judge. Set the blind seed to **20261212**. The method pins below reflect the implementation and
-are pending operator approval before paid smoke. Use `writer-v2`, `insight-run-v6`, `insight-native-v2`,
+are pending operator approval before paid smoke. Use `writer-v3`, `insight-run-v6`, `insight-native-v2`,
 `extract-v2` in per-result mode, `render-v5`, `insight-grade-v1`, `insight-cluster-v5`,
 `insight-verify-v2` and `insight-report-v4`. Save the exact supplied and reported model identities and
 all method versions. Search uses at most eight claims per result and 60 per cell. Answers use 60.
@@ -117,6 +117,26 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   November controls retain their archived brief. The report must disclose that December-vs-November
   research deltas include the brief change. The comparisons, method and grader pins, seed, budget
   and stopping rules remain as specified above.
+- **2026-12-12, writer limits and Gemini accounting (SLOPT-12).** The paid smoke on Q01 showed
+  writer arms losing whole questions to the writer's mechanical limits: the five search arms that
+  use the shared query writer failed with `writer_invalid`. An offline writer sweep of both sets
+  (48 questions, one attempt plus one correction each, same prompt, model and auth) found that
+  `writer-v2` left 15 of 48 questions usable within two attempts. Keeping the compliant phrases
+  when at least two comply raised that to 35 of 48, and widening the keyword limit to 3–8 words
+  raised it to 42 of 48. Both together left 48 of 48 usable, 46 on the first attempt. The model
+  wrote 5 to 7 words per phrase in most replies, and three or four phrases per reply. The pin
+  changes from `writer-v2` to `writer-v3`, as updated under "Grading and budgets". The prompt text
+  is unchanged and still asks for 3–6 words, and `writer-v3` accepts up to 8, keeps the first
+  compliant phrases verbatim, never edits text, and records what it drops. Corrections now name
+  the phrase and its position, and a `writer_invalid` cell records the final violation text.
+  The same smoke showed Gemini cells booking flat estimates although their usage was returned, and
+  the Gemini research cells reporting zero searches. Gemini search is now priced from usage at
+  the published `gemini-3.8-flash` rates, including the cached rate, and the Google Search fee
+  per call, read from the Gemini API pricing page on 2026-12-12. The pricing page gives no rate
+  for the Deep Research agents, so those cells keep their estimate and record the reason. Search
+  counts for all Gemini cells come from the usage block's `grounding_tool_count`. No paid study
+  data had been collected. Operator approval of the changed pin is pending and must be recorded
+  before paid smoke resumes.
 - **2026-12-12, grading at study scale (SLOPT-13).** The Q01 smoke of the software-factories set
   graded one 34-arm question with the pinned extractor and judge. Extraction finished, but
   clustering did not: one 34-arm question produced 215,663 candidate pairs from 1,462 distinct

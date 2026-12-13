@@ -224,7 +224,34 @@ def _parallel_cost(
     return total
 
 
-def _native_tokens(vendor: str, evidence: Mapping) -> tuple[dict, dict]:
+def grounding_search_count(usage: Any) -> int | None:
+    """Count Google Search calls from an Interactions ``grounding_tool_count``.
+
+    The field is a list of ``{"type", "count"}`` entries. A mapping of type to
+    count and a bare integer are read too. ``None`` means the field is absent,
+    so callers fall back to the distinct queries found in the response.
+    """
+    value = _mapping(usage).get("grounding_tool_count")
+    if type(value) is int and value >= 0:
+        return value
+    if isinstance(value, Mapping):
+        entries = [{"type": kind, "count": count} for kind, count in value.items()]
+    elif isinstance(value, list):
+        entries = _objects(value)
+    else:
+        return None
+    return sum(
+        entry["count"]
+        for entry in entries
+        if entry.get("type") == "google_search"
+        and type(entry.get("count")) is int
+        and entry["count"] >= 0
+    )
+
+
+def _native_tokens(
+    vendor: str, evidence: Mapping, *, tool_use_billed: bool = False
+) -> tuple[dict, dict]:
     usage = _mapping(evidence.get("usage"))
     input_tokens, output = usage.get("input_tokens"), usage.get("output_tokens")
     cached = _mapping(usage.get("input_tokens_details")).get("cached_tokens", 0)
@@ -271,7 +298,8 @@ def _native_tokens(vendor: str, evidence: Mapping) -> tuple[dict, dict]:
             searches = usage.get("num_server_side_tools_used")
         tool_counts = {"searches": searches}
     else:
-        if "grounding_query_count" not in evidence:
+        searches = grounding_search_count(usage)
+        if searches is None and "grounding_query_count" not in evidence:
             return {}, {}
         if "usageMetadata" in evidence:
             usage = _mapping(evidence["usageMetadata"])
@@ -296,7 +324,20 @@ def _native_tokens(vendor: str, evidence: Mapping) -> tuple[dict, dict]:
                 usage.get("total_cached_tokens", 0),
                 usage.get("total_thought_tokens", 0),
             )
-        tool_counts = {"searches": evidence["grounding_query_count"]}
+            if type(input_tokens) is int and type(cached) is int:
+                if cached > input_tokens:
+                    # Cached tokens cannot be part of a smaller prompt count, so
+                    # this response reports them apart from the prompt tokens.
+                    input_tokens += cached
+            if tool_use_billed:
+                tool_input = usage.get("total_tool_use_tokens", 0)
+                if type(input_tokens) is int and type(tool_input) is int:
+                    input_tokens += tool_input
+        tool_counts = {
+            "searches": (
+                searches if searches is not None else evidence["grounding_query_count"]
+            )
+        }
     if any(
         type(n) is not int or n < 0
         for n in (input_tokens, output, cached, cache_write, thinking)
@@ -330,8 +371,9 @@ def _native_cost(
     table: PriceTable,
     *,
     on_date: date | None = None,
+    tool_use_billed: bool = False,
 ) -> tuple[float | None, dict]:
-    tokens, counts = _native_tokens(vendor, evidence)
+    tokens, counts = _native_tokens(vendor, evidence, tool_use_billed=tool_use_billed)
     model = (
         evidence.get("modelVersion") or evidence.get("model") or request.get("model")
     )
@@ -358,6 +400,25 @@ def _native_cost(
             return None, counts
         amount += count * (rate or 0)
     return amount, counts
+
+
+def _gemini_estimate_reason(
+    profile: Profile, evidence: Mapping, request: Mapping, table: PriceTable
+) -> str:
+    """Say why a Gemini cell keeps its estimate instead of priced usage."""
+    model = (
+        evidence.get("modelVersion") or evidence.get("model") or request.get("model")
+    )
+    agent = evidence.get("agent") or profile.params.get("agent")
+    if isinstance(model, str) and model in table.models:
+        return f"usage for {model} is incomplete or malformed"
+    if isinstance(agent, str) and (not isinstance(model, str) or model == agent):
+        return (
+            f"no published rate for agent {agent}: the pricing page bills agent "
+            "inference at standard list rates without naming the model or giving "
+            "a per-token or per-task agent rate"
+        )
+    return f"no published rate for model {model if isinstance(model, str) else 'unknown'}"
 
 
 def _native_vendor(profile: Profile) -> str | None:
@@ -406,7 +467,19 @@ def price_usage(
         ):
             direct = ticks / 10_000_000_000
         if vendor:
-            token_amount, counts = _native_cost(vendor, evidence, request, table, on_date=on_date)
+            token_amount, counts = _native_cost(
+                vendor,
+                evidence,
+                request,
+                table,
+                on_date=on_date,
+                # Search-retrieved tokens are not billed. URL Context ones are
+                # billed as input, and the usage block cannot tell them apart.
+                tool_use_billed=any(
+                    tool.get("type") == "url_context"
+                    for tool in _objects(profile.params.get("tools"))
+                ),
+            )
             if counts:
                 extra["tool_counts"] = {
                     key: extra.get("tool_counts", {}).get(key, 0) + n
@@ -447,6 +520,14 @@ def price_usage(
             amount = token_amount
             if vendor == "gemini":
                 basis = COUNTED_QUERIES
+                entry = table.vendors.get("gemini", {})
+                if amount is not None:
+                    extra["price_source"] = entry.get("source")
+                    extra["price_as_of"] = entry.get("as_of")
+                else:
+                    extra["estimate_reason"] = _gemini_estimate_reason(
+                        profile, evidence, request, table
+                    )
         if amount is not None:
             usd += amount
             priced += 1

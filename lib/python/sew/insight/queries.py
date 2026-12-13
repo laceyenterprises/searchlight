@@ -12,8 +12,17 @@ from .catalog import InsightError, Profile, Shared, slots
 from .http_receipts import collect_warnings
 from .receipts import PENDING_KEY, full_response
 
-WRITER_VERSION = "writer-v2"
+WRITER_VERSION = "writer-v3"
+# Saved outputs and run manifests pin their own writer version. Older versions keep
+# their original validator so a pinned run resumes exactly as it began.
+WRITER_VERSIONS = ("writer-v1", "writer-v2", WRITER_VERSION)
+FACET_WRITERS = frozenset({"writer-v2", WRITER_VERSION})
 MAX_QUERY_CHARS = 200
+# The shared prompt asks for keyword phrases of 3 to 6 words (it targets the upper
+# end). The model overshoots that regularly and an offline sweep showed 7 and 8 word
+# phrases are otherwise sound, so writer-v3 accepts 3 to 8 and leaves the prompt alone.
+PROMPT_WORDS = (3, 6)
+MAX_KEYWORD_WORDS = 8
 MAX_RESULTS = 10
 GAP_CALL_ESTIMATE_USD = 0.01
 SITE_OPERATOR = re.compile(r"\bsite\s*:", re.IGNORECASE)
@@ -35,7 +44,90 @@ GAP_PROMPT = (
 
 
 def validate_writer_reply(reply: Any) -> dict[str, Any]:
-    """Check the shape and mechanical limits without truncating the reply."""
+    """Check a writer-v3 reply, keeping its compliant phrases verbatim.
+
+    The objective must meet its limits. Each phrase list keeps its first compliant,
+    distinct phrases up to the cap, exactly as written, provided at least two comply.
+    A reply with surplus or non-compliant phrases still succeeds on that condition
+    and records each dropped phrase under ``dropped`` as
+    ``{"field", "index", "text", "reason"}``. ``index`` is the phrase's zero-based
+    position in the reply's array. Phrase text is never truncated or rewritten.
+    """
+    if not isinstance(reply, Mapping):
+        raise ValueError("reply must be a JSON object")
+    violations = []
+    objective = reply.get("objective")
+    if not isinstance(objective, str) or not objective.strip() or len(objective) > 1000:
+        violations.append(
+            "objective must be non-empty text of at most 1,000 characters"
+        )
+    cleaned, dropped = {}, []
+    for field, low, high in (("keyword_queries", 2, 3), ("facets", 2, 4)):
+        entries = reply.get(field)
+        if not isinstance(entries, list):
+            violations.append(f"{field} must be an array of {low}–{high} strings")
+            continue
+        kept, seen, problems = [], set(), []
+        for index, text in enumerate(entries):
+            reason = _phrase_problem(field, text)
+            key = " ".join(text.split()).casefold() if isinstance(text, str) else None
+            if reason is None and key in seen:
+                reason = "duplicates an earlier phrase"
+            if reason is None and len(kept) == high:
+                reason = f"is beyond the first {high} compliant phrases"
+            if reason is None:
+                kept.append(text)
+                seen.add(key)
+                continue
+            problems.append(
+                f'{field} phrase {index + 1} of {len(entries)} ("{_shown(text)}") {reason}'
+            )
+            dropped.append(
+                {
+                    "field": field,
+                    "index": index,
+                    "text": text if isinstance(text, str) else str(text),
+                    "reason": reason,
+                }
+            )
+        if len(kept) < low:
+            violations.append(
+                f"{field} needs at least {low} compliant phrases but "
+                f"{len(kept)} of {len(entries)} complied"
+                + (": " + "; ".join(problems) if problems else "")
+            )
+        cleaned[field] = kept
+    if violations:
+        raise ValueError(", ".join(violations))
+    return {
+        "objective": objective.strip(),
+        **cleaned,
+        **({"dropped": dropped} if dropped else {}),
+    }
+
+
+def _shown(text: Any) -> str:
+    text = text if isinstance(text, str) else str(text)
+    return text if len(text) <= 60 else text[:57] + "..."
+
+
+def _phrase_problem(field: str, text: Any) -> str | None:
+    if not isinstance(text, str) or not text.strip():
+        return "must be non-empty text"
+    if len(text) > MAX_QUERY_CHARS:
+        return f"is over {MAX_QUERY_CHARS} characters"
+    words = len(text.split())
+    if field == "keyword_queries" and not (
+        PROMPT_WORDS[0] <= words <= MAX_KEYWORD_WORDS
+    ):
+        return f"has {words} words, expected {PROMPT_WORDS[0]}–{PROMPT_WORDS[1]}"
+    if SITE_OPERATOR.search(text):
+        return "must omit site: operators"
+    return None
+
+
+def _validate_writer_v2(reply: Any) -> dict[str, Any]:
+    """Check writer-v2 strictly: any phrase outside the limits rejects the reply."""
     if not isinstance(reply, Mapping):
         raise ValueError("reply must be a JSON object")
     violations = []
@@ -100,9 +192,12 @@ def write_queries(
 ) -> dict[str, Any]:
     """Write one shared set of inputs, with at most one corrective retry."""
     version = shared.writer_version
-    if version not in {"writer-v1", WRITER_VERSION}:
+    if version not in WRITER_VERSIONS:
         raise InsightError(f"unknown query-writer version {version!r}")
-    v2 = version == WRITER_VERSION
+    facets = version in FACET_WRITERS
+    validate = (
+        validate_writer_reply if version == WRITER_VERSION else _validate_writer_v2
+    )
     instructions = (
         shared.writer_prompt.replace("{{QUERY}}", str(question["text"])) + instruction
     )
@@ -110,7 +205,7 @@ def write_queries(
     error = "no attempts"
     for _ in range(min(attempts, 2)):
         contract = {"objective": "<string>", "keyword_queries": ["<string>"]}
-        if v2:
+        if facets:
             contract["facets"] = ["<string>"]
         try:
             reply = model(
@@ -119,11 +214,11 @@ def write_queries(
                     "response_contract": contract,
                 }
             )
-            output = validate_writer_reply(reply) if v2 else _writer_v1(reply)
+            output = validate(reply) if facets else _writer_v1(reply)
             return {"writer_version": version, **output}
         except (KeyError, TypeError, ValueError) as exc:
             error = str(exc)
-            if v2:
+            if facets:
                 correction = (
                     f"\n\nCorrect these violations from the previous reply: {error}."
                 )
@@ -267,7 +362,7 @@ def retrieve_rounds(
     """Run the planned searches and assemble the evidence and per-query audit."""
     facets = values.get("FACETS")
     if not facets:
-        raise InsightError("query variants require facets from writer-v2")
+        raise InsightError("query variants require facets from writer-v2 or later")
     if profile.followup and gap_model is None:
         raise InsightError("followup requires a bounded query model")
 
