@@ -63,7 +63,7 @@ separate drift comparison.
 Pin Claude Code with `claude-sonnet-5-5` for the writer and extractor and `claude-opus-5-5` for the
 judge. Set the blind seed to **20261212**. The method pins below reflect the implementation and
 are pending operator approval before paid smoke. Use `writer-v2`, `insight-run-v6`, `insight-native-v2`,
-`extract-v2` in per-result mode, `render-v5`, `insight-grade-v1`, `insight-cluster-v4`,
+`extract-v2` in per-result mode, `render-v5`, `insight-grade-v1`, `insight-cluster-v5`,
 `insight-verify-v2` and `insight-report-v4`. Save the exact supplied and reported model identities and
 all method versions. Search uses at most eight claims per result and 60 per cell. Answers use 60.
 
@@ -151,3 +151,23 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   rendered as "answer unavailable: receipt truncated", flagged `truncated_receipt`, and its claims
   are not extracted. The lost smoke cell is reported as a smoke receipt whose answer is
   unavailable.
+- **2026-12-13, clustering by representatives (SLOPT-15).** The Q01 smoke of the
+  software-factories set graded one 34-arm question under `insight-cluster-v4`: 1,605 claims, 6,581
+  candidate pairs and 1,617 judged pairs. The judge's equivalence calls held up on inspection, but
+  v4 merged by the transitive closure of pairwise "same" verdicts. With about 30 arms restating the
+  same dozen facts, that closure percolated and produced one cluster of 1,286 of 1,605 claims
+  across all 34 arms, mixing plainly distinct findings. The next largest cluster had 20 claims. The
+  published November study (150 to 310 claims per question) had largest clusters of 3 to 29, so
+  scale caused the collapse. The loss was precision, not recall: in a measured sample, only 3 of
+  108 judged-equivalent pairs that v4 never proposed ended in different clusters. We changed the
+  grader before any study data was graded. Each cluster now has a representative claim, and two
+  clusters merge only when the judge says their two representatives are equivalent, so a chain of
+  pairwise paraphrases no longer joins its ends. The merged cluster keeps the representative of the
+  larger cluster, with ties going to the lower claim index. Candidate pairs, still from the v4
+  generator and unchanged, are processed in descending similarity in place of a seeded shuffle.
+  Each round maps its candidates to their current representative pairs, skips same-cluster and
+  already-judged pairs, judges the rest concurrently and applies merges in candidate order,
+  re-queuing a candidate whose representative was absorbed. The judge prompt, extraction, verify,
+  value and report steps are unchanged. The cluster pin changes from `insight-cluster-v4` to
+  `insight-cluster-v5`; the pin list in "Grading and budgets" is updated. No study data had been
+  graded. Operator approval of the changed pin is pending.

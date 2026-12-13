@@ -47,7 +47,7 @@ from .receipts import is_truncated_receipt, read_cell
 from .run import RUN_VERSION, now, read_cells, read_json, write_json
 
 GRADE_VERSION = "insight-grade-v1"
-CLUSTER_VERSION = "insight-cluster-v4"
+CLUSTER_VERSION = "insight-cluster-v5"
 VERIFY_VERSION = "insight-verify-v2"
 EXTRACT_V1 = "extract-v1"
 EXTRACT_V2 = "extract-v2"
@@ -71,6 +71,9 @@ STANCE_PAIR_JACCARD = 0.2
 PAIR_FLOOR = 0.15
 NUMBER_POSTING_CAP = 6
 BATCH = 50
+# A cluster round judges up to BATCH * ROUND_BATCHES candidates. It does not depend on
+# --workers, which only sets how many of the round's batches run at once.
+ROUND_BATCHES = 8
 
 Model = Callable[[Mapping[str, Any]], Mapping[str, Any]]
 
@@ -620,13 +623,26 @@ def cluster_claims(
     announce: Callable[[str], None] | None = None,
     workers: int = 1,
 ) -> tuple[list[list[str]], int]:
-    """Union-find over exact duplicates and model-confirmed equivalent pairs.
+    """Agglomerative clustering through representatives (insight-cluster-v5).
 
-    Candidates are judged in rounds of ``workers`` batches. Each round filters its
-    batches against the clusters as they stood when the round began, judges the
-    batches concurrently, and applies the merges in batch order, so the result does
-    not depend on thread timing. Progress is recorded after every round.
+    Exact duplicates fold first. Every cluster then has one representative claim,
+    and two clusters merge only when the judge says their two representatives are
+    equivalent, so a chain A~B~C~D cannot join A and D unless a representative
+    comparison says so. The representative of a merged cluster is that of the larger
+    cluster, ties going to the lower claim index.
+
+    Candidates come from ``candidate_pairs`` in descending similarity. Each round
+    takes the next ``BATCH * ROUND_BATCHES`` candidates, maps them to their current
+    representative pairs, drops same-cluster pairs, duplicates and pairs already in
+    the verdict cache, judges the rest in batches (concurrently over ``workers``),
+    and applies the merges in candidate order. A merge applies only while both
+    representatives still represent distinct clusters; otherwise the candidate is
+    re-queued for the next round. Round contents never depend on ``workers``, so the
+    clusters do not either. ``rng`` is unused: the order is fully determined.
+    Progress is recorded after every round. If a batch fails, the checkpoint
+    saves successful verdicts and resumes from the start of that round.
     """
+    del rng  # kept for the caller's signature; v5 has no random step
     parent = list(range(len(claims)))
 
     def find(i: int) -> int:
@@ -647,42 +663,87 @@ def cluster_claims(
         if key in seen:
             parent[find(i)] = find(seen[key])
         seen.setdefault(key, i)
-    reps = list(seen.values())
+    distinct = list(seen.values())
     pairs = [
-        (reps[i], reps[j]) for i, j, _ in candidate_pairs([claims[i] for i in reps])
+        (distinct[i], distinct[j])
+        for i, j, _ in candidate_pairs([claims[i] for i in distinct])
     ]
-    rng.shuffle(pairs)
 
-    def groups() -> list[list[str]]:
+    # Cluster state over claim indices: the representative and the size of each
+    # root. Duplicate folding above fixed the starting roots; the first distinct
+    # claim of each text is the representative of its folded cluster.
+    size = [0] * len(claims)
+    for i in range(len(claims)):
+        size[find(i)] += 1
+    rep_of = {find(i): i for i in distinct}  # root -> representative claim index
+    is_rep = {i: find(i) for i in distinct}  # representative -> its root
+
+    ids = {c["id"]: i for i, c in enumerate(claims)}
+    verdicts: dict[tuple[int, int], int] = {}
+    judged = scanned = requeued = 0
+    requeue: list[int] = []  # candidate positions taken earlier and still unresolved
+    if checkpoint:
+        # Restore clusters and their representatives from the checkpoint.
+        rep_of, is_rep = {}, {}
+        for cluster in checkpoint["clusters"]:
+            members = [ids[cid] for cid in cluster["members"]]
+            root = members[0]
+            for member in members[1:]:
+                parent[find(member)] = find(root)
+            root = find(root)
+            size[root] = len(members)
+            rep = ids[cluster["representative"]] if cluster.get("representative") else min(members)
+            rep_of[root] = rep
+            is_rep[rep] = root
+        for a, b, same in checkpoint.get("verdicts", []):
+            verdicts[_key(ids[a], ids[b])] = int(same)
+        judged = checkpoint.get("rep_pairs_judged", checkpoint["pairs_judged"])
+        scanned = checkpoint.get("pairs_scanned", 0)
+        requeued = checkpoint.get("requeued", 0)
+        requeue = list(checkpoint.get("requeue", []))
+
+    def clusters() -> list[tuple[list[str], str]]:
         members: dict[int, list[str]] = {}
         for i, c in enumerate(claims):
             members.setdefault(find(i), []).append(c["id"])
-        return sorted((sorted(g) for g in members.values()), key=lambda g: g[0])
+        return sorted(
+            ((sorted(g), claims[rep_of[r]]["id"]) for r, g in members.items()),
+            key=lambda gr: gr[0][0],
+        )
 
-    judged = scanned = 0
-    if checkpoint:
-        indices = {c["id"]: i for i, c in enumerate(claims)}
-        for cluster in checkpoint["clusters"]:
-            root, *members = (indices[cid] for cid in cluster["members"])
-            for member in members:
-                parent[find(member)] = find(root)
-        judged = checkpoint["pairs_judged"]
-        scanned = checkpoint.get("pairs_scanned", judged)
+    def distribution() -> dict[str, Any]:
+        sizes = sorted((len(g) for g, _ in clusters()), reverse=True)
+        return {
+            "largest": sizes[:5],
+            "singletons": sum(1 for n in sizes if n == 1),
+            "clusters": len(sizes),
+        }
 
     def record() -> None:
-        if record_progress is not None:
-            record_progress(
-                {
-                    "groups": groups(),
-                    "pairs_considered": len(pairs),
-                    "pairs_judged": judged,
-                    "pairs_scanned": scanned,
-                    "truncated": scanned < len(pairs),
-                }
-            )
+        if record_progress is None:
+            return
+        groups = clusters()
+        record_progress(
+            {
+                "groups": [g for g, _ in groups],
+                "representatives": [r for _, r in groups],
+                "pairs_considered": len(pairs),
+                "pairs_judged": judged,
+                "rep_pairs_judged": judged,
+                "requeued": requeued,
+                "pairs_scanned": scanned,
+                "requeue": list(requeue),
+                "verdicts": [
+                    [claims[i]["id"], claims[j]["id"], same]
+                    for (i, j), same in sorted(verdicts.items())
+                ],
+                "cluster_sizes": distribution(),
+                "truncated": bool(requeue) or scanned < len(pairs),
+            }
+        )
 
     def request(batch: Sequence[tuple[int, int]]) -> tuple[list[str], dict[str, Any]]:
-        """Labels and the blinded payload for one batch of pairs."""
+        """Labels and the blinded payload for one batch of representative pairs."""
         labels = [f"p{n + 1}" for n in range(len(batch))]
         payload = {
             "instructions": EQUIVALENT,
@@ -693,29 +754,51 @@ def cluster_claims(
         assert_blind(payload, arm_ids)
         return labels, payload
 
+    def current(i: int, j: int) -> tuple[int, int] | None:
+        """The candidate's representative pair, or None when already one cluster."""
+        ri, rj = find(i), find(j)
+        if ri == rj:
+            return None
+        return _key(rep_of[ri], rep_of[rj])
+
+    def merge(a: int, b: int) -> None:
+        """Join the clusters represented by ``a`` and ``b``; the larger one keeps its representative."""
+        ra, rb = is_rep[a], is_rep[b]
+        # Larger cluster wins; ties go to the lower claim index.
+        keep, drop = (a, b) if (-size[ra], a) < (-size[rb], b) else (b, a)
+        rk, rd = is_rep[keep], is_rep[drop]
+        parent[rd] = rk
+        size[rk] += size[rd]
+        del is_rep[drop], rep_of[rd]
+
     if announce is not None:
-        remaining = -(-(len(pairs) - scanned) // BATCH)
+        remaining = -(-(len(pairs) - scanned + len(requeue)) // BATCH)
         announce(
-            f"{len(reps)} distinct claims, {len(pairs)} candidate pairs, "
-            f"up to {remaining} judge calls"
+            f"{len(distinct)} distinct claims, {len(pairs)} candidate pairs, "
+            f"unfiltered batch count before re-queuing is {remaining}"
             + (f" (resuming after {scanned} pairs)" if scanned else "")
         )
     record()
     width = max(1, workers)
     pool = ThreadPoolExecutor(max_workers=width) if width > 1 else None
     try:
-        while scanned < len(pairs):
-            chunks = [
-                pairs[start : min(start + BATCH, len(pairs))]
-                for start in range(scanned, min(scanned + width * BATCH, len(pairs)), BATCH)
-            ]
-            # Filter against the clusters at the start of the round.
-            work = [[(i, j) for i, j in chunk if find(i) != find(j)] for chunk in chunks]
-            jobs = []
-            for batch in work:
-                if batch:
-                    labels, payload = request(batch)
-                    jobs.append((batch, labels, payload))
+        while scanned < len(pairs) or requeue:
+            fresh = min(len(pairs), scanned + max(0, BATCH * ROUND_BATCHES - len(requeue)))
+            taken = requeue + list(range(scanned, fresh))
+            # Map the round to representative pairs as the clusters stand now.
+            mapped: dict[int, tuple[int, int]] = {}
+            to_judge: list[tuple[int, int]] = []
+            queued: set[tuple[int, int]] = set()
+            for position in taken:
+                rep_pair = current(*pairs[position])
+                if rep_pair is None:
+                    continue
+                mapped[position] = rep_pair
+                if rep_pair not in verdicts and rep_pair not in queued:
+                    queued.add(rep_pair)
+                    to_judge.append(rep_pair)
+            batches = [to_judge[start : start + BATCH] for start in range(0, len(to_judge), BATCH)]
+            jobs = [(batch, *request(batch)) for batch in batches]
             outcomes: list[tuple[Any, BaseException | None]] = []
             if pool is None:
                 for _, labels, payload in jobs:
@@ -734,30 +817,51 @@ def cluster_claims(
                         outcomes.append((future.result(), None))
                     except Exception as exc:
                         outcomes.append((None, exc))
-            # Apply in batch order, stopping at the first failure so a resume
-            # re-judges that batch and everything after it.
             failure = None
-            job_at = 0
-            for chunk, batch in zip(chunks, work):
-                if batch:
-                    same, error = outcomes[job_at]
-                    if error is not None:
-                        failure = error
-                        break
-                    labels = jobs[job_at][1]
-                    for lab, (i, j) in zip(labels, batch):
-                        if same[lab]:
-                            parent[find(j)] = find(i)
-                    judged += len(batch)
-                    job_at += 1
-                scanned += len(chunk)
-            record()
+            for (batch, labels, _), (same, error) in zip(jobs, outcomes):
+                if error is not None:
+                    failure = failure or error
+                    continue
+                for lab, rep_pair in zip(labels, batch):
+                    verdicts[rep_pair] = same[lab]
+                judged += len(batch)
+            # Keep the round's starting clusters and candidate positions until all
+            # verdicts are available. Resume maps the same round and reuses the cache.
             if failure is not None:
+                record()
                 raise failure
+
+            left: list[int] = []
+            for position, rep_pair in mapped.items():
+                i, j = pairs[position]
+                if find(i) == find(j):
+                    continue
+                if not verdicts[rep_pair]:
+                    continue
+                a, b = rep_pair
+                if a in is_rep and b in is_rep:
+                    merge(a, b)
+                else:
+                    requeued += 1
+                    left.append(position)
+            requeue = sorted(left)
+            scanned = fresh
+            record()
     finally:
         if pool is not None:
             pool.shutdown(wait=True)
-    return groups(), judged
+    if announce is not None:
+        sizes = distribution()
+        announce(
+            f"{len(pairs)} candidate pairs, {judged} representative pairs judged, "
+            f"{requeued} requeued; largest clusters {sizes['largest']}, "
+            f"{sizes['singletons']} singletons"
+        )
+    return [g for g, _ in clusters()], judged
+
+
+def _key(i: int, j: int) -> tuple[int, int]:
+    return (i, j) if i < j else (j, i)
 
 
 # --------------------------------------------------------------------------
@@ -1434,14 +1538,15 @@ def grade_run(
 
             def record(stats):
                 groups = stats.pop("groups")
+                reps = stats.pop("representatives")
                 latest.update(
                     digest=digest,
                     version=CLUSTER_VERSION,
                     **stats,
                     pairs_checked=stats["pairs_judged"],
                     clusters=[
-                        {"id": f"{qid}-k{n + 1}", "members": g}
-                        for n, g in enumerate(groups)
+                        {"id": f"{qid}-k{n + 1}", "members": g, "representative": r}
+                        for n, (g, r) in enumerate(zip(groups, reps))
                     ],
                 )
                 save(out, latest)

@@ -1,4 +1,7 @@
-"""Bounded, deterministic, resumable clustering on synthetic claims (insight-cluster-v4)."""
+"""Bounded candidate generation (insight-cluster-v4 rules) and cluster rounds on synthetic claims.
+
+The merge rule itself is covered in test_insight_cluster_v5.py.
+"""
 
 import random
 import re
@@ -162,31 +165,6 @@ def test_identical_replies_give_identical_clusters_for_any_timing(small_batches)
     assert runs[0] == runs[1] == runs[2]
 
 
-def test_rounds_filter_against_the_state_at_round_start(monkeypatch):
-    monkeypatch.setattr(grade, "BATCH", 1)
-    monkeypatch.setattr(
-        grade, "candidate_pairs", lambda _: [(0, 1, 1), (1, 2, 1), (0, 2, 1)]
-    )
-
-    class Ordered:
-        def shuffle(self, _):
-            pass
-
-    claims = [{"id": f"x{i}", "text": f"item {i}"} for i in range(3)]
-    judged = []
-
-    def judge(payload):
-        judged.append([(p["a"], p["b"]) for p in payload["pairs"]])
-        return {"same": dict.fromkeys((p["p"] for p in payload["pairs"]), 1)}
-
-    groups, _ = grade.cluster_claims(
-        judge, claims, rng=Ordered(), arm_ids=[], workers=2
-    )
-    # Round one judges (0,1) and (1,2) together; round two skips the merged (0,2).
-    assert len(judged) == 2
-    assert groups == [["x0", "x1", "x2"]]
-
-
 class Stop(Exception):
     pass
 
@@ -207,7 +185,13 @@ def test_stopped_run_resumes_to_the_uninterrupted_clusters(small_batches, worker
         _cluster(claims, first, workers, record_progress=stop_after_three_rounds)
     stats = saved[-1]
     assert stats["truncated"] and 0 < stats["pairs_scanned"] < stats["pairs_considered"]
-    checkpoint = {**stats, "clusters": [{"members": g} for g in stats["groups"]]}
+    checkpoint = {
+        **stats,
+        "clusters": [
+            {"members": g, "representative": r}
+            for g, r in zip(stats["groups"], stats["representatives"])
+        ],
+    }
     resumed = Judge(truth)
     lines = []
     groups, judged = _cluster(
@@ -218,57 +202,6 @@ def test_stopped_run_resumes_to_the_uninterrupted_clusters(small_batches, worker
     assert len(set(first.pairs + resumed.pairs)) == len(first.pairs + resumed.pairs)
     assert judged == len(first.pairs) + len(resumed.pairs)
     assert "resuming after" in lines[0]
-
-
-def test_failed_batch_stops_the_round_and_is_rejudged_on_resume(small_batches):
-    claims, truth = _groups_and_claims()
-    expected, _ = _cluster(claims, Judge(truth), 3)
-    calls, saved = [], []
-
-    def flaky(payload):
-        calls.append(payload)
-        if len(calls) == 7:
-            raise grade.InsightError("fixture failure")
-        return Judge(truth)(payload)
-
-    with pytest.raises(grade.InsightError, match="fixture failure"):
-        _cluster(claims, flaky, 1, record_progress=saved.append)
-    stats = saved[-1]
-    assert stats["truncated"] and stats["pairs_scanned"] == 6 * 4
-    checkpoint = {**stats, "clusters": [{"members": g} for g in stats["groups"]]}
-    assert _cluster(claims, Judge(truth), 3, checkpoint=checkpoint)[0] == expected
-
-
-def test_concurrent_round_checkpoints_only_the_prefix_before_failure(monkeypatch):
-    claims = [{"id": str(i), "text": f"Claim {i}."} for i in range(6)]
-    monkeypatch.setattr(grade, "BATCH", 1)
-    monkeypatch.setattr(grade, "candidate_pairs", lambda _: [(0, 1, 1), (2, 3, 1), (4, 5, 1)])
-    monkeypatch.setattr(random.Random, "shuffle", lambda self, pairs: None)
-    calls, saved = [], []
-
-    def flaky(payload):
-        text = payload["pairs"][0]["a"]
-        calls.append(text)
-        if text == "Claim 2.":
-            raise grade.InsightError("fixture failure")
-        return {"same": {"p1": 1}}
-
-    with pytest.raises(grade.InsightError, match="fixture failure"):
-        _cluster(claims, flaky, 3, record_progress=saved.append)
-    assert sorted(calls) == ["Claim 0.", "Claim 2.", "Claim 4."]
-    stats = saved[-1]
-    assert stats["truncated"] and stats["pairs_scanned"] == stats["pairs_judged"] == 1
-    checkpoint = {**stats, "clusters": [{"members": group} for group in stats["groups"]]}
-    calls.clear()
-
-    def recovered(payload):
-        calls.append(payload["pairs"][0]["a"])
-        return {"same": {"p1": 1}}
-
-    assert _cluster(claims, recovered, 3, checkpoint=checkpoint) == (
-        [["0", "1"], ["2", "3"], ["4", "5"]], 3
-    )
-    assert sorted(calls) == ["Claim 2.", "Claim 4."]
 
 
 def test_scale_line_precedes_the_first_judge_call(small_batches):
@@ -285,7 +218,8 @@ def test_scale_line_precedes_the_first_judge_call(small_batches):
     line = events[0]
     assert line != "judge" and events.count(line) == 1
     match = re.fullmatch(
-        r"(\d+) distinct claims, (\d+) candidate pairs, up to (\d+) judge calls", line
+        r"(\d+) distinct claims, (\d+) candidate pairs, "
+        r"unfiltered batch count before re-queuing is (\d+)", line
     )
     assert match and int(match[1]) == len(claims)
     assert int(match[3]) == -(-int(match[2]) // grade.BATCH)
