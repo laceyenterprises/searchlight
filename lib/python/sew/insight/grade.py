@@ -43,6 +43,7 @@ from .capture import (
     page_capture_status,
 )
 from .catalog import _STOPWORDS, InsightError, InsightSet, load_set
+from .receipts import read_cell
 from .run import RUN_VERSION, now, read_cells, read_json, write_json
 
 GRADE_VERSION = "insight-grade-v1"
@@ -179,10 +180,15 @@ def _batches(items: Sequence[Any], size: int = BATCH) -> Iterable[Sequence[Any]]
 # --------------------------------------------------------------------------
 
 
-def _answer_material(record: Mapping[str, Any]) -> tuple[str, list[str]]:
+def _rendered(record: Mapping[str, Any]) -> answers.RenderedAnswer:
     rendered = record.get("_rendered_answer")
     if not isinstance(rendered, answers.RenderedAnswer):
         rendered = answers.render(record)
+    return rendered
+
+
+def _answer_material(record: Mapping[str, Any]) -> tuple[str, list[str]]:
+    rendered = _rendered(record)
     return rendered.answer_text, [source["url"] for source in rendered.sources]
 
 
@@ -210,7 +216,10 @@ def _extract_v1(
             "",
         ):
             return []
-        answer, urls = _answer_material(record)
+        rendered = _rendered(record)
+        if rendered.render.get("truncated_receipt"):
+            return []  # The answer was lost with the receipt; do not extract from a dump.
+        answer, urls = rendered.answer_text, [s["url"] for s in rendered.sources]
         sources = [{"n": i + 1, "url": u} for i, u in enumerate(urls)]
     payload = {
         "instructions": EXTRACT,
@@ -479,9 +488,9 @@ def extract_cell(
         )
     if record.get("response") in (None, {}, [], ""):
         return []
-    rendered = record.get("_rendered_answer")
-    if not isinstance(rendered, answers.RenderedAnswer):
-        rendered = answers.render(record)
+    rendered = _rendered(record)
+    if rendered.render.get("truncated_receipt"):
+        return []
     items_by_url = {item["url"]: item for item in items}
     sources = []
     for n, source in enumerate(rendered.sources, 1):
@@ -1219,7 +1228,7 @@ def grade_run(
     try:
         # 1. extract
         def extract(path: Path) -> None:
-            record = read_json(path)
+            record = read_cell(path)
             out = gdir / "extract" / record["question_id"] / f"{record['arm_id']}.json"
             digest = _sha(record)
             rendered = answers.render(record) if _has_answer_material(record) else None

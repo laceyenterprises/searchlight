@@ -20,13 +20,15 @@ import shlex
 import shutil
 import subprocess
 import sys
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 from ..catalog import module_root
 from ..harnesses import claude_code, codex
 from .catalog import SET_DIR, InsightError, Profile, load_set, parse_profile
 from .grade import EXTRACT_V1, RAW_REPLIES
+from .receipts import is_stub, load_response, read_cell
 from .report import LOCAL_ONLY, _method_versions_line, score, write_bundle
 from .run import _normalized, _text, read_json, write_json
 
@@ -48,12 +50,14 @@ def sanitize_cell(
         out["harness_event_count"] = len(out.pop("harness_events"))
     items = cell.get("items") or []
     delivered = {}
-    raw = cell.get("response")
+    stored = cell.get("response")
+    raw = stored
     if profile is not None and any(
         (i.get("chars_delivered") or 0) > len(i.get("text") or "") for i in items
     ):
         # The run stores a clipped item and, when available, its full raw
         # response. Replay the same normalization and longest-duplicate rule.
+        raw = load_response(cell)
         if raw is not None and not (isinstance(raw, Mapping) and "_truncated" in raw):
             for row in _normalized(profile, raw):
                 url = str(row.get("url") or row.get("link") or "")
@@ -61,8 +65,13 @@ def sanitize_cell(
                 if len(text) > len(delivered.get(url, "")):
                     delivered[url] = text
     if "response" in out:
-        out["response"] = {"local_only": True,
-                           "chars": len(raw if isinstance(raw, str) else json.dumps(raw, default=str))}
+        # Responses stay local, and so do their sidecars; only the size is published.
+        out["response"] = {
+            "local_only": True,
+            "chars": stored["chars"]
+            if is_stub(stored)
+            else len(stored if isinstance(stored, str) else json.dumps(stored, default=str)),
+        }
     out["items"] = []
     for item in items:
         text = item.get("text") or ""
@@ -316,7 +325,7 @@ def publish(run_dir: Path, to: Path, *, set_root: Path | None = None) -> dict[st
                 continue
             if name == "grading/extract" and len(relative.parts) != 4:
                 continue  # Nested raw extractor replies stay local.
-            doc = read_json(path)
+            doc = read_cell(path) if name == "cells" else read_json(path)
             if name == "cells":
                 doc = sanitize_cell(doc, profiles.get(doc["arm_id"]))
             if name == "grading/extract":

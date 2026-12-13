@@ -4,7 +4,7 @@ from collections.abc import Mapping
 
 from .cost import brave_event, number, stream_frames
 
-VERSION = "insight-http-v1"
+VERSION = "insight-http-v2"
 _ENVELOPES = ("run", "output", "response", "metadata", "error")
 _WARNING_FIELDS = ("warning", "warnings")
 _STOP_FIELDS = (
