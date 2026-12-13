@@ -14,7 +14,7 @@ import pytest
 from conftest import FakeModel, PAGES, _run
 from sew.cost_model import load_price_table, model_cost
 from sew.gap import calibrate
-from sew.insight import capture, grade, report
+from sew.insight import answers, capture, grade, report
 from sew.insight.catalog import load_profiles
 from sew.insight.publish import sanitize_cell
 from sew.insight.run import items_from, read_json, write_json
@@ -239,7 +239,7 @@ def test_uncitable_note_versions_and_pooled_headroom(tmp_path):
     assert legacy["run"]["comparable_key"] != summary["run"]["comparable_key"]
     assert summary["method_versions"] == {
         "extraction": "extract-v2",
-        "render": "render-v5",
+        "render": answers.VERSION,
         "verify": grade.VERIFY_VERSION,
         "report": report.REPORT_VERSION,
     }
@@ -247,7 +247,7 @@ def test_uncitable_note_versions_and_pooled_headroom(tmp_path):
     assert arm["counts"]["uncitable_cells"] == 1
     assert "answer carried no citations" in arm["note"]
     rendered = report.render(summary)
-    assert "extraction `extract-v2`, render `render-v5`" in rendered
+    assert f"extraction `extract-v2`, render `{answers.VERSION}`" in rendered
     assert "| Pooled insights | Share by arm |" in rendered
     assert "| Uncited | Unsupported | Unverifiable | Uncitable cells |" in rendered
 

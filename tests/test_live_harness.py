@@ -294,7 +294,10 @@ def test_every_terminal_status_is_a_valid_run_status() -> None:
     "header,token,expected",
     [
         ("Bearer", "synthetic-bare-token", "<redacted:broker-token>"),
-        ("Bearer", "a", "<redacted:broker-token>"),
+        ("Bearer", "a", None),
+        ("Token", "1", None),
+        ("Bearer", "true", None),
+        ("Basic", "123456", None),
         ("ApiKey", "short-fixture", "<redacted:broker-token>"),
         ("Bot", "synthetic-bot-value", "<redacted:broker-token>"),
         ("Custom", "synthetic-custom-value", "<redacted:broker-token>"),
@@ -317,10 +320,13 @@ def test_native_http_header_env_redacts_bare_token(
         fake_harness, "echo_header_token", provider_id=exposure.provider_id,
         native_search_available=False, external_provider=exposure,
     )
-    result = run_live_harness(
-        config, tmp_path / "runs",
-        environ=_live_env(TEST_MCP_AUTHORIZATION=f"{header} {token}"),
-    )
+    environ = _live_env(TEST_MCP_AUTHORIZATION=f"{header} {token}")
+    if expected is None:
+        with pytest.raises(LiveHarnessRefused, match="external provider header token"):
+            run_live_harness(config, tmp_path / "runs", environ=environ)
+        assert not (tmp_path / "runs").exists()
+        return
+    result = run_live_harness(config, tmp_path / "runs", environ=environ)
     assert result.status == "succeeded"
     if expected != token and len(token) > 1:
         assert token not in _bundle_text(result.bundle_dir)

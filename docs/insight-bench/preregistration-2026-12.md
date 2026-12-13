@@ -64,9 +64,9 @@ Pin Claude Code with `claude-sonnet-5-5` for the writer and extractor and `claud
 judge. Set the blind seed to **20261212**. The method pins below reflect the implementation and
 were approved by the operator as recorded under "Amendments before data collection", except the
 cluster pin `insight-cluster-v6`, whose approval is pending (see the SLOPT-18 amendment). Use
-`writer-v3`, `insight-run-v6`, `insight-native-v2`, `extract-v2` in per-result mode, `render-v5`,
+`writer-v3`, `insight-run-v6`, `insight-native-v2`, `extract-v2` in per-result mode, `render-v6`,
 `insight-grade-v1`, `insight-cluster-v6`,
-`insight-verify-v2` and `insight-report-v4`. Save the exact supplied and reported model identities and
+`insight-verify-v2` and `insight-report-v5`. Save the exact supplied and reported model identities and
 all method versions. Search uses at most eight claims per result and 60 per cell. Answers use 60.
 
 Cap provider spend at **$185** across the two sets, including smoke. Allocate at most $20 to
@@ -234,3 +234,27 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   The new arm gets its own Q01 smoke on both sets before scaling. The ultra smoke cells and their
   costs remain reported as smoke receipts. The comparisons, other arms, pins, seed, budget and
   stopping rules are unchanged.
+- **2026-12-13, render and report version corrections.** PR #157 changed rendered CLI URL
+  punctuation and spacing between Anthropic text blocks under the old `render-v5` pin.
+  `render-v6` records those changes, preserves adjacency after opening punctuation, and
+  separates words across blocks after closing parentheses, braces, and percent signs.
+  Existing grading trees retain their renderer pin. Use a new tree to regrade stored answers.
+  `insight-report-v5` records the exclusion of incomplete grading from score denominators and
+  the marginal-spend disclosure for cells with free allowances. On 2026-12-13 at 20:00Z, before
+  any study data was collected or graded, the operator approved the changed pins `render-v6` and
+  `insight-report-v5` and the `tavily.search.split` estimate correction: "approve render-v6,
+  report-v5 and the tavily estimate fix".
+- **2026-12-13, profile receipt corrections from PR #157.** The `tavily.search.split` estimate
+  now reserves $0.016 for the shared Extract step once per question. Each of its three searches
+  reserves $0.016, for a total of $0.064 per question, previously $0.096. The 1.3× cap for a
+  24-question assignment is $1.9968 per set, previously $2.9952. The request is unchanged.
+  The profile digest changed from `93b69b6080808f6ba66e3bbb5374ee837a3b26b830b2e0a36040b69000580d74`
+  to `9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5`.
+  The `perplexity.research.ultra` profile notes now describe the estimate and the unpinned
+  search type for the ultra preset. Its $1.50 estimate and request are unchanged, and the
+  arm remains subject to the swap above. The profile digest changed from
+  `4580872e4a85dccce449bcc7f3c7f9fdd86a3f5fe5a767ae3683fca3ac0a1736`
+  to `f47a9de2ae35aee236b75dda7f737bc078681bc3834b7ede231ae7cb26c11aec`.
+  The [refreshed dry-run plans](dry-run-profile-corrections-2026-12.json) record the Tavily
+  full assignments and the Perplexity ultra Q01 smoke scopes on both sets. Use the original
+  checkout to read or resume a saved run pinned to a prior profile digest.

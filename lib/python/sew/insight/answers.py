@@ -13,7 +13,7 @@ from . import structured
 from .receipts import is_truncated_receipt, load_response
 from .run import _skip
 
-VERSION = "render-v5"
+VERSION = "render-v6"
 ANSWER_CHARS = 60_000
 TRUNCATED_RECEIPT_ANSWER = "answer unavailable: receipt truncated"
 _LEGACY_CHARS = 40_000
@@ -637,7 +637,11 @@ def _anthropic(response: Mapping[str, Any], citations: _Citations) -> str | None
             trimmed = raw.rstrip()
         part = trimmed + citations.suffix(numbers) + raw[len(trimmed) :]
         if part:
-            if parts and raw and raw[0].isalnum() and not parts[-1][-1].isspace():
+            previous = parts[-1][-1] if parts else ""
+            if raw and raw[0].isalnum() and (
+                previous.isalnum()
+                or previous in (".", "!", "?", ":", ";", ",", "]", ")", "}", "%")
+            ):
                 parts.append(" ")
             parts.append(part)
     return "".join(parts)

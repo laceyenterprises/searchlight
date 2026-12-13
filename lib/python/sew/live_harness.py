@@ -753,15 +753,6 @@ def run_live_harness(
         )
     else:
         prompt = config.prompt_text
-    limits = resolve_live_limits(config)
-    run_id, run_dir = _claim_run_dir(output_root, config.run_id_override or _live_run_id(config))
-    for rel in ("artifacts", "evidence", "evaluations", "metrics", "provider-calls", "sources"):
-        (run_dir / rel).mkdir(parents=True, exist_ok=True)
-    config = _metered(config, run_id=run_id, call_dir=run_dir / "provider-calls")
-
-    binary = resolve_binary(config, source_env)
-    auth_source = broker_auth.auth_source(config.harness_auth, source_env, model_id=config.model_id)
-    auth_metadata: dict[str, str] = {"source": auth_source}
     broker_tokens: list[str] = []
     header_tokens: set[str] = set()
 
@@ -771,18 +762,29 @@ def run_live_harness(
         parts = value.split(None, 1)
         if len(parts) == 2:
             scheme, token = parts[0].casefold(), parts[1].strip()
-            if scheme in {"bearer", "basic", "token", "apikey", "bot", "key"} or (
-                len(token) >= 16 and not re.search(r"[\s/;]", token)
-            ):
-                if token:
-                    header_tokens.add(token)
+            known_scheme = scheme in {"bearer", "basic", "token", "apikey", "bot", "key"}
+            numeric = re.fullmatch(r"-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?", token)
+            if known_scheme and (len(token) < 6 or numeric):
+                raise LiveHarnessRefused("external provider header token is too short or purely numeric")
+            if known_scheme or (len(token) >= 16 and not re.search(r"[\s/;]", token)):
+                header_tokens.add(token)
 
+    # Metering leaves HTTP servers untouched and preserves header hooks on stdio.
     exposure = config.external_provider
     header = (exposure.mcp_server_config or {}).get("header_from_env") if exposure else None
     if isinstance(header, Mapping) and isinstance(header.get("value"), str):
         record_header_secrets(header["value"])
     for name in header_env_refs(exposure.mcp_server_config or {}) if exposure else ():
         record_header_secrets(source_env.get(name) or "")
+    limits = resolve_live_limits(config)
+    run_id, run_dir = _claim_run_dir(output_root, config.run_id_override or _live_run_id(config))
+    for rel in ("artifacts", "evidence", "evaluations", "metrics", "provider-calls", "sources"):
+        (run_dir / rel).mkdir(parents=True, exist_ok=True)
+    config = _metered(config, run_id=run_id, call_dir=run_dir / "provider-calls")
+
+    binary = resolve_binary(config, source_env)
+    auth_source = broker_auth.auth_source(config.harness_auth, source_env, model_id=config.model_id)
+    auth_metadata: dict[str, str] = {"source": auth_source}
     child_env: dict[str, str] = {}
     broker_log_dir = run_dir / "logs"
     with tempfile.TemporaryDirectory(prefix="sew-live-") as scratch, ExitStack() as boundaries:

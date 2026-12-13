@@ -585,7 +585,8 @@ feeds `page_text`, and a failed `results[].status` is recorded on its item. The 
 - WebSearch returns titles and URLs only, and "may issue up to eight backend searches per call".
   `allowed_domains`/`blocked_domains` are available; the backend is not configurable.
 - The default session cap is 200 searches. In `-p` mode the cap applies per turn, and the refill default is zero.
-  The profile sets `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION=20`. [Environment variables](https://code.claude.com/docs/en/env-vars)
+  The profile sets `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION=20`. The receipt labels the
+  search budget advisory until the per-question limit is verified with the shipped CLI. [Environment variables](https://code.claude.com/docs/en/env-vars)
 - WebFetch runs a prompt-driven small-model extraction over each page ("lossy by design"). It reads up to 100k
   chars per call and caches for 15 minutes. The tools reference describes the `web-fetch` subagent's
   Haiku alias and the background-task model used when that subagent is unavailable. The exact resolved

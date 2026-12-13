@@ -1,0 +1,617 @@
+{
+  "checkout_commit": "347baf1a506aae9111ffe2be6ed25df5bf8cc05c",
+  "plans": [
+    {
+      "run_id": "software-factories-2026-11-20261213",
+      "run_dir": ".dry-run-state/insight/runs/software-factories-2026-11-20261213",
+      "set_id": "software-factories-2026-11",
+      "questions": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "assignments": {
+        "tavily.search.split": [
+          "Q01",
+          "Q02",
+          "Q03",
+          "Q04",
+          "Q05",
+          "Q06",
+          "Q07",
+          "Q08",
+          "Q09",
+          "Q10",
+          "Q11",
+          "Q12",
+          "Q13",
+          "Q14",
+          "Q15",
+          "Q16",
+          "Q17",
+          "Q18",
+          "Q19",
+          "Q20",
+          "Q21",
+          "Q22",
+          "Q23",
+          "Q24"
+        ]
+      },
+      "est_usd_by_arm": {
+        "tavily.search.split": 1.536
+      },
+      "est_usd_total": 1.536,
+      "max_usd": 20.0,
+      "arm_caps_usd": {
+        "tavily.search.split": 1.9968000000000004
+      },
+      "not_runnable": {},
+      "unverified_fields": {
+        "tavily.search.split": [
+          "max_results"
+        ]
+      },
+      "query_writer_questions": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "max_model_calls": 48,
+      "set_sha256": "b262c19f5cc8b393cf53029ec53c7c2d2844b51504a3624db952a20b0f370f52",
+      "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+      "profile_sha256_by_arm": {
+        "tavily.search.split": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5"
+      },
+      "run_version": "insight-run-v6",
+      "writer_version": "writer-v3",
+      "run_date": "2026-12-13",
+      "fits_cap": true,
+      "cells_planned": 24,
+      "cells_done": 0,
+      "cells": [
+        {
+          "question_id": "Q01",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q02",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q03",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q04",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q05",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q06",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q07",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q08",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q09",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q10",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q11",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q12",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q13",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q14",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q15",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q16",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q17",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q18",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q19",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q20",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q21",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q22",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q23",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q24",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        }
+      ]
+    },
+    {
+      "run_id": "software-factories-2026-11-20261213",
+      "run_dir": ".dry-run-state/insight/runs/software-factories-2026-11-20261213",
+      "set_id": "software-factories-2026-11",
+      "questions": [
+        "Q01"
+      ],
+      "assignments": {
+        "perplexity.research.ultra": [
+          "Q01"
+        ]
+      },
+      "est_usd_by_arm": {
+        "perplexity.research.ultra": 1.5
+      },
+      "est_usd_total": 1.5,
+      "max_usd": 115.0,
+      "arm_caps_usd": {
+        "perplexity.research.ultra": 1.9500000000000002
+      },
+      "not_runnable": {},
+      "unverified_fields": {
+        "perplexity.research.ultra": [
+          "est_cost_usd_per_question",
+          "freshness_overlay",
+          "search_type"
+        ]
+      },
+      "query_writer_questions": [],
+      "set_sha256": "b262c19f5cc8b393cf53029ec53c7c2d2844b51504a3624db952a20b0f370f52",
+      "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+      "profile_sha256_by_arm": {
+        "perplexity.research.ultra": "f47a9de2ae35aee236b75dda7f737bc078681bc3834b7ede231ae7cb26c11aec"
+      },
+      "run_version": "insight-run-v6",
+      "writer_version": "writer-v3",
+      "run_date": "2026-12-13",
+      "fits_cap": true,
+      "cells_planned": 1,
+      "cells_done": 0,
+      "cells": [
+        {
+          "question_id": "Q01",
+          "arm_id": "perplexity.research.ultra",
+          "done": false,
+          "est_usd": 1.5
+        }
+      ]
+    },
+    {
+      "run_id": "practice-research-2026-12-20261213",
+      "run_dir": ".dry-run-state/insight/runs/practice-research-2026-12-20261213",
+      "set_id": "practice-research-2026-12",
+      "questions": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "assignments": {
+        "tavily.search.split": [
+          "Q01",
+          "Q02",
+          "Q03",
+          "Q04",
+          "Q05",
+          "Q06",
+          "Q07",
+          "Q08",
+          "Q09",
+          "Q10",
+          "Q11",
+          "Q12",
+          "Q13",
+          "Q14",
+          "Q15",
+          "Q16",
+          "Q17",
+          "Q18",
+          "Q19",
+          "Q20",
+          "Q21",
+          "Q22",
+          "Q23",
+          "Q24"
+        ]
+      },
+      "est_usd_by_arm": {
+        "tavily.search.split": 1.536
+      },
+      "est_usd_total": 1.536,
+      "max_usd": 15.0,
+      "arm_caps_usd": {
+        "tavily.search.split": 1.9968000000000004
+      },
+      "not_runnable": {},
+      "unverified_fields": {
+        "tavily.search.split": [
+          "max_results"
+        ]
+      },
+      "query_writer_questions": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "max_model_calls": 48,
+      "set_sha256": "2da51808920ff38ff64c3de7be54a2c956b5105fa1f1842c2016338942bac6db",
+      "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+      "profile_sha256_by_arm": {
+        "tavily.search.split": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5"
+      },
+      "run_version": "insight-run-v6",
+      "writer_version": "writer-v3",
+      "run_date": "2026-12-13",
+      "fits_cap": true,
+      "cells_planned": 24,
+      "cells_done": 0,
+      "cells": [
+        {
+          "question_id": "Q01",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q02",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q03",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q04",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q05",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q06",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q07",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q08",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q09",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q10",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q11",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q12",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q13",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q14",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q15",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q16",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q17",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q18",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q19",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q20",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q21",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q22",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q23",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        },
+        {
+          "question_id": "Q24",
+          "arm_id": "tavily.search.split",
+          "done": false,
+          "est_usd": 0.064
+        }
+      ]
+    },
+    {
+      "run_id": "practice-research-2026-12-20261213",
+      "run_dir": ".dry-run-state/insight/runs/practice-research-2026-12-20261213",
+      "set_id": "practice-research-2026-12",
+      "questions": [
+        "Q01"
+      ],
+      "assignments": {
+        "perplexity.research.ultra": [
+          "Q01"
+        ]
+      },
+      "est_usd_by_arm": {
+        "perplexity.research.ultra": 1.5
+      },
+      "est_usd_total": 1.5,
+      "max_usd": 35.0,
+      "arm_caps_usd": {
+        "perplexity.research.ultra": 1.9500000000000002
+      },
+      "not_runnable": {},
+      "unverified_fields": {
+        "perplexity.research.ultra": [
+          "est_cost_usd_per_question",
+          "freshness_overlay",
+          "search_type"
+        ]
+      },
+      "query_writer_questions": [],
+      "set_sha256": "2da51808920ff38ff64c3de7be54a2c956b5105fa1f1842c2016338942bac6db",
+      "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+      "profile_sha256_by_arm": {
+        "perplexity.research.ultra": "f47a9de2ae35aee236b75dda7f737bc078681bc3834b7ede231ae7cb26c11aec"
+      },
+      "run_version": "insight-run-v6",
+      "writer_version": "writer-v3",
+      "run_date": "2026-12-13",
+      "fits_cap": true,
+      "cells_planned": 1,
+      "cells_done": 0,
+      "cells": [
+        {
+          "question_id": "Q01",
+          "arm_id": "perplexity.research.ultra",
+          "done": false,
+          "est_usd": 1.5
+        }
+      ]
+    }
+  ]
+}

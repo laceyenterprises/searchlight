@@ -39,7 +39,7 @@ from .grade import (
 from .run import LEGACY_RUN_VERSION, RUN_VERSION, now, read_cells, read_json, write_json
 
 SCHEMA_VERSION = 3
-REPORT_VERSION = "insight-report-v4"
+REPORT_VERSION = "insight-report-v5"
 SCHEMA_PATH = Path("config/insight/summary.schema.json")
 BOOTSTRAP = 2000
 LOCAL_ONLY = "local-only:"
@@ -704,17 +704,22 @@ def score(
         for c in cells.values()
         if (c.get("render") or {}).get("version")
     )
+    marginal_costs = any(
+        cost.get("marginal_usd", cost.get("usd")) != cost.get("usd")
+        for cell in cells.values() if (cost := cell.get("cost"))
+    )
+    updated_report = version != LEGACY_RUN_VERSION or bool(grading_incomplete) or marginal_costs
     method_versions = {
         "extraction": method.get("extraction_version", EXTRACT_V1),
         "render": ", ".join(sorted(render_versions)) or default_render,
         "verify": method.get("verify_version", "insight-verify-v1"),
-        "report": REPORT_VERSION if audited else "insight-report-v3",
+        "report": REPORT_VERSION if updated_report else "insight-report-v3",
     }
     extract_mode = method.get("extract_mode", "per-cell")
     cluster_version = method.get("cluster_version", "insight-cluster-v1")
     key_inputs = [manifest["set_sha256"], shas, models]
     # The frozen v1 score keys can still be reconstructed from published data.
-    if (
+    if updated_report or (
         method_versions["extraction"],
         method_versions["render"],
         method_versions["verify"],
@@ -772,8 +777,7 @@ def score(
     caveats.extend(method.get("capture_warnings", []))
     if grading_incomplete:
         caveats.append(f"Excluded from scoring because grading is incomplete: {', '.join(sorted(grading_incomplete))}.")
-    costs = (c.get("cost", {}) for c in cells.values())
-    if any(cost.get("marginal_usd", cost.get("usd")) != cost.get("usd") for cost in costs):
+    if marginal_costs:
         caveats.append("Arm costs include list-price equivalents for free allowance. Ledger spend uses marginal charges.")
     if truncated := [q["id"] for q in questions if q["dedup"].get("truncated")]:
         caveats.append(
@@ -1076,7 +1080,12 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
         f"| {t['p_holm']:.3f} | {t['ci95_total_diff'][0]:g} to {t['ci95_total_diff'][1]:g} |"
         for t in summary["paired_tests"]
     ]
-    if baseline and versions.get("report") == REPORT_VERSION:
+    # Only audited comparisons carry omission accounting, even when none were omitted.
+    if (
+        baseline
+        and versions.get("report") in ("insight-report-v4", REPORT_VERSION)
+        and any("omitted_questions" in test for test in summary["paired_tests"])
+    ):
         lines += [
             "",
             "Holm p uses the pairs shown here. The December confirmatory analysis uses the full 11-pair family.",
