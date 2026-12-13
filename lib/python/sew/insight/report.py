@@ -1080,7 +1080,12 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
         f"| {t['p_holm']:.3f} | {t['ci95_total_diff'][0]:g} to {t['ci95_total_diff'][1]:g} |"
         for t in summary["paired_tests"]
     ]
-    if baseline and versions.get("report") in ("insight-report-v4", REPORT_VERSION):
+    # Only audited comparisons carry omission accounting, even when none were omitted.
+    if (
+        baseline
+        and versions.get("report") in ("insight-report-v4", REPORT_VERSION)
+        and any("omitted_questions" in test for test in summary["paired_tests"])
+    ):
         lines += [
             "",
             "Holm p uses the pairs shown here. The December confirmatory analysis uses the full 11-pair family.",

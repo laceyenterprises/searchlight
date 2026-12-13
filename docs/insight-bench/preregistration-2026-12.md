@@ -234,8 +234,9 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   stopping rules are unchanged.
 - **2026-12-13, render and report version corrections.** PR #157 changed rendered CLI URL
   punctuation and spacing between Anthropic text blocks under the old `render-v5` pin.
-  `render-v6` records those changes and preserves adjacency after opening punctuation. Existing
-  grading trees retain their renderer pin. Use a new tree to regrade stored answers.
+  `render-v6` records those changes, preserves adjacency after opening punctuation, and
+  separates words across blocks after closing parentheses, braces, and percent signs.
+  Existing grading trees retain their renderer pin. Use a new tree to regrade stored answers.
   `insight-report-v5` records the exclusion of incomplete grading from score denominators and
   the marginal-spend disclosure for cells with free allowances. Operator approval of the
   `render-v6` and `insight-report-v5` pins is pending.

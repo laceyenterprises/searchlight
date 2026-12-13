@@ -592,7 +592,12 @@ def test_report_versions_incomplete_grading_for_a_non_audited_run(tmp_path):
     run_dir = _graded_oversized(tmp_path)
     manifest_path = run_dir / "manifest.json"
     manifest = run_module.read_json(manifest_path)
-    write_json(manifest_path, {**manifest, "topic": {"id": "example"}})
+    write_json(manifest_path, {
+        **manifest,
+        "version": run_module.LEGACY_RUN_VERSION,
+        "topic": {"id": "example"},
+    })
+    assert score(run_dir, set_root=tmp_path)["method_versions"]["report"] == "insight-report-v3"
     method_path = run_dir / "grading/grading.json"
     method = run_module.read_json(method_path)
     write_json(method_path, {**method, "incomplete_questions": ["Q1"]})
@@ -601,3 +606,22 @@ def test_report_versions_incomplete_grading_for_a_non_audited_run(tmp_path):
     assert summary["metrics"]["exa.search"]["weighted"]["n"] == 1
     assert any("Excluded from scoring because grading is incomplete: Q1" in c
                for c in summary["caveats"])
+
+
+@pytest.mark.parametrize("topic", [None, {"id": "example"}])
+def test_report_discloses_confirmatory_holm_family_only_for_audited_pairs(tmp_path, topic):
+    from sew.insight.report import REPORT_VERSION, render, score
+
+    run_dir = _graded_oversized(tmp_path)
+    manifest_path = run_dir / "manifest.json"
+    manifest = run_module.read_json(manifest_path)
+    write_json(manifest_path, {
+        **manifest,
+        "version": run_module.RUN_VERSION,
+        "topic": topic,
+        "baseline": {"tavily.search": {"live_arm": "exa.search"}},
+    })
+    summary = score(run_dir, set_root=tmp_path)
+    assert summary["method_versions"]["report"] == REPORT_VERSION
+    note = "The December confirmatory analysis uses the full 11-pair family."
+    assert (note in render(summary)) == (topic is None)

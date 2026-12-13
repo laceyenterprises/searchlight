@@ -709,6 +709,27 @@ def test_anthropic_joins_adjacent_final_blocks_without_merging_words():
     assert answers.render(record).answer_text == "The count rose in 2025. [1] Next, it fell."
 
 
+@pytest.mark.parametrize(
+    "first,second",
+    [
+        ("The company (Acme)", "reported $5B"),
+        ("The set {A}", "contains one item"),
+        ("Growth hit 15%", "in 2025."),
+    ],
+)
+def test_anthropic_separates_words_after_closing_punctuation(first, second):
+    record = {
+        "arm_id": "claude-native.research",
+        "response": {"content": [
+            {"type": "text", "text": first},
+            {"type": "text", "text": second, "citations": [
+                {"type": "web_search_result_location", "url": "https://example.org/page"},
+            ]},
+        ]},
+    }
+    assert answers.render(record).answer_text == f"{first} {second} [1]"
+
+
 @pytest.mark.parametrize("opening", ['(', '"', '-'])
 def test_anthropic_preserves_opening_punctuation_across_blocks(opening):
     record = {

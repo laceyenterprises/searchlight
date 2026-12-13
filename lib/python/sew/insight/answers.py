@@ -639,7 +639,8 @@ def _anthropic(response: Mapping[str, Any], citations: _Citations) -> str | None
         if part:
             previous = parts[-1][-1] if parts else ""
             if raw and raw[0].isalnum() and (
-                previous.isalnum() or previous in (".", "!", "?", ":", ";", ",", "]")
+                previous.isalnum()
+                or previous in (".", "!", "?", ":", ";", ",", "]", ")", "}", "%")
             ):
                 parts.append(" ")
             parts.append(part)
