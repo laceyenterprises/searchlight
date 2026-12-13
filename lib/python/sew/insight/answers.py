@@ -13,7 +13,7 @@ from . import structured
 from .receipts import is_truncated_receipt, load_response
 from .run import _skip
 
-VERSION = "render-v6"
+VERSION = "render-v7"
 ANSWER_CHARS = 60_000
 TRUNCATED_RECEIPT_ANSWER = "answer unavailable: receipt truncated"
 _LEGACY_CHARS = 40_000
@@ -21,6 +21,15 @@ _LEGACY_CHARS = 40_000
 _URL = re.compile(r"https?://[^\s\"'<>\]\)}]+")
 _LINK = re.compile(r"\[([^\[\]\n]+)\]\((https?://[^\s<>]+?)\)")
 _NUMBERED = re.compile(r"(?<!\[)\[(?:web:)?([0-9]{1,10})\](?!\()")
+_SOURCE_HEADING = re.compile(
+    r"^[ \t]*(?:#{1,6}[ \t]*)?(?:\*\*|__)?(?:sources|references)[ \t]*:?[ \t]*(?:\*\*|__)?[ \t]*:?[ \t]*$",
+    re.I | re.M,
+)
+_SOURCE_ENTRY = re.compile(
+    r"^[ \t]*(?:[-*+][ \t]+)?\[([0-9]{1,10})\]:?[ \t]*"
+    r"(?:\[[^\[\]\n]*\]\((?P<link>https?://[^\s<>)]+)\)|<?(?P<plain>https?://[^\s<>]+))",
+    re.M,
+)
 _ASSET = re.compile(
     r"\.(?:ico|svg|png|jpe?g|webp|gif|avif)$|"
     r"^(?:favicons?|apple-touch-icon|logos?|tracking[-_]?pixels?|pixels?|beacon)$",
@@ -113,6 +122,8 @@ class _Citations:
         self.by_url: dict[str, int] = {}
         self.mapped = 0
         self.unmapped = 0
+        # Set once a renderer maps markers through the report's own source list.
+        self.from_list: int | None = None
 
     def add(self, source: Any) -> int | None:
         if isinstance(source, str):
@@ -311,15 +322,70 @@ def _final_brave(response: Any, citations: _Citations) -> str | None:
     return _insert(answer, markers)
 
 
+def _strings(value: Any) -> Iterable[str]:
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, Mapping):
+        for item in value.values():
+            yield from _strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _strings(item)
+
+
+def _source_list(text: str) -> dict[int, str]:
+    """Read the numbered list a research report ends with, keyed by its numbers.
+
+    The inline ``[n]`` markers refer to this list, whose order can differ from
+    the response's ``sources`` array.
+    """
+    found: dict[int, str] = {}
+    for heading in _SOURCE_HEADING.finditer(text):
+        entries: dict[int, str] = {}
+        for line in text[heading.end() :].lstrip("\n").splitlines():
+            if not line.strip():
+                continue
+            match = _SOURCE_ENTRY.match(line)
+            if match is None:
+                break
+            url = match["link"] or match["plain"].rstrip(".,;")
+            entries.setdefault(int(match[1]), url)
+        if entries:
+            found = entries
+    return found
+
+
 def _tavily(response: Mapping[str, Any], citations: _Citations) -> str | None:
     content = response.get("content")
     if not isinstance(content, (str, list, Mapping)):
         return None
     numbers = _sequence(response.get("sources"), citations)
+    listed: dict[int, int | None] = {}
+    for text in _strings(content):
+        for number, url in _source_list(text).items():
+            listed.setdefault(number, citations.add(url))
+    numbers = {**numbers, **listed}  # The report's list wins where both name a number.
+    if listed:
+        citations.from_list = 0
+
+    def numbered(text: str) -> str:
+        def replace(match: re.Match[str]) -> str:
+            number = int(match[1])
+            line_start = text.rfind("\n", 0, match.start()) + 1
+            entry = _SOURCE_ENTRY.match(text, line_start)
+            if (
+                listed.get(number) is not None
+                and not (entry and entry.start(1) == match.start(1))
+            ):
+                citations.from_list += 1
+            return citations.marker(numbers.get(number))
+
+        return _NUMBERED.sub(replace, text)
+
     return _structured(
         content,
         citations,
-        lambda text: _links(_numbered(text, numbers, citations), citations, add=True),
+        lambda text: _links(numbered(text), citations, add=True),
     )
 
 
@@ -916,6 +982,8 @@ def render(
         "citations_mapped": citations.mapped,
         "citations_unmapped": citations.unmapped,
     }
+    if citations.from_list is not None:
+        stats["citations_from_list"] = citations.from_list
     if structured_receipt is not None:
         stats["structured_output"] = structured_receipt
     if len(answer) != len(text):

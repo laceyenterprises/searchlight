@@ -62,10 +62,11 @@ separate drift comparison.
 
 Pin Claude Code with `claude-sonnet-5-5` for the writer and extractor and `claude-opus-5-5` for the
 judge. Set the blind seed to **20261212**. The method pins below reflect the implementation and
-were all approved by the operator, as recorded under "Amendments before data collection". Use
-`writer-v3`, `insight-run-v6`, `insight-native-v2`, `extract-v2` in per-result mode, `render-v6`,
+were approved by the operator, as recorded under "Amendments before data collection", except
+`render-v7` and `insight-verify-v3`, whose approval is pending. Use
+`writer-v3`, `insight-run-v6`, `insight-native-v2`, `extract-v2` in per-result mode, `render-v7`,
 `insight-grade-v1`, `insight-cluster-v6`,
-`insight-verify-v2` and `insight-report-v5`. Save the exact supplied and reported model identities and
+`insight-verify-v3` and `insight-report-v5`. Save the exact supplied and reported model identities and
 all method versions. Search uses at most eight claims per result and 60 per cell. Answers use 60.
 
 Cap provider spend at **$185** across the two sets, including smoke. Allocate at most $20 to
@@ -260,3 +261,30 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   The [refreshed dry-run plans](dry-run-profile-corrections-2026-12.json) record the Tavily
   full assignments and the Perplexity ultra Q01 smoke scopes on both sets. Use the original
   checkout to read or resume a saved run pinned to a prior profile digest.
+- **2026-12-13, Tavily citation numbering and plain-http page capture (SLOPT-21).** The final Q01
+  smoke found two defects before any scale run. First, `render-v6` mapped each inline `[n]` in a
+  Tavily research report to `sources[n-1]` of the response's `sources` array, but the report's
+  numbers refer to the numbered list it ends with (a `Sources` heading followed by lines such as
+  `[4] https://...`), and that list is in a different order. In one stored practice cell the report
+  cites facts about one publisher's AI tool as `[4]` and `[5]`; in the report's list those are that
+  publisher's articles, but positions 4 and 5 of the array are other pages, so the claims were
+  credited to an unrelated page and 14 of 17 claims were judged unsupported. In a software-factories
+  cell the two orders agree up to `[8]` and then diverge. `render-v7` maps each inline number to the
+  report's list when the content has one, falls back to the `sources` array only for a number the
+  list lacks or when there is no list, and lets the list win where the two disagree. The render
+  metadata records `citations_from_list`. Every other renderer's output is unchanged, checked
+  against the stored renderer fixtures. Second, the page capture refused every `http://` URL before
+  fetching, so each such citation was recorded as `capture_failed: fetch_failed` and its claims
+  earned no credit under strict credit. One search vendor returns `http://` URLs for pages served
+  over HTTPS. In the smoke, all 19 claims lost this way belonged to that vendor's two search arms,
+  for pages other arms were credited for (for example, one `http://` page answers 301 to its
+  `https://` address). `insight-verify-v3` fetches the `https` URL with the same host, path and
+  query, with a port only when a non-default one was cited. It never fetches plaintext, keeps the
+  HTTPS and public-address checks on every hop, and records the URL fetched in `resolved_url`. It
+  also retries an HTTP 429 once after the `Retry-After` wait, capped at 8 seconds and 4 when the
+  header is absent or unreadable, and records a second 429 as `http_429`. The capture user agent is
+  unchanged, and there is no browser impersonation or paid fetch fallback. Verify records now carry
+  the version in what decides reuse, so a regrade under v3 does not reuse v2 records. The pin list
+  in "Grading and budgets" changes `render-v6` to `render-v7` and `insight-verify-v2` to
+  `insight-verify-v3`. No study data had been collected or graded. Operator approval of the changed
+  pins is pending.

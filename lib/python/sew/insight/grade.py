@@ -48,7 +48,7 @@ from .run import RUN_VERSION, now, read_cells, read_json, write_json
 
 GRADE_VERSION = "insight-grade-v1"
 CLUSTER_VERSION = "insight-cluster-v6"
-VERIFY_VERSION = "insight-verify-v2"
+VERIFY_VERSION = "insight-verify-v3"
 EXTRACT_V1 = "extract-v1"
 EXTRACT_V2 = "extract-v2"
 EXTRACT_VERSIONS = (EXTRACT_V1, EXTRACT_V2)
@@ -1760,9 +1760,15 @@ def grade_run(
             out = gdir / "verify" / f"{key}.json"
             texts = sorted(by_url[url])
             page = grounding_pages.get(url) or ensure_page(url)
-            digest = _sha([texts, page])
-            if out.is_file() and read_json(out).get("digest") == digest:
-                return
+            digest = _sha([VERIFY_VERSION, texts, page])
+            if out.is_file():
+                record = read_json(out)
+                # A record from another verify version judged another capture.
+                if (
+                    record.get("version") == VERIFY_VERSION
+                    and record.get("digest") == digest
+                ):
+                    return
             out.unlink(
                 missing_ok=True
             )  # A failed re-judge must not leave old verdicts active.

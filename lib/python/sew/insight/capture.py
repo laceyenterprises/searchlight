@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from html import unescape
 from io import BytesIO
 from urllib.error import HTTPError
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 
 from ..gap.calibrate import (
     SOURCE_CAPTURE_LIMIT,
@@ -19,6 +20,11 @@ from ..gap.calibrate import (
 from ..gap.source_text import looks_like_html, readable_text
 
 MIN_PAGE_CHARS = 500
+RETRY_AFTER_MAX_SECONDS = 8
+RETRY_AFTER_DEFAULT_SECONDS = 4
+# The capture subprocess is killed at 30 seconds. A rate-limited page is retried
+# only when the wait still leaves room for a full second attempt.
+RETRY_WAIT_BUDGET_SECONDS = 15
 _BARE_LOGIN = re.compile(r"(?:log ?in|sign ?in)", re.I)
 _TITLE = re.compile(r"<title\b[^>]*>(.*?)</title\s*>", re.I | re.S)
 _GATES = {
@@ -121,11 +127,50 @@ def _read_page(response, final_url: str) -> dict:
     return {**page, "resolved_url": final_url}
 
 
-def capture_direct(url: str) -> dict:
+def https_url(url: str) -> str:
+    """Upgrade a plain-http citation to the https URL of the same page.
+
+    Some search vendors return ``http://`` for pages served over HTTPS. The
+    capture never fetches plaintext, so the page is requested over https, with
+    the same host, path and query, and with a port only when a non-default one
+    was given. Anything else (credentials, no host, another scheme) is left for
+    the shared fetch to refuse.
+    """
     try:
-        return _with_source_response(url, _read_page)
-    except HTTPError as exc:
-        return {**capture_failed(f"http_{exc.code}"), "resolved_url": exc.geturl()}
+        parts = urlsplit(url)
+        port = parts.port
+    except ValueError:
+        return url
+    if parts.scheme != "http" or not parts.hostname or parts.username or parts.password:
+        return url
+    host = f"[{parts.hostname}]" if ":" in parts.hostname else parts.hostname
+    netloc = host if port in (None, 80) else f"{host}:{port}"
+    return urlunsplit(("https", netloc, parts.path, parts.query, ""))
+
+
+def _retry_after(exc: HTTPError) -> int:
+    value = (exc.headers.get("Retry-After") if exc.headers else None) or ""
+    try:
+        seconds = int(value.strip())
+    except ValueError:
+        return RETRY_AFTER_DEFAULT_SECONDS
+    return min(max(seconds, 0), RETRY_AFTER_MAX_SECONDS)
+
+
+def capture_direct(url: str) -> dict:
+    url = https_url(url)
+    started = time.monotonic()
+    for attempt in (1, 2):
+        try:
+            return _with_source_response(url, _read_page)
+        except HTTPError as exc:
+            if exc.code == 429 and attempt == 1:
+                wait = _retry_after(exc)
+                if time.monotonic() - started + wait <= RETRY_WAIT_BUDGET_SECONDS:
+                    time.sleep(wait)
+                    continue
+            return {**capture_failed(f"http_{exc.code}"), "resolved_url": exc.geturl()}
+    raise AssertionError("unreachable")
 
 
 def capture_page(url: str) -> dict:

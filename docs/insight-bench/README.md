@@ -268,6 +268,9 @@ enforces these rules:
    - An arm is credited with a claim cluster only when one of its own claims in that cluster is
      supported by the page that claim cites.
    - Claims without a source are uncited. Claims that cite a failed capture are unverifiable.
+     Pages that refuse automated fetching (HTTP 403), render only with JavaScript, or are
+     videos remain unverifiable. The capture identifies itself honestly and does not imitate a
+     browser.
    - A claim is unsupported when its captured page was judged and did not support it.
 6. **Blind valuation.**
    - Judging payloads carry no arm labels, and `assert_blind` refuses one that does.
@@ -485,7 +488,15 @@ studies by their summary's `schema`, so rebuilding the site adds the study with 
 
 ## Grading
 
-The verifier captures each cited page once with a bounded fetch. Install `searchlight[pdf]`
+The verifier captures each cited page once with a bounded fetch (`insight-verify-v3`). A
+citation with an `http://` URL is fetched at the `https://` URL of the same host, path and
+query, with a port only when a non-default one was cited, because some search vendors return
+`http://` for pages served over HTTPS. The capture never requests plaintext, and every redirect
+hop keeps the HTTPS and public-address checks. `resolved_url` records the URL actually fetched.
+A rate-limited page (HTTP 429) is retried once after its `Retry-After` wait, capped at 8
+seconds and 4 when the header is absent or unreadable. A second 429 is recorded as `http_429`.
+GAP's own capture is unchanged. A verify record is reused only when its `insight-verify`
+version and digest both match, so a regrade under v3 never reuses v2 verdicts. Install `searchlight[pdf]`
 to extract text from PDFs. Missing PDF support, unreadable PDFs, block, login and consent
 pages, and captures with fewer than 500 characters of main text get a capture-failure reason.
 The verifier skips those pages and their claims earn no credit. Captures are kept in the
@@ -583,7 +594,7 @@ Raw vendor text stays in the state root and is never committed.
 ## How research answers are rendered
 
 The grader reads the final answer from the stored response. Citation markers
-index the vendor's source list in returned order, with repeated URLs sharing a
+index the vendor's source list in returned order (Tavily: the report's own numbered list, see below), with repeated URLs sharing a
 number. The grader excludes favicons, logos, tracking pixels and search result
 pages. It keeps the full answer when it fits in 60,000 characters and otherwise
 stops at a complete section, paragraph, line or sentence. An oversized answer
@@ -591,7 +602,7 @@ with no boundary inside the budget is omitted.
 
 - **Parallel** renders Task content with its field-level `basis` citations and short evidence excerpts when space allows. Responses citations follow the vendor's annotation spans.
 - **Exa** renders Agent prose with grounding citations or structured findings with each row's source URL.
-- **Tavily** renders Research `content` and maps each numbered marker to the matching entry in `sources`. Structured findings are rendered one per line.
+- **Tavily** renders Research `content`. Its report ends with its own numbered list (a `Sources` or `References` heading followed by lines such as `[3] https://...`), and the inline markers refer to that list, whose order can differ from the `sources` array. The renderer maps each marker to the list's URL and falls back to the `sources` array only for a number the list lacks, or when the report has no list. `render.citations_from_list` counts the inline markers resolved from the list. Structured findings are rendered one per line.
 - **Perplexity** renders the Agent's final message and resolves `[n]` and `[web:N]` against search result IDs, a nonempty citation list, or a single result list by position.
 - **Brave** renders Answers content and converts `<citation>` chunks to source markers. Research answers without citation chunks have an empty source list.
 - **Firecrawl** renders the Agent's `data` with its `sources` and any explicit row-level citations in the returned data.
@@ -615,7 +626,7 @@ and mapped and unmapped citation counts before the budget cut. A cut records
 
 `grading/grading.json` records `answer_render_version`. Existing answer grades
 without that field use `render-v1`. Use `sew insight regrade --extraction extract-v2`
-to grade stored answers with the current `render-v6` in a new tree.
+to grade stored answers with the current `render-v7` in a new tree.
 
 ## Add a question set
 
