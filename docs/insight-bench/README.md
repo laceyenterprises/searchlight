@@ -497,7 +497,7 @@ capture, the grader records a warning. The capture records `resolved_url` when t
 reaches a publisher. Reports with Google arms disclose that publishers who opt out via
 Google-Extended cannot be cited.
 
-Clustering (`insight-cluster-v5`) weights each token by `log((n + 1) / df)` over the question's distinct
+Clustering (`insight-cluster-v6`) weights each token by `log((n + 1) / df)` over the question's distinct
 claims, so shared topic words count for little. Each claim keeps its 8 most similar partners at an
 IDF-weighted Jaccard of at least 0.15. Pairs sharing a number carried by at most 6 claims are
 added at any score. The candidate count is therefore at most `8 * n` plus those anchors. The run
@@ -519,13 +519,27 @@ size does not depend on `--workers`, which only sets how many batches run at onc
 do not depend on thread timing or worker count. When a model-call limit or a per-call budget guard
 is active, clustering judges one batch at a time so a batch and its retries finish before the next
 batch can use the budget. Each candidate causes at most one representative-pair judgment unless
-a merge invalidates it and it is re-queued. The checkpoint records `pairs_considered`,
-`rep_pairs_judged` (also written as `pairs_judged`), `requeued`, `pairs_scanned`, the verdict
+a merge invalidates it and it is re-queued, plus the probes described below. The checkpoint records
+`pairs_considered`, `rep_pairs_judged`, `requeued`, `pairs_scanned`, the verdict
 cache, each cluster's representative and the cluster-size distribution (largest five and the
 singleton count); the run prints the same counts when clustering ends. Every round writes a
 checkpoint. If a batch fails or the call limit stops a round, the checkpoint saves successful
 verdicts from that round and leaves its candidates and clusters at the start of the round.
 On resume, the grader requests only missing verdicts before applying that round's merges.
+Representatives alone still let a member ride along through two levels of merges, so v6 adds a
+merge probe. When the judge accepts a representative pair, the cluster whose representative survives
+must also be judged equivalent to up to `PROBE_MEMBERS = 2` other members of the absorbed cluster:
+the members least similar to the surviving representative by the same IDF-weighted Jaccard, ties to
+the lower claim index. Exact-duplicate members are not probed, and an absorbed cluster with no other
+member needs no probe. A probe judged not equivalent blocks the merge; the blocked merge is recorded
+and its verdicts are cached, so the same pair is not judged twice. Probes use the same blinded
+`EQUIVALENT` payload and batch size, as a second phase of each round: judge the representative
+pairs, judge the probes of the accepted ones, then apply merges in candidate order. A merge applies
+only while the absorbed cluster is unchanged and the same representative still survives since the
+probes were chosen; otherwise it is re-queued. The probes add at most two judgments per accepted
+representative pair. The `EQUIVALENT` prompt is unchanged. The checkpoint also records
+`probe_pairs_judged`, `merges_blocked_by_probe` and the blocked merges, and `pairs_judged` counts
+representative and probe pairs together.
 Valuation waits for clustering to complete. Paraphrases without lexical overlap can still be missed.
 
 New bundles use summary schema v3. The report and dashboard renderers preserve the v2

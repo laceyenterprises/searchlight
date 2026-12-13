@@ -75,8 +75,9 @@ def _checkpoint(stats):
     return doc
 
 
-def test_version_is_v5():
-    assert grade.CLUSTER_VERSION == "insight-cluster-v5"
+def test_version_is_v6():
+    # The representative rule below is unchanged in v6; test_insight_cluster_v6.py covers the probe.
+    assert grade.CLUSTER_VERSION == "insight-cluster-v6"
 
 
 def test_chain_does_not_join_its_ends(monkeypatch):
@@ -425,5 +426,6 @@ def test_progress_line_reports_the_counts_and_size_distribution(monkeypatch):
     )
     assert lines[1] == (
         "2 candidate pairs, 3 representative pairs judged, 1 requeued; "
-        "largest clusters [2, 1, 1, 1], 3 singletons"
+        "largest clusters [2, 1, 1, 1], 3 singletons; "
+        "0 probe pairs judged, 0 merges blocked by probe"
     )
