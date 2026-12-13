@@ -24,6 +24,7 @@ from sew.insight.run import (
     plan_run,
     read_json,
     reconcile_submission,
+    reprice,
     run,
     write_json,
 )
@@ -257,11 +258,12 @@ def test_credit_rate_comes_from_price_table_and_free_allowance_uses_list_price()
 
 def test_reprice_legacy_without_network_or_writing(tmp_path, monkeypatch, capsys):
     search, research = profile("firecrawl.search"), profile("firecrawl.research")
+    variant = profile("firecrawl.search.loop2")
     write_json(
         tmp_path / "manifest.json",
         {
             "run_id": "synthetic",
-            "profiles": {p.arm_id: {"profile": p.raw} for p in (search, research)},
+            "profiles": {p.arm_id: {"profile": p.raw} for p in (search, research, variant)},
         },
     )
     for qid, arm, credits in (
@@ -284,6 +286,11 @@ def test_reprice_legacy_without_network_or_writing(tmp_path, monkeypatch, capsys
             },
         )
     write_json(
+        tmp_path / "cells" / "Q1" / f"{variant.arm_id}.json",
+        {"arm_id": variant.arm_id, "question_id": "Q1", "status": "error",
+         "error_class": "interrupted_submission", "cost": {"usd": 0.118, "basis": "estimate"}},
+    )
+    write_json(
         tmp_path / "ledger.json",
         {"spent": {search.arm_id: 0.10, research.arm_id: 1.50}},
     )
@@ -300,6 +307,7 @@ def test_reprice_legacy_without_network_or_writing(tmp_path, monkeypatch, capsys
         "usd": pytest.approx(0.0166),
     }
     assert result["by_arm"][research.arm_id]["usd"] == pytest.approx(0.498)
+    assert result["by_arm"][variant.arm_id] == {"stored_usd": 0.118, "usd": 0.118}
     assert result["cells"][-1]["cost"]["basis"] == "list (free allowance used)"
     assert result["cells"][-1]["cost"]["list_credits"] == 300
     assert {p: p.read_bytes() for p in tmp_path.rglob("*.json")} == files
@@ -946,3 +954,25 @@ def test_async_stop_must_be_confirmed_before_releasing_submission(tmp_path):
     assert cell["status"] == "timeout" and cell["uncertain_submission"]
     assert cell["async_run_handle"] == "run_fixture"
     assert cell["response"]["output"]["text"] == "Synthetic partial result"
+
+
+@pytest.mark.parametrize("receipt_date, expected", [("2026-12-31", 4.50), ("2027-01-01", 9.00)])
+def test_reprice_uses_effective_rates_on_the_receipt_date(tmp_path, receipt_date, expected):
+    arm = profile("gemini.search")
+    write_json(tmp_path / "manifest.json", {"run_id": "fixture", "profiles": {arm.arm_id: {"profile": arm.raw}}})
+    write_json(tmp_path / "cells" / "Q01" / f"{arm.arm_id}.json", {
+        "arm_id": arm.arm_id, "question_id": "Q01", "status": "ok", "date": receipt_date,
+        "cost": {"basis": "list (queries counted)", "usd": 0, "billed_calls": 1, "usage": [
+            {"request": {}, "response": {"modelVersion": "gemini-3.8-flash", "grounding_query_count": 0,
+             "usageMetadata": {"promptTokenCount": 1_000_000, "candidatesTokenCount": 1_000_000}}},
+        ]},
+    })
+    assert reprice(tmp_path)["usd"] == pytest.approx(expected)
+
+
+def test_missing_sibling_manifest_names_the_run_with_the_hold(tmp_path):
+    from sew.insight.run import _check_other_run_holds
+
+    write_json(tmp_path / "copied-run" / "ledger.json", {"pending": {"submitted": True}})
+    with pytest.raises(InsightError, match="copied-run.*submission hold.*manifest.json"):
+        _check_other_run_holds(tmp_path / "fresh-run", "fixture-set")

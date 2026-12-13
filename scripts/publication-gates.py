@@ -121,12 +121,19 @@ def findings(data, patterns, *, depth=0, budget=None):
 
 
 def tree_audit(root, patterns):
-    paths = git(root, "ls-files", "-z").split(b"\0")
+    entries = []
+    for record in git(root, "ls-files", "--stage", "-z").split(b"\0"):
+        if not record:
+            continue
+        metadata, path = record.split(b"\t", 1)
+        mode, oid, stage = metadata.split()
+        if stage != b"0":
+            raise ValueError(f"unmerged index entry: {os.fsdecode(path)!r}")
+        if mode != b"160000":  # Gitlinks point to a separate repository.
+            entries.append((oid, os.fsdecode(path)))
     # Read staged blobs, including symlink target text, even when the worktree differs.
     try:
-        return batch_audit(
-            root, (b":" + path for path in paths if path), patterns, index=True
-        )
+        return batch_audit(root, entries, patterns, index=True)
     except BrokenPipeError as exc:
         raise ValueError("index batch process failed") from exc
 
@@ -142,32 +149,27 @@ def history_audit(root, patterns=SECRETS):
     objects = list(dict.fromkeys(objects))
     if not objects:
         raise ValueError('history audit requires reachable commits')
-    return batch_audit(root, objects, patterns)
+    return batch_audit(root, ((oid, oid.decode()) for oid in objects), patterns)
 
 
 def batch_audit(root, objects, patterns, *, index=False):
     scope = "index" if index else "history"
-    command = ["git", "-C", str(root), "cat-file"]
-    options = ["--batch", "-z"] if index else ["--batch"]
-    delimiter = b"\0" if index else b"\n"
     failures = []
     with subprocess.Popen(
-        [*command, *options], stdin=subprocess.PIPE, stdout=subprocess.PIPE
+        ["git", "-C", str(root), "cat-file", "--batch"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
     ) as process:
-        for object_name in objects:
-            location = (object_name[1:] if index else object_name).decode()
-            process.stdin.write(object_name + delimiter)
+        for oid, location in objects:
+            process.stdin.write(oid + b"\n")
             process.stdin.flush()
-            header = process.stdout.readline()
-            fields = header.split()
-            # With -z a missing :path can contain newlines in the echoed name.
-            if len(fields) != 3 or header.startswith(b":"):
-                if index and header:
-                    # Keep the error reported by the previous per-path read.
-                    raise subprocess.CalledProcessError(
-                        128, [*command, "-p", f":{location}"]
-                    )
-                raise ValueError(f"{scope} object could not be read")
+            fields = process.stdout.readline().split()
+            if fields == [oid, b"missing"]:
+                raise ValueError(f"{scope} object missing: {location!r}")
+            if len(fields) != 3 or fields[0] != oid:
+                raise ValueError(f"{scope} object could not be read: {location!r}")
+            if index and fields[1] != b"blob":
+                raise ValueError(f"index object is not a blob: {location!r}")
             _, kind, size = fields
             size = int(size)
             if size > MAX_SCAN_BYTES:

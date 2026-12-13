@@ -111,6 +111,29 @@ def test_insight_run_cli_forwards_broker_selection(monkeypatch):
     assert calls[0]["claude_broker_provider"] == "claude-code-corp"
 
 
+@pytest.mark.usefixtures("agent_os_host")
+@pytest.mark.parametrize("mode", ["broker", "api-key"])
+def test_insight_run_validates_broker_provider_for_retrieval_without_writer(tmp_path, monkeypatch, mode):
+    from sew.insight import run as R
+
+    monkeypatch.setenv(cli.LIVE_ENV, "1")
+    seen = []
+    monkeypatch.setattr(R, "run", lambda plan, **kw: seen.append(kw) or {})
+    args = cli.build_parser().parse_args([
+        "insight", "run", "--set", "software-factories-2026-11", "--questions", "Q01",
+        "--arms", "claude-native.research.cli", "--extractor-harness", "codex",
+        "--harness-auth", mode, "--claude-broker-provider", "claude-code-corp",
+        "--state-root", str(tmp_path),
+    ])
+    if mode == "broker":
+        assert args.func(args) == 0
+        assert seen == [{"writer": None, "claude_broker_provider": "claude-code-corp"}]
+    else:
+        with pytest.raises(cli.SchemaError, match="requires broker auth and claude-code"):
+            args.func(args)
+        assert not seen
+
+
 @pytest.mark.parametrize("flags", [
     ["--harness-auth", "account"],
     ["--harness-auth", "broker", "--judge-harness", "codex"],

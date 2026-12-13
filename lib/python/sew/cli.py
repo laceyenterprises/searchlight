@@ -1079,10 +1079,21 @@ def _insight_run(args):
     model_id = plan.get("extractor_model", args.extractor_model)
     needs_writer = plan["query_writer_questions"] or plan.get("followup_cells")
     selected_auth = (
-        _claude_provider_auth(args, [args.extractor_harness])
-        if (needs_writer and model_id) or args.claude_broker_provider
+        broker_auth.auth_source(None if args.harness_auth == "api-key" else args.harness_auth)
+        if needs_writer and model_id else None
+    )
+    writer_provider = (
+        args.claude_broker_provider
+        if selected_auth == "broker" and args.extractor_harness == CLAUDE_CODE_SPEC.id
         else None
     )
+    if args.claude_broker_provider and not writer_provider and not any(
+        mode == "broker" and plan["profiles"][arm].harness == CLAUDE_CODE_SPEC.id
+        for arm, mode in plan["auth_modes"].items()
+    ):
+        raise SchemaError(
+            "--claude-broker-provider requires broker auth and claude-code harnesses"
+        )
 
     def writer():
         return HarnessJudgeTransport(
@@ -1090,7 +1101,7 @@ def _insight_run(args):
             model_id=model_id,
             contract="json",
             harness_auth=selected_auth,
-            claude_broker_provider=args.claude_broker_provider,
+            claude_broker_provider=writer_provider,
             retry_non_json=False,
         )
 

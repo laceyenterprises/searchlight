@@ -20,6 +20,7 @@ from ..bakeoff_report import (
     _bakeoff_run,
     _optional_record,
     _priceable_usage,
+    _run_pricing_date,
 )
 from ..arms import PROVIDER_SERVER_NAMES
 from ..mcp_meter import meter_observed, provider_available
@@ -344,7 +345,8 @@ def build_gap_report(run_root, *, module_base=None, calibration=None, price_tabl
             partial = run.cost["total_usd"] is None
         elif run.tokens is not None:
             usage, _ = _priceable_usage(row.token_usage)
-            component = model_cost(run.model_id, usage, table) if usage else {}
+            on_date = _run_pricing_date(_optional_record(row.run_dir, "run.json"), spawn)
+            component = model_cost(run.model_id, usage, table, on_date=on_date) if usage else {}
             known = component.get("amount_usd")
         search_known = "provider_calls" in spawn.get("process", {}) or row.provider_id in {
             "floor",

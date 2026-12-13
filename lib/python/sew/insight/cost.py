@@ -6,6 +6,7 @@ import json
 import math
 import re
 from collections.abc import Iterable, Mapping
+from datetime import date
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -327,12 +328,14 @@ def _native_cost(
     evidence: Mapping,
     request: Mapping,
     table: PriceTable,
+    *,
+    on_date: date | None = None,
 ) -> tuple[float | None, dict]:
     tokens, counts = _native_tokens(vendor, evidence)
     model = (
         evidence.get("modelVersion") or evidence.get("model") or request.get("model")
     )
-    component = model_cost(model if isinstance(model, str) else None, tokens, table)
+    component = model_cost(model if isinstance(model, str) else None, tokens, table, on_date=on_date)
     amount = component["amount_usd"] if component["basis"] == "inferred" else None
     if vendor == "anthropic":
         rates = table.vendors.get("claude-code-native", {}).get("usd_per_request", {})
@@ -376,6 +379,8 @@ def price_usage(
     calls: list[dict],
     billed_calls: int,
     table: PriceTable,
+    *,
+    on_date: date | None = None,
 ) -> dict[str, Any]:
     """Total one receipt per billed call, estimating any cell with incomplete usage."""
     credit_price = profile.credit_price(table)
@@ -401,7 +406,7 @@ def price_usage(
         ):
             direct = ticks / 10_000_000_000
         if vendor:
-            token_amount, counts = _native_cost(vendor, evidence, request, table)
+            token_amount, counts = _native_cost(vendor, evidence, request, table, on_date=on_date)
             if counts:
                 extra["tool_counts"] = {
                     key: extra.get("tool_counts", {}).get(key, 0) + n

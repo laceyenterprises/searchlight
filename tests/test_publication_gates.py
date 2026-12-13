@@ -404,8 +404,7 @@ def test_publication_gate_batches_index_reads_with_findings_parity(
             assert gates.main() == 1
         assert capsys.readouterr().out == expected
         assert len(commands) == 6
-        assert commands.count(["cat-file", "--batch", "-z"]) == 1
-        assert commands.count(["cat-file", "--batch"]) == 1
+        assert commands.count(["cat-file", "--batch"]) == 2
 
 
 def test_publication_gate_fails_closed_on_missing_index_blob(repo):
@@ -416,11 +415,8 @@ def test_publication_gate_fails_closed_on_missing_index_blob(repo):
     (repo / ".git" / "objects" / oid[:2] / oid[2:]).unlink()
 
     result = run_gate("secrets", repo)
-    legacy_command = ["git", "-C", str(repo), "cat-file", "-p", f":{path}"]
     assert result.returncode == 2
-    assert result.stdout == (
-        f"Publication gate error: Command '{legacy_command}' returned non-zero exit status 128.\n"
-    )
+    assert f"index object missing: {path!r}" in result.stdout
 
 
 @pytest.mark.parametrize('prefix', ['tvly-', 'pplx-', 'fc-', 'sk_live_', 'xoxb-', 'xoxa-', 'xoxp-'])

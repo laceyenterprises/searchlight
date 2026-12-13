@@ -1085,3 +1085,22 @@ def test_report_adjusts_unrounded_sign_probabilities(tmp_path, monkeypatch):
     summary = report.score(run_dir, set_root=tmp_path)
     assert len(summary["paired_tests"]) == 2
     assert all(row["p_holm"] == 0.0625 for row in summary["paired_tests"])
+
+
+@pytest.mark.parametrize("version", ["insight-run-v2", "insight-run-v4"])
+def test_report_excludes_incomplete_grading_questions_and_discloses_marginal_spend(tmp_path, version):
+    from sew.insight.report import score
+    from sew.insight.run import write_json
+
+    run_dir, _, _ = _graded(tmp_path)
+    manifest = run_dir / "manifest.json"
+    write_json(manifest, {**read_json(manifest), "version": version})
+    method = run_dir / "grading" / "grading.json"
+    write_json(method, {**read_json(method), "incomplete_questions": ["Q1"]})
+    cell = run_dir / "cells" / "Q2" / "tavily.search.json"
+    receipt = read_json(cell)
+    write_json(cell, {**receipt, "cost": {**receipt["cost"], "marginal_usd": 0}})
+    summary = score(run_dir, set_root=tmp_path)
+    assert summary["metrics"]["tavily.search"]["weighted"]["n"] == 1
+    assert any("grading is incomplete: Q1" in text for text in summary["caveats"])
+    assert any("Ledger spend uses marginal charges" in text for text in summary["caveats"])

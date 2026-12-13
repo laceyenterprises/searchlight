@@ -164,7 +164,7 @@ def grok_cell(profile, record, *, prompt, clock):
     answer, model, usage, counts, tools, stop_reason = _receipt(events)
     status = _answer_status(answer)
     error = None if status == "ok" else status
-    if outcome.spawn_error:
+    if outcome.spawn_error is not None:
         status, error = "unavailable", "harness_spawn_error"
     elif outcome.timed_out or outcome.boot_timed_out:
         status, error = "timeout", "harness_timeout"
@@ -188,7 +188,7 @@ def grok_cell(profile, record, *, prompt, clock):
         "tools_enabled": list(TOOLS),
         "subagents_enabled": False,
         "stop_reason": stop_reason,
-        "cost": _cost(0.0, "subscription"),
+        "cost": _cost(0.0, "none" if outcome.spawn_error is not None else "subscription"),
         "latency_ms": round((clock() - started) * 1000, 1),
         "ended_at": now(),
     }

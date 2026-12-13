@@ -143,6 +143,7 @@ class Profile:
     variant: str | None = None
     harness: str | None = None
     max_resumes: int | None = None
+    est_post_steps_usd: float = 0.0
     fanout: int = 0
     followup: Mapping[str, Any] | None = None
     text_fields: tuple[str, ...] = ()
@@ -382,6 +383,11 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
         raise InsightError(
             f"{where}: est_cost_usd_per_question must be a finite non-negative number"
         )
+    post_est = doc.get("est_cost_usd_post_steps", 0.0)
+    if type(post_est) not in (int, float) or not 0 <= post_est <= est or (
+        post_est and not doc.get("post_steps")
+    ):
+        raise InsightError(f"{where}: est_cost_usd_post_steps must be within the total estimate and backed by post_steps")
     max_usd = doc.get("max_usd_per_question")
     if max_usd is not None and (
         type(max_usd) not in (int, float) or not 0 <= max_usd < float("inf")
@@ -410,6 +416,7 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
         sha256=digest(doc),
         raw=copy.deepcopy(dict(doc)),
         est_cost_usd=float(est),
+        est_post_steps_usd=float(post_est),
         variant=variant,
         default_arm=doc.get("default_arm", not doc.get("optional") and variant is None)
         is not False,

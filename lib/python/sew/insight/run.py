@@ -49,7 +49,7 @@ from ..backoff import (
 )
 from ..bakeoff_report import _priceable_usage
 from ..catalog import module_root
-from ..cost_model import PriceTable, PriceTableError, load_price_table, model_cost
+from ..cost_model import PriceTable, PriceTableError, load_price_table, model_cost, pricing_date
 from ..harnesses import grok as grok_harness
 from ..providers import (
     CredentialResolver,
@@ -643,6 +643,7 @@ def _poll(
             return response, f"run_{state}", False
         if not is_valid_async_run_handle(handle):
             return first, "async_run_handle_missing", False
+        poll_attempt = 0
         while state not in done:
             if clock() >= deadline:
                 if not poll.get("stop"):
@@ -661,12 +662,18 @@ def _poll(
                         return response, None, True
                 return response, "poll_timeout", False
             sleep(poll["interval_seconds"])
+            poll_attempt += 1
             got, error = send("poll", "GET", poll["status_url"], 60.0)
             if error == "blocked_term":
                 return response, "async_status_blocked_term", False
             if got is None or got.status_code >= 300:
                 if got is not None and got.status_code not in POLL_RETRY_CODES:
                     return got, f"poll_http_{got.status_code}", False
+                if (
+                    got is not None and trace is not None
+                    and got.status_code not in RETRY_CODES
+                ):
+                    trace("poll", poll_attempt, f"http_{got.status_code}")
                 continue
             response = got
             state = _run_status(got.body)
@@ -1146,8 +1153,12 @@ def reprice(run_dir: Path, *, table: PriceTable | None = None) -> dict[str, Any]
             FREE_ALLOWANCE,
             COUNTED_QUERIES,
         }:
-            if isinstance(old.get("usage"), list):
-                cost = price_usage(profile, old["usage"], old["billed_calls"], table)
+            on_date = pricing_date(
+                cell.get("date"), cell.get("started_at"), manifest.get("run_date")
+            )
+            usage = old.get("usage")
+            if isinstance(usage, list) and (usage or old.get("basis") != "estimate"):
+                cost = price_usage(profile, usage, old["billed_calls"], table, on_date=on_date)
             else:
                 request = cell.get("request") or {}
                 params = request.get("body") or profile.raw.get("params") or {}
@@ -1179,10 +1190,14 @@ def reprice(run_dir: Path, *, table: PriceTable | None = None) -> dict[str, Any]
                     and any(item.get("post_step") for item in cell.get("items", []))
                 )
                 cost = price_usage(
-                    profile, [call], 1 + int(has_missing_fetch and not rate), table
+                    profile, [call], 1 + int(has_missing_fetch and not rate), table,
+                    on_date=on_date,
                 )
-                if old.get("basis") == "measured" and cost["basis"] == "estimate":
-                    cost = {**old, **rate}
+                if cost["basis"] == "estimate":
+                    if old.get("basis") == "measured":
+                        cost = {**old, **rate}
+                    elif old.get("basis") == "estimate":
+                        cost = dict(old)
             if cost["basis"] == FREE_ALLOWANCE and paid_credits.get(arm):
                 units = median(paid_credits[arm])
                 cost.update(
@@ -1773,7 +1788,9 @@ def execute_cell(
     if uncertain_submission:
         record["uncertain_submission"] = True
     if accepted:
-        record["cost"] = price_usage(profile, cost_calls, billed, table)
+        record["cost"] = price_usage(
+            profile, cost_calls, billed, table, on_date=pricing_date(record["date"])
+        )
         if native_http and not uncertain_submission:
             from .native import http_metadata
 
@@ -1806,17 +1823,31 @@ def _execute_query_variant(
     table,
     on_submission,
 ):
-    single = replace(profile, fanout=0, followup=None, post_steps=())
+    single = replace(
+        profile, fanout=0, followup=None, post_steps=(),
+        est_cost_usd=profile.est_cost_usd - profile.est_post_steps_usd,
+        est_post_steps_usd=0.0,
+    )
     started_at, t0 = now(), clock()
     submission_lock = threading.Lock()
-
-    def track_submission(value):
-        # A concurrent facet's rejection cannot clear another facet's hold.
-        if value and on_submission is not None:
-            with submission_lock:
-                on_submission(True)
+    possible_submissions = set()
 
     def search(inputs):
+        submission = object()
+
+        def track_submission(value):
+            if on_submission is None:
+                return
+            with submission_lock:
+                had_submission = bool(possible_submissions)
+                if value:
+                    possible_submissions.add(submission)
+                else:
+                    possible_submissions.discard(submission)
+                has_submission = bool(possible_submissions)
+                if has_submission != had_submission:
+                    on_submission(has_submission)
+
         return execute_cell(
             single,
             question,
@@ -1887,7 +1918,7 @@ def _execute_query_variant(
             # Search estimates already budget for one set of post-steps. Add
             # known fetch charges and keep that floor when any fetch is unpriced.
             cost = price_usage(
-                replace(profile, est_cost_usd=0.0), calls, post_calls, table
+                replace(profile, est_cost_usd=profile.est_post_steps_usd), calls, post_calls, table
             )
             usd += cost["usd"]
             credits += cost["credits"]
@@ -2133,7 +2164,12 @@ def _check_other_run_holds(run_dir: Path, set_id: str) -> None:
         ledger = read_json(path)
         if ledger.get("pending") is None and ledger.get("unreconciled") is None:
             continue
-        manifest = read_json(other / "manifest.json")
+        try:
+            manifest = read_json(other / "manifest.json")
+        except FileNotFoundError:
+            raise InsightError(
+                f"run {other.name} has a submission hold but no manifest.json"
+            ) from None
         if manifest.get("set_id") == set_id and not manifest.get("topic"):
             raise InsightError(
                 f"run {other.name} has a pending or unreconciled submission for {set_id}; "
