@@ -341,8 +341,9 @@ def test_failed_batch_is_rejudged_on_resume_and_earlier_verdicts_are_kept(monkey
         _run(flaky, claims, workers=3, record_progress=saved.append)
     assert sorted(calls) == ["a", "c", "e"]
     stats = saved[-1]
-    # a-b applied; the failed c-d and everything after it wait in the queue.
-    assert stats["truncated"] and stats["requeue"] == [1, 2]
+    # All candidates stay in the current round until its verdicts are available.
+    assert stats["truncated"] and stats["pairs_scanned"] == 0 and stats["requeue"] == []
+    assert stats["groups"] == [[c["id"]] for c in claims]
     assert stats["rep_pairs_judged"] == 2 and len(stats["verdicts"]) == 2
     calls.clear()
     groups, judged = _run(
@@ -355,13 +356,73 @@ def test_failed_batch_is_rejudged_on_resume_and_earlier_verdicts_are_kept(monkey
     assert calls == ["c"]  # e-f was judged before the failure and is not asked again
 
 
+@pytest.mark.parametrize(
+    ("batch_size", "candidates", "edges", "failed_pair", "expected_groups"),
+    [
+        (
+            2, [(0, 1), (1, 2), (3, 4)], ["ab", "bc", "ac", "de"], ("d", "e"),
+            [["c0", "c1", "c2"], ["c3", "c4"]],
+        ),
+        (
+            1, [(0, 1), (2, 3), (3, 4)], ["ab", "cd", "de"], ("c", "d"),
+            [["c0", "c1"], ["c2", "c3"], ["c4"]],
+        ),
+    ],
+    ids=["requeued-candidate", "next-round-candidate"],
+)
+@pytest.mark.parametrize("workers", [1, 2])
+def test_mid_round_resume_preserves_clusters_and_judgments(
+    monkeypatch, batch_size, candidates, edges, failed_pair, expected_groups, workers
+):
+    monkeypatch.setattr(grade, "BATCH", batch_size)
+    monkeypatch.setattr(grade, "ROUND_BATCHES", 2)
+    _fixed_candidates(monkeypatch, candidates)
+    claims = _claims(*"abcde")
+    uninterrupted = Stub(edges)
+    expected_stats, expected_calls = [], []
+
+    def record_call(judge, calls, payload):
+        calls.append(tuple((p["a"], p["b"]) for p in payload["pairs"]))
+        return judge(payload)
+
+    expected = _run(
+        lambda payload: record_call(uninterrupted, expected_calls, payload),
+        claims, workers=workers, record_progress=expected_stats.append,
+    )
+    assert expected[0] == expected_groups
+
+    judge, saved, successful_calls = Stub(edges), [], []
+
+    def resume(payload):
+        return record_call(judge, successful_calls, payload)
+
+    def interrupted(payload):
+        if (payload["pairs"][0]["a"], payload["pairs"][0]["b"]) == failed_pair:
+            raise grade.InsightError("fixture failure")
+        return resume(payload)
+
+    with pytest.raises(grade.InsightError, match="fixture failure"):
+        _run(interrupted, claims, workers=workers, record_progress=saved.append)
+    assert len(successful_calls) == 1 and saved[-1]["truncated"]
+
+    actual = _run(
+        resume, claims, workers=workers, checkpoint=_checkpoint(saved[-1]),
+        record_progress=saved.append,
+    )
+    assert actual == expected
+    assert sorted(successful_calls) == sorted(expected_calls)
+    assert saved[-1]["requeued"] == expected_stats[-1]["requeued"]
+
+
 def test_progress_line_reports_the_counts_and_size_distribution(monkeypatch):
     claims = _claims(*"abcde")
     _fixed_candidates(monkeypatch, [(0, 1), (1, 2)])
     lines = []
     _run(Stub([("a", "b"), ("b", "c")]), claims, announce=lines.append)
     assert len(lines) == 2
-    assert lines[0] == "5 distinct claims, 2 candidate pairs, up to 1 judge calls"
+    assert lines[0] == (
+        "5 distinct claims, 2 candidate pairs, unfiltered batch count before re-queuing is 1"
+    )
     assert lines[1] == (
         "2 candidate pairs, 3 representative pairs judged, 1 requeued; "
         "largest clusters [2, 1, 1, 1], 3 singletons"

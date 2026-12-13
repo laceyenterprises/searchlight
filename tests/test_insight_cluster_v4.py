@@ -218,7 +218,8 @@ def test_scale_line_precedes_the_first_judge_call(small_batches):
     line = events[0]
     assert line != "judge" and events.count(line) == 1
     match = re.fullmatch(
-        r"(\d+) distinct claims, (\d+) candidate pairs, up to (\d+) judge calls", line
+        r"(\d+) distinct claims, (\d+) candidate pairs, "
+        r"unfiltered batch count before re-queuing is (\d+)", line
     )
     assert match and int(match[1]) == len(claims)
     assert int(match[3]) == -(-int(match[2]) // grade.BATCH)

@@ -759,9 +759,9 @@ def test_bounded_grading_resumes_from_persisted_scanned_pairs(tmp_path, monkeypa
     assert checkpoint["truncated"]
     # Round one merged (0, 1) and re-queued (1, 2); round two judged it against
     # the representatives 0 and 2; round three needed a third call, which the limit
-    # refused, so its two candidates wait in the queue.
-    assert (checkpoint["pairs_scanned"], checkpoint["pairs_judged"]) == (5, 3)
-    assert checkpoint["requeued"] == 1 and checkpoint["requeue"] == [3, 4]
+    # refused, so its two candidates remain unscanned for resume.
+    assert (checkpoint["pairs_scanned"], checkpoint["pairs_judged"]) == (3, 3)
+    assert checkpoint["requeued"] == 1 and checkpoint["requeue"] == []
     assert len(checkpoint["verdicts"]) == 3
     assert all("representative" in cl for cl in checkpoint["clusters"])
 
@@ -816,11 +816,11 @@ def test_cluster_checkpoint_is_saved_every_round_without_a_call_limit(
     assert partial["errors"] == ["Q1: fixture stop"]
     checkpoint = read_json(path)
     assert checkpoint["truncated"] and checkpoint["version"] == grade.CLUSTER_VERSION
-    # Four pairs were judged; the fifth was taken by the failed round and waits.
-    assert (checkpoint["pairs_scanned"], checkpoint["pairs_judged"]) == (5, 4)
-    assert checkpoint["requeue"] == [4]
+    # Four pairs were judged; the failed round leaves the fifth unscanned.
+    assert (checkpoint["pairs_scanned"], checkpoint["pairs_judged"]) == (4, 4)
+    assert checkpoint["requeue"] == []
     scale = [line for line in lines if line.startswith("cluster Q1:")]
-    assert len(scale) == 1 and "5 candidate pairs, up to 3 judge calls" in scale[0]
+    assert len(scale) == 1 and "5 candidate pairs, unfiltered batch count before re-queuing is 3" in scale[0]
     fail = False
     batches.clear()
     resumed = grade.grade_run(run, progress=None, **options)

@@ -468,7 +468,9 @@ Clustering (`insight-cluster-v5`) weights each token by `log((n + 1) / df)` over
 claims, so shared topic words count for little. Each claim keeps its 8 most similar partners at an
 IDF-weighted Jaccard of at least 0.15. Pairs sharing a number carried by at most 6 claims are
 added at any score. The candidate count is therefore at most `8 * n` plus those anchors. The run
-prints the distinct claims, candidate pairs and maximum judge calls before the first call.
+prints the distinct claims, candidate pairs and how many batches the pending candidates would fill
+before filtering or re-queuing. Filtering can reduce how many judge calls are needed, while
+re-queuing and retries can add calls.
 
 Exact duplicates fold first. Each cluster then has a representative claim, and two clusters merge
 only when the judge says their two representatives are equivalent, so a chain A≈B≈C≈D does not
@@ -488,9 +490,10 @@ a merge invalidates it and it is re-queued. The checkpoint records `pairs_consid
 `rep_pairs_judged` (also written as `pairs_judged`), `requeued`, `pairs_scanned`, the verdict
 cache, each cluster's representative and the cluster-size distribution (largest five and the
 singleton count); the run prints the same counts when clustering ends. Every round writes a
-checkpoint, so a stopped run resumes where it stopped, reuses every judged representative pair and
-stays under its model-call limit. Valuation waits for clustering to complete. Paraphrases without
-lexical overlap can still be missed.
+checkpoint. If a batch fails or the call limit stops a round, the checkpoint saves successful
+verdicts from that round and leaves its candidates and clusters at the start of the round.
+On resume, the grader requests only missing verdicts before applying that round's merges.
+Valuation waits for clustering to complete. Paraphrases without lexical overlap can still be missed.
 
 New bundles use summary schema v3. The report and dashboard renderers preserve the v2
 format for existing bundles.

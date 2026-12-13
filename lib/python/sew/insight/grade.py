@@ -639,7 +639,8 @@ def cluster_claims(
     representatives still represent distinct clusters; otherwise the candidate is
     re-queued for the next round. Round contents never depend on ``workers``, so the
     clusters do not either. ``rng`` is unused: the order is fully determined.
-    Progress, including the verdict cache, is recorded after every round.
+    Progress is recorded after every round. If a batch fails, the checkpoint
+    saves successful verdicts and resumes from the start of that round.
     """
     del rng  # kept for the caller's signature; v5 has no random step
     parent = list(range(len(claims)))
@@ -774,7 +775,7 @@ def cluster_claims(
         remaining = -(-(len(pairs) - scanned + len(requeue)) // BATCH)
         announce(
             f"{len(distinct)} distinct claims, {len(pairs)} candidate pairs, "
-            f"up to {remaining} judge calls"
+            f"unfiltered batch count before re-queuing is {remaining}"
             + (f" (resuming after {scanned} pairs)" if scanned else "")
         )
     record()
@@ -824,16 +825,14 @@ def cluster_claims(
                 for lab, rep_pair in zip(labels, batch):
                     verdicts[rep_pair] = same[lab]
                 judged += len(batch)
-            # Apply in candidate order. Stop at the first candidate whose pair is
-            # unjudged because its batch failed, so a resume picks up there.
+            # Keep the round's starting clusters and candidate positions until all
+            # verdicts are available. Resume maps the same round and reuses the cache.
+            if failure is not None:
+                record()
+                raise failure
+
             left: list[int] = []
-            for at, position in enumerate(taken):
-                if position not in mapped:
-                    continue  # already one cluster
-                rep_pair = mapped[position]
-                if rep_pair not in verdicts:
-                    left = taken[at:]
-                    break
+            for position, rep_pair in mapped.items():
                 i, j = pairs[position]
                 if find(i) == find(j):
                     continue
@@ -848,8 +847,6 @@ def cluster_claims(
             requeue = sorted(left)
             scanned = fresh
             record()
-            if failure is not None:
-                raise failure
     finally:
         if pool is not None:
             pool.shutdown(wait=True)
