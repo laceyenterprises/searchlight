@@ -1186,7 +1186,7 @@ def reprice(run_dir: Path, *, table: PriceTable | None = None) -> dict[str, Any]
                         if "url_context_enabled" in saved_request:
                             receipt["url_context_enabled"] = saved_request["url_context_enabled"]
                     if old["billed_calls"] == 1 and "interaction_tools" not in evidence:
-                        saved_evidence = usage_evidence(cell.get("response"))
+                        saved_evidence = usage_evidence(load_response(cell))
                         if "interaction_tools" in saved_evidence:
                             evidence["interaction_tools"] = saved_evidence["interaction_tools"]
                     calls = [{**calls[0], "request": receipt, "response": evidence}]
