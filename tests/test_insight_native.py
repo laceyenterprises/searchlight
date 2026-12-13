@@ -1027,6 +1027,7 @@ def test_permitted_gemini_agent_polls_without_resubmitting_and_prices_known_mode
     assert cell["status"] == "ok" and cell["response"] == response
     assert cell["cost"]["basis"] == "computed_list"
     assert cell["cost"]["usd"] == pytest.approx(0.01962)
+    assert cell["cost"]["price_as_of"] == "2026-12-11"
 
 
 def test_permitted_gemini_search_prices_the_smoke_usage_block():
@@ -1057,6 +1058,33 @@ def test_permitted_gemini_search_prices_the_smoke_usage_block():
     assert cell["cost"]["usd"] == pytest.approx(tokens / 1e6 + 8 * 0.014)
     assert cell["cost"]["price_as_of"] == "2026-12-12"
     assert cell["tool_counts"]["searches"] == 8
+
+
+@pytest.mark.parametrize(
+    ("run_date", "cached_rate"), [(date(2026, 12, 31), 0.075), (date(2027, 1, 1), 0.15)]
+)
+def test_gemini_search_profile_switches_cached_rate(run_date, cached_rate):
+    arm = "gemini.search"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    response = {
+        "status": "completed",
+        "usage": {
+            "total_input_tokens": 0,
+            "total_output_tokens": 0,
+            "total_cached_tokens": 1_000_000,
+            "grounding_tool_count": [{"type": "google_search", "count": 0}],
+        },
+    }
+    cell = _execute(
+        arm,
+        _resolver(SEW_GEMINI_API_KEY=KEY),
+        Transport(response),
+        profile=parse_profile(doc, "fixture"),
+        run_date=run_date,
+    )
+    assert cell["cost"]["basis"] == "computed_list"
+    assert cell["cost"]["usd"] == pytest.approx(cached_rate)
 
 
 def test_codex_whitespace_last_message_cannot_be_stored_as_a_successful_answer(

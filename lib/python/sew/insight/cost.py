@@ -224,29 +224,37 @@ def _parallel_cost(
     return total
 
 
+def valid_token_counts(*counts: Any) -> bool:
+    return all(type(count) is int and count >= 0 for count in counts)
+
+
+def gemini_price_as_of(table: PriceTable, model: Any) -> str | None:
+    vendor = table.vendors.get("gemini", {})
+    model_entry = table.models.get(model, {}) if isinstance(model, str) else {}
+    dates = (entry.get("as_of") for entry in (vendor, model_entry))
+    return min((value for value in dates if value is not None), default=None)
+
+
 def grounding_search_count(usage: Any) -> int | None:
     """Count Google Search calls from an Interactions ``grounding_tool_count``.
 
     The field is a list of ``{"type", "count"}`` entries. A mapping of type to
-    count and a bare integer are read too. ``None`` means the field is absent,
-    so callers fall back to the distinct queries found in the response.
+    count and a bare integer are read too. If the field is absent or malformed,
+    callers can fall back to distinct queries found in the response.
     """
     value = _mapping(usage).get("grounding_tool_count")
-    if type(value) is int and value >= 0:
-        return value
+    if type(value) is int:
+        return value if value >= 0 else None
     if isinstance(value, Mapping):
         entries = [{"type": kind, "count": count} for kind, count in value.items()]
-    elif isinstance(value, list):
-        entries = _objects(value)
+    elif isinstance(value, list) and all(isinstance(entry, Mapping) for entry in value):
+        entries = value
     else:
         return None
-    return sum(
-        entry["count"]
-        for entry in entries
-        if entry.get("type") == "google_search"
-        and type(entry.get("count")) is int
-        and entry["count"] >= 0
-    )
+    counts = [
+        entry.get("count") for entry in entries if entry.get("type") == "google_search"
+    ]
+    return sum(counts) if valid_token_counts(*counts) else None
 
 
 def _native_tokens(
@@ -301,6 +309,12 @@ def _native_tokens(
         searches = grounding_search_count(usage)
         if searches is None and "grounding_query_count" not in evidence:
             return {}, {}
+        if (
+            searches is None
+            and "grounding_tool_count" in usage
+            and not evidence.get("grounding_query_count")
+        ):
+            return {}, {}
         if "usageMetadata" in evidence:
             usage = _mapping(evidence["usageMetadata"])
             input_tokens, output = (
@@ -324,6 +338,15 @@ def _native_tokens(
                 usage.get("total_cached_tokens", 0),
                 usage.get("total_thought_tokens", 0),
             )
+            billed_tool_input = (
+                usage.get("total_tool_use_tokens", 0) if tool_use_billed else 0
+            )
+            if not valid_token_counts(input_tokens, output, cached, thinking, billed_tool_input):
+                return {}, {
+                    "searches": (
+                        searches if searches is not None else evidence["grounding_query_count"]
+                    )
+                }
             if type(input_tokens) is int and type(cached) is int:
                 if cached > input_tokens:
                     # Cached tokens cannot be part of a smaller prompt count, so
@@ -523,7 +546,14 @@ def price_usage(
                 entry = table.vendors.get("gemini", {})
                 if amount is not None:
                     extra["price_source"] = entry.get("source")
-                    extra["price_as_of"] = entry.get("as_of")
+                    model = (
+                        evidence.get("modelVersion")
+                        or evidence.get("model")
+                        or request.get("model")
+                    )
+                    as_of = gemini_price_as_of(table, model)
+                    if as_of is not None:
+                        extra["price_as_of"] = min(as_of, extra.get("price_as_of", as_of))
                 else:
                     extra["estimate_reason"] = _gemini_estimate_reason(
                         profile, evidence, request, table
@@ -532,6 +562,8 @@ def price_usage(
             usd += amount
             priced += 1
     if priced < billed_calls:
+        extra.pop("price_source", None)
+        extra.pop("price_as_of", None)
         usd, basis = (
             max(usd - allowance_usd, profile.est_cost_usd) + allowance_usd,
             "estimate",

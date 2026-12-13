@@ -15,7 +15,7 @@ import pytest
 from conftest import KEYS, MODULE_ROOT, Transport, _plan, _run
 
 from sew.cli import main
-from sew.cost_model import load_price_table
+from sew.cost_model import load_price_table, model_cost
 from sew.insight.catalog import InsightError, load_profiles
 from sew.insight.run import (
     _cost,
@@ -222,6 +222,7 @@ def test_gemini_cost_uses_unique_queries_cache_and_thinking(response):
     cost = _cost(profile("gemini.research.grounding"), [response], 1)
     assert cost["basis"] == "list (queries counted)"
     assert cost["tool_counts"] == {"searches": 2}
+    assert cost["price_as_of"] == ("2026-12-11" if "usageMetadata" in response else "2026-12-06")
     tool_tokens_usd = 0.0004 if "usageMetadata" in response else 0
     assert cost["usd"] == pytest.approx(2 * 0.014 + 0.002 + 0.0001 + 0.006 + tool_tokens_usd)
 
@@ -314,6 +315,44 @@ def test_gemini_search_count_prefers_the_vendor_tool_count():
     assert _cost(profile("gemini.research"), [bare], 1)["tool_counts"] == {"searches": 2}
     mapped = {"usage": {"grounding_tool_count": {"google_search": 4, "google_maps": 9}}}
     assert _cost(profile("gemini.research"), [mapped], 1)["tool_counts"] == {"searches": 4}
+
+
+@pytest.mark.parametrize(
+    ("day", "cached_rate"), [(date(2026, 12, 31), 0.075), (date(2027, 1, 1), 0.15)]
+)
+def test_flash_price_table_switches_cached_rate(day, cached_rate):
+    usage = {"input": 0, "output": 0, "cached_input": 1_000_000, "accounting_source": "response"}
+    cost = model_cost("gemini-3.8-flash", usage, load_price_table(), on_date=day)
+    assert cost["amount_usd"] == pytest.approx(cached_rate)
+
+
+@pytest.mark.parametrize(
+    "malformed", [{"total_tool_use_tokens": "166060"}, {"total_tool_use_tokens": -1000},
+                  {"total_input_tokens": -10}]
+)
+def test_gemini_mixed_usage_estimate_discards_price_metadata(malformed):
+    usage = SMOKE_USAGE["gemini.search"]
+    good = {"status": "completed", "usage": usage}
+    bad = {**good, "usage": {**usage, **malformed}}
+    cost = _cost(profile("gemini.search"), [good, bad], 2, table=_stable_flash_table())
+    assert cost["basis"] == "estimate"
+    assert "malformed" in cost["estimate_reason"]
+    assert cost["tool_counts"] == {"searches": 16}
+    assert "price_source" not in cost and "price_as_of" not in cost
+
+
+@pytest.mark.parametrize(
+    "counter", [[{"type": "google_search", "count": "8"}], {"google_search": -1}, -1]
+)
+def test_malformed_gemini_search_count_falls_back_to_visible_queries(counter):
+    usage = {**SMOKE_USAGE["gemini.search"], "grounding_tool_count": counter}
+    no_queries = {"usage": usage, "steps": []}
+    arm = profile("gemini.search")
+    assert _cost(arm, [no_queries], 1)["basis"] == "estimate"
+    queries = [{"type": "google_search_call", "arguments": {"queries": ["a", "b"]}}]
+    cost = _cost(arm, [{**no_queries, "steps": queries}], 1)
+    assert cost["basis"] == "list (queries counted)"
+    assert cost["tool_counts"] == {"searches": 2}
 
 
 def test_credit_rate_comes_from_price_table_and_free_allowance_uses_list_price():

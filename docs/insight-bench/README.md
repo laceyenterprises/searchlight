@@ -666,14 +666,17 @@ arms that ran. Per question:
   Search.
 - `list (queries counted)` prices Gemini token usage plus Google Search calls at the published
   fee. The call count is the `grounding_tool_count` entry of type `google_search` in the usage
-  block when it is present, which is also what `cost.tool_counts.searches` reports. Otherwise it
-  is the distinct nonempty grounding queries in the response. The count excludes the effect of any
+  block when it is valid, which is also what `cost.tool_counts.searches` reports. Otherwise it
+  is the distinct nonempty grounding queries in the response. An invalid counter without any
+  visible queries leaves the cost estimated. The count excludes the effect of any
   free allowance. Reconcile it against Cloud Billing's grounding and token SKUs for the same
   run window. [Google pricing](https://aistudio.google.com/docs/pricing)
   - Cached tokens price at the cached rate. When they exceed the prompt count, they are priced
-    apart from it. Tool-use tokens bill as input only when URL Context is enabled, because the
-    usage block does not separate them from search-retrieved tokens, which Google does not bill.
-  - The receipt records `price_source` and `price_as_of`, the date the pricing page was read.
+    apart from it. Interactions `usage.total_tool_use_tokens` bills as input only with URL Context,
+    because the field combines URL Context and unbilled search-retrieval tokens. Cloud
+    `usageMetadata.toolUsePromptTokenCount` bills as input independently of URL Context.
+  - List-priced receipts record `price_source` and `price_as_of`, the older verification date
+    among their token and search rates.
   - The pricing page lists per-token rates for `gemini-3.8-flash` and per-query search fees. It
     bills Deep Research agent inference at standard list rates without naming the agent's model or
     giving an agent rate, so Deep Research cells keep the estimate and record the reason under

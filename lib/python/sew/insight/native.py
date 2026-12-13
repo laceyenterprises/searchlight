@@ -21,7 +21,7 @@ from ..harnesses import codex as codex_harness
 from ..harnesses import grok as grok_harness
 from ..providers import classify_http_status
 from .catalog import InsightError
-from .cost import grounding_search_count
+from .cost import gemini_price_as_of, grounding_search_count, valid_token_counts
 
 
 def resolve_gemini_project(profile):
@@ -585,6 +585,8 @@ def _gemini_metadata(profile, body, run_date):
     # The vendor's own count of Google Search calls outranks the distinct
     # queries visible in the response, which Deep Research does not return.
     searches = grounding_search_count(usage)
+    if searches is None and "grounding_tool_count" in usage and not queries:
+        return {"model": model, "usage": usage, "tool_counts": {"unique_queries": 0}}
     if searches is None:
         searches = len(queries)
     query_fee = searches * terms["grounding_usd_per_query"]
@@ -612,6 +614,20 @@ def _gemini_metadata(profile, body, run_date):
     prompt = usage.get("total_input_tokens", cloud_usage.get("promptTokenCount"))
     output = usage.get("total_output_tokens", cloud_usage.get("candidatesTokenCount"))
     if type(prompt) is not int or type(output) is not int:
+        return fields
+    billed_tool_input = (
+        usage.get("total_tool_use_tokens", 0)
+        if any(tool.get("type") == "url_context" for tool in _objects(profile.params.get("tools")))
+        else 0
+    )
+    if not valid_token_counts(
+        prompt,
+        output,
+        usage.get("total_cached_tokens", cloud_usage.get("cachedContentTokenCount", 0)),
+        usage.get("total_thought_tokens", cloud_usage.get("thoughtsTokenCount", 0)),
+        cloud_usage.get("toolUsePromptTokenCount", 0),
+        billed_tool_input,
+    ):
         return fields
     cached = _count(
         usage.get("total_cached_tokens", cloud_usage.get("cachedContentTokenCount"))
@@ -643,7 +659,7 @@ def _gemini_metadata(profile, body, run_date):
         usd + query_fee,
         "computed_list",
         price_source=terms["source"],
-        price_as_of=load_price_table().vendors.get("gemini", {}).get("as_of"),
+        price_as_of=gemini_price_as_of(load_price_table(), model),
     )
     return fields
 

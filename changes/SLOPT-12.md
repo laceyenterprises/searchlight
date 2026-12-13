@@ -13,8 +13,9 @@ Gemini search cells are priced from their usage block at the published
 `gemini-3.8-flash` rates, including cached input, plus the per-call Google Search
 fee. Receipts record `price_source` and `price_as_of`. Deep Research agents have
 no published rate, so they keep the estimate and record `estimate_reason`.
-Search counts for every Gemini cell come from `usage.grounding_tool_count` when
-it is present.
+Search counts come from a valid `usage.grounding_tool_count`, falling back to
+visible queries. Malformed usage that prevents list pricing keeps the estimate.
+List-priced receipts use the oldest verification date across their rate entries.
 
 The shared profile's `query_writer.version` is the only change to `_shared.json`,
 so its hash changes and the prompt text is untouched. An approved persona plan
