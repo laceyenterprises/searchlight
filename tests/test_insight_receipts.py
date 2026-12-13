@@ -323,6 +323,90 @@ def test_resume_finalizes_a_sidecar_published_before_the_cell_was_committed(
     ]
 
 
+def _stop_after_first_stage_write(monkeypatch):
+    """Stop the process right after the staged body reached disk, before the receipt."""
+    from sew.insight import receipts
+
+    real, writes = receipts._write_atomic, []
+
+    def stop(path, data, **kwargs):
+        real(path, data, **kwargs)
+        writes.append(Path(path).name)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(receipts, "_write_atomic", stop)
+    return real, writes
+
+
+def test_resume_keeps_a_staged_body_whose_receipt_was_never_written(
+    tmp_path, monkeypatch
+):
+    options = {"arms": ["parallel.research"], "question_ids": ["Q1"]}
+    real, writes = _stop_after_first_stage_write(monkeypatch)
+    with pytest.raises(KeyboardInterrupt):
+        _run(tmp_path, transport=OversizedAnswers(), **options)
+    assert [name.endswith(".body.staged") for name in writes] == [True]  # No receipt.
+    monkeypatch.setattr("sew.insight.receipts._write_atomic", real)
+
+    transport = OversizedAnswers()
+    plan, result = _run(tmp_path, transport=transport, **options)
+    assert not transport.calls  # The one paid attempt is never sent again.
+    run_dir = Path(plan["run_dir"])
+    path = run_dir / "cells" / "Q1" / "parallel.research.json"
+    cell = read_cell(path)
+    assert cell["error_class"] == "recovered_staged_response"
+    assert cell["error_class"] != "interrupted_submission"
+    assert cell["uncertain_submission"] and cell["status"] == "error"
+    assert load_response(cell)["output"]["content"] == BIG_ANSWER
+    assert "pending" not in json.loads((run_dir / "ledger.json").read_text())
+    assert result["stopped"]["reason"] == "unreconciled_submission"  # Spend is reported.
+    assert sorted(p.name for p in path.parent.iterdir()) == [
+        path.name,
+        sidecar_path(path).name,
+    ]
+
+
+def test_a_stop_while_recovering_a_bare_body_is_itself_recoverable(
+    tmp_path, monkeypatch
+):
+    options = {"arms": ["parallel.research"], "question_ids": ["Q1"]}
+    real, _ = _stop_after_first_stage_write(monkeypatch)
+    with pytest.raises(KeyboardInterrupt):
+        _run(tmp_path, transport=OversizedAnswers(), **options)
+    monkeypatch.setattr("sew.insight.receipts._write_atomic", real)
+    run_dir = next(tmp_path.rglob("ledger.json")).parent
+    cell_file = run_dir / "cells" / "Q1" / "parallel.research.json"
+    real_json = run_module.write_json
+
+    def crash_on_the_cell(path, data, **kwargs):
+        if Path(path) == cell_file:
+            raise KeyboardInterrupt
+        return real_json(path, data, **kwargs)
+
+    monkeypatch.setattr(run_module, "write_json", crash_on_the_cell)
+    with pytest.raises(KeyboardInterrupt):
+        _run(tmp_path, transport=OversizedAnswers(), **options)
+    monkeypatch.setattr(run_module, "write_json", real_json)
+
+    transport = OversizedAnswers()
+    _run(tmp_path, transport=transport, **options)
+    assert not transport.calls
+    cell = read_cell(cell_file)
+    assert cell["error_class"] == "recovered_staged_response"
+    assert load_response(cell)["output"]["content"] == BIG_ANSWER
+
+
+def test_a_staged_body_with_no_reservation_to_attach_to_is_reported(tmp_path):
+    from sew.insight.receipts import finalize_staged
+
+    path = tmp_path / "Q1" / "arm.json"
+    path.parent.mkdir()
+    (path.parent / "arm.rid.body.staged").write_bytes(gzip.compress(b"{}"))
+    with pytest.raises(ReceiptError, match="has no receipt"):
+        finalize_staged(path, "rid", write_json)
+    assert (path.parent / "arm.rid.body.staged").is_file()
+
+
 def test_report_and_publish_find_the_sidecar_of_a_graded_answer_cell(tmp_path):
     from sew.insight.publish import publish
     from sew.insight.report import write_report
@@ -440,6 +524,52 @@ def test_extract_of_a_legacy_truncated_answer_loses_credit_but_items_keep_it(tmp
     cells = {q["id"]: q["cells"] for q in summary["questions"]}["Q1"]
     assert cells["parallel.research"]["omitted"] == "grading_incomplete"
     assert cells["exa.search"]["omitted"] is None
+
+
+def _claim_arms(summary, qid="Q1"):
+    return sorted(
+        {
+            claim["arm"]
+            for question in summary["questions"]
+            if question["id"] == qid
+            for cluster in question["clusters"]
+            for claim in cluster["claims"]
+        }
+    )
+
+
+def test_replay_of_a_bundle_keeps_a_truncated_answers_extract_rejected(tmp_path):
+    import shutil
+
+    from sew.insight.publish import publish
+    from sew.insight.report import score
+
+    run_dir = _graded_oversized(tmp_path)
+    answer = run_dir / "cells" / "Q1" / "parallel.research.json"
+    _legacy_truncated(answer, run_dir)  # The search arm's result-item extract stays valid.
+    to = tmp_path / "repo" / "reports" / "2026-11-11-demo-insight"
+    to.parent.mkdir(parents=True)
+    publish(run_dir, to, set_root=tmp_path)
+    data = to / "data"
+    summary = json.loads((to / "summary.json").read_text())
+    assert "parallel.research" not in _claim_arms(summary)
+    assert "exa.search" in _claim_arms(summary)
+
+    extract = Path("grading") / "extract" / "Q1" / "parallel.research.json"
+    assert not (data / extract).exists()  # A rejected extract is not shipped.
+    assert (data / "grading" / "extract" / "Q1" / "exa.search.json").is_file()
+    stub = json.loads((data / "cells" / "Q1" / "parallel.research.json").read_text())
+    assert stub["response"]["truncated_receipt"] is True
+
+    replay = score(data, set_root=tmp_path)
+    assert _claim_arms(replay) == _claim_arms(summary)
+    assert replay["pool"] == summary["pool"]
+
+    # Even a copied extract cannot restore credit: the public cell says its receipt was cut.
+    shutil.copy(run_dir / extract, data / extract)
+    again = score(data, set_root=tmp_path)
+    assert "parallel.research" not in _claim_arms(again)
+    assert again["pool"] == summary["pool"]
 
 
 def test_damaged_deflate_block_is_a_receipt_error_not_a_crash(tmp_path):

@@ -133,7 +133,11 @@ def _phrase_problem(field: str, text: Any) -> str | None:
     if field == "keyword_queries" and not (
         PROMPT_WORDS[0] <= words <= MAX_KEYWORD_WORDS
     ):
-        return f"has {words} words, expected {PROMPT_WORDS[0]}–{PROMPT_WORDS[1]}"
+        # Report the rule the validator applies; the prompt's target is only a hint.
+        return (
+            f"has {words} words, accepted range {PROMPT_WORDS[0]}–{MAX_KEYWORD_WORDS}"
+            f" (target {PROMPT_WORDS[0]}–{PROMPT_WORDS[1]})"
+        )
     if SITE_OPERATOR.search(text):
         return "must omit site: operators"
     return None

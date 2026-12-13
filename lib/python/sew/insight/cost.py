@@ -144,13 +144,19 @@ def usage_evidence(body: Any) -> dict[str, Any]:
             list,
         )
     ]
-    query_lists.extend(
-        args["queries"]
-        for item in output
-        if item.get("type") == "google_search_call"
-        if isinstance((args := _mapping(item.get("arguments"))).get("queries"), list)
-    )
-    if (
+    unnamed_searches = 0
+    for item in output:
+        if item.get("type") != "google_search_call":
+            continue
+        args = _mapping(item.get("arguments"))
+        queries = args["queries"] if isinstance(args.get("queries"), list) else []
+        query_lists.append(queries)
+        unnamed_searches += not any(
+            isinstance(query, str) and query.strip() for query in queries
+        )
+    # A Google Search step with no query text proves a search ran but not how many.
+    # Leave the count unknown then; zero is only for a response with no search at all.
+    if not unnamed_searches and (
         query_lists
         or "usageMetadata" in evidence
         or (
@@ -348,7 +354,11 @@ def _native_tokens(
         searches = grounding_search_count(usage)
         if searches is None:
             searches = evidence.get("grounding_query_count")
-            if not searches and "grounding_tool_count" in usage:
+            if not searches and (
+                "grounding_tool_count" in usage
+                # An earlier receipt booked zero for a search step with no query text.
+                or "google_search" in (evidence.get("interaction_tools") or [])
+            ):
                 searches = None
         if searches is not None:
             tool_counts = {"searches": searches}

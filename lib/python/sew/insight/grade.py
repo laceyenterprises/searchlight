@@ -1014,7 +1014,14 @@ def _lost_answer(cell: Mapping[str, Any]) -> bool:
 
     A cell that kept result items is not one: those items were the extraction input.
     """
-    return _has_answer_material(cell) and is_truncated_receipt(cell.get("response"))
+    response = cell.get("response")
+    # A published cell keeps no response, only a flag saying its receipt was cut.
+    cut = is_truncated_receipt(response) or (
+        isinstance(response, Mapping)
+        and response.get("local_only") is True
+        and response.get("truncated_receipt") is True
+    )
+    return _has_answer_material(cell) and cut
 
 
 def extract_matches_cell(extract: Mapping[str, Any], cell: Mapping[str, Any]) -> bool:
@@ -1061,6 +1068,50 @@ def load_claims(
             for n, c in enumerate(doc["claims"])
         )
     return out
+
+
+def judged_texts(
+    cluster_doc: Mapping[str, Any],
+    claims: Sequence[Mapping[str, Any]],
+    support: Mapping[tuple[str, str], int | None],
+    qid: str,
+) -> dict[str, str]:
+    """The text the judge values for each cluster: its longest supported claim."""
+    texts = {}
+    for cl in cluster_doc["clusters"]:
+        ok = [
+            c["text"]
+            for c in claims
+            if c["id"] in cl["members"] and support.get((qid, c["id"])) == 1
+        ]
+        if ok:
+            texts[cl["id"]] = sorted(ok, key=lambda t: (-len(t), t))[0]
+    return texts
+
+
+def judge_digest(texts: Mapping[str, str], iset) -> str:
+    """Identify a valuation by the texts it scored, so a rejected claim voids it."""
+    return _sha([texts, iset.context, iset.baseline])
+
+
+def judged_text_digests(texts: Mapping[str, str]) -> dict[str, str]:
+    """One digest per valued cluster, so a report can tell which valuation went stale."""
+    return {cid: _sha(text) for cid, text in texts.items()}
+
+
+def stale_valuation(
+    judge: Mapping[str, Any], texts: Mapping[str, str], iset
+) -> bool:
+    """True when the judge scored a text that is no longer what this cluster is valued on.
+
+    A cluster whose every claim was rejected has no text now and cannot be credited, so
+    only clusters that still have a supported claim are compared. A valuation saved
+    before per-cluster digests existed can only be checked as a whole.
+    """
+    saved = judge.get("text_digests")
+    if isinstance(saved, Mapping):
+        return any(saved.get(cid) != digest for cid, digest in judged_text_digests(texts).items())
+    return judge.get("digest") != judge_digest(texts, iset)
 
 
 def _cluster_digest(claims):
@@ -1613,19 +1664,22 @@ def grade_run(
                 or cluster_doc.get("digest") != _cluster_digest(claims[qid])
             ):
                 return
-            texts = {}
-            for cl in cluster_doc["clusters"]:
-                ok = [c["text"] for c in claims[qid] if c["id"] in cl["members"] and support.get((qid, c["id"])) == 1]
-                if ok:
-                    texts[cl["id"]] = sorted(ok, key=lambda t: (-len(t), t))[0]
+            texts = judged_texts(cluster_doc, claims[qid], support, qid)
             out = gdir / "judge" / f"{qid}.json"
-            digest = _sha([texts, iset.context, iset.baseline])
+            digest = judge_digest(texts, iset)
             if out.is_file() and read_json(out).get("digest") == digest:
                 return
             values = value_findings(model("judge"), texts, question=iset.question(qid)["text"],
                                     context=iset.context, baseline=iset.baseline,
                                     rng=rng(qid, "value"), arm_ids=arm_ids) if texts else {}
-            save(out, {"digest": digest, "values": values})
+            save(
+                out,
+                {
+                    "digest": digest,
+                    "values": values,
+                    "text_digests": judged_text_digests(texts),
+                },
+            )
 
         if value_arms:
             support = supported_claims(run_dir, claims, grading=grading)

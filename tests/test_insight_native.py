@@ -1093,6 +1093,86 @@ def test_permitted_gemini_search_prices_and_reprices_the_smoke_usage_block(tmp_p
         assert row["cost"]["tool_counts"] == {"searches": 8}
 
 
+SMOKE_TOKENS_USD = (3_236 * 0.75 + 127_193 * 0.075 + (3_459 + 6_058) * 3.75) / 1e6
+
+
+def _smoke_response(counter):
+    """The Gemini smoke response: a search step without query text, and its usage."""
+    usage = {
+        "total_input_tokens": 3_236,
+        "total_cached_tokens": 127_193,
+        "total_output_tokens": 3_459,
+        "total_thought_tokens": 6_058,
+        "total_tool_use_tokens": 166_060,
+    }
+    if counter is not None:
+        usage["grounding_tool_count"] = counter
+    return {
+        "status": "completed",
+        "model": "gemini-3.8-flash",
+        "steps": [
+            {"type": "google_search_call"},
+            {"type": "model_output", "content": [{"type": "text", "text": "Answer."}]},
+        ],
+        "usage": usage,
+    }
+
+
+def _smoke_cell_and_repriced(tmp_path, response, *, edit_receipt=None):
+    arm = "gemini.search"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    profile = parse_profile(doc, "fixture")
+    cell = _execute(
+        arm, _resolver(SEW_GEMINI_API_KEY=KEY), Transport(response), profile=profile
+    )
+    write_json(tmp_path / "manifest.json", {
+        "run_id": "smoke-count",
+        "run_date": RUN_DATE.isoformat(),
+        "profiles": {arm: {"profile": doc}},
+    })
+    stored = deepcopy(cell)
+    if edit_receipt:
+        edit_receipt(stored["cost"]["usage"][0]["response"])
+    write_json(tmp_path / "cells" / arm / "Q01.json", stored)
+    [row] = reprice(tmp_path)["cells"]
+    return profile, cell, row
+
+
+def test_gemini_search_step_without_a_count_is_unknown_not_zero(tmp_path):
+    profile, cell, row = _smoke_cell_and_repriced(tmp_path, _smoke_response(None))
+    # Zero searches would book list price, about $0.048, under the $0.12 estimate.
+    assert profile.est_cost_usd == pytest.approx(0.12)
+    assert SMOKE_TOKENS_USD < profile.est_cost_usd
+    for cost in (cell["cost"], row["cost"]):
+        assert cost["basis"] == "estimate"
+        assert cost["usd"] == pytest.approx(profile.est_cost_usd)
+        assert "searches" not in cost.get("tool_counts", {})
+    assert "searches" not in cell["tool_counts"]
+
+
+def test_gemini_receipt_that_booked_zero_for_an_unnamed_search_reprices_to_the_floor(
+    tmp_path,
+):
+    def booked_zero(evidence):
+        evidence["grounding_query_count"] = 0  # What the earlier extraction wrote.
+
+    profile, _, row = _smoke_cell_and_repriced(
+        tmp_path, _smoke_response(None), edit_receipt=booked_zero
+    )
+    assert row["cost"]["basis"] == "estimate"
+    assert row["cost"]["usd"] == pytest.approx(profile.est_cost_usd)
+
+
+def test_gemini_explicit_zero_search_count_still_prices_at_list(tmp_path):
+    response = _smoke_response([{"type": "google_search", "count": 0}])
+    _, cell, row = _smoke_cell_and_repriced(tmp_path, response)
+    for cost in (cell["cost"], row["cost"]):
+        assert cost["basis"] == "list (queries counted)"
+        assert cost["tool_counts"] == {"searches": 0}
+        assert cost["usd"] == pytest.approx(SMOKE_TOKENS_USD)
+
+
 @pytest.mark.parametrize(
     ("steps", "searches", "basis", "usd"),
     [
