@@ -780,7 +780,7 @@
       "field": "insight/run.py COMPLETE; insight cell status",
       "owner": "tools/searchlight",
       "disposition": "owned/derived",
-      "reason": "Insight cells are stored result snapshots. Resume skips completed cells. A pending reservation or unreconciled paid submission blocks other runs of the same set in the same runs directory. Recover the original reservation before resuming and record verified spend for ambiguous submissions. November comparisons admit new cells only on the saved UTC study date. Empty and refused cells count against coverage."
+      "reason": "Insight cells are stored result snapshots. Resume skips completed cells. A pending reservation or unreconciled paid submission blocks other runs of the same set in the same runs directory. Recover the original reservation before resuming and record verified spend for ambiguous submissions. November comparisons admit new cells only on the saved UTC study date. Empty and refused cells count against coverage. A staged response body that lost its receipt is recovered as a status=error cell with error_class recovered_staged_response and an uncertain submission, never as interrupted_submission; it reuses the existing error status and adds no state."
     },
     {
       "field": "EVALUATION_OUTCOMES; gap/brief_grade.py status; agreement measured/not_measured; verify JUnit statuses",
@@ -1497,6 +1497,9 @@
       "status: 'invalid_reply'",
       "status: call['status']",
       "status: status"
+    ],
+    "insight/receipts.py": [
+      "status='error'"
     ],
     "insight/grok.py": [
       "outcome = spawn_and_capture(['grok', '--prompt-file', str(prompt_file), '--cwd', directory, '--model', model_id, '--output-format', 'streaming-messages-json', '--always-approve', '--no-auto-update', '--no-subagents', '--no-memory', '--max-turns', str(record['budget']['max_turns']), '--tools', ','.join(TOOLS)], prompt='', cwd=scratch, env=env, limits=resolve_live_limits(config), protocol=_MessagesProtocol())",
