@@ -536,7 +536,12 @@ and its verdicts are cached, so the same pair is not judged twice. Probes use th
 `EQUIVALENT` payload and batch size, as a second phase of each round: judge the representative
 pairs, judge the probes of the accepted ones, then apply merges in candidate order. A merge applies
 only while the absorbed cluster is unchanged and the same representative still survives since the
-probes were chosen; otherwise it is re-queued. The probes add at most two judgments per accepted
+probes were chosen; otherwise it is re-queued. A merge also never applies while any cached verdict
+says the surviving representative differs from any current member of the absorbed cluster, even a
+member that was not among this round's probes. The check runs when probes are planned, so a merge
+already known to fail is not probed again, and again when merges apply. A blocked merge therefore
+stays blocked if its absorbed cluster later gains members, or is absorbed into another cluster. Each
+blocked (survivor, absorbed) pair is recorded once. The probes add at most two judgments per accepted
 representative pair. The `EQUIVALENT` prompt is unchanged. The checkpoint also records
 `probe_pairs_judged`, `merges_blocked_by_probe` and the blocked merges, and `pairs_judged` counts
 representative and probe pairs together.

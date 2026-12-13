@@ -220,8 +220,10 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   checkpoints and resume are unchanged. A stricter `EQUIVALENT` prompt was tested and rejected: it
   rejected obvious paraphrases (40 of 40 fell to 25 of 40 in a clean cluster) and kept only 62.5% of
   genuine equivalences. The `EQUIVALENT` prompt is therefore unchanged. The cluster pin changes from
-  `insight-cluster-v5` to `insight-cluster-v6`; the pin list in "Grading and budgets" is updated. No
-  study data had been collected or graded. Operator approval of the changed pin is pending until the
+  `insight-cluster-v5` to `insight-cluster-v6`; the pin list in "Grading and budgets" is updated. A
+  merge is also refused while any cached verdict says the surviving representative differs from a
+  current member of the absorbed cluster; this correction was made before any v6 output was produced.
+  No study data had been collected or graded. Operator approval of the changed pin is pending until the
   v6 validation is reviewed.
 - **2026-12-13, Perplexity research arm swap.** The Q01 smoke measured `perplexity.research.ultra`
   (Agent API, effort `ultra`) at $5.28 on software-factories Q01 and $11.60 on practice Q01,
