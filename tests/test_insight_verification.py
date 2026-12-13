@@ -676,16 +676,11 @@ def test_failed_reclustering_cannot_value_or_report_an_obsolete_cluster(tmp_path
     assert report.score(run, set_root=tmp_path)["questions"][0]["clusters"] == []
 
 
-def test_clustering_skips_transitively_merged_pairs_in_later_batches(monkeypatch):
+def test_clustering_requeues_a_pair_whose_representative_was_absorbed(monkeypatch):
     monkeypatch.setattr(grade, "BATCH", 2)
     monkeypatch.setattr(
         grade, "candidate_pairs", lambda _: [(0, 1, 1), (1, 2, 1), (0, 2, 1)]
     )
-
-    class NoShuffle:
-        def shuffle(self, _):
-            pass
-
     called, progress = [], []
 
     def judge(payload):
@@ -694,20 +689,26 @@ def test_clustering_skips_transitively_merged_pairs_in_later_batches(monkeypatch
 
     claims = [{"id": str(i), "text": f"The fixture processed {i}."} for i in range(3)]
     groups, judged = grade.cluster_claims(
-        judge,
-        claims,
-        rng=NoShuffle(),
-        arm_ids=[],
-        record_progress=progress.append,
+        judge, claims, rng=Random(1), arm_ids=[], record_progress=progress.append
     )
+    # Claim 1 stops representing its cluster once claim 0 absorbs it, so the (1, 2)
+    # candidate is re-queued; its new representative pair is already judged.
     assert groups == [["0", "1", "2"]]
-    assert judged == len(called) == 2
-    assert progress[-1]["pairs_scanned"] == 3 and not progress[-1]["truncated"]
-    checkpoint = {**progress[-2], "clusters": [{"members": group} for group in groups]}
+    assert judged == len(called) == 3
+    final = progress[-1]
+    assert final["requeued"] == 1 and final["pairs_scanned"] == 3 and not final["truncated"]
+    assert final["cluster_sizes"] == {"largest": [3], "singletons": 0, "clusters": 1}
+    checkpoint = {
+        **final,
+        "clusters": [
+            {"members": group, "representative": rep}
+            for group, rep in zip(final["groups"], final["representatives"])
+        ],
+    }
     called.clear()
     assert grade.cluster_claims(
-        judge, claims, rng=NoShuffle(), arm_ids=[], checkpoint=checkpoint
-    ) == (groups, 2)
+        judge, claims, rng=Random(1), arm_ids=[], checkpoint=checkpoint
+    ) == (groups, 3)
     assert not called
 
 
@@ -732,7 +733,7 @@ def test_bounded_grading_resumes_from_persisted_scanned_pairs(tmp_path, monkeypa
     path.unlink()
     recluster = True
     monkeypatch.setattr(grade, "BATCH", 2)
-    monkeypatch.setattr(Random, "shuffle", lambda self, values: None)
+    monkeypatch.setattr(grade, "ROUND_BATCHES", 1)
     monkeypatch.setattr(
         grade,
         "candidate_pairs",
@@ -756,15 +757,25 @@ def test_bounded_grading_resumes_from_persisted_scanned_pairs(tmp_path, monkeypa
     assert partial["errors"] == ["Q1: grading reached --max-model-calls (2)"]
     checkpoint = read_json(path)
     assert checkpoint["truncated"]
-    assert (checkpoint["pairs_scanned"], checkpoint["pairs_judged"]) == (4, 3)
+    # Round one merged (0, 1) and re-queued (1, 2); round two judged it against
+    # the representatives 0 and 2; round three needed a third call, which the limit
+    # refused, so its two candidates wait in the queue.
+    assert (checkpoint["pairs_scanned"], checkpoint["pairs_judged"]) == (5, 3)
+    assert checkpoint["requeued"] == 1 and checkpoint["requeue"] == [3, 4]
+    assert len(checkpoint["verdicts"]) == 3
+    assert all("representative" in cl for cl in checkpoint["clusters"])
 
     resumed = grade.grade_run(run, **options)
     assert not resumed["errors"]
-    assert [len(batch) for batch in batches] == [2, 1, 1]
-    assert batches[-1][0]["a"] == batches[0][1]["b"]
+    assert [len(batch) for batch in batches] == [2, 1, 2]
+    # The resumed batch pairs the representative of {0, 1} with 3, and 2 with 3.
+    assert [(p["a"], p["b"]) for p in batches[-1]] == [
+        (batches[0][0]["a"], batches[-1][0]["b"]),
+        (batches[0][1]["b"], batches[-1][0]["b"]),
+    ]
     final = read_json(path)
     assert not final["truncated"]
-    assert (final["pairs_scanned"], final["pairs_judged"]) == (5, 4)
+    assert (final["pairs_scanned"], final["pairs_judged"]) == (5, 5)
 
 
 def test_cluster_checkpoint_is_saved_every_round_without_a_call_limit(
@@ -787,7 +798,7 @@ def test_cluster_checkpoint_is_saved_every_round_without_a_call_limit(
     path.unlink()
     fail = True
     monkeypatch.setattr(grade, "BATCH", 2)
-    monkeypatch.setattr(Random, "shuffle", lambda self, values: None)
+    monkeypatch.setattr(grade, "ROUND_BATCHES", 1)
     monkeypatch.setattr(
         grade,
         "candidate_pairs",
@@ -805,7 +816,9 @@ def test_cluster_checkpoint_is_saved_every_round_without_a_call_limit(
     assert partial["errors"] == ["Q1: fixture stop"]
     checkpoint = read_json(path)
     assert checkpoint["truncated"] and checkpoint["version"] == grade.CLUSTER_VERSION
-    assert (checkpoint["pairs_scanned"], checkpoint["pairs_judged"]) == (4, 4)
+    # Four pairs were judged; the fifth was taken by the failed round and waits.
+    assert (checkpoint["pairs_scanned"], checkpoint["pairs_judged"]) == (5, 4)
+    assert checkpoint["requeue"] == [4]
     scale = [line for line in lines if line.startswith("cluster Q1:")]
     assert len(scale) == 1 and "5 candidate pairs, up to 3 judge calls" in scale[0]
     fail = False

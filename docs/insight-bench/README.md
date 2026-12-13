@@ -464,20 +464,33 @@ capture, the grader records a warning. The capture records `resolved_url` when t
 reaches a publisher. Reports with Google arms disclose that publishers who opt out via
 Google-Extended cannot be cited.
 
-Clustering (`insight-cluster-v4`) weights each token by `log((n + 1) / df)` over the question's distinct
+Clustering (`insight-cluster-v5`) weights each token by `log((n + 1) / df)` over the question's distinct
 claims, so shared topic words count for little. Each claim keeps its 8 most similar partners at an
 IDF-weighted Jaccard of at least 0.15. Pairs sharing a number carried by at most 6 claims are
 added at any score. The candidate count is therefore at most `8 * n` plus those anchors. The run
 prints the distinct claims, candidate pairs and maximum judge calls before the first call.
-It judges candidates in batches of up to 50 and divides `--workers` across questions and
-batches. When a model-call limit or a per-call budget guard is active, clustering judges one
-batch at a time so a batch and its retries finish before the next batch can use the budget.
-Each round filters its batches against the clusters at the start of the round and applies the merges in batch order,
-so the clusters do not depend on thread timing. It records `pairs_considered`, `pairs_judged`
-and `pairs_scanned`, which includes pairs skipped because both claims already belong to
-the same cluster. Every round writes a checkpoint and records whether candidates remain,
-so a stopped run resumes where it stopped and under its model-call limit. Valuation waits for
-clustering to complete. Paraphrases without lexical overlap can still be missed.
+
+Exact duplicates fold first. Each cluster then has a representative claim, and two clusters merge
+only when the judge says their two representatives are equivalent, so a chain A≈B≈C≈D does not
+join A and D unless a representative comparison says so. The earlier closure over pairwise
+verdicts (`insight-cluster-v4`) let one cluster take 1,286 of 1,605 claims in a 34-arm question.
+A merged cluster keeps the representative of the larger cluster, and a tie goes to the lower claim
+index. Candidates run in descending similarity, so representatives are the most typical phrasings.
+Each round takes the next `50 * 8` candidates, maps them to their current representative pairs,
+drops same-cluster pairs, duplicates and pairs already in the verdict cache, judges the rest in
+batches of up to 50, and applies the merges in candidate order. A merge applies only while both
+representatives still represent distinct clusters; otherwise the candidate is re-queued. The round
+size does not depend on `--workers`, which only sets how many batches run at once, so the clusters
+do not depend on thread timing or worker count. When a model-call limit or a per-call budget guard
+is active, clustering judges one batch at a time so a batch and its retries finish before the next
+batch can use the budget. Each candidate causes at most one representative-pair judgment unless
+a merge invalidates it and it is re-queued. The checkpoint records `pairs_considered`,
+`rep_pairs_judged` (also written as `pairs_judged`), `requeued`, `pairs_scanned`, the verdict
+cache, each cluster's representative and the cluster-size distribution (largest five and the
+singleton count); the run prints the same counts when clustering ends. Every round writes a
+checkpoint, so a stopped run resumes where it stopped, reuses every judged representative pair and
+stays under its model-call limit. Valuation waits for clustering to complete. Paraphrases without
+lexical overlap can still be missed.
 
 New bundles use summary schema v3. The report and dashboard renderers preserve the v2
 format for existing bundles.
