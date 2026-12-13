@@ -671,6 +671,8 @@ arms that ran. Per question:
   visible queries leaves the cost estimated. The count excludes the effect of any
   free allowance. Reconcile it against Cloud Billing's grounding and token SKUs for the same
   run window. [Google pricing](https://aistudio.google.com/docs/pricing)
+  - Live Gemini receipts retain per-call billing evidence in `cost.usage` and the number of
+    billed calls in `cost.billed_calls`, including when the full response is truncated.
   - Cached tokens price at the cached rate. When they exceed the prompt count, they are priced
     apart from it. Interactions `usage.total_tool_use_tokens` bills as input only with URL Context,
     because the field combines URL Context and unbilled search-retrieval tokens. Cloud
@@ -688,6 +690,8 @@ Run `sew insight reprice --run RUN` to print stored and recalculated spend as JS
 calling vendors or writing run files. It uses the current price table and the run's saved
 profiles. For Firecrawl free runs, it uses the median reported credits of the paid cells on the
 same arm when available. Legacy cells retain measured totals for receipts that were discarded.
+Gemini repricing applies the current table's rates effective on the saved run date. Older Gemini
+`computed_list` cells can be repriced when their saved response still contains usage.
 For example, `RUN` can be `reports/2026-11-11-software-factory-insight-bakeoff/data`. The repriced
 totals are normalized costs and can differ from billed cash spend.
 

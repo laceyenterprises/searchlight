@@ -251,10 +251,14 @@ def grounding_search_count(usage: Any) -> int | None:
         entries = value
     else:
         return None
-    counts = [
-        entry.get("count") for entry in entries if entry.get("type") == "google_search"
-    ]
-    return sum(counts) if valid_token_counts(*counts) else None
+    if any(
+        not isinstance(kind := entry.get("type"), str)
+        or not kind.strip()
+        or not valid_token_counts(entry.get("count"))
+        for entry in entries
+    ):
+        return None
+    return sum(entry["count"] for entry in entries if entry["type"] == "google_search")
 
 
 def _native_tokens(
@@ -315,6 +319,11 @@ def _native_tokens(
             and not evidence.get("grounding_query_count")
         ):
             return {}, {}
+        tool_counts = {
+            "searches": (
+                searches if searches is not None else evidence["grounding_query_count"]
+            )
+        }
         if "usageMetadata" in evidence:
             usage = _mapping(evidence["usageMetadata"])
             input_tokens, output = (
@@ -322,13 +331,13 @@ def _native_tokens(
                 usage.get("candidatesTokenCount"),
             )
             tool_input = usage.get("toolUsePromptTokenCount", 0)
-            if type(input_tokens) is not int or type(tool_input) is not int or tool_input < 0:
-                return {}, {}
-            input_tokens += tool_input
             cached, thinking = (
                 usage.get("cachedContentTokenCount", 0),
                 usage.get("thoughtsTokenCount", 0),
             )
+            if not valid_token_counts(input_tokens, output, cached, thinking, tool_input):
+                return {}, tool_counts
+            input_tokens += tool_input
         else:
             input_tokens, output = (
                 usage.get("total_input_tokens"),
@@ -342,25 +351,12 @@ def _native_tokens(
                 usage.get("total_tool_use_tokens", 0) if tool_use_billed else 0
             )
             if not valid_token_counts(input_tokens, output, cached, thinking, billed_tool_input):
-                return {}, {
-                    "searches": (
-                        searches if searches is not None else evidence["grounding_query_count"]
-                    )
-                }
-            if type(input_tokens) is int and type(cached) is int:
-                if cached > input_tokens:
-                    # Cached tokens cannot be part of a smaller prompt count, so
-                    # this response reports them apart from the prompt tokens.
-                    input_tokens += cached
-            if tool_use_billed:
-                tool_input = usage.get("total_tool_use_tokens", 0)
-                if type(input_tokens) is int and type(tool_input) is int:
-                    input_tokens += tool_input
-        tool_counts = {
-            "searches": (
-                searches if searches is not None else evidence["grounding_query_count"]
-            )
-        }
+                return {}, tool_counts
+            if cached > input_tokens:
+                # Cached tokens cannot be part of a smaller prompt count, so
+                # this response reports them apart from the prompt tokens.
+                input_tokens += cached
+            input_tokens += billed_tool_input
     if any(
         type(n) is not int or n < 0
         for n in (input_tokens, output, cached, cache_write, thinking)
@@ -393,14 +389,16 @@ def _native_cost(
     request: Mapping,
     table: PriceTable,
     *,
-    on_date: date | None = None,
     tool_use_billed: bool = False,
+    on_date: date | None = None,
 ) -> tuple[float | None, dict]:
     tokens, counts = _native_tokens(vendor, evidence, tool_use_billed=tool_use_billed)
     model = (
         evidence.get("modelVersion") or evidence.get("model") or request.get("model")
     )
-    component = model_cost(model if isinstance(model, str) else None, tokens, table, on_date=on_date)
+    component = model_cost(
+        model if isinstance(model, str) else None, tokens, table, on_date=on_date
+    )
     amount = component["amount_usd"] if component["basis"] == "inferred" else None
     if vendor == "anthropic":
         rates = table.vendors.get("claude-code-native", {}).get("usd_per_request", {})

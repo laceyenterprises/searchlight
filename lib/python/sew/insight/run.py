@@ -1159,18 +1159,24 @@ def reprice(run_dir: Path, *, table: PriceTable | None = None) -> dict[str, Any]
         old = cell["cost"]
         profile = profiles.get(arm)
         cost = dict(old)
-        if profile and old.get("basis") in {
-            "measured",
-            "estimate",
-            FREE_ALLOWANCE,
-            COUNTED_QUERIES,
-        }:
+        basis = old.get("basis")
+        gemini = profile is not None and profile.arm == "gemini"
+        legacy_gemini = gemini and basis == "computed_list"
+        if profile and (
+            basis in {"measured", "estimate", FREE_ALLOWANCE, COUNTED_QUERIES}
+            or legacy_gemini
+        ):
             on_date = pricing_date(
                 cell.get("date"), cell.get("started_at"), manifest.get("run_date")
             )
+            run_date = manifest.get("run_date") or cell.get("date")
+            if gemini and run_date:
+                on_date = date.fromisoformat(run_date)
             usage = old.get("usage")
-            if isinstance(usage, list) and (usage or old.get("basis") != "estimate"):
-                cost = price_usage(profile, usage, old["billed_calls"], table, on_date=on_date)
+            if isinstance(usage, list) and (usage or basis != "estimate"):
+                cost = price_usage(
+                    profile, usage, old["billed_calls"], table, on_date=on_date
+                )
             else:
                 request = cell.get("request") or {}
                 params = request.get("body") or profile.raw.get("params") or {}
@@ -1201,10 +1207,18 @@ def reprice(run_dir: Path, *, table: PriceTable | None = None) -> dict[str, Any]
                     and cell["status"] == "ok"
                     and any(item.get("post_step") for item in cell.get("items", []))
                 )
-                cost = price_usage(
-                    profile, [call], 1 + int(has_missing_fetch and not rate), table,
-                    on_date=on_date,
-                )
+                if (
+                    not legacy_gemini
+                    or response.get("usage")
+                    or response.get("usageMetadata")
+                ):
+                    cost = price_usage(
+                        profile,
+                        [call],
+                        1 + int(has_missing_fetch and not rate),
+                        table,
+                        on_date=on_date,
+                    )
                 if cost["basis"] == "estimate":
                     if old.get("basis") == "measured":
                         cost = {**old, **rate}
@@ -1804,20 +1818,22 @@ def execute_cell(
     if uncertain_submission:
         record["uncertain_submission"] = True
     if accepted:
+        run_date = str(values.get("RUN_DATE", record["date"]))
         record["cost"] = price_usage(
-            profile, cost_calls, billed, table, on_date=pricing_date(record["date"])
+            profile,
+            cost_calls,
+            billed,
+            table,
+            on_date=(
+                date.fromisoformat(run_date)
+                if profile.arm == "gemini"
+                else pricing_date(record["date"])
+            ),
         )
         if native_http and not uncertain_submission:
             from .native import http_metadata
 
-            record.update(
-                http_metadata(
-                    profile,
-                    final,
-                    str(values.get("RUN_DATE", record["date"])),
-                    record["cost"],
-                )
-            )
+            record.update(http_metadata(profile, final, run_date, record["cost"], table))
     text = json.dumps(record, default=str)
     if redaction and redaction in text:
         record = json.loads(text.replace(redaction, "<redacted:credential>"))

@@ -16,6 +16,8 @@ no published rate, so they keep the estimate and record `estimate_reason`.
 Search counts come from a valid `usage.grounding_tool_count`, falling back to
 visible queries. Malformed usage that prevents list pricing keeps the estimate.
 List-priced receipts use the oldest verification date across their rate entries.
+Live settlement retains the per-call Gemini evidence, and `sew insight reprice`
+uses it with the current price table and the saved run date.
 
 The shared profile's `query_writer.version` is the only change to `_shared.json`,
 so its hash changes and the prompt text is untouched. An approved persona plan

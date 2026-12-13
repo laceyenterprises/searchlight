@@ -3,6 +3,7 @@
 import json
 import tomllib
 from copy import deepcopy
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
@@ -11,6 +12,7 @@ import pytest
 from sew import live_harness
 from sew.arms import prepare_arm_spawn
 from sew.cli import main
+from sew.cost_model import load_price_table
 from sew.harness import HarnessRunConfig
 from sew.insight.catalog import (
     KEY_SLOTS,
@@ -27,6 +29,7 @@ from sew.insight.run import (
     execute_cell,
     plan_run,
     read_json,
+    reprice,
     run,
     write_json,
 )
@@ -947,7 +950,7 @@ def test_gemini_profile_shapes_and_list_price():
         cell = _execute(
             flash.arm_id, resolver, Transport(response), profile=profile, run_date=day
         )
-        assert cell["cost"]["basis"] == "computed_list" and cell["cost"][
+        assert cell["cost"]["basis"] == "list (queries counted)" and cell["cost"][
             "usd"
         ] == pytest.approx(expected)
 
@@ -1025,12 +1028,12 @@ def test_permitted_gemini_agent_polls_without_resubmitting_and_prices_known_mode
     assert [call[0] for call in transport.calls] == ["POST", "GET"]
     assert transport.calls[1][1].endswith("/interactions/interaction_123")
     assert cell["status"] == "ok" and cell["response"] == response
-    assert cell["cost"]["basis"] == "computed_list"
+    assert cell["cost"]["basis"] == "list (queries counted)"
     assert cell["cost"]["usd"] == pytest.approx(0.01962)
     assert cell["cost"]["price_as_of"] == "2026-12-11"
 
 
-def test_permitted_gemini_search_prices_the_smoke_usage_block():
+def test_permitted_gemini_search_prices_and_reprices_the_smoke_usage_block(tmp_path):
     arm = "gemini.search"
     doc = deepcopy(load_profiles([arm])[arm].raw)
     doc["terms_gate"]["status"] = "granted"
@@ -1054,10 +1057,100 @@ def test_permitted_gemini_search_prices_the_smoke_usage_block():
         profile=parse_profile(doc, "fixture"),
     )
     tokens = (3_236 + 166_060) * 0.75 + 127_193 * 0.075 + (3_459 + 6_058) * 3.75
-    assert cell["cost"]["basis"] == "computed_list"
+    assert cell["cost"]["basis"] == "list (queries counted)"
     assert cell["cost"]["usd"] == pytest.approx(tokens / 1e6 + 8 * 0.014)
     assert cell["cost"]["price_as_of"] == "2026-12-12"
     assert cell["tool_counts"]["searches"] == 8
+    assert cell["cost"]["tool_counts"]["searches"] == 8
+    assert cell["cost"]["billed_calls"] == 1
+    assert cell["cost"]["usage"][0]["response"]["usage"] == response["usage"]
+
+    write_json(tmp_path / "manifest.json", {
+        "run_id": "smoke",
+        "run_date": RUN_DATE.isoformat(),
+        "profiles": {arm: {"profile": doc}},
+    })
+    cell_dir = tmp_path / "cells" / arm
+    cell_dir.mkdir(parents=True)
+    # New cells can reprice even when the full response did not fit on disk.
+    write_json(cell_dir / "Q01.json", {**cell, "response": {"_truncated": "..."}})
+    write_json(cell_dir / "Q02.json", {
+        **cell, "question_id": "Q02",
+        "cost": {"basis": "computed_list", "usd": cell["cost"]["usd"]},
+    })
+    table = load_price_table()
+    table = replace(table, vendors={
+        **table.vendors,
+        "gemini": {**table.vendors["gemini"], "usd_per_request": {"google_search": 0.02}},
+    })
+    result = reprice(tmp_path, table=table)
+    assert len(result["cells"]) == 2
+    for row in result["cells"]:
+        assert row["stored_usd"] == cell["cost"]["usd"]
+        assert row["cost"]["usd"] == pytest.approx(tokens / 1e6 + 8 * 0.02)
+        assert row["cost"]["tool_counts"] == {"searches": 8}
+
+
+@pytest.mark.parametrize(
+    ("counter", "queries", "searches"),
+    [
+        ([{"count": 8}], ["alpha", "beta"], 2),
+        ([{"count": 8}], [], None),
+        ([], ["alpha"], 0),
+        ([{"type": "google_maps", "count": 1}], ["alpha"], 0),
+    ],
+)
+def test_gemini_live_grounding_count_validation(counter, queries, searches):
+    arm = "gemini.search"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    response = {
+        "steps": [{"type": "google_search_call", "arguments": {"queries": queries}}],
+        "usage": {
+            "total_input_tokens": 1000,
+            "total_output_tokens": 100,
+            "grounding_tool_count": counter,
+        },
+    }
+    profile = parse_profile(doc, "fixture")
+    cell = _execute(arm, _resolver(SEW_GEMINI_API_KEY=KEY), Transport(response), profile=profile)
+    cost = cell["cost"]
+    assert cost.get("tool_counts", {}).get("searches") == searches
+    assert cell["tool_counts"].get("searches") == searches
+    if searches is None:
+        assert cost["basis"] == "estimate" and cost["usd"] == profile.est_cost_usd
+    else:
+        assert cost["basis"] == "list (queries counted)"
+        assert cost["usd"] == pytest.approx(0.001125 + searches * 0.014)
+
+
+def test_gemini_cloud_rejects_a_negative_prompt_before_adding_tool_tokens(monkeypatch):
+    monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", "synthetic-project")
+    arm = "gemini.search"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    doc["platform"] = "gemini-platform"
+    response = {
+        "modelVersion": "gemini-3.8-flash",
+        "candidates": [{
+            "content": {"parts": [{"text": "Answer."}]},
+            "groundingMetadata": {"webSearchQueries": ["alpha"]},
+        }],
+        "usageMetadata": {
+            "promptTokenCount": -1,
+            "toolUsePromptTokenCount": 10,
+            "cachedContentTokenCount": 5,
+            "candidatesTokenCount": 1,
+        },
+    }
+    profile = parse_profile(doc, "fixture")
+    cell = _execute(
+        arm, _resolver(SEW_GEMINI_PLATFORM_ACCESS_TOKEN=KEY), Transport(response), profile=profile
+    )
+    cost = cell["cost"]
+    assert cost["basis"] == "estimate" and cost["usd"] == profile.est_cost_usd
+    assert cost["tool_counts"] == {"searches": 1}
+    assert cost["usage"][0]["response"]["usageMetadata"] == response["usageMetadata"]
 
 
 @pytest.mark.parametrize(
@@ -1083,7 +1176,7 @@ def test_gemini_search_profile_switches_cached_rate(run_date, cached_rate):
         profile=parse_profile(doc, "fixture"),
         run_date=run_date,
     )
-    assert cell["cost"]["basis"] == "computed_list"
+    assert cell["cost"]["basis"] == "list (queries counted)"
     assert cell["cost"]["usd"] == pytest.approx(cached_rate)
 
 
