@@ -328,6 +328,11 @@ def publish(run_dir: Path, to: Path, *, set_root: Path | None = None) -> dict[st
             if name == "grading/extract" and len(relative.parts) != 4:
                 continue  # Nested raw extractor replies stay local.
             doc = read_cell(path) if name == "cells" else read_json(path)
+            if name == "query-writer" and "dropped" in doc:
+                doc["dropped"] = [
+                    {key: drop[key] for key in ("field", "index", "reason")}
+                    for drop in doc["dropped"]
+                ]
             if name == "cells":
                 doc = sanitize_cell(doc, profiles.get(doc["arm_id"]))
             if name == "grading/extract":

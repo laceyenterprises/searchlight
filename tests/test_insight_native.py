@@ -1158,6 +1158,57 @@ def test_gemini_prices_rendered_tools_with_legacy_repricing(
 
 
 @pytest.mark.parametrize(
+    ("steps", "usage", "usd"),
+    [
+        (
+            ["google_search_call"],
+            {"total_input_tokens": -10, "total_output_tokens": 50_000,
+             "grounding_tool_count": [{"type": "google_search", "count": 8}]},
+            0.2995,
+        ),
+        (
+            ["url_context_result"],
+            {"total_input_tokens": 10, "total_cached_tokens": "bad",
+             "total_output_tokens": 50_000, "total_tool_use_tokens": 1_000_000,
+             "grounding_tool_count": []},
+            0.9375,
+        ),
+    ],
+)
+def test_gemini_malformed_counter_keeps_known_live_and_repriced_charges(
+    tmp_path, steps, usage, usd
+):
+    arm = "gemini.search"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    doc["params"]["tools"] = [{"type": "google_search"}, {"type": "url_context"}]
+    profile = parse_profile(doc, "fixture")
+    response = {
+        "status": "completed",
+        "steps": [{"type": step} for step in steps],
+        "usage": usage,
+    }
+    cell = execute_cell(
+        profile,
+        QUESTION,
+        values=placeholders(QUESTION, profile, load_shared(), RUN_DATE),
+        transport=Transport(response),
+        resolver=_resolver(SEW_GEMINI_API_KEY=KEY),
+        study_date=RUN_DATE,
+    )
+    write_json(tmp_path / "manifest.json", {
+        "run_id": "malformed-counter",
+        "run_date": RUN_DATE.isoformat(),
+        "profiles": {arm: {"profile": doc}},
+    })
+    write_json(tmp_path / "cells" / arm / "current.json", cell)
+    [repriced] = reprice(tmp_path)["cells"]
+    for cost in (cell["cost"], repriced["cost"]):
+        assert cost["basis"] == "estimate"
+        assert cost["usd"] == pytest.approx(usd)
+
+
+@pytest.mark.parametrize(
     ("counter", "queries", "searches"),
     [
         ([{"count": 8}], ["alpha", "beta"], 2),

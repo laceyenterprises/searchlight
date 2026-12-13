@@ -340,6 +340,9 @@ replies, cells that need that question's writer output end with `writer_invalid`
 A final transport failure records `writer_transport_failed` in the local cell. Published
 `writer_invalid` cells retain their error class and omit the free-form error text.
 
+Malformed JSON gets a fixed response-contract correction. Public bundles retain
+the field, index, and reason for dropped phrases. The rejected text stays in the local run.
+
 `writer-v3` differs from `writer-v2` in two ways. Both rest on an offline sweep of the production
 writer over both study sets, in which the strict `writer-v2` limits left 15 of 48 questions usable
 within two attempts.

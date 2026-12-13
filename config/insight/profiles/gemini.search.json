@@ -10,11 +10,11 @@
   "async": {"timeout_s": 1200},
   "pace_seconds": 1.0,
   "cost_model": {
-    "basis": "computed_list",
+    "basis": "list (queries counted)",
     "source": "https://aistudio.google.com/docs/pricing",
     "grounding_usd_per_query": 0.014,
     "free_allowance_applied": false,
-    "note": "List-price tokens include thinking output and URL Context input. Use observed distinct search queries as the billing proxy."
+    "note": "List-price tokens include thinking output and attributable URL Context input. Valid usage counters determine search charges; distinct visible queries are used when a valid counter is unavailable."
   },
   "terms_gate": {
     "status": "pending",

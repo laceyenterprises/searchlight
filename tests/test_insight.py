@@ -727,8 +727,16 @@ def test_dashboard_data_edits_have_small_diffs(tmp_path, monkeypatch):
 def test_publish_bundle_is_sanitized_and_passes_the_report_checks(tmp_path):
     import importlib.util
     from sew.insight.publish import publish
+    from sew.insight.queries import validate_writer_reply
+    from sew.insight.run import write_json
 
     run_dir = _reported(tmp_path)
+    rejected = "site:example.test /Users/researcher/private/synthetic.txt"
+    writer = validate_writer_reply({
+        **WRITTEN, "keyword_queries": [*WRITTEN["keyword_queries"], rejected],
+    })
+    writer_path = run_dir / "query-writer" / "Q1.json"
+    write_json(writer_path, writer)
     root = tmp_path / "repo"
     (root / "reports" / "old").mkdir(parents=True)
     (root / "reports" / "old" / "REPORT.md").write_text("# Old\n")
@@ -741,6 +749,14 @@ def test_publish_bundle_is_sanitized_and_passes_the_report_checks(tmp_path):
             "data/manifest.json", "data/ledger.json", "data/cells/Q1/exa.search.json"} <= names
     assert not any(n.startswith("data/grading/pages") for n in names) and out["files"] == len(names)
     text = "".join(p.read_text() for p in to.rglob("*") if p.is_file())
+    public_writer = read_json(to / "data/query-writer/Q1.json")
+    assert rejected in writer_path.read_text()
+    assert rejected not in text
+    assert public_writer["keyword_queries"] == writer["keyword_queries"]
+    assert public_writer["dropped"] == [
+        {"field": drop["field"], "index": drop["index"], "reason": drop["reason"]}
+        for drop in writer["dropped"]
+    ]
     assert "lorem ipsum dolor lorem" not in text and "page_text" not in text
     assert "See https://d.example/4" not in text  # the research arm's full answer body stays local
     assert all(secret not in text for secret in KEYS.values()) and "op://" not in text

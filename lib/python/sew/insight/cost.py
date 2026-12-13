@@ -338,7 +338,8 @@ def _native_tokens(
                 searches = None
         if searches is not None:
             tool_counts = {"searches": searches}
-        if "usageMetadata" in evidence:
+        cloud = "usageMetadata" in evidence
+        if cloud:
             usage = _mapping(evidence["usageMetadata"])
             input_tokens, output = (
                 usage.get("promptTokenCount"),
@@ -349,9 +350,6 @@ def _native_tokens(
                 usage.get("cachedContentTokenCount", 0),
                 usage.get("thoughtsTokenCount", 0),
             )
-            if not valid_token_counts(input_tokens, output, cached, thinking, tool_input):
-                return {}, tool_counts, False
-            input_tokens += tool_input
         else:
             input_tokens, output = (
                 usage.get("total_input_tokens"),
@@ -361,27 +359,40 @@ def _native_tokens(
                 usage.get("total_cached_tokens", 0),
                 usage.get("total_thought_tokens", 0),
             )
-            if not valid_token_counts(input_tokens, output, cached, thinking):
-                return {}, tool_counts, False
             tool_input = usage.get("total_tool_use_tokens", 0)
-            tools = evidence.get("interaction_tools")
-            if not valid_token_counts(tool_input):
+
+        prompt_known = valid_token_counts(input_tokens, cached)
+        complete = prompt_known and valid_token_counts(output, thinking, tool_input)
+        output = output if valid_token_counts(output) else 0
+        thinking = thinking if valid_token_counts(thinking) else 0
+        cached = cached if valid_token_counts(cached) else 0
+        if not prompt_known:
+            # Without both counts, the uncached prompt allocation is unknown.
+            input_tokens = cached
+        elif cached > input_tokens:
+            if cloud:
+                # Cloud prompt totals include cache. Retain the known cache charge.
+                input_tokens = cached
                 complete = False
-            elif tool_input:
-                if tools == ["google_search"] or (
-                    url_context_enabled is False and "url_context" not in (tools or [])
-                ):
-                    tool_input = 0
-                elif tools != ["url_context"] or searches:
-                    complete = False
-            billable_tool_input = tool_input if complete else 0
-            if 0 < cached <= input_tokens:
-                # Treat the reported input as cache-inclusive for the lower bound.
-                complete = False
-            elif cached > input_tokens:
-                # Cached tokens cannot be part of a smaller prompt count.
+            else:
+                # Cached tokens cannot be part of a smaller Interactions prompt count.
                 input_tokens += cached
-            input_tokens += billable_tool_input
+        elif cached and not cloud:
+            # Treat the Interactions prompt as cache-inclusive for the lower bound.
+            complete = False
+
+        if not valid_token_counts(tool_input):
+            tool_input = 0
+        elif tool_input and not cloud:
+            tools = evidence.get("interaction_tools")
+            if tools == ["google_search"] or (
+                url_context_enabled is False and "url_context" not in (tools or [])
+            ):
+                tool_input = 0
+            elif tools != ["url_context"] or searches:
+                tool_input = 0
+                complete = False
+        input_tokens += tool_input
     if any(
         type(n) is not int or n < 0
         for n in (input_tokens, output, cached, cache_write, thinking)

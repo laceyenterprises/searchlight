@@ -21,6 +21,7 @@ from sew.insight.catalog import (
 from sew.insight.publish import sanitize_cell
 from sew.insight.queries import merge_rounds
 from sew.insight.run import QueryModel, cell_path, read_json, run, write_queries
+from sew.judge_transport import JudgeTransportError
 from sew.providers import CredentialResolver, HttpResponse
 
 QUESTION = {"id": "Q1", "text": "How do background coding agents work?"}
@@ -159,6 +160,25 @@ def test_writer_names_violations_on_single_retry(edits, violation):
     with pytest.raises(InsightError, match="query-writer reply unusable"):
         write_queries(twice_bad, load_shared(), QUESTION)
     assert len(twice_bad.calls) == 2
+
+
+@pytest.mark.parametrize("recovers", [True, False])
+def test_writer_corrects_typed_malformed_json(recovers):
+    calls = []
+
+    def model(payload):
+        calls.append(payload["instructions"])
+        if len(calls) == 2 and recovers:
+            return WRITTEN
+        raise JudgeTransportError("response_not_json", retryable_reply=True)
+
+    if recovers:
+        assert write_queries(model, load_shared(), QUESTION)["facets"] == WRITTEN["facets"]
+    else:
+        with pytest.raises(InsightError, match="reply must be one JSON object"):
+            write_queries(model, load_shared(), QUESTION)
+    assert len(calls) == 2
+    assert calls[1] == calls[0] + "\n\nReturn one JSON object matching the response contract."
 
 
 def test_writer_v1_cached_outputs_are_reused_after_live_prompt_update(tmp_path):

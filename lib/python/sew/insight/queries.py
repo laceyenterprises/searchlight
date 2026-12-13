@@ -8,6 +8,7 @@ from itertools import zip_longest
 from typing import Any, Callable, Mapping
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
+from ..judge_transport import JudgeTransportError
 from .catalog import InsightError, Profile, Shared, slots
 from .http_receipts import collect_warnings
 from .receipts import PENDING_KEY, full_response
@@ -218,6 +219,14 @@ def write_queries(
                     "response_contract": contract,
                 }
             )
+        except JudgeTransportError as exc:
+            if exc.retryable_reply or str(exc) == "response_not_object":
+                error = "reply must be one JSON object matching the response contract"
+                correction = "\n\nReturn one JSON object matching the response contract."
+            else:
+                error = "writer_transport_failed"
+                correction = ""
+            continue
         except (KeyError, TypeError, ValueError):
             error = "writer_transport_failed"
             correction = ""
