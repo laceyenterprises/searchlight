@@ -296,7 +296,10 @@ def test_gemini_search_tool_token_cost_uses_interaction_evidence(steps, searches
     assert cost["usage"][0]["response"]["usage"] == response["usage"]
     if billed_tool_tokens is None:
         assert cost["basis"] == "estimate"
-        assert cost["usd"] == arm.est_cost_usd
+        known_tokens = 3_236 * 0.75 + 127_193 * 0.075 + (3_459 + 6_058) * 3.75
+        assert cost["usd"] == pytest.approx(
+            max(arm.est_cost_usd, known_tokens / 1e6 + searches * 0.014)
+        )
         return
     tokens = (3_236 + billed_tool_tokens) * 0.75 + 127_193 * 0.075 + (3_459 + 6_058) * 3.75
     assert cost["basis"] == "list (queries counted)"

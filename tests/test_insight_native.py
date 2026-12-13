@@ -1094,6 +1094,69 @@ def test_permitted_gemini_search_prices_and_reprices_the_smoke_usage_block(tmp_p
 
 
 @pytest.mark.parametrize(
+    ("steps", "searches", "basis", "usd"),
+    [
+        (["url_context_result"], 0, "list (queries counted)", 0.75),
+        (["url_context_result", "google_search_call"], 12, "estimate", 0.168),
+        ([], 0, "estimate", 0.12),
+    ],
+)
+def test_gemini_prices_rendered_tools_with_legacy_repricing(
+    tmp_path, steps, searches, basis, usd
+):
+    arm = "gemini.search"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    doc["params"]["tools"] = [{"type": "google_search"}]
+    doc["freshness_overlay"] = {"tools": [*doc["params"]["tools"], {"type": "url_context"}]}
+    profile = parse_profile(doc, "fixture")
+    question = {**QUESTION, "freshness_days": 30}
+    response = {
+        "status": "completed",
+        "steps": [{"type": step} for step in steps],
+        "usage": {
+            "total_input_tokens": 0,
+            "total_output_tokens": 0,
+            "total_tool_use_tokens": 1_000_000,
+            "grounding_tool_count": [{"type": "google_search", "count": searches}],
+        },
+    }
+    transport = Transport(response)
+    cell = execute_cell(
+        profile,
+        question,
+        values=placeholders(question, profile, load_shared(), RUN_DATE),
+        transport=transport,
+        resolver=_resolver(SEW_GEMINI_API_KEY=KEY),
+        study_date=RUN_DATE,
+    )
+    cost = cell["cost"]
+    assert transport.calls[0][3]["tools"] == doc["freshness_overlay"]["tools"]
+    assert cost["usage"][0]["request"]["url_context_enabled"] is True
+    assert cost["basis"] == basis
+    assert cost["usd"] == pytest.approx(usd)
+
+    write_json(tmp_path / "manifest.json", {
+        "run_id": "rendered-tools",
+        "run_date": RUN_DATE.isoformat(),
+        "profiles": {arm: {"profile": doc}},
+    })
+    cells = tmp_path / "cells" / arm
+    write_json(cells / "current.json", cell)
+    old_receipt = deepcopy(cell)
+    del old_receipt["cost"]["usage"][0]["request"]["url_context_enabled"]
+    write_json(cells / "old-receipt.json", old_receipt)
+    write_json(cells / "old-response.json", {
+        **cell, "cost": {"basis": "computed_list", "usd": usd},
+    })
+    rows = reprice(tmp_path)["cells"]
+    assert len(rows) == 3
+    for row in rows:
+        assert row["cost"]["basis"] == basis
+        assert row["cost"]["usd"] == pytest.approx(usd)
+
+
+@pytest.mark.parametrize(
     ("counter", "queries", "searches"),
     [
         ([{"count": 8}], ["alpha", "beta"], 2),

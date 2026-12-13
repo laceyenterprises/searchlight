@@ -199,6 +199,8 @@ A topic is private unless its file says `visibility: public`. Private topics kee
   - `expand` refuses to send a topic whose title, context, keywords, clusters or questions contain a listed term, so
     the model never receives one either.
   - `freeze` refuses a question or context that contains a listed term.
+  - `run` checks every query-writer prompt, including corrections. Writer diagnostics and
+    cached drop records omit blocked phrase text while retaining its position and reason.
   - `run` checks every final request, URL and body, after the query writer and before the call. On a hit, the query
     writer is asked to leave that idea out. Writer-v2 can retry an invalid rewrite once. A rewrite that still hits
     the guard records `blocked_term` without calling the research service. Two unusable writer replies record

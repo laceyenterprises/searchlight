@@ -677,7 +677,10 @@ arms that ran. Per question:
     When a nonzero cache count fits within the reported prompt count, the receipt uses an estimate
     because the usage block leaves the overlap ambiguous. Search-only tool traces exclude
     `usage.total_tool_use_tokens`, and URL Context-only traces bill those tokens as input. Mixed
-    traces or missing tool evidence leave the allocation estimated when URL Context was enabled.
+    traces or missing tool evidence leave the allocation estimated when URL Context was enabled
+    or the saved evidence cannot establish whether the tool was used. The estimate retains the
+    raw token aggregate and is at least the sum of independently priced token charges and search
+    fees. Receipts save whether the rendered request enabled URL Context for repricing.
     Cloud `usageMetadata.toolUsePromptTokenCount` bills as input independently of URL Context.
   - Live settlement and repricing select Gemini tariffs using the saved study date. A historical
     freshness date still controls request rendering for November comparisons.

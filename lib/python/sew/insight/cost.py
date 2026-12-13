@@ -176,6 +176,10 @@ def billing_request(url: str, body: Mapping) -> dict[str, Any]:
         options.setdefault(
             "model", path.rsplit("/", 1)[-1].removesuffix(":generateContent")
         )
+    if path.endswith("/interactions"):
+        options["url_context_enabled"] = any(
+            tool.get("type") == "url_context" for tool in _objects(body.get("tools"))
+        )
     return {"path": path, **options}
 
 
@@ -278,14 +282,15 @@ def grounding_search_count(usage: Any) -> int | None:
 
 
 def _native_tokens(
-    vendor: str, evidence: Mapping, *, tool_use_billed: bool = False
-) -> tuple[dict, dict]:
+    vendor: str, evidence: Mapping, *, url_context_enabled: bool | None = None
+) -> tuple[dict, dict, bool]:
     usage = _mapping(evidence.get("usage"))
     input_tokens, output = usage.get("input_tokens"), usage.get("output_tokens")
     cached = _mapping(usage.get("input_tokens_details")).get("cached_tokens", 0)
     cache_write = 0
     thinking = 0
     tool_counts = {}
+    complete = True
     if vendor == "anthropic":
         cached = usage.get("cache_read_input_tokens", 0)
         cache_write = usage.get("cache_creation_input_tokens", 0)
@@ -327,19 +332,12 @@ def _native_tokens(
         tool_counts = {"searches": searches}
     else:
         searches = grounding_search_count(usage)
-        if searches is None and "grounding_query_count" not in evidence:
-            return {}, {}
-        if (
-            searches is None
-            and "grounding_tool_count" in usage
-            and not evidence.get("grounding_query_count")
-        ):
-            return {}, {}
-        tool_counts = {
-            "searches": (
-                searches if searches is not None else evidence["grounding_query_count"]
-            )
-        }
+        if searches is None:
+            searches = evidence.get("grounding_query_count")
+            if not searches and "grounding_tool_count" in usage:
+                searches = None
+        if searches is not None:
+            tool_counts = {"searches": searches}
         if "usageMetadata" in evidence:
             usage = _mapping(evidence["usageMetadata"])
             input_tokens, output = (
@@ -352,7 +350,7 @@ def _native_tokens(
                 usage.get("thoughtsTokenCount", 0),
             )
             if not valid_token_counts(input_tokens, output, cached, thinking, tool_input):
-                return {}, tool_counts
+                return {}, tool_counts, False
             input_tokens += tool_input
         else:
             input_tokens, output = (
@@ -363,35 +361,38 @@ def _native_tokens(
                 usage.get("total_cached_tokens", 0),
                 usage.get("total_thought_tokens", 0),
             )
-            billed_tool_input = (
-                usage.get("total_tool_use_tokens", 0) if tool_use_billed else 0
-            )
-            if not valid_token_counts(input_tokens, output, cached, thinking, billed_tool_input):
-                return {}, tool_counts
-            if billed_tool_input:
-                tools = evidence.get("interaction_tools")
-                if tools == ["google_search"]:
-                    billed_tool_input = 0
-                elif tools != ["url_context"] or tool_counts["searches"]:
-                    return {}, tool_counts
+            if not valid_token_counts(input_tokens, output, cached, thinking):
+                return {}, tool_counts, False
+            tool_input = usage.get("total_tool_use_tokens", 0)
+            tools = evidence.get("interaction_tools")
+            if not valid_token_counts(tool_input):
+                complete = False
+            elif tool_input:
+                if tools == ["google_search"] or (
+                    url_context_enabled is False and "url_context" not in (tools or [])
+                ):
+                    tool_input = 0
+                elif tools != ["url_context"] or searches:
+                    complete = False
             if 0 < cached <= input_tokens:
                 # The aggregate counts alone cannot show whether input includes cache.
-                return {}, tool_counts
+                return {}, tool_counts, False
             if cached > input_tokens:
                 # Cached tokens cannot be part of a smaller prompt count, so
                 # this response reports them apart from the prompt tokens.
                 input_tokens += cached
-            input_tokens += billed_tool_input
+            if complete:
+                input_tokens += tool_input
     if any(
         type(n) is not int or n < 0
         for n in (input_tokens, output, cached, cache_write, thinking)
     ):
-        return {}, tool_counts
+        return {}, tool_counts, False
     uncached = (
         input_tokens + cache_write if vendor == "anthropic" else input_tokens - cached
     )
     if uncached < 0:
-        return {}, tool_counts
+        return {}, tool_counts, False
     tokens = {
         "input": uncached,
         "output": output + thinking,
@@ -405,7 +406,7 @@ def _native_tokens(
             cache_write_5m=creation.get("ephemeral_5m_input_tokens", 0),
             cache_write_1h=creation.get("ephemeral_1h_input_tokens", 0),
         )
-    return tokens, tool_counts
+    return tokens, tool_counts, complete
 
 
 def _native_cost(
@@ -414,10 +415,11 @@ def _native_cost(
     request: Mapping,
     table: PriceTable,
     *,
-    tool_use_billed: bool = False,
     on_date: date | None = None,
-) -> tuple[float | None, dict]:
-    tokens, counts = _native_tokens(vendor, evidence, tool_use_billed=tool_use_billed)
+) -> tuple[float | None, dict, bool]:
+    tokens, counts, complete = _native_tokens(
+        vendor, evidence, url_context_enabled=request.get("url_context_enabled")
+    )
     model = (
         evidence.get("modelVersion") or evidence.get("model") or request.get("model")
     )
@@ -438,14 +440,20 @@ def _native_cost(
                 "google_search" if vendor == "gemini" else "web_search"
             )
         }
-    if amount is None or any(number(n) is None for n in counts.values()):
-        return None, counts
+    complete = complete and amount is not None
+    if vendor != "gemini" and (
+        amount is None or any(number(n) is None for n in counts.values())
+    ):
+        return None, counts, False
     for kind, rate in fees.items():
-        count = counts[kind]
-        if count and rate is None:
-            return None, counts
-        amount += count * (rate or 0)
-    return amount, counts
+        count = number(counts.get(kind))
+        if count is None or (count and rate is None):
+            if vendor != "gemini":
+                return None, counts, False
+            complete = False
+        elif count and rate is not None:
+            amount = (amount or 0.0) + count * rate
+    return amount, counts, complete
 
 
 def _gemini_estimate_reason(
@@ -495,6 +503,7 @@ def price_usage(
     basis = "measured"
     extra: dict[str, Any] = {}
     for call in calls:
+        complete = True
         evidence, request = call["response"], call["request"]
         usage = _mapping(evidence.get("usage"))
         direct = next(
@@ -513,18 +522,12 @@ def price_usage(
         ):
             direct = ticks / 10_000_000_000
         if vendor:
-            token_amount, counts = _native_cost(
+            token_amount, counts, native_complete = _native_cost(
                 vendor,
                 evidence,
                 request,
                 table,
                 on_date=on_date,
-                # URL Context can introduce billable tool input. The receipt
-                # must establish which tool contributed the aggregate.
-                tool_use_billed=any(
-                    tool.get("type") == "url_context"
-                    for tool in _objects(profile.params.get("tools"))
-                ),
             )
             if counts:
                 extra["tool_counts"] = {
@@ -564,10 +567,11 @@ def price_usage(
             amount = _parallel_cost(evidence, request, table)
         elif vendor:
             amount = token_amount
+            complete = native_complete
             if vendor == "gemini":
                 basis = COUNTED_QUERIES
                 entry = table.vendors.get("gemini", {})
-                if amount is not None:
+                if complete:
                     extra["price_source"] = entry.get("source")
                     model = (
                         evidence.get("modelVersion")
@@ -583,7 +587,7 @@ def price_usage(
                     )
         if amount is not None:
             usd += amount
-            priced += 1
+            priced += int(complete)
     if priced < billed_calls:
         extra.pop("price_source", None)
         extra.pop("price_as_of", None)

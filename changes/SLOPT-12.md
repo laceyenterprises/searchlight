@@ -20,8 +20,11 @@ Live settlement retains the per-call Gemini evidence, and `sew insight reprice`
 uses it with the current price table and the saved run date.
 Search-only traces exclude retrieval tokens from the input charge. Mixed tool
 usage with an unknown token allocation and overlapping Interactions cache
-counts use an estimate. Live Gemini tariffs use the study date for November
-comparisons as well.
+counts use an estimate that includes independently priced charges. Billing
+receipts retain URL Context enablement from the rendered request. Live Gemini
+tariffs use the study date for November comparisons as well. Topic writer
+corrections check the outbound guard, and blocked drop text is omitted from
+diagnostics and cached audit records so clean inputs remain reusable.
 
 The shared profile's `query_writer.version` is the only change to `_shared.json`,
 so its hash changes and the prompt text is untouched. An approved persona plan

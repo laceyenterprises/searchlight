@@ -296,14 +296,23 @@ class QueryWriter:
             return None, {"status": "blocked_term", "model_calls": 0}
         return self.model.gap(payload)
 
+    def _guarded_writer(self, payload):
+        hit = self.guard.match(payload)
+        if hit is not None:
+            raise WriterReplyError(
+                f"query-writer request blocked by never_send term at index {hit}"
+            )
+        return self.model(payload)
+
     def _write(self, path, question, *, rewrite=False):
         if self.model.writer is None:
             raise TopicError("this topic requires a query writer")
         try:
             out = write_queries(
-                self.model,
+                self._guarded_writer,
                 self.plan["shared"],
                 question,
+                blocked_text=lambda text: self.guard.match(text) is not None,
                 instruction=(
                     "\nRewrite from the original question. Leave out the idea that "
                     "triggered the outbound guard. Use only the original question's "

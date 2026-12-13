@@ -1172,19 +1172,41 @@ def reprice(run_dir: Path, *, table: PriceTable | None = None) -> dict[str, Any]
             run_date = manifest.get("run_date") or cell.get("date")
             if gemini and run_date:
                 on_date = date.fromisoformat(run_date)
+            request = cell.get("request") or {}
+            saved_body = request.get("body")
+            request_url = request.get("url") or profile.endpoint
             usage = old.get("usage")
             if isinstance(usage, list) and (usage or basis != "estimate"):
+                calls = usage
+                if (
+                    gemini
+                    and isinstance(saved_body, Mapping)
+                    and len(calls) == 1
+                    and "url_context_enabled" not in calls[0]["request"]
+                ):
+                    saved_request = billing_request(request_url, saved_body)
+                    if "url_context_enabled" in saved_request:
+                        receipt = {
+                            **calls[0]["request"],
+                            "url_context_enabled": saved_request["url_context_enabled"],
+                        }
+                        calls = [{**calls[0], "request": receipt}]
                 cost = price_usage(
-                    profile, usage, old["billed_calls"], table, on_date=on_date
+                    profile,
+                    calls,
+                    old["billed_calls"],
+                    table,
+                    on_date=on_date,
                 )
             else:
-                request = cell.get("request") or {}
-                params = request.get("body") or profile.raw.get("params") or {}
+                has_saved_body = isinstance(saved_body, Mapping)
+                params = saved_body if has_saved_body else profile.params
+                request_receipt = billing_request(request_url, params)
+                if not has_saved_body:
+                    request_receipt.pop("url_context_enabled", None)
                 response = usage_evidence(load_response(cell))
                 call = {
-                    "request": billing_request(
-                        request.get("url", profile.endpoint), params
-                    ),
+                    "request": request_receipt,
                     "response": response,
                 }
                 # Legacy cells retained only the main response. Their measured

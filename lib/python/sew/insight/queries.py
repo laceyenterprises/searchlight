@@ -43,7 +43,9 @@ GAP_PROMPT = (
 )
 
 
-def validate_writer_reply(reply: Any) -> dict[str, Any]:
+def validate_writer_reply(
+    reply: Any, *, blocked_text: Callable[[str], bool] | None = None
+) -> dict[str, Any]:
     """Check a writer-v3 reply, keeping its compliant phrases verbatim.
 
     The objective must meet its limits. Each phrase list keeps its first compliant,
@@ -51,7 +53,8 @@ def validate_writer_reply(reply: Any) -> dict[str, Any]:
     A reply with surplus or non-compliant phrases still succeeds on that condition
     and records each dropped phrase under ``dropped`` as
     ``{"field", "index", "text", "reason"}``. ``index`` is the phrase's zero-based
-    position in the reply's array. Phrase text is never truncated or rewritten.
+    position in the reply's array. A caller's text guard can omit ``text`` and
+    suppress its diagnostic quote. Kept phrases are never truncated or rewritten.
     """
     if not isinstance(reply, Mapping):
         raise ValueError("reply must be a JSON object")
@@ -79,14 +82,17 @@ def validate_writer_reply(reply: Any) -> dict[str, Any]:
                 kept.append(text)
                 seen.add(key)
                 continue
+            phrase = text if isinstance(text, str) else str(text)
+            omit_text = blocked_text is not None and blocked_text(phrase)
+            quote = "" if omit_text else f' ("{_shown(text)}")'
             problems.append(
-                f'{field} phrase {index + 1} of {len(entries)} ("{_shown(text)}") {reason}'
+                f"{field} phrase {index + 1} of {len(entries)}{quote} {reason}"
             )
             dropped.append(
                 {
                     "field": field,
                     "index": index,
-                    "text": text if isinstance(text, str) else str(text),
+                    **({"text": phrase} if not omit_text else {}),
                     "reason": reason,
                 }
             )
@@ -189,15 +195,13 @@ def write_queries(
     *,
     instruction: str = "",
     attempts: int = 2,
+    blocked_text: Callable[[str], bool] | None = None,
 ) -> dict[str, Any]:
     """Write one shared set of inputs, with at most one corrective retry."""
     version = shared.writer_version
     if version not in WRITER_VERSIONS:
         raise InsightError(f"unknown query-writer version {version!r}")
     facets = version in FACET_WRITERS
-    validate = (
-        validate_writer_reply if version == WRITER_VERSION else _validate_writer_v2
-    )
     instructions = (
         shared.writer_prompt.replace("{{QUERY}}", str(question["text"])) + instruction
     )
@@ -214,10 +218,15 @@ def write_queries(
                     "response_contract": contract,
                 }
             )
-            output = validate(reply) if facets else _writer_v1(reply)
+            if version == WRITER_VERSION:
+                output = validate_writer_reply(reply, blocked_text=blocked_text)
+            else:
+                output = _validate_writer_v2(reply) if facets else _writer_v1(reply)
             return {"writer_version": version, **output}
         except (KeyError, TypeError, ValueError) as exc:
             error = str(exc)
+            if blocked_text and blocked_text(error):
+                error = "reply contains a blocked term"
             if facets:
                 correction = (
                     f"\n\nCorrect these violations from the previous reply: {error}."
