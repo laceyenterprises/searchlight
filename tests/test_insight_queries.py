@@ -381,6 +381,40 @@ def test_writer_failure_cell_records_the_final_violation(tmp_path):
     assert "needs at least 2 compliant phrases but 1 of 1 complied" in cell["error"]
 
 
+def test_writer_run_saves_a_dropped_surrogate_and_continues(tmp_path):
+    phrase = json.loads(r'"\ud800"')
+    reply = {**WRITTEN, "keyword_queries": [*WRITTEN["keyword_queries"], phrase]}
+    model = Model(reply, WRITTEN)
+    plan, summary = _run(
+        tmp_path,
+        arms=["parallel.search"],
+        question_ids=["Q1", "Q2"],
+        writer=lambda: model,
+        extractor_model=MODEL,
+    )
+    assert summary["status_counts"] == {"ok": 2}
+    run_dir = Path(plan["run_dir"])
+    saved = read_json(run_dir / "query-writer" / "Q1.json")
+    assert saved["keyword_queries"] == WRITTEN["keyword_queries"]
+    assert saved["dropped"] == [
+        _dropped("keyword_queries", 2, r"\ud800", "must not contain Unicode surrogates")
+    ]
+    assert read_json(run_dir / "query-writer" / "Q2.json")["objective"] == WRITTEN["objective"]
+
+
+@pytest.mark.parametrize(
+    "edits",
+    [{"objective": "bad\ud800objective"}, {"facets": ["bad\udfff facet", FACETS[0]]}],
+)
+def test_writer_surrogate_correction_is_utf8_encodable(edits):
+    model = Model({**WRITTEN, **edits}, WRITTEN)
+    assert write_queries(model, load_shared(), QUESTION)["facets"] == WRITTEN["facets"]
+    instructions = model.calls[1]["instructions"]
+    assert b"must not contain Unicode surrogates" in instructions.encode("utf-8")
+    if "facets" in edits:
+        assert r"bad\udfff facet" in instructions
+
+
 def test_writer_transport_diagnostic_stays_out_of_retries_and_published_cells(tmp_path):
     diagnostic = "Permission denied: /Users/researcher/.config/broker/credentials.json"
     calls = []

@@ -1209,6 +1209,49 @@ def test_gemini_malformed_counter_keeps_known_live_and_repriced_charges(
 
 
 @pytest.mark.parametrize(
+    "counter",
+    [
+        {"google_search": 12, "google_maps": "bad"},
+        [
+            {"type": "google_search", "count": 5},
+            {"type": "google_maps", "count": "bad"},
+            {"type": "google_search", "count": 7},
+        ],
+    ],
+)
+def test_gemini_mixed_grounding_counter_keeps_live_and_repriced_search_fees(
+    tmp_path, counter
+):
+    arm = "gemini.search"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    response = {
+        "steps": [
+            {"type": "google_search_call", "arguments": {"queries": ["alpha", "beta"]}}
+        ],
+        "usage": {
+            "total_input_tokens": 1000,
+            "total_output_tokens": 100,
+            "grounding_tool_count": counter,
+        },
+    }
+    profile = parse_profile(doc, "fixture")
+    cell = _execute(arm, _resolver(SEW_GEMINI_API_KEY=KEY), Transport(response), profile=profile)
+    assert cell["tool_counts"] == {"unique_queries": 2, "searches": 12}
+    write_json(tmp_path / "manifest.json", {
+        "run_id": "mixed-grounding-counter",
+        "run_date": RUN_DATE.isoformat(),
+        "profiles": {arm: {"profile": doc}},
+    })
+    write_json(tmp_path / "cells" / arm / "current.json", cell)
+    [repriced] = reprice(tmp_path)["cells"]
+    for cost in (cell["cost"], repriced["cost"]):
+        assert cost["basis"] == "list (queries counted)"
+        assert cost["tool_counts"] == {"searches": 12}
+        assert cost["usd"] == pytest.approx(0.001125 + 12 * 0.014)
+
+
+@pytest.mark.parametrize(
     ("counter", "queries", "searches"),
     [
         ([{"count": 8}], ["alpha", "beta"], 2),

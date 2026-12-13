@@ -26,6 +26,10 @@ tariffs use the study date for November comparisons as well. Topic writer
 corrections check the outbound guard, and blocked drop text is omitted from
 diagnostics and cached audit records so clean inputs remain reusable.
 
+Writer-v3 rejects lone Unicode surrogates in objectives and phrases and escapes
+them in dropped-phrase records and retry diagnostics. A valid Google Search count
+still takes precedence when a separate tool reports a malformed count.
+
 The shared profile's `query_writer.version` is the only change to `_shared.json`,
 so its hash changes and the prompt text is untouched. An approved persona plan
 pinned to the previous shared profile hash must be regenerated and approved again.

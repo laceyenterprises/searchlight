@@ -27,6 +27,7 @@ MAX_KEYWORD_WORDS = 8
 MAX_RESULTS = 10
 GAP_CALL_ESTIMATE_USD = 0.01
 SITE_OPERATOR = re.compile(r"\bsite\s*:", re.IGNORECASE)
+SURROGATE = re.compile(r"[\ud800-\udfff]")
 Model = Callable[[Mapping[str, Any]], Mapping[str, Any]]
 GapModel = Callable[[Mapping[str, Any]], tuple[Any, dict[str, Any]]]
 
@@ -65,6 +66,8 @@ def validate_writer_reply(
         violations.append(
             "objective must be non-empty text of at most 1,000 characters"
         )
+    elif SURROGATE.search(objective):
+        violations.append("objective must not contain Unicode surrogates")
     cleaned, dropped = {}, []
     for field, low, high in (("keyword_queries", 2, 3), ("facets", 2, 4)):
         entries = reply.get(field)
@@ -85,7 +88,9 @@ def validate_writer_reply(
                 continue
             phrase = text if isinstance(text, str) else str(text)
             omit_text = blocked_text is not None and blocked_text(phrase)
-            quote = "" if omit_text else f' ("{_shown(text)}")'
+            if not omit_text:
+                phrase = phrase.encode("utf-8", errors="backslashreplace").decode("utf-8")
+            quote = "" if omit_text else f' ("{_shown(phrase)}")'
             problems.append(
                 f"{field} phrase {index + 1} of {len(entries)}{quote} {reason}"
             )
@@ -113,14 +118,15 @@ def validate_writer_reply(
     }
 
 
-def _shown(text: Any) -> str:
-    text = text if isinstance(text, str) else str(text)
+def _shown(text: str) -> str:
     return text if len(text) <= 60 else text[:57] + "..."
 
 
 def _phrase_problem(field: str, text: Any) -> str | None:
     if not isinstance(text, str) or not text.strip():
         return "must be non-empty text"
+    if SURROGATE.search(text):
+        return "must not contain Unicode surrogates"
     if len(text) > MAX_QUERY_CHARS:
         return f"is over {MAX_QUERY_CHARS} characters"
     words = len(text.split())

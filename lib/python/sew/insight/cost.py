@@ -259,8 +259,9 @@ def grounding_search_count(usage: Any) -> int | None:
     """Count Google Search calls from an Interactions ``grounding_tool_count``.
 
     The field is a list of ``{"type", "count"}`` entries. A mapping of type to
-    count and a bare integer are read too. If the field is absent or malformed,
-    callers can fall back to distinct queries found in the response.
+    count and a bare integer are read too. Explicit Google Search entries are
+    validated independently. A valid counter for other tools only means zero
+    searches. If the search count is unavailable, callers can use visible queries.
     """
     value = _mapping(usage).get("grounding_tool_count")
     if type(value) is int:
@@ -271,14 +272,15 @@ def grounding_search_count(usage: Any) -> int | None:
         entries = value
     else:
         return None
+    search_entries = [entry for entry in entries if entry.get("type") == "google_search"]
     if any(
         not isinstance(kind := entry.get("type"), str)
         or not kind.strip()
         or not valid_token_counts(entry.get("count"))
-        for entry in entries
+        for entry in (search_entries or entries)
     ):
         return None
-    return sum(entry["count"] for entry in entries if entry["type"] == "google_search")
+    return sum(entry["count"] for entry in search_entries)
 
 
 def _native_tokens(

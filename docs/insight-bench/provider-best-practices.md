@@ -695,8 +695,12 @@ explains strict credit and cluster values and leaves the breadth-versus-synthesi
     Permission must expressly cover automated verification. [Grounded results](https://docs.cloud.google.com/generative-ai-app-builder/docs/grounded-gen)
   - Google-Extended opt-outs limit grounding coverage even when a publisher appears in Google Search.
     [Google-Extended](https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers#google-extended)
-  - List-price cost includes tokens and $0.014 per unique observed nonempty search query. Query counts are a
-    billing proxy and the free allowance is excluded. URL Context charges for fetched content as input tokens.
+  - `list (queries counted)` receipts price token usage and Google Search at $0.014 per call using
+    a valid `google_search` count from `usage.grounding_tool_count` when available. Otherwise,
+    distinct visible nonempty queries serve as the billing proxy. An invalid counter with no
+    visible queries leaves the receipt estimated. Deep Research agent receipts keep the estimate
+    and record their search counts separately. List prices exclude the free allowance. URL Context
+    charges for fetched content as input tokens.
     [Pricing](https://aistudio.google.com/docs/pricing)
   - Custom Search is closing, Web Search Service is limited to partners and end-user traffic, and scrapers
     lack a first-party Google API contract. [Custom Search](https://developers.google.com/custom-search/v1/overview) ·
