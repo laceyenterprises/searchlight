@@ -847,3 +847,51 @@ def test_resume_assigns_all_cluster_workers_to_the_only_unfinished_question(tmp_
     )
     assert not result["errors"]
     assert assigned == [4]
+
+
+def test_a_v2_verify_record_is_not_reused_under_v3(tmp_path):
+    url = "https://a.example/1"
+    run, _, _ = _grade(tmp_path)
+    path = run / "grading/verify" / f"{report._verify_key(url)}.json"
+    record = read_json(path)
+    assert record["version"] == grade.VERIFY_VERSION == "insight-verify-v3"
+    page = read_json(run / "grading/pages" / f"{report._verify_key(url)}.json")
+    texts = sorted(record["verdicts"])
+    # The record exactly as v2 wrote it: same page, same claims, old digest and pin.
+    stale = {
+        **record,
+        "digest": grade._sha([texts, page]),
+        "version": "insight-verify-v2",
+        "verdicts": {text: 0 for text in texts},
+    }
+    write_json(path, stale)
+
+    seen = []
+    result = grade.grade_run(
+        run,
+        extractor=lambda: FakeModel(seen),
+        judge=lambda: FakeModel(seen),
+        capture=PAGES.__getitem__,
+        seed=7,
+        workers=1,
+        set_root=tmp_path,
+        progress=None,
+    )
+    assert not result["errors"]
+    fresh = read_json(path)
+    assert fresh["version"] == grade.VERIFY_VERSION
+    assert fresh["verdicts"] != stale["verdicts"]
+
+    # A v3 record whose digest matches is still reused.
+    write_json(path, {**fresh, "verdicts": {text: 0 for text in texts}})
+    grade.grade_run(
+        run,
+        extractor=lambda: FakeModel(seen),
+        judge=lambda: FakeModel(seen),
+        capture=PAGES.__getitem__,
+        seed=7,
+        workers=1,
+        set_root=tmp_path,
+        progress=None,
+    )
+    assert set(read_json(path)["verdicts"].values()) == {0}

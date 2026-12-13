@@ -1,0 +1,299 @@
+{
+ "anthropic-messages": {
+  "answer_text": "A new buffer holds 32 entries. [1]\n\nA restart clears it. [2]",
+  "arm": "claude-native.research",
+  "render": {
+   "chars_in": 60,
+   "chars_out": 60,
+   "citations_mapped": 2,
+   "citations_unmapped": 0,
+   "renderer": "anthropic-messages"
+  },
+  "sources": [
+   {
+    "title": "Buffer capacity",
+    "url": "https://example.org/capacity"
+   },
+   {
+    "title": "Lifecycle",
+    "url": "https://example.org/lifecycle"
+   }
+  ]
+ },
+ "brave-answers": {
+  "answer_text": "The buffer holds 32 entries. [1] The buffer drains at shutdown.",
+  "arm": "brave.answers",
+  "render": {
+   "chars_in": 63,
+   "chars_out": 63,
+   "citations_mapped": 1,
+   "citations_unmapped": 0,
+   "renderer": "brave-answers"
+  },
+  "sources": [
+   {
+    "title": "Buffer capacity",
+    "url": "https://example.org/capacity"
+   }
+  ]
+ },
+ "brave-research": {
+  "answer_text": "The buffer drains.\n\nNo capacity was reported.",
+  "arm": "brave.research",
+  "render": {
+   "chars_in": 45,
+   "chars_out": 45,
+   "citations_mapped": 0,
+   "citations_unmapped": 0,
+   "renderer": "brave-answers",
+   "uncitable": true
+  },
+  "sources": []
+ },
+ "exa-agent": {
+  "answer_text": "Read the buffer guide [1]. The queue drains before shutdown.",
+  "arm": "exa.research",
+  "render": {
+   "chars_in": 60,
+   "chars_out": 60,
+   "citations_mapped": 1,
+   "citations_unmapped": 0,
+   "renderer": "exa-agent"
+  },
+  "sources": [
+   {
+    "title": "buffer guide",
+    "url": "https://example.org/buffer"
+   }
+  ]
+ },
+ "exa-rows": {
+  "answer_text": "findings:\nA new buffer holds 32 entries. [2]\nThe buffer is flushed nightly. [1]",
+  "arm": "exa.research",
+  "render": {
+   "chars_in": 79,
+   "chars_out": 79,
+   "citations_mapped": 2,
+   "citations_unmapped": 0,
+   "renderer": "exa-agent"
+  },
+  "sources": [
+   {
+    "title": "",
+    "url": "https://example.org/maintenance"
+   },
+   {
+    "title": "",
+    "url": "https://example.org/capacity"
+   }
+  ]
+ },
+ "firecrawl-agent": {
+  "answer_text": "findings:\nConversion is asynchronous. [2]\nThe buffer is flushed nightly. [1]",
+  "arm": "firecrawl.research",
+  "render": {
+   "chars_in": 76,
+   "chars_out": 76,
+   "citations_mapped": 2,
+   "citations_unmapped": 0,
+   "renderer": "firecrawl-agent"
+  },
+  "sources": [
+   {
+    "title": "Maintenance",
+    "url": "https://example.org/maintenance"
+   },
+   {
+    "title": "",
+    "url": "https://example.org/process"
+   }
+  ]
+ },
+ "gemini-grounding": {
+  "answer_text": "Café is open [2]. The patio has shade [1].",
+  "arm": "gemini-grounding.research",
+  "render": {
+   "chars_in": 42,
+   "chars_out": 42,
+   "citations_mapped": 2,
+   "citations_unmapped": 1,
+   "renderer": "gemini-grounding"
+  },
+  "sources": [
+   {
+    "title": "Patio",
+    "url": "https://example.org/patio"
+   },
+   {
+    "title": "Hours",
+    "url": "https://example.org/hours"
+   }
+  ]
+ },
+ "gemini-interaction": {
+  "answer_text": "Café has a patio [1].\n\n## Summary\nThe patio has shade.",
+  "arm": "gemini-grounding.research.interactions",
+  "render": {
+   "chars_in": 54,
+   "chars_out": 54,
+   "citations_mapped": 1,
+   "citations_unmapped": 0,
+   "renderer": "gemini-interaction"
+  },
+  "sources": [
+   {
+    "title": "Patio",
+    "url": "https://example.org/patio"
+   }
+  ]
+ },
+ "openai-responses": {
+  "answer_text": "Café opens at five [1]. The patio closes at nine [2].",
+  "arm": "openai.research",
+  "render": {
+   "chars_in": 53,
+   "chars_out": 53,
+   "citations_mapped": 2,
+   "citations_unmapped": 1,
+   "renderer": "openai-responses"
+  },
+  "sources": [
+   {
+    "title": "Hours",
+    "url": "https://example.org/hours"
+   },
+   {
+    "title": "Patio",
+    "url": "https://example.org/patio"
+   }
+  ]
+ },
+ "parallel-responses": {
+  "answer_text": "First fact [2]. Second fact [1]. End of report.",
+  "arm": "parallel.research.responses",
+  "render": {
+   "chars_in": 47,
+   "chars_out": 47,
+   "citations_mapped": 2,
+   "citations_unmapped": 1,
+   "renderer": "parallel-responses"
+  },
+  "sources": [
+   {
+    "title": "Second",
+    "url": "https://example.org/second"
+   },
+   {
+    "title": "First",
+    "url": "https://example.org/first"
+   }
+  ]
+ },
+ "parallel-task": {
+  "answer_text": "design: The collector uses a ring buffer [2].\nEvidence [2]: It is a ring buffer.\n\nfindings: The buffer holds 32 entries. [1]\nEvidence [1]: Capacity is 32 entries.\nA restart clears it.",
+  "arm": "parallel.research",
+  "render": {
+   "chars_in": 183,
+   "chars_out": 183,
+   "citations_mapped": 2,
+   "citations_unmapped": 1,
+   "renderer": "parallel-task"
+  },
+  "sources": [
+   {
+    "title": "Buffer capacity",
+    "url": "https://example.org/capacity"
+   },
+   {
+    "title": "Buffer layout",
+    "url": "https://example.org/layout"
+   }
+  ]
+ },
+ "perplexity-agent": {
+  "answer_text": "The sensor reported eight readings [2].\n\nThe sensor shuts down on error [1]. Final vendor sentence.",
+  "arm": "perplexity.research",
+  "render": {
+   "chars_in": 99,
+   "chars_out": 99,
+   "citations_mapped": 2,
+   "citations_unmapped": 0,
+   "renderer": "perplexity-agent"
+  },
+  "sources": [
+   {
+    "title": "Lifecycle",
+    "url": "https://example.org/lifecycle"
+   },
+   {
+    "published": "2026-11-01",
+    "title": "Measurement",
+    "url": "https://example.org/measurement"
+   }
+  ]
+ },
+ "tavily-research": {
+  "answer_text": "The queue drains at shutdown[2]. The journal retains state[1].\n\nAn invalid reference and an absent reference.",
+  "arm": "tavily.research",
+  "render": {
+   "chars_in": 109,
+   "chars_out": 109,
+   "citations_mapped": 2,
+   "citations_unmapped": 2,
+   "renderer": "tavily-research"
+  },
+  "sources": [
+   {
+    "title": "Journal",
+    "url": "https://example.org/journal"
+   },
+   {
+    "published": "2026-11-01",
+    "title": "Shutdown",
+    "url": "https://example.org/shutdown"
+   }
+  ]
+ },
+ "tavily-rows": {
+  "answer_text": "findings:\nThe read queue drains[2].\nThe write queue flushes. [1]",
+  "arm": "tavily.research",
+  "render": {
+   "chars_in": 64,
+   "chars_out": 64,
+   "citations_mapped": 2,
+   "citations_unmapped": 0,
+   "renderer": "tavily-research"
+  },
+  "sources": [
+   {
+    "title": "Write queue",
+    "url": "https://example.org/write"
+   },
+   {
+    "title": "Read queue",
+    "url": "https://example.org/read"
+   }
+  ]
+ },
+ "xai-responses": {
+  "answer_text": "A new buffer holds 32 entries [2]. The buffer flushes nightly [1].",
+  "arm": "xai-grok.research",
+  "render": {
+   "chars_in": 66,
+   "chars_out": 66,
+   "citations_mapped": 2,
+   "citations_unmapped": 0,
+   "renderer": "xai-responses"
+  },
+  "sources": [
+   {
+    "title": "",
+    "url": "https://example.org/maintenance"
+   },
+   {
+    "title": "Buffer capacity",
+    "url": "https://example.org/capacity"
+   }
+  ]
+ }
+}

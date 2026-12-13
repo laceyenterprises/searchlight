@@ -358,7 +358,7 @@ def test_grade_records_render_metadata_and_refuses_mixed_versions(tmp_path):
     metadata_path = tmp_path / "grading" / "grading.json"
     metadata = read_json(metadata_path)
     artifact = read_json(tmp_path / "grading" / "extract" / "Q1" / f"{arm}.json")
-    assert metadata["answer_render_version"] == "render-v6"
+    assert metadata["answer_render_version"] == "render-v7"
     assert artifact["render"]["uncitable"] is True
     assert artifact["render"]["citations_mapped"] == 0
     assert grade.grade_run(tmp_path, **kwargs)["model_calls"] == 0
@@ -497,7 +497,7 @@ def test_perplexity_agent_maps_inline_links_and_reuses_repeated_urls():
     assert rendered.render["citations_mapped"] == 4
     assert rendered.render["citations_unmapped"] == 0
     assert "uncitable" not in rendered.render
-    assert answers.VERSION == "render-v6"
+    assert answers.VERSION == "render-v7"
 
 
 def test_perplexity_agent_link_reuses_a_declared_search_result_number():
@@ -742,3 +742,106 @@ def test_anthropic_preserves_opening_punctuation_across_blocks(opening):
         ]},
     }
     assert answers.render(record).answer_text == f"Revenue {opening}about $5B [1]"
+
+
+# --- render-v7: Tavily inline numbers follow the report's own source list ---
+
+
+def _tavily_record(content, sources):
+    record = fixture_record("tavily-research", "tavily.research")
+    record["response"] = {"content": content, "sources": sources}
+    return record
+
+
+def _page(n):
+    return {"url": f"https://example.org/page/{n}", "title": f"Page {n}"}
+
+
+ARRAY = [_page(n) for n in (1, 2, 3, 9, 8, 7)]
+
+
+def test_tavily_list_wins_over_a_differently_ordered_sources_array():
+    content = (
+        "Fact one [4]. Fact two [5].\n\n## Sources\n\n"
+        "[1] https://example.org/list/1\n[2] https://example.org/list/2\n"
+        "[3] https://example.org/list/3\n[4] https://example.org/list/4\n"
+        "[5] https://example.org/list/5\n"
+    )
+    rendered = answers.render(_tavily_record(content, ARRAY))
+    urls = [source["url"] for source in rendered.sources]
+    first, second = rendered.answer_text.split("\n")[0].split(". ")
+    assert urls[int(first.split("[")[1].rstrip("].")) - 1] == "https://example.org/list/4"
+    assert urls[int(second.split("[")[1].rstrip("].")) - 1] == "https://example.org/list/5"
+    # Two inline numbers; the list's own entries are not counted again.
+    assert rendered.render["citations_from_list"] == 2
+    assert rendered.render["citations_unmapped"] == 0
+
+
+def test_tavily_without_a_list_falls_back_to_the_array():
+    rendered = answers.render(_tavily_record("Fact [4]. Fact [1].", ARRAY))
+    assert rendered.answer_text == "Fact [4]. Fact [1]."
+    assert rendered.sources[3]["url"] == "https://example.org/page/9"
+    assert "citations_from_list" not in rendered.render
+    assert rendered.render["citations_mapped"] == 2
+
+
+@pytest.mark.parametrize(
+    "lines",
+    [
+        ["[1]: https://example.org/list/1", "[2]: https://example.org/list/2"],
+        ["[1] <https://example.org/list/1>", "[2] <https://example.org/list/2>"],
+        [
+            "[1] https://example.org/list/1 - A title",
+            "- [2] https://example.org/list/2 (accessed today)",
+        ],
+        ["[1] [A title](https://example.org/list/1)", "[2]: <https://example.org/list/2>."],
+    ],
+)
+@pytest.mark.parametrize("heading", ["## Sources", "References:", "**Sources**"])
+def test_tavily_list_forms_and_headings(lines, heading):
+    content = "A [2] and B [1].\n\n" + heading + "\n\n" + "\n".join(lines) + "\n"
+    rendered = answers.render(_tavily_record(content, ARRAY))
+    assert rendered.render["citations_from_list"] == 2
+    by_number = {i: s["url"] for i, s in enumerate(rendered.sources, 1)}
+    first = rendered.answer_text.split("\n")[0]
+    assert first.startswith("A [")
+    a = int(first.split("[")[1].split("]")[0])
+    b = int(first.split("[")[2].split("]")[0])
+    assert by_number[a] == "https://example.org/list/2"
+    assert by_number[b] == "https://example.org/list/1"
+
+
+def test_tavily_number_missing_from_the_list_falls_back_or_is_unmapped():
+    content = (
+        "Listed [1]. In the array only [3]. Nowhere [40].\n\n## Sources\n\n"
+        "[1] https://example.org/list/1\n[2] https://example.org/list/2\n"
+    )
+    rendered = answers.render(_tavily_record(content, ARRAY))
+    by_number = {i: s["url"] for i, s in enumerate(rendered.sources, 1)}
+    text = rendered.answer_text.split("\n")[0]
+    markers = [int(part.split("]")[0]) for part in text.split("[")[1:]]
+    assert len(markers) == 2  # The unmapped marker is dropped.
+    assert by_number[markers[0]] == "https://example.org/list/1"
+    assert by_number[markers[1]] == "https://example.org/page/3"
+    assert rendered.render["citations_from_list"] == 1
+    assert rendered.render["citations_unmapped"] == 1
+
+
+RENDERER_GOLDEN = json.loads(
+    (FIXTURES / "renderer-golden.json").read_text(encoding="utf-8")
+)
+
+
+@pytest.mark.parametrize("fixture", sorted(RENDERER_GOLDEN))
+def test_existing_fixture_renders_are_unchanged_byte_for_byte(fixture):
+    """Output recorded under render-v6 for every existing renderer fixture."""
+    golden = RENDERER_GOLDEN[fixture]
+    rendered = answers.render(fixture_record(fixture, golden["arm"]))
+    got = {
+        "answer_text": rendered.answer_text,
+        "sources": rendered.sources,
+        "render": rendered.render,
+    }
+    assert json.dumps(got, sort_keys=True, ensure_ascii=False) == json.dumps(
+        {key: golden[key] for key in got}, sort_keys=True, ensure_ascii=False
+    )
