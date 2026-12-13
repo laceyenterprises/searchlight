@@ -46,6 +46,8 @@ def sanitize_cell(
     cell: Mapping[str, Any], profile: Profile | None = None
 ) -> dict[str, Any]:
     out = dict(cell)
+    if out.get("error_class") == "writer_invalid":
+        out.pop("error", None)
     if "harness_events" in out:
         out["harness_event_count"] = len(out.pop("harness_events"))
     items = cell.get("items") or []

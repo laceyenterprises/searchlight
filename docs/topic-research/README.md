@@ -202,8 +202,9 @@ A topic is private unless its file says `visibility: public`. Private topics kee
   - `run` checks every query-writer prompt, including corrections. Writer diagnostics and
     cached drop records omit blocked phrase text while retaining its position and reason.
   - `run` checks every final request, URL and body, after the query writer and before the call. On a hit, the query
-    writer is asked to leave that idea out. Writer-v2 can retry an invalid rewrite once. A rewrite that still hits
-    the guard records `blocked_term` without calling the research service. Two unusable writer replies record
+    writer is asked to leave that idea out. Current writer-v3 runs and runs pinned to writer-v2 can retry an invalid
+    rewrite once. A rewrite that still hits the guard records `blocked_term` without calling the research service.
+    Two unusable writer replies record
     `writer_invalid` on the affected cells. A blocked facet is omitted from the cache along with the other facets,
     leaving clean objective and keyword inputs available to baseline cells. The dry run reports the number of
     listed terms and the static check from freeze, and says that the final

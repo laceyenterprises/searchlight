@@ -218,6 +218,11 @@ def write_queries(
                     "response_contract": contract,
                 }
             )
+        except (KeyError, TypeError, ValueError):
+            error = "writer_transport_failed"
+            correction = ""
+            continue
+        try:
             if version == WRITER_VERSION:
                 output = validate_writer_reply(reply, blocked_text=blocked_text)
             else:

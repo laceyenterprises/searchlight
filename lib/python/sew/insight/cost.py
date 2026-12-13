@@ -374,15 +374,14 @@ def _native_tokens(
                     tool_input = 0
                 elif tools != ["url_context"] or searches:
                     complete = False
+            billable_tool_input = tool_input if complete else 0
             if 0 < cached <= input_tokens:
-                # The aggregate counts alone cannot show whether input includes cache.
-                return {}, tool_counts, False
-            if cached > input_tokens:
-                # Cached tokens cannot be part of a smaller prompt count, so
-                # this response reports them apart from the prompt tokens.
+                # Treat the reported input as cache-inclusive for the lower bound.
+                complete = False
+            elif cached > input_tokens:
+                # Cached tokens cannot be part of a smaller prompt count.
                 input_tokens += cached
-            if complete:
-                input_tokens += tool_input
+            input_tokens += billable_tool_input
     if any(
         type(n) is not int or n < 0
         for n in (input_tokens, output, cached, cache_write, thinking)

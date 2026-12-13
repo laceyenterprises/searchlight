@@ -1145,6 +1145,7 @@ def test_gemini_prices_rendered_tools_with_legacy_repricing(
     write_json(cells / "current.json", cell)
     old_receipt = deepcopy(cell)
     del old_receipt["cost"]["usage"][0]["request"]["url_context_enabled"]
+    del old_receipt["cost"]["usage"][0]["response"]["interaction_tools"]
     write_json(cells / "old-receipt.json", old_receipt)
     write_json(cells / "old-response.json", {
         **cell, "cost": {"basis": "computed_list", "usd": usd},

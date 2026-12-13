@@ -337,6 +337,8 @@ phrase and names it as "phrase N of M". It saves the output and `writer_version`
 and a run pinned to either version keeps that version's validator. If both attempts produce unusable
 replies, cells that need that question's writer output end with `writer_invalid`, and the cell's
 `error` holds the final violation text. Other cells continue.
+A final transport failure records `writer_transport_failed` in the local cell. Published
+`writer_invalid` cells retain their error class and omit the free-form error text.
 
 `writer-v3` differs from `writer-v2` in two ways. Both rest on an offline sweep of the production
 writer over both study sets, in which the strict `writer-v2` limits left 15 of 48 questions usable
@@ -681,6 +683,9 @@ arms that ran. Per question:
     or the saved evidence cannot establish whether the tool was used. The estimate retains the
     raw token aggregate and is at least the sum of independently priced token charges and search
     fees. Receipts save whether the rendered request enabled URL Context for repricing.
+    For overlapping cache counts, the estimate uses the cache-inclusive prompt allocation as
+    the lower bound. Repricing can recover missing tool traces for a single call from its saved
+    full response.
     Cloud `usageMetadata.toolUsePromptTokenCount` bills as input independently of URL Context.
   - Live settlement and repricing select Gemini tariffs using the saved study date. A historical
     freshness date still controls request rendering for November comparisons.

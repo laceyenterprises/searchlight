@@ -329,6 +329,24 @@ def test_gemini_partial_cache_uses_an_estimate_when_input_buckets_overlap(cached
         assert cost["usd"] == pytest.approx((3_236 * 0.75 + cached * 0.075) / 1e6)
 
 
+@pytest.mark.parametrize(("tool_tokens", "searches"), [(0, 8), (1_000_000, 0)])
+def test_gemini_cache_overlap_keeps_known_charges(tool_tokens, searches):
+    response = {
+        "steps": [{"type": "url_context_result"}] if tool_tokens else [],
+        "usage": {
+            "total_input_tokens": 3_236,
+            "total_output_tokens": 50_000,
+            "total_cached_tokens": 3_235,
+            "total_tool_use_tokens": tool_tokens,
+            "grounding_tool_count": [{"type": "google_search", "count": searches}],
+        },
+    }
+    cost = _cost(profile("gemini.search"), [response], 1, table=_stable_flash_table())
+    assert cost["basis"] == "estimate"
+    tokens = (1 + tool_tokens) * 0.75 + 3_235 * 0.075 + 50_000 * 3.75
+    assert cost["usd"] == pytest.approx(tokens / 1e6 + searches * 0.014)
+
+
 @pytest.mark.parametrize(
     ("arm", "searches", "estimate"),
     [("gemini.research", 12, 2.0), ("gemini.research.max", 59, 5.0)],

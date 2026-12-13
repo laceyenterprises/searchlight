@@ -361,6 +361,29 @@ def test_writer_failure_cell_records_the_final_violation(tmp_path):
     assert "needs at least 2 compliant phrases but 1 of 1 complied" in cell["error"]
 
 
+def test_writer_transport_diagnostic_stays_out_of_retries_and_published_cells(tmp_path):
+    diagnostic = "Permission denied: /Users/researcher/.config/broker/credentials.json"
+    calls = []
+
+    def model(payload):
+        calls.append(payload)
+        raise ValueError(diagnostic)
+
+    plan, _ = _run(
+        tmp_path,
+        arms=["parallel.search"],
+        question_ids=["Q1"],
+        writer=lambda: model,
+        extractor_model=MODEL,
+    )
+    assert len(calls) == 2
+    assert calls[0] == calls[1]
+    cell = read_json(cell_path(Path(plan["run_dir"]), "Q1", "parallel.search"))
+    assert cell["error_class"] == "writer_invalid"
+    assert cell["error"].endswith("writer_transport_failed")
+    assert "error" not in sanitize_cell({**cell, "error": diagnostic})
+
+
 def test_writer_slots_render_in_any_request_value(tmp_path):
     raw = _variant(
         tmp_path,

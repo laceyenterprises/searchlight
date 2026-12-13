@@ -1178,19 +1178,18 @@ def reprice(run_dir: Path, *, table: PriceTable | None = None) -> dict[str, Any]
             usage = old.get("usage")
             if isinstance(usage, list) and (usage or basis != "estimate"):
                 calls = usage
-                if (
-                    gemini
-                    and isinstance(saved_body, Mapping)
-                    and len(calls) == 1
-                    and "url_context_enabled" not in calls[0]["request"]
-                ):
-                    saved_request = billing_request(request_url, saved_body)
-                    if "url_context_enabled" in saved_request:
-                        receipt = {
-                            **calls[0]["request"],
-                            "url_context_enabled": saved_request["url_context_enabled"],
-                        }
-                        calls = [{**calls[0], "request": receipt}]
+                if gemini and len(calls) == 1:
+                    receipt = dict(calls[0]["request"])
+                    evidence = dict(calls[0]["response"])
+                    if isinstance(saved_body, Mapping) and "url_context_enabled" not in receipt:
+                        saved_request = billing_request(request_url, saved_body)
+                        if "url_context_enabled" in saved_request:
+                            receipt["url_context_enabled"] = saved_request["url_context_enabled"]
+                    if old["billed_calls"] == 1 and "interaction_tools" not in evidence:
+                        saved_evidence = usage_evidence(cell.get("response"))
+                        if "interaction_tools" in saved_evidence:
+                            evidence["interaction_tools"] = saved_evidence["interaction_tools"]
+                    calls = [{**calls[0], "request": receipt, "response": evidence}]
                 cost = price_usage(
                     profile,
                     calls,
