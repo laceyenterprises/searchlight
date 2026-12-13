@@ -200,7 +200,7 @@ def test_native_usage_prices_cache_and_tool_counts():
         {
             "model": "gemini-4-argon",
             "usage": {
-                "total_input_tokens": 1000,
+                "total_input_tokens": 400,
                 "total_cached_tokens": 500,
                 "total_output_tokens": 100,
                 "total_thought_tokens": 200,
@@ -223,8 +223,8 @@ def test_gemini_cost_uses_unique_queries_cache_and_thinking(response):
     assert cost["basis"] == "list (queries counted)"
     assert cost["tool_counts"] == {"searches": 2}
     assert cost["price_as_of"] == ("2026-12-11" if "usageMetadata" in response else "2026-12-06")
-    tool_tokens_usd = 0.0004 if "usageMetadata" in response else 0
-    assert cost["usd"] == pytest.approx(2 * 0.014 + 0.002 + 0.0001 + 0.006 + tool_tokens_usd)
+    input_usd = 0.0024 if "usageMetadata" in response else 0.0016
+    assert cost["usd"] == pytest.approx(2 * 0.014 + input_usd + 0.0001 + 0.006)
 
 
 # Usage blocks returned by the 2026-12 smoke on software-factories Q01.
@@ -269,21 +269,61 @@ def _stable_flash_table():
     return replace(table, models={**table.models, "gemini-3.8-flash": flash})
 
 
-def test_gemini_search_is_priced_from_usage_with_cached_and_tool_use_tokens():
+@pytest.mark.parametrize(
+    ("steps", "searches", "billed_tool_tokens"),
+    [
+        (["google_search_call"], 8, 0),
+        (["url_context_result"], 0, 166_060),
+        (["google_search_call", "url_context_call"], 8, None),
+        (["url_context_call"], 8, None),
+        (["model_output"], 8, None),
+        (None, 8, None),
+    ],
+)
+def test_gemini_search_tool_token_cost_uses_interaction_evidence(steps, searches, billed_tool_tokens):
     response = {
         "status": "completed",
-        "usage": SMOKE_USAGE["gemini.search"],
-        "steps": [{"type": "model_output"}],
+        "usage": {
+            **SMOKE_USAGE["gemini.search"],
+            "grounding_tool_count": [{"type": "google_search", "count": searches}],
+        },
     }
-    cost = _cost(profile("gemini.search"), [response], 1, table=_stable_flash_table())
-    # Cached tokens exceed the prompt count, so they are priced apart from it.
-    # URL Context is enabled, so the tool-use tokens bill as input.
-    tokens = (3_236 + 166_060) * 0.75 + 127_193 * 0.075 + (3_459 + 6_058) * 3.75
+    if steps is not None:
+        response["steps"] = [{"type": kind} for kind in steps]
+    arm = profile("gemini.search")
+    cost = _cost(arm, [response], 1, table=_stable_flash_table())
+    assert cost["tool_counts"] == {"searches": searches}
+    assert cost["usage"][0]["response"]["usage"] == response["usage"]
+    if billed_tool_tokens is None:
+        assert cost["basis"] == "estimate"
+        assert cost["usd"] == arm.est_cost_usd
+        return
+    tokens = (3_236 + billed_tool_tokens) * 0.75 + 127_193 * 0.075 + (3_459 + 6_058) * 3.75
     assert cost["basis"] == "list (queries counted)"
-    assert cost["usd"] == pytest.approx(tokens / 1e6 + 8 * 0.014)
-    assert cost["tool_counts"] == {"searches": 8}
+    assert cost["usd"] == pytest.approx(tokens / 1e6 + searches * 0.014)
     assert cost["price_source"] == "https://aistudio.google.com/docs/pricing"
     assert cost["price_as_of"] == "2026-12-12" and "estimate_reason" not in cost
+
+
+@pytest.mark.parametrize(
+    ("cached", "basis"),
+    [(0, "list (queries counted)"), (3_235, "estimate"), (3_236, "estimate"),
+     (3_237, "list (queries counted)")],
+)
+def test_gemini_partial_cache_uses_an_estimate_when_input_buckets_overlap(cached, basis):
+    usage = {
+        "total_input_tokens": 3_236,
+        "total_output_tokens": 0,
+        "total_cached_tokens": cached,
+        "grounding_tool_count": [],
+    }
+    arm = profile("gemini.search")
+    cost = _cost(arm, [{"usage": usage}], 1, table=_stable_flash_table())
+    assert cost["basis"] == basis
+    if basis == "estimate":
+        assert cost["usd"] == arm.est_cost_usd
+    else:
+        assert cost["usd"] == pytest.approx((3_236 * 0.75 + cached * 0.075) / 1e6)
 
 
 @pytest.mark.parametrize(
@@ -332,7 +372,7 @@ def test_flash_price_table_switches_cached_rate(day, cached_rate):
 )
 def test_gemini_mixed_usage_estimate_discards_price_metadata(malformed):
     usage = SMOKE_USAGE["gemini.search"]
-    good = {"status": "completed", "usage": usage}
+    good = {"status": "completed", "usage": usage, "steps": [{"type": "google_search_call"}]}
     bad = {**good, "usage": {**usage, **malformed}}
     cost = _cost(profile("gemini.search"), [good, bad], 2, table=_stable_flash_table())
     assert cost["basis"] == "estimate"

@@ -1526,6 +1526,7 @@ def execute_cell(
     bench: Mapping[str, int] = DEFAULT_BENCH,
     legacy_content: bool = False,
     price_table: PriceTable | None = None,
+    study_date: date | None = None,
     on_submission: Callable[[bool], None] | None = None,
     on_async_handle: Callable[[str], None] | None = None,
     harness_auth: str | None = None,
@@ -1573,6 +1574,7 @@ def execute_cell(
             legacy_content,
             price_table or load_price_table(),
             on_submission,
+            study_date,
         )
     body = request_body(profile, question, values)
     header_templates = render(profile.headers, values)
@@ -1819,6 +1821,8 @@ def execute_cell(
         record["uncertain_submission"] = True
     if accepted:
         run_date = str(values.get("RUN_DATE", record["date"]))
+        if study_date is not None:
+            run_date = study_date.isoformat()
         record["cost"] = price_usage(
             profile,
             cost_calls,
@@ -1857,6 +1861,7 @@ def _execute_query_variant(
     legacy_content,
     table,
     on_submission,
+    study_date,
 ):
     single = replace(
         profile, fanout=0, followup=None, post_steps=(),
@@ -1895,6 +1900,7 @@ def _execute_query_variant(
             bench=bench,
             legacy_content=legacy_content,
             price_table=table,
+            study_date=study_date,
             on_submission=track_submission,
         )
 
@@ -2977,6 +2983,7 @@ def _run_plan(
                 sleep=sleep,
                 avoid_domains=avoid_domains,
                 price_table=table,
+                study_date=run_date,
                 followup_model=followup_model,
                 bench=manifest.get("bench", shared.bench),
                 legacy_content=version == LEGACY_RUN_VERSION,

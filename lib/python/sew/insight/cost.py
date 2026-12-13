@@ -109,6 +109,22 @@ def usage_evidence(body: Any) -> dict[str, Any]:
         + _objects(body.get("outputs"))
         + _objects(body.get("steps"))
     )
+    if "total_tool_use_tokens" in _mapping(evidence.get("usage")) and any(
+        isinstance(body.get(key), list) for key in ("steps", "outputs", "output")
+    ):
+        tool_steps = {
+            "google_search_call": "google_search",
+            "google_search_result": "google_search",
+            "url_context_call": "url_context",
+            "url_context_result": "url_context",
+        }
+        evidence["interaction_tools"] = sorted(
+            {
+                tool_steps[kind]
+                for item in output
+                if isinstance(kind := item.get("type"), str) and kind in tool_steps
+            }
+        )
     if isinstance(body.get("output"), list):
         evidence["web_search_calls"] = [
             {
@@ -352,6 +368,15 @@ def _native_tokens(
             )
             if not valid_token_counts(input_tokens, output, cached, thinking, billed_tool_input):
                 return {}, tool_counts
+            if billed_tool_input:
+                tools = evidence.get("interaction_tools")
+                if tools == ["google_search"]:
+                    billed_tool_input = 0
+                elif tools != ["url_context"] or tool_counts["searches"]:
+                    return {}, tool_counts
+            if 0 < cached <= input_tokens:
+                # The aggregate counts alone cannot show whether input includes cache.
+                return {}, tool_counts
             if cached > input_tokens:
                 # Cached tokens cannot be part of a smaller prompt count, so
                 # this response reports them apart from the prompt tokens.
@@ -494,8 +519,8 @@ def price_usage(
                 request,
                 table,
                 on_date=on_date,
-                # Search-retrieved tokens are not billed. URL Context ones are
-                # billed as input, and the usage block cannot tell them apart.
+                # URL Context can introduce billable tool input. The receipt
+                # must establish which tool contributed the aggregate.
                 tool_use_billed=any(
                     tool.get("type") == "url_context"
                     for tool in _objects(profile.params.get("tools"))

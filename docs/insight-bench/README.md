@@ -673,10 +673,14 @@ arms that ran. Per question:
   run window. [Google pricing](https://aistudio.google.com/docs/pricing)
   - Live Gemini receipts retain per-call billing evidence in `cost.usage` and the number of
     billed calls in `cost.billed_calls`, including when the full response is truncated.
-  - Cached tokens price at the cached rate. When they exceed the prompt count, they are priced
-    apart from it. Interactions `usage.total_tool_use_tokens` bills as input only with URL Context,
-    because the field combines URL Context and unbilled search-retrieval tokens. Cloud
-    `usageMetadata.toolUsePromptTokenCount` bills as input independently of URL Context.
+  - Interactions prices cache separately when cached tokens exceed the reported prompt count.
+    When a nonzero cache count fits within the reported prompt count, the receipt uses an estimate
+    because the usage block leaves the overlap ambiguous. Search-only tool traces exclude
+    `usage.total_tool_use_tokens`, and URL Context-only traces bill those tokens as input. Mixed
+    traces or missing tool evidence leave the allocation estimated when URL Context was enabled.
+    Cloud `usageMetadata.toolUsePromptTokenCount` bills as input independently of URL Context.
+  - Live settlement and repricing select Gemini tariffs using the saved study date. A historical
+    freshness date still controls request rendering for November comparisons.
   - List-priced receipts record `price_source` and `price_as_of`, the older verification date
     among their token and search rates.
   - The pricing page lists per-token rates for `gemini-3.8-flash` and per-query search fees. It

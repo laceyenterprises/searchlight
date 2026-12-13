@@ -18,6 +18,10 @@ visible queries. Malformed usage that prevents list pricing keeps the estimate.
 List-priced receipts use the oldest verification date across their rate entries.
 Live settlement retains the per-call Gemini evidence, and `sew insight reprice`
 uses it with the current price table and the saved run date.
+Search-only traces exclude retrieval tokens from the input charge. Mixed tool
+usage with an unknown token allocation and overlapping Interactions cache
+counts use an estimate. Live Gemini tariffs use the study date for November
+comparisons as well.
 
 The shared profile's `query_writer.version` is the only change to `_shared.json`,
 so its hash changes and the prompt text is untouched. An approved persona plan

@@ -1013,9 +1013,8 @@ def test_permitted_gemini_agent_polls_without_resubmitting_and_prices_known_mode
             {"type": "model_output", "content": [{"type": "text", "text": "Synthesis."}]},
         ],
         "usage": {
-            "total_input_tokens": 1000,
+            "total_input_tokens": 900,
             "total_output_tokens": 100,
-            "total_cached_tokens": 100,
         },
     }
     transport = Transport({"id": "interaction_123", "status": "in_progress"}, response)
@@ -1029,7 +1028,7 @@ def test_permitted_gemini_agent_polls_without_resubmitting_and_prices_known_mode
     assert transport.calls[1][1].endswith("/interactions/interaction_123")
     assert cell["status"] == "ok" and cell["response"] == response
     assert cell["cost"]["basis"] == "list (queries counted)"
-    assert cell["cost"]["usd"] == pytest.approx(0.01962)
+    assert cell["cost"]["usd"] == pytest.approx(0.0196)
     assert cell["cost"]["price_as_of"] == "2026-12-11"
 
 
@@ -1040,7 +1039,10 @@ def test_permitted_gemini_search_prices_and_reprices_the_smoke_usage_block(tmp_p
     response = {
         "status": "completed",
         "model": "gemini-3.8-flash",
-        "steps": [{"type": "model_output", "content": [{"type": "text", "text": "Answer."}]}],
+        "steps": [
+            {"type": "google_search_call"},
+            {"type": "model_output", "content": [{"type": "text", "text": "Answer."}]},
+        ],
         "usage": {
             "total_input_tokens": 3_236,
             "total_cached_tokens": 127_193,
@@ -1056,7 +1058,7 @@ def test_permitted_gemini_search_prices_and_reprices_the_smoke_usage_block(tmp_p
         Transport(response),
         profile=parse_profile(doc, "fixture"),
     )
-    tokens = (3_236 + 166_060) * 0.75 + 127_193 * 0.075 + (3_459 + 6_058) * 3.75
+    tokens = 3_236 * 0.75 + 127_193 * 0.075 + (3_459 + 6_058) * 3.75
     assert cell["cost"]["basis"] == "list (queries counted)"
     assert cell["cost"]["usd"] == pytest.approx(tokens / 1e6 + 8 * 0.014)
     assert cell["cost"]["price_as_of"] == "2026-12-12"
@@ -1156,10 +1158,28 @@ def test_gemini_cloud_rejects_a_negative_prompt_before_adding_tool_tokens(monkey
 @pytest.mark.parametrize(
     ("run_date", "cached_rate"), [(date(2026, 12, 31), 0.075), (date(2027, 1, 1), 0.15)]
 )
-def test_gemini_search_profile_switches_cached_rate(run_date, cached_rate):
+def test_gemini_settlement_and_reprice_use_study_date_with_november_control(
+    tmp_path, run_date, cached_rate
+):
     arm = "gemini.search"
     doc = deepcopy(load_profiles([arm])[arm].raw)
     doc["terms_gate"]["status"] = "granted"
+    directory = tmp_path / "profiles"
+    write_json(directory / "_shared.json", load_shared().raw)
+    write_json(directory / f"{arm}.json", doc)
+    write_json(directory / "brave.search.json", load_profiles(["brave.search"])["brave.search"].raw)
+    frozen = Path(__file__).resolve().parents[1] / "config/insight/profiles@2026-11"
+    plan = plan_run(
+        SET_ID,
+        arms=[arm, "brave.search"],
+        question_ids=["Q01"],
+        state_root=tmp_path,
+        profile_dir=directory,
+        baseline_profile_dir=frozen,
+        today=run_date,
+    )
+    assert "brave.search.nov26" in plan["profiles"]
+    assert plan["baseline_date"] == date(2026, 11, 11)
     response = {
         "status": "completed",
         "usage": {
@@ -1169,15 +1189,22 @@ def test_gemini_search_profile_switches_cached_rate(run_date, cached_rate):
             "grounding_tool_count": [{"type": "google_search", "count": 0}],
         },
     }
-    cell = _execute(
-        arm,
-        _resolver(SEW_GEMINI_API_KEY=KEY),
-        Transport(response),
-        profile=parse_profile(doc, "fixture"),
-        run_date=run_date,
+    transport = Transport(*(
+        response if arm_id == arm else {"results": []} for arm_id in plan["profiles"]
+    ))
+    run(
+        plan,
+        resolver=_resolver(SEW_GEMINI_API_KEY=KEY, SEW_BRAVE_API_KEY=KEY),
+        transport=transport,
+        sleep=lambda _: None,
+        progress=None,
     )
+    run_dir = Path(plan["run_dir"])
+    cell = read_json(run_dir / "cells" / "Q01" / f"{arm}.json")
     assert cell["cost"]["basis"] == "list (queries counted)"
     assert cell["cost"]["usd"] == pytest.approx(cached_rate)
+    repriced = next(row for row in reprice(run_dir)["cells"] if row["arm_id"] == arm)
+    assert repriced["cost"]["usd"] == pytest.approx(cached_rate)
 
 
 def test_codex_whitespace_last_message_cannot_be_stored_as_a_successful_answer(
