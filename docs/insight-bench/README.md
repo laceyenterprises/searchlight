@@ -700,12 +700,15 @@ arms that ran. Per question:
     full response.
     Cloud `usageMetadata.toolUsePromptTokenCount` bills as input independently of URL Context.
   - The cache rule above is an assumption, not a measurement. This repository holds no
-    Interactions usage schema, and its one recorded block (127,193 cached tokens against 3,236
-    input tokens) is only consistent with an input count that excludes cached tokens. No recorded
-    block has a nonzero cache count at or below the prompt count. Pricing therefore switches
-    abruptly at the boundary: a cache count equal to the prompt count is an estimate, and one
-    token more is priced as separate cached input. Reconcile one partial-cache call against
-    Cloud Billing before relying on list pricing for that band.
+    Interactions usage schema and no billed amount for any Interactions call. Its three recorded
+    usage blocks, from the 2026-12 smoke on Q01 (`SMOKE_USAGE` in `tests/test_insight_cost.py`),
+    do not settle the overlap. The `gemini.search` block (127,193 cached tokens against 3,236
+    input tokens) cannot be cache-inclusive, so a prompt count does not always include cache. The
+    two Deep Research blocks have a cache count within the prompt count (15,573 of 313,073 and
+    55,054 of 614,996) and read the same under either rule. Pricing therefore switches abruptly
+    at the boundary: a cache count equal to the prompt count is an estimate, and one token more
+    is priced as separate cached input. Reconcile one partial-cache call against Cloud Billing
+    before relying on list pricing for that band.
   - Live settlement and repricing select Gemini tariffs using the saved study date. A historical
     freshness date still controls request rendering for November comparisons.
   - List-priced receipts record `price_source` and `price_as_of`, the older verification date

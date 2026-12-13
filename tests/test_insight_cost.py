@@ -330,6 +330,27 @@ def test_gemini_partial_cache_uses_an_estimate_when_input_buckets_overlap(cached
         assert cost["usd"] == pytest.approx((3_236 * 0.75 + cached * 0.075) / 1e6)
 
 
+@pytest.mark.parametrize(
+    ("block", "basis"),
+    [
+        # Cached tokens exceed the prompt count, so the prompt cannot include them.
+        ("gemini.search", "list (queries counted)"),
+        # Cache within the prompt count: the recorded usage reads the same under either
+        # rule, so the cell keeps its estimate until a billed amount settles it.
+        ("gemini.research", "estimate"),
+        ("gemini.research.max", "estimate"),
+    ],
+)
+def test_recorded_interactions_blocks_follow_the_documented_cache_assumption(block, basis):
+    usage = SMOKE_USAGE[block]
+    response = {"usage": usage, "steps": [{"type": "google_search_call"}]}
+    cost = _cost(profile("gemini.search"), [response], 1, table=_stable_flash_table())
+    assert cost["basis"] == basis
+    assert (usage["total_cached_tokens"] > usage["total_input_tokens"]) == (
+        basis != "estimate"
+    )
+
+
 @pytest.mark.parametrize(("tool_tokens", "searches"), [(0, 8), (1_000_000, 0)])
 def test_gemini_cache_overlap_keeps_known_charges(tool_tokens, searches):
     response = {
