@@ -13,7 +13,7 @@
     "source": "https://aistudio.google.com/docs/pricing",
     "grounding_usd_per_query": 0.014,
     "free_allowance_applied": false,
-    "note": "Standard model token rates plus unique search queries. Google estimates $1–$3 per task. The agent model is undisclosed, so per-cell token pricing requires the response to identify a priced model."
+    "note": "Standard model token rates plus unique search queries. Google estimates $1–$3 per task. The pricing page (read 2026-12-12) bills agent inference at standard Gemini list rates but names neither the agent's model nor a per-token or per-task agent rate, so a cell keeps the profile estimate unless its response identifies a priced model."
   },
   "terms_gate": {
     "status": "pending",
@@ -32,7 +32,7 @@
   "docs": [
     {"url": "https://aistudio.google.com/docs/terms#grounding-with-google-search", "read_on": "2026-12-11", "supports": "Limits on storage, analysis, automated link access and display"},
     {"url": "https://cloud.google.com/terms/service-terms", "read_on": "2026-12-11", "supports": "General benchmarking terms §7 and grounding-specific restrictions §20(k)"},
-    {"url": "https://aistudio.google.com/docs/pricing", "read_on": "2026-12-11", "supports": "Model token prices and per-query Google Search grounding fee"},
+    {"url": "https://aistudio.google.com/docs/pricing", "read_on": "2026-12-12", "supports": "Model token prices and per-query Google Search grounding fee"},
     {"url": "https://aistudio.google.com/docs/deep-research", "read_on": "2026-12-11", "supports": "Developer API agent IDs, background and store, default tools, timeout and estimates"},
     {"url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/use-deep-research", "read_on": "2026-12-11", "supports": "Deep Research on Google Cloud"}
   ],

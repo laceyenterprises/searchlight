@@ -695,8 +695,12 @@ explains strict credit and cluster values and leaves the breadth-versus-synthesi
     Permission must expressly cover automated verification. [Grounded results](https://docs.cloud.google.com/generative-ai-app-builder/docs/grounded-gen)
   - Google-Extended opt-outs limit grounding coverage even when a publisher appears in Google Search.
     [Google-Extended](https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers#google-extended)
-  - List-price cost includes tokens and $0.014 per unique observed nonempty search query. Query counts are a
-    billing proxy and the free allowance is excluded. URL Context charges for fetched content as input tokens.
+  - `list (queries counted)` receipts price token usage and Google Search at $0.014 per call using
+    a valid `google_search` count from `usage.grounding_tool_count` when available. Otherwise,
+    distinct visible nonempty queries serve as the billing proxy. An invalid counter with no
+    visible queries leaves the receipt estimated. Deep Research agent receipts keep the estimate
+    and record their search counts separately. List prices exclude the free allowance. URL Context
+    charges for fetched content as input tokens.
     [Pricing](https://aistudio.google.com/docs/pricing)
   - Custom Search is closing, Web Search Service is limited to partners and end-user traffic, and scrapers
     lack a first-party Google API contract. [Custom Search](https://developers.google.com/custom-search/v1/overview) ·
@@ -719,7 +723,7 @@ explains strict credit and cluster values and leaves the breadth-versus-synthesi
 | Tavily | Advanced, dates, 3 chunks, n=10 | focused Basic Extract, up to 10 | Research Mini | verbatim / brief | 0.020–0.032 | 0.30 estimate | poll 10 s |
 | Brave | `/llm/context`, 10 URLs, 16,384 tokens | none (no fetch API) | Answers `enable_research` | verbatim / brief | 0.005 | ~0.1-1+ | SSE, 330 s |
 | Firecrawl | `/v2/search`, n=10, scrape markdown on all | inline scrape | Agent spark-2 `high`, 1,000 credits | verbatim / brief | ~0.012-0.06 | <=1-5 | poll 30 s |
-| Perplexity | Web, shared keywords, 20 candidates | Context variant | Agent Ultra | multi-query / brief | 0.005 | 1.50 estimate | poll 10 s |
+| Perplexity | Web, shared keywords, 20 candidates | Context variant | Agent High | multi-query / brief | 0.005 | 0.60 estimate | poll 10 s |
 | Claude Code | Sonnet CLI | WebFetch | Opus CLI | harness / brief | subscription | subscription | headless |
 | Codex | CLI, live search, high context | hosted web tool | CLI, high reasoning | harness / brief | subscription | subscription | headless |
 | Grok | `grok-build` CLI | web fetch | `grok-build` CLI | harness / brief | subscription | subscription | headless |
@@ -782,9 +786,11 @@ coverage and per-URL fetch errors.
    hand-picked domains, `site:` operators, Goggles and per-question tuning in the main comparison.
    - Use the verbatim question where supported. Parallel uses the shared objective and keywords.
      Perplexity appends shared keywords to the question.
-   - `writer-v2` saves one output per question with a 1,000-character objective, two or three
-     3–6-word keyword queries, and two to four focused facets naming the key entity. The runner may
-     retry once after validation fails. Stored `writer-v1` inputs serve their pinned runs.
+   - `writer-v3` saves one output per question with a 1,000-character objective, two or three
+     keyword queries, and two to four focused facets naming the key entity. The prompt asks for 3–6
+     words per keyword query and the validator accepts 3–8. It keeps the first compliant phrases
+     verbatim when at least two comply and records the rest as dropped. The runner may retry once
+     after validation fails. Stored `writer-v1` and `writer-v2` inputs serve their pinned runs.
    - Pre-register fan-out over the shared ordered facets and follow-up with one bounded gap check and
      up to two searches. Follow-up results follow the first round. Frozen controls use their archived
      requests.

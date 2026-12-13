@@ -15,12 +15,13 @@ from tempfile import TemporaryDirectory
 
 from .. import broker_auth
 from ..arms import audit_transcript, prepare_arm_spawn, provider_tool_calls
-from ..cost_model import effective_model_rates, load_price_table, model_cost
+from ..cost_model import load_price_table, model_cost
 from ..harnesses import claude_code
 from ..harnesses import codex as codex_harness
 from ..harnesses import grok as grok_harness
 from ..providers import classify_http_status
 from .catalog import InsightError
+from .cost import usage_evidence
 
 
 def resolve_gemini_project(profile):
@@ -559,80 +560,28 @@ def harness_cell(
     return result
 
 
-def _gemini_metadata(profile, body, run_date):
-    steps = list(_objects(body.get("steps") or body.get("outputs")))
-    usage = _dict(body.get("usage"))
-    query_groups = [
-        _dict(step.get("arguments")).get("queries")
-        for step in steps
-        if step.get("type") == "google_search_call"
-    ]
-    query_groups.extend(
-        _dict(candidate.get("groundingMetadata")).get("webSearchQueries")
-        for candidate in _objects(body.get("candidates"))
-    )
-    queries = {
-        q.strip()
-        for group in query_groups
-        if isinstance(group, list)
-        for q in group
-        if isinstance(q, str) and q.strip()
-    }
-    model = body.get("model") or body.get("modelVersion") or profile.params.get("model")
-    cloud_usage = _dict(body.get("usageMetadata"))
-    terms = profile.raw["cost_model"]
-    query_fee = len(queries) * terms["grounding_usd_per_query"]
+def _gemini_metadata(profile, body, cost, table):
+    evidence = usage_evidence(body)
+    counts = {"unique_queries": evidence.get("grounding_query_count", 0)}
     fields = {
-        "model": model,
-        "usage": usage or cloud_usage,
-        "tool_counts": {"unique_queries": len(queries)},
-        "grounding_list_usd": query_fee,
+        "model": body.get("modelVersion") or body.get("model") or profile.params.get("model"),
+        "usage": _dict(body.get("usage")) or _dict(body.get("usageMetadata")),
+        "tool_counts": counts,
     }
-    price = profile.raw.get("model_price_usd_per_1m_tokens")
-    if not price and isinstance(model, str) and model.startswith("gemini-"):
-        rates = load_price_table().models.get(model)
-        if rates:
-            rates = effective_model_rates(rates, date.fromisoformat(run_date))
-            price = {
-                "model": model,
-                "input": rates["input_usd_per_mtok"],
-                "output": rates["output_usd_per_mtok"],
-                "cached": rates.get("cached_input_usd_per_mtok"),
-            }
-    if not price or price["model"] != model:
-        return fields
-    if price.get("from") and run_date >= price["from"]["date"]:
-        price = {**price, **price["from"]}
-    prompt = usage.get("total_input_tokens", cloud_usage.get("promptTokenCount"))
-    output = usage.get("total_output_tokens", cloud_usage.get("candidatesTokenCount"))
-    if type(prompt) is not int or type(output) is not int:
-        return fields
-    cached = _count(
-        usage.get("total_cached_tokens", cloud_usage.get("cachedContentTokenCount"))
-    )
-    if cached and price["cached"] is None:
-        return fields
-    thinking = _count(
-        usage.get("total_thought_tokens", cloud_usage.get("thoughtsTokenCount"))
-    )
-    # Gemini reports thought tokens separately from output content tokens.
-    usd = (
-        (max(0, prompt - cached) + _count(cloud_usage.get("toolUsePromptTokenCount")))
-        * price["input"]
-        + cached * (price["cached"] or 0)
-        + (output + thinking) * price["output"]
-    ) / 1_000_000
-    fields["cost"] = _cost(
-        usd + query_fee, "computed_list", price_source=terms["source"]
-    )
+    searches = cost.get("tool_counts", {}).get("searches")
+    if searches is not None:
+        counts["searches"] = searches
+        rate = table.vendors.get("gemini", {}).get("usd_per_request", {}).get("google_search")
+        if rate is not None:
+            fields["grounding_list_usd"] = searches * rate
     return fields
 
 
-def http_metadata(profile, final, run_date, cost):
+def http_metadata(profile, final, run_date, cost, table):
     """Keep vendor citations, responses, and usage in their original shapes."""
     body = _dict(final)
     if profile.arm == "gemini":
-        return _gemini_metadata(profile, body, run_date)
+        return _gemini_metadata(profile, body, cost, table)
     outputs = list(_objects(body.get("output")))
     counts = Counter(
         _dict(item.get("action")).get("type")

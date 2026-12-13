@@ -12,7 +12,7 @@ from uuid import uuid4
 
 from ..catalog import module_root
 from ..insight.catalog import placeholders, request_body, slots
-from ..insight.queries import WRITER_VERSION, WriterReplyError
+from ..insight.queries import FACET_WRITERS, WriterReplyError
 from ..insight.run import (
     COMPLETE,
     Ledger,
@@ -235,7 +235,7 @@ def _plan_frozen_run(
     if set(plan["profiles"]) != set(arms):
         raise TopicError("topic arms must name exact runnable INS profile IDs")
     if use_saved_model_cap:
-        rewrite_attempts = 2 if plan["shared"].writer_version == WRITER_VERSION else 1
+        rewrite_attempts = 2 if plan["shared"].writer_version in FACET_WRITERS else 1
         max_model_calls += len(frozen.questions) * sum(
             int(bool(profile.followup)) + rewrite_attempts * (not profile.query_variant)
             for profile in plan["profiles"].values()
@@ -285,7 +285,8 @@ class QueryWriter:
             private=self.private,
         )
         self.shared_queries = {}
-        self.invalid_questions = set()
+        # Sanitized final violation text by question, shared by every affected arm.
+        self.invalid_questions = {}
 
     @property
     def calls(self):
@@ -296,14 +297,23 @@ class QueryWriter:
             return None, {"status": "blocked_term", "model_calls": 0}
         return self.model.gap(payload)
 
+    def _guarded_writer(self, payload):
+        hit = self.guard.match(payload)
+        if hit is not None:
+            raise WriterReplyError(
+                f"query-writer request blocked by never_send term at index {hit}"
+            )
+        return self.model(payload)
+
     def _write(self, path, question, *, rewrite=False):
         if self.model.writer is None:
             raise TopicError("this topic requires a query writer")
         try:
             out = write_queries(
-                self.model,
+                self._guarded_writer,
                 self.plan["shared"],
                 question,
+                blocked_text=lambda text: self.guard.match(text) is not None,
                 instruction=(
                     "\nRewrite from the original question. Leave out the idea that "
                     "triggered the outbound guard. Use only the original question's "
@@ -312,7 +322,7 @@ class QueryWriter:
                     else ""
                 ),
                 attempts=(
-                    1 if rewrite and self.plan["shared"].writer_version != WRITER_VERSION else 2
+                    1 if rewrite and self.plan["shared"].writer_version not in FACET_WRITERS else 2
                 ),
             )
         except ModelCallLimit:
@@ -374,14 +384,14 @@ class QueryWriter:
         if profile.needs_writer:
             qid = question["id"]
             if qid in self.invalid_questions:
-                raise WriterReplyError(f"query-writer reply unusable for {qid}")
+                raise WriterReplyError(self.invalid_questions[qid])
             if qid not in self.shared_queries:
                 try:
                     self.shared_queries[qid] = (
                         read_json(base) if base.is_file() else self._write(base, question)
                     )
-                except WriterReplyError:
-                    self.invalid_questions.add(qid)
+                except WriterReplyError as exc:
+                    self.invalid_questions[qid] = str(exc)
                     raise
             written = self.shared_queries[qid]
         values, hit = self._render(profile, question, written)

@@ -3,6 +3,7 @@
 import json
 import tomllib
 from copy import deepcopy
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
@@ -11,6 +12,7 @@ import pytest
 from sew import live_harness
 from sew.arms import prepare_arm_spawn
 from sew.cli import main
+from sew.cost_model import load_price_table
 from sew.harness import HarnessRunConfig
 from sew.insight.catalog import (
     KEY_SLOTS,
@@ -27,6 +29,7 @@ from sew.insight.run import (
     execute_cell,
     plan_run,
     read_json,
+    reprice,
     run,
     write_json,
 )
@@ -947,7 +950,7 @@ def test_gemini_profile_shapes_and_list_price():
         cell = _execute(
             flash.arm_id, resolver, Transport(response), profile=profile, run_date=day
         )
-        assert cell["cost"]["basis"] == "computed_list" and cell["cost"][
+        assert cell["cost"]["basis"] == "list (queries counted)" and cell["cost"][
             "usd"
         ] == pytest.approx(expected)
 
@@ -1010,9 +1013,8 @@ def test_permitted_gemini_agent_polls_without_resubmitting_and_prices_known_mode
             {"type": "model_output", "content": [{"type": "text", "text": "Synthesis."}]},
         ],
         "usage": {
-            "total_input_tokens": 1000,
+            "total_input_tokens": 900,
             "total_output_tokens": 100,
-            "total_cached_tokens": 100,
         },
     }
     transport = Transport({"id": "interaction_123", "status": "in_progress"}, response)
@@ -1025,8 +1027,344 @@ def test_permitted_gemini_agent_polls_without_resubmitting_and_prices_known_mode
     assert [call[0] for call in transport.calls] == ["POST", "GET"]
     assert transport.calls[1][1].endswith("/interactions/interaction_123")
     assert cell["status"] == "ok" and cell["response"] == response
-    assert cell["cost"]["basis"] == "computed_list"
-    assert cell["cost"]["usd"] == pytest.approx(0.01962)
+    assert cell["cost"]["basis"] == "list (queries counted)"
+    assert cell["cost"]["usd"] == pytest.approx(0.0196)
+    assert cell["cost"]["price_as_of"] == "2026-12-11"
+
+
+def test_permitted_gemini_search_prices_and_reprices_the_smoke_usage_block(tmp_path):
+    arm = "gemini.search"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    response = {
+        "status": "completed",
+        "model": "gemini-3.8-flash",
+        "steps": [
+            {"type": "google_search_call"},
+            {"type": "model_output", "content": [{"type": "text", "text": "Answer."}]},
+        ],
+        "usage": {
+            "total_input_tokens": 3_236,
+            "total_cached_tokens": 127_193,
+            "total_output_tokens": 3_459,
+            "total_thought_tokens": 6_058,
+            "total_tool_use_tokens": 166_060,
+            "grounding_tool_count": [{"type": "google_search", "count": 8}],
+        },
+    }
+    cell = _execute(
+        arm,
+        _resolver(SEW_GEMINI_API_KEY=KEY),
+        Transport(response),
+        profile=parse_profile(doc, "fixture"),
+    )
+    tokens = 3_236 * 0.75 + 127_193 * 0.075 + (3_459 + 6_058) * 3.75
+    assert cell["cost"]["basis"] == "list (queries counted)"
+    assert cell["cost"]["usd"] == pytest.approx(tokens / 1e6 + 8 * 0.014)
+    assert cell["cost"]["price_as_of"] == "2026-12-12"
+    assert cell["tool_counts"]["searches"] == 8
+    assert cell["cost"]["tool_counts"]["searches"] == 8
+    assert cell["cost"]["billed_calls"] == 1
+    assert cell["cost"]["usage"][0]["response"]["usage"] == response["usage"]
+
+    write_json(tmp_path / "manifest.json", {
+        "run_id": "smoke",
+        "run_date": RUN_DATE.isoformat(),
+        "profiles": {arm: {"profile": doc}},
+    })
+    cell_dir = tmp_path / "cells" / arm
+    cell_dir.mkdir(parents=True)
+    # New cells can reprice even when the full response did not fit on disk.
+    write_json(cell_dir / "Q01.json", {**cell, "response": {"_truncated": "..."}})
+    write_json(cell_dir / "Q02.json", {
+        **cell, "question_id": "Q02",
+        "cost": {"basis": "computed_list", "usd": cell["cost"]["usd"]},
+    })
+    table = load_price_table()
+    table = replace(table, vendors={
+        **table.vendors,
+        "gemini": {**table.vendors["gemini"], "usd_per_request": {"google_search": 0.02}},
+    })
+    result = reprice(tmp_path, table=table)
+    assert len(result["cells"]) == 2
+    for row in result["cells"]:
+        assert row["stored_usd"] == cell["cost"]["usd"]
+        assert row["cost"]["usd"] == pytest.approx(tokens / 1e6 + 8 * 0.02)
+        assert row["cost"]["tool_counts"] == {"searches": 8}
+
+
+@pytest.mark.parametrize(
+    ("steps", "searches", "basis", "usd"),
+    [
+        (["url_context_result"], 0, "list (queries counted)", 0.75),
+        (["url_context_result", "google_search_call"], 12, "estimate", 0.168),
+        ([], 0, "estimate", 0.12),
+    ],
+)
+def test_gemini_prices_rendered_tools_with_legacy_repricing(
+    tmp_path, steps, searches, basis, usd
+):
+    arm = "gemini.search"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    doc["params"]["tools"] = [{"type": "google_search"}]
+    doc["freshness_overlay"] = {"tools": [*doc["params"]["tools"], {"type": "url_context"}]}
+    profile = parse_profile(doc, "fixture")
+    question = {**QUESTION, "freshness_days": 30}
+    response = {
+        "status": "completed",
+        "steps": [{"type": step} for step in steps],
+        "usage": {
+            "total_input_tokens": 0,
+            "total_output_tokens": 0,
+            "total_tool_use_tokens": 1_000_000,
+            "grounding_tool_count": [{"type": "google_search", "count": searches}],
+        },
+    }
+    transport = Transport(response)
+    cell = execute_cell(
+        profile,
+        question,
+        values=placeholders(question, profile, load_shared(), RUN_DATE),
+        transport=transport,
+        resolver=_resolver(SEW_GEMINI_API_KEY=KEY),
+        study_date=RUN_DATE,
+    )
+    cost = cell["cost"]
+    assert transport.calls[0][3]["tools"] == doc["freshness_overlay"]["tools"]
+    assert cost["usage"][0]["request"]["url_context_enabled"] is True
+    assert cost["basis"] == basis
+    assert cost["usd"] == pytest.approx(usd)
+
+    write_json(tmp_path / "manifest.json", {
+        "run_id": "rendered-tools",
+        "run_date": RUN_DATE.isoformat(),
+        "profiles": {arm: {"profile": doc}},
+    })
+    cells = tmp_path / "cells" / arm
+    write_json(cells / "current.json", cell)
+    old_receipt = deepcopy(cell)
+    del old_receipt["cost"]["usage"][0]["request"]["url_context_enabled"]
+    del old_receipt["cost"]["usage"][0]["response"]["interaction_tools"]
+    write_json(cells / "old-receipt.json", old_receipt)
+    write_json(cells / "old-response.json", {
+        **cell, "cost": {"basis": "computed_list", "usd": usd},
+    })
+    rows = reprice(tmp_path)["cells"]
+    assert len(rows) == 3
+    for row in rows:
+        assert row["cost"]["basis"] == basis
+        assert row["cost"]["usd"] == pytest.approx(usd)
+
+
+@pytest.mark.parametrize(
+    ("steps", "usage", "usd"),
+    [
+        (
+            ["google_search_call"],
+            {"total_input_tokens": -10, "total_output_tokens": 50_000,
+             "grounding_tool_count": [{"type": "google_search", "count": 8}]},
+            0.2995,
+        ),
+        (
+            ["url_context_result"],
+            {"total_input_tokens": 10, "total_cached_tokens": "bad",
+             "total_output_tokens": 50_000, "total_tool_use_tokens": 1_000_000,
+             "grounding_tool_count": []},
+            0.9375,
+        ),
+    ],
+)
+def test_gemini_malformed_counter_keeps_known_live_and_repriced_charges(
+    tmp_path, steps, usage, usd
+):
+    arm = "gemini.search"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    doc["params"]["tools"] = [{"type": "google_search"}, {"type": "url_context"}]
+    profile = parse_profile(doc, "fixture")
+    response = {
+        "status": "completed",
+        "steps": [{"type": step} for step in steps],
+        "usage": usage,
+    }
+    cell = execute_cell(
+        profile,
+        QUESTION,
+        values=placeholders(QUESTION, profile, load_shared(), RUN_DATE),
+        transport=Transport(response),
+        resolver=_resolver(SEW_GEMINI_API_KEY=KEY),
+        study_date=RUN_DATE,
+    )
+    write_json(tmp_path / "manifest.json", {
+        "run_id": "malformed-counter",
+        "run_date": RUN_DATE.isoformat(),
+        "profiles": {arm: {"profile": doc}},
+    })
+    write_json(tmp_path / "cells" / arm / "current.json", cell)
+    [repriced] = reprice(tmp_path)["cells"]
+    for cost in (cell["cost"], repriced["cost"]):
+        assert cost["basis"] == "estimate"
+        assert cost["usd"] == pytest.approx(usd)
+
+
+@pytest.mark.parametrize(
+    "counter",
+    [
+        {"google_search": 12, "google_maps": "bad"},
+        [
+            {"type": "google_search", "count": 5},
+            {"type": "google_maps", "count": "bad"},
+            {"type": "google_search", "count": 7},
+        ],
+        [{"type": "google_search", "count": 12}, None],
+        [None, {"type": "google_search", "count": 12}, "bad", 3],
+    ],
+)
+def test_gemini_mixed_grounding_counter_keeps_live_and_repriced_search_fees(
+    tmp_path, counter
+):
+    arm = "gemini.search"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    response = {
+        "steps": [
+            {"type": "google_search_call", "arguments": {"queries": ["alpha", "beta"]}}
+        ],
+        "usage": {
+            "total_input_tokens": 1000,
+            "total_output_tokens": 100,
+            "grounding_tool_count": counter,
+        },
+    }
+    profile = parse_profile(doc, "fixture")
+    cell = _execute(arm, _resolver(SEW_GEMINI_API_KEY=KEY), Transport(response), profile=profile)
+    assert cell["tool_counts"] == {"unique_queries": 2, "searches": 12}
+    write_json(tmp_path / "manifest.json", {
+        "run_id": "mixed-grounding-counter",
+        "run_date": RUN_DATE.isoformat(),
+        "profiles": {arm: {"profile": doc}},
+    })
+    write_json(tmp_path / "cells" / arm / "current.json", cell)
+    [repriced] = reprice(tmp_path)["cells"]
+    for cost in (cell["cost"], repriced["cost"]):
+        assert cost["basis"] == "list (queries counted)"
+        assert cost["tool_counts"] == {"searches": 12}
+        assert cost["usd"] == pytest.approx(0.001125 + 12 * 0.014)
+
+
+@pytest.mark.parametrize(
+    ("counter", "queries", "searches"),
+    [
+        ([{"count": 8}], ["alpha", "beta"], 2),
+        ([{"count": 8}], [], None),
+        ([], ["alpha"], 0),
+        ([{"type": "google_maps", "count": 1}], ["alpha"], 0),
+    ],
+)
+def test_gemini_live_grounding_count_validation(counter, queries, searches):
+    arm = "gemini.search"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    response = {
+        "steps": [{"type": "google_search_call", "arguments": {"queries": queries}}],
+        "usage": {
+            "total_input_tokens": 1000,
+            "total_output_tokens": 100,
+            "grounding_tool_count": counter,
+        },
+    }
+    profile = parse_profile(doc, "fixture")
+    cell = _execute(arm, _resolver(SEW_GEMINI_API_KEY=KEY), Transport(response), profile=profile)
+    cost = cell["cost"]
+    assert cost.get("tool_counts", {}).get("searches") == searches
+    assert cell["tool_counts"].get("searches") == searches
+    if searches is None:
+        assert cost["basis"] == "estimate" and cost["usd"] == profile.est_cost_usd
+    else:
+        assert cost["basis"] == "list (queries counted)"
+        assert cost["usd"] == pytest.approx(0.001125 + searches * 0.014)
+
+
+def test_gemini_cloud_rejects_a_negative_prompt_before_adding_tool_tokens(monkeypatch):
+    monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", "synthetic-project")
+    arm = "gemini.search"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    doc["platform"] = "gemini-platform"
+    response = {
+        "modelVersion": "gemini-3.8-flash",
+        "candidates": [{
+            "content": {"parts": [{"text": "Answer."}]},
+            "groundingMetadata": {"webSearchQueries": ["alpha"]},
+        }],
+        "usageMetadata": {
+            "promptTokenCount": -1,
+            "toolUsePromptTokenCount": 10,
+            "cachedContentTokenCount": 5,
+            "candidatesTokenCount": 1,
+        },
+    }
+    profile = parse_profile(doc, "fixture")
+    cell = _execute(
+        arm, _resolver(SEW_GEMINI_PLATFORM_ACCESS_TOKEN=KEY), Transport(response), profile=profile
+    )
+    cost = cell["cost"]
+    assert cost["basis"] == "estimate" and cost["usd"] == profile.est_cost_usd
+    assert cost["tool_counts"] == {"searches": 1}
+    assert cost["usage"][0]["response"]["usageMetadata"] == response["usageMetadata"]
+
+
+@pytest.mark.parametrize(
+    ("run_date", "cached_rate"), [(date(2026, 12, 31), 0.075), (date(2027, 1, 1), 0.15)]
+)
+def test_gemini_settlement_and_reprice_use_study_date_with_november_control(
+    tmp_path, run_date, cached_rate
+):
+    arm = "gemini.search"
+    doc = deepcopy(load_profiles([arm])[arm].raw)
+    doc["terms_gate"]["status"] = "granted"
+    directory = tmp_path / "profiles"
+    write_json(directory / "_shared.json", load_shared().raw)
+    write_json(directory / f"{arm}.json", doc)
+    write_json(directory / "brave.search.json", load_profiles(["brave.search"])["brave.search"].raw)
+    frozen = Path(__file__).resolve().parents[1] / "config/insight/profiles@2026-11"
+    plan = plan_run(
+        SET_ID,
+        arms=[arm, "brave.search"],
+        question_ids=["Q01"],
+        state_root=tmp_path,
+        profile_dir=directory,
+        baseline_profile_dir=frozen,
+        today=run_date,
+    )
+    assert "brave.search.nov26" in plan["profiles"]
+    assert plan["baseline_date"] == date(2026, 11, 11)
+    response = {
+        "status": "completed",
+        "usage": {
+            "total_input_tokens": 0,
+            "total_output_tokens": 0,
+            "total_cached_tokens": 1_000_000,
+            "grounding_tool_count": [{"type": "google_search", "count": 0}],
+        },
+    }
+    transport = Transport(*(
+        response if arm_id == arm else {"results": []} for arm_id in plan["profiles"]
+    ))
+    run(
+        plan,
+        resolver=_resolver(SEW_GEMINI_API_KEY=KEY, SEW_BRAVE_API_KEY=KEY),
+        transport=transport,
+        sleep=lambda _: None,
+        progress=None,
+    )
+    run_dir = Path(plan["run_dir"])
+    cell = read_json(run_dir / "cells" / "Q01" / f"{arm}.json")
+    assert cell["cost"]["basis"] == "list (queries counted)"
+    assert cell["cost"]["usd"] == pytest.approx(cached_rate)
+    repriced = next(row for row in reprice(run_dir)["cells"] if row["arm_id"] == arm)
+    assert repriced["cost"]["usd"] == pytest.approx(cached_rate)
 
 
 def test_codex_whitespace_last_message_cannot_be_stored_as_a_successful_answer(

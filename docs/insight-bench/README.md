@@ -326,15 +326,38 @@ enforces these rules:
 
 ### Query writing and search variants
 
-`writer-v2` writes one shared output per question. The objective restates the question, describes
+`writer-v3` writes one shared output per question. The objective restates the question, describes
 the pages that would answer it, and preserves any explicit time horizon. It has a 1,000-character
-limit. There are two or three keyword queries of three to six words each, and two to four focused
-sub-questions called facets. Both kinds of query have a 200-character limit. The prompt asks for the
+limit. There are two or three keyword queries and two to four focused sub-questions called facets.
+Both kinds of query have a 200-character limit and omit `site:` operators. The prompt asks for the
 question's key entity in each search. The runner checks the structure and limits, and retries an
-invalid reply once with the failed checks in the prompt. It saves the output and `writer_version` in
-`query-writer/<Q>.json`. Resumes reuse the saved output, including `writer-v1` files. If both
-attempts produce unusable replies, cells that need that question's writer output end with
-`writer_invalid` and other cells continue.
+invalid reply once with the failed checks in the prompt. Each correction quotes the offending
+phrase and names it as "phrase N of M". It saves the output and `writer_version` in
+`query-writer/<Q>.json`. Resumes reuse the saved output, including `writer-v1` and `writer-v2` files,
+and a run pinned to either version keeps that version's validator. If both attempts produce unusable
+replies, cells that need that question's writer output end with `writer_invalid`, and the cell's
+`error` holds the final violation text. Other cells continue.
+A final transport failure records `writer_transport_failed` in the local cell. Published
+`writer_invalid` cells retain their error class and omit the free-form error text.
+
+Malformed JSON gets a fixed response-contract correction. Public bundles retain
+the field, index, and reason for dropped phrases. The rejected text stays in the local run.
+
+`writer-v3` differs from `writer-v2` in two ways. Both rest on an offline sweep of the production
+writer over both study sets, in which the strict `writer-v2` limits left 15 of 48 questions usable
+within two attempts.
+
+- **Word tolerance band.** The shared prompt still asks for 3 to 6 words per keyword phrase and
+  targets 6. The validator accepts 3 to 8, because the model regularly writes 7 or 8 words and
+  those phrases are sound. The prompt text is unchanged, so the writer's instructions and its
+  recorded measurements stay the same.
+- **Compliant phrases are kept.** When a list has surplus phrases, or some phrases break a limit,
+  the validator keeps the first compliant, distinct phrases exactly as written, up to 3
+  keyword phrases or 4 facets. It does this only when at least two remain. It never truncates or
+  rewrites a phrase. Each phrase it drops is listed under `dropped` in the saved output as
+  `{"field", "index", "text", "reason"}`, where `index` is the zero-based position in the reply's
+  array. A reply with nothing to drop has no `dropped` key. The objective limit is unchanged and
+  still rejects the whole reply.
 
 Profile values can route the objective with `{{OBJECTIVE}}`, use the facets as a list with
 `{{FACETS}}`, or splice them into an array with `{{FACETS...}}`. Register either search variant
@@ -646,10 +669,35 @@ arms that ran. Per question:
   credits, the charge uses the dollars and the receipt keeps the credit count. Firecrawl caps travel in the exact profile
   body as `params.maxCredits` for Agent and `params.scrapeOptions.parsers` (PDF `maxPages`) for
   Search.
-- `list (queries counted)` prices Gemini token usage plus distinct nonempty grounding queries
-  at the published fee. The count comes from response metadata and excludes the effect of any
+- `list (queries counted)` prices Gemini token usage plus Google Search calls at the published
+  fee. The call count is the `grounding_tool_count` entry of type `google_search` in the usage
+  block when it is valid, which is also what `cost.tool_counts.searches` reports. Otherwise it
+  is the distinct nonempty grounding queries in the response. An invalid counter without any
+  visible queries leaves the cost estimated. The count excludes the effect of any
   free allowance. Reconcile it against Cloud Billing's grounding and token SKUs for the same
-  run window because Gemini's response omits the billed query count. [Google pricing](https://aistudio.google.com/docs/pricing)
+  run window. [Google pricing](https://aistudio.google.com/docs/pricing)
+  - Live Gemini receipts retain per-call billing evidence in `cost.usage` and the number of
+    billed calls in `cost.billed_calls`, including when the full response is truncated.
+  - Interactions prices cache separately when cached tokens exceed the reported prompt count.
+    When a nonzero cache count fits within the reported prompt count, the receipt uses an estimate
+    because the usage block leaves the overlap ambiguous. Search-only tool traces exclude
+    `usage.total_tool_use_tokens`, and URL Context-only traces bill those tokens as input. Mixed
+    traces or missing tool evidence leave the allocation estimated when URL Context was enabled
+    or the saved evidence cannot establish whether the tool was used. The estimate retains the
+    raw token aggregate and is at least the sum of independently priced token charges and search
+    fees. Receipts save whether the rendered request enabled URL Context for repricing.
+    For overlapping cache counts, the estimate uses the cache-inclusive prompt allocation as
+    the lower bound. Repricing can recover missing tool traces for a single call from its saved
+    full response.
+    Cloud `usageMetadata.toolUsePromptTokenCount` bills as input independently of URL Context.
+  - Live settlement and repricing select Gemini tariffs using the saved study date. A historical
+    freshness date still controls request rendering for November comparisons.
+  - List-priced receipts record `price_source` and `price_as_of`, the older verification date
+    among their token and search rates.
+  - The pricing page lists per-token rates for `gemini-3.8-flash` and per-query search fees. It
+    bills Deep Research agent inference at standard list rates without naming the agent's model or
+    giving an agent rate, so Deep Research cells keep the estimate and record the reason under
+    `estimate_reason`. Their search counts still come from the usage block.
 - `estimate` applies when at least one billed call has incomplete pricing evidence. The cell
   uses the profile estimate as a floor and retains any usage it received.
 
@@ -657,6 +705,8 @@ Run `sew insight reprice --run RUN` to print stored and recalculated spend as JS
 calling vendors or writing run files. It uses the current price table and the run's saved
 profiles. For Firecrawl free runs, it uses the median reported credits of the paid cells on the
 same arm when available. Legacy cells retain measured totals for receipts that were discarded.
+Gemini repricing applies the current table's rates effective on the saved run date. Older Gemini
+`computed_list` cells can be repriced when their saved response still contains usage.
 For example, `RUN` can be `reports/2026-11-11-software-factory-insight-bakeoff/data`. The repriced
 totals are normalized costs and can differ from billed cash spend.
 
@@ -681,9 +731,9 @@ Gemini Deep Research, Deep Research Max, Carbon grounding and the Flash harness 
 permission covering raw storage, automated grading and citation fetches, and publication. The Gemini
 platform option takes `GOOGLE_CLOUD_PROJECT` and a short-lived OAuth bearer token from
 `SEW_GEMINI_PLATFORM_ACCESS_TOKEN` or its `_REF`. The Cloud Interactions route for Deep Research
-still needs confirmation. Gemini list-price accounting counts distinct observed grounding queries
-at the published rate and ignores the free allowance. Deep Research uses the profile estimate when
-the serving model and its token rates are unavailable.
+still needs confirmation. Gemini list-price accounting counts Google Search calls at the published
+rate and ignores the free allowance. Deep Research uses the profile estimate when the serving model
+and its token rates are unavailable.
 
 Google's self-serve Custom Search API is closed to new customers and ends on January 1, 2027.
 Web Search Service requires a negotiated partner ID and a human end user's IP. Scraper-based

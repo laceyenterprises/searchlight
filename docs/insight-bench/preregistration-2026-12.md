@@ -18,7 +18,7 @@ positions for research. Practice comparisons are exploratory. Both sets ship wit
 | November search controls | `exa.search.nov26`, `parallel.search.nov26`, `tavily.search.nov26`, `brave.search.nov26`, `firecrawl.search.nov26`, `perplexity.search.nov26` |
 | December search | `exa.search`, `parallel.search`, `tavily.search`, `brave.search`, `firecrawl.search`, `perplexity.search` |
 | Search variants | `exa.search.deep`, `parallel.search.fast`, `tavily.search.raw`, `tavily.search.split`, `brave.search.split`, `firecrawl.search.highlights`, `firecrawl.search.loop2`, `perplexity.search.context` |
-| Research and Answers | `exa.research.medium`, `parallel.research.pro`, `tavily.research.mini`, `firecrawl.research.structured`, `perplexity.research.ultra`, `brave.answers` |
+| Research and Answers | `exa.research.medium`, `parallel.research.pro`, `tavily.research.mini`, `firecrawl.research.structured`, `perplexity.research`, `brave.answers` |
 | Subscription CLI search | `claude-native.search`, `codex-native.search`, `grok-native.search` |
 | Subscription CLI research | `claude-native.research.cli`, `codex-native.research`, `grok-native.research` |
 | Gemini, software-factory set only | `gemini.search`, `gemini.research`, `gemini.research.max`, `gemini.research.grounding` |
@@ -62,8 +62,9 @@ separate drift comparison.
 
 Pin Claude Code with `claude-sonnet-5-5` for the writer and extractor and `claude-opus-5-5` for the
 judge. Set the blind seed to **20261212**. The method pins below reflect the implementation and
-are pending operator approval before paid smoke. Use `writer-v2`, `insight-run-v6`, `insight-native-v2`,
-`extract-v2` in per-result mode, `render-v5`, `insight-grade-v1`, `insight-cluster-v5`,
+were approved by the operator as recorded under "Amendments before data collection". Use
+`writer-v3`, `insight-run-v6`, `insight-native-v2`, `extract-v2` in per-result mode, `render-v5`,
+`insight-grade-v1`, `insight-cluster-v5`,
 `insight-verify-v2` and `insight-report-v4`. Save the exact supplied and reported model identities and
 all method versions. Search uses at most eight claims per result and 60 per cell. Answers use 60.
 
@@ -106,8 +107,11 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
 
 - **2026-12-12, proposed by the PR #152 authors.** The pre-spend audit in PR #152 introduced
   `insight-run-v6` and `insight-report-v4`. The `render-v4` pin records the renderer already
-  present on `main` before PR #152, from PR #150. Operator approval of the recorded pins is
-  pending and must be recorded before paid smoke.
+  present on `main` before PR #152, from PR #150. On 2026-12-12 at 23:39Z, before paid smoke, the
+  operator approved running the study as pre-registered on `main` at that time, which recorded
+  these pins with `writer-v2` and `insight-cluster-v3`, and asked for the smoke batch to be checked
+  before scaling: "Approved. Let's check the first batch for issues before launching the big
+  research study".
 - **2026-12-12, shared research brief.** A practice comparison observed fewer searches and page
   actions and shorter answers in the research arm. The brief asked for short findings and left
   search and follow-up implicit. Before paid data collection, we amended the brief to ask all
@@ -117,6 +121,27 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   November controls retain their archived brief. The report must disclose that December-vs-November
   research deltas include the brief change. The comparisons, method and grader pins, seed, budget
   and stopping rules remain as specified above.
+- **2026-12-12, writer limits and Gemini accounting (SLOPT-12).** The paid smoke on Q01 showed
+  writer arms losing whole questions to the writer's mechanical limits: the five search arms that
+  use the shared query writer failed with `writer_invalid`. An offline writer sweep of both sets
+  (48 questions, one attempt plus one correction each, same prompt, model and auth) found that
+  `writer-v2` left 15 of 48 questions usable within two attempts. Keeping the compliant phrases
+  when at least two comply raised that to 35 of 48, and widening the keyword limit to 3–8 words
+  raised it to 42 of 48. Both together left 48 of 48 usable, 46 on the first attempt. The model
+  wrote 5 to 7 words per phrase in most replies, and three or four phrases per reply. The pin
+  changes from `writer-v2` to `writer-v3`, as updated under "Grading and budgets". The prompt text
+  is unchanged and still asks for 3–6 words, and `writer-v3` accepts up to 8, keeps the first
+  compliant phrases verbatim, never edits text, and records what it drops. Corrections now name
+  the phrase and its position, and a `writer_invalid` cell records the final violation text.
+  The same smoke showed Gemini cells booking flat estimates although their usage was returned, and
+  the Gemini research cells reporting zero searches. Gemini search is now priced from usage at
+  the published `gemini-3.8-flash` rates, including the cached rate, and the Google Search fee
+  per call, read from the Gemini API pricing page on 2026-12-12. The pricing page gives no rate
+  for the Deep Research agents, so those cells keep their estimate and record the reason. Search
+  counts for all Gemini cells come from the usage block's `grounding_tool_count`. No paid study
+  data had been collected. On 2026-12-13 at 15:41Z, after the smoke and before any study data was
+  collected or graded, the operator approved the changed pins `writer-v3` and, with SLOPT-13,
+  `insight-cluster-v4` and `render-v5`: "approve pins".
 - **2026-12-12, grading at study scale (SLOPT-13).** The Q01 smoke of the software-factories set
   graded one 34-arm question with the pinned extractor and judge. Extraction finished, but
   clustering did not: one 34-arm question produced 215,663 candidate pairs from 1,462 distinct
@@ -131,8 +156,9 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   that carry no annotations. The cluster pin changes from `insight-cluster-v3` to
   `insight-cluster-v4` and the render pin from `render-v4` to `render-v5`; the pin list in
   "Grading and budgets" is updated. No study data had been graded. The extractor and judge models,
-  `extract-v2`, per-result mode and the verify step are unchanged. Operator approval of the changed
-  pins is pending and must be recorded before paid smoke.
+  `extract-v2`, per-result mode and the verify step are unchanged. On 2026-12-13 at 15:41Z, after the smoke and before any study
+  data was collected or graded, the operator approved the changed pins `writer-v3` (SLOPT-12) and
+  `insight-cluster-v4` plus `render-v5` (SLOPT-13): "approve pins".
 - **2026-12-13, full responses kept locally (SLOPT-14).** The smoke found one paid asynchronous
   research cell, a Perplexity agent run at the highest effort that cost $11.60, whose final response
   was 1,009,147 characters, mostly tool traces. The run stored only the first 1,000,000 characters, cut
@@ -170,4 +196,14 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   re-queuing a candidate whose representative was absorbed. The judge prompt, extraction, verify,
   value and report steps are unchanged. The cluster pin changes from `insight-cluster-v4` to
   `insight-cluster-v5`; the pin list in "Grading and budgets" is updated. No study data had been
-  graded. Operator approval of the changed pin is pending.
+  graded. On 2026-12-13 at 16:24Z, before any study data was collected or graded, the
+  operator approved the changed pin `insight-cluster-v5`: "approve cluster-v5".
+- **2026-12-13, Perplexity research arm swap.** The Q01 smoke measured `perplexity.research.ultra`
+  (Agent API, effort `ultra`) at $5.28 on software-factories Q01 and $11.60 on practice Q01,
+  against a $1.50 per-question estimate. At the mean of $8.44 per question, its 18 research cells
+  would cost about $152, which exceeds the entire research allocation ($115 + $35 = $150). Under
+  the smoke rule, the research group uses `perplexity.research` (Agent API, effort `high`) in
+  place of `perplexity.research.ultra`, and the "Question assignments and arms" table is updated.
+  The new arm gets its own Q01 smoke on both sets before scaling. The ultra smoke cells and their
+  costs remain reported as smoke receipts. The comparisons, other arms, pins, seed, budget and
+  stopping rules are unchanged.

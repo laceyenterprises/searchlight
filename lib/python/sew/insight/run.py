@@ -88,8 +88,10 @@ from .catalog import (
     slots,
 )
 from .queries import (
+    FACET_WRITERS,
     GAP_CALL_ESTIMATE_USD,
     WRITER_VERSION,
+    WRITER_VERSIONS,
     GapModel,
     Model as Model,
     WriterReplyError,
@@ -1157,26 +1159,53 @@ def reprice(run_dir: Path, *, table: PriceTable | None = None) -> dict[str, Any]
         old = cell["cost"]
         profile = profiles.get(arm)
         cost = dict(old)
-        if profile and old.get("basis") in {
-            "measured",
-            "estimate",
-            FREE_ALLOWANCE,
-            COUNTED_QUERIES,
-        }:
+        basis = old.get("basis")
+        gemini = profile is not None and profile.arm == "gemini"
+        legacy_gemini = gemini and basis == "computed_list"
+        if profile and (
+            basis in {"measured", "estimate", FREE_ALLOWANCE, COUNTED_QUERIES}
+            or legacy_gemini
+        ):
             on_date = pricing_date(
                 cell.get("date"), cell.get("started_at"), manifest.get("run_date")
             )
+            run_date = manifest.get("run_date") or cell.get("date")
+            if gemini and run_date:
+                on_date = date.fromisoformat(run_date)
+            request = cell.get("request") or {}
+            saved_body = request.get("body")
+            request_url = request.get("url") or profile.endpoint
             usage = old.get("usage")
-            if isinstance(usage, list) and (usage or old.get("basis") != "estimate"):
-                cost = price_usage(profile, usage, old["billed_calls"], table, on_date=on_date)
+            if isinstance(usage, list) and (usage or basis != "estimate"):
+                calls = usage
+                if gemini and len(calls) == 1:
+                    receipt = dict(calls[0]["request"])
+                    evidence = dict(calls[0]["response"])
+                    if isinstance(saved_body, Mapping) and "url_context_enabled" not in receipt:
+                        saved_request = billing_request(request_url, saved_body)
+                        if "url_context_enabled" in saved_request:
+                            receipt["url_context_enabled"] = saved_request["url_context_enabled"]
+                    if old["billed_calls"] == 1 and "interaction_tools" not in evidence:
+                        saved_evidence = usage_evidence(load_response(cell))
+                        if "interaction_tools" in saved_evidence:
+                            evidence["interaction_tools"] = saved_evidence["interaction_tools"]
+                    calls = [{**calls[0], "request": receipt, "response": evidence}]
+                cost = price_usage(
+                    profile,
+                    calls,
+                    old["billed_calls"],
+                    table,
+                    on_date=on_date,
+                )
             else:
-                request = cell.get("request") or {}
-                params = request.get("body") or profile.raw.get("params") or {}
+                has_saved_body = isinstance(saved_body, Mapping)
+                params = saved_body if has_saved_body else profile.params
+                request_receipt = billing_request(request_url, params)
+                if not has_saved_body:
+                    request_receipt.pop("url_context_enabled", None)
                 response = usage_evidence(load_response(cell))
                 call = {
-                    "request": billing_request(
-                        request.get("url", profile.endpoint), params
-                    ),
+                    "request": request_receipt,
                     "response": response,
                 }
                 # Legacy cells retained only the main response. Their measured
@@ -1199,10 +1228,18 @@ def reprice(run_dir: Path, *, table: PriceTable | None = None) -> dict[str, Any]
                     and cell["status"] == "ok"
                     and any(item.get("post_step") for item in cell.get("items", []))
                 )
-                cost = price_usage(
-                    profile, [call], 1 + int(has_missing_fetch and not rate), table,
-                    on_date=on_date,
-                )
+                if (
+                    not legacy_gemini
+                    or response.get("usage")
+                    or response.get("usageMetadata")
+                ):
+                    cost = price_usage(
+                        profile,
+                        [call],
+                        1 + int(has_missing_fetch and not rate),
+                        table,
+                        on_date=on_date,
+                    )
                 if cost["basis"] == "estimate":
                     if old.get("basis") == "measured":
                         cost = {**old, **rate}
@@ -1510,6 +1547,7 @@ def execute_cell(
     bench: Mapping[str, int] = DEFAULT_BENCH,
     legacy_content: bool = False,
     price_table: PriceTable | None = None,
+    study_date: date | None = None,
     on_submission: Callable[[bool], None] | None = None,
     on_async_handle: Callable[[str], None] | None = None,
     harness_auth: str | None = None,
@@ -1557,6 +1595,7 @@ def execute_cell(
             legacy_content,
             price_table or load_price_table(),
             on_submission,
+            study_date,
         )
     body = request_body(profile, question, values)
     header_templates = render(profile.headers, values)
@@ -1802,20 +1841,24 @@ def execute_cell(
     if uncertain_submission:
         record["uncertain_submission"] = True
     if accepted:
+        run_date = str(values.get("RUN_DATE", record["date"]))
+        if study_date is not None:
+            run_date = study_date.isoformat()
         record["cost"] = price_usage(
-            profile, cost_calls, billed, table, on_date=pricing_date(record["date"])
+            profile,
+            cost_calls,
+            billed,
+            table,
+            on_date=(
+                date.fromisoformat(run_date)
+                if profile.arm == "gemini"
+                else pricing_date(record["date"])
+            ),
         )
         if native_http and not uncertain_submission:
             from .native import http_metadata
 
-            record.update(
-                http_metadata(
-                    profile,
-                    final,
-                    str(values.get("RUN_DATE", record["date"])),
-                    record["cost"],
-                )
-            )
+            record.update(http_metadata(profile, final, run_date, record["cost"], table))
     text = json.dumps(record, default=str)
     if redaction and redaction in text:
         record = json.loads(text.replace(redaction, "<redacted:credential>"))
@@ -1839,6 +1882,7 @@ def _execute_query_variant(
     legacy_content,
     table,
     on_submission,
+    study_date,
 ):
     single = replace(
         profile, fanout=0, followup=None, post_steps=(),
@@ -1877,6 +1921,7 @@ def _execute_query_variant(
             bench=bench,
             legacy_content=legacy_content,
             price_table=table,
+            study_date=study_date,
             on_submission=track_submission,
         )
 
@@ -1987,7 +2032,7 @@ def _native_auth(profile: Profile, requested: str | None) -> str:
 
 
 def _resume_shared(shared: Shared, manifest: Mapping[str, Any]) -> Shared:
-    """Allow the writer-v1 snapshot when only the live writer was upgraded."""
+    """Allow an older writer snapshot when only the live writer was upgraded."""
     saved = manifest.get("shared")
     if shared.writer_version != WRITER_VERSION or not isinstance(saved, dict):
         return shared
@@ -2004,9 +2049,9 @@ def _resume_shared(shared: Shared, manifest: Mapping[str, Any]) -> Shared:
         }
         return rest
 
-    if pinned.writer_version == "writer-v1" and without_writer(saved) == without_writer(
-        shared.raw
-    ):
+    if pinned.writer_version in WRITER_VERSIONS[:-1] and without_writer(
+        saved
+    ) == without_writer(shared.raw):
         return pinned
     return shared
 
@@ -2699,9 +2744,9 @@ def _run_plan(
         )
     if (
         any(p.query_variant for p in profiles.values())
-        and shared.writer_version != WRITER_VERSION
+        and shared.writer_version not in FACET_WRITERS
     ):
-        raise InsightError("query variants require a run with writer-v2")
+        raise InsightError("query variants require a run with writer-v2 or later")
     manifest = _manifest(
         run_dir,
         iset,
@@ -2787,7 +2832,7 @@ def _run_plan(
     statuses = plan.get("completed_statuses", COMPLETE)
     if followup_model is None and model is not None:
         followup_model = model.gap
-    invalid_questions = set()
+    invalid_questions = {}
     for qid in plan["query_writer_questions"]:
         path = run_dir / "query-writer" / f"{qid}.json"
         if path.is_file():
@@ -2799,8 +2844,8 @@ def _run_plan(
             raise InsightError(
                 "query writer reached --max-model-calls for this run"
             ) from None
-        except WriterReplyError:
-            invalid_questions.add(qid)
+        except WriterReplyError as exc:
+            invalid_questions[qid] = str(exc)
             continue
         save_json(
             path,
@@ -2833,7 +2878,7 @@ def _run_plan(
                 f"{record.get('latency_ms', 0):>9.0f}ms ${record['cost']['usd']:.4f}"
             )
 
-    def save_writer_failure(arm_id, qid):
+    def save_writer_failure(arm_id, qid, error):
         save(
             {
                 "version": RUN_VERSION,
@@ -2841,6 +2886,8 @@ def _run_plan(
                 "question_id": qid,
                 "status": "failed",
                 "error_class": "writer_invalid",
+                # The final violation text, so a lost question stays diagnosable.
+                "error": error,
                 "cost": {"usd": 0.0, "basis": "none"},
             }
         )
@@ -2855,8 +2902,8 @@ def _run_plan(
                     continue
                 try:
                     values, hit = prepare_cell(profiles[arm_id], iset.question(qid))
-                except WriterReplyError:
-                    save_writer_failure(arm_id, qid)
+                except WriterReplyError as exc:
+                    save_writer_failure(arm_id, qid, str(exc))
                     continue
                 if hit is None:
                     prepared[arm_id, qid] = values
@@ -2899,7 +2946,7 @@ def _run_plan(
             values = plan["baseline_values"][arm_id, qid]
         else:
             if profile.needs_writer and qid in invalid_questions:
-                save_writer_failure(arm_id, qid)
+                save_writer_failure(arm_id, qid, invalid_questions[qid])
                 return
             written = run_dir / "query-writer" / f"{qid}.json"
             values = placeholders(
@@ -2957,6 +3004,7 @@ def _run_plan(
                 sleep=sleep,
                 avoid_domains=avoid_domains,
                 price_table=table,
+                study_date=run_date,
                 followup_model=followup_model,
                 bench=manifest.get("bench", shared.bench),
                 legacy_content=version == LEGACY_RUN_VERSION,

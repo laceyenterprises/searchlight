@@ -23,7 +23,7 @@
     "{{RUN_DATE_MDY}}": "run date MM/DD/YYYY"
   },
   "query_writer": {
-    "version": "writer-v2",
+    "version": "writer-v3",
     "model": "{{EXTRACTOR_MODEL}}",
     "temperature": 0,
     "run": "before any arm runs; one stored output per question with at most one corrective retry",

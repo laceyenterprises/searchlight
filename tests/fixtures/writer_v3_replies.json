@@ -1,0 +1,46 @@
+{
+ "seven_word_phrases_and_four_phrases": {
+  "objective": "Explain how Cognition's Devin and Windsurf run long autonomous coding sessions, covering sandboxed cloud environments, planning, session management, Knowledge, and Playbooks, and find what published customer case studies report about PR merge rates and failure modes. Top results should be primary sources such as Cognition and Devin documentation, Cognition blog posts and engineering write-ups, Windsurf docs, and credible reporting or named customer case studies (e.g., Goldman Sachs, Nubank, Litera). Pages should include concrete metrics (merge rate, PR acceptance, time saved), task types, and documented limitations or failure modes.",
+  "keyword_queries": [
+   "Cognition Devin sandbox planning Knowledge Playbooks sessions",
+   "Devin Cognition customer case study merge rate",
+   "Windsurf Cognition long-running agent sessions Cascade",
+   "Cognition Devin failure modes limitations performance review"
+  ],
+  "facets": [
+   "How does Cognition's Devin use sandboxed environments, planning, and sessions to run long autonomous coding tasks?",
+   "How do Devin Knowledge and Playbooks work in Cognition's Devin to carry context across sessions?",
+   "What PR merge rates and efficiency results do published Cognition Devin customer case studies report?",
+   "What failure modes and limitations of Cognition's Devin and Windsurf are documented in case studies or independent reviews?"
+  ]
+ },
+ "nine_word_phrase_dropped": {
+  "objective": "Find what large datasets of organic (non-paid) posts on professional social networks, mainly LinkedIn, show about engagement by post format, such as text-only, image, native video, carousel/document, poll, link, and newsletter posts. Prioritize primary sources and credible reporting: published analyses by social media analytics firms (e.g., Socialinsider, Buffer, Hootsuite, Sprout Social, Rival IQ, Richard van der Blom's Algorithm Insights), academic studies, and LinkedIn's own statements. Pages should state sample size, time period, metrics used (engagement rate, impressions, reach, comments), account or follower size segmentation, and the per-format results, preferably with the most recent data available.",
+  "keyword_queries": [
+   "LinkedIn organic posts engagement by format dataset",
+   "LinkedIn carousel video text post engagement benchmarks",
+   "professional social network post format engagement study LinkedIn",
+   "LinkedIn organic reach post type analysis millions of posts"
+  ],
+  "facets": [
+   "Which LinkedIn post formats (carousel, video, image, text, poll) have the highest organic engagement rate in large dataset analyses?",
+   "How large are the samples and what time periods do LinkedIn post format engagement studies cover?",
+   "How does LinkedIn organic engagement by post format vary with company page versus personal profile and follower count?",
+   "What has changed recently in LinkedIn organic reach for polls, video, and document posts according to data analyses?"
+  ]
+ },
+ "one_compliant_phrase": {
+  "objective": "Find measured changes in time to resolve customer requests (resolution time, handle time, first response time) after teams deployed AI agents in live customer support queues. Prioritize primary sources such as company case studies, peer-reviewed or working-paper studies (e.g., field experiments), vendor reports with named customers, and credible reporting from major business or tech outlets. Pages should contain specific figures (percent or minutes/hours reduction), the baseline and comparison method, sample size or ticket volume, the deployment scope (chat, email, tier-1), the time period measured, and any caveats such as escalation rates or quality and CSAT effects.",
+  "keyword_queries": [
+   "AI agents customer support resolution time reduction",
+   "AI agent live support queue average handle time results",
+   "AI customer service agent deployment time to resolution case study"
+  ],
+  "facets": [
+   "What percentage reduction in average resolution time did AI agents achieve in live customer support queues at named companies?",
+   "What do field experiments or peer-reviewed studies report about AI agents in customer support and time to resolve issues?",
+   "How did AI agents in customer support change first response time and escalation rates alongside resolution time?",
+   "Which customer support AI agent deployments reported no improvement or longer resolution times, and why?"
+  ]
+ }
+}

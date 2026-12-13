@@ -393,6 +393,63 @@ def test_invalid_guard_rewrite_does_not_abort_other_cells(topic_file, offline):
     assert len(writer.seen) == 4
 
 
+def test_writer_correction_and_failure_omit_blocked_phrase_text(topic_file, offline):
+    path, _ = topic_file()
+    plan, execute, writer, transport, _ = offline
+    invalid = {**CLEAN, "keyword_queries": [TERM, CLEAN["keyword_queries"][0]]}
+    result = execute(plan(path, questions=["hours-01"]), invalid, invalid)
+    assert result["status_counts"] == {"failed": 1}
+    assert len(writer.seen) == 2 and not transport.calls
+    assert TERM not in json.dumps(writer.seen)
+    assert "keyword_queries phrase 1 of 2" in writer.seen[1]["instructions"]
+    run_dir = Path(result["run_dir"])
+    cell = read_json(cell_path(run_dir, "hours-01", "parallel.search"))
+    assert cell["error_class"] == "writer_invalid"
+    assert "keyword_queries phrase 1 of 2" in cell["error"]
+    assert all(TERM not in artifact.read_text() for artifact in run_dir.rglob("*.json"))
+
+
+def test_arms_sharing_a_failing_question_keep_the_writer_diagnostic(
+    topic_file, offline, tmp_path
+):
+    # A second arm that uses the shared writer, copied from the first.
+    folder = tmp_path / "profiles"
+    doc = json.loads((folder / "parallel.search.json").read_text())
+    (folder / "parallel.search.alt.json").write_text(json.dumps({**doc, "variant": "alt"}))
+    path, _ = topic_file(arms=["parallel.search", "parallel.search.alt"])
+    plan, execute, writer, transport, _ = offline
+    invalid = {**CLEAN, "keyword_queries": [TERM, CLEAN["keyword_queries"][0]]}
+    result = execute(plan(path, questions=["hours-01"]), invalid, invalid)
+    assert result["status_counts"] == {"failed": 2}
+    assert len(writer.seen) == 2 and not transport.calls
+    run_dir = Path(result["run_dir"])
+    errors = [
+        read_json(cell_path(run_dir, "hours-01", arm))["error"]
+        for arm in ("parallel.search", "parallel.search.alt")
+    ]
+    assert errors[0] == errors[1]
+    assert "keyword_queries phrase 1 of 2" in errors[1]
+    assert all(TERM not in artifact.read_text() for artifact in run_dir.rglob("*.json"))
+
+
+def test_dropped_blocked_phrase_preserves_clean_writer_cache(topic_file, offline):
+    path, _ = topic_file()
+    plan, execute, writer, _, _ = offline
+    prepared = plan(path, questions=["hours-01"])
+    reply = {**CLEAN, "keyword_queries": [*CLEAN["keyword_queries"], TERM]}
+    result = execute(prepared, reply)
+    assert result["status_counts"] == {"ok": 1}
+    run_dir = Path(result["run_dir"])
+    cache = read_json(run_dir / "query-writer" / "hours-01.json")
+    assert cache["keyword_queries"] == CLEAN["keyword_queries"]
+    assert cache["dropped"][0]["index"] == 2
+    assert cache["dropped"][0]["reason"]
+    assert "text" not in cache["dropped"][0]
+    cell_path(run_dir, "hours-01", "parallel.search").unlink()
+    assert execute(prepared)["status_counts"] == {"ok": 1}
+    assert len(writer.seen) == 1
+
+
 def test_facet_only_guard_hit_keeps_baseline_inputs_across_resume(topic_file, offline):
     path, _ = topic_file()
     plan, execute, writer, _, _ = offline

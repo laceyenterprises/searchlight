@@ -10,11 +10,11 @@
   "async": {"timeout_s": 1200},
   "pace_seconds": 1.0,
   "cost_model": {
-    "basis": "computed_list",
+    "basis": "list (queries counted)",
     "source": "https://aistudio.google.com/docs/pricing",
     "grounding_usd_per_query": 0.014,
     "free_allowance_applied": false,
-    "note": "List-price tokens include thinking output and URL Context input. Use observed distinct search queries as the billing proxy."
+    "note": "List-price tokens include thinking output and attributable URL Context input. Valid usage counters determine search charges; distinct visible queries are used when a valid counter is unavailable."
   },
   "terms_gate": {
     "status": "pending",
@@ -25,13 +25,12 @@
   "unverified_fields": {
     "headers.Api-Revision": {"unverified": true, "note": "The revision appears in guide examples and is omitted by the REST reference example."},
     "params.store": {"unverified": true, "note": "The effect of store=false on grounding is unverified."},
-    "top_k": {"unverified": true, "note": "The extractor brief caps requested reading at 10 pages. The API provides no top-k switch."},
-    "cached_input_price": {"unverified": true, "note": "The audit did not establish the cached input rate."}
+    "top_k": {"unverified": true, "note": "The extractor brief caps requested reading at 10 pages. The API provides no top-k switch."}
   },
   "docs": [
     {"url": "https://aistudio.google.com/docs/terms#grounding-with-google-search", "read_on": "2026-12-11", "supports": "Limits on storage, analysis, automated link access and display"},
     {"url": "https://cloud.google.com/terms/service-terms", "read_on": "2026-12-11", "supports": "General benchmarking terms §7 and grounding-specific restrictions §20(k)"},
-    {"url": "https://aistudio.google.com/docs/pricing", "read_on": "2026-12-11", "supports": "Model token prices and per-query Google Search grounding fee"},
+    {"url": "https://aistudio.google.com/docs/pricing", "read_on": "2026-12-12", "supports": "Model token prices and per-query Google Search grounding fee"},
     {"url": "https://aistudio.google.com/docs/google-search", "read_on": "2026-12-11", "supports": "Grounding tool, current models, citations and query billing"},
     {"url": "https://aistudio.google.com/docs/url-context", "read_on": "2026-12-11", "supports": "URL Context and Google Search can be combined; retrieved content bills as input"}
   ],
@@ -48,9 +47,9 @@
   "model_price_usd_per_1m_tokens": {
     "model": "gemini-3.8-flash",
     "input": 0.75,
-    "cached": null,
+    "cached": 0.075,
     "output": 3.75,
-    "from": {"date": "2027-01-01", "input": 1.5, "output": 7.5}
+    "from": {"date": "2027-01-01", "input": 1.5, "cached": 0.15, "output": 7.5}
   },
   "kind": "answer",
   "top_k": 10

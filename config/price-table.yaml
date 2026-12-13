@@ -176,7 +176,7 @@ vendors:
     meter: requests
     rate_basis: published_list_price
     source: https://aistudio.google.com/docs/pricing
-    as_of: "2026-12-06"
+    as_of: "2026-12-12"
     usd_per_request:
       google_search: 0.014
       url_context: 0.0  # Fetched material is billed as input tokens.
@@ -458,9 +458,11 @@ models:
     as_of: "2026-12-11"
   gemini-3.8-flash:
     # Introductory rate through 2026-12-31. Pricing selects rates by date.
+    # Standard tier, no prompt-length band. Output includes thinking tokens.
     input_usd_per_mtok: 0.75
+    cached_input_usd_per_mtok: 0.075
     output_usd_per_mtok: 3.75
-    effective_rates: {date: "2027-01-01", input: 1.50, output: 7.50}
+    effective_rates: {date: "2027-01-01", input: 1.50, cached: 0.15, output: 7.50}
     rate_basis: published_list_price
     source: https://aistudio.google.com/docs/pricing
-    as_of: "2026-12-11"
+    as_of: "2026-12-12"

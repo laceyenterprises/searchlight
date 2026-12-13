@@ -10,11 +10,11 @@
   "async": {"timeout_s": 1200},
   "pace_seconds": 1.0,
   "cost_model": {
-    "basis": "computed_list",
+    "basis": "list (queries counted)",
     "source": "https://aistudio.google.com/docs/pricing",
     "grounding_usd_per_query": 0.014,
     "free_allowance_applied": false,
-    "note": "List-price tokens include thinking output and URL Context input. Use observed distinct search queries as the billing proxy."
+    "note": "List pricing uses token usage and a valid Google Search count from grounding_tool_count. If the count is unavailable, use distinct visible nonempty queries. An invalid counter with no visible queries leaves the receipt estimated."
   },
   "terms_gate": {
     "status": "pending",
@@ -29,7 +29,7 @@
   "docs": [
     {"url": "https://aistudio.google.com/docs/terms#grounding-with-google-search", "read_on": "2026-12-11", "supports": "Limits on storage, analysis, automated link access and display"},
     {"url": "https://cloud.google.com/terms/service-terms", "read_on": "2026-12-11", "supports": "General benchmarking terms §7 and grounding-specific restrictions §20(k)"},
-    {"url": "https://aistudio.google.com/docs/pricing", "read_on": "2026-12-11", "supports": "Model token prices and per-query Google Search grounding fee"},
+    {"url": "https://aistudio.google.com/docs/pricing", "read_on": "2026-12-12", "supports": "Model token prices and per-query Google Search grounding fee"},
     {"url": "https://aistudio.google.com/docs/google-search", "read_on": "2026-12-11", "supports": "Grounding tool, current models, citations and query billing"},
     {"url": "https://aistudio.google.com/docs/changelog", "read_on": "2026-12-11", "supports": "Carbon is the successor to the deprecated Argon ID"}
   ],

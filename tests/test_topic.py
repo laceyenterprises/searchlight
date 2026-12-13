@@ -349,13 +349,13 @@ def test_insight_cli_dry_run_is_byte_identical(clock, insight_set, capsys, tmp_p
   "run_version": "insight-run-v6",
   "set_id": "demo-set",
   "set_sha256": "ed60fb4349210c225a4281c67edae537b2e95d620f9c9cfeddb1d642fa96f1f8",
-  "shared_sha256": "7966d2961c53c5524b436e3981e83180de5132060a11c85af8cf62541a6fdc21",
+  "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
   "unverified_fields": {
     "exa.search": [
       "contents.highlights.dynamic"
     ]
   },
-  "writer_version": "writer-v2"
+  "writer_version": "writer-v3"
 }
 """
     assert captured.out.replace(str(state), "/synthetic-state") == expected

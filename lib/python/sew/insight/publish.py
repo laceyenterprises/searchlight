@@ -46,6 +46,8 @@ def sanitize_cell(
     cell: Mapping[str, Any], profile: Profile | None = None
 ) -> dict[str, Any]:
     out = dict(cell)
+    if out.get("error_class") == "writer_invalid":
+        out.pop("error", None)
     if "harness_events" in out:
         out["harness_event_count"] = len(out.pop("harness_events"))
     items = cell.get("items") or []
@@ -326,6 +328,11 @@ def publish(run_dir: Path, to: Path, *, set_root: Path | None = None) -> dict[st
             if name == "grading/extract" and len(relative.parts) != 4:
                 continue  # Nested raw extractor replies stay local.
             doc = read_cell(path) if name == "cells" else read_json(path)
+            if name == "query-writer" and "dropped" in doc:
+                doc["dropped"] = [
+                    {key: drop[key] for key in ("field", "index", "reason")}
+                    for drop in doc["dropped"]
+                ]
             if name == "cells":
                 doc = sanitize_cell(doc, profiles.get(doc["arm_id"]))
             if name == "grading/extract":
