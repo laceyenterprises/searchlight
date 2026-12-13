@@ -308,7 +308,7 @@ def _stance(gdir, qid, findings, arm_ids, seed, judge, *, private):
     digest = ins._sha([STANCE, MAX_STANCE_PAIRS, seed, findings])
     if out.is_file() and read_json(out).get("digest") == digest:
         return
-    pairs = ins.candidate_pairs(findings)[:MAX_STANCE_PAIRS]
+    pairs = ins.stance_candidate_pairs(findings)[:MAX_STANCE_PAIRS]
     random.Random(f"{seed}:{qid}:stance").shuffle(pairs)
     labels = [f"p{n + 1}" for n in range(len(pairs))]
     payload = {

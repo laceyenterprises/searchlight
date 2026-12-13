@@ -16,6 +16,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import math
 import os
 import random
 import re
@@ -45,7 +46,7 @@ from .catalog import _STOPWORDS, InsightError, InsightSet, load_set
 from .run import RUN_VERSION, now, read_cells, read_json, write_json
 
 GRADE_VERSION = "insight-grade-v1"
-CLUSTER_VERSION = "insight-cluster-v3"
+CLUSTER_VERSION = "insight-cluster-v4"
 VERIFY_VERSION = "insight-verify-v2"
 EXTRACT_V1 = "extract-v1"
 EXTRACT_V2 = "extract-v2"
@@ -58,7 +59,16 @@ MAX_QUOTE_CHARS = 200
 RAW_REPLIES = "raw-replies"
 PAGE_CHARS = 60_000
 BASELINE_CHARS = 60_000
-PAIR_JACCARD = 0.2
+# Cluster candidate bounds (insight-cluster-v4). A pair reaches the judge only if
+# either claim keeps the other among its K_NEIGHBORS most similar partners (by
+# IDF-weighted Jaccard, at least PAIR_FLOOR), or the two share a number that at most
+# NUMBER_POSTING_CAP claims carry. The candidate count is therefore at most
+# n * K_NEIGHBORS plus the capped number anchors, whatever the topic overlap.
+K_NEIGHBORS = 8
+# Topic stance pairing keeps the pre-v4 rule; it is capped by the topic grader.
+STANCE_PAIR_JACCARD = 0.2
+PAIR_FLOOR = 0.15
+NUMBER_POSTING_CAP = 6
 BATCH = 50
 
 Model = Callable[[Mapping[str, Any]], Mapping[str, Any]]
@@ -498,7 +508,61 @@ def extract_cell(
 
 
 def candidate_pairs(claims: Sequence[Mapping[str, Any]]) -> list[tuple[int, int, float]]:
-    """Retain lexical similarity and admit distinctive terms or numbers at any score."""
+    """Bounded candidate pairs: nearest neighbours by IDF-weighted Jaccard plus rare numbers.
+
+    ``idf(t) = log(n / df(t))`` over the given claims, so words every claim shares
+    carry no weight. ``sim = sum idf(shared) / sum idf(union)``. Each claim keeps its
+    ``K_NEIGHBORS`` best partners with ``sim >= PAIR_FLOOR`` (ties broken by index);
+    a pair is kept when either end keeps it. Pairs sharing a number carried by at
+    most ``NUMBER_POSTING_CAP`` claims are added at any score.
+    """
+    n = len(claims)
+    tokens = [content_tokens(c["text"]) for c in claims]
+    postings: dict[str, list[int]] = defaultdict(list)
+    numbers: dict[str, list[int]] = defaultdict(list)
+    for i, claim in enumerate(claims):
+        for token in tokens[i]:
+            postings[token].append(i)
+        for number in {m.replace(",", "") for m in re.findall(r"\d+(?:[.,]\d+)*", claim["text"])}:
+            numbers[number].append(i)
+    idf = {t: math.log((n + 1) / len(ix)) for t, ix in postings.items()}
+    weight = [math.fsum(idf[t] for t in toks) for toks in tokens]
+
+    def similarity(i: int, j: int, shared: float) -> float:
+        union = weight[i] + weight[j] - shared
+        return shared / union if union > 0 else 0.0
+
+    kept: dict[tuple[int, int], float] = {}
+    for i in range(n):
+        shared: dict[int, float] = defaultdict(float)
+        for token in sorted(tokens[i]):
+            for j in postings[token]:
+                if j != i:
+                    shared[j] += idf[token]
+        scored = [(similarity(i, j, w), j) for j, w in shared.items()]
+        scored = [(s, j) for s, j in scored if s >= PAIR_FLOOR]
+        scored.sort(key=lambda sj: (-sj[0], sj[1]))
+        for score, j in scored[:K_NEIGHBORS]:
+            kept[(min(i, j), max(i, j))] = score
+    for indices in numbers.values():
+        if len(indices) <= NUMBER_POSTING_CAP:
+            for i, j in combinations(indices, 2):
+                if (i, j) not in kept:
+                    common = tokens[i] & tokens[j]
+                    kept[(i, j)] = similarity(i, j, math.fsum(idf[t] for t in common))
+    pairs = [(i, j, score) for (i, j), score in kept.items()]
+    pairs.sort(key=lambda p: (-p[2], p[0], p[1]))
+    return pairs
+
+
+def stance_candidate_pairs(
+    claims: Sequence[Mapping[str, Any]],
+) -> list[tuple[int, int, float]]:
+    """Topic stance pairs: lexical similarity plus distinctive terms or numbers at any score.
+
+    This is the pre-v4 cluster rule. Insight clustering no longer uses it because
+    its anchor postings grow quadratically with the claim count.
+    """
     tokens = [content_tokens(c["text"]) for c in claims]
     postings = defaultdict(list)
     numbers = defaultdict(list)
@@ -529,7 +593,7 @@ def candidate_pairs(claims: Sequence[Mapping[str, Any]]) -> list[tuple[int, int,
         common = overlap[i, j]
         union = len(tokens[i]) + len(tokens[j]) - common
         score = common / union if union else 0.0
-        if score >= PAIR_JACCARD or (i, j) in anchors:
+        if score >= STANCE_PAIR_JACCARD or (i, j) in anchors:
             pairs.append((i, j, score))
     pairs.sort(key=lambda p: (-p[2], p[0], p[1]))
     return pairs
@@ -544,8 +608,16 @@ def cluster_claims(
     exact_duplicates: bool = False,
     checkpoint: Mapping[str, Any] | None = None,
     record_progress: Callable[[dict[str, Any]], None] | None = None,
+    announce: Callable[[str], None] | None = None,
+    workers: int = 1,
 ) -> tuple[list[list[str]], int]:
-    """Union-find over exact duplicates and model-confirmed equivalent pairs."""
+    """Union-find over exact duplicates and model-confirmed equivalent pairs.
+
+    Candidates are judged in rounds of ``workers`` batches. Each round filters its
+    batches against the clusters as they stood when the round began, judges the
+    batches concurrently, and applies the merges in batch order, so the result does
+    not depend on thread timing. Progress is recorded after every round.
+    """
     parent = list(range(len(claims)))
 
     def find(i: int) -> int:
@@ -600,13 +672,8 @@ def cluster_claims(
                 }
             )
 
-    record()
-    for candidates in _batches(pairs[scanned:], BATCH):
-        batch = [(i, j) for i, j in candidates if find(i) != find(j)]
-        if not batch:
-            scanned += len(candidates)
-            record()
-            continue
+    def request(batch: Sequence[tuple[int, int]]) -> tuple[list[str], dict[str, Any]]:
+        """Labels and the blinded payload for one batch of pairs."""
         labels = [f"p{n + 1}" for n in range(len(batch))]
         payload = {
             "instructions": EQUIVALENT,
@@ -615,13 +682,72 @@ def cluster_claims(
             "response_contract": {"same": {lab: "<0 or 1>" for lab in labels}},
         }
         assert_blind(payload, arm_ids)
-        same = _ask(model, payload, _binary_map("same", labels))
-        for lab, (i, j) in zip(labels, batch):
-            if same[lab]:
-                parent[find(j)] = find(i)
-        judged += len(batch)
-        scanned += len(candidates)
-        record()
+        return labels, payload
+
+    if announce is not None:
+        remaining = -(-(len(pairs) - scanned) // BATCH)
+        announce(
+            f"{len(reps)} distinct claims, {len(pairs)} candidate pairs, "
+            f"up to {remaining} judge calls"
+            + (f" (resuming after {scanned} pairs)" if scanned else "")
+        )
+    record()
+    width = max(1, workers)
+    pool = ThreadPoolExecutor(max_workers=width) if width > 1 else None
+    try:
+        while scanned < len(pairs):
+            chunks = [
+                pairs[start : min(start + BATCH, len(pairs))]
+                for start in range(scanned, min(scanned + width * BATCH, len(pairs)), BATCH)
+            ]
+            # Filter against the clusters at the start of the round.
+            work = [[(i, j) for i, j in chunk if find(i) != find(j)] for chunk in chunks]
+            jobs = []
+            for batch in work:
+                if batch:
+                    labels, payload = request(batch)
+                    jobs.append((batch, labels, payload))
+            outcomes: list[tuple[Any, BaseException | None]] = []
+            if pool is None:
+                for _, labels, payload in jobs:
+                    try:
+                        outcomes.append((_ask(model, payload, _binary_map("same", labels)), None))
+                    except Exception as exc:
+                        outcomes.append((None, exc))
+                        break
+            else:
+                futures = [
+                    pool.submit(_ask, model, payload, _binary_map("same", labels))
+                    for _, labels, payload in jobs
+                ]
+                for future in futures:
+                    try:
+                        outcomes.append((future.result(), None))
+                    except Exception as exc:
+                        outcomes.append((None, exc))
+            # Apply in batch order, stopping at the first failure so a resume
+            # re-judges that batch and everything after it.
+            failure = None
+            job_at = 0
+            for chunk, batch in zip(chunks, work):
+                if batch:
+                    same, error = outcomes[job_at]
+                    if error is not None:
+                        failure = error
+                        break
+                    labels = jobs[job_at][1]
+                    for lab, (i, j) in zip(labels, batch):
+                        if same[lab]:
+                            parent[find(j)] = find(i)
+                    judged += len(batch)
+                    job_at += 1
+                scanned += len(chunk)
+            record()
+            if failure is not None:
+                raise failure
+    finally:
+        if pool is not None:
+            pool.shutdown(wait=True)
     return groups(), judged
 
 
@@ -811,7 +937,7 @@ def load_claims(
 
 
 def _cluster_digest(claims):
-    return _sha([(claim["id"], claim["text"]) for claim in claims])
+    return _sha([CLUSTER_VERSION, [(claim["id"], claim["text"]) for claim in claims]])
 
 
 def _meter_call(meter, instance, prices):
@@ -1020,8 +1146,11 @@ def grade_run(
         kind: str,
         record_reply: Callable[[Mapping[str, Any], Any], None] | None = None,
     ) -> Model:
-        if not hasattr(local, kind):
-            setattr(local, kind, (extractor if kind == "extractor" else judge)())
+        def instance_for_thread() -> Model:
+            # Cluster rounds judge on their own threads, each with its own model.
+            if not hasattr(local, kind):
+                setattr(local, kind, (extractor if kind == "extractor" else judge)())
+            return getattr(local, kind)
 
         def count_attempt():
             if before_model_call is not None:
@@ -1037,7 +1166,7 @@ def grade_run(
                 stats["model_calls"] += 1
 
         def call(payload):
-            instance = getattr(local, kind)
+            instance = instance_for_thread()
             count_attempt()
             try:
                 if isinstance(instance, HarnessJudgeTransport):
@@ -1073,6 +1202,8 @@ def grade_run(
         fn: Callable[[Any], None],
         jobs: Sequence[Any],
         questions_for_job: Callable[[Any], Iterable[str]],
+        *,
+        worker_limit: int = workers,
     ) -> None:
         def safe(job: Any) -> None:
             try:
@@ -1082,7 +1213,7 @@ def grade_run(
                 with lock:
                     errors.append(f"{label}: {exc}")
                     failed_questions.update(questions_for_job(job))
-        with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        with ThreadPoolExecutor(max_workers=max(1, worker_limit)) as pool:
             list(pool.map(safe, jobs))
 
     try:
@@ -1252,6 +1383,14 @@ def grade_run(
         )
 
         # 2. cluster
+        cluster_questions = sorted(claims.keys() - failed_questions)
+        # A judge batch may retry. Apply call limits in batch order, including retries.
+        cluster_slots = (
+            1 if max_model_calls is not None or before_model_call is not None else max(1, workers)
+        )
+        question_workers = min(cluster_slots, max(1, len(cluster_questions)))
+        cluster_workers = cluster_slots // question_workers
+
         def cluster(qid: str) -> None:
             out = gdir / "clusters" / f"{qid}.json"
             digest = _cluster_digest(claims[qid])
@@ -1266,9 +1405,6 @@ def grade_run(
             if checkpoint and not checkpoint["truncated"]:
                 return
             latest = {}
-            checkpoint_batches = (
-                max_model_calls is not None or before_model_call is not None
-            )
 
             def record(stats):
                 groups = stats.pop("groups")
@@ -1282,8 +1418,7 @@ def grade_run(
                         for n, g in enumerate(groups)
                     ],
                 )
-                if checkpoint_batches:
-                    save(out, latest)
+                save(out, latest)
 
             cluster_claims(
                 model("judge"),
@@ -1293,11 +1428,17 @@ def grade_run(
                 exact_duplicates=bool(topic),
                 checkpoint=checkpoint,
                 record_progress=record,
+                announce=(
+                    (lambda line: progress(f"cluster {qid}: {line}"))
+                    if progress
+                    else None
+                ),
+                workers=cluster_workers,
             )
-            if not checkpoint_batches:
-                save(out, latest)
 
-        parallel(cluster, sorted(claims.keys() - failed_questions), lambda qid: (qid,))
+        parallel(
+            cluster, cluster_questions, lambda qid: (qid,), worker_limit=question_workers,
+        )
         meta["cluster_version"] = CLUSTER_VERSION
 
         # 3. verify, once per cited page
