@@ -62,8 +62,7 @@ separate drift comparison.
 
 Pin Claude Code with `claude-sonnet-5-5` for the writer and extractor and `claude-opus-5-5` for the
 judge. Set the blind seed to **20261212**. The method pins below reflect the implementation and
-were approved by the operator as recorded under "Amendments before data collection", except the
-cluster pin `insight-cluster-v6`, whose approval is pending (see the SLOPT-18 amendment). Use
+were all approved by the operator, as recorded under "Amendments before data collection". Use
 `writer-v3`, `insight-run-v6`, `insight-native-v2`, `extract-v2` in per-result mode, `render-v6`,
 `insight-grade-v1`, `insight-cluster-v6`,
 `insight-verify-v2` and `insight-report-v5`. Save the exact supplied and reported model identities and
@@ -223,8 +222,11 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   `insight-cluster-v5` to `insight-cluster-v6`; the pin list in "Grading and budgets" is updated. A
   merge is also refused while any cached verdict says the surviving representative differs from a
   current member of the absorbed cluster; this correction was made before any v6 output was produced.
-  No study data had been collected or graded. Operator approval of the changed pin is pending until the
-  v6 validation is reviewed.
+  No study data had been collected or graded. The v6 validation on the smoke question (same 1,565
+  claims, only the clustering changed) measured within-cluster pairs judged different at 5.3% (v5:
+  17.7%) and judged-equivalent candidate pairs left in different clusters at 17.4% (v5: 13.6%). On
+  2026-12-13 at 21:07Z, before any study data was collected or graded, the operator approved the changed
+  pin: "approve cluster-v6".
 - **2026-12-13, Perplexity research arm swap.** The Q01 smoke measured `perplexity.research.ultra`
   (Agent API, effort `ultra`) at $5.28 on software-factories Q01 and $11.60 on practice Q01,
   against a $1.50 per-question estimate. At the mean of $8.44 per question, its 18 research cells

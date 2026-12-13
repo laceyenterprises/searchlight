@@ -539,8 +539,9 @@ only while the absorbed cluster is unchanged and the same representative still s
 probes were chosen; otherwise it is re-queued. A merge also never applies while any cached verdict
 says the surviving representative differs from any current member of the absorbed cluster, even a
 member that was not among this round's probes. The check runs when probes are planned, so a merge
-already known to fail is not probed again, and again when merges apply. A blocked merge therefore
-stays blocked if its absorbed cluster later gains members, or is absorbed into another cluster. Each
+already known to fail is not probed again, and again when merges apply. A blocked merge is refused
+again while the same representative survives, even if the absorbed cluster later gains members; if the
+roles later reverse, the new survivor is checked against its own known negatives. Each
 blocked (survivor, absorbed) pair is recorded once. The probes add at most two judgments per accepted
 representative pair. The `EQUIVALENT` prompt is unchanged. The checkpoint also records
 `probe_pairs_judged`, `merges_blocked_by_probe` and the blocked merges, and `pairs_judged` counts
