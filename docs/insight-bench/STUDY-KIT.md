@@ -118,6 +118,12 @@ extractor model and follow the normal study kit below for reporting and publishi
 
 ## 5. Run, grade, report, publish
 
+Before starting paid retrieval, install the PDF reader in the same environment
+as `sew`. Insight grading requires it even when there are no PDF citations. If
+you installed Searchlight with `pipx`, run `pipx inject searchlight 'pypdf>=4,<6'`.
+For a pip-managed installation, run `python -m pip install 'searchlight[pdf]'`
+in that environment.
+
 ```sh
 SEW_HARNESS_LIVE=1 sew insight run --set SET --extractor-model MODEL --max-usd N   # resumable, same day
 sew insight import --run RUN --arm ...                                             # optional

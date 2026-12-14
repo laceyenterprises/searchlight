@@ -118,6 +118,10 @@ class _MetaRefresh(HTMLParser):
         self.template_depth = 0
 
     def handle_starttag(self, tag, attrs):
+        # HTML ignores the self-closing slash on raw-text elements.
+        # HTMLParser only enters CDATA mode automatically for ordinary start tags.
+        if tag in self.CDATA_CONTENT_ELEMENTS:
+            self.set_cdata_mode(tag)
         if tag == "template":
             self.template_depth += 1
         if tag != "meta" or self.template_depth or self.content is not None:
@@ -150,6 +154,7 @@ def meta_refresh_target(markup: str) -> str | None:
 def _pdf_capture(data: bytes) -> dict:
     try:
         from pypdf import PdfReader
+        reader_info = pdf_reader_info()
     except ImportError:  # The optional ``pdf`` extra is not installed.
         return capture_failed("pdf_reader_missing")
     try:
@@ -162,11 +167,11 @@ def _pdf_capture(data: bytes) -> dict:
             if left <= 0:
                 break
     except Exception:  # Corrupt or encrypted PDF, or failed text extraction.
-        return capture_failed("pdf_unreadable")
+        return {**capture_failed("pdf_unreadable"), "pdf_reader": reader_info}
     text = "\n".join(parts)
     if not text.strip():  # For example, an image-only scan.
-        return capture_failed("pdf_unreadable")
-    return classify_text(text)
+        return {**capture_failed("pdf_unreadable"), "pdf_reader": reader_info}
+    return {**classify_text(text), "pdf_reader": reader_info}
 
 
 _PDF_HEADER_BYTES = 1024

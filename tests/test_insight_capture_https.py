@@ -251,6 +251,27 @@ def test_fractional_meta_refresh_respects_the_exact_delay_limit():
     assert capture.meta_refresh_target(_stub("/new", delay="5.00000000000000001")) is None
 
 
+@pytest.mark.parametrize("active", [False, True])
+def test_self_closing_script_refresh_is_inert(transport, active):
+    routes, opened, _, _ = transport
+    start, target = "https://example.org/start", "https://example.org/active"
+    markup = (
+        '<html><head><script/>'
+        '<meta http-equiv="refresh" content="0;url=/inert"></script>'
+    )
+    if active:
+        markup += '<meta http-equiv="refresh" content="0;url=/active">'
+        routes[target] = _Page()
+    routes[start] = _Page(markup + "</head></html>")
+
+    page = capture.capture_direct(start)
+    assert opened == ([start, target] if active else [start])
+    if active:
+        assert page["resolved_url"] == target
+    else:
+        assert page["reason"] == "near_empty"
+
+
 def test_meta_refresh_on_a_page_with_prose_is_not_followed(transport):
     routes, opened, _, _ = transport
     start = "https://factory.example.org/old"

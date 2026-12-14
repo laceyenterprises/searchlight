@@ -61,6 +61,7 @@ def test_pdf_capture_reads_text(content_type):
     assert page["status"] == "captured"
     assert "The trial recorded twelve completed jobs." in page["text"]
     assert "%PDF-" not in page["text"]
+    assert page["pdf_reader"] == capture.pdf_reader_info()
 
 
 def test_pdf_capture_without_extra(monkeypatch):
@@ -1003,3 +1004,52 @@ def test_grading_records_the_pdf_reader(tmp_path, monkeypatch):
     run, _, _ = _grade(tmp_path)
     meta = read_json(run / "grading/grading.json")
     assert meta["pdf_reader"] == {"name": "pypdf", "version": "9.9.9"}
+
+
+@pytest.mark.parametrize("previous_version", [None, "4.0.0", "5.0.0"])
+def test_regrade_checks_cached_pdf_reader(tmp_path, monkeypatch, previous_version):
+    run, _, _ = _grade(tmp_path)
+    url = "https://a.example/1"
+    path = Path("pages") / f"{report._verify_key(url)}.json"
+    previous = read_json(run / "grading" / path)
+    current_reader = {"name": "pypdf", "version": "5.0.0"}
+    monkeypatch.setattr(grade, "pdf_reader_info", lambda: current_reader)
+    if previous_version is None:
+        previous.pop("pdf_reader")
+    else:
+        previous["pdf_reader"] = {"name": "pypdf", "version": previous_version}
+    write_json(run / "grading" / path, previous)
+    seen = []
+
+    def capture_again(target):
+        seen.append(target)
+        return {**capture.classify_text(PAGES[target]), "pdf_reader": current_reader}
+
+    result = grade.regrade_run(
+        run,
+        extraction_version=grade.EXTRACT_V2,
+        extractor=lambda: FakeModel([]),
+        judge=lambda: FakeModel([]),
+        capture=capture_again,
+        workers=1,
+        set_root=tmp_path,
+        progress=None,
+    )
+    assert not result["errors"]
+    assert seen == ([] if previous_version == "5.0.0" else [url])
+    assert read_json(run / f"grading-{grade.EXTRACT_V2}" / path)["pdf_reader"] == current_reader
+    assert read_json(run / "grading" / path) == previous
+
+
+def test_report_rejects_mixed_verification_versions(tmp_path):
+    run, _, _ = _grade(tmp_path)
+    gdir = run / "grading"
+    path = gdir / "verify" / f"{report._verify_key('https://a.example/1')}.json"
+    record = read_json(path)
+    write_json(path, {**record, "version": "insight-verify-v3"})
+    assert {read_json(p)["version"] for p in (gdir / "verify").glob("*.json")} == {
+        "insight-verify-v3",
+        "insight-verify-v4",
+    }
+    with pytest.raises(grade.InsightError, match="finish grading or regrade"):
+        report.score(run, set_root=tmp_path)
