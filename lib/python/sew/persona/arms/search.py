@@ -338,7 +338,11 @@ def run_search_arm(
             empty,
             cost,
             (clock() - started) * 1000,
-            **_failure("search", limit=request_limit, timed_out=status == "timeout"),
+            **_failure(
+                "search",
+                limit=request_limit,
+                timed_out=response is None and status == "timeout",
+            ),
         )
     detail: dict[str, Any] = {}
     if profile.poll:

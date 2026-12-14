@@ -451,13 +451,14 @@ class StructuredArms:
             remaining = deadline - self.clock()
             if remaining <= 0:
                 raise _poll_timeout()
+            request_limit = min(30, remaining)
             response, error = send_http_request(
                 self.transport,
                 "GET",
                 url,
                 headers,
                 None,
-                timeout=min(30, remaining),
+                timeout=request_limit,
                 sleep=self.sleep,
                 retries=0,
             )
@@ -467,13 +468,27 @@ class StructuredArms:
                 break
             if attempt < 2:
                 self.sleep(min(2**attempt, max(0, deadline - self.clock())))
-        return self._response_body(response, error, stage="poll")
+        if deadline - self.clock() <= 0:
+            raise _poll_timeout()
+        return self._response_body(
+            response, error, stage="poll", request_limit=request_limit
+        )
 
     @staticmethod
     def _response_body(
-        response: HttpResponse | None, error: str | None, *, stage: str | None = None
+        response: HttpResponse | None,
+        error: str | None,
+        *,
+        stage: str,
+        request_limit: float,
     ) -> Mapping:
         if response is None:
+            if error == "timeout":
+                raise ArmError(
+                    "structured provider timeout",
+                    stage="timeout",
+                    timeout_seconds=request_limit,
+                )
             raise ArmError(f"structured provider {error}", stage=stage)
         if not 200 <= response.status_code < 300:
             raise ArmError(f"structured provider HTTP {response.status_code}", stage=stage)
@@ -495,6 +510,7 @@ class StructuredArms:
         cost = Cost(bound, None, "estimate")
         if not self.ledger.reserve(arm, bound):
             raise ArmError("structured call exceeds the spend budget")
+        request_limit = 30
         try:
             response, error = send_http_request(
                 self.transport,
@@ -502,7 +518,7 @@ class StructuredArms:
                 url,
                 headers,
                 body,
-                timeout=30,
+                timeout=request_limit,
                 sleep=self.sleep,
                 retries=0,
             )
@@ -510,7 +526,9 @@ class StructuredArms:
                 if response.status_code in _REJECTED_POST:
                     cost = Cost(0.0, None, "rejected")
                 cost = self._cost(obj(response.body), cost, firecrawl=firecrawl)
-            reply = self._response_body(response, error, stage="search")
+            reply = self._response_body(
+                response, error, stage="search", request_limit=request_limit
+            )
             if finish is not None:
                 reply = finish(reply)
                 if cost.basis == "estimate":

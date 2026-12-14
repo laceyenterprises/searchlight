@@ -24,6 +24,7 @@ from .billing import (
     JsonModel,
     Meter,
     MODEL_RATES,
+    SubscriptionLoginError,
     search_bounds,
     today,
 )
@@ -43,6 +44,7 @@ from .report import SCHEMA
 from .run import (
     Cell,
     _CREDENTIALS,
+    _WriterInterrupted,
     _execute_step,
     step_result,
     _task_request,
@@ -202,6 +204,7 @@ class _Research:
         written = None
         writer_failure = None
         writer_attempted = False
+        writer_blocked = False
 
         def safe(raw):
             return not unsafe_text(raw, self.credentials, self.plan.optouts)
@@ -225,7 +228,7 @@ class _Research:
             )
 
         def execute(step):
-            nonlocal written, writer_failure, writer_attempted
+            nonlocal written, writer_failure, writer_attempted, writer_blocked
             prof = self.plan.profiles.get(step)
             credential = prof.credential if prof else _CREDENTIALS[step]
             if credential not in self.credentials.credentials:
@@ -243,17 +246,27 @@ class _Research:
             if prof and prof.needs_writer:
                 if not writer_attempted:
                     writer_attempted = True
+
+                    def write(payload):
+                        try:
+                            return self.model.ask(payload, meter)
+                        except (CallBlocked, SubscriptionLoginError) as exc:
+                            raise _WriterInterrupted from exc
+
                     try:
                         written, writer_failure = write_queries_for(
                             query,
                             [prof],
-                            lambda payload: self.model.ask(payload, meter),
+                            write,
                             self.credentials,
                             self.plan.optouts,
                         )
-                    except CallBlocked as exc:
-                        # Query generation retries invalid replies, including ValueError.
-                        raise _WriterStopped from exc
+                    except _WriterInterrupted as exc:
+                        if isinstance(exc.__cause__, SubscriptionLoginError):
+                            raise exc.__cause__ from None
+                        writer_blocked = True
+                if writer_blocked:
+                    return step_result("blocked", [], [], "call_blocked")
                 if written is None:
                     if writer_failure is not None:
                         return writer_failure.result("blocked")
@@ -277,14 +290,8 @@ class _Research:
                 metrics_names=True,
             )
 
-        def attempt(step):
-            try:
-                return execute(step)
-            except _WriterStopped as exc:
-                raise exc.__cause__ from None
-
         records, _, outcomes = collect_steps(
-            plan, cell, steps, attempt, self.credentials, current_day=today
+            plan, cell, steps, execute, self.credentials, current_day=today
         )
         self.outcomes[cell.task].extend(outcomes)
         return records
@@ -307,10 +314,6 @@ class _Research:
             ):
                 by_profile[platform, handle, url].append(row)
         return sorted(by_profile.items())
-
-
-class _WriterStopped(Exception):
-    pass
 
 
 def _mkdir_pack(directory, created):

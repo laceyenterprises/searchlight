@@ -1365,6 +1365,39 @@ def _writer_setup(inputs, replies):
     return plan, credentials, cell, fake, model, directory
 
 
+@pytest.mark.parametrize(
+    "error_type", [billing.CallBlocked, billing.SubscriptionLoginError]
+)
+def test_research_writer_run_controls_are_not_retried(inputs, monkeypatch, error_type):
+    plan, credentials, cell, _, model, _ = _writer_setup(inputs, [])
+    execution = research._Execution(plan.optouts, plan.profiles, plan.tools, MODEL, DAY)
+    recipe = Recipe("test", None, "", {"discovery": (WRITER_ARM,)})
+    transport = Transport()
+    runner = research._Research(
+        execution, recipe, None, plan.arm_cap, credentials, transport, model, None
+    )
+    error = error_type("writer cannot dispatch")
+    calls = []
+
+    def refuse(payload, meter):
+        calls.append(payload)
+        raise error
+
+    monkeypatch.setattr(model, "ask", refuse)
+    if error_type is billing.SubscriptionLoginError:
+        with pytest.raises(billing.SubscriptionLoginError) as raised:
+            runner.cell(cell)
+        assert raised.value is error
+        assert not runner.outcomes
+    else:
+        assert runner.cell(cell) == []
+        assert runner.outcomes[cell.task] == [
+            {"arm": WRITER_ARM, "status": "blocked", "reason": "call_blocked"}
+        ]
+    assert len(calls) == 1
+    assert not transport.calls
+
+
 def _write(inputs, replies):
     plan, credentials, cell, fake, model, _ = _writer_setup(inputs, replies)
     meter = billing.Meter(None, WRITER_ARM, plan.arm_cap, DAY)

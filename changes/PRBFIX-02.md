@@ -8,11 +8,15 @@ defects remained. None of them measured a provider.
   queries: `query_writer_invalid_reply` (with content-free `reply_shapes`),
   `query_writer_unsafe_output` (with `filter`, `secret` or `unsafe_text`, never the text)
   and `query_writer_error` (with `error_class`). `query_writer_unavailable` now means only
-  that no writer was configured. `persona research` records the same reasons.
+  that no writer was configured. `persona research` records the same reasons. If the
+  shared writer hits the spend cap, its dependent steps record `call_blocked` without
+  retrying the writer. A signed-out subscription stops the run immediately.
 - **Failure detail.** A failed step saves `error_class` and `stage` (`search`, `post_step`,
-  `extract`, `poll`, `timeout`), plus `timeout_seconds` for a timeout. A reply that breaks the
-  JSON contract is now a `ModelReplyInvalid`, so a contract failure and a transport failure
-  are no longer the same `PersonaError`. No message, URL, query or reply is saved.
+  `extract`, `poll`, `timeout`), plus `timeout_seconds` when a client request limit or the
+  overall Parallel poll deadline elapses. HTTP responses carry no client timeout limit.
+  A reply that breaks the JSON contract is now a `ModelReplyInvalid`, so a contract
+  failure and a transport failure are no longer the same `PersonaError`. No message,
+  URL, query or reply is saved.
 - **`perplexity.sonar` retired.** Its profile is `default_arm: false`, so the persona bench
   no longer plans it (50 cells, not 55, for the synthetic study). The file stays because the
   answer-parser tests load it by name.

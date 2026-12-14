@@ -499,6 +499,28 @@ def test_failed_exa_fetch_is_not_successful_evidence(response, status, error, ba
     assert not model.payloads
 
 
+@pytest.mark.parametrize(
+    ("response", "error", "stage", "has_client_limit"),
+    [
+        (HttpResponse(408, {}), "http_408", "search", False),
+        (HttpResponse(504, {}), "http_504", "search", False),
+        (TimeoutError(), "timeout", "timeout", True),
+    ],
+)
+def test_initial_search_distinguishes_http_from_client_timeout(
+    response, error, stage, has_client_limit
+):
+    arm = "exa.search"
+    task = search.search_task("discovery", PERSONA)
+    model = Extractor([])
+    profile = search.load_search_profiles([arm])[arm]
+    result, _ = _run(arm, task, model, [(profile.endpoint, response)])
+    assert (result.status, result.error, result.stage) == ("timeout", error, stage)
+    expected_limit = profile.timeout_seconds if has_client_limit else None
+    assert result.timeout_seconds == expected_limit
+    assert not model.payloads
+
+
 @pytest.mark.parametrize("poll_error", ["poll_timeout", None])
 def test_missing_poll_response_fails_arm_without_extraction(monkeypatch, poll_error):
     monkeypatch.setattr(
