@@ -706,7 +706,12 @@ def test_stance_retries_invalid_labels_and_keeps_inventory(topic_grade_case):
 
 @pytest.mark.parametrize(
     ("reason", "retryable", "attempts"),
-    [("response_not_json", True, 2), ("timed_out", False, 1)],
+    [
+        ("response_not_json", True, 2),
+        ("timed_out", False, 2),
+        ("process_failed", False, 2),
+        ("response_not_object", False, 1),
+    ],
 )
 def test_stance_transport_failure_marks_question_incomplete(
     topic_grade_case, reason, retryable, attempts

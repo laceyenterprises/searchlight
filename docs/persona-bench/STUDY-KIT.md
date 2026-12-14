@@ -173,6 +173,12 @@ SEW_HARNESS_LIVE=1 sew persona grade --set synthetic-study --max-usd 150 --seed 
   ledger.
 - **Budget.** Work skipped for lack of budget is marked `ungraded`, with the reason. Reference reads made during
   grading happen only on the observation date.
+- **Page reads under load.** A cited-page read that fails for a transient reason (a reset connection, a timeout, a
+  busy host) is tried again. The final sweep retries transient reads and subscription model failures once.
+  A paid request already dispatched without a usable reply stays ungraded during the sweep. Reads are bounded by
+  UTC midnight of the observation day. The command prints a capture summary by reason. On a shared host, add
+  `--max-load L` (and optionally `--load-wait-seconds`, default 900) to `sew persona run` and `sew persona grade`:
+  workers wait, in 15-second steps and never past the observation day, while the 1-minute load average is above `L`.
 
 ### Grade on a subscription harness
 

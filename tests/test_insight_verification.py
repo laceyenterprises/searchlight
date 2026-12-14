@@ -12,6 +12,7 @@ from urllib.error import HTTPError
 import pytest
 
 from conftest import FakeModel, PAGES, _run
+from sew import page_capture
 from sew.cost_model import load_price_table, model_cost
 from sew.gap import calibrate
 from sew.insight import answers, capture, grade, report
@@ -561,7 +562,8 @@ def test_sanitize_cell_accepts_null_fields_and_clipped_item_without_url():
 
 
 @pytest.mark.parametrize("reason", ["fetch_failed", "http_429", "http_503", "http_404"])
-def test_capture_retries_only_transient_failures_across_passes(tmp_path, reason):
+def test_capture_retries_only_transient_failures_across_passes(tmp_path, reason, monkeypatch):
+    monkeypatch.setattr(page_capture, "sleep", lambda seconds: None)
     url = "https://a.example/1"
 
     def initial_capture(target):

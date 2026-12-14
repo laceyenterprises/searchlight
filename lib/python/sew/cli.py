@@ -9,7 +9,9 @@ import os
 import sys
 from pathlib import Path
 
-from . import broker_auth
+import functools
+
+from . import broker_auth, load_gate
 from . import harnesses as harness_registry
 from .harnesses.claude_code import SPEC as CLAUDE_CODE_SPEC
 from .host import HostUnavailable
@@ -656,6 +658,38 @@ def _claude_provider_auth(args, harnesses):
     return selected
 
 
+def _add_load_flags(parser):
+    parser.add_argument(
+        "--max-load",
+        type=float,
+        metavar="L",
+        help="wait while the 1-minute load average is above L before each capture, "
+        "judge call or arm (default: no limit)",
+    )
+    parser.add_argument(
+        "--load-wait-seconds",
+        type=float,
+        default=load_gate.DEFAULT_WAIT_SECONDS,
+        metavar="S",
+        help="longest one wait for --max-load, then go ahead (default: %(default)g)",
+    )
+
+
+def _gated(handler):
+    """Run a command with the optional host-load limit installed."""
+
+    @functools.wraps(handler)
+    def run(args):
+        try:
+            load_gate.validate(args.max_load, args.load_wait_seconds)
+        except ValueError as exc:
+            raise SchemaError(str(exc)) from None
+        with load_gate.installed(args.max_load, args.load_wait_seconds):
+            return handler(args)
+
+    return run
+
+
 def _persona_set_validate(args):
     from .persona.catalog import load_set
 
@@ -853,6 +887,7 @@ def _persona_grade(args):
                 subscription_only=True,
             )
 
+    capture = {}
     result = grade_run(
         study,
         directory,
@@ -863,9 +898,11 @@ def _persona_grade(args):
         extractor_harness=args.extractor_harness,
         extractor_model=args.extractor_model,
         harness_transport=factory,
+        capture_report=capture,
     )
     ungraded = sum(cell["status"] == "ungraded" for cell in result["cells"])
     print(f"Wrote {directory / 'grading' / 'grading.json'} ({ungraded} ungraded cells)")
+    print("Capture summary: " + json.dumps(capture, sort_keys=True))
     return 0
 
 
@@ -1976,7 +2013,8 @@ def build_parser() -> argparse.ArgumentParser:
     insight_run.add_argument(
         "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
     )
-    insight_run.set_defaults(func=_insight_run)
+    _add_load_flags(insight_run)
+    insight_run.set_defaults(func=_gated(_insight_run))
     insight_reconcile = insight_sub.add_parser(
         "reconcile",
         help="record verified spend for an ambiguous cell without replaying it",
@@ -2033,7 +2071,8 @@ def build_parser() -> argparse.ArgumentParser:
             choices=EXTRACT_MODES,
             help="new extract-v2 trees default to per-result",
         )
-        command.set_defaults(func=_insight_grade)
+        _add_load_flags(command)
+        command.set_defaults(func=_gated(_insight_grade))
     insight_grade.add_argument(
         "--extraction",
         choices=EXTRACT_VERSIONS,
@@ -2231,7 +2270,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--seed", type=int, help="blinding shuffle seed (recorded)"
     )
     topic_grade.add_argument("--workers", type=int, default=4)
-    topic_grade.set_defaults(func=_topic_grade)
+    _add_load_flags(topic_grade)
+    topic_grade.set_defaults(func=_gated(_topic_grade))
     topic_brief.add_argument("--out", help="output directory (default: <run>/brief)")
     topic_brief.add_argument(
         "--style",
@@ -2378,7 +2418,8 @@ def build_parser() -> argparse.ArgumentParser:
     persona_run.add_argument(
         "--approved-plan", type=Path, help="reviewed JSON output from --dry-run"
     )
-    persona_run.set_defaults(func=_persona_run)
+    _add_load_flags(persona_run)
+    persona_run.set_defaults(func=_gated(_persona_run))
     persona_grade = persona_sub.add_parser(
         "grade", help="score a completed persona run"
     )
@@ -2413,7 +2454,8 @@ def build_parser() -> argparse.ArgumentParser:
     persona_grade.add_argument(
         "--judge-timeout-seconds", type=float, default=DEFAULT_JUDGE_TIMEOUT_SECONDS
     )
-    persona_grade.set_defaults(func=_persona_grade)
+    _add_load_flags(persona_grade)
+    persona_grade.set_defaults(func=_gated(_persona_grade))
     persona_report = persona_sub.add_parser(
         "report", help="render a graded persona study offline"
     )

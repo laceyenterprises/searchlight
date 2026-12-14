@@ -277,6 +277,28 @@ enforces these rules:
      Pages that refuse automated fetching (HTTP 403), render only with JavaScript, or are
      videos remain unverifiable. The capture identifies itself honestly and does not imitate a
      browser.
+   - Each page is fetched in a child process, and a failure is a typed `reason` on the page
+     record, never a lost message. Permanent reasons are `tls_error`, `blocked_address` (the host
+     resolves to a non-public address), `source_too_large`, other `http_4xx`, `bot_challenge`,
+     `near_empty` and the `pdf_*` reasons. They are tried once and reused when grading resumes.
+     Transient reasons are `connection_failed`, `fetch_timeout`, `http_429`, `http_5xx`,
+     `capture_worker_failed` (the child crashed or could not start; the record names the
+     exception class and a scrubbed last stderr line) and `capture_worker_timeout` (the child
+     did not finish start-up). The 30-second fetch deadline starts when the child reports it is
+     ready, and start-up has its own 30-second bound, so a slow start on a busy host is not
+     counted as a slow site. A transient page is retried up to two more times, after about 2 s
+     and then about 8 s. Start-up, fetch and backoff share a 120-second budget, with optional
+     host-load waits outside that budget. The record keeps `attempts` and
+     the reason of each failed attempt. `grade` and `regrade` then try each page and question
+     that still ended transient once more, in the same process, before the result is written,
+     and print a capture summary: counts by reason, transient apart from permanent. A record that
+     predates typed reasons (`fetch_failed`) is fetched again on resume. None of this changes
+     what a captured page contains: the same fetch, parser and limits give the same text.
+   - On a shared host, `--max-load L` (with `--load-wait-seconds S`, default 900) makes `run`,
+     `grade` and `regrade` wait, in 15-second steps, while the 1-minute load average is above
+     `L` before each capture, judge call or native arm. After `S` seconds a worker goes ahead
+     anyway, so load never fails a run. A judge call on a subscription harness that times out
+     or whose process fails gets one more attempt; a paid API call is never retried.
    - A claim is unsupported when its captured page was judged and did not support it.
 6. **Blind valuation.**
    - Judging payloads carry no arm labels, and `assert_blind` refuses one that does.

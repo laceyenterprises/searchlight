@@ -132,6 +132,10 @@ sew insight report --run RUN                                                    
 sew insight publish --run RUN --to reports/YYYY-MM-DD-SLUG/
 ```
 
+- **`--max-load`.** On a shared host, add `--max-load L` (for example the core count) to `run`, `grade`
+  and `regrade`. Workers then wait while the 1-minute load average is above `L`, for at most
+  `--load-wait-seconds` (default 900) per wait, before each page capture, judge call or native arm. It never
+  fails a run. [Capture and retries](README.md#fairness-rules)
 - **`grade`** records the extraction version and mode. Fresh grades use extract-v2 with
   per-result extraction for search cells. Use the same method across the study.
   [Extraction and stored-run regrading](README.md#extraction)

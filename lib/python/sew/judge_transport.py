@@ -16,7 +16,7 @@ from typing import Any
 
 from .harness import HarnessRunConfig
 from .arms import prepare_arm_spawn
-from . import broker_auth
+from . import broker_auth, load_gate
 from .backoff import bounded_exponential_delay
 from .live_harness import (
     ClaudeCodeProtocol,
@@ -37,6 +37,18 @@ from .live_harness import (
 # ceiling; operators can lower it with ``--judge-max-tokens``.
 DEFAULT_JUDGE_MAX_TOTAL_TOKENS = 300_000
 DEFAULT_JUDGE_TIMEOUT_SECONDS = 300.0
+# A spawn that fails for lack of a process slot or memory, a CLI that produces no
+# model event before the boot deadline, and a broker that is briefly unreachable
+# all happen before any model work: the call is tried again within its deadline.
+PRELAUNCH_RETRY_ERRNOS = frozenset({errno.EAGAIN, errno.ENOMEM})
+MAX_BOOT_RETRIES = 2
+MAX_BROKER_RETRIES = 3
+# A harness call that ends in one of these may pass on another try. Insight and
+# topic ``_ask`` give it one more attempt; the grade sweeps try a failed step once more.
+HARNESS_RETRY_REASONS = frozenset({"timed_out", "process_failed"})
+TRANSIENT_JUDGE_REASONS = HARNESS_RETRY_REASONS | {
+    "subscription_login_check_transient_failure"
+}
 SUBSCRIPTION_LOGIN_ERRORS = frozenset(
     {
         "subscription_login_required",
@@ -162,6 +174,8 @@ class HarnessJudgeTransport:
             reply_options["preserve_payload_order"] = True
         if record_reply is not None:
             reply_options["record_reply"] = record_reply
+        if before_retry is not None:
+            reply_options["before_relaunch"] = before_retry
         try:
             return self._call_once(payload, **reply_options)
         except JudgeTransportError:
@@ -210,6 +224,7 @@ class HarnessJudgeTransport:
         before_dispatch: Callable[[], None] | None = None,
         preserve_payload_order: bool = False,
         record_reply: Callable[[str], None] | None = None,
+        before_relaunch: Callable[[], None] | None = None,
     ) -> Mapping[str, Any]:
         max_total_tokens = (
             self.max_total_tokens if max_total_tokens is None else max_total_tokens
@@ -247,22 +262,32 @@ class HarnessJudgeTransport:
                 raise ValueError("--claude-broker-provider requires broker auth")
             surface = prepare_arm_spawn(config, cwd, os.environ, harness_auth=auth_source)
             config = replace(config, harness_args=surface.harness_args, env=dict(surface.env))
-            try:
-                if auth_source == "broker":
+            def refresh_broker_auth():
+                try:
                     if self.harness_id == "claude-code":
-                        auth_env = broker_auth.claude_code_env(
-                            cwd / "broker-log",
-                            model_id=self.model_id,
-                            provider=self.claude_broker_provider,
+                        auth_env = self._broker_call(
+                            lambda remaining: broker_auth.claude_code_env(
+                                cwd / "broker-log",
+                                model_id=self.model_id,
+                                provider=self.claude_broker_provider,
+                                timeout_seconds=remaining,
+                            ),
+                            deadline,
                         )
                         self.broker_provider = getattr(auth_env, "metadata", {}).get(
                             "provider"
                         )
-                        broker_tokens.append(auth_env["ANTHROPIC_AUTH_TOKEN"])
-                        config = replace(config, env={**config.env, **auth_env})
+                        token = auth_env["ANTHROPIC_AUTH_TOKEN"]
+                        broker_tokens.append(token)
+                        child_env["ANTHROPIC_AUTH_TOKEN"] = token
                     else:
                         codex_home = Path(surface.env["CODEX_HOME"])
-                        broker_auth.codex_home_auth(codex_home, cwd / "broker-log")
+                        self._broker_call(
+                            lambda remaining: broker_auth.codex_home_auth(
+                                codex_home, cwd / "broker-log", timeout_seconds=remaining
+                            ),
+                            deadline,
+                        )
                         tokens = json.loads((codex_home / "auth.json").read_text(encoding="utf-8"))[
                             "tokens"
                         ]
@@ -271,14 +296,15 @@ class HarnessJudgeTransport:
                             for key in ("access_token", "id_token")
                             if isinstance(value := tokens.get(key), str) and value
                         )
-            except broker_auth.BrokerAuthError:
-                diagnostic = cwd / "broker-log" / f"{self.harness_id}-broker-auth-stderr.log"
-                detail = (
-                    scrub_text(diagnostic.read_text(encoding="utf-8", errors="replace"))[:300]
-                    if diagnostic.is_file()
-                    else "broker credential unavailable"
-                )
-                self._fail(f"harness_auth_failed: {detail}", tuple(broker_tokens))
+                except broker_auth.BrokerAuthError:
+                    diagnostic = cwd / "broker-log" / f"{self.harness_id}-broker-auth-stderr.log"
+                    detail = (
+                        scrub_text(diagnostic.read_text(encoding="utf-8", errors="replace"))[:300]
+                        if diagnostic.is_file()
+                        else "broker credential unavailable"
+                    )
+                    self._fail(f"harness_auth_failed: {detail}", tuple(broker_tokens))
+
             binary = resolve_binary(config, os.environ)
             argv = protocol.argv(binary, config, cwd / "last.txt")
             if self.harness_id == "claude-code":
@@ -312,11 +338,7 @@ class HarnessJudgeTransport:
                     child_env.pop(key, None)
                 if self.harness_id == "claude-code":
                     argv += ["--setting-sources", ""]
-                    if auth_source == "broker":
-                        child_env["ANTHROPIC_AUTH_TOKEN"] = auth_env[
-                            "ANTHROPIC_AUTH_TOKEN"
-                        ]
-                    else:
+                    if auth_source != "broker":
                         self._check_claude_subscription(
                             binary, cwd, child_env, deadline
                         )
@@ -327,16 +349,19 @@ class HarnessJudgeTransport:
                         "-c",
                         'cli_auth_credentials_store="file"',
                     ]
-            retry = 0
+            retry = boot_retries = 0
             while True:
+                if deadline - time.monotonic() <= 0:
+                    self._fail("timed_out")
+                # Waiting for the host to quieten does not use up the call's deadline.
+                deadline += load_gate.wait()
+                if auth_source == "broker":
+                    refresh_broker_auth()
+                if before_dispatch is not None:
+                    before_dispatch()
                 timeout_seconds = deadline - time.monotonic()
                 if timeout_seconds <= 0:
                     self._fail("timed_out")
-                if before_dispatch is not None:
-                    before_dispatch()
-                    timeout_seconds = deadline - time.monotonic()
-                    if timeout_seconds <= 0:
-                        self._fail("timed_out")
                 outcome = spawn_and_capture(
                     argv,
                     prompt=prompt,
@@ -347,13 +372,34 @@ class HarnessJudgeTransport:
                     ),
                     protocol=protocol,
                 )
-                if outcome.spawn_errno != errno.EAGAIN:
+                if outcome.spawn_errno in PRELAUNCH_RETRY_ERRNOS:
+                    delay = bounded_exponential_delay(
+                        retry, base_seconds=0.1, max_seconds=2
+                    )
+                    retry += 1
+                    relaunched = False  # Nothing started, so nothing to count.
+                elif (
+                    outcome.boot_timed_out
+                    and not outcome.events
+                    and boot_retries < MAX_BOOT_RETRIES
+                ):
+                    # The CLI never reached the model: a loaded host starts slowly.
+                    delay = bounded_exponential_delay(
+                        boot_retries, base_seconds=0.1, max_seconds=2
+                    )
+                    boot_retries += 1
+                    relaunched = True
+                else:
                     break
-                delay = bounded_exponential_delay(retry, base_seconds=0.1, max_seconds=2)
                 if delay >= deadline - time.monotonic():
+                    if relaunched:
+                        break  # Out of time: report the boot failure itself.
                     self._fail("timed_out")
                 time.sleep(delay)
-                retry += 1
+                if relaunched:
+                    self.attempts += 1
+                    if before_relaunch is not None:
+                        before_relaunch()
             secrets = tuple(broker_tokens)
             # spawn_and_capture wraps each stream event as {"received_at", "event"};
             # the protocol summarizers read the bare events, as the arm path does
@@ -399,6 +445,29 @@ class HarnessJudgeTransport:
             self._fail("dimensions_unexpected_fields", secrets)
         return response
 
+    def _broker_call(self, fetch, deadline):
+        """Fetch a broker credential, trying again while the broker is briefly unavailable."""
+        retry = 0
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                self._fail("timed_out")
+            try:
+                return fetch(remaining)
+            except broker_auth.BrokerAuthError as exc:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    self._fail("timed_out")
+                delay = bounded_exponential_delay(retry, base_seconds=0.5, max_seconds=4)
+                if (
+                    not exc.transient
+                    or retry >= MAX_BROKER_RETRIES
+                    or delay >= remaining
+                ):
+                    raise
+                time.sleep(delay)
+                retry += 1
+
     def _check_claude_subscription(self, binary, cwd, env, deadline):
         argv = [binary, "--setting-sources", "", "auth", "status", "--json"]
         retry = 0
@@ -415,7 +484,7 @@ class HarnessJudgeTransport:
             except subprocess.TimeoutExpired:
                 pass
             except OSError as exc:
-                if exc.errno not in {errno.EAGAIN, errno.EINTR, errno.ETIMEDOUT}:
+                if exc.errno not in {*PRELAUNCH_RETRY_ERRNOS, errno.EINTR, errno.ETIMEDOUT}:
                     self._fail("subscription_login_check_failed")
             delay = bounded_exponential_delay(retry, base_seconds=0.1, max_seconds=2)
             remaining = deadline - time.monotonic()

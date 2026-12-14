@@ -31,14 +31,20 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 from urllib.parse import parse_qsl, urlsplit
 
+from .. import page_capture
 from ..cost_model import load_price_table, model_cost
 from ..judge import BlindingError
-from ..judge_transport import HarnessJudgeTransport, JudgeTransportError
+from ..judge_transport import (
+    HARNESS_RETRY_REASONS,
+    TRANSIENT_JUDGE_REASONS,
+    HarnessJudgeTransport,
+    JudgeTransportError,
+)
 from . import answers
 from .capture import (
-    capture_failed,
     capture_page,
-    classify_text,
+    capture_with_retries,
+    failed_reason,
     is_grounding_redirect,
     page_capture_status,
     pdf_reader_info,
@@ -147,21 +153,56 @@ def redact_brands(text: str, arms: Iterable[str], keep: str) -> str:
 
 
 def _ask(model: Model, payload: Mapping[str, Any], check: Callable[[Any], Any]) -> Any:
-    """One model call, retried once on a malformed reply."""
+    """One model call, retried once on a malformed reply, and once more when a
+    subscription harness times out or its process fails. A paid API model is never
+    retried here: only a harness transport raises ``JudgeTransportError``."""
     error: Exception | None = None
-    for _ in range(2):
+    replies, harness = 2, 1
+    while replies:
         try:
             reply = model(copy.deepcopy(dict(payload)))
         except JudgeTransportError as exc:
+            error = exc
+            if str(exc) in HARNESS_RETRY_REASONS and harness:
+                harness -= 1
+                continue
             if not exc.retryable_reply:
                 raise InsightError(f"model reply unusable: {exc}") from exc
-            error = exc
+            replies -= 1
             continue
         try:
             return check(reply)
         except _REPLY_ERRORS as exc:
             error = exc
+            replies -= 1
     raise InsightError(f"model reply unusable: {type(error).__name__}: {error}")
+
+
+def capture_summary(pages: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
+    """Counts of page outcomes by reason, transient ones apart from permanent ones.
+
+    Read after the sweep, so a transient reason is one that stayed transient. The
+    summary is printed with the command result and never enters a pin or digest.
+    """
+    captured, transient, permanent = 0, Counter(), Counter()
+    for page in pages:
+        reason = failed_reason(page)
+        if reason is None:
+            captured += page.get("status") == "captured"
+        elif page_capture.is_transient(reason):
+            transient[reason] += 1
+        else:
+            permanent[reason] += 1
+    return {
+        "captured": captured,
+        "transient": dict(sorted(transient.items())),
+        "permanent": dict(sorted(permanent.items())),
+    }
+
+
+def _transient_failure(exc: BaseException) -> bool:
+    cause = exc if isinstance(exc, JudgeTransportError) else exc.__cause__
+    return isinstance(cause, JudgeTransportError) and str(cause) in TRANSIENT_JUDGE_REASONS
 
 
 def _binary_map(key: str, labels: Sequence[str]) -> Callable[[Any], dict[str, int]]:
@@ -1331,9 +1372,17 @@ def _reusable_page(
     page = read_json(path)
     if page.get("url") != url or not _current_capture_method(page, pdf_reader):
         return None
-    if re.fullmatch(r"fetch_failed|http_429|http_5[0-9]{2}", page.get("reason") or ""):
+    # A transient failure is captured again on the next pass. So is a record that
+    # predates typed failures (``fetch_failed``). Permanent outcomes are reused.
+    reason = page.get("reason") or ""
+    if reason == "fetch_failed" or page_capture.is_transient(reason):
         return None
     return page
+
+
+def _digest_page(page: Mapping[str, Any]) -> dict[str, Any]:
+    """The page as verification digests it: retry bookkeeping is not evidence."""
+    return {k: v for k, v in page.items() if k not in ("attempts", "attempt_reasons")}
 
 
 def _current_capture_method(page: Mapping[str, Any], pdf_reader: dict[str, str]) -> bool:
@@ -1365,8 +1414,13 @@ def grade_run(
     grading: str = "grading",
     fresh_tree: bool = False,
     max_model_calls: int | None = None,
+    sweep: bool = True,
 ) -> dict[str, Any]:
-    """Grade a run. ``extractor`` and ``judge`` build one model per worker thread."""
+    """Grade a run. ``extractor`` and ``judge`` build one model per worker thread.
+
+    With ``sweep`` (the default) every page and question that ended on a transient
+    outcome gets one more attempt in this process before the result is written.
+    """
     pdf_reader = require_pdf_reader()  # Before any tree is created or page captured.
     manifest = read_json(run_dir / "manifest.json")
     iset = insight_set or load_set(manifest["set_id"], set_root)
@@ -1407,6 +1461,10 @@ def grade_run(
     arm_ids = sorted(manifest["profiles"])
     errors: list[str] = []
     failed_questions: set[str] = set()
+    # (message, questions, transient) for every failed job, so a sweep can drop
+    # the transient ones and keep the rest.
+    failures: list[tuple[str, frozenset[str], bool]] = []
+    sweep_pages: set[str] = set()
     stats = {"model_calls": 0}
     fd = os.open(gdir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
@@ -1570,298 +1628,346 @@ def grade_run(
                 with lock:
                     errors.append(f"{label}: {exc}")
                     failed_questions.update(questions_for_job(job))
+                    failures.append(
+                        (
+                            errors[-1],
+                            frozenset(questions_for_job(job)),
+                            _transient_failure(exc),
+                        )
+                    )
         with ThreadPoolExecutor(max_workers=max(1, worker_limit)) as pool:
             list(pool.map(safe, jobs))
 
     try:
-        # 1. extract
-        def extract(path: Path) -> None:
-            record = read_cell(path)
-            out = gdir / "extract" / record["question_id"] / f"{record['arm_id']}.json"
-            digest = _sha(record)
-            rendered = answers.render(record) if _has_answer_material(record) else None
-            render_sha = (
-                _sha([rendered.answer_text, rendered.sources, rendered.render])
-                if rendered
-                else None
-            )
-            if out.is_file():
-                cached = read_json(out)
-                if (
-                    cached.get("cell_sha") == digest
-                    and cached.get("question_id") == record["question_id"]
-                    and cached.get("arm_id") == record["arm_id"]
-                    and cached.get("render_sha") == render_sha
-                ):
-                    return
-                out.unlink()
-            question = iset.question(record["question_id"])["text"]
-            artifact = {
-                "question_id": record["question_id"],
-                "arm_id": record["arm_id"],
-                "cell_sha": digest,
-            }
-            recorder = None
-            if extraction_version == EXTRACT_V2:
-                profile = manifest["profiles"][record["arm_id"]].get("profile", {})
-                if not record.get("kind") and profile.get("operation"):
-                    kind = profile.get("kind") or (
-                        "results" if profile["operation"] == "search" else "answer"
-                    )
-                    record["kind"] = kind
-                raw_path = out.parent / RAW_REPLIES / out.name
-                attempts = []
+        for sweeping in (False, True):
+            if sweeping:
+                # One more attempt for what ended on a transient outcome: drop those
+                # failures, and redo only the artifacts they left missing or stale.
+                with lock:
+                    kept = [f for f in failures if not f[2]]
+                    failures[:] = kept
+                    errors[:] = [message for message, _, _ in kept]
+                    failed_questions.clear()
+                    failed_questions.update(q for _, qs, _ in kept for q in qs)
 
-                def recorder(payload, reply):
-                    attempts.append(
-                        {
-                            "sources": [s["n"] for s in payload["sources"]],
-                            "reply": reply,
-                        }
-                    )
-                    write_json(
-                        raw_path, {"cell_sha": digest, "attempts": attempts}, private=True
-                    )
-
-            if rendered is not None:
-                artifact["render_sha"] = render_sha
-                artifact["render"] = rendered.render
-                record["_rendered_answer"] = rendered
-            artifact["claims"] = extract_cell(
-                model("extractor", recorder),
-                question,
-                record,
-                extraction_version=extraction_version,
-                extract_mode=extract_mode,
-            )
-            save(out, artifact)
-
-        parallel(extract, cells, lambda path: (path.parent.name,))
-        claims = load_claims(
-            run_dir,
-            grading=grading,
-            current_cells=current_cells
-            if manifest.get("version") == RUN_VERSION
-            else None,
-        )
-
-        by_url: dict[str, set[str]] = {}
-        questions_by_url: dict[str, set[str]] = {}
-        late_cells: set[str] = set()
-
-        def page_path(url: str) -> Path:
-            key = hashlib.sha256(url.encode()).hexdigest()[:20]
-            return gdir / "pages" / f"{key}.json"
-
-        def reusable_page(url: str) -> dict[str, Any] | None:
-            return _reusable_page(page_path(url), url, pdf_reader)
-
-        grounding_pages: dict[str, dict[str, Any] | None] = {}
-        started_day = date.fromisoformat(started_at[:10])
-        for qid, qclaims in claims.items():
-            if qid in failed_questions:
-                continue
-            for c in qclaims:
-                if url := c.get("url"):
-                    by_url.setdefault(url, set()).add(c["text"])
-                    questions_by_url.setdefault(url, set()).add(qid)
-                    if is_grounding_redirect(url):
-                        cell_day = str(cell_dates.get((qid, c["arm_id"])) or "")[:10]
-                        if url not in grounding_pages:
-                            grounding_pages[url] = reusable_page(url)
-                        if grounding_pages[url] is not None:
-                            continue
-                        if (
-                            cell_day
-                            and (started_day - date.fromisoformat(cell_day)).days > 7
-                        ):
-                            late_cells.add(f"{qid}/{c['arm_id']}")
-        if late_cells:
-            warning = (
-                "Google grounding redirects may have expired. Grading started more than seven days "
-                f"after these cells ran: {', '.join(sorted(late_cells))}."
-            )
-            warnings.append(warning)
-            if progress:
-                progress(warning)
-
-        def archive_evidence(path: Path, record: Mapping[str, Any]) -> None:
-            # A content-addressed copy survives retries and later reader changes.
-            archived = gdir / "verification-history" / path.parent.name / path.stem
-            save(archived / f"{_sha(record)}.json", record, durable=True)
-
-        def ensure_page(url: str) -> dict[str, Any]:
-            path = page_path(url)
-            page = (
-                grounding_pages[url] if url in grounding_pages else reusable_page(url)
-            )
-            if page is not None:
-                return page
-            if path.is_file():
-                previous = read_json(path)
-                if not _current_capture_method(previous, pdf_reader):
-                    archive_evidence(path, previous)
-                    verdict_path = gdir / "verify" / path.name
-                    if verdict_path.is_file():
-                        archive_evidence(verdict_path, read_json(verdict_path))
-            try:
-                result = (capture or _default_capture)(url)
-                page = classify_text(result) if isinstance(result, str) else result
-            except (
-                Exception
-            ) as exc:  # An unreadable page is evidence of a capture failure.
-                page = {**capture_failed("fetch_failed"), "error": type(exc).__name__}
-            page = {
-                **page,
-                "url": url,
-                "capture_date": page.get("capture_date") or now()[:10],
-                "version": VERIFY_VERSION,
-                "pdf_reader": page.get("pdf_reader"),
-            }
-            save(path, page)
-            return page
-
-        # Resolve temporary links as soon as their citations are known, before
-        # any equivalence or verification judge calls can delay the fetch.
-        def capture_grounding(url: str) -> None:
-            grounding_pages[url] = ensure_page(url)
-
-        parallel(
-            capture_grounding, sorted(grounding_pages), questions_by_url.__getitem__
-        )
-
-        # 2. cluster
-        pending_clusters = {}
-        for qid in sorted(claims.keys() - failed_questions):
-            out = gdir / "clusters" / f"{qid}.json"
-            digest = _cluster_digest(claims[qid])
-            checkpoint = read_json(out) if out.is_file() else {}
-            if (
-                checkpoint.get("digest") != digest
-                or checkpoint.get("version") != CLUSTER_VERSION
-            ):
-                checkpoint = {}
-                out.unlink(missing_ok=True)
-                (gdir / "judge" / f"{qid}.json").unlink(missing_ok=True)
-            if not checkpoint or checkpoint["truncated"]:
-                pending_clusters[qid] = (out, digest, checkpoint)
-
-        # A judge batch may retry. Apply call limits in batch order, including retries.
-        cluster_slots = (
-            1 if max_model_calls is not None or before_model_call is not None else max(1, workers)
-        )
-        question_workers = min(cluster_slots, max(1, len(pending_clusters)))
-        cluster_workers = cluster_slots // question_workers
-
-        def cluster(qid: str) -> None:
-            out, digest, checkpoint = pending_clusters[qid]
-            latest = {}
-
-            def record(stats):
-                groups = stats.pop("groups")
-                reps = stats.pop("representatives")
-                latest.update(
-                    digest=digest,
-                    version=CLUSTER_VERSION,
-                    **stats,
-                    pairs_checked=stats["pairs_judged"],
-                    clusters=[
-                        {"id": f"{qid}-k{n + 1}", "members": g, "representative": r}
-                        for n, (g, r) in enumerate(zip(groups, reps))
-                    ],
-                )
-                save(out, latest)
-
-            cluster_claims(
-                model("judge"),
-                claims[qid],
-                rng=rng(qid, "pairs"),
-                arm_ids=arm_ids,
-                exact_duplicates=bool(topic),
-                checkpoint=checkpoint,
-                record_progress=record,
-                announce=(
-                    (lambda line: progress(f"cluster {qid}: {line}"))
-                    if progress
+            # 1. extract
+            def extract(path: Path) -> None:
+                record = read_cell(path)
+                out = gdir / "extract" / record["question_id"] / f"{record['arm_id']}.json"
+                digest = _sha(record)
+                rendered = answers.render(record) if _has_answer_material(record) else None
+                render_sha = (
+                    _sha([rendered.answer_text, rendered.sources, rendered.render])
+                    if rendered
                     else None
-                ),
-                workers=cluster_workers,
+                )
+                if out.is_file():
+                    cached = read_json(out)
+                    if (
+                        cached.get("cell_sha") == digest
+                        and cached.get("question_id") == record["question_id"]
+                        and cached.get("arm_id") == record["arm_id"]
+                        and cached.get("render_sha") == render_sha
+                    ):
+                        return
+                    out.unlink()
+                question = iset.question(record["question_id"])["text"]
+                artifact = {
+                    "question_id": record["question_id"],
+                    "arm_id": record["arm_id"],
+                    "cell_sha": digest,
+                }
+                recorder = None
+                if extraction_version == EXTRACT_V2:
+                    profile = manifest["profiles"][record["arm_id"]].get("profile", {})
+                    if not record.get("kind") and profile.get("operation"):
+                        kind = profile.get("kind") or (
+                            "results" if profile["operation"] == "search" else "answer"
+                        )
+                        record["kind"] = kind
+                    raw_path = out.parent / RAW_REPLIES / out.name
+                    attempts = []
+
+                    def recorder(payload, reply):
+                        attempts.append(
+                            {
+                                "sources": [s["n"] for s in payload["sources"]],
+                                "reply": reply,
+                            }
+                        )
+                        write_json(
+                            raw_path, {"cell_sha": digest, "attempts": attempts}, private=True
+                        )
+
+                if rendered is not None:
+                    artifact["render_sha"] = render_sha
+                    artifact["render"] = rendered.render
+                    record["_rendered_answer"] = rendered
+                artifact["claims"] = extract_cell(
+                    model("extractor", recorder),
+                    question,
+                    record,
+                    extraction_version=extraction_version,
+                    extract_mode=extract_mode,
+                )
+                save(out, artifact)
+
+            parallel(
+                extract,
+                [p for p in cells if p.parent.name not in failed_questions],
+                lambda path: (path.parent.name,),
+            )
+            claims = load_claims(
+                run_dir,
+                grading=grading,
+                current_cells=current_cells
+                if manifest.get("version") == RUN_VERSION
+                else None,
             )
 
-        parallel(
-            cluster, pending_clusters, lambda qid: (qid,), worker_limit=question_workers,
-        )
-        meta["cluster_version"] = CLUSTER_VERSION
+            by_url: dict[str, set[str]] = {}
+            questions_by_url: dict[str, set[str]] = {}
+            late_cells: set[str] = set()
 
-        # 3. verify, once per cited page
-        def verify(url: str) -> None:
-            key = hashlib.sha256(url.encode()).hexdigest()[:20]
-            out = gdir / "verify" / f"{key}.json"
-            texts = sorted(by_url[url])
-            page = grounding_pages.get(url) or ensure_page(url)
-            digest = _sha([VERIFY_VERSION, texts, page])
-            if out.is_file():
-                record = read_json(out)
-                # A record from another verify version judged another capture.
+            def page_path(url: str) -> Path:
+                key = hashlib.sha256(url.encode()).hexdigest()[:20]
+                return gdir / "pages" / f"{key}.json"
+
+            def reusable_page(url: str) -> dict[str, Any] | None:
+                return _reusable_page(page_path(url), url, pdf_reader)
+
+            grounding_pages: dict[str, dict[str, Any] | None] = {}
+            started_day = date.fromisoformat(started_at[:10])
+            for qid, qclaims in claims.items():
+                if qid in failed_questions:
+                    continue
+                for c in qclaims:
+                    if url := c.get("url"):
+                        by_url.setdefault(url, set()).add(c["text"])
+                        questions_by_url.setdefault(url, set()).add(qid)
+                        if is_grounding_redirect(url):
+                            cell_day = str(cell_dates.get((qid, c["arm_id"])) or "")[:10]
+                            if url not in grounding_pages:
+                                grounding_pages[url] = reusable_page(url)
+                            if grounding_pages[url] is not None:
+                                continue
+                            if (
+                                cell_day
+                                and (started_day - date.fromisoformat(cell_day)).days > 7
+                            ):
+                                late_cells.add(f"{qid}/{c['arm_id']}")
+            if late_cells and not sweeping:
+                warning = (
+                    "Google grounding redirects may have expired. Grading started more than seven days "
+                    f"after these cells ran: {', '.join(sorted(late_cells))}."
+                )
+                warnings.append(warning)
+                if progress:
+                    progress(warning)
+
+            def archive_evidence(path: Path, record: Mapping[str, Any]) -> None:
+                # A content-addressed copy survives retries and later reader changes.
+                archived = gdir / "verification-history" / path.parent.name / path.stem
+                save(archived / f"{_sha(record)}.json", record, durable=True)
+
+            def ensure_page(url: str) -> dict[str, Any]:
+                path = page_path(url)
+                page = (
+                    grounding_pages[url] if url in grounding_pages else reusable_page(url)
+                )
+                if page is not None:
+                    return page
+                if path.is_file():
+                    previous = read_json(path)
+                    if not _current_capture_method(previous, pdf_reader):
+                        archive_evidence(path, previous)
+                        verdict_path = gdir / "verify" / path.name
+                        if verdict_path.is_file():
+                            archive_evidence(verdict_path, read_json(verdict_path))
+                # The sweep gives a page that already failed transiently one more attempt.
+                page = capture_with_retries(
+                    capture or _default_capture,
+                    url,
+                    **({"delays": ()} if url in sweep_pages else {}),
+                )
+                if url in sweep_pages and path.is_file():
+                    # Keep the history of the attempts that made this page a sweep case.
+                    earlier = read_json(path)
+                    reasons = [
+                        *earlier.get("attempt_reasons", []),
+                        *page.get("attempt_reasons", []),
+                    ]
+                    page["attempts"] += earlier.get("attempts", 1)
+                    if reasons:
+                        page["attempt_reasons"] = reasons
+                page = {
+                    **page,
+                    "url": url,
+                    "capture_date": page.get("capture_date") or now()[:10],
+                    "version": VERIFY_VERSION,
+                    "pdf_reader": page.get("pdf_reader"),
+                }
+                save(path, page)
+                return page
+
+            # Resolve temporary links as soon as their citations are known, before
+            # any equivalence or verification judge calls can delay the fetch.
+            def capture_grounding(url: str) -> None:
+                grounding_pages[url] = ensure_page(url)
+
+            parallel(
+                capture_grounding, sorted(grounding_pages), questions_by_url.__getitem__
+            )
+
+            # 2. cluster
+            pending_clusters = {}
+            for qid in sorted(claims.keys() - failed_questions):
+                out = gdir / "clusters" / f"{qid}.json"
+                digest = _cluster_digest(claims[qid])
+                checkpoint = read_json(out) if out.is_file() else {}
                 if (
-                    record.get("version") == VERIFY_VERSION
-                    and record.get("digest") == digest
+                    checkpoint.get("digest") != digest
+                    or checkpoint.get("version") != CLUSTER_VERSION
+                ):
+                    checkpoint = {}
+                    out.unlink(missing_ok=True)
+                    (gdir / "judge" / f"{qid}.json").unlink(missing_ok=True)
+                if not checkpoint or checkpoint["truncated"]:
+                    pending_clusters[qid] = (out, digest, checkpoint)
+
+            # A judge batch may retry. Apply call limits in batch order, including retries.
+            cluster_slots = (
+                1 if max_model_calls is not None or before_model_call is not None else max(1, workers)
+            )
+            question_workers = min(cluster_slots, max(1, len(pending_clusters)))
+            cluster_workers = cluster_slots // question_workers
+
+            def cluster(qid: str) -> None:
+                out, digest, checkpoint = pending_clusters[qid]
+                latest = {}
+
+                def record(stats):
+                    groups = stats.pop("groups")
+                    reps = stats.pop("representatives")
+                    latest.update(
+                        digest=digest,
+                        version=CLUSTER_VERSION,
+                        **stats,
+                        pairs_checked=stats["pairs_judged"],
+                        clusters=[
+                            {"id": f"{qid}-k{n + 1}", "members": g, "representative": r}
+                            for n, (g, r) in enumerate(zip(groups, reps))
+                        ],
+                    )
+                    save(out, latest)
+
+                cluster_claims(
+                    model("judge"),
+                    claims[qid],
+                    rng=rng(qid, "pairs"),
+                    arm_ids=arm_ids,
+                    exact_duplicates=bool(topic),
+                    checkpoint=checkpoint,
+                    record_progress=record,
+                    announce=(
+                        (lambda line: progress(f"cluster {qid}: {line}"))
+                        if progress
+                        else None
+                    ),
+                    workers=cluster_workers,
+                )
+
+            parallel(
+                cluster, pending_clusters, lambda qid: (qid,), worker_limit=question_workers,
+            )
+            meta["cluster_version"] = CLUSTER_VERSION
+
+            # 3. verify, once per cited page
+            def verify(url: str) -> None:
+                key = hashlib.sha256(url.encode()).hexdigest()[:20]
+                out = gdir / "verify" / f"{key}.json"
+                texts = sorted(by_url[url])
+                page = grounding_pages.get(url) or ensure_page(url)
+                digest = _sha([VERIFY_VERSION, texts, _digest_page(page)])
+                if out.is_file():
+                    record = read_json(out)
+                    # A record from another verify version judged another capture.
+                    if (
+                        record.get("version") == VERIFY_VERSION
+                        and record.get("digest") == digest
+                    ):
+                        return
+                    if record.get("version") != VERIFY_VERSION:
+                        archive_evidence(out, record)
+                out.unlink(
+                    missing_ok=True
+                )  # A failed re-judge must not leave old verdicts active.
+                verdicts = (verify_page(model("judge"), page["text"], texts, rng=rng(key), arm_ids=arm_ids)
+                            if page["status"] == "captured" else {t: None for t in texts})
+                save(
+                    out,
+                    {
+                        "url": url,
+                        "digest": digest,
+                        "capture": page_capture_status(page),
+                        "resolved_url": page.get("resolved_url"),
+                        "version": VERIFY_VERSION,
+                        "verdicts": verdicts,
+                    },
+                )
+
+            parallel(verify, sorted(by_url), questions_by_url.__getitem__)
+            meta["verify_version"] = VERIFY_VERSION
+
+            # 4. value the clusters that have at least one supported claim
+            def value(qid: str) -> None:
+                path = gdir / "clusters" / f"{qid}.json"
+                if not path.is_file():
+                    return
+                cluster_doc = read_json(path)
+                if (
+                    cluster_doc.get("truncated")
+                    or cluster_doc.get("version") != CLUSTER_VERSION
+                    or cluster_doc.get("digest") != _cluster_digest(claims[qid])
                 ):
                     return
-                if record.get("version") != VERIFY_VERSION:
-                    archive_evidence(out, record)
-            out.unlink(
-                missing_ok=True
-            )  # A failed re-judge must not leave old verdicts active.
-            verdicts = (verify_page(model("judge"), page["text"], texts, rng=rng(key), arm_ids=arm_ids)
-                        if page["status"] == "captured" else {t: None for t in texts})
-            save(
-                out,
-                {
-                    "url": url,
-                    "digest": digest,
-                    "capture": page_capture_status(page),
-                    "resolved_url": page.get("resolved_url"),
-                    "version": VERIFY_VERSION,
-                    "verdicts": verdicts,
-                },
+                texts = judged_texts(cluster_doc, claims[qid], support, qid)
+                out = gdir / "judge" / f"{qid}.json"
+                digest = judge_digest(texts, iset)
+                if out.is_file() and read_json(out).get("digest") == digest:
+                    return
+                values = value_findings(model("judge"), texts, question=iset.question(qid)["text"],
+                                        context=iset.context, baseline=iset.baseline,
+                                        rng=rng(qid, "value"), arm_ids=arm_ids) if texts else {}
+                save(
+                    out,
+                    {
+                        "digest": digest,
+                        "values": values,
+                        "text_digests": judged_text_digests(texts),
+                    },
+                )
+
+            if value_arms:
+                support = supported_claims(run_dir, claims, grading=grading)
+                parallel(value, sorted(claims.keys() - failed_questions), lambda qid: (qid,))
+
+            if sweeping or not sweep:
+                break
+            sweep_pages.update(
+                url
+                for url in by_url
+                if page_path(url).is_file()
+                and page_capture.is_transient(read_json(page_path(url)).get("reason"))
             )
-
-        parallel(verify, sorted(by_url), questions_by_url.__getitem__)
-        meta["verify_version"] = VERIFY_VERSION
-
-        # 4. value the clusters that have at least one supported claim
-        def value(qid: str) -> None:
-            path = gdir / "clusters" / f"{qid}.json"
-            if not path.is_file():
-                return
-            cluster_doc = read_json(path)
-            if (
-                cluster_doc.get("truncated")
-                or cluster_doc.get("version") != CLUSTER_VERSION
-                or cluster_doc.get("digest") != _cluster_digest(claims[qid])
-            ):
-                return
-            texts = judged_texts(cluster_doc, claims[qid], support, qid)
-            out = gdir / "judge" / f"{qid}.json"
-            digest = judge_digest(texts, iset)
-            if out.is_file() and read_json(out).get("digest") == digest:
-                return
-            values = value_findings(model("judge"), texts, question=iset.question(qid)["text"],
-                                    context=iset.context, baseline=iset.baseline,
-                                    rng=rng(qid, "value"), arm_ids=arm_ids) if texts else {}
-            save(
-                out,
-                {
-                    "digest": digest,
-                    "values": values,
-                    "text_digests": judged_text_digests(texts),
-                },
-            )
-
-        if value_arms:
-            support = supported_claims(run_dir, claims, grading=grading)
-            parallel(value, sorted(claims.keys() - failed_questions), lambda qid: (qid,))
+            if not sweep_pages and not any(f[2] for f in failures):
+                break
+            if progress:
+                progress(
+                    f"sweep: {len(sweep_pages)} pages and "
+                    f"{len(set().union(*(f[1] for f in failures if f[2])))} questions "
+                    "ended on a transient outcome; trying each once more"
+                )
     finally:
         try:
             meta["capture_warnings"] = list(
@@ -1883,7 +1989,12 @@ def grade_run(
         "model_calls": stats["model_calls"],
         "errors": errors,
         "warnings": warnings,
+        "capture": capture_summary(
+            read_json(page_path(url)) for url in by_url if page_path(url).is_file()
+        ),
     }
+    if sweep_pages:
+        summary["capture"]["swept_pages"] = len(sweep_pages)
     if topic:
         summary["incomplete_questions"] = sorted(failed_questions)
     if progress:

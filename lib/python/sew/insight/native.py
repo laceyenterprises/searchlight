@@ -13,7 +13,7 @@ from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .. import broker_auth
+from .. import broker_auth, load_gate
 from ..arms import audit_transcript, prepare_arm_spawn, provider_tool_calls
 from ..cost_model import load_price_table, model_cost
 from ..harnesses import codex as codex_harness
@@ -351,6 +351,7 @@ def harness_cell(
             for name in ("HOME", "CLAUDE_CONFIG_DIR"):
                 if value := os.environ.get(name):
                     env[name] = value
+        load_gate.wait()  # Wait before obtaining per-spawn credentials.
         if auth_mode == "broker":
             try:
                 if codex:

@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from .. import load_gate
 from ..harness import HarnessRunConfig
 from ..harnesses import grok as grok_harness
 from ..live_harness import (
@@ -134,6 +135,7 @@ def grok_cell(profile, record, *, prompt, clock):
             ):
                 del env[name]
         env.update(HOME=directory, TMPDIR=directory, GROK_HOME=login_home)
+        load_gate.wait()  # With --max-load, start only when the host is quiet.
         outcome = spawn_and_capture(
             [
                 "grok",

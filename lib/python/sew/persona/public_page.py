@@ -5,13 +5,15 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import subprocess
 import sys
-from dataclasses import asdict, dataclass
+from collections.abc import Callable
+from dataclasses import asdict, dataclass, replace
+from datetime import UTC, datetime, time, timedelta
 from html.parser import HTMLParser
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
+from .. import page_capture
 from ..gap.calibrate import _open_source, _source_bytes
 from ..gap.source_text import readable_text
 from .policy import public_reference_url
@@ -36,6 +38,33 @@ class PageSnapshot:
     content_sha256: str
     followers: int | None
     subscribers: int | None
+
+
+@dataclass(frozen=True)
+class PageFailure:
+    """A page read that failed for a typed reason, as opposed to one with nothing to read.
+
+    ``None`` stays what it was: the page is not eligible, robots.txt or the
+    site refuses it, or it is gone. A failure names the cause, and a transient
+    one can be tried again.
+    """
+
+    reason: str
+    error: str | None = None
+    detail: str | None = None
+    attempts: int = 1
+    attempt_reasons: tuple[str, ...] = ()
+
+    @property
+    def transient(self) -> bool:
+        return page_capture.is_transient(self.reason)
+
+    def record(self) -> dict:
+        out = {"reason": self.reason, "attempts": self.attempts}
+        out.update({k: v for k in ("error", "detail") if (v := getattr(self, k))})
+        if self.attempt_reasons:
+            out["attempt_reasons"] = list(self.attempt_reasons)
+        return out
 
 
 def _robots_allows(text: str, path: str) -> bool:
@@ -157,6 +186,8 @@ def _allowed_page(url: str) -> bytes | None:
         robots = _read_page(f"https://{parts.netloc}/robots.txt").decode("utf-8")
     except HTTPError as exc:
         exc.close()
+        if reason := page_capture.http_failure_reason(exc.code):
+            raise page_capture.CaptureFailure(reason) from None
         if exc.code not in (404, 410):
             return None
         robots = ""
@@ -166,6 +197,8 @@ def _allowed_page(url: str) -> bytes | None:
         return _read_page(url)
     except HTTPError as exc:
         exc.close()
+        if reason := page_capture.http_failure_reason(exc.code):
+            raise page_capture.CaptureFailure(reason) from None
         return None
 
 
@@ -184,47 +217,89 @@ def capture_page_direct(url: str) -> PageSnapshot | None:
 
 
 def _capture(url: str, *args: str):
+    """One read in a bounded child process: the result, ``None``, or a ``PageFailure``."""
     if not eligible_page(url):
         return None
     # A whole-worker deadline also bounds DNS and slow reads. Raw page content
     # stays in the worker and only the typed metrics and digest cross stdout.
+    result = page_capture.run_child(
+        [sys.executable, "-m", "sew.persona.public_page", *args], url
+    )
+    if result.payload is None:
+        return PageFailure(result.reason, result.error, result.detail)
     try:
-        result = subprocess.run(
-            [sys.executable, "-m", "sew.persona.public_page", *args],
-            input=url.encode(),
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            timeout=30,
-            check=True,
-        )
-    except (OSError, subprocess.SubprocessError):
-        return None
-    return json.loads(result.stdout)
+        output = json.loads(result.payload)
+    except ValueError:
+        return PageFailure("capture_worker_failed", "InvalidOutput")
+    if isinstance(output, dict) and "failure" in output:
+        return PageFailure(str(output["failure"]))
+    return output
 
 
-def capture_page(url: str) -> PageSnapshot | None:
+def capture_page(url: str) -> PageSnapshot | PageFailure | None:
     output = _capture(url)
+    if isinstance(output, PageFailure):
+        return output
     return PageSnapshot(**output) if output else None
 
 
-def capture_page_text(url: str) -> str | None:
+def capture_page_text(url: str) -> str | PageFailure | None:
     """Read a cited page for grading without retaining a copy on disk."""
     return _capture(url, "text")
 
 
-if __name__ == "__main__":
-    try:
-        url = sys.stdin.read()
-        if sys.argv[1:] == ["text"]:
-            raw = _allowed_page(url)
-            output = (
-                readable_text(raw.decode("utf-8", errors="replace"))[:16000]
-                if raw
-                else None
-            )
-        else:
+def read_with_retries(
+    read: Callable[[str], object],
+    url: str,
+    *,
+    keep_going: Callable[[], bool] | None = None,
+    delays: tuple[float, ...] = page_capture.RETRY_DELAYS,
+):
+    """``read(url)``, tried again while it fails transiently and ``keep_going`` holds.
+
+    Pass the observation-day check as ``keep_going``: a read bound to a day is
+    never retried once the day has ended. A failure comes back with its attempts.
+    """
+
+    def reason(result) -> str | None:
+        return result.reason if isinstance(result, PageFailure) else None
+
+    stop_at = float("inf")
+    if keep_going is not None:
+        if not keep_going():
+            return PageFailure("observation_day_ended", attempts=0)
+        now = datetime.now(UTC)
+        midnight = datetime.combine(now.date() + timedelta(days=1), time(), UTC)
+        stop_at = page_capture.monotonic() + (midnight - now).total_seconds()
+    result, attempts, reasons = page_capture.with_retries(
+        lambda: read(url), reason, keep_going=keep_going, delays=delays, stop_at=stop_at
+    )
+    if keep_going is not None and not keep_going() and not isinstance(result, PageFailure):
+        result = PageFailure("observation_day_ended")
+    if isinstance(result, PageFailure):
+        result = replace(result, attempts=attempts, attempt_reasons=tuple(reasons))
+    return result
+
+
+def _main() -> None:
+    mode = "text" if sys.argv[1:] == ["text"] else "snapshot"
+
+    def work(url: str):
+        try:
+            if mode == "text":
+                raw = _allowed_page(url)
+                return (
+                    readable_text(raw.decode("utf-8", errors="replace"))[:16000]
+                    if raw
+                    else None
+                )
             snapshot = capture_page_direct(url)
-            output = asdict(snapshot) if snapshot else None
-    except (OSError, ValueError, RecursionError):
-        output = None
-    print(json.dumps(output))
+            return asdict(snapshot) if snapshot else None
+        except RecursionError:  # A page too deeply nested to read has nothing to read.
+            return None
+
+    page_capture.serve(work, lambda reason: {"failure": reason})
+
+
+if __name__ == "__main__":
+    _main()

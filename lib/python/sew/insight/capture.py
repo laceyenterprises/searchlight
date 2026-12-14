@@ -4,20 +4,22 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import time
 import zlib
 from decimal import Decimal
 from html import unescape
 from html.parser import HTMLParser
 from io import BytesIO
+from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
+from .. import page_capture
 from ..gap.calibrate import (
     SOURCE_CAPTURE_LIMIT,
     SourceRedirect,
     SourceTooLarge,
-    _capture_source,
     _decode_content,
     _decode_source_text,
     _source_bytes,
@@ -33,8 +35,9 @@ PDF_CAPTURE_LIMIT = 20_000_000
 META_REFRESH_MAX_SECONDS = 5
 RETRY_AFTER_MAX_SECONDS = 8
 RETRY_AFTER_DEFAULT_SECONDS = 4
-# The capture subprocess is killed at 30 seconds. A rate-limited page is retried
-# only when the wait still leaves room for a full second attempt.
+# The fetch deadline is 30 seconds from the moment the capture child is ready. A
+# rate-limited page is retried only when the wait still leaves room for a full
+# second attempt.
 RETRY_WAIT_BUDGET_SECONDS = 15
 _BARE_LOGIN = re.compile(r"(?:log ?in|sign ?in)", re.I)
 _TITLE = re.compile(r"<title\b[^>]*>(.*?)</title\s*>", re.I | re.S)
@@ -343,5 +346,66 @@ def capture_direct(url: str) -> dict:
     raise AssertionError("unreachable")
 
 
-def capture_page(url: str) -> dict:
-    return json.loads(_capture_source(url, insight=True))
+def _child_command() -> list[str]:
+    return [
+        sys.executable,
+        "-c",
+        "import sys; sys.path.insert(0, sys.argv[1]); "
+        "from sew.insight.capture import child_main; child_main()",
+        str(Path(__file__).resolve().parents[2]),
+    ]
+
+
+def child_main() -> None:
+    """Run in the capture child. An expected network failure is a typed result."""
+    page_capture.serve(capture_direct, capture_failed)
+
+
+def capture_page(
+    url: str,
+    *,
+    startup_seconds: float = page_capture.STARTUP_SECONDS,
+    fetch_seconds: float = page_capture.FETCH_SECONDS,
+) -> dict:
+    """One capture attempt in a child process. It records a failure and never raises one."""
+    result = page_capture.run_child(
+        _child_command(), url, startup_seconds=startup_seconds, fetch_seconds=fetch_seconds
+    )
+    if result.payload is None:
+        return {**capture_failed(result.reason), **result.failure()}
+    try:
+        page = json.loads(result.payload)
+        if not isinstance(page, dict):
+            raise ValueError("capture result is not an object")
+    except ValueError:
+        return {**capture_failed("capture_worker_failed"), "error": "InvalidOutput"}
+    return page
+
+
+def failed_reason(page: dict) -> str | None:
+    return page.get("reason") if page.get("status") == "capture_failed" else None
+
+
+def capture_with_retries(
+    capture, url: str, *, keep_going=None, delays=page_capture.RETRY_DELAYS
+) -> dict:
+    """``capture(url)`` as a page, retried on a transient failure.
+
+    Records ``attempts`` and the reason of each failed attempt. A capture that
+    raises (a custom callable; ``capture_page`` does not) is a
+    ``capture_worker_failed`` attempt that names the exception class.
+    """
+
+    def attempt() -> dict:
+        try:
+            result = capture(url)
+            return classify_text(result) if isinstance(result, str) else dict(result)
+        except Exception as exc:  # An unreadable page is evidence of a capture failure.
+            return {**capture_failed("capture_worker_failed"), "error": type(exc).__name__}
+
+    page, attempts, reasons = page_capture.with_retries(
+        attempt, failed_reason, keep_going=keep_going, delays=delays
+    )
+    if "attempts" in page:  # A record reused from an earlier tree keeps its own history.
+        return page
+    return {**page, "attempts": attempts, **({"attempt_reasons": reasons} if reasons else {})}

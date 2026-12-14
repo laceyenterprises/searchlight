@@ -196,7 +196,7 @@ study merges.
 <state>/persona/runs/<set-id>/   the study directory, shared by every stage (or --run-dir)
   spend.sqlite3        the study ledger: the approved cap, every reservation and charge, the pinned identity
   truth.jsonl          reference values with field, subject, value, as_of, source URL and tier
-  public-pages.json    content hashes of the public pages the reference fetcher read
+  public-pages.json    content hashes of the public pages the reference fetcher read, and the reason for any it could not
   manifest.json        set, profile and recipe digests, observation date, extractor model, caps
   cells/<cell>/<arm>.json   each cell's filtered request, allowed evidence, per-step status and reason code, cost and latency
   imports.json         imported arms

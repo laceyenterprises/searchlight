@@ -251,11 +251,10 @@ def test_judge_broker_token_is_redacted_from_output_and_errors(monkeypatch) -> N
     monkeypatch.setenv("CLAUDE_MODEL_ID", "environment-model")
     monkeypatch.setenv("CLAUDE_BROKER_PROVIDER", "claude-code")
 
-    def fetch(_log_dir, **selectors):
-        assert selectors == {
-            "model_id": "claude-opus-5-5",
-            "provider": "claude-code-corp",
-        }
+    def fetch(_log_dir, *, model_id, provider, timeout_seconds):
+        assert model_id == "claude-opus-5-5"
+        assert provider == "claude-code-corp"
+        assert 0 < timeout_seconds <= transport.timeout_seconds
         return broker_auth.BrokerClaudeEnv(token, "abc123", "soon", "claude-code-corp")
 
     monkeypatch.setattr(broker_auth, "claude_code_env", fetch)

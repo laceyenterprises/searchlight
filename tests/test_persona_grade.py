@@ -1217,12 +1217,13 @@ def test_cli_subscription_dispatch_after_auth(
         if argv[0] != str(child) or "auth" not in argv:
             return run(argv, **kwargs)
         auth_calls.append(kwargs["timeout"])
+        if scenario == "exhausted":
+            elapsed += kwargs["timeout"]
+            raise subprocess.TimeoutExpired(argv, kwargs["timeout"])
         if len(auth_calls) == 1:
             if scenario == "eagain":
                 raise BlockingIOError(errno.EAGAIN, "fixture launch failure")
-            if scenario in {"timeout", "exhausted"}:
-                if scenario == "exhausted":
-                    elapsed += kwargs["timeout"]
+            if scenario == "timeout":
                 raise subprocess.TimeoutExpired(argv, kwargs["timeout"])
         result = run(argv, **kwargs)
         if scenario == "account_rollover":
@@ -1291,7 +1292,8 @@ def test_cli_subscription_dispatch_after_auth(
         assert result["grading"]["claude_broker_provider"] == "claude-code"
     else:
         assert not broker_calls
-        assert len(auth_calls) == (2 if scenario in {"eagain", "timeout"} else 1)
+        expected_probes = 2 if scenario in {"eagain", "timeout", "exhausted"} else 1
+        assert len(auth_calls) == expected_probes
     assert ledger.total() == 0
 
 
