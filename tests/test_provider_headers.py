@@ -218,8 +218,7 @@ def test_cell_bundle_never_contains_header_value(
             assert FAKE_KEY.encode() not in artifact.read_bytes()
 
 
-@pytest.mark.parametrize("header_value", ["", "Bearer "])
-def test_empty_header_token_preserves_cell_output(tmp_path, monkeypatch, header_value):
+def test_empty_header_value_preserves_cell_output(tmp_path, monkeypatch):
     def capture(argv, **kwargs):
         (kwargs["provisional_meters_path"].parent / "echo.json").write_text(
             json.dumps({"answer": "abc"})
@@ -246,7 +245,7 @@ def test_empty_header_token_preserves_cell_output(tmp_path, monkeypatch, header_
     monkeypatch.setattr(live_harness, "spawn_and_capture", capture)
     monkeypatch.setattr(live_harness, "provider_available", lambda *args, **kwargs: True)
     result = live_harness.run_live_harness(
-        config(tmp_path, "claude-code", header_value=header_value),
+        config(tmp_path, "claude-code", header_value=""),
         tmp_path / "out",
         environ={"SEW_HARNESS_LIVE": "1", "PATH": "/usr/bin:/bin"},
     )
@@ -264,6 +263,20 @@ def test_empty_header_token_preserves_cell_output(tmp_path, monkeypatch, header_
     assert (result.bundle_dir / "artifacts/harness-stderr.txt").read_text().strip() == (
         "ordinary stderr"
     )
+
+
+def test_bare_bearer_header_is_refused_before_capture(tmp_path, monkeypatch):
+    def capture(*args, **kwargs):
+        pytest.fail("a bearer header without a token must be refused before capture")
+
+    monkeypatch.setattr(live_harness, "spawn_and_capture", capture)
+    with pytest.raises(live_harness.LiveHarnessRefused, match="external provider header token"):
+        live_harness.run_live_harness(
+            config(tmp_path, "claude-code", header_value="Bearer "),
+            tmp_path / "out",
+            environ={"SEW_HARNESS_LIVE": "1", "PATH": "/usr/bin:/bin"},
+        )
+    assert not (tmp_path / "out").exists()
 
 
 def test_binary_artifact_still_checked_for_secret_material(tmp_path):

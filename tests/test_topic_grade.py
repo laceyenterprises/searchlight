@@ -9,11 +9,12 @@ import pytest
 import yaml
 from conftest import KEYS, Transport, _profiles
 
-from sew import cli
+from sew import cli, judge_transport
 from sew.catalog import module_root
 from sew.insight import grade as ins
 from sew.insight.run import read_json, write_json
-from sew.judge_transport import JudgeTransportError
+from sew.judge_transport import HarnessJudgeTransport, JudgeTransportError
+from sew.live_harness import ProcessOutcome
 from sew.providers import CredentialResolver, HttpResponse
 from sew.topic.artifacts import sha256
 from sew.topic.brief import brief_topic_run
@@ -862,3 +863,30 @@ def test_claim_kind_batches_bound_the_judge_input(tmp_path):
     assert read_json(tmp_path / "claim-kinds/schedule.json")["kinds"] == dict.fromkeys(
         clusters, "opinion"
     )
+
+
+
+def test_stance_boot_relaunch_is_refused_at_the_persisted_cap(topic_grade_case, monkeypatch):
+    run_dir, _, _, _, grade = topic_grade_case
+    baseline = grade()
+    (run_dir / "grading/stance/hours.json").unlink()
+    cap = baseline["model_calls_used"] + 1
+    launches = []
+
+    def spawn(*args, **kwargs):
+        launches.append(args)
+        return ProcessOutcome(boot_timed_out=True, exit_code=-9)
+
+    monkeypatch.setattr(judge_transport, "spawn_and_capture", spawn)
+    judge = HarnessJudgeTransport(
+        "claude-code", contract="json", harness_auth="account", retry_non_json=False,
+    )
+    method_path = run_dir / "grading/grading.json"
+    method = read_json(method_path)
+    method["requests"]["judge"] = ins._request_identity(judge)
+    write_json(method_path, method)
+    with pytest.raises(TopicError, match=rf"{cap} used, limit {cap}"):
+        grade(judge=lambda: judge, max_model_calls=cap)
+    assert not (run_dir / "grading/stance/hours.json").exists()
+    assert len(launches) == 1
+    assert read_json(run_dir / "model-calls.json")["calls"] == cap

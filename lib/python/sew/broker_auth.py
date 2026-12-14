@@ -50,6 +50,7 @@ CODEX_CLOCK_SKEW_TOLERANCE_S = 60
 _TRANSIENT_ERRNOS = frozenset(
     {
         errno.EAGAIN,
+        errno.ENOMEM,
         errno.EINTR,
         errno.EIO,
         errno.ETIMEDOUT,

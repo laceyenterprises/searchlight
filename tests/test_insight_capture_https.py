@@ -44,8 +44,8 @@ def transport(monkeypatch):
 
     routes, opened, checked, sleeps = {}, [], [], []
 
-    def target(url):
-        checked.append(url)
+    def target(parsed):
+        checked.append(parsed.geturl())
         return object()
 
     def open_request(request, target, timeout):
@@ -58,7 +58,7 @@ def transport(monkeypatch):
             raise result
         return result
 
-    monkeypatch.setattr(gap, "_safe_reachability_target", target)
+    monkeypatch.setattr(gap, "_resolve_public_address", target)
     monkeypatch.setattr(gap, "_open_reachability_request", open_request)
     monkeypatch.setattr(capture.time, "sleep", sleeps.append)
     return routes, opened, checked, sleeps
@@ -527,3 +527,13 @@ def test_gap_capture_still_refuses_plain_http_and_never_retries(transport):
     with pytest.raises(HTTPError):
         _capture_source_direct(url)
     assert opened == [url] and sleeps == []
+
+
+@pytest.mark.parametrize("scheme", ["http", "https"])
+@pytest.mark.parametrize("userinfo", ["@", ":@"])
+def test_capture_refuses_even_empty_userinfo(transport, scheme, userinfo):
+    url = f"{scheme}://{userinfo}factory.example.org/"
+    assert capture.https_url(url) == url
+    with pytest.raises(ValueError, match="without credentials"):
+        capture.capture_direct(url)
+    assert not transport[1]

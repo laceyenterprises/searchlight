@@ -20,7 +20,7 @@ from ..insight.run import (
     QueryModel,
     RequestBlocked,
     cell_path,
-    recover_unreserved_cells,
+    recover_topic_cells,
     dry_run_view,
     plan_run,
     read_json,
@@ -515,7 +515,9 @@ def release_topic_hold(plan, release):
         previous = _resume_manifest(plan)
         if not previous:
             raise TopicError("releasing a hold requires an existing topic run")
-        ledger = _ledger({**plan, "max_usd": previous["max_usd"]})
+        recovery_plan = {**plan, "max_usd": previous["max_usd"]}
+        recover_topic_cells(recovery_plan, private=plan["topic"].visibility == "private")
+        ledger = _ledger(recovery_plan)
         ledger.release_confirmed_hold(arm, usd)
         return {"run_id": plan["run_id"], "held_usd": ledger.reserved[arm]}
     finally:
@@ -550,7 +552,7 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
         _apply_resume_settings(plan, previous)
         # A response staged by a stopped run is finished before the cap is checked or
         # any cell is admitted: its held estimate is replaced by its recorded cost.
-        if recover_unreserved_cells(plan, private=private):
+        if recover_topic_cells(plan, private=private):
             fresh = plan_run(plan["set"], **plan["options"])  # Finished cells are done.
             plan = {**plan, **fresh, "max_model_calls": plan["max_model_calls"]}
             _apply_resume_settings(plan, previous)

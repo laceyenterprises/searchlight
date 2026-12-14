@@ -295,6 +295,8 @@ def test_every_terminal_status_is_a_valid_run_status() -> None:
     [
         ("Bearer", "synthetic-bare-token", "<redacted:broker-token>"),
         ("Bearer", "a", None),
+        ("Bearer", "", None),
+        ("Token", "   ", None),
         ("Token", "1", None),
         ("Bearer", "true", None),
         ("Basic", "123456", None),

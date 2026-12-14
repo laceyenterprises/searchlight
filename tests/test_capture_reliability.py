@@ -519,15 +519,17 @@ def serve_in_process(monkeypatch, work, failure=capture.capture_failed):
 
 def test_a_page_has_the_same_text_and_digest_before_and_after(monkeypatch):
     body = "<html><body><p>" + "A page about ring buffers. " * 40 + "</p></body></html>"
-    response = SimpleNamespace(
-        headers=_headers("text/html"),
-        read=io.BytesIO(body.encode()).read,
-    )
-    before = capture._read_page(response, URL)  # What the child ran before this change.
-    payload = serve_in_process(monkeypatch, lambda url: before)
+    stream = io.BytesIO(body.encode())
+    response = SimpleNamespace(headers=_headers("text/html"), read=stream.read)
+    before = capture._read_page(response, URL)
+    stream.seek(0)
+    payload = serve_in_process(monkeypatch, lambda url: capture._read_page(response, url))
     after = json.loads(payload)
-    assert after["text"].encode() == before["text"].encode()
-    assert payload == json.dumps(before).encode()
+    assert after == {
+        "status": "captured",
+        "text": " ".join(["A page about ring buffers."] * 40),
+        "resolved_url": URL,
+    }
 
     swept = {
         **after,
@@ -537,7 +539,7 @@ def test_a_page_has_the_same_text_and_digest_before_and_after(monkeypatch):
     texts = ["A claim."]
     assert grade._sha(
         [grade.VERIFY_VERSION, texts, grade._digest_page(swept)]
-    ) == grade._sha([grade.VERIFY_VERSION, texts, before])
+    ) == grade._sha([grade.VERIFY_VERSION, texts, grade._digest_page(before)])
 
 
 def _headers(content_type):
@@ -579,7 +581,6 @@ def test_gap_capture_with_default_arguments_is_unchanged(monkeypatch):
 
 
 def test_blocked_address_is_still_a_value_error_with_the_same_message(monkeypatch):
-    monkeypatch.setattr(calibrate, "_safe_reachability_target", lambda url: None)
     monkeypatch.setattr(
         calibrate,
         "_resolve_public_address",
@@ -590,14 +591,19 @@ def test_blocked_address_is_still_a_value_error_with_the_same_message(monkeypatc
     ) as blocked:
         calibrate._open_source(URL, user_agent="x")
     assert page_capture.classify_failure(blocked.value) == "blocked_address"
-    monkeypatch.setattr(
-        calibrate,
-        "_resolve_public_address",
-        lambda parsed: (_ for _ in ()).throw(socket.gaierror(8, "no")),
-    )
+    lookups = []
+
+    def recovering_dns(parsed):
+        lookups.append(parsed.hostname)
+        if len(lookups) == 1:
+            raise socket.gaierror(socket.EAI_AGAIN, "temporary resolver failure")
+        pytest.fail("looked up the same host again while classifying the failure")
+
+    monkeypatch.setattr(calibrate, "_resolve_public_address", recovering_dns)
     with pytest.raises(ValueError) as unresolved:
         calibrate._open_source(URL, user_agent="x")
     assert page_capture.classify_failure(unresolved.value) == "connection_failed"
+    assert lookups == ["reliability.example"]
 
 
 # --- persona page reads ---------------------------------------------------------
@@ -940,6 +946,9 @@ def test_broker_auth_failure_is_marked_transient_only_for_a_passing_cause(tmp_pa
         ).transient
         is True
     )
+    assert broker_auth._auth_failure(
+        "claude-code", tmp_path, OSError(errno.ENOMEM, "temporary process pressure")
+    ).transient
 
 
 def test_ask_gives_a_harness_timeout_or_process_failure_one_more_attempt():
@@ -1152,11 +1161,17 @@ def test_every_capture_child_and_judge_call_is_gated(monkeypatch):
 
 
 def test_a_load_wait_does_not_use_up_the_judge_call_deadline(monkeypatch):
-    spent = []
-    monkeypatch.setattr(load_gate, "wait", lambda stop=None: spent.append(1) or 500.0)
+    clock = Clock()
+
+    def wait(stop=None):
+        clock.now += 500
+        return 500.0
+
+    monkeypatch.setattr(judge_transport, "time", clock)
+    monkeypatch.setattr(load_gate, "wait", wait)
     calls = scripted_spawn(monkeypatch, success_outcome())
     assert harness(timeout_seconds=100)({"instructions": "x"}) == REPLY
-    assert calls[0].timeout_seconds > 100  # The 500 s wait was added to the deadline.
+    assert calls[0].timeout_seconds == 100
 
 
 @pytest.mark.parametrize(
@@ -1197,3 +1212,46 @@ def test_a_bad_limit_is_refused_before_any_work(capsys):
     )
     with pytest.raises(SchemaError, match="--max-load"):
         args.func(args)
+
+
+def test_boot_relaunch_then_malformed_reply_retry_counts_three_launches(monkeypatch):
+    malformed = success_outcome()
+    malformed.events[0]["event"]["result"] = "Unstructured reply"
+    calls = scripted_spawn(
+        monkeypatch, ProcessOutcome(boot_timed_out=True, exit_code=-9),
+        malformed, success_outcome(),
+    )
+    judge = HarnessJudgeTransport(
+        "claude-code", harness_auth="account", contract="json", retry_non_json=True,
+    )
+    assert judge({"instructions": "x"}) == REPLY
+    assert judge.attempts == len(calls) == 3
+
+
+def test_subscription_attempt_rolled_out_of_totals_when_recording_crosses_midnight(tmp_path, monkeypatch):
+    from datetime import date, timedelta
+    from sew.persona import billing
+    from sew.persona.grade import Grading, atomic_write_json
+    from sew.persona.spend import StudyLedger
+
+    day = date(2026, 12, 7)
+    current_day = day
+
+    def dispatch(payload, *, before_dispatch):
+        before_dispatch()
+        pytest.fail("subscription process launched after midnight")
+
+    def mid_write(path, data):
+        nonlocal current_day
+        atomic_write_json(path, data)
+        current_day = day + timedelta(days=1)
+
+    monkeypatch.setattr("sew.persona.grade.atomic_write_json", mid_write)
+    monkeypatch.setattr(billing, "today", lambda: current_day)
+    model = HarnessModel(dispatch, "claude-code", "judge-fixture-1")
+    grader = Grading(tmp_path, day, StudyLedger(tmp_path, max_usd=1), None, model, model, None, (), (), None, 1)
+    with pytest.raises(billing.ObservationEnded):
+        grader.ask("arm", "discovery", "cell", {"instructions": "score"}, dict)
+    [call] = grader.call_directory.glob("*.json")
+    assert read_json(call)["skipped_attempts"] == 1
+    assert grader.call_totals()["judge"]["attempts"] == 0

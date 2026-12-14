@@ -250,7 +250,11 @@ right for you.
   A resumed run keeps the cap it started with unless you pass `--max-usd` again. Requests still open when a run was
   interrupted stay held against the cap. After confirming a request was unbilled with the provider, invoke
   `sew topic run` with the usual `--topic`, `--extractor-model` and `--run` plus `--release-confirmed-hold ARM=USD`.
-  This updates the ledger without making calls. An empty or malformed release amount fails without making calls.
+  The command makes no model calls. It first recovers staged responses for the run, which can publish cells and
+  settle their holds before the requested amount is checked. Legacy staged responses for arms outside the
+  current plan stay on disk and produce a warning. Check `held_usd` in a `--dry-run` preview and choose an amount
+  for a confirmed unbilled request. If recovery reduces the remaining hold below that amount, the release fails
+  and the recovery still stands. Check the updated hold before retrying.
 - **Model-call bound.** Every model call for a run, failed ones included, is counted in `<run>/model-calls.json`,
   across `run`, `grade` and `brief` and across resumes. Each command stops with a clear message when the count
   reaches its `--max-model-calls`. The default budgets two shared-writer attempts per question, up to two

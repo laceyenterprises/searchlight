@@ -160,6 +160,7 @@ class HarnessJudgeTransport:
         *,
         before_retry: Callable[[], None] | None = None,
         before_dispatch: Callable[[], None] | None = None,
+        on_dispatch_skipped: Callable[[], None] | None = None,
         preserve_payload_order: bool = False,
         record_reply: Callable[[str], None] | None = None,
     ) -> Mapping[str, Any]:
@@ -171,6 +172,8 @@ class HarnessJudgeTransport:
         reply_options = {}
         if before_dispatch is not None:
             reply_options["before_dispatch"] = before_dispatch
+        if on_dispatch_skipped is not None:
+            reply_options["on_dispatch_skipped"] = on_dispatch_skipped
         if preserve_payload_order:
             reply_options["preserve_payload_order"] = True
         if record_reply is not None:
@@ -202,7 +205,7 @@ class HarnessJudgeTransport:
                 raise
             if before_retry is not None:
                 before_retry()
-            self.attempts = 2
+            self.attempts += 1
             try:
                 return self._call_once(
                     payload,
@@ -223,6 +226,7 @@ class HarnessJudgeTransport:
         max_total_tokens: int | None = None,
         timeout_seconds: float | None = None,
         before_dispatch: Callable[[], None] | None = None,
+        on_dispatch_skipped: Callable[[], None] | None = None,
         preserve_payload_order: bool = False,
         record_reply: Callable[[str], None] | None = None,
         before_relaunch: Callable[[], None] | None = None,
@@ -362,6 +366,8 @@ class HarnessJudgeTransport:
                     before_dispatch()
                 timeout_seconds = deadline - time.monotonic()
                 if timeout_seconds <= 0:
+                    if on_dispatch_skipped is not None:
+                        on_dispatch_skipped()
                     self._fail("timed_out")
                 outcome = spawn_and_capture(
                     argv,
@@ -373,6 +379,8 @@ class HarnessJudgeTransport:
                     ),
                     protocol=protocol,
                 )
+                if outcome.spawn_errno is not None and on_dispatch_skipped is not None:
+                    on_dispatch_skipped()
                 if outcome.spawn_errno in PRELAUNCH_RETRY_ERRNOS:
                     delay = bounded_exponential_delay(
                         retry, base_seconds=0.1, max_seconds=2
@@ -398,9 +406,9 @@ class HarnessJudgeTransport:
                     self._fail("timed_out")
                 time.sleep(delay)
                 if relaunched:
-                    self.attempts += 1
                     if before_relaunch is not None:
                         before_relaunch()
+                    self.attempts += 1
             secrets = tuple(broker_tokens)
             # spawn_and_capture wraps each stream event as {"received_at", "event"};
             # the protocol summarizers read the bare events, as the arm path does

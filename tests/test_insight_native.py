@@ -2122,3 +2122,82 @@ def test_documented_codex_comparison_matches_spawn_prompts(monkeypatch, tmp_path
     for arm in ("codex-native.search", "codex-native.research"):
         _execute(arm, _resolver(), harness_auth="account")
     assert prompts == documented
+
+
+def test_grok_usage_falls_back_after_zero_usage_and_keeps_turn_tool_totals():
+    from sew.insight.grok import _receipt
+
+    turn = _grok_answer()
+    turn["message"]["content"].insert(0, {"type": "text", "text": None})
+    turn["message"]["usage"] = {
+        "input_tokens": 0,
+        "output_tokens": None,
+        "server_tool_use": {"web_fetch_requests": 2},
+    }
+    answer, _, _, observed, *_ = _receipt([turn])
+    assert answer and observed["fetches"] == 2
+    _, _, usage, observed, *_ = _receipt([
+        turn,
+        {"type": "result", "subtype": "success", "usage": {
+            "input_tokens": 12, "output_tokens": 5,
+            "server_tool_use": {"web_fetch_requests": 2},
+        }},
+    ])
+    assert usage == {"input_tokens": 12, "output_tokens": 5}
+    assert observed["fetches"] == 2
+
+
+def test_grok_keeps_foreign_tool_observations_and_ignores_bad_result_ids():
+    from sew.insight.grok import _receipt
+
+    answer, _, _, _, counts, _, _, meta = _receipt([
+        _grok_assistant([_grok_search_step("shared")]),
+        _grok_step_result("shared", {"type": "open_page"}),
+        _grok_assistant([
+            {"type": "tool_use", "id": "shared", "name": "bash", "input": {}},
+            {**_grok_search_step("foreign"), "name": "bash"},
+            {"type": "tool_use", "id": "meta", "name": "search_tool"},
+        ]),
+        _grok_assistant([
+            {"type": "tool_use", "id": "meta", "name": "search_tool"},
+            {"type": "tool_use", "id": "wrapped", "name": "use_tool",
+             "input": {"name": "web_search", "tool_name": "bash"}},
+        ]),
+        _grok_step_result(["bad"], {"type": "open_page"}),
+        _grok_answer(),
+    ])
+    assert answer
+    assert counts == {"bash": 2, "web_fetch": 1, "use_tool": 1}
+    assert meta == {"search_tool": 1}
+
+
+def test_grok_stream_assembles_tool_input_fragments():
+    from sew.insight.grok import _receipt
+
+    _, _, _, _, counts, *_ = _receipt([
+        {"type": "message_start", "message": {}},
+        {"type": "content_block_start", "index": 0,
+         "content_block": {"type": "tool_use", "name": "use_tool", "input": {}}},
+        *({"type": "content_block_delta", "index": 0,
+           "delta": {"type": "input_json_delta", "partial_json": fragment}}
+          for fragment in ('{"name": ', '"web_fetch"}')),
+        {"type": "message_stop"},
+    ])
+    assert counts == {"web_fetch": 1}
+
+
+def test_grok_stream_drops_tool_fragments_after_message_stop():
+    from sew.insight.grok import _receipt
+
+    _, _, _, _, counts, *_ = _receipt([
+        {"type": "message_start", "message": {}},
+        {"type": "content_block_start", "index": 1,
+         "content_block": {"type": "tool_use", "name": "use_tool"}},
+        {"type": "content_block_delta", "index": 1,
+         "delta": {"type": "input_json_delta", "partial_json": '{"name":"web_fetch"}'}},
+        {"type": "message_stop"},
+        {"type": "content_block_start", "index": 0,
+         "content_block": {"type": "tool_use", "name": "web_search"}},
+        {"type": "message_stop"},
+    ])
+    assert counts == {"web_fetch": 1, "web_search": 1}

@@ -232,6 +232,24 @@ def test_confirmed_hold_can_be_released_without_paid_calls(topic_file, offline, 
     assert updated["reserved"] == {} and updated["spent"] == ledger.spent
 
 
+def test_hold_release_leaves_unlisted_legacy_stage_for_recovery(topic_file, offline, caplog):
+    path, _ = topic_file()
+    plan, execute, _, _, _ = offline
+    prepared = plan(path, questions=["hours-01"])
+    execute(prepared, CLEAN)
+    run_dir = Path(prepared["run_dir"])
+    ledger = Ledger(run_dir / "ledger.json", max_usd=10, arm_caps={}, persist_reservations=True)
+    assert ledger.reserve("parallel.search", 0.005)
+    stage = run_dir / "cells" / "hours-01" / "unlisted.arm.unreserved.cell.staged"
+    stage.write_text("{}")
+
+    result = release_topic_hold(prepared, "parallel.search=0.005")
+
+    assert result["held_usd"] == 0
+    assert stage.read_text() == "{}"
+    assert "hours-01/unlisted.arm" in caplog.text
+
+
 def test_empty_hold_release_refuses_before_run_execution(topic_file, offline, monkeypatch, capsys):
     path, _ = topic_file()
     plan, execute, writer, _, state = offline
@@ -797,3 +815,62 @@ def test_query_writer_counts_malformed_harness_responses(
     with pytest.raises(TopicError, match="reached --max-model-calls"):
         execute_topic_run(prepared, writer=lambda: harness, transport=transport)
     assert len(attempts) == 1 and not transport.calls
+
+
+@pytest.mark.parametrize("legacy_stage", [False, True])
+def test_filtered_resume_settles_a_published_cell_after_interrupted_recovery(
+    topic_file, offline, monkeypatch, legacy_stage
+):
+    plan, path, writer, prepared = _stop_a_staged_topic_cell(
+        topic_file, offline, monkeypatch, after=2
+    )
+    run_dir = Path(prepared["run_dir"])
+    receipt = cell_path(run_dir, "hours-01", "parallel.research")
+    if legacy_stage:
+        ledger_path = run_dir / "ledger.json"
+        data = read_json(ledger_path)
+        reservation_id = data.pop("pending")["reservation_id"]
+        write_json(ledger_path, data)
+        for stage in receipt.parent.glob(f"*.{reservation_id}.*.staged"):
+            stage.rename(stage.with_name(stage.name.replace(reservation_id, "unreserved")))
+    real_settle = Ledger.settle
+
+    def stop(*args, **kwargs):
+        assert receipt.is_file()
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(Ledger, "settle", stop)
+    transport = OversizedAnswers()
+    with pytest.raises(KeyboardInterrupt):
+        _run_topic(plan(path, questions=["access-01"]), writer, transport)
+    assert not transport.calls
+    amount = read_json(receipt)["cost"]["usd"]
+    monkeypatch.setattr(Ledger, "settle", real_settle)
+    _run_topic(plan(path, questions=["access-01"]), writer, transport)
+    ledger = read_json(run_dir / "ledger.json")
+    assert ledger["reserved"] == {}
+    assert ledger["spent"]["parallel.research"] == pytest.approx(
+        amount + read_json(cell_path(run_dir, "access-01", "parallel.research"))["cost"]["usd"]
+    )
+    assert "pending" not in ledger
+
+
+def test_query_writer_boot_relaunch_respects_the_persisted_cap(topic_file, offline, monkeypatch):
+    from sew import judge_transport
+    from sew.live_harness import ProcessOutcome
+
+    path, _ = topic_file()
+    plan, _, _, transport, _ = offline
+    prepared = plan(path, questions=["hours-01"], max_model_calls=1)
+    model = HarnessJudgeTransport("claude-code", contract="json", harness_auth="account")
+    launches = []
+
+    def spawn(*args, **kwargs):
+        launches.append(args)
+        return ProcessOutcome(boot_timed_out=True, exit_code=-9)
+
+    monkeypatch.setattr(judge_transport, "spawn_and_capture", spawn)
+    with pytest.raises(TopicError, match="max-model-calls"):
+        execute_topic_run(prepared, writer=lambda: model, transport=transport)
+    assert len(launches) == 1
+    assert read_json(Path(prepared["run_dir"]) / "model-calls.json")["calls"] == 1

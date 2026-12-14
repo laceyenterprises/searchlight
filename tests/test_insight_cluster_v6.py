@@ -656,3 +656,35 @@ def test_cluster_artifact_persists_probe_counts_and_resumes_after_a_probe_failur
     assert final["verdicts"] == expected["verdicts"]
     assert final["probe_pairs_judged"] == 1 and final["pairs_judged"] == 4
     assert len(asked) == 1 and not set(asked) & cached
+
+
+def test_resume_keeps_probe_batch_labels_after_a_negative(monkeypatch):
+    monkeypatch.setattr(grade, "BATCH", 2)
+    claims = _claims(*(f"claim {index}" for index in range(14)))
+    _fixed_candidates(monkeypatch, [(0, 2), (4, 7), (10, 12)])
+    start = _start(["c0", "c1"], ["c2", "c3"], ["c4", "c5", "c6"],
+                   ["c7", "c8", "c9"], ["c10", "c11"], ["c12", "c13"])
+    stats, seen = [], []
+    fail = True
+
+    def judge(payload):
+        answers = {}
+        for pair in payload["pairs"]:
+            left, right = int(pair["a"].split()[-1]), int(pair["b"].split()[-1])
+            if (left, right) == (10, 13) and fail:
+                raise grade.InsightError("fixture probe failure")
+            seen.append((pair["p"], left, right))
+            answers[pair["p"]] = int((left, right) != (4, 8) and not (
+                (left, right) == (10, 13) and pair["p"] == "p2"
+            ))
+        return {"same": answers}
+
+    with pytest.raises(grade.InsightError, match="fixture probe failure"):
+        _run(judge, claims, checkpoint=start, record_progress=stats.append)
+    checkpoint = _checkpoint(stats[-1])
+    assert checkpoint["probe_pairs_judged"] == 2
+    fail = False
+    seen.clear()
+    resumed = _run(judge, claims, checkpoint=checkpoint)
+    assert seen == [("p1", 4, 9), ("p2", 10, 13)]
+    assert resumed == _run(judge, claims, checkpoint=start)

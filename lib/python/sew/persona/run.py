@@ -1,7 +1,7 @@
 """Plan and run a same-day persona study with a single durable spend cap."""
 
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, replace
 from datetime import date
@@ -11,11 +11,13 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+from threading import Event
 import time
 from urllib.error import URLError
 
 from .. import load_gate
 from ..catalog import module_root
+from ..harnesses.claude_code import SPEC as CLAUDE_CODE_SPEC
 from ..state import default_state_root
 from ..insight import catalog as profiles
 from ..providers import CredentialResolver, CredentialUnavailable, UrllibTransport
@@ -377,6 +379,11 @@ def plan_run(
             raise PersonaError("persona extractor harness needs a pinned model id")
         if harness_auth not in {"broker", "account"}:
             raise PersonaError("persona extractor harness needs broker or account auth")
+        if claude_broker_provider is not None and (
+            harness_auth != "broker"
+            or claude_broker_provider not in {CLAUDE_CODE_SPEC.id, "claude-code-corp"}
+        ):
+            raise PersonaError("persona extractor broker provider needs broker auth and a valid provider")
     # A subscription extractor and query writer make no priced model call.
     extraction = Decimal(0) if extractor_harness else _EXTRACTION_ESTIMATE
     writer = Decimal(0) if extractor_harness else _WRITER_ESTIMATE
@@ -1043,7 +1050,7 @@ def _cell_result(plan, cell, arm, execute, meter, credentials):
     }
 
 
-def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
+def _run_task(plan, cell, ledger, credentials, transport, model, sleep, *, check_stopped=None):
     counts = Counter()
     arms = plan.pin["arms"]
     if today() != plan.day:
@@ -1074,7 +1081,10 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
     )
     writer_failure = None
     if writer_profiles:
-        writer_meter = Meter(ledger, writer_arm, plan.arm_cap, plan.day, run_cell=cell.id)
+        writer_meter = Meter(
+            ledger, writer_arm, plan.arm_cap, plan.day,
+            run_cell=cell.id, check_stopped=check_stopped,
+        )
 
         def write(payload):
             try:
@@ -1092,11 +1102,15 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
                 raise exc.__cause__ from None
             writer_blocked = True
     for arm in remaining:
-        meter = Meter(ledger, arm, plan.arm_cap, plan.day, run_cell=cell.id)
+        meter = Meter(
+            ledger, arm, plan.arm_cap, plan.day,
+            run_cell=cell.id, check_stopped=check_stopped,
+        )
         if arm == writer_arm and writer_profiles:
             meter.credits = writer_meter.credits
 
         def execute(step):
+            meter.check_day()
             return _execute_step(
                 plan,
                 cell,
@@ -1214,19 +1228,39 @@ def run(
             atomic_write_json(manifest, plan.pin)
         counts = Counter()
 
+        stopped = Event()
+        stop_reason = {}
+
+        def check_stopped():
+            if stopped.is_set():
+                raise SubscriptionLoginError(stop_reason["login"])
+
         def execute_task(cell):
-            # With --max-load, start the next arm only when the host is quiet; the
-            # wait ends with the observation day.
-            load_gate.wait(stop=lambda: today() != plan.day)
-            return _run_task(plan, cell, ledger, credentials, transport, model, sleep)
+            load_gate.wait(stop=lambda: stopped.is_set() or today() != plan.day)
+            check_stopped()
+            try:
+                return _run_task(
+                    plan, cell, ledger, credentials, transport, model, sleep,
+                    check_stopped=check_stopped,
+                )
+            except SubscriptionLoginError as exc:
+                stop_reason.setdefault("login", str(exc))
+                stopped.set()
+                raise
 
         if plan.workers == 1:
             for cell in plan.cells:
                 counts.update(execute_task(cell))
         else:
             with ThreadPoolExecutor(max_workers=plan.workers) as pool:
-                for statuses in pool.map(execute_task, plan.cells):
-                    counts.update(statuses)
+                futures = [pool.submit(execute_task, cell) for cell in plan.cells]
+                try:
+                    for future in as_completed(futures):
+                        counts.update(future.result())
+                except SubscriptionLoginError:
+                    for future in futures:
+                        future.cancel()
+                    raise
         return {
             "cells_by_status": dict(counts),
             "study_committed_usd": str(ledger.total()),

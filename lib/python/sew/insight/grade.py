@@ -788,6 +788,7 @@ def cluster_claims(
             negatives[pair[1]].add(pair[0])
 
     requeue: list[int] = []  # candidate positions taken earlier and still unresolved
+    pending_probes: list[tuple[int, int]] | None = None
     if checkpoint:
         # Restore clusters and their representatives from the checkpoint.
         rep_of, is_rep = {}, {}
@@ -810,6 +811,12 @@ def cluster_claims(
         scanned = checkpoint.get("pairs_scanned", 0)
         requeued = checkpoint.get("requeued", 0)
         requeue = list(checkpoint.get("requeue", []))
+        if "pending_probes" in checkpoint:
+            pending_probes = [_key(ids[a], ids[b]) for a, b in checkpoint["pending_probes"]]
+
+    distinct_by_root: dict[int, set[int]] = defaultdict(set)
+    for member in distinct:
+        distinct_by_root[find(member)].add(member)
 
     def clusters() -> list[tuple[list[str], str]]:
         members: dict[int, list[str]] = {}
@@ -848,6 +855,8 @@ def cluster_claims(
                 "requeued": requeued,
                 "pairs_scanned": scanned,
                 "requeue": list(requeue),
+                **({"pending_probes": [[claims[a]["id"], claims[b]["id"]] for a, b in pending_probes]}
+                   if pending_probes is not None else {}),
                 "verdicts": [
                     [claims[i]["id"], claims[j]["id"], same]
                     for (i, j), same in sorted(verdicts.items())
@@ -882,6 +891,7 @@ def cluster_claims(
         rk, rd = is_rep[keep], is_rep[drop]
         parent[rd] = rk
         size[rk] += size[rd]
+        distinct_by_root[rk].update(distinct_by_root.pop(rd))
         del is_rep[drop], rep_of[rd]
 
     def survivor(a: int, b: int) -> tuple[int, int]:
@@ -890,19 +900,15 @@ def cluster_claims(
 
     def known_negatives(keep: int, drop: int) -> tuple[int, ...]:
         """Current members of the absorbed cluster that ``keep`` was judged not equivalent to."""
-        root = is_rep[drop]
-        return tuple(sorted(m for m in negatives[keep] if find(m) == root))
+        return tuple(sorted(negatives[keep] & distinct_by_root[is_rep[drop]]))
 
     position_of = {claim: n for n, claim in enumerate(distinct)}
     _, _, _, _, pair_similarity = _similarity_model([claims[i] for i in distinct])
 
-    def probe_plan(
-        a: int, b: int, by_root: Mapping[int, Sequence[int]]
-    ) -> tuple[int, int, int, tuple[int, ...]]:
+    def probe_plan(keep: int, drop: int) -> tuple[int, int, int, tuple[int, ...]]:
         """Survivor, absorbed representative, absorbed size and the members to probe."""
-        keep, drop = survivor(a, b)
         root = is_rep[drop]
-        others = [m for m in by_root.get(root, ()) if m != drop]
+        others = list(distinct_by_root[root] - {drop})
         others.sort(key=lambda m: (pair_similarity(position_of[m], position_of[keep]), m))
         return keep, drop, size[root], tuple(others[:PROBE_MEMBERS])
 
@@ -920,7 +926,10 @@ def cluster_claims(
     def judge(todo: Sequence[tuple[int, int]]) -> tuple[int, BaseException | None]:
         """Judge pairs in batches; return how many were judged and the first failure."""
         batches = [todo[start : start + BATCH] for start in range(0, len(todo), BATCH)]
-        jobs = [(batch, *request(batch)) for batch in batches]
+        # Checkpoints record successful batches in full. Preserve the original
+        # boundaries and labels for batches that had no verdicts saved.
+        jobs = [(batch, *request(batch)) for batch in batches
+                if any(pair not in verdicts for pair in batch)]
         outcomes: list[tuple[Any, BaseException | None]] = []
         if pool is None:
             for _, labels, payload in jobs:
@@ -977,28 +986,29 @@ def cluster_claims(
 
             # Phase 2: probe the merges the judge accepted. No merge has applied yet, so
             # each plan reads the clusters as they stood when the round began.
-            by_root: dict[int, list[int]] = {}
-            for member in distinct:
-                by_root.setdefault(find(member), []).append(member)
             plans: dict[tuple[int, int], tuple[int, int, int, tuple[int, ...]]] = {}
             probe_todo: list[tuple[int, int]] = []
             probe_queued: set[tuple[int, int]] = set()
-            for rep_pair in mapped.values():
-                if rep_pair in plans or not verdicts[rep_pair]:
+            for rep_pair in dict.fromkeys(mapped.values()):
+                if not verdicts[rep_pair]:
                     continue
-                if known_negatives(*survivor(*rep_pair)):
+                keep, drop = survivor(*rep_pair)
+                if known_negatives(keep, drop):
                     continue  # already known to fail: judge no new probes for it
-                plans[rep_pair] = plan = probe_plan(*rep_pair, by_root)
+                plans[rep_pair] = plan = probe_plan(keep, drop)
                 for member in plan[3]:
                     probe = _key(plan[0], member)
                     if probe not in verdicts and probe not in probe_queued:
                         probe_queued.add(probe)
                         probe_todo.append(probe)
-            done, failure = judge(probe_todo)
+            if pending_probes is None:
+                pending_probes = probe_todo
+            done, failure = judge(pending_probes)
             probes_judged += done
             if failure is not None:
                 record()
                 raise failure
+            pending_probes = None
 
             left: list[int] = []
             for position, rep_pair in mapped.items():
@@ -1292,6 +1302,11 @@ def stale_valuation(
     """
     saved = judge.get("text_digests")
     if isinstance(saved, Mapping):
+        context_digest = judge.get("context_digest")
+        if context_digest is not None and context_digest != _sha([iset.context, iset.baseline]):
+            return True
+        if context_digest is None and saved.keys() == texts.keys():
+            return judge.get("digest") != judge_digest(texts, iset)
         return any(saved.get(cid) != digest for cid, digest in judged_text_digests(texts).items())
     return judge.get("digest") != judge_digest(texts, iset)
 
@@ -1869,6 +1884,7 @@ def grade_run(
                 def record(stats):
                     groups = stats.pop("groups")
                     reps = stats.pop("representatives")
+                    latest.pop("pending_probes", None)
                     latest.update(
                         digest=digest,
                         version=CLUSTER_VERSION,
@@ -1908,22 +1924,29 @@ def grade_run(
                 out = gdir / "verify" / f"{key}.json"
                 texts = sorted(by_url[url])
                 page = grounding_pages.get(url) or ensure_page(url)
-                digest = _sha([VERIFY_VERSION, texts, _digest_page(page)])
+                evidence = _digest_page(page)
+                verdicts = {}
                 if out.is_file():
                     record = read_json(out)
-                    # A record from another verify version judged another capture.
+                    cached = record.get("verdicts", {})
                     if (
                         record.get("version") == VERIFY_VERSION
-                        and record.get("digest") == digest
+                        and record.get("digest") == _sha([VERIFY_VERSION, sorted(cached), evidence])
                     ):
-                        return
-                    if record.get("version") != VERIFY_VERSION:
-                        archive_evidence(out, record)
-                out.unlink(
-                    missing_ok=True
-                )  # A failed re-judge must not leave old verdicts active.
-                verdicts = (verify_page(model("judge"), page["text"], texts, rng=rng(key), arm_ids=arm_ids)
-                            if page["status"] == "captured" else {t: None for t in texts})
+                        verdicts = cached
+                    else:
+                        if record.get("version") != VERIFY_VERSION:
+                            archive_evidence(out, record)
+                        # Verdicts for different evidence cannot be reported as current.
+                        out.unlink()
+                missing = sorted(set(texts) - verdicts.keys())
+                if not missing and out.is_file():
+                    return
+                verdicts.update(
+                    verify_page(model("judge"), page["text"], missing, rng=rng(key), arm_ids=arm_ids)
+                    if page["status"] == "captured" else dict.fromkeys(missing)
+                )
+                digest = _sha([VERIFY_VERSION, sorted(verdicts), evidence])
                 save(
                     out,
                     {
@@ -1954,8 +1977,13 @@ def grade_run(
                 texts = judged_texts(cluster_doc, claims[qid], support, qid)
                 out = gdir / "judge" / f"{qid}.json"
                 digest = judge_digest(texts, iset)
-                if out.is_file() and read_json(out).get("digest") == digest:
-                    return
+                context_digest = _sha([iset.context, iset.baseline])
+                if out.is_file():
+                    previous = read_json(out)
+                    if previous.get("digest") == digest:
+                        if previous.get("context_digest") != context_digest:
+                            save(out, {**previous, "context_digest": context_digest})
+                        return
                 values = value_findings(model("judge"), texts, question=iset.question(qid)["text"],
                                         context=iset.context, baseline=iset.baseline,
                                         rng=rng(qid, "value"), arm_ids=arm_ids) if texts else {}
@@ -1965,6 +1993,7 @@ def grade_run(
                         "digest": digest,
                         "values": values,
                         "text_digests": judged_text_digests(texts),
+                        "context_digest": context_digest,
                     },
                 )
 

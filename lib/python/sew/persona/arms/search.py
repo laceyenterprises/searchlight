@@ -183,7 +183,6 @@ def write_search_queries(
     """
     if not any(arm.needs_writer for arm in arms):
         return None
-    shared = profiles.load_shared(module_root() / PROFILE_DIR)
     # ("reply", shape) is a reply that came back and was not accepted,
     # ("error", class) is a call that raised. The last one explains the failure.
     events: list[tuple[str, Any]] = []
@@ -209,6 +208,7 @@ def write_search_queries(
         return reply
 
     try:
+        shared = profiles.load_shared(module_root() / PROFILE_DIR)
         return insight.write_queries(watched, shared, task.question)
     except (PersonaError, CredentialUnavailable, ValueError, OSError) as exc:
         if isinstance(exc, QueryWriterError):
@@ -253,10 +253,10 @@ def _staged(stage: str):
         raise
 
 
-def _failure(stage: str, *, limit: float, timed_out: bool) -> dict[str, Any]:
-    """Content-free detail for a failure the provider returned instead of raising."""
+def _failure(stage: str, *, limit: float, timed_out: bool, transport: bool = False) -> dict[str, Any]:
+    """Content-free detail for a provider or transport failure."""
     return {
-        "error_class": "ProviderError",
+        "error_class": "TransportError" if transport else "ProviderError",
         "stage": "timeout" if timed_out else stage,
         **({"timeout_seconds": limit} if timed_out else {}),
     }
@@ -343,6 +343,7 @@ def run_search_arm(
                 "search",
                 limit=request_limit,
                 timed_out=response is None and status == "timeout",
+                transport=response is None,
             ),
         )
     detail: dict[str, Any] = {}
@@ -405,7 +406,7 @@ def run_search_arm(
                 status = fetch_error or "failed"
                 error = f"post_step_{status}"
                 detail = _failure(
-                    "post_step", limit=120.0, timed_out=status == "timeout"
+                    "post_step", limit=120.0, timed_out=status == "timeout", transport=True
                 )
                 break
             status = classify_http_status(fetched.status_code)

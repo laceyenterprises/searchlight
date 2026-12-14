@@ -2061,3 +2061,125 @@ def test_a_timed_out_broker_worker_leaves_time_to_retry(
     assert auth["ANTHROPIC_AUTH_TOKEN"] == "fixture-token"
     assert len(attempts) == 2
     assert 0 < attempts[0] < now < attempts[1] < judge_deadline
+
+
+@pytest.mark.parametrize("auth,provider", [("account", "claude-code"), ("broker", "unknown")])
+def test_persona_plan_validates_explicit_claude_provider(inputs, auth, provider):
+    with pytest.raises(PersonaError, match="broker auth and a valid provider"):
+        plan_for(inputs, **{**HARNESS_FLAGS, "harness_auth": auth, "claude_broker_provider": provider})
+
+
+@pytest.mark.usefixtures("agent_os_host")
+def test_mixed_harnesses_send_the_explicit_provider_only_to_claude():
+    args = SimpleNamespace(
+        harness_auth="broker", claude_broker_provider="claude-code-corp",
+        extractor_harness="codex", judge_harness="claude-code", judge_timeout_seconds=60,
+    )
+    extractor, judge = cli._topic_model_factories(args, "codex-model", "claude-model")
+    assert extractor().claude_broker_provider is None
+    assert judge().claude_broker_provider == "claude-code-corp"
+
+
+def test_a_standalone_plan_reports_a_vault_only_credential_as_blocked(inputs):
+    study, directory, seed, _ = inputs
+    resolver = CredentialResolver(environ={
+        "SEW_MODE": "standalone",
+        "SEW_EXA_API_KEY_REF": "op://" + "/".join(("fixture", "Exa", "key")),
+    })
+    assert not resolver.locally_available("exa", allow_unresolved=True)
+    plan = bench.plan_run(
+        study, directory, recipe_path=seed, resolver=resolver,
+        extractor_model=MODEL, max_usd=20,
+    )
+    assert any(row["arm"] == "exa.search" and row["reason"] == "missing_credential"
+               for row in plan.view["known_blocked"])
+
+
+def test_search_connection_failure_is_a_transport_error(inputs):
+    class Offline:
+        def request(self, *args, **kwargs):
+            raise ConnectionRefusedError("private detail")
+
+    result = _search_cell(inputs, Offline(), None)
+    assert result["steps"][0]["error_class"] == "TransportError"
+    assert "private detail" not in json.dumps(result)
+
+
+def test_persona_writer_records_shared_configuration_read_failure(inputs, monkeypatch):
+    plan = plan_for(inputs)
+    credentials = bench.credentials_for(inputs[3], plan.profiles)
+    cell = next(cell for cell in plan.cells if cell.task == "discovery")
+    query = bench._task_request(plan, cell, credentials)
+    profiles = [profile for profile in plan.profiles.values() if profile.needs_writer]
+    assert profiles
+
+    def fail(*args):
+        raise PermissionError("synthetic private path")
+
+    monkeypatch.setattr(bench.profiles, "load_shared", fail)
+    written, failure = bench.write_queries_for(
+        query, profiles, lambda _: pytest.fail("writer invoked"), credentials, plan.optouts,
+    )
+    assert written is None and failure.reason == "query_writer_error"
+    assert failure.detail["error_class"] == "PermissionError"
+
+
+@pytest.mark.parametrize("reason", ["response_not_json", "response_not_object"])
+def test_harness_invalid_extractor_reply_retries_with_shape_diagnostics(inputs, reason):
+    attempts = []
+
+    def reply(payload, *, before_dispatch):
+        before_dispatch()
+        attempts.append(payload)
+        raise JudgeTransportError(reason)
+
+    result = _search_cell(inputs, BenchTransport(), billing.HarnessModel(reply, "claude-code", MODEL))
+    assert len(attempts) == 2
+    assert result["steps"][0]["reply_shapes"] == [{"type": reason.removeprefix("response_")}] * 2
+
+
+def test_known_unsent_paid_judge_request_releases_its_reservation(inputs):
+    _, directory, _, _ = inputs
+    ledger = StudyLedger(directory, max_usd="0.02")
+    meter = billing.Meter(ledger, "judge", None, DAY, grading_call="fixture")
+
+    class Offline:
+        def request(self, *args, **kwargs):
+            raise ConnectionRefusedError("fixture")
+
+    model = billing.JsonModel(MODEL, Offline(), SimpleNamespace(resolve=lambda _: ("fixture", "env")))
+    with pytest.raises(PersonaError, match="request failed"):
+        model.ask({"instructions": "fixture"}, meter)
+    assert ledger.total() == 0
+    assert ledger.reservation_balances([meter.attempt])[meter.attempt] == (Decimal(0), True)
+
+
+def test_signed_out_subscription_stops_queued_tasks_and_other_workers(inputs, monkeypatch):
+    from threading import Event
+    from time import monotonic, sleep
+
+    plan = plan_for(inputs, **HARNESS_FLAGS, workers=2)
+    first, second, *_ = plan.cells
+    second_running = Event()
+    started = []
+
+    def task(_plan, cell, *args, check_stopped):
+        started.append(cell.id)
+        if cell == first:
+            assert second_running.wait(timeout=3)
+            raise billing.SubscriptionLoginError("subscription_login_required")
+        assert cell == second
+        second_running.set()
+        deadline = monotonic() + 3
+        while monotonic() < deadline:
+            check_stopped()
+            sleep(0.001)
+        pytest.fail("running worker never received the stop signal")
+
+    monkeypatch.setattr(bench, "_run_task", task)
+    with pytest.raises(billing.SubscriptionLoginError, match="subscription_login_required"):
+        bench.run(
+            plan, approved=plan.pin, transport=BenchTransport(), resolver=inputs[3],
+            harness_transport=_harness_factory([], []),
+        )
+    assert set(started) == {first.id, second.id}

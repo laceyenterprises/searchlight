@@ -12,7 +12,7 @@ from ..insight.catalog import load_set_file
 from ..insight.grade import load_claims, supported_claims
 from ..insight.report import validate
 from ..insight.run import read_json, write_json
-from ..judge_transport import JudgeTransportError
+from ..judge_transport import HarnessJudgeTransport, JudgeTransportError
 from .artifacts import artifact_destinations, json_bytes, sha256, write_artifacts
 from .brief_render import render_html, render_markdown, render_playbook
 from .catalog import TopicError
@@ -641,16 +641,22 @@ def brief_topic_run(
         def counted(factory):
             model = None
 
-            def call(payload):
-                nonlocal model, count
+            def count_call():
+                nonlocal count
                 if count >= limit:
                     raise ModelCallLimit(
                         f"topic brief reached --max-model-calls ({count} used, limit {limit})"
                     )
-                if model is None:
-                    model = factory()
-                write_json(count_path, {"calls": count + 1}, private=private)
+                write_json(count_path, {"calls": count + 1}, private=private, durable=True)
                 count += 1
+
+            def call(payload):
+                nonlocal model
+                if model is None and count < limit:
+                    model = factory()
+                count_call()
+                if isinstance(model, HarnessJudgeTransport):
+                    return model(payload, before_retry=count_call)
                 return model(payload)
 
             return call

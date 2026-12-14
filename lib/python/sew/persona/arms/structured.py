@@ -472,7 +472,8 @@ class StructuredArms:
                 break
             if attempt < 2:
                 self.sleep(min(2**attempt, max(0, deadline - self.clock())))
-        if deadline - self.clock() <= 0:
+        received_result = response is not None and 200 <= response.status_code < 300
+        if not received_result and deadline - self.clock() <= 0:
             raise _poll_timeout()
         return self._response_body(
             response, error, stage="poll", request_limit=request_limit
@@ -520,6 +521,12 @@ class StructuredArms:
             raise ArmError("structured call exceeds the spend budget")
         request_limit = 30
         try:
+            if self.request_allowed:
+                try:
+                    self.request_allowed()
+                except Exception:
+                    cost = Cost(0.0, None, "rejected")
+                    raise
             response, error = send_http_request(
                 self.transport,
                 "POST",
