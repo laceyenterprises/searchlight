@@ -134,6 +134,7 @@ ITEM_CHARS = DEFAULT_BENCH["item_chars"]
 PAGE_CHARS = DEFAULT_BENCH["page_chars"]
 RAW_CHARS = 1_000_000
 COMPLETE = frozenset({"ok", "failed", "empty", "refused"})
+_SURROGATES = re.compile(r"[\ud800-\udfff]")
 
 
 class RequestBlocked(Exception):
@@ -152,9 +153,11 @@ def write_json(
     fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600 if private else 0o666)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as stream:
-            json.dump(
-                data, stream, indent=1, sort_keys=True, ensure_ascii=False, default=str
+            text = json.dumps(
+                data, indent=1, sort_keys=True, ensure_ascii=False, default=str
             )
+            # Sanitize the serialized keys and values, including default=str output.
+            stream.write(_SURROGATES.sub("\ufffd", text))
             if durable:
                 stream.flush()
                 os.fsync(stream.fileno())

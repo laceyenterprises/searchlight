@@ -374,3 +374,9 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   lists them. No Grok cell had been graded. Every other arm keeps the frozen commit, and the report
   names the commits.
 - **2026-12-14, Grok tool-catalog lookup (GROKCAPTURE-03).** The repeated Grok research Q01 smoke cell had a full answer but failed the isolation check, because the model called the Grok CLI's built-in tool-catalog lookup (`search_tool`). The CLI always offers that lookup, and it reads neither the web nor files. The cell now records such calls as harness meta (`harness_meta_calls`), and they are not counted as searches or fetches. A tool the lookup leads to still has to be one of the two web tools, or the cell fails isolation as before. Failed cells now name the foreign tools. The Grok request is unchanged. The search arm had already passed its Q01 smoke under GROKCAPTURE-02 and is collected from that commit. The research arm is fixed and re-frozen, runs from the commit that merges this fix, and is smoked again on Q01 for both sets before scaling. The report names each commit.
+- **2026-12-14, grading writer fix (GRADESURROGATE-01).** A grade run stopped while saving a verify
+  page that held unpaired UTF-16 surrogate code points, which UTF-8 cannot encode. The shared JSON
+  writer now replaces such code points with U+FFFD. Files without them are written exactly as before,
+  so all earlier grading files stay valid and are reused. No grading method, prompt, model, pin or
+  version changed. Grading resumes from a clean checkout of the commit that merges this fix, and the
+  report names that commit.
