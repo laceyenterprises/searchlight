@@ -4,6 +4,7 @@ from collections import defaultdict
 from datetime import date
 from math import isfinite
 from pathlib import Path
+from shlex import join
 from tempfile import TemporaryDirectory
 import re
 
@@ -228,6 +229,8 @@ def _grading_summary(raw):
     for name in ("judge", "extractor"):
         data = raw["roles"][name]
         role = {"model": data["model"], "calls": int(_number(data["calls"]))}
+        if "attempts" in data:
+            role["attempts"] = int(_number(data["attempts"]))
         if data.get("harness") is not None:
             role["harness"] = data["harness"]
         role["usd"] = _number(float(data["usd"]))
@@ -236,7 +239,7 @@ def _grading_summary(raw):
 
 
 def _step_failures(directory, manifest):
-    """Count failed or blocked steps by arm and reason from the saved cells.
+    """Count steps with diagnostics by arm and reason from the saved cells.
 
     A cell saved before reasons were recorded counts as `not_recorded`.
     """
@@ -256,7 +259,8 @@ def _step_failures(directory, manifest):
                 if (
                     not isinstance(name, str)
                     or not _ARM.fullmatch(name)
-                    or status in {"ok", "not_applicable"}
+                    or status == "not_applicable"
+                    or (status == "ok" and step.get("reason") != "no_usable_evidence")
                 ):
                     continue
                 reason = step.get("reason")
@@ -478,13 +482,15 @@ def grading_text(grading):
             if "harness" in role
             else "the paid API"
         )
-        calls = f"{role['calls']} call{'s' if role['calls'] != 1 else ''}"
-        roles.append(f"the {name} ran `{role['model']}` on {where} ({calls})")
-    detail = "; ".join(roles)
+        answers = f"{role['calls']} accepted {'answer' if role['calls'] == 1 else 'answers'}"
+        if "attempts" in role:
+            attempts = role["attempts"]
+            answers = f"{attempts} recorded {'attempt' if attempts == 1 else 'attempts'}, {answers}"
+        roles.append(f"The {name} ran `{role['model']}` on {where} ({answers}).")
     return (
         f"Grading basis: {_BASIS[grading['basis']]}. "
-        f"{detail[0].upper()}{detail[1:]}. "
-        "Dollar totals include only API calls."
+        + " ".join(roles)
+        + " Dollar totals include only API calls."
     )
 
 
@@ -619,6 +625,18 @@ with the public profile or report reference. Future publications use `catalogs/p
 
 
 def _reproduce(summary):
+    dry_run = ["sew", "persona", "run", "--dry-run"]
+    command = ["sew", "persona", "grade", "--seed", str(summary["seed"])]
+    run_inputs = "the frozen set, that recipe, the extractor"
+    if grading := summary.get("grading"):
+        for name in ("judge", "extractor"):
+            role = grading["roles"][name]
+            if "harness" in role:
+                command.extend((f"--{name}-harness", role["harness"]))
+            if name == "judge" or "harness" in role:
+                command.extend((f"--{name}-model", role["model"]))
+        dry_run.extend(("--extractor-model", summary["extractor"]))
+        run_inputs = "the frozen set, that recipe"
     return f"""# Reproduce this persona report
 
 Use the frozen `{summary["set"]["set_id"]}` study set (SHA-256 `{summary["set"]["sha256"]}`)
@@ -633,9 +651,9 @@ Add `--replace` to refresh the same bundle after updating the opt-out list.
 The shared study ledger, evidence and raw inputs stay local.
 
 For a new observation date, obtain the original recipe file and check its digest.
-Run `sew persona run --dry-run` with the frozen set, that recipe, the extractor
+Run `{join(dry_run)}` with {run_inputs}
 and the proposed budget. After approval, use `sew persona truth capture`,
-`sew persona run --approved-plan PLAN` and `sew persona grade --seed {summary["seed"]}`.
+`sew persona run --approved-plan PLAN` and `{join(command)}`.
 Use the same study directory, cap and UTC observation date through all three stages.
 Then render and publish the new study with the commands above.
 """

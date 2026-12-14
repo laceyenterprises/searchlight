@@ -616,7 +616,7 @@ def test_bounded_model_reconciles_reported_usage_and_blocks_when_reservation_won
 
 def _collect(execute):
     plan = type("Plan", (), {"day": DAY, "optouts": None})()
-    cell = type("Cell", (), {"task": "discovery"})()
+    cell = type("Cell", (), {"task": "discovery", "subject": "fixture-persona"})()
     return bench.collect_steps(plan, cell, ["exa.search"], execute, None)[2]
 
 
@@ -665,11 +665,24 @@ def test_search_errors_map_into_the_fixed_reason_vocabulary(error, reason):
     assert _collect(execute)[0]["reason"] == reason
 
 
-def test_ok_and_not_applicable_steps_keep_their_saved_shape():
-    for status in ("ok", "not_applicable"):
-        assert _collect(lambda step: (status, [], [])) == [
-            {"arm": "exa.search", "status": status}
-        ]
+@pytest.mark.parametrize("rows", [
+    [],
+    [{
+        "task": "discovery", "persona_or_subject": "fixture-persona",
+        "field": "unknown_field", "value": "ignored", "as_of": None,
+        "source_url": "https://example.com/public",
+    }],
+])
+def test_ok_step_without_usable_evidence_saves_a_reason(rows):
+    assert _collect(lambda step: ("ok", rows, [])) == [
+        {"arm": "exa.search", "status": "ok", "reason": "no_usable_evidence"}
+    ]
+
+
+def test_not_applicable_steps_keep_their_saved_shape():
+    assert _collect(lambda step: ("not_applicable", [], [])) == [
+        {"arm": "exa.search", "status": "not_applicable"}
+    ]
 
 
 def test_a_plain_three_tuple_step_saves_an_unspecified_reason():

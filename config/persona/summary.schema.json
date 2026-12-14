@@ -87,7 +87,7 @@
     "recipe": {"$ref": "#/$defs/recipe"},
     "grading": {
       "type": "object",
-      "description": "Grading basis and calls per role. Subscription calls carry no dollar charge; dollar totals include only API calls.",
+      "description": "Grading basis, accepted answers and recorded request attempts per role. Subscription calls carry no dollar charge; dollar totals include only API calls.",
       "required": ["basis", "roles"],
       "additionalProperties": false,
       "properties": {
@@ -126,7 +126,8 @@
       "properties": {
         "harness": {"enum": ["claude-code", "codex"]},
         "model": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"},
-        "calls": {"type": "integer", "minimum": 0},
+        "calls": {"type": "integer", "minimum": 0, "description": "Accepted model answers."},
+        "attempts": {"type": "integer", "minimum": 0, "description": "Recorded model request attempts, including unsuccessful attempts."},
         "usd": {"type": "number", "minimum": 0}
       }
     },

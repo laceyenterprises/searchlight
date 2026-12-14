@@ -188,8 +188,8 @@ study merges.
   manifest.json        set, profile and recipe digests, observation date, extractor model, caps
   cells/<cell>/<arm>.json   each cell's filtered request, allowed evidence, per-step status and reason code, cost and latency
   imports.json         imported arms
-  grading/             inputs.json (pinned grading inputs and roles), calls/ (one file per model call),
-                       grading.json (seed, scores, calls per role, ungraded work)
+  grading/             inputs.json (pinned grading inputs and roles), calls/ (attempts and cached answer per request key),
+                       grading.json (seed, scores, recorded attempts and accepted answers per role, ungraded work)
   report/              the result bundle
 ```
 

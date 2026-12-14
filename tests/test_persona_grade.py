@@ -6,11 +6,13 @@ from decimal import Decimal
 import json
 from pathlib import Path
 import re
+import sys
 
 import pytest
 from conftest import FakeModel, Transport
 
 from sew import cli
+from sew.judge_transport import HarnessJudgeTransport, JudgeTransportError
 from sew.persona import billing, grade
 from sew.persona.catalog import load_study_set, study_digest
 from sew.persona.first_party import parse_job_board
@@ -698,12 +700,14 @@ def test_harness_grading_needs_no_openai_credential_and_reserves_nothing(
         "harness": "claude-code",
         "model": "judge-fixture-1",
         "calls": 4,
+        "attempts": 4,
         "usd": 0.0,
     }
     assert record["roles"]["extractor"] == {
         "harness": "codex",
         "model": "extract-fixture-2",
         "calls": 1,
+        "attempts": 1,
         "usd": 0.0,
     }
     assert len(seen) == 5
@@ -769,6 +773,7 @@ def test_harness_roles_are_independent(tmp_path, study):
     assert result["grading"]["roles"]["extractor"] == {
         "model": MODEL,
         "calls": 1,
+        "attempts": 1,
         "usd": 0.01,
     }
     assert "grading_extractor" not in json.loads(
@@ -797,6 +802,46 @@ def test_invalid_harness_reply_fails_the_call_like_a_bad_api_reply(tmp_path, stu
         "grading_evidence_or_model_unavailable"
     }
     assert "private vendor text" not in json.dumps(result)
+    roles = result["grading"]["roles"]
+    assert roles["judge"]["attempts"] == 2 and roles["judge"]["calls"] == 0
+    assert roles["extractor"]["attempts"] == 1 and roles["extractor"]["calls"] == 0
+
+    resumed, _, _ = harness_run(tmp_path, study)
+    roles = resumed["grading"]["roles"]
+    assert roles["judge"]["attempts"] == 6 and roles["judge"]["calls"] == 4
+    assert roles["extractor"]["attempts"] == 2 and roles["extractor"]["calls"] == 1
+    repeated, seen, _ = harness_run(tmp_path, study, seed=None)
+    assert not seen
+    assert repeated == resumed
+
+
+def test_paid_invalid_json_persists_before_a_successful_resume(tmp_path, study):
+    arm = "exa.search"
+    cells, _ = make_run(tmp_path, study, [arm], {"discovery"})
+    make_cell(tmp_path, cells["discovery"], arm, [("followers", 1, PROFILE_A)])
+    resolver = CredentialResolver(environ={"SEW_OPENAI_API_KEY": "fixture-model-key"})
+
+    class ModelTransport:
+        def request(self, method, url, *, headers, json_body, timeout_seconds):
+            path, = (tmp_path / "grading" / "calls").glob("*.json")
+            saved = json.loads(path.read_text())
+            assert saved["role"] == "judge" and saved["attempts"] == 1
+            assert saved["usd"] > 0 and "answer" not in saved
+            return HttpResponse(200, {
+                "usage": {"prompt_tokens": 1, "completion_tokens": 1},
+                "choices": [{"message": {"content": "invalid JSON"}}],
+            })
+
+    result, _ = run_grade(
+        tmp_path, study, judge=None, resolver=resolver, transport=ModelTransport(),
+        read_page=lambda _: "public profile",
+    )
+    role = result["grading"]["roles"]["judge"]
+    assert role["attempts"] == 1 and role["calls"] == 0 and role["usd"] > 0
+    resumed, seen = run_grade(tmp_path, study, read_page=lambda _: "public profile")
+    role = resumed["grading"]["roles"]["judge"]
+    assert len(seen) == 1 and role["attempts"] == 2 and role["calls"] == 1
+    assert role["usd"] > 0.01
 
 
 def test_harness_grading_keeps_the_frozen_set_refusal(tmp_path, study):
@@ -823,6 +868,7 @@ def test_without_harness_flags_pins_and_ledger_are_unchanged(tmp_path, study):
     assert result["grading"]["roles"]["judge"] == {
         "model": MODEL,
         "calls": 4,
+        "attempts": 4,
         "usd": pytest.approx(0.04),
     }
     # A pinned API model that differs from the run's is still refused.
@@ -892,8 +938,69 @@ def test_cli_harness_flags_build_json_contract_transports(
             "claude_broker_provider": None,
             "timeout_seconds": 45.0,
             "retry_non_json": False,
+            "subscription_only": True,
         }
     ]
+
+
+@pytest.mark.parametrize("value", ["nan", "inf", "0", "-1"])
+def test_cli_refuses_an_invalid_grading_timeout(monkeypatch, tmp_path, study, capsys, value):
+    code, seen = _cli_grade(
+        monkeypatch, tmp_path, study, "--judge-harness", "claude-code",
+        "--judge-model", "judge-fixture-1", "--judge-timeout-seconds", value,
+    )
+    assert code == 2 and not seen
+    assert "finite and strictly positive" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("auth", ["account", "broker", "api-login"])
+def test_subscription_transport_uses_only_subscription_credentials(monkeypatch, tmp_path, auth):
+    from sew import judge_transport
+    from sew.live_harness import BIN_ENV
+
+    child = tmp_path / "claude-fixture"
+    child.write_text(
+        f"#!{sys.executable}\n"
+        "import json, os, sys\n"
+        "assert all(key not in os.environ for key in ('ANTHROPIC_API_KEY', "
+        "'OPENAI_API_KEY', 'ANTHROPIC_BASE_URL', 'OPENAI_BASE_URL'))\n"
+        "assert sys.argv[sys.argv.index('--setting-sources') + 1] == ''\n"
+        f"mode = {auth!r}\n"
+        "assert os.environ.get('ANTHROPIC_AUTH_TOKEN') == "
+        "('fixture-broker-token' if mode == 'broker' else None)\n"
+        "if 'auth' in sys.argv:\n"
+        "    assert mode != 'broker'\n"
+        "    print(json.dumps(dict(loggedIn=True, apiProvider='firstParty', "
+        "authMethod='apiKey' if mode == 'api-login' else 'claude.ai', "
+        "subscriptionType='max')))\n"
+        "else:\n"
+        "    assert mode != 'api-login'\n"
+        "    sys.stdin.read()\n"
+        "    print(json.dumps(dict(type='result', subtype='success', result='{}')))\n",
+        encoding="utf-8",
+    )
+    child.chmod(0o700)
+    monkeypatch.setenv(BIN_ENV["claude-code"], str(child))
+    for key in (
+        "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_AUTH_TOKEN",
+        "ANTHROPIC_BASE_URL", "OPENAI_BASE_URL",
+    ):
+        monkeypatch.setenv(key, "inherited-fixture")
+    selected = "broker" if auth == "broker" else "account"
+    monkeypatch.setattr(judge_transport.broker_auth, "auth_source", lambda _: selected)
+    monkeypatch.setattr(
+        judge_transport.broker_auth, "claude_code_env",
+        lambda *_a, **_kw: {"ANTHROPIC_AUTH_TOKEN": "fixture-broker-token"},
+    )
+    transport = HarnessJudgeTransport(
+        "claude-code", "judge-fixture-1", contract="json", retry_non_json=False,
+        harness_auth=selected, subscription_only=True,
+    )
+    if auth == "api-login":
+        with pytest.raises(JudgeTransportError, match="subscription_login_required"):
+            transport({})
+    else:
+        assert transport({}) == {}
 
 
 def test_cli_refuses_harness_options_without_a_harness_role(

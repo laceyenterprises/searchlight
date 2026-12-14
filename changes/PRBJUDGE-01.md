@@ -19,14 +19,17 @@ harness flag the behavior is unchanged: `JsonModel`, an API key, `MODEL_RATES` a
   model gets. A non-JSON or invalid reply fails that call as a bad API reply does, and the transport's reason text
   is not kept.
 - **Cost reporting.** `grading.json` gains `grading`: the basis (`subscription`, `api` or `mixed`) and, per role, the
-  harness, model, calls and dollars. `summary.json` carries the same under an optional `grading` key, and `REPORT.md`
-  and `methodology.md` name the judge and state the basis. Dollar totals include only API calls.
+  harness, model, recorded attempts, accepted answers and dollars. Each new attempt is recorded before dispatch, so
+  it remains visible after an invalid reply or a resume. `summary.json` carries the same under an optional `grading`
+  key, and `REPORT.md` and `methodology.md` name the judge and state the basis. Dollar totals include only API calls.
   `config/persona/summary.schema.json` gains the optional `grading` and `step_failures` keys; summaries without them
   stay valid.
-- **Step failure reasons.** `collect_steps` saves `{"arm", "status", "reason"}` for any step that is not `ok` or
-  `not_applicable`. The reason is a code from a fixed vocabulary (`sew.persona.run.STEP_REASONS`, plus provider HTTP
-  codes), never raw vendor text. Cells already written stay valid, and a step without a reason counts as
-  `not_recorded`. The summary and `REPORT.md` count failures by arm and reason.
+- **Reproduction and auth.** `reproduce.md` carries the recorded judge model and any grading harness pins.
+  Persona harnesses use subscription credentials, exclude API keys and endpoint overrides from the child, and require
+  a finite, positive deadline.
+- **Step diagnostics.** `collect_steps` records `no_usable_evidence` for successful steps with no projected rows.
+  Execution failures keep their own codes from `sew.persona.run.STEP_REASONS` and provider HTTP codes. Earlier
+  failures without a saved reason count as `not_recorded`. The summary and `REPORT.md` count diagnostics by arm and reason.
 
 Not changed: the run-stage writer and extractor, `MODEL_RATES`, the insight and topic graders, CI and dependencies,
 and published reports.

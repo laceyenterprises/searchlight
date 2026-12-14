@@ -1444,7 +1444,8 @@
       "CELL_STATUSES = {'graded', 'partial', 'ungraded'}",
       "name, status = (step.get('arm'), step.get('status'))",
       "row['status'] in {'graded', 'partial'}",
-      "status in {'ok', 'not_applicable'}"
+      "status == 'not_applicable'",
+      "status == 'ok'"
     ],
     "topic/brief.py": [
       "sources[c['url']]['capture_status'] != 'captured'"

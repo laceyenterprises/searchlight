@@ -135,12 +135,7 @@ class Grading:
         read_page,
         samples,
     ):
-        self.directory, self.day, self.ledger, self.arm_cap = (
-            directory,
-            day,
-            ledger,
-            arm_cap,
-        )
+        self.day, self.ledger, self.arm_cap = day, ledger, arm_cap
         self.model, self.judge = model, judge
         self.credentials, self.arms, self.optouts = credentials, arms, optouts
         self.read_page, self.samples = read_page, samples
@@ -148,9 +143,8 @@ class Grading:
         self.reference = {}
         self.reference_cost = {}
         self.cost = 0.0
-        # Answered calls and dollars per role, across every cell and resume.
-        self.calls = Counter()
-        self.role_usd = Counter()
+        self.call_directory = directory / "grading" / "calls"
+        self.legacy_roles = {}
 
     def text(self, text):
         if not isinstance(text, str):
@@ -177,13 +171,14 @@ class Grading:
     def ask(self, arm, kind, key, payload, check, *, extraction=False):
         model = self.model if extraction else self.judge
         role = "extractor" if extraction else "judge"
-        path = self.directory / "grading" / "calls" / f"{digest([arm, kind, key])}.json"
+        path = self.call_directory / f"{digest([arm, kind, key])}.json"
         saved = read_json(path) if path.is_file() else {"usd": 0.0}
-        self.cost += saved["usd"]
-        self.role_usd[role] += saved["usd"]
+        prior_usd = saved["usd"]
+        self.cost += prior_usd
+        if "role" not in saved:
+            self.legacy_roles[path] = role
         # Older runs saved a null answer when the input could not be fetched.
         if saved.get("answer") is not None:
-            self.calls[role] += 1
             return saved["answer"]
         saved.pop("answer", None)
         if callable(payload):
@@ -192,19 +187,46 @@ class Grading:
             return None
         payload["instructions"] = _SOURCE_RULE + payload["instructions"]
         payload = _blind(payload, self.arms, redact_vendor_names=not extraction)
-        meter = Meter(self.ledger, arm, None if extraction else self.arm_cap, self.day)
+        attempts = saved.get("attempts", int(prior_usd > 0))
+
+        def record_attempt(reservation):
+            saved.update(role=role, attempts=saved.get("attempts", attempts) + 1)
+            saved["usd"] = prior_usd + reservation
+            atomic_write_json(path, saved)
+
+        meter = Meter(
+            self.ledger,
+            arm,
+            None if extraction else self.arm_cap,
+            self.day,
+            on_attempt=record_attempt,
+        )
         try:
             saved["answer"] = check(model.ask(payload, meter))
         finally:
             charge = meter.cost["usd"]
             self.cost += charge
-            self.role_usd[role] += charge
-            saved["usd"] += charge
-            if "answer" in saved:
-                self.calls[role] += 1
-            if charge or "answer" in saved:
+            if saved.get("attempts", attempts) != attempts or "answer" in saved:
+                saved.setdefault("role", role)
+                saved.setdefault("attempts", attempts + 1)
+                saved["usd"] = prior_usd + charge
                 atomic_write_json(path, saved)
         return saved["answer"]
+
+    def call_totals(self):
+        totals = defaultdict(Counter)
+        for path in sorted(self.call_directory.glob("*.json")):
+            saved = read_json(path)
+            role = saved.get("role", self.legacy_roles.get(path))
+            if role is None:
+                continue
+            answered = saved.get("answer") is not None
+            totals[role]["calls"] += answered
+            totals[role]["attempts"] += saved.get(
+                "attempts", int(answered or saved["usd"] > 0)
+            )
+            totals[role]["usd"] += saved["usd"]
+        return totals
 
     def personas(self, cell):
         return [
@@ -694,14 +716,16 @@ def _grading_record(grading, roles):
     harness = {name: _subscription(model) for name, model in roles.items()}
     api = [name for name, on_harness in harness.items() if not on_harness]
     basis = "api" if len(api) == len(roles) else "mixed" if api else "subscription"
+    totals = grading.call_totals()
     return {
         "basis": basis,
         "roles": {
             name: {
                 **({"harness": model.harness_id} if harness[name] else {}),
                 "model": model.model_id,
-                "calls": grading.calls[name],
-                "usd": 0.0 if harness[name] else float(grading.role_usd[name]),
+                "calls": totals[name]["calls"],
+                "attempts": totals[name]["attempts"],
+                "usd": 0.0 if harness[name] else float(totals[name]["usd"]),
             }
             for name, model in roles.items()
         },

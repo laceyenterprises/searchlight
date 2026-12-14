@@ -1,6 +1,7 @@
 """Offline report, executable recipe, and publication tests using synthetic evidence."""
 
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
@@ -398,6 +399,7 @@ def test_step_failures_count_by_arm_and_reason_and_old_cells_still_report(
         "exa.people",
         [
             {"arm": "exa.people", "status": "ok"},
+            {"arm": "exa.people", "status": "ok", "reason": "no_usable_evidence"},
             # A cell saved before reasons were kept has no reason at all.
             {"arm": "exa.people", "status": "unavailable"},
         ],
@@ -411,6 +413,7 @@ def test_step_failures_count_by_arm_and_reason_and_old_cells_still_report(
     )
     summary = summarize(run, optout_path=optout)
     assert summary["step_failures"] == [
+        {"arm": "exa.people", "reason": "no_usable_evidence", "count": 1},
         {"arm": "exa.people", "reason": "not_recorded", "count": 1},
         {"arm": "exa.search", "reason": "post_step_http_429", "count": 2},
         {"arm": "exa.search", "reason": "unrecognized", "count": 1},
@@ -420,6 +423,7 @@ def test_step_failures_count_by_arm_and_reason_and_old_cells_still_report(
     assert "## Step failures" in text
     assert "| `exa.search` | `post_step_http_429` | 2 |" in text
     assert "raw vendor text" not in text
+    assert "| `exa.people` | `no_usable_evidence` | 1 |" in text
 
 
 def test_a_run_without_failed_steps_renders_no_failure_section(graded_run):
@@ -441,6 +445,7 @@ def test_report_names_the_judge_and_states_the_subscription_basis(graded_run):
             "harness": "claude-code",
             "model": "judge-fixture-1",
             "calls": 14,
+            "attempts": 16,
             "usd": 0.0,
         },
         "extractor": {
@@ -468,8 +473,41 @@ def test_report_names_the_judge_and_states_the_subscription_basis(graded_run):
         text = (output / name).read_text()
         assert "Grading basis: subscription calls with no dollar charge." in text
         assert "The judge ran `judge-fixture-1` on the `claude-code` subscription" in text
+        assert "16 recorded attempts, 14 accepted answers" in text
+        assert "(1 accepted answer)" in text
         assert "Dollar totals include only API calls." in text
     assert "judge `judge-fixture-1`" in (output / "methodology.md").read_text()
+
+
+@pytest.mark.parametrize("subscription_role", ["judge", "extractor", "both"])
+def test_reproduce_preserves_roles_from_a_published_bundle(graded_run, tmp_path, subscription_role):
+    run, _, optout = graded_run
+    path = run / "grading/grading.json"
+    grading = read_json(path)
+    roles = grading["grading"]["roles"]
+    roles["judge"]["model"] = "judge-fixture-1"
+    grading["judge"] = "judge-fixture-1"
+    if subscription_role in {"judge", "both"}:
+        roles["judge"].update(harness="claude-code", usd=0.0)
+        grading["judge"] = {"harness": "claude-code", "model": "judge-fixture-1"}
+    if subscription_role in {"extractor", "both"}:
+        roles["extractor"].update(harness="codex", model="extract-fixture-2", usd=0.0)
+        grading["grading_extractor"] = {"harness": "codex", "model": "extract-fixture-2"}
+    grading["grading"]["basis"] = "subscription" if subscription_role == "both" else "mixed"
+    atomic_write_json(path, grading)
+    output = tmp_path / f"{DAY.isoformat()}-mixed-fixture"
+    publish(run, output, optout_path=optout)
+    text = (output / "reproduce.md").read_text()
+    command, = (part for part in text.split("`") if part.startswith("sew persona grade"))
+    args = cli.build_parser().parse_args(
+        shlex.split(command)[1:] + ["--set", "synthetic-study", "--max-usd", "150"]
+    )
+    assert args.seed == grading["seed"]
+    assert args.judge_model == roles["judge"]["model"]
+    assert args.judge_harness == roles["judge"].get("harness")
+    assert args.extractor_harness == roles["extractor"].get("harness")
+    assert args.extractor_model == ("extract-fixture-2" if args.extractor_harness else None)
+    assert f"`sew persona run --dry-run --extractor-model {grading['extractor']}`" in text
 
 
 def test_a_summary_saved_before_grading_basis_existed_stays_valid(graded_run):
@@ -479,3 +517,5 @@ def test_a_summary_saved_before_grading_basis_existed_stays_valid(graded_run):
     validate_summary(summary)
     assert "Grading basis" not in render(summary)
     assert "Grading basis" not in report._methodology(summary)
+    reproduce = report._reproduce(summary)
+    assert f"`sew persona grade --seed {summary['seed']}`" in reproduce

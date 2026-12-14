@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import subprocess
 import tempfile
 import time
 from collections.abc import Callable, Mapping
@@ -102,6 +103,7 @@ class HarnessJudgeTransport:
         claude_broker_provider: str | None = None,
         contract: str = "dimensions",
         retry_non_json: bool = True,
+        subscription_only: bool = False,
     ) -> None:
         if harness_id not in {"claude-code", "codex"}:
             raise ValueError(f"unsupported judge harness: {harness_id}")
@@ -113,6 +115,7 @@ class HarnessJudgeTransport:
         # payload's own response_contract asks for, validated by the caller.
         self.contract = contract
         self.retry_non_json = retry_non_json
+        self.subscription_only = subscription_only
         self.claude_broker_provider = claude_broker_provider
         self.auth_source = None
         self.broker_provider = None
@@ -218,6 +221,8 @@ class HarnessJudgeTransport:
             broker_tokens: list[str] = []
             auth_source = broker_auth.auth_source(self.harness_auth)
             self.auth_source = auth_source
+            if self.subscription_only and auth_source not in {"account", "broker"}:
+                self._fail("subscription_login_required")
             if self.claude_broker_provider and auth_source != "broker":
                 raise ValueError("--claude-broker-provider requires broker auth")
             surface = prepare_arm_spawn(config, cwd, os.environ, harness_auth=auth_source)
@@ -254,7 +259,8 @@ class HarnessJudgeTransport:
                     else "broker credential unavailable"
                 )
                 self._fail(f"harness_auth_failed: {detail}", tuple(broker_tokens))
-            argv = protocol.argv(resolve_binary(config, os.environ), config, cwd / "last.txt")
+            binary = resolve_binary(config, os.environ)
+            argv = protocol.argv(binary, config, cwd / "last.txt")
             if self.harness_id == "claude-code":
                 argv += ["--tools", ""]
             else:
@@ -274,6 +280,27 @@ class HarnessJudgeTransport:
             if auth_source == "broker":
                 child_env.pop("ANTHROPIC_API_KEY", None)
                 child_env.pop("OPENAI_API_KEY", None)
+            if self.subscription_only:
+                for key in (
+                    "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL",
+                    "OPENAI_API_KEY", "OPENAI_BASE_URL",
+                ):
+                    child_env.pop(key, None)
+                if self.harness_id == "claude-code":
+                    argv += ["--setting-sources", ""]
+                    if auth_source == "broker":
+                        child_env["ANTHROPIC_AUTH_TOKEN"] = auth_env["ANTHROPIC_AUTH_TOKEN"]
+                    else:
+                        started = time.monotonic()
+                        self._check_claude_subscription(binary, cwd, child_env, timeout_seconds)
+                        timeout_seconds -= time.monotonic() - started
+                        if timeout_seconds <= 0:
+                            self._fail("timed_out")
+                else:
+                    argv[-1:-1] = [
+                        "-c", 'forced_login_method="chatgpt"',
+                        "-c", 'cli_auth_credentials_store="file"',
+                    ]
             outcome = spawn_and_capture(
                 argv,
                 prompt=prompt,
@@ -326,6 +353,28 @@ class HarnessJudgeTransport:
         ):
             self._fail("dimensions_unexpected_fields", secrets)
         return response
+
+    def _check_claude_subscription(self, binary, cwd, env, timeout_seconds):
+        try:
+            login = subprocess.run(
+                [binary, "--setting-sources", "", "auth", "status", "--json"],
+                cwd=cwd,
+                env=env,
+                capture_output=True,
+                check=True,
+                timeout=min(30, timeout_seconds),
+            )
+            account = json.loads(login.stdout)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            self._fail("subscription_login_required")
+        if (
+            not isinstance(account, dict)
+            or account.get("loggedIn") is not True
+            or account.get("authMethod") != "claude.ai"
+            or account.get("apiProvider") != "firstParty"
+            or not account.get("subscriptionType")
+        ):
+            self._fail("subscription_login_required")
 
     def _fail(self, reason: str, tokens: tuple[str, ...] = ()) -> None:
         safe_reason = _redact_tokens(reason, tokens)

@@ -33,8 +33,9 @@ class ObservationEnded(PersonaError):
 
 
 class Meter:
-    def __init__(self, ledger, arm, arm_cap, day: date | None):
+    def __init__(self, ledger, arm, arm_cap, day: date | None, *, on_attempt=None):
         self.ledger, self.arm, self.arm_cap, self.day = ledger, arm, arm_cap, day
+        self.on_attempt = on_attempt
         self.attempt = None
         self.committed = Decimal(0)
         self.credits = 0.0
@@ -54,7 +55,12 @@ class Meter:
         self.committed += bound
         self.pending = bound
         self.unreconciled += bound
+        self.start_request()
         return True
+
+    def start_request(self):
+        if self.on_attempt is not None:
+            self.on_attempt(self.cost["usd"])
 
     def record_charge(self, cost: Cost):
         if cost.credits is not None:
@@ -298,6 +304,7 @@ class HarnessModel:
         meter.check_day()
         if len(json.dumps(payload, ensure_ascii=True)) > MODEL_INPUT_BYTES:
             raise CallBlocked("model payload exceeds its input bound")
+        meter.start_request()
         try:
             answer = self.transport({"framing": MODEL_FRAMING, **payload})
         except (ValueError, OSError):

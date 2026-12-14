@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sys
 from pathlib import Path
@@ -781,6 +782,8 @@ def _persona_grade(args):
 
     if os.environ.get(LIVE_ENV) != "1":
         raise SchemaError(f"persona grading can make paid calls; set {LIVE_ENV}=1")
+    if not math.isfinite(args.judge_timeout_seconds) or args.judge_timeout_seconds <= 0:
+        raise SchemaError("--judge-timeout-seconds must be finite and strictly positive")
     study = load_set(args.set)
     directory = study_dir(study, args.run_dir)
     harnesses = [h for h in (args.extractor_harness, args.judge_harness) if h]
@@ -804,6 +807,7 @@ def _persona_grade(args):
                 claude_broker_provider=args.claude_broker_provider,
                 timeout_seconds=args.judge_timeout_seconds,
                 retry_non_json=False,
+                subscription_only=True,
             )
 
     result = grade_run(

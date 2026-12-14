@@ -478,6 +478,7 @@ STEP_REASONS = frozenset(
         "invalid_data",
         "io_error",
         "missing_credential",
+        "no_usable_evidence",
         "persona_error",
         "poll_response_missing",
         "poll_timeout",
@@ -669,6 +670,7 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
     """Union discovery evidence and stop at the first usable result for other tasks."""
     records, traps, outcomes = {}, [], []
     for step in steps:
+        usable = False
         try:
             outcome = execute(step)
             status, raw, hits = outcome
@@ -685,6 +687,7 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
                     metrics_names=benchmark_arm is None,
                 )
                 if evidence is not None:
+                    usable = True
                     key = tuple(
                         value for key, value in evidence.items() if key != "via"
                     )
@@ -708,6 +711,8 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
         saved = {"arm": step, "status": status}
         if status not in {"ok", "not_applicable"}:
             saved["reason"] = reason if valid_step_reason(reason) else "unspecified"
+        elif status == "ok" and not usable:
+            saved["reason"] = "no_usable_evidence"
         outcomes.append(saved)
         if cell.task != "discovery" and any(
             record["field"] != "creator_name" for record in records.values()
