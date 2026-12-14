@@ -714,7 +714,7 @@ def test_grok_research_parses_final_messages_cites_and_meters(monkeypatch, tmp_p
         assert "XAI_API_KEY" not in env and "--no-subagents" in argv
         assert {
             "streaming-messages-json",
-            "grok-build",
+            "grok-4.6",
             "--always-approve",
             "--no-auto-update",
         } <= set(argv)
@@ -728,7 +728,7 @@ def test_grok_research_parses_final_messages_cites_and_meters(monkeypatch, tmp_p
             {
                 "type": "message_start",
                 "message": {
-                    "model": "grok-build-resolved",
+                    "model": "grok-4.6-resolved",
                     "usage": {"input_tokens": 3},
                 },
             },
@@ -750,7 +750,7 @@ def test_grok_research_parses_final_messages_cites_and_meters(monkeypatch, tmp_p
             {
                 "type": "message_start",
                 "message": {
-                    "model": "grok-build-resolved",
+                    "model": "grok-4.6-resolved",
                     "usage": {"input_tokens": 7},
                 },
             },
@@ -780,7 +780,7 @@ def test_grok_research_parses_final_messages_cites_and_meters(monkeypatch, tmp_p
 
     monkeypatch.setattr(live_harness, "spawn_and_capture", spawn)
     cell = _execute("grok-native.research", NoKeys())
-    assert cell["status"] == "ok" and cell["model"] == "grok-build-resolved"
+    assert cell["status"] == "ok" and cell["model"] == "grok-4.6-resolved"
     assert (
         cell["cited_urls"] == [source] and render(cell).render["citations_mapped"] == 1
     )

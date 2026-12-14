@@ -937,7 +937,7 @@ def _profile_price_needs(directory):
             # receipt reports the underlying model separately.
             grok_subscription = (
                 arm == "grok-native" and operation in {"search", "research"}
-                and profile.get("harness") == "grok" and model == "grok-build"
+                and profile.get("harness") == "grok" and model == "grok-4.6"
             )
             if (arm, operation) not in VENDOR_MODEL_SELECTORS and not (
                 parallel_responses or grok_subscription
