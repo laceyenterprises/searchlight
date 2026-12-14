@@ -229,7 +229,10 @@ def resolve_run(
     if (named / "manifest.json").is_file():
         return named
     if allow_initializing:
-        for path in (direct, named):
+        candidates = (
+            (named, direct) if run == direct.name and run != ".." else (direct, named)
+        )
+        for path in candidates:
             if path.is_dir():
                 return path
     raise InsightError(f"no insight run {run!r} (looked for {named}/manifest.json)")
@@ -2621,10 +2624,18 @@ def run(
     **options: Any,
 ) -> dict[str, Any]:
     """Execute a prepared plan or plan and execute a set path with defaults."""
-    if isinstance(plan, Path):
-        plan = plan_run(plan)
     if options.get("prepare_cell") is not None:
+        if isinstance(plan, Path):
+            plan = plan_run(plan)
         return _execute_plan(plan, **options)  # Topic already owns the run lock.
+    if isinstance(plan, Path):
+        iset = load_set_file(plan)
+        run_id = default_run_id(iset.set_id, datetime.now(UTC).date())
+        root = runs_root()
+        with run_locks(root / run_id, iset.set_id, wait_seconds=lock_wait_seconds):
+            return _execute_plan(
+                plan_run(iset, run_id=run_id, run_root=root), **options
+            )
     with run_locks(
         Path(plan["run_dir"]), plan["set_id"], wait_seconds=lock_wait_seconds
     ):
@@ -2678,6 +2689,7 @@ def _execute_plan(
 def run_locks(run_dir: Path, set_id: str | None, *, wait_seconds: float):
     if not math.isfinite(wait_seconds) or wait_seconds < 0:
         raise InsightError("--lock-wait-seconds must be finite and non-negative")
+    run_dir = run_dir.resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
     deadline = time.monotonic() + wait_seconds
     with _run_lock(run_dir, deadline=deadline):
@@ -2708,8 +2720,6 @@ def _wait_for_lock(fd: int, label: str, busy_message: str, deadline: float) -> N
                 print(f"Waiting for {label} lock", file=sys.stderr, flush=True)
                 announced = True
             time.sleep(min(0.1, remaining))
-            if time.monotonic() >= deadline:
-                raise InsightError(busy_message) from None
 
 
 @contextmanager

@@ -663,7 +663,8 @@ when their recorded descriptors match. A resume that makes no calls keeps its re
 When Claude Code refuses a grading call because of a usage limit, grading finishes calls already
 running, saves checkpoints, and exits non-zero with the reset time if available. Repeat the same
 `sew insight grade` command to resume. The refusal consumes no retry and leaves no question marked
-incomplete on its account.
+incomplete on its account. If a citation retry is refused, the extraction stays uncheckpointed
+and resume extracts that cell again.
 Raw vendor text stays in the state root and is never committed.
 
 ## How research answers are rendered

@@ -479,6 +479,8 @@ def _extract_v2(
     )
     try:
         reply = model(payload)
+    except ClaudeUsageLimit:
+        raise
     except JudgeTransportError:
         if first is not None:
             return first

@@ -3,6 +3,7 @@ import json
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -107,6 +108,78 @@ def test_grade_waits_for_a_collector_to_initialize_manifest(tmp_path, monkeypatc
             assert not queued.done()
             run.write_json(run_dir / "manifest.json", {"set_id": SET_ID})
         assert queued.result(timeout=3) == 0
+
+
+def test_lock_wait_retries_after_final_sleep(monkeypatch):
+    now = 0.0
+    attempts = []
+
+    def flock(_fd, _operation):
+        attempts.append(now)
+        if now == 0:
+            raise BlockingIOError
+
+    def sleep(seconds):
+        nonlocal now
+        now += seconds
+
+    monkeypatch.setattr(run, "flock", flock)
+    monkeypatch.setattr(run, "time", SimpleNamespace(monotonic=lambda: now, sleep=sleep))
+    run._wait_for_lock(0, "fixture", "fixture busy", 0.05)
+    assert attempts == [0, 0.05]
+
+
+def test_run_set_path_waits_for_hold_to_settle(tmp_path, monkeypatch):
+    _set(tmp_path)
+    set_path = tmp_path / "catalogs" / "insight" / f"{SET_ID}.json"
+    monkeypatch.setenv("SEW_STATE_ROOT", str(tmp_path))
+    root = run.runs_root(tmp_path)
+    sibling = root / "sibling"
+    run.write_json(sibling / "manifest.json", {"set_id": SET_ID})
+    ledger = sibling / "ledger.json"
+    run.write_json(ledger, {"pending": {}})
+    waiting = threading.Event()
+    monkeypatch.setattr(run, "print", lambda *a, **kw: waiting.set(), raising=False)
+
+    def execute(plan):
+        assert plan["set_id"] == SET_ID
+        assert Path(plan["run_dir"]).parent == root
+        return {"executed": True}
+
+    monkeypatch.setattr(run, "_execute_plan", execute)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        with run.run_locks(sibling, SET_ID, wait_seconds=0):
+            queued = pool.submit(run.run, set_path, lock_wait_seconds=5)
+            assert waiting.wait(timeout=3)
+            run.write_json(ledger, {"pending": None})
+        assert queued.result(timeout=3) == {"executed": True}
+
+
+def test_relative_run_path_uses_sibling_set_lock(tmp_path, monkeypatch):
+    root = tmp_path / "runs"
+    run_dir = root / "current"
+    run_dir.mkdir(parents=True)
+    set_lock = root / ".locks" / catalog.digest(SET_ID)
+    set_lock.mkdir(parents=True)
+    monkeypatch.chdir(run_dir)
+    with run._run_lock(set_lock):
+        with pytest.raises(run.InsightError, match=f"set {SET_ID} is already active"):
+            with run.run_locks(Path("."), SET_ID, wait_seconds=0):
+                pytest.fail("relative run path bypassed the held set lock")
+    assert not Path(".locks").exists()
+
+
+def test_initializing_named_run_takes_precedence_over_local_directory(
+    tmp_path, monkeypatch
+):
+    monkeypatch.chdir(tmp_path)
+    Path("fixture-run").mkdir()
+    named = run.runs_root(tmp_path) / "fixture-run"
+    named.mkdir(parents=True)
+    assert run.resolve_run("fixture-run", tmp_path, allow_initializing=True) == named
+    assert run.resolve_run(
+        "./fixture-run", tmp_path, allow_initializing=True
+    ) == Path("fixture-run")
 
 
 @pytest.mark.parametrize(
@@ -408,6 +481,60 @@ def test_usage_stop_finishes_running_call_without_starting_queued_calls(
     saved = run.read_json(run_dir / "grading" / "grading.json")
     assert saved["incomplete_questions"] == []
     assert saved["grading_cost"]["by_role"]["extractor"]["calls"] == 1
+
+
+def test_extract_v2_citation_retry_usage_limit_leaves_no_checkpoint(
+    tmp_path, monkeypatch, insight_helpers
+):
+    plan, _ = insight_helpers.run(tmp_path, arms=["exa.search"], question_ids=["Q1"])
+    run_dir = Path(plan["run_dir"])
+    payloads = []
+    model = insight_helpers.model([])
+
+    def spawn(*args, prompt, **kwargs):
+        payload = json.loads(prompt.split("\n", 1)[1])
+        payloads.append(payload)
+        if len(payloads) == 1:
+            assert payload["sources"]
+            return _result(
+                json.dumps({"claims": [{"text": "Uncited claim", "source": None}]})
+            )
+        if len(payloads) == 2:
+            assert "Retry:" in payload["instructions"]
+            return _result("", is_error=True, api_error="usage_limit_reached")
+        return _result(json.dumps(model(payload)))
+
+    monkeypatch.setattr(judge_transport, "spawn_and_capture", spawn)
+
+    def transport():
+        return judge_transport.HarnessJudgeTransport(
+            harness_auth="account", contract="json"
+        )
+
+    def attempt():
+        return grade.grade_run(
+            run_dir,
+            extractor=transport,
+            judge=transport,
+            set_root=tmp_path,
+            capture=insight_helpers.pages.__getitem__,
+            extraction_version="extract-v2",
+            extract_mode="per-cell",
+            workers=1,
+            progress=None,
+        )
+
+    with pytest.raises(grade.GradeUsageLimit, match="same command to resume"):
+        attempt()
+    assert len(payloads) == 2
+    extracts = run_dir / "grading" / "extract"
+    assert list(extracts.glob("*/*.json")) == []
+    attempt()
+    assert payloads[2] == payloads[0]
+    (checkpoint,) = extracts.glob("*/*.json")
+    assert {claim["url"] for claim in run.read_json(checkpoint)["claims"]} == {
+        source["url"] for source in payloads[0]["sources"]
+    }
 
 
 @pytest.mark.parametrize(
