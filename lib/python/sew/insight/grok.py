@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from collections import Counter
 from pathlib import Path
@@ -40,6 +41,36 @@ def _tool_name(block):
     return _TOOL_NAMES.get(name, name)
 
 
+def _is_search_step(block):
+    """A ``tool_use`` the CLI shows as "Web search:" (``input.variant`` WebSearch).
+
+    The search backend reports pages it opens this way. It is a step of the web search
+    tool, not a foreign tool, so it is classified from its result, never by its display
+    name.
+    """
+    variant = _dict(block.get("input")).get("variant")
+    return (
+        block.get("type") == "tool_use"
+        and isinstance(variant, str)
+        and variant.casefold() == "websearch"
+    )
+
+
+def _result_action(content):
+    """The ``action.type`` of a search step's result, which is a JSON string."""
+    if isinstance(content, list):
+        content = "".join(
+            item.get("text", "")
+            for item in _objects(content)
+            if isinstance(item.get("text"), str)
+        )
+    try:
+        action = _dict(_dict(json.loads(content)).get("action")).get("type")
+    except (TypeError, ValueError):
+        return None
+    return action if isinstance(action, str) else None
+
+
 def _answer_text(blocks):
     """Join the text blocks of one message, each followed by its citation links."""
     return "".join(
@@ -71,14 +102,20 @@ def _receipt(events):
     answer, model, stop_reason = "", None, None
     usage, server_tools = Counter(), Counter()
     calls, blocks, turn_usage = {}, {}, {}
-    turns = 0
+    steps, step_results = set(), {}
+    turns, reported_turns = 0, None
     failed, result_text = False, ""
 
     def end_turn(turn_blocks, stop):
         nonlocal answer
         for index, block in turn_blocks.items():
             if block.get("type") in ("tool_use", "server_tool_use"):
-                calls[block.get("id") or (turns, index)] = _tool_name(block)
+                key = block.get("id") or (turns, index)
+                if _is_search_step(block):
+                    calls[key] = "web_search"
+                    steps.add(key)
+                else:
+                    calls[key] = _tool_name(block)
         if stop != "tool_use":
             answer = _answer_text(block for _, block in sorted(turn_blocks.items()))
 
@@ -95,10 +132,15 @@ def _receipt(events):
                         usage[name] += _count(count)
             for name, count in _dict(result_usage.get("server_tool_use")).items():
                 server_tools[name] = max(server_tools[name], _count(count))
-            turns = max(turns, _count(event.get("num_turns")))
+            if type(event.get("num_turns")) is int and event["num_turns"] >= 0:
+                reported_turns = event["num_turns"]
             stop_reason = event.get("stop_reason") or stop_reason
             if isinstance(event.get("result"), str):
                 result_text = event["result"]
+        elif kind == "user":
+            for block in _objects(_dict(event.get("message")).get("content")):
+                if block.get("type") == "tool_result" and block.get("tool_use_id"):
+                    step_results[block["tool_use_id"]] = block.get("content")
         elif whole:
             if kind != "assistant":
                 continue
@@ -155,11 +197,14 @@ def _receipt(events):
                     blocks, turn_usage = {}, {}
     if not answer and result_text.strip():
         answer = result_text
+    for key in steps:
+        if _result_action(step_results.get(key)) == "open_page":
+            calls[key] = "web_fetch"
     counts = Counter(calls.values())
     observed = {
         "searches": max(counts["web_search"], server_tools["web_search_requests"]),
         "fetches": max(counts["web_fetch"], server_tools["web_fetch_requests"]),
-        "turns": turns,
+        "turns": turns if reported_turns is None else reported_turns,
     }
     return answer, model, dict(usage), observed, counts, stop_reason, failed
 

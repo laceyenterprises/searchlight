@@ -362,3 +362,14 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   of the GROKMODEL-01 commit. Q01 is smoked again on both sets before scaling. The one empty cell is
   re-collected, as the rerun rule does for empty cells. No Grok cell had been graded. Every other arm
   keeps the frozen commit, and the report names the commits.
+- **2026-12-14, Grok search page reads and turn count (GROKCAPTURE-02).** The repeated Grok Q01
+  smoke cell had a full answer but failed the isolation check. The Grok CLI sometimes reports pages
+  its search backend opens as calls named "Web search:", which the cell treated as a foreign tool.
+  The cell now counts those page reads as fetches and takes the turn count from the CLI's own
+  `num_turns`. The Grok request is unchanged. Under the smoke rule the arm is fixed and re-frozen
+  again, and the Grok cells run from a clean checkout of the commit that merges this fix. Q01 is
+  smoked again on both sets before scaling. Correction to the GROKCAPTURE-01 entry: the rerun rule
+  keeps empty and failed cells as complete, so it does not re-collect them. Instead, the invalid Grok
+  smoke cells are moved out of the run directory before re-collection. They are kept, and the report
+  lists them. No Grok cell had been graded. Every other arm keeps the frozen commit, and the report
+  names the commits.
