@@ -728,3 +728,114 @@ def test_search_arm_failure_reaches_the_saved_cell(inputs, monkeypatch):
     assert result["steps"] == [
         {"arm": arm, "status": "failed", "reason": "extractor_invalid_claims"}
     ]
+
+
+def _saved_cell(inputs, task, arm, *, cap=None, accounts=None):
+    _, _, _, resolver = inputs
+    plan = plan_for(inputs)
+    credentials = bench.credentials_for(resolver, plan.profiles)
+    cell = next(cell for cell in plan.cells if cell.task == task)
+    if accounts:
+        cell = replace(cell, creator=replace(cell.creator, accounts=accounts))
+    query = bench._task_request(plan, cell, credentials)
+    ledger = None if cap is None else StudyLedger(plan.directory, max_usd=cap)
+    meter = billing.Meter(ledger, arm, plan.arm_cap, DAY)
+
+    def execute(step):
+        return bench._execute_step(
+            plan,
+            cell,
+            step,
+            meter,
+            None,
+            None,
+            credentials,
+            query,
+            None,
+            None,
+            writer_blocked=False,
+        )
+
+    return bench._cell_result(plan, cell, arm, execute, meter, credentials)
+
+
+def _assert_blocked_steps_explained(result, reason):
+    blocked = [step for step in result["steps"] if step["status"] == "blocked"]
+    assert blocked and all(step.get("reason") == reason for step in blocked)
+
+
+def test_unpinned_billing_shape_is_blocked_with_its_own_reason(inputs):
+    arm = "perplexity.sonar"
+    assert billing.search_bounds(bench.load_search_profiles()[arm]) == ()
+    result = _saved_cell(inputs, "discovery", arm)
+    assert result["status"] == "blocked"
+    assert result["steps"] == [
+        {"arm": arm, "status": "blocked", "reason": "billing_shape_unpinned"}
+    ]
+
+
+def test_spend_cap_block_keeps_the_call_blocked_reason(inputs, monkeypatch):
+    monkeypatch.setattr(bench, "search_bounds", lambda _profile: ("0.01",))
+
+    def capped(*_a, **_k):
+        raise billing.CallBlocked("study or arm balance cannot cover the next call")
+
+    monkeypatch.setattr(bench, "run_search_arm", capped)
+    result = _saved_cell(inputs, "discovery", "exa.search")
+    assert result["steps"] == [
+        {"arm": "exa.search", "status": "blocked", "reason": "call_blocked"}
+    ]
+
+
+def test_unapproved_firecrawl_tool_is_blocked_with_a_reason(inputs):
+    result = _saved_cell(
+        inputs,
+        "content",
+        "firecrawl.structured",
+        accounts=(PublicAccount("twitter", "example_voice"),),
+    )
+    assert result["status"] == "blocked"
+    _assert_blocked_steps_explained(result, "tool_not_approved")
+
+
+def test_every_blocked_or_unavailable_step_in_a_cell_has_a_valid_reason(inputs):
+    # With a near-empty study cap and no approved tools, every seed-recipe step is
+    # blocked, unavailable or not applicable.
+    for task in ("discovery", "metrics", "content", "communities", "org_signals"):
+        result = _saved_cell(inputs, task, bench.RECIPE_ARM, cap=Decimal("0.000001"))
+        for step in result["steps"]:
+            if step["status"] in {"blocked", "unavailable"}:
+                assert bench.valid_step_reason(step.get("reason"))
+                assert step["reason"] != "unspecified"
+
+
+def test_perplexity_sonar_is_not_in_the_default_recipe():
+    from sew.persona.recipe import load_recipe
+
+    recipe = load_recipe(
+        module_root() / bench.SEED, bench.recipe_executors()
+    )
+    assert "perplexity.sonar" not in {
+        step for steps in recipe.tasks.values() for step in steps
+    }
+
+
+def test_reply_shapes_reach_the_saved_step_without_content(inputs, monkeypatch):
+    monkeypatch.setattr(bench, "search_bounds", lambda _profile: ("0.01",))
+    shapes = ({"type": "object", "keys": ["items"]}, {"type": "array"})
+    monkeypatch.setattr(
+        bench,
+        "run_search_arm",
+        lambda *_a, **_k: SearchResult(
+            "failed", "extractor_invalid_claims", Evidence((), ()), {}, 0.0, shapes
+        ),
+    )
+    result = _saved_cell(inputs, "discovery", "exa.search")
+    assert result["steps"] == [
+        {
+            "arm": "exa.search",
+            "status": "failed",
+            "reason": "extractor_invalid_claims",
+            "reply_shapes": list(shapes),
+        }
+    ]

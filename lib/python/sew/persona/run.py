@@ -44,6 +44,7 @@ from .artifacts import StudyCredentials, project, unsafe_text
 from .billing import (
     MODEL_RATES,
     search_bounds,
+    BillingShapeUnpinned,
     CallBlocked,
     JsonModel,
     Meter,
@@ -471,6 +472,7 @@ STEP_REASONS = frozenset(
         "async_run_handle_missing",
         "async_status_blocked_term",
         "async_stop_blocked_term",
+        "billing_shape_unpinned",
         "blocked_term",
         "call_blocked",
         "credential_unavailable",
@@ -515,11 +517,13 @@ class _StepResult(tuple):
     """`(status, records, traps)` that also carries the step's reason code."""
 
     reason = None
+    reply_shapes = ()
 
 
-def step_result(status, records, traps, reason=None):
+def step_result(status, records, traps, reason=None, reply_shapes=()):
     result = _StepResult((status, records, traps))
     result.reason = reason
+    result.reply_shapes = tuple(reply_shapes)
     return result
 
 
@@ -592,7 +596,7 @@ def _execute_step(
     if step in plan.profiles:
         prof = plan.profiles[step]
         if not search_bounds(prof):
-            raise CallBlocked("search arm has no verified cost bound")
+            raise BillingShapeUnpinned("search arm has no pinned billing shape")
         if prof.needs_writer and written is None:
             if writer_blocked:
                 raise CallBlocked("query writer blocked")
@@ -616,7 +620,13 @@ def _execute_step(
         traps = [{"reason": drop.reason} for drop in search.evidence.dropped]
         status = _status(search.status)
         reason = None if status == "ok" else step_reason(search.error)
-        return step_result(status, search.evidence.records, traps, reason)
+        return step_result(
+            status,
+            search.evidence.records,
+            traps,
+            reason,
+            search.reply_shapes or search.evidence.reply_shapes,
+        )
     if cell.task not in _STRUCTURED[step]:
         return "not_applicable", [], []
     accounts = _accounts(cell, step)
@@ -671,6 +681,7 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
     records, traps, outcomes = {}, [], []
     for step in steps:
         usable = False
+        outcome = None
         try:
             outcome = execute(step)
             status, raw, hits = outcome
@@ -696,6 +707,8 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
                         record["source_arms"].append(step)
         except ObservationEnded:
             raise
+        except BillingShapeUnpinned:
+            status, reason = "blocked", "billing_shape_unpinned"
         except CallBlocked:
             status, reason = "blocked", "call_blocked"
         except CredentialUnavailable:
@@ -713,6 +726,8 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
             saved["reason"] = reason if valid_step_reason(reason) else "unspecified"
         elif status == "ok" and not usable:
             saved["reason"] = "no_usable_evidence"
+        if shapes := getattr(outcome, "reply_shapes", ()):
+            saved["reply_shapes"] = list(shapes)
         outcomes.append(saved)
         if cell.task != "discovery" and any(
             record["field"] != "creator_name" for record in records.values()

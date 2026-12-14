@@ -193,8 +193,9 @@ class _Research:
         plan = replace(self.plan, day=today())
         try:
             query = _task_request(plan, cell, self.credentials)
-        except PersonaError:
-            self.outcomes[cell.task].append({"status": "blocked"})
+        except PersonaError as exc:
+            reason = "call_blocked" if isinstance(exc, CallBlocked) else "persona_error"
+            self.outcomes[cell.task].append({"status": "blocked", "reason": reason})
             return []
         steps = self.recipe.tasks[cell.task]
         written = None
@@ -234,7 +235,7 @@ class _Research:
             ):
                 return step_result("unavailable", [], [], "missing_credential")
             if prof and not search_bounds(prof):
-                return step_result("blocked", [], [], "call_blocked")
+                return step_result("blocked", [], [], "billing_shape_unpinned")
             # Research can span UTC dates while retaining one spend cap.
             meter = Meter(self.ledger, step, self.cap, day=None)
             if prof and prof.needs_writer:

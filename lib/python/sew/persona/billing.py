@@ -29,6 +29,10 @@ class CallBlocked(PersonaError):
     pass
 
 
+class BillingShapeUnpinned(CallBlocked):
+    """The profile's request shape has no pinned billing shape and cost bound."""
+
+
 class ObservationEnded(PersonaError):
     pass
 
@@ -206,6 +210,8 @@ class SearchTransport:
         ]
         if primary or endpoint in post:
             index = 0 if primary else post.index(endpoint) + 1
+            if not self.bounds:
+                raise BillingShapeUnpinned("provider billing shape is not pinned")
             if index >= len(self.bounds):
                 raise CallBlocked("provider request has no verified cost bound")
             self.meter.reserve(profile.arm_id, self.bounds[index])

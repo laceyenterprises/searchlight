@@ -74,8 +74,41 @@ _CREATOR_DOMAIN = re.compile(
 )
 
 
+_RETRY_NOTE = (
+    " The previous reply did not follow the response contract. Return one JSON "
+    "object with a claims list."
+)
+_SHAPE_KEYS = 10
+_SHAPE_KEY_CHARS = 64
+
+
+def reply_shape(reply: object) -> dict[str, Any]:
+    """Describe a reply's type and top-level keys, never its values."""
+    if isinstance(reply, Mapping):
+        keys = [str(key)[:_SHAPE_KEY_CHARS] for key in list(reply)[:_SHAPE_KEYS]]
+        return {"type": "object", "keys": keys}
+    kind = (
+        "array"
+        if isinstance(reply, (list, tuple))
+        else "string"
+        if isinstance(reply, str)
+        else "boolean"
+        if isinstance(reply, bool)
+        else "number"
+        if isinstance(reply, (int, float))
+        else "null"
+        if reply is None
+        else "other"
+    )
+    return {"type": kind}
+
+
 class InvalidExtractorClaims(PersonaError):
     """The extractor reply did not contain a claim list."""
+
+    def __init__(self, message: str, reply_shapes: Sequence[Mapping[str, Any]] = ()):
+        super().__init__(message)
+        self.reply_shapes = tuple(reply_shapes)
 
 
 @dataclass(frozen=True)
@@ -99,6 +132,8 @@ class DroppedClaim:
 class Evidence:
     records: tuple[PersonaRecord, ...]
     dropped: tuple[DroppedClaim, ...]
+    # Shapes (never content) of extractor replies that were rejected and retried.
+    reply_shapes: tuple[Mapping[str, Any], ...] = ()
 
 
 def _iso_date(value: object, today: date) -> bool:
@@ -180,10 +215,22 @@ def opted_out(text: str, optouts: OptOuts) -> bool:
     return False
 
 
+def _is_domain_handle(platform: str, handle: str) -> bool:
+    return platform == "bluesky" and "." in handle.strip(".")
+
+
+def _on_handle_domain(host: str, handle: str) -> bool:
+    """A Bluesky domain handle proves control of that domain and its subdomains."""
+    domain = handle.casefold().strip(".")
+    host = host.removeprefix("www.")
+    return bool(domain) and (host == domain or host.endswith(f".{domain}"))
+
+
 def _matches_account(page: Page, accounts: Sequence[tuple[str, str]]) -> bool:
     host, path_handles = _url_identity(page.url)
     return any(
         handle in path_handles
+        or (_is_domain_handle(platform, handle) and _on_handle_domain(host, handle))
         or (
             platform in _CREATOR_SUBDOMAINS
             and host == f"{handle}.{_CREATOR_SUBDOMAINS[platform]}"
@@ -342,32 +389,43 @@ def extract_records(
     answer = _safe_text(answer[:40_000], optouts, secret, source_text_allowed)
     if not answer and not any(page.text for page in safe_pages):
         return Evidence((), ())
-    reply = model(
-        {
-            "instructions": EXTRACT,
-            "question": task.query,
-            "fields": list(fields),
-            "run_date": (current_day() if current_day else today).isoformat(),
-            "answer": answer,
-            "sources": [
-                {"n": n, "url": page.url, "text": page.text}
-                for n, page in enumerate(safe_pages, 1)
-            ],
-            "response_contract": {
-                "claims": [
-                    {
-                        "field": "<field>",
-                        "value": "<value>",
-                        "as_of": "<date or null>",
-                        "source": "<number or null>",
-                    }
-                ]
-            },
-        }
-    )
-    claims = reply.get("claims") if isinstance(reply, Mapping) else None
-    if not isinstance(claims, list):
-        raise InvalidExtractorClaims("persona extractor returned an invalid claim list")
+    request = {
+        "instructions": EXTRACT,
+        "question": task.query,
+        "fields": list(fields),
+        "run_date": (current_day() if current_day else today).isoformat(),
+        "answer": answer,
+        "sources": [
+            {"n": n, "url": page.url, "text": page.text}
+            for n, page in enumerate(safe_pages, 1)
+        ],
+        "response_contract": {
+            "claims": [
+                {
+                    "field": "<field>",
+                    "value": "<value>",
+                    "as_of": "<date or null>",
+                    "source": "<number or null>",
+                }
+            ]
+        },
+    }
+    shapes: list[dict[str, Any]] = []
+    for attempt in range(2):
+        asked = (
+            request
+            if attempt == 0
+            else {**request, "instructions": EXTRACT + _RETRY_NOTE}
+        )
+        reply = model(asked)
+        claims = reply.get("claims") if isinstance(reply, Mapping) else None
+        if isinstance(claims, list):
+            break
+        shapes.append(reply_shape(reply))
+    else:
+        raise InvalidExtractorClaims(
+            "persona extractor returned an invalid claim list", shapes
+        )
     by_source: dict[int, list[tuple[int, PersonaRecord]]] = defaultdict(list)
     dropped = []
     for index, claim in enumerate(claims[:MAX_CLAIMS], 1):
@@ -428,4 +486,8 @@ def extract_records(
                     )
                 )
     records = tuple(dict.fromkeys(record for _, record in sorted(accepted)))
-    return Evidence(records, tuple(sorted(dropped, key=lambda drop: drop.index)))
+    return Evidence(
+        records,
+        tuple(sorted(dropped, key=lambda drop: drop.index)),
+        tuple(shapes),
+    )

@@ -210,7 +210,7 @@ class Extractor(FakeModel):
 
     def __call__(self, payload):
         self.payloads.append(payload)
-        if payload["instructions"] == evidence.EXTRACT:
+        if payload["instructions"].startswith(evidence.EXTRACT):
             return {"claims": self.claims}
         assert payload["instructions"] == evidence.VERIFY
         verdict = super().__call__(
@@ -445,13 +445,14 @@ def test_invalid_extractor_reply_preserves_billed_cost_and_latency(reply):
     ticks = iter([10.0, 10.05, 10.125])
 
     def model(payload):
-        assert payload["instructions"] == evidence.EXTRACT
+        assert payload["instructions"].startswith(evidence.EXTRACT)
         return reply
 
     model.model_id = "test-extractor"
     result, _ = _run(arm, task, model, responses, clock=lambda: next(ticks))
     assert (result.status, result.error) == ("failed", "extractor_invalid_claims")
     assert result.evidence == evidence.Evidence((), ())
+    assert len(result.reply_shapes) == 2
     assert result.cost["basis"] == "measured"
     assert result.cost["usd"] == pytest.approx(0.021)
     assert result.latency_ms == 125.0
@@ -831,3 +832,114 @@ def test_firecrawl_description_alone_is_not_page_evidence():
     )
     assert not model.payloads
     assert not result.evidence.records
+
+
+@pytest.mark.parametrize(
+    ("url", "matches"),
+    [
+        ("https://example.com/2026/post", True),
+        ("https://EXAMPLE.com/2026/post", True),
+        ("https://www.example.com/2026/post", True),
+        ("https://blog.example.com/2026/post", True),
+        ("https://www.blog.example.com/post", True),
+        ("https://notexample.com/2026/post", False),
+        ("https://example.com.evil.test/post", False),
+        ("https://com/post", False),
+        ("https://other.test/post", False),
+    ],
+)
+def test_bluesky_domain_handle_matches_its_own_domain_only(url, matches):
+    creator = replace(CREATOR, accounts=(PublicAccount("bluesky", "example.com"),))
+    task = search.search_task("content", PERSONA, creator=creator)
+    page = sources.Page(url, "An original tutorial post.")
+    assert evidence._matches_account(page, task.accounts) is matches
+
+
+def test_domain_handle_rule_is_limited_to_dotted_bluesky_handles():
+    page = sources.Page("https://example.com/post", "Nothing relevant.")
+    assert not evidence._matches_account(page, (("x", "example.com"),))
+    page = sources.Page("https://example/post", "Nothing relevant.")
+    assert not evidence._matches_account(page, (("bluesky", "example"),))
+    page = sources.Page("https://example.org/post", "Hello @example.org here.")
+    assert evidence._matches_account(page, (("bluesky", "example.org"),))
+
+
+def test_claim_from_the_subjects_own_domain_is_kept():
+    creator = replace(CREATOR, accounts=(PublicAccount("bluesky", "example.com"),))
+    task = search.search_task("content", PERSONA, creator=creator)
+    model = Extractor([{"field": "format", "value": "tutorial", "source": 1}])
+    responses = recorded(
+        "brave.search", "https://example.com/2026/post", "An original tutorial."
+    )
+    result, _ = _run("brave.search", task, model, responses)
+    assert [record.value for record in result.evidence.records] == ["tutorial"]
+    assert not result.evidence.dropped
+
+
+class FlakyExtractor(Extractor):
+    """Replies to the first extraction calls with `bad`, then behaves as Extractor."""
+
+    def __init__(self, claims, bad):
+        super().__init__(claims)
+        self.bad = list(bad)
+
+    def __call__(self, payload):
+        if payload["instructions"].startswith(evidence.EXTRACT) and self.bad:
+            self.payloads.append(payload)
+            return self.bad.pop(0)
+        return super().__call__(payload)
+
+
+def test_invalid_extractor_reply_is_retried_once_without_new_searches():
+    task = search.search_task("metrics", PERSONA, creator=CREATOR)
+    url = "https://x.example/example-voice"
+    model = FlakyExtractor(
+        [{"field": "followers", "value": 12345, "source": 1}],
+        [{"note": "no claims here", "items": []}],
+    )
+    # `_run` asserts that every recorded search response, and no other, is used.
+    responses = recorded("brave.search", url, "@example-voice reports 12345 followers.")
+    result, calls = _run("brave.search", task, model, responses)
+    extractions = [
+        p for p in model.payloads if p["instructions"].startswith(evidence.EXTRACT)
+    ]
+    assert len(extractions) == 2
+    assert len(calls) == len(responses)
+    assert extractions[0]["instructions"] == evidence.EXTRACT
+    retry_note = extractions[1]["instructions"].removeprefix(evidence.EXTRACT)
+    assert "response contract" in retry_note and retry_note.count("\n") == 0
+    assert {k: v for k, v in extractions[1].items() if k != "instructions"} == {
+        k: v for k, v in extractions[0].items() if k != "instructions"
+    }
+    assert (result.status, result.error) == ("ok", None)
+    assert [record.value for record in result.evidence.records] == [12345]
+    assert result.reply_shapes == ({"type": "object", "keys": ["note", "items"]},)
+
+
+@pytest.mark.parametrize(
+    ("bad", "shapes"),
+    [
+        (
+            [{"results": [{"secret": "reply content"}]}, "reply content"],
+            [{"type": "object", "keys": ["results"]}, {"type": "string"}],
+        ),
+        (
+            [["reply content"], {"claims": "reply content", **{f"k{i}": 0 for i in range(12)}}],
+            [
+                {"type": "array"},
+                {"type": "object", "keys": ["claims", *(f"k{i}" for i in range(9))]},
+            ],
+        ),
+    ],
+)
+def test_two_invalid_extractor_replies_fail_with_shapes_and_no_content(bad, shapes):
+    task = search.search_task("metrics", PERSONA, creator=CREATOR)
+    model = FlakyExtractor([], bad)
+    responses = recorded(
+        "brave.search", "https://x.example/example-voice", "@example-voice has 5 followers."
+    )
+    result, _ = _run("brave.search", task, model, responses)
+    assert (result.status, result.error) == ("failed", "extractor_invalid_claims")
+    assert len(model.payloads) == 2
+    assert list(result.reply_shapes) == shapes
+    assert "reply content" not in json.dumps(result.reply_shapes)

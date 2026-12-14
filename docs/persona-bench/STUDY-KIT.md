@@ -195,7 +195,12 @@ SEW_HARNESS_LIVE=1 sew persona grade --set synthetic-study --max-usd 150 --seed 
 
 Grading reads each saved arm cell's step outcomes too. Steps that execute successfully with no rows surviving
 projection get `no_usable_evidence`. Execution failures use fixed codes such as `extractor_invalid_claims`,
-`post_step_http_429` or `arm_error`. `REPORT.md` counts diagnostics by arm and reason. Historical failures without a
+`post_step_http_429` or `arm_error`. Every blocked or unavailable step carries a code too:
+`billing_shape_unpinned` when the profile has no pinned billing shape and cost bound (the arm never made a
+request), `call_blocked` when a spend cap or another bound refuses a call, `tool_not_approved`, or
+`missing_credential`. A malformed extractor reply is asked for once more; a step that still fails with
+`extractor_invalid_claims` also lists the type and up to 10 top-level keys of each rejected reply as
+`reply_shapes`, never the reply itself. `REPORT.md` counts diagnostics by arm and reason. Historical failures without a
 reason count as `not_recorded`.
 
 ## 7. Resume from the same ledger

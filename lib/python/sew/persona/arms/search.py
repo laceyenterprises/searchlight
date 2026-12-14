@@ -158,6 +158,8 @@ class SearchResult:
     evidence: Evidence
     cost: Mapping[str, Any]
     latency_ms: float
+    # Shape (type and keys, no content) of each rejected extractor reply.
+    reply_shapes: tuple[Mapping[str, Any], ...] = ()
 
 
 def run_search_arm(
@@ -253,6 +255,7 @@ def run_search_arm(
     bodies = [response.body]
     billed = 1
     evidence = empty
+    reply_shapes: tuple[Mapping[str, Any], ...] = ()
     if error:
         status = "failed"
     else:
@@ -309,13 +312,17 @@ def run_search_arm(
                     on_withdrawn=on_withdrawn,
                     current_day=current_day,
                 )
-            except InvalidExtractorClaims:
+            except InvalidExtractorClaims as exc:
                 status = "failed"
                 error = "extractor_invalid_claims"
+                reply_shapes = exc.reply_shapes
+            else:
+                reply_shapes = evidence.reply_shapes
     return SearchResult(
         status,
         error,
         evidence,
         insight._cost(profile, bodies, billed),
         (clock() - started) * 1000,
+        reply_shapes,
     )
