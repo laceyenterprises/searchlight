@@ -519,10 +519,10 @@ def serve_in_process(monkeypatch, work, failure=capture.capture_failed):
 
 def test_a_page_has_the_same_text_and_digest_before_and_after(monkeypatch):
     body = "<html><body><p>" + "A page about ring buffers. " * 40 + "</p></body></html>"
-    response = SimpleNamespace(
-        headers=_headers("text/html"),
-        read=io.BytesIO(body.encode()).read,
-    )
+    stream = io.BytesIO(body.encode())
+    response = SimpleNamespace(headers=_headers("text/html"), read=stream.read)
+    before = capture._read_page(response, URL)
+    stream.seek(0)
     payload = serve_in_process(monkeypatch, lambda url: capture._read_page(response, url))
     after = json.loads(payload)
     assert after == {
@@ -539,7 +539,7 @@ def test_a_page_has_the_same_text_and_digest_before_and_after(monkeypatch):
     texts = ["A claim."]
     assert grade._sha(
         [grade.VERIFY_VERSION, texts, grade._digest_page(swept)]
-    ) == "ccd948162e48ab2f"
+    ) == grade._sha([grade.VERIFY_VERSION, texts, grade._digest_page(before)])
 
 
 def _headers(content_type):

@@ -2184,3 +2184,20 @@ def test_grok_stream_assembles_tool_input_fragments():
         {"type": "message_stop"},
     ])
     assert counts == {"web_fetch": 1}
+
+
+def test_grok_stream_drops_tool_fragments_after_message_stop():
+    from sew.insight.grok import _receipt
+
+    _, _, _, _, counts, *_ = _receipt([
+        {"type": "message_start", "message": {}},
+        {"type": "content_block_start", "index": 1,
+         "content_block": {"type": "tool_use", "name": "use_tool"}},
+        {"type": "content_block_delta", "index": 1,
+         "delta": {"type": "input_json_delta", "partial_json": '{"name":"web_fetch"}'}},
+        {"type": "message_stop"},
+        {"type": "content_block_start", "index": 0,
+         "content_block": {"type": "tool_use", "name": "web_search"}},
+        {"type": "message_stop"},
+    ])
+    assert counts == {"web_fetch": 1, "web_search": 1}

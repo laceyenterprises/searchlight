@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import errno
 import json
+import logging
 import math
 import os
 import re
@@ -2720,7 +2721,11 @@ def recover_topic_cells(plan, *, private: bool = False) -> list[str]:
     for qid, arm_id in sorted(legacy):
         profile = plan["profiles"].get(arm_id)
         if profile is None:
-            raise InsightError(f"staged topic response has an unknown arm: {arm_id}")
+            logging.getLogger(__name__).warning(
+                "Leaving staged topic response for %s/%s untouched because the arm is absent from the plan",
+                qid, arm_id,
+            )
+            continue
         plan["set"].question(qid)
         ledger.pending = {
             "version": version,

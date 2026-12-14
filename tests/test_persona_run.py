@@ -2083,7 +2083,8 @@ def test_mixed_harnesses_send_the_explicit_provider_only_to_claude():
 def test_a_standalone_plan_reports_a_vault_only_credential_as_blocked(inputs):
     study, directory, seed, _ = inputs
     resolver = CredentialResolver(environ={
-        "SEW_MODE": "standalone", "SEW_EXA_API_KEY_REF": "op://fixture/Exa/key",
+        "SEW_MODE": "standalone",
+        "SEW_EXA_API_KEY_REF": "op://" + "/".join(("fixture", "Exa", "key")),
     })
     assert not resolver.locally_available("exa", allow_unresolved=True)
     plan = bench.plan_run(

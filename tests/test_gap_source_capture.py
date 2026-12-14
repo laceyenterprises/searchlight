@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from ipaddress import ip_address
 import os
 import subprocess
 import threading
@@ -74,7 +75,8 @@ def test_absolute_deadline_kills_and_reaps_trickling_capture(capture_worker, pha
                 local_url = f"http://127.0.0.1:{server.server_port}/"
                 prelude = (
                     "import urllib.request; "
-                    "capture._safe_reachability_target = lambda url: object(); "
+                    "from ipaddress import ip_address; "
+                    "capture._resolve_public_address = lambda parsed: ip_address('93.184.216.34'); "
                     "capture._open_reachability_request = lambda *a: "
                     f"urllib.request.urlopen({local_url!r}, timeout=0.2)"
                 )
@@ -104,7 +106,8 @@ def test_capture_worker_preserves_size_and_encoding_limits(capture_worker, size)
         "from io import BytesIO; from email.message import Message; "
         f"response = BytesIO(b'\\xe9' * {size}); response.headers = Message(); "
         "response.headers['Content-Type'] = 'text/plain; charset=iso-8859-1'; "
-        "capture._safe_reachability_target = lambda url: object(); "
+        "from ipaddress import ip_address; "
+        "capture._resolve_public_address = lambda parsed: ip_address('93.184.216.34'); "
         "capture._open_reachability_request = lambda *a: response"
     )
     if size > 2_000_000:
@@ -176,9 +179,11 @@ def transport(monkeypatch):
 
     routes, opened, checked = {}, [], []
 
-    def target(url):
-        checked.append(url)
-        return None if "private" in url else object()
+    def resolve_address(parsed):
+        checked.append(parsed.geturl())
+        if parsed.hostname == "private.example.org":
+            raise ValueError("fixture host has a private address")
+        return ip_address("93.184.216.34")
 
     def open_request(request, target, timeout):
         opened.append(request.full_url)
@@ -187,7 +192,7 @@ def transport(monkeypatch):
             raise result
         return result
 
-    monkeypatch.setattr(capture, "_safe_reachability_target", target)
+    monkeypatch.setattr(capture, "_resolve_public_address", resolve_address)
     monkeypatch.setattr(capture, "_open_reachability_request", open_request)
     return routes, opened, checked
 

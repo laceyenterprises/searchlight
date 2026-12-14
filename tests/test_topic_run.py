@@ -232,6 +232,24 @@ def test_confirmed_hold_can_be_released_without_paid_calls(topic_file, offline, 
     assert updated["reserved"] == {} and updated["spent"] == ledger.spent
 
 
+def test_hold_release_leaves_unlisted_legacy_stage_for_recovery(topic_file, offline, caplog):
+    path, _ = topic_file()
+    plan, execute, _, _, _ = offline
+    prepared = plan(path, questions=["hours-01"])
+    execute(prepared, CLEAN)
+    run_dir = Path(prepared["run_dir"])
+    ledger = Ledger(run_dir / "ledger.json", max_usd=10, arm_caps={}, persist_reservations=True)
+    assert ledger.reserve("parallel.search", 0.005)
+    stage = run_dir / "cells" / "hours-01" / "unlisted.arm.unreserved.cell.staged"
+    stage.write_text("{}")
+
+    result = release_topic_hold(prepared, "parallel.search=0.005")
+
+    assert result["held_usd"] == 0
+    assert stage.read_text() == "{}"
+    assert "hours-01/unlisted.arm" in caplog.text
+
+
 def test_empty_hold_release_refuses_before_run_execution(topic_file, offline, monkeypatch, capsys):
     path, _ = topic_file()
     plan, execute, writer, _, state = offline

@@ -230,13 +230,15 @@ def _receipt(events):
                     for name, count in _dict(turn_usage.get("server_tool_use")).items():
                         server_tools[name] += _count(count)
                     for index, fragments in partial_inputs.items():
-                        block = blocks[index]
+                        block = blocks.get(index)
+                        if block is None:
+                            continue
                         try:
                             block["input"] = json.loads("".join(fragments))
                         except ValueError:
                             block["input"] = None
                     end_turn(blocks, stop_reason)
-                    blocks, turn_usage = {}, {}
+                    blocks, partial_inputs, turn_usage = {}, {}, {}
     if not answer and result_text.strip():
         answer = result_text
     if not any(usage.values()):
