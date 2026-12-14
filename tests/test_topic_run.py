@@ -797,3 +797,62 @@ def test_query_writer_counts_malformed_harness_responses(
     with pytest.raises(TopicError, match="reached --max-model-calls"):
         execute_topic_run(prepared, writer=lambda: harness, transport=transport)
     assert len(attempts) == 1 and not transport.calls
+
+
+@pytest.mark.parametrize("legacy_stage", [False, True])
+def test_filtered_resume_settles_a_published_cell_after_interrupted_recovery(
+    topic_file, offline, monkeypatch, legacy_stage
+):
+    plan, path, writer, prepared = _stop_a_staged_topic_cell(
+        topic_file, offline, monkeypatch, after=2
+    )
+    run_dir = Path(prepared["run_dir"])
+    receipt = cell_path(run_dir, "hours-01", "parallel.research")
+    if legacy_stage:
+        ledger_path = run_dir / "ledger.json"
+        data = read_json(ledger_path)
+        reservation_id = data.pop("pending")["reservation_id"]
+        write_json(ledger_path, data)
+        for stage in receipt.parent.glob(f"*.{reservation_id}.*.staged"):
+            stage.rename(stage.with_name(stage.name.replace(reservation_id, "unreserved")))
+    real_settle = Ledger.settle
+
+    def stop(*args, **kwargs):
+        assert receipt.is_file()
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(Ledger, "settle", stop)
+    transport = OversizedAnswers()
+    with pytest.raises(KeyboardInterrupt):
+        _run_topic(plan(path, questions=["access-01"]), writer, transport)
+    assert not transport.calls
+    amount = read_json(receipt)["cost"]["usd"]
+    monkeypatch.setattr(Ledger, "settle", real_settle)
+    _run_topic(plan(path, questions=["access-01"]), writer, transport)
+    ledger = read_json(run_dir / "ledger.json")
+    assert ledger["reserved"] == {}
+    assert ledger["spent"]["parallel.research"] == pytest.approx(
+        amount + read_json(cell_path(run_dir, "access-01", "parallel.research"))["cost"]["usd"]
+    )
+    assert "pending" not in ledger
+
+
+def test_query_writer_boot_relaunch_respects_the_persisted_cap(topic_file, offline, monkeypatch):
+    from sew import judge_transport
+    from sew.live_harness import ProcessOutcome
+
+    path, _ = topic_file()
+    plan, _, _, transport, _ = offline
+    prepared = plan(path, questions=["hours-01"], max_model_calls=1)
+    model = HarnessJudgeTransport("claude-code", contract="json", harness_auth="account")
+    launches = []
+
+    def spawn(*args, **kwargs):
+        launches.append(args)
+        return ProcessOutcome(boot_timed_out=True, exit_code=-9)
+
+    monkeypatch.setattr(judge_transport, "spawn_and_capture", spawn)
+    with pytest.raises(TopicError, match="max-model-calls"):
+        execute_topic_run(prepared, writer=lambda: model, transport=transport)
+    assert len(launches) == 1
+    assert read_json(Path(prepared["run_dir"]) / "model-calls.json")["calls"] == 1

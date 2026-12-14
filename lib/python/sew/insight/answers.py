@@ -22,7 +22,7 @@ _URL = re.compile(r"https?://[^\s\"'<>\]\)}]+")
 _LINK = re.compile(r"\[([^\[\]\n]+)\]\((https?://[^\s<>]+?)\)")
 _NUMBERED = re.compile(r"(?<!\[)\[(?:web:)?([0-9]{1,10})\](?!\()")
 _SOURCE_HEADING = re.compile(
-    r"^[ \t]*(?:#{1,6}[ \t]*)?(?:\*\*|__)?(?:sources|references)[ \t]*:?[ \t]*(?:\*\*|__)?[ \t]*:?[ \t]*$",
+    r"^[ \t]*(?:#{1,6}[ \t]*)?(?:\*\*|__)?(?:sources|references)[ \t]*:?[ \t]*(?:\*\*|__)?[ \t]*:?[ \t]*\r?$",
     re.I | re.M,
 )
 _SOURCE_ENTRY = re.compile(
@@ -363,7 +363,8 @@ def _tavily(response: Mapping[str, Any], citations: _Citations) -> str | None:
     listed: dict[int, int | None] = {}
     for text in _strings(content):
         for number, url in _source_list(text).items():
-            listed.setdefault(number, citations.add(url))
+            if number not in listed:
+                listed[number] = citations.add(url)
     numbers = {**numbers, **listed}  # The report's list wins where both name a number.
     if listed:
         citations.from_list = 0

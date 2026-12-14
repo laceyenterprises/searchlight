@@ -1308,3 +1308,31 @@ def test_cli_refuses_harness_options_without_a_harness_role(
         code, seen = _cli_grade(monkeypatch, tmp_path, study, *flags)
         assert code == 2 and not seen
         assert "need --extractor-harness or --judge-harness" in capsys.readouterr().err
+
+
+def test_sweep_retains_first_pass_partial_grade_if_retry_crosses_midnight(tmp_path, study, monkeypatch):
+    cells, _ = make_run(tmp_path, study, ["exa.search"], {"discovery"})
+    make_cell(tmp_path, cells["discovery"], "exa.search", [
+        ("followers", 12500, PROFILE_A), ("followers", 12500, PROFILE_B),
+    ])
+    today = DAY
+    reads = []
+
+    def read_page(_read, url, *, keep_going, delays=None):
+        nonlocal today
+        reads.append(url)
+        if url == PROFILE_A:
+            return "public profile and 12,500 followers"
+        if delays == ():
+            today = DAY + timedelta(days=1)
+            return grade.PageFailure("observation_day_ended")
+        return grade.PageFailure("connection_failed")
+
+    monkeypatch.setattr(grade, "today", lambda: today)
+    monkeypatch.setattr(grade, "read_with_retries", read_page)
+    result, _ = run_grade(tmp_path, study)
+    [row] = result["cells"]
+    assert row["status"] == "partial"
+    assert row["scores"]["profile_verification"] == [1, 1]
+    assert reads[-1] == PROFILE_B
+    assert sorted(reads[:-1]) == sorted([PROFILE_A, PROFILE_B])

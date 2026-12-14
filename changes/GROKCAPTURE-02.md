@@ -10,13 +10,13 @@ After GROKCAPTURE-01 the repeated Grok Q01 smoke cell recorded `status: failed` 
 
 Now:
 
-- A `WebSearch`-variant `tool_use` is a step of the web search tool. It is classified from its `tool_result`
+- A `tool_use` named `Web search:` with `variant: WebSearch` and `backend: true` is a step of the web search tool. It is classified from its `tool_result`
   (a later `user` event with the same `tool_use_id`, whose content is a JSON string): `action.type` of
   `open_page` counts as `web_fetch`; any other or missing action, a result that is not JSON, or no result counts
   as `web_search`. The display name is never used as a tool name. Any other tool outside `web_search` and
   `web_fetch` still trips `harness_capture_or_isolation`.
-- When a `result` event carries an integer `num_turns`, it is the turn count (the last such value wins). The
-  count of `assistant` events is used only when no `result` carries one.
+- The last nonnegative integer `num_turns` from a `result` event sets the turn count. Invalid values are ignored.
+  If no valid value appears, the count comes from the parsed messages.
 - Answers, models, usage and failure from `result` are read as in GROKCAPTURE-01.
 
 The Grok request (argv, model, tools, budgets), the other arms and `insight-run-v6` are unchanged. The change is

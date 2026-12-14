@@ -186,8 +186,9 @@ def write_json(
             if _SURROGATES.search(text):
                 cleaned = json.loads(text, object_pairs_hook=_sanitize_json_keys)
                 text = json.dumps(cleaned, indent=1, sort_keys=True, ensure_ascii=False)
-            # Sanitize the serialized keys and values, including default=str output.
-            stream.write(_SURROGATES.sub("\ufffd", text))
+                # Sanitize serialized keys and values, including default=str output.
+                text = _SURROGATES.sub("\ufffd", text)
+            stream.write(text)
             if durable:
                 stream.flush()
                 os.fsync(stream.fileno())
@@ -257,15 +258,24 @@ class QueryModel:
         self.model = None
         self.lock = threading.Lock()
 
+    def _count_call(self):
+        if self.calls >= self.limit:
+            raise ModelCallLimit
+        write_json(self.path, {"calls": self.calls + 1}, private=self.private, durable=True)
+        self.calls += 1
+
     def _call(self, payload):
+        from ..judge_transport import HarnessJudgeTransport
+
         if self.calls >= self.limit:
             raise ModelCallLimit
         if self.writer is None:
             raise InsightError("a query model is required")
         if self.model is None:
             self.model = self.writer()
-        self.calls += 1
-        write_json(self.path, {"calls": self.calls}, private=self.private)
+        self._count_call()
+        if isinstance(self.model, HarnessJudgeTransport):
+            return self.model(payload, before_retry=self._count_call)
         return self.model(payload)
 
     def __call__(self, payload):
@@ -2645,61 +2655,87 @@ def reconcile_submission(run_dir: Path, cell: str, actual_usd: float) -> dict[st
         return ledger.reconcile(cell, actual_usd)
 
 
-def recover_unreserved_cells(plan, *, private: bool = False) -> list[str]:
-    """Finish topic cells whose paid response was staged by a run that then stopped.
-
-    A topic cell has no pending reservation, so nothing else looks for what it staged.
-    Each finished cell replaces the estimate held for it with its recorded cost. Call
-    this before the spend cap is checked or any cell is admitted, so the held estimate
-    never blocks work or pays for a cell twice.
-    """
+def recover_topic_cells(plan, *, private: bool = False) -> list[str]:
+    """Finish paid topic responses and settle their holds before the cap check."""
     run_dir = Path(plan["run_dir"])
     manifest_path = run_dir / "manifest.json"
-    version = (
-        read_json(manifest_path).get("version", LEGACY_RUN_VERSION)
-        if manifest_path.is_file()
-        else None
+    if not manifest_path.is_file():
+        return []
+    version = read_json(manifest_path).get("version", LEGACY_RUN_VERSION)
+    save_json = partial(write_json, private=private, durable=True)
+    ledger = Ledger(
+        run_dir / "ledger.json",
+        max_usd=plan["max_usd"],
+        arm_caps=plan["arm_caps_usd"],
+        persist_reservations=True,
+        private=private,
     )
-    save_json = partial(write_json, private=private, durable=False)
-    ledger, recovered = None, []
-    for cell in plan["cells"]:
-        arm_id, qid = cell["arm_id"], cell["question_id"]
-        profile = plan["profiles"][arm_id]
-        estimate = variant_estimate(profile)
+    recovered = []
+
+    def finish_pending():
+        pending = ledger.pending
+        arm_id, qid = pending["arm_id"], pending["question_id"]
         path = cell_path(run_dir, qid, arm_id)
-        record = finalize_staged(
-            path,
-            UNRESERVED,
-            save_json,
-            fallback={
-                "version": version,
-                "arm_id": arm_id,
-                "question_id": qid,
-                "profile_sha256": profile.sha256,
-                "auth": "api-key",
-                "auth_source": "api-key",
-                "attempted": True,
-                "cost": {"usd": estimate, "basis": "estimate"},
-            },
-            private=private,
-        )
+        reservation_id = pending["reservation_id"]
+        stage_id = pending.get("stage_id", reservation_id)
+        record = read_json(path) if path.is_file() else {}
+        if record.get("reservation_id") == reservation_id:
+            discard_staged(path, stage_id)
+        else:
+            def publish(file, cell):
+                save_json(file, {**cell, "reservation_id": reservation_id})
+
+            record = finalize_staged(
+                path, stage_id, publish,
+                fallback={
+                    **{key: value for key, value in pending.items() if key != "stage_id"},
+                    "attempted": True,
+                },
+                private=private,
+            )
         if record is None:
-            continue
-        ledger = ledger or Ledger(
-            run_dir / "ledger.json",
-            max_usd=plan["max_usd"],
-            arm_caps=plan["arm_caps_usd"],
-            persist_reservations=True,
-            private=private,
-        )
+            # Preserve the topic's existing hold policy for requests with no saved reply.
+            ledger.pending = None
+            ledger._save()
+            return
         cost = record["cost"]
         ledger.settle(
-            arm_id,
-            estimate,
-            float(cost["usd"]),
+            arm_id, pending["cost"]["usd"], float(cost["usd"]),
             credits=cost.get("credits") if "credit_usd" in cost else None,
+            reservation_id=reservation_id,
         )
         recovered.append(f"{qid}/{arm_id}")
+
+    if ledger.pending is not None:
+        finish_pending()
+    # Old topic runs kept only an aggregate hold. Journal each legacy staged receipt
+    # before publishing it so interrupted recovery is itself replayable.
+    cells_dir = run_dir / "cells"
+    suffixes = (f".{UNRESERVED}.cell.staged", f".{UNRESERVED}.body.staged")
+    legacy = {
+        (path.parent.name, path.name.removesuffix(suffix))
+        for suffix in suffixes
+        for path in cells_dir.glob(f"*/*{suffix}")
+    }
+    for qid, arm_id in sorted(legacy):
+        profile = plan["profiles"].get(arm_id)
+        if profile is None:
+            raise InsightError(f"staged topic response has an unknown arm: {arm_id}")
+        plan["set"].question(qid)
+        ledger.pending = {
+            "version": version,
+            "arm_id": arm_id,
+            "question_id": qid,
+            "profile_sha256": profile.sha256,
+            "reservation_id": uuid4().hex,
+            "stage_id": UNRESERVED,
+            "auth": "api-key",
+            "auth_source": "api-key",
+            "attempted": True,
+            "cost": {"usd": variant_estimate(profile), "basis": "estimate"},
+        }
+        ledger._save()
+        finish_pending()
     return recovered
 
 
@@ -2717,7 +2753,7 @@ def _run_plan(
     followup_model,
     claude_broker_provider,
 ):
-    save_json = partial(write_json, private=private, durable=prepare_cell is None)
+    save_json = partial(write_json, private=private, durable=True)
     run_dir = Path(plan["run_dir"])
     profiles: Mapping[str, Profile] = plan["profiles"]
     iset, shared = plan["set"], plan["shared"]
@@ -3057,14 +3093,12 @@ def _run_plan(
                 extractor_model=manifest["extractor_model"],
                 freshness_date=plan.get("baseline_date"),
             )
-        reservation = None
-        if prepare_cell is None:
-            reservation = {
-                **identity,
-                "reservation_id": uuid4().hex,
-                "cost": estimate_cost,
-            }
-            reservation["submitted"] = False
+        reservation = {
+            **identity,
+            "reservation_id": uuid4().hex,
+            "cost": estimate_cost,
+            "submitted": False,
+        }
         if (cell_cap is not None and estimate > cell_cap + 1e-9) or not ledger.reserve(
             arm_id, estimate, cell=reservation
         ):
@@ -3082,14 +3116,14 @@ def _run_plan(
 
         def track_submission(value):
             nonlocal attempted, possibly_billed
-            if reservation is not None:
+            if prepare_cell is None:
                 reservation["submitted"] = value
                 ledger._save()
             possibly_billed = value
             attempted = attempted or value
 
         def save_async_handle(handle):
-            if reservation is not None:
+            if prepare_cell is None:
                 reservation["async_run_handle"] = handle
                 ledger._save()
 
@@ -3114,7 +3148,7 @@ def _run_plan(
             )
         except Exception as exc:  # noqa: BLE001 - one bad cell must not end the run
             record = {
-                **(reservation or identity),
+                **(reservation if prepare_cell is None else identity),
                 "status": "error",
                 "error_class": f"runner_exception:{type(exc).__name__}",
                 "cost": estimate_cost
@@ -3128,8 +3162,8 @@ def _run_plan(
             if possibly_billed:
                 record["uncertain_submission"] = True
             record.pop("submitted", None)
-        if reservation:
-            record["reservation_id"] = reservation["reservation_id"]
+        record["reservation_id"] = reservation["reservation_id"]
+        if prepare_cell is None:
             record["auth_source"] = auth_mode
             record["attempted"] = attempted and record["status"] != "unavailable"
             if attempted:

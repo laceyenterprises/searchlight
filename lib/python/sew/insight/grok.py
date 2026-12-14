@@ -47,24 +47,28 @@ _META_TOOLS = ("search_tool",)
 def _use_tool_target(block):
     """The tool a ``use_tool`` call invokes, as its normalized name, else ``use_tool``."""
     arguments = _dict(block.get("input"))
-    for field in ("name", "tool_name", "tool"):
-        inner = arguments.get(field)
-        if isinstance(inner, str) and inner.strip():
-            inner = inner.strip().casefold()
-            return _TOOL_NAMES.get(inner, inner)
-    return "use_tool"
+    selectors = {
+        _TOOL_NAMES.get(name, name)
+        for field in ("name", "tool_name", "tool")
+        if isinstance((value := arguments.get(field)), str)
+        and (name := value.strip().casefold())
+    }
+    return selectors.pop() if len(selectors) == 1 else "use_tool"
 
 
 def _is_search_step(block):
     """A ``tool_use`` the CLI shows as "Web search:" (``input.variant`` WebSearch).
 
     The search backend reports pages it opens this way. It is a step of the web search
-    tool, not a foreign tool, so it is classified from its result, never by its display
-    name.
+    tool. The backend marker and display name identify the event; its result
+    identifies the action.
     """
-    variant = _dict(block.get("input")).get("variant")
+    arguments = _dict(block.get("input"))
+    variant = arguments.get("variant")
     return (
         block.get("type") == "tool_use"
+        and _tool_name(block) == "web search:"
+        and arguments.get("backend") is True
         and isinstance(variant, str)
         and variant.casefold() == "websearch"
     )
@@ -101,7 +105,9 @@ def _answer_text(blocks):
             ]
         )
         for block in blocks
-        if block.get("type") == "text" and str(block.get("text", "")).strip()
+        if block.get("type") == "text"
+        and isinstance(block.get("text"), str)
+        and block["text"].strip()
     )
 
 
@@ -115,9 +121,10 @@ def _receipt(events):
     whole = any(event.get("type") == "assistant" for event in events)
     answer, model, stop_reason = "", None, None
     usage, server_tools = Counter(), Counter()
-    calls, blocks, turn_usage = {}, {}, {}
-    steps, step_results = set(), {}
-    meta = Counter()
+    calls, blocks, turn_usage, partial_inputs = {}, {}, {}, {}
+    steps, step_results, meta_calls = set(), {}, {}
+    foreign_calls = set()
+    result_usage = {}
     turns, reported_turns = 0, None
     failed, result_text = False, ""
 
@@ -125,16 +132,20 @@ def _receipt(events):
         nonlocal answer
         for index, block in turn_blocks.items():
             if block.get("type") in ("tool_use", "server_tool_use"):
-                key = block.get("id") or (turns, index)
-                if _tool_name(block) in _META_TOOLS:
-                    meta[_tool_name(block)] += 1  # Harness meta: not a search or fetch.
+                call_id = block.get("id")
+                key = call_id if isinstance(call_id, str) and call_id else (turns, index)
+                name = _tool_name(block)
+                if name in _META_TOOLS:
+                    meta_calls[key] = name
                 elif _is_search_step(block):
-                    calls[key] = "web_search"
                     steps.add(key)
-                elif _tool_name(block) == "use_tool":
-                    calls[key] = _use_tool_target(block)
                 else:
-                    calls[key] = _tool_name(block)
+                    target = _use_tool_target(block) if name == "use_tool" else name
+                    if target in TOOLS:
+                        calls[key] = target
+                    else:
+                        # Keep foreign observations even if this ID also names a web call.
+                        foreign_calls.add((key, target))
         if stop != "tool_use":
             answer = _answer_text(block for _, block in sorted(turn_blocks.items()))
 
@@ -144,13 +155,7 @@ def _receipt(events):
             failed = failed or event.get("subtype") != "success" or bool(
                 event.get("is_error")
             )
-            result_usage = _dict(event.get("usage"))
-            if not usage:
-                for name, count in result_usage.items():
-                    if name.endswith("_tokens"):
-                        usage[name] += _count(count)
-            for name, count in _dict(result_usage.get("server_tool_use")).items():
-                server_tools[name] = max(server_tools[name], _count(count))
+            result_usage = _dict(event.get("usage")) or result_usage
             if type(event.get("num_turns")) is int and event["num_turns"] >= 0:
                 reported_turns = event["num_turns"]
             stop_reason = event.get("stop_reason") or stop_reason
@@ -158,8 +163,9 @@ def _receipt(events):
                 result_text = event["result"]
         elif kind == "user":
             for block in _objects(_dict(event.get("message")).get("content")):
-                if block.get("type") == "tool_result" and block.get("tool_use_id"):
-                    step_results[block["tool_use_id"]] = block.get("content")
+                call_id = block.get("tool_use_id")
+                if block.get("type") == "tool_result" and isinstance(call_id, str) and call_id:
+                    step_results[call_id] = block.get("content")
         elif whole:
             if kind != "assistant":
                 continue
@@ -167,9 +173,12 @@ def _receipt(events):
             turns += 1
             model = message.get("model") or model
             stop_reason = message.get("stop_reason")
-            for name, count in _dict(message.get("usage")).items():
+            message_usage = _dict(message.get("usage"))
+            for name, count in message_usage.items():
                 if name.endswith("_tokens"):
                     usage[name] += _count(count)
+            for name, count in _dict(message_usage.get("server_tool_use")).items():
+                server_tools[name] += _count(count)
             end_turn(
                 {
                     index: dict(block)
@@ -186,6 +195,7 @@ def _receipt(events):
                         index: dict(block)
                         for index, block in enumerate(_objects(message.get("content")))
                     }
+                    partial_inputs = {}
                     turn_usage = dict(_dict(message.get("usage")))
                     stop_reason = message.get("stop_reason")
                 case "content_block_start":
@@ -193,13 +203,20 @@ def _receipt(events):
                         _dict(event.get("content_block"))
                     )
                 case "content_block_delta":
-                    block = blocks.get(event.get("index", 0))
+                    index = event.get("index", 0)
+                    block = blocks.get(index)
                     delta = _dict(event.get("delta"))
                     if block is not None and delta.get("type") == "text_delta":
-                        block["text"] = block.get("text", "") + delta.get("text", "")
+                        text = block.get("text")
+                        fragment = delta.get("text")
+                        if isinstance(fragment, str):
+                            block["text"] = (text if isinstance(text, str) else "") + fragment
                     elif block is not None and delta.get("type") == "citations_delta":
                         if url := _dict(delta.get("citation")).get("url"):
                             block.setdefault("citation_urls", []).append(url)
+                    elif block is not None and delta.get("type") == "input_json_delta":
+                        if isinstance((fragment := delta.get("partial_json")), str):
+                            partial_inputs.setdefault(index, []).append(fragment)
                 case "message_delta":
                     turn_usage.update(_dict(event.get("usage")))
                     stop_reason = (
@@ -212,14 +229,28 @@ def _receipt(events):
                             usage[name] += _count(count)
                     for name, count in _dict(turn_usage.get("server_tool_use")).items():
                         server_tools[name] += _count(count)
+                    for index, fragments in partial_inputs.items():
+                        block = blocks[index]
+                        try:
+                            block["input"] = json.loads("".join(fragments))
+                        except ValueError:
+                            block["input"] = None
                     end_turn(blocks, stop_reason)
                     blocks, turn_usage = {}, {}
     if not answer and result_text.strip():
         answer = result_text
+    if not any(usage.values()):
+        for name, count in result_usage.items():
+            if name.endswith("_tokens"):
+                usage[name] = _count(count)
+    for name, count in _dict(result_usage.get("server_tool_use")).items():
+        server_tools[name] = max(server_tools[name], _count(count))
     for key in steps:
-        if _result_action(step_results.get(key)) == "open_page":
-            calls[key] = "web_fetch"
+        name = "web_fetch" if _result_action(step_results.get(key)) == "open_page" else "web_search"
+        calls[key] = name
     counts = Counter(calls.values())
+    counts.update(name for _, name in foreign_calls)
+    meta = Counter(meta_calls.values())
     observed = {
         "searches": max(counts["web_search"], server_tools["web_search_requests"]),
         "fetches": max(counts["web_fetch"], server_tools["web_fetch_requests"]),

@@ -422,6 +422,8 @@ def extract_records(
             ]
         },
     }
+    from ..billing import ModelReplyInvalid
+
     shapes: list[dict[str, Any]] = []
     for attempt in range(2):
         asked = (
@@ -429,7 +431,11 @@ def extract_records(
             if attempt == 0
             else {**request, "instructions": EXTRACT + _RETRY_NOTE}
         )
-        reply = model(asked)
+        try:
+            reply = model(asked)
+        except ModelReplyInvalid as exc:
+            shapes.append(dict(exc.shape))
+            continue
         claims = reply.get("claims") if isinstance(reply, Mapping) else None
         if isinstance(claims, list):
             break

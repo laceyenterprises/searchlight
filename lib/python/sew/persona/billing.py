@@ -13,6 +13,7 @@ from ..insight.run import send_http_request
 from ..judge_transport import (
     SUBSCRIPTION_LOGIN_ERRORS,
     TRANSIENT_JUDGE_REASONS,
+    HarnessJudgeTransport,
     JudgeTransportError,
 )
 from ..meter_pricing import measured_spend
@@ -75,10 +76,13 @@ _REPLY_REASONS = {
 class Meter:
     def __init__(
         self, ledger, arm, arm_cap, day: date | None, *,
-        on_attempt=None, grading_call=None, run_cell=None,
+        on_attempt=None, on_skip=None, grading_call=None, run_cell=None,
+        check_stopped=None,
     ):
         self.ledger, self.arm, self.arm_cap, self.day = ledger, arm, arm_cap, day
         self.on_attempt = on_attempt
+        self.on_skip = on_skip
+        self.check_stopped = check_stopped
         self.grading_call = grading_call
         self.run_cell = run_cell
         self.attempt = None
@@ -88,6 +92,8 @@ class Meter:
         self.unreconciled = Decimal(0)
 
     def check_day(self):
+        if self.check_stopped is not None:
+            self.check_stopped()
         if self.day is not None and today() != self.day:
             raise ObservationEnded("the study's UTC observation day has ended")
 
@@ -128,15 +134,18 @@ class Meter:
                 self.ledger.begin_grading_dispatch(self.attempt)
                 # The SQLite commit can itself cross midnight.
                 self.check_day()
-        except ObservationEnded:
-            if self.grading_call is None:
-                self.record_charge(Cost(0, None, "rejected"))
-            else:
-                self.ledger.skip_grading_dispatch(self.attempt)
-                self.committed -= self.pending
-                self.unreconciled -= self.pending
-                self.pending = Decimal(0)
+        except (ObservationEnded, SubscriptionLoginError):
+            self.skip_paid_request()
             raise
+
+    def skip_paid_request(self):
+        if self.grading_call is None:
+            self.record_charge(Cost(0, None, "rejected"))
+        else:
+            self.ledger.skip_grading_dispatch(self.attempt)
+            self.committed -= self.pending
+            self.unreconciled -= self.pending
+            self.pending = Decimal(0)
 
     def record_charge(self, cost: Cost):
         if cost.credits is not None:
@@ -250,6 +259,7 @@ class SearchTransport:
             if index >= len(self.bounds):
                 raise CallBlocked("provider request has no verified cost bound")
             self.meter.reserve(profile.arm_id, self.bounds[index])
+            self.meter.start_paid_request()
             if primary:
                 self.submitted = True
         elif not self.submitted or not _poll_endpoint(profile, method, url):
@@ -339,6 +349,8 @@ class JsonModel:
             retries=0,
             sleep=lambda _: None,
         )
+        if reason == "pre_send_error":
+            meter.skip_paid_request()
         if reason == "timeout":
             raise ModelRequestTimeout(MODEL_TIMEOUT_SECONDS)
         if (
@@ -393,25 +405,34 @@ class HarnessModel:
         if len(json.dumps(payload, ensure_ascii=True)) > MODEL_INPUT_BYTES:
             raise CallBlocked("model payload exceeds its input bound")
 
+        real_transport = isinstance(self.transport, HarnessJudgeTransport)
         recorded = 0
 
+        def skipped():
+            if meter.on_skip is not None:
+                meter.on_skip()
+
         def before_dispatch():
-            # The transport runs this before every launch. A launch that never
-            # started (no process slot) is not a new attempt; one that did start
-            # but never reached the model (a boot timeout) is, and the transport
-            # has already counted it in ``attempts``.
             nonlocal recorded
             meter.check_day()
-            for _ in range(max(1, getattr(self.transport, "attempts", 1)) - recorded):
+            # The real transport reports skipped launches explicitly. Injected
+            # transports can indicate a retry of the same launch with attempts.
+            expected = recorded + 1 if real_transport else max(1, getattr(self.transport, "attempts", 1))
+            for _ in range(expected - recorded):
                 meter.start_request()
                 recorded += 1
-                meter.check_day()
+                try:
+                    meter.check_day()
+                except (ObservationEnded, SubscriptionLoginError):
+                    skipped()
+                    raise
 
+        dispatch_options = {"before_dispatch": before_dispatch}
+        if real_transport:
+            dispatch_options["on_dispatch_skipped"] = skipped
         try:
-            answer = self.transport(
-                {"framing": MODEL_FRAMING, **payload}, before_dispatch=before_dispatch
-            )
-        except ObservationEnded:
+            answer = self.transport({"framing": MODEL_FRAMING, **payload}, **dispatch_options)
+        except (ObservationEnded, SubscriptionLoginError):
             raise
         except JudgeTransportError as exc:
             if str(exc) in SUBSCRIPTION_LOGIN_ERRORS:

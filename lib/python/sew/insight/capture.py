@@ -296,7 +296,7 @@ def https_url(url: str) -> str:
         port = parts.port
     except ValueError:
         return url
-    if parts.scheme != "http" or not parts.hostname or parts.username or parts.password:
+    if parts.scheme != "http" or not parts.hostname or "@" in parts.netloc:
         return url
     host = f"[{parts.hostname}]" if ":" in parts.hostname else parts.hostname
     netloc = host if port in (None, 80) else f"{host}:{port}"

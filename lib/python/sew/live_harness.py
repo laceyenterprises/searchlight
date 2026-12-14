@@ -761,9 +761,9 @@ def run_live_harness(
         if value:
             broker_tokens.append(value)
         parts = value.split(None, 1)
-        if len(parts) == 2:
-            scheme, token = parts[0].casefold(), parts[1].strip()
-            known_scheme = scheme in {"bearer", "basic", "token", "apikey", "bot", "key"}
+        if parts:
+            known_scheme = parts[0].casefold() in {"bearer", "basic", "token", "apikey", "bot", "key"}
+            token = parts[1].strip() if len(parts) == 2 else ""
             numeric = re.fullmatch(r"-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?", token)
             if known_scheme and (len(token) < 6 or numeric):
                 raise LiveHarnessRefused("external provider header token is too short or purely numeric")

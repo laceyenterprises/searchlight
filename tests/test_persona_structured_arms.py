@@ -740,3 +740,22 @@ def test_parallel_task_checks_job_board_and_row_citation(tmp_path):
         ("opening", True, valid),
         ("experience_years_min", 3, valid),
     ]
+
+
+def test_parallel_keeps_a_successful_final_result_that_finishes_after_deadline(tmp_path, monkeypatch):
+    transport = PersonaTransport()
+    executor = _executor(tmp_path, transport)
+    now = 299
+    limits = []
+    reply = {"output": {"type": "json", "content": {}}}
+
+    def request(*args, timeout_seconds, **kwargs):
+        nonlocal now
+        limits.append(timeout_seconds)
+        now = 301
+        return HttpResponse(200, reply)
+
+    monkeypatch.setattr(transport, "request", request)
+    executor.clock = lambda: now
+    assert executor._get("https://api.parallel.ai/v1/tasks/runs/run_1/result", {}, deadline=300) == reply
+    assert limits == [1]

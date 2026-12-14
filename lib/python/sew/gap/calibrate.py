@@ -20,8 +20,8 @@ import zlib
 from ..catalog import module_root
 from ..evaluator import (
     _open_reachability_request,
+    _ReachabilityTarget,
     _resolve_public_address,
-    _safe_reachability_target,
 )
 from ..harness import HarnessRunConfig, run_harness
 from ..runner import (
@@ -178,8 +178,7 @@ def _with_source_response(url, read_response, *, rewrite_url=None, stop_redirect
         if (
             parsed.scheme != "https"
             or not parsed.hostname
-            or parsed.username
-            or parsed.password
+            or "@" in parsed.netloc
         ):
             raise ValueError("source must be an HTTPS URL without credentials")
         try:
@@ -212,23 +211,14 @@ class SourceAddressRefused(ValueError):
         self.unresolved = unresolved
 
 
-def _address_lookup_failed(url):
-    try:
-        _resolve_public_address(urlsplit(url))
-    except OSError:
-        return True
-    except ValueError:
-        return False
-    return False
-
-
 def _open_source(url, *, user_agent):
-    target = _safe_reachability_target(url)
-    if target is None:
+    try:
+        target = _ReachabilityTarget(address=_resolve_public_address(urlsplit(url)))
+    except (OSError, ValueError) as exc:
         raise SourceAddressRefused(
             "source must resolve only to public addresses",
-            unresolved=_address_lookup_failed(url),
-        )
+            unresolved=isinstance(exc, OSError),
+        ) from exc
     # TLS authenticates the original hostname. No proxies or automatic redirects.
     request = Request(url, headers={"User-Agent": user_agent})
     return _open_reachability_request(request, target, 30)

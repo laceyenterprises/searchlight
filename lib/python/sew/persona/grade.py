@@ -258,12 +258,18 @@ class Grading:
             atomic_write_json(path, updated)
             saved.update(updated)
 
+        def skip_attempt():
+            updated = {**saved, "skipped_attempts": saved.get("skipped_attempts", 0) + 1}
+            atomic_write_json(path, updated)
+            saved.update(updated)
+
         meter = Meter(
             self.ledger,
             arm,
             None if extraction else self.arm_cap,
             self.day,
             on_attempt=record_attempt,
+            on_skip=skip_attempt,
             grading_call=path.stem if isinstance(model, JsonModel) else None,
         )
         try:
@@ -293,7 +299,7 @@ class Grading:
             totals[role]["calls"] += answered
             totals[role]["attempts"] += saved.get(
                 "attempts", int(answered or saved["usd"] > 0)
-            ) - sum(
+            ) - saved.get("skipped_attempts", 0) - sum(
                 self.reservations[attempt][1]
                 for attempt in saved.get("reservation_ids", ())
             )
@@ -1129,17 +1135,26 @@ def _grade_run(
 
     for cell in cells:
         attempt(cell)
-    if sweep and any(transient.values()):
+    if sweep and today() == day and any(transient.values()):
         # One more try for each page and question that ended on a transient outcome.
         grading.sweeping = True
         for url, failure in list(grading.page_failures.items()):
             if failure.transient:
                 del grading.page_failures[url], grading.pages[url]
         for cell in cells:
+            if today() != day:
+                break
             if transient[cell.id]:
+                previous_rows = rows_by_cell[cell.id]
+                previous_failures = transient[cell.id]
                 grading.reference.pop(cell.id, None)
                 grading.reference_cost.pop(cell.id, None)
                 attempt(cell)
+                if today() != day:
+                    # Retain the scored rows together, including their shared uniqueness.
+                    rows_by_cell[cell.id] = previous_rows
+                    transient[cell.id] = previous_failures
+                    break
     rows = [row for cell in cells for row in rows_by_cell[cell.id]]
     capture_report.update(_capture_report(grading, transient))
     result = {

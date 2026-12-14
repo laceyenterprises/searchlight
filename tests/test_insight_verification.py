@@ -1223,3 +1223,25 @@ def test_publish_redacts_signed_redirect_and_preserves_previous_bundle(tmp_path,
     with pytest.raises(grade.InsightError, match="site build failed"):
         publish.publish(run, to, set_root=tmp_path)
     assert {path.relative_to(to): path.read_bytes() for path in to.rglob("*") if path.is_file()} == bundle
+
+
+def test_verification_keeps_verdicts_when_the_active_text_set_shrinks(tmp_path):
+    run, _, _ = _grade(tmp_path)
+    url = "https://a.example/1"
+    key = report._verify_key(url)
+    path = run / "grading" / "verify" / f"{key}.json"
+    record = read_json(path)
+    page = read_json(run / "grading" / "pages" / f"{key}.json")
+    record["verdicts"]["An earlier claim for this same page."] = 1
+    record["digest"] = grade._sha([grade.VERIFY_VERSION, sorted(record["verdicts"]), grade._digest_page(page)])
+    write_json(path, record)
+
+    seen = []
+    result = grade.grade_run(
+        run, extractor=lambda: FakeModel(seen), judge=lambda: FakeModel(seen),
+        capture=PAGES.__getitem__,
+        set_root=tmp_path, progress=None,
+    )
+    assert not result["errors"]
+    assert read_json(path) == record
+    assert not seen

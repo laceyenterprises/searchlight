@@ -845,3 +845,15 @@ def test_existing_fixture_renders_are_unchanged_byte_for_byte(fixture):
     assert json.dumps(got, sort_keys=True, ensure_ascii=False) == json.dumps(
         {key: golden[key] for key in got}, sort_keys=True, ensure_ascii=False
     )
+
+
+def test_tavily_crlf_source_list_and_repeated_source_number():
+    content = [
+        "Fact [4].\r\n\r\n## Sources\r\n\r\n[4] https://example.org/list/4\r\n",
+        "References:\n\n[4] https://example.org/ignored\n",
+    ]
+    rendered = answers.render(_tavily_record(content, ARRAY))
+    urls = [source["url"] for source in rendered.sources]
+    assert rendered.render["citations_from_list"] == 1
+    assert urls[int(rendered.answer_text.split("[")[1].split("]")[0]) - 1] == "https://example.org/list/4"
+    assert "https://example.org/ignored" not in urls

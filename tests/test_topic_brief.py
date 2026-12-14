@@ -1323,3 +1323,23 @@ def test_measurement_must_have_strong_cluster_sources(measured_tier, expected):
         kinds=kinds,
     )
     assert result["strength"] == expected
+
+
+def test_brief_boot_relaunch_respects_the_persisted_cap(graded_run, stub_models, monkeypatch):
+    from sew import judge_transport
+    from sew.judge_transport import HarnessJudgeTransport
+    from sew.live_harness import ProcessOutcome
+
+    _, judge = stub_models()
+    writer = HarnessJudgeTransport("claude-code", contract="json", harness_auth="account")
+    launches = []
+
+    def spawn(*args, **kwargs):
+        launches.append(args)
+        return ProcessOutcome(boot_timed_out=True, exit_code=-9)
+
+    monkeypatch.setattr(judge_transport, "spawn_and_capture", spawn)
+    with pytest.raises(TopicError, match=r"1 used, limit 1"):
+        _brief(graded_run, writer, judge, max_model_calls=1)
+    assert len(launches) == 1
+    assert read_json(graded_run / "model-calls.json")["calls"] == 1

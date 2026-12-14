@@ -278,7 +278,11 @@ class CredentialResolver:
         return bool(
             self._environ.get(value_env)
             or (ref.startswith("env:") and self._environ.get(ref.removeprefix("env:")))
-            or (allow_unresolved and ref.startswith("op://"))
+            or (
+                allow_unresolved
+                and self._host_environ.get("SEW_MODE") != "standalone"
+                and ref.startswith("op://")
+            )
         )
 
     def resolve(self, provider_id: str) -> tuple[str, str]:

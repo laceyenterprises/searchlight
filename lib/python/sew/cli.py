@@ -652,9 +652,9 @@ def _claude_provider_auth(args, harnesses):
         None if args.harness_auth == "api-key" else args.harness_auth
     )
     if args.claude_broker_provider and (
-        selected != "broker" or any(h != CLAUDE_CODE_SPEC.id for h in harnesses)
+        selected != "broker" or CLAUDE_CODE_SPEC.id not in harnesses
     ):
-        raise SchemaError("--claude-broker-provider requires broker auth and claude-code harnesses")
+        raise SchemaError("--claude-broker-provider requires broker auth and a claude-code harness")
     return selected
 
 
@@ -1089,7 +1089,9 @@ def _topic_model_factories(args, extractor_model, judge_model):
             model_id=model,
             contract="json",
             harness_auth=auth,
-            claude_broker_provider=args.claude_broker_provider,
+            claude_broker_provider=(
+                args.claude_broker_provider if harness == CLAUDE_CODE_SPEC.id else None
+            ),
             timeout_seconds=args.judge_timeout_seconds,
             retry_non_json=False,
         )
@@ -1259,7 +1261,9 @@ def _insight_grade(args):
             model_id=model,
             contract="json",
             harness_auth=selected_auth,
-            claude_broker_provider=args.claude_broker_provider,
+            claude_broker_provider=(
+                args.claude_broker_provider if harness == CLAUDE_CODE_SPEC.id else None
+            ),
             timeout_seconds=args.judge_timeout_seconds,
         )
 

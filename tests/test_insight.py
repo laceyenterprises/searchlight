@@ -1177,3 +1177,20 @@ def test_report_excludes_incomplete_grading_questions_and_discloses_marginal_spe
     assert summary["metrics"]["tavily.search"]["weighted"]["n"] == 1
     assert any("grading is incomplete: Q1" in text for text in summary["caveats"])
     assert any("Ledger spend uses marginal charges" in text for text in summary["caveats"])
+
+
+def test_cluster_valuation_context_digest_is_checked_after_supported_texts_disappear():
+    from types import SimpleNamespace
+    from sew.insight.grade import _sha, judge_digest, judged_text_digests, stale_valuation
+
+    original = SimpleNamespace(context="Original scope", baseline={"method": "first"})
+    texts = {"kept": "Supported text", "lost": "Earlier text"}
+    judge = {
+        "digest": judge_digest(texts, original),
+        "text_digests": judged_text_digests(texts),
+        "context_digest": _sha([original.context, original.baseline]),
+    }
+    surviving = {"kept": texts["kept"]}
+    assert not stale_valuation(judge, surviving, original)
+    assert stale_valuation(judge, surviving, SimpleNamespace(context="New scope", baseline=original.baseline))
+    assert stale_valuation(judge, surviving, SimpleNamespace(context=original.context, baseline={}))
