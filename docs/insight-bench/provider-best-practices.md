@@ -676,7 +676,7 @@ explains strict credit and cluster values and leaves the breadth-versus-synthesi
 
 ### 7c. Grok CLI and other arms
 
-- **Grok CLI** runs `grok-build` with the operator's login under `GROK_HOME`. The headless runner records
+- **Grok CLI** runs `grok-4.6` with the operator's login under `GROK_HOME`. The headless runner records
   the reported model, usage, search and fetch calls, and final answer citations. Web search and fetch are
   enabled. Subagents are disabled. [Grok CLI](https://www.npmjs.com/package/@xai-official/grok)
 
@@ -727,7 +727,7 @@ explains strict credit and cluster values and leaves the breadth-versus-synthesi
 | Perplexity | Web, shared keywords, 20 candidates | Context variant | Agent High | multi-query / brief | 0.005 | 0.60 estimate | poll 10 s |
 | Claude Code | Sonnet CLI | WebFetch | Opus CLI | harness / brief | subscription | subscription | headless |
 | Codex | CLI, live search, high context | hosted web tool | CLI, high reasoning | harness / brief | subscription | subscription | headless |
-| Grok | `grok-build` CLI | web fetch | `grok-build` CLI | harness / brief | subscription | subscription | headless |
+| Grok | `grok-4.6` CLI | web fetch | `grok-4.6` CLI | harness / brief | subscription | subscription | headless |
 | OpenAI (optional) | n/a | n/a | Responses + web_search | brief | n/a | ~6.0 | poll 10 s |
 | Gemini (pending terms) | Flash harness with google_search + url_context | in-loop | Deep Research / Max / Carbon grounding | harness / brief | ~0.12 (tokens + $0.014 per counted query) | ~2.0 / ~5.0 / ~0.4 | agents poll 15 s |
 | xAI (optional) | n/a | n/a | Responses + web_search | brief | n/a | ~0.5 | none |

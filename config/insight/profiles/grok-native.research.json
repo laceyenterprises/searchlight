@@ -4,7 +4,7 @@
   "kind": "answer",
   "optional": true,
   "harness": "grok",
-  "params": {"model": "grok-build", "brief": "{{RESEARCH_BRIEF}}", "max_turns": 24, "max_searches": 15, "max_fetches": 20},
+  "params": {"model": "grok-4.6", "brief": "{{RESEARCH_BRIEF}}", "max_turns": 24, "max_searches": 15, "max_fetches": 20},
   "freshness_overlay": {"brief_suffix": "Only use sources published on or after {{AFTER_DATE}}."},
   "query_transform": "harness-model-writes-queries",
   "query_transform_notes": "Use the fixed brief and record tool usage, limits and reported model.",

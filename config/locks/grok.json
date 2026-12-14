@@ -3,7 +3,7 @@
   "harness": "grok",
   "cliVersion": "1.0.70",
   "platform": "darwin-arm64",
-  "requestedModel": "grok-build",
+  "requestedModel": "grok-4.6",
   "effort": "cli-default",
   "authKinds": ["oauth", "api-key"],
   "sourceClasses": ["grok", "grok-reviewer", "remediator-grok", "hammer-grok"],

@@ -343,3 +343,14 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   fetch, the parser, the size limits and the verdict rules are unchanged, and a page that
   captured before captures to the same text now. No pin changed: `insight-verify-v4`, `render-v7`
   and the report and grading versions are as approved. No study data had been collected or graded.
+
+## Amendments during data collection
+
+- **2026-12-14, Grok CLI model id (GROKMODEL-01).** The Grok CLI arms pinned `grok-build`, which the
+  Grok CLI now rejects as an unknown model id, so no Grok cell could run. Both Grok CLI arms now
+  request `grok-4.6`. Data collection for the other arms had begun on 2026-12-14 from the frozen
+  commit; no Grok cell had been collected or graded. Other arms, pins, seed, budgets and
+  comparisons are unchanged. The Grok cells run from a clean checkout of the commit that merges this
+  amendment. Every other arm keeps the earlier frozen commit, and the report names both commits.
+  On 2026-12-14 at 14:58Z, before any Grok cell was collected, the operator approved the change:
+  "approve grok model grok-4.6".
