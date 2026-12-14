@@ -55,8 +55,9 @@ _BLOCKS = frozenset(
 
 
 class _ReadableText(HTMLParser):
-    def __init__(self) -> None:
+    def __init__(self, include_noscript: bool = False) -> None:
         super().__init__(convert_charrefs=True)
+        self.skipped = _SKIPPED - {"noscript"} if include_noscript else _SKIPPED
         self.parts: list[str] = []
         self.main_parts: list[str] = []
         self.skipping: list[str] = []
@@ -80,7 +81,7 @@ class _ReadableText(HTMLParser):
         if tag == "body":
             # A malformed page can leave <head> open; the body is still prose.
             self.skipping.clear()
-        elif tag in _SKIPPED or site_footer or (tag == "footer" and self.skipping):
+        elif tag in self.skipped or site_footer or (tag == "footer" and self.skipping):
             # Nested footers must close their own skip entry, not the outer one.
             self.skipping.append(tag)
         elif tag in _BLOCKS:
@@ -94,7 +95,7 @@ class _ReadableText(HTMLParser):
         if tag in self.content:
             while self.content and self.content.pop() != tag:
                 pass
-        if tag in _SKIPPED or (tag == "footer" and tag in self.skipping):
+        if tag in self.skipped or (tag == "footer" and tag in self.skipping):
             if tag in self.skipping:
                 while self.skipping and self.skipping.pop() != tag:
                     pass
@@ -115,10 +116,17 @@ def looks_like_html(text: str, content_type: str | None = None) -> bool:
     return head.startswith("<!doctype html") or head.startswith("<html")
 
 
-def readable_text(html: str, *, prefer_main: bool = False) -> str:
-    """Visible prose of an HTML page, one block per line."""
+def readable_text(
+    html: str, *, prefer_main: bool = False, include_noscript: bool = False
+) -> str:
+    """Visible prose of an HTML page, one block per line.
 
-    parser = _ReadableText()
+    ``<noscript>`` content is skipped unless ``include_noscript`` asks for it:
+    it is what a reader without JavaScript sees, and some pages put the whole
+    article there.
+    """
+
+    parser = _ReadableText(include_noscript)
     parser.feed(html)
     parser.close()
     parts = parser.main_parts if prefer_main and parser.main_parts else parser.parts

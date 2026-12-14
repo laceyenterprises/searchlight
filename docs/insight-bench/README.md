@@ -37,6 +37,12 @@ affected scores, what each vendor could improve, and why the proposed Google arm
 
 ## Run it
 
+Before starting paid retrieval, install the PDF reader in the same environment
+as `sew`. Insight grading requires it even when there are no PDF citations. If
+you installed Searchlight with `pipx`, run `pipx inject searchlight 'pypdf>=4,<6'`.
+For a pip-managed installation, run `python -m pip install 'searchlight[pdf]'`
+in that environment.
+
 ```sh
 # 1. See the plan: cells, estimated spend, arms that cannot run here, and profile
 #    fields still to confirm. This makes no calls and writes nothing.
@@ -483,24 +489,56 @@ delivered and kept text. The delivered digest is null if the full text is unavai
 older, clipped response. Claims keep their source index, short quote and quote match when
 available, verdict and capture status. The recorded verdicts, clusters and values reproduce
 the scoring arithmetic. Result text, raw responses, raw extractor replies and captured pages stay local, and their
-links read *local only*. The published bundle passes `scripts/check_reports.py`. The gates and the site find
+links read *local only*. Resolved redirect URLs keep their full form in local evidence. Public
+bundles omit query strings and fragments from resolved redirect URLs. Publish validates and stages
+its replacement before swapping the existing bundle, and restores the previous bundle if installation
+or site generation fails. The published bundle passes `scripts/check_reports.py`. The gates and the site find
 studies by their summary's `schema`, so rebuilding the site adds the study with no list to edit.
 
 ## Grading
 
-The verifier captures each cited page once with a bounded fetch (`insight-verify-v3`). A
+The verifier captures each cited page once with a bounded fetch (`insight-verify-v4`). A
 citation with an `http://` URL is fetched at the `https://` URL of the same host, path and
 query, with a port only when a non-default one was cited, because some search vendors return
-`http://` for pages served over HTTPS. The capture never requests plaintext, and every redirect
-hop keeps the HTTPS and public-address checks. `resolved_url` records the URL actually fetched.
+`http://` for pages served over HTTPS. Every redirect target, including one that names
+`http://`, is upgraded the same way before the next hop. The capture never requests plaintext,
+and every hop keeps the HTTPS, credential and public-address checks and the limit of 5
+redirects. Local `resolved_url` records the URL actually fetched.
+
+A page that classifies as `near_empty` gets two more chances, with no script run. First, its
+text is extracted again with `<noscript>` content included, since some pages keep the whole
+article in that fallback, and that text is used if it captures. Second, an active meta refresh
+of at most 5 seconds with a URL is followed as one more redirect hop (same upgrade, checks and
+limit). Relative refresh targets use the document's first active `<base href>`, when present.
+Refresh tags inside templates and script content are inert. Pages that already capture keep exactly the same text.
+
+PDFs need the optional reader: **install `searchlight[pdf]` before grading, because insight
+`grade` and `regrade` refuse to start without it.** The grading metadata records the installed
+reader and its version. Each PDF extraction records the reader that performed it.
+PDF bytes are read up to 20,000,000 bytes (declared PDFs and `%PDF-` bodies);
+a larger one is `pdf_too_large`. The extracted text is capped at 2,000,000 characters, and
+HTML and text keep the 2,000,000-byte limit. Recognizable HTML without a declared type keeps
+that limit even when it mentions `%PDF-` near the start. Inside the capture, a missing reader is
+`pdf_reader_missing` and a corrupt or image-only PDF is `pdf_unreadable`.
+
 A rate-limited page (HTTP 429) is retried once after its `Retry-After` wait, capped at 8
 seconds and 4 when the header is absent or unreadable. A second 429 is recorded as `http_429`.
-GAP's own capture is unchanged. A verify record is reused only when its `insight-verify`
-version and digest both match, so a regrade under v3 never reuses v2 verdicts. Install `searchlight[pdf]`
-to extract text from PDFs. Missing PDF support, unreadable PDFs, block, login and consent
-pages, and captures with fewer than 500 characters of main text get a capture-failure reason.
-The verifier skips those pages and their claims earn no credit. Captures are kept in the
-local grading cache. A fresh grading directory permits a new capture.
+A response marked `x-vercel-mitigated: challenge` or `cf-mitigated: challenge` is a bot
+challenge, not a rate limit: it is recorded as `bot_challenge` at once, whatever its status,
+before any redirect or retry. GAP's own capture is unchanged. A verify record is reused only when its
+`insight-verify` version and digest both match, and a page capture only when its version
+matches and its failure reason does not warrant retrying. Grade and regrade refetch older
+captures with unknown PDF provenance and PDFs extracted with a different reader. Regrade keeps
+the original capture date and resolved URL when reusing a capture. A regrade under v4 never
+reuses v3 captures or verdicts. Before replacing evidence from an older verification method
+in place, grading saves the prior page and verdict records under `verification-history/` in
+that grading tree. Those records stay local. Report and publish require verdicts for current
+claim URLs to match the tree's recorded verification version. Obsolete verdicts stay local.
+Finish grading or regrade into a separate tree if current verdicts differ.
+Unreadable PDFs, block, login and consent pages, bot challenges, and captures with fewer than 500 characters of main
+text get a capture-failure reason. The verifier skips those pages and their claims earn no
+credit. Captures are kept in the local grading cache. A fresh grading directory permits a new
+capture.
 
 Google grounding links are followed during grading, as soon as their citations are known.
 Run grading within seven days of the cell date. If grading starts later and needs a fresh

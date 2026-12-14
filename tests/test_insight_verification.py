@@ -61,6 +61,7 @@ def test_pdf_capture_reads_text(content_type):
     assert page["status"] == "captured"
     assert "The trial recorded twelve completed jobs." in page["text"]
     assert "%PDF-" not in page["text"]
+    assert page["pdf_reader"] == capture.pdf_reader_info()
 
 
 def test_pdf_capture_without_extra(monkeypatch):
@@ -68,8 +69,9 @@ def test_pdf_capture_without_extra(monkeypatch):
     page = capture._read_page(
         Response(_pdf(), "application/pdf"), "https://fixture.example/trial.pdf"
     )
-    assert capture.page_capture_status(page) == "capture_failed: pdf_unreadable"
+    assert capture.page_capture_status(page) == "capture_failed: pdf_reader_missing"
     assert page["text"] is None
+    assert capture._pdf_capture(_pdf())["reason"] == "pdf_reader_missing"
 
 
 @pytest.mark.parametrize(
@@ -586,27 +588,30 @@ def test_capture_retries_only_transient_failures_across_passes(tmp_path, reason)
     assert page["status"] == ("capture_failed" if reason == "http_404" else "captured")
 
 
-def test_unversioned_capture_is_upgraded_without_refetching(tmp_path):
+@pytest.mark.parametrize("status", ["captured", "empty"])
+def test_unversioned_capture_is_refetched(tmp_path, status):
     url = "https://a.example/1"
     path = Path("grading/pages") / f"{report._verify_key(url)}.json"
 
     run, _, _ = _grade(tmp_path)
-    original = PAGES[url]
-    write_json(run / path, {"url": url, "status": "captured", "text": original})
+    write_json(run / path, {"url": url, "status": status, "text": None})
+    seen = []
 
-    def no_refetch(target):
-        pytest.fail(f"unexpected capture of {target}")
+    def capture_again(target):
+        seen.append(target)
+        return PAGES[target]
 
     result = grade.grade_run(
         run,
         extractor=lambda: FakeModel([]),
         judge=lambda: FakeModel([]),
-        capture=no_refetch,
+        capture=capture_again,
         set_root=tmp_path,
         progress=None,
     )
     assert not result["errors"]
-    assert read_json(run / path)["text"] == original
+    assert seen == [url]
+    assert read_json(run / path)["text"] == PAGES[url]
     assert read_json(run / path)["version"] == grade.VERIFY_VERSION
 
 
@@ -849,12 +854,12 @@ def test_resume_assigns_all_cluster_workers_to_the_only_unfinished_question(tmp_
     assert assigned == [4]
 
 
-def test_a_v2_verify_record_is_not_reused_under_v3(tmp_path):
+def test_a_v2_verify_record_is_not_reused_under_v4(tmp_path):
     url = "https://a.example/1"
     run, _, _ = _grade(tmp_path)
     path = run / "grading/verify" / f"{report._verify_key(url)}.json"
     record = read_json(path)
-    assert record["version"] == grade.VERIFY_VERSION == "insight-verify-v3"
+    assert record["version"] == grade.VERIFY_VERSION == "insight-verify-v4"
     page = read_json(run / "grading/pages" / f"{report._verify_key(url)}.json")
     texts = sorted(record["verdicts"])
     # The record exactly as v2 wrote it: same page, same claims, old digest and pin.
@@ -882,7 +887,7 @@ def test_a_v2_verify_record_is_not_reused_under_v3(tmp_path):
     assert fresh["version"] == grade.VERIFY_VERSION
     assert fresh["verdicts"] != stale["verdicts"]
 
-    # A v3 record whose digest matches is still reused.
+    # A v4 record whose digest matches is still reused.
     write_json(path, {**fresh, "verdicts": {text: 0 for text in texts}})
     grade.grade_run(
         run,
@@ -895,3 +900,238 @@ def test_a_v2_verify_record_is_not_reused_under_v3(tmp_path):
         progress=None,
     )
     assert set(read_json(path)["verdicts"].values()) == {0}
+
+
+def test_a_v3_page_capture_is_captured_again_under_v4(tmp_path):
+    url = "https://a.example/1"
+    run, _, _ = _grade(tmp_path)
+    path = run / "grading/pages" / f"{report._verify_key(url)}.json"
+    stale = {**read_json(path), "version": "insight-verify-v3", "text": "stale v3 capture"}
+    write_json(path, stale)
+    calls = []
+
+    def capture_page(page_url):
+        calls.append(page_url)
+        return PAGES[page_url]
+
+    grade.grade_run(
+        run,
+        extractor=lambda: FakeModel([]),
+        judge=lambda: FakeModel([]),
+        capture=capture_page,
+        seed=7,
+        workers=1,
+        set_root=tmp_path,
+        progress=None,
+    )
+    assert url in calls
+    fresh = read_json(path)
+    assert fresh["version"] == grade.VERIFY_VERSION == "insight-verify-v4"
+    assert fresh["text"] != "stale v3 capture"
+
+
+@pytest.mark.parametrize(
+    "version, reason, refetch",
+    [
+        ("insight-verify-v3", None, True),
+        (grade.VERIFY_VERSION, "http_429", True),
+        (grade.VERIFY_VERSION, "http_404", False),
+        (grade.VERIFY_VERSION, None, False),
+    ],
+)
+def test_regrade_reuses_only_current_nonretryable_captures(tmp_path, version, reason, refetch):
+    run, _, _ = _grade(tmp_path)
+    url = "https://a.example/1"
+    path = Path("pages") / f"{report._verify_key(url)}.json"
+    previous = {
+        **read_json(run / "grading" / path),
+        "version": version,
+        "capture_date": "2026-01-01",
+        "resolved_url": "https://other.example/final",
+        "text": "Text of previous capture. " * 30,
+    }
+    if reason is not None:
+        previous.update(capture.capture_failed(reason))
+    write_json(run / "grading" / path, previous)
+    seen = []
+
+    def capture_again(target):
+        seen.append(target)
+        return PAGES[target]
+
+    result = grade.regrade_run(
+        run,
+        extraction_version=grade.EXTRACT_V2,
+        extractor=lambda: FakeModel([]),
+        judge=lambda: FakeModel([]),
+        capture=capture_again,
+        workers=1,
+        set_root=tmp_path,
+        progress=None,
+    )
+    assert not result["errors"]
+    assert read_json(run / "grading" / path) == previous
+    page = read_json(run / f"grading-{grade.EXTRACT_V2}" / path)
+    assert seen == ([url] if refetch else [])
+    if refetch:
+        assert page["version"] == grade.VERIFY_VERSION
+        assert page["text"] == PAGES[url]
+    else:
+        assert page == previous
+
+
+def test_grading_refuses_to_start_without_the_pdf_reader(tmp_path, monkeypatch):
+    plan, _ = _run(tmp_path)
+    run = Path(plan["run_dir"])
+    monkeypatch.setitem(sys.modules, "pypdf", None)
+    monkeypatch.setattr(grade, "pdf_reader_info", capture.pdf_reader_info)  # The real check.
+    for action, options in ((grade.grade_run, {}), (grade.regrade_run, {"extraction_version": "extract-v2"})):
+        with pytest.raises(grade.InsightError, match=r"'pdf' extra.*searchlight\[pdf\]"):
+            action(
+                run,
+                extractor=lambda: FakeModel([]),
+                judge=lambda: FakeModel([]),
+                capture=lambda url: pytest.fail("captured without a PDF reader"),
+                set_root=tmp_path,
+                progress=None,
+                **options,
+            )
+    assert not (run / "grading").exists()
+
+
+def test_grading_records_the_pdf_reader(tmp_path, monkeypatch):
+    monkeypatch.setattr(grade, "pdf_reader_info", lambda: {"name": "pypdf", "version": "9.9.9"})
+    run, _, _ = _grade(tmp_path)
+    meta = read_json(run / "grading/grading.json")
+    assert meta["pdf_reader"] == {"name": "pypdf", "version": "9.9.9"}
+
+
+@pytest.mark.parametrize("previous_version", [None, "4.0.0", "5.0.0"])
+def test_regrade_checks_cached_pdf_reader(tmp_path, monkeypatch, previous_version):
+    run, _, _ = _grade(tmp_path)
+    url = "https://a.example/1"
+    path = Path("pages") / f"{report._verify_key(url)}.json"
+    previous = read_json(run / "grading" / path)
+    current_reader = {"name": "pypdf", "version": "5.0.0"}
+    monkeypatch.setattr(grade, "pdf_reader_info", lambda: current_reader)
+    if previous_version is None:
+        previous.pop("pdf_reader")
+    else:
+        previous["pdf_reader"] = {"name": "pypdf", "version": previous_version}
+    write_json(run / "grading" / path, previous)
+    seen = []
+
+    def capture_again(target):
+        seen.append(target)
+        return {**capture.classify_text(PAGES[target]), "pdf_reader": current_reader}
+
+    result = grade.regrade_run(
+        run,
+        extraction_version=grade.EXTRACT_V2,
+        extractor=lambda: FakeModel([]),
+        judge=lambda: FakeModel([]),
+        capture=capture_again,
+        workers=1,
+        set_root=tmp_path,
+        progress=None,
+    )
+    assert not result["errors"]
+    assert seen == ([] if previous_version == "5.0.0" else [url])
+    assert read_json(run / f"grading-{grade.EXTRACT_V2}" / path)["pdf_reader"] == current_reader
+    assert read_json(run / "grading" / path) == previous
+
+
+def test_report_rejects_mixed_verification_versions(tmp_path):
+    run, _, _ = _grade(tmp_path)
+    gdir = run / "grading"
+    path = gdir / "verify" / f"{report._verify_key('https://a.example/1')}.json"
+    record = read_json(path)
+    write_json(path, {**record, "version": "insight-verify-v3"})
+    assert {read_json(p)["version"] for p in (gdir / "verify").glob("*.json")} == {
+        "insight-verify-v3",
+        "insight-verify-v4",
+    }
+    with pytest.raises(grade.InsightError, match="finish grading or regrade"):
+        report.score(run, set_root=tmp_path)
+
+
+@pytest.mark.parametrize("legacy_version", ["insight-verify-v3", grade.VERIFY_VERSION])
+def test_verification_upgrade_archives_evidence_before_a_failed_refetch(tmp_path, legacy_version):
+    run, _, _ = _grade(tmp_path)
+    url = "https://a.example/1"
+    name = f"{report._verify_key(url)}.json"
+    tree = run / "grading"
+    page_path, verdict_path = tree / "pages" / name, tree / "verify" / name
+    page = read_json(page_path)
+    del page["pdf_reader"]
+    page["version"] = legacy_version
+    record = read_json(verdict_path)
+    record["version"] = legacy_version
+    write_json(page_path, page)
+    write_json(verdict_path, record)
+    history = tree / "verification-history"
+
+    def expired(target):
+        assert target == url
+        assert [read_json(p) for p in (history / "pages" / name[:-5]).glob("*.json")] == [page]
+        assert [read_json(p) for p in (history / "verify" / name[:-5]).glob("*.json")] == [record]
+        return capture.capture_failed("http_404")
+
+    result = grade.grade_run(
+        run, extractor=lambda: FakeModel([]), judge=lambda: FakeModel([]),
+        capture=expired, set_root=tmp_path, progress=None,
+    )
+    assert not result["errors"]
+    assert read_json(page_path)["reason"] == "http_404"
+    assert set(read_json(verdict_path)["verdicts"].values()) == {None}
+
+
+def test_publish_redacts_signed_redirect_and_preserves_previous_bundle(tmp_path, monkeypatch):
+    from sew.insight import publish
+
+    url = "https://a.example/1"
+    signed = "https://publisher.example/article?signature=synthetic-bearer#fragment"
+    opened = []
+
+    def open_source(target, **kwargs):
+        opened.append(target)
+        if target == url:
+            headers = Message()
+            headers["Location"] = signed.replace("https:", "http:")
+            raise HTTPError(target, 302, "Found", headers, BytesIO())
+        assert target == signed.split("#")[0]
+        return Response(PAGES[url].encode(), "text/plain")
+
+    monkeypatch.setattr(calibrate, "_open_source", open_source)
+    run, _, _ = _grade(
+        tmp_path, page_capture=lambda target: capture.capture_direct(target) if target == url else PAGES[target],
+    )
+    assert opened == [url, signed.split("#")[0]]
+    tree = run / "grading" / "verify"
+    active = tree / f"{report._verify_key(url)}.json"
+    record = read_json(active)
+    assert record["resolved_url"] == signed.split("#")[0]
+    obsolete = tree / "obsolete.json"
+    write_json(obsolete, {**record, "url": "https://old.example/unused", "version": "insight-verify-v3"})
+
+    to = tmp_path / "reports" / "2026-11-11-demo-insight"
+    publish.publish(run, to, set_root=tmp_path)
+    assert not (to / "data/grading/verify" / obsolete.name).exists()
+    assert read_json(to / "data/grading/verify" / active.name)["resolved_url"] == "https://publisher.example/article"
+    assert read_json(active) == record
+    bundle = {path.relative_to(to): path.read_bytes() for path in to.rglob("*") if path.is_file()}
+    assert all(b"synthetic-bearer" not in content for content in bundle.values())
+
+    write_json(active, {**record, "version": "insight-verify-v3"})
+    with pytest.raises(grade.InsightError, match="finish grading or regrade"):
+        publish.publish(run, to, set_root=tmp_path)
+    assert {path.relative_to(to): path.read_bytes() for path in to.rglob("*") if path.is_file()} == bundle
+
+    write_json(active, record)
+    def fail_site(_repo):
+        raise grade.InsightError("site build failed")
+
+    monkeypatch.setattr(publish, "rebuild_site", fail_site)
+    with pytest.raises(grade.InsightError, match="site build failed"):
+        publish.publish(run, to, set_root=tmp_path)
+    assert {path.relative_to(to): path.read_bytes() for path in to.rglob("*") if path.is_file()} == bundle

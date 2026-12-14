@@ -41,6 +41,7 @@ from .capture import (
     classify_text,
     is_grounding_redirect,
     page_capture_status,
+    pdf_reader_info,
 )
 from .catalog import _STOPWORDS, InsightError, InsightSet, load_set
 from .receipts import is_truncated_receipt, read_cell
@@ -48,7 +49,7 @@ from .run import RUN_VERSION, now, read_cells, read_json, write_json
 
 GRADE_VERSION = "insight-grade-v1"
 CLUSTER_VERSION = "insight-cluster-v6"
-VERIFY_VERSION = "insight-verify-v3"
+VERIFY_VERSION = "insight-verify-v4"
 EXTRACT_V1 = "extract-v1"
 EXTRACT_V2 = "extract-v2"
 EXTRACT_VERSIONS = (EXTRACT_V1, EXTRACT_V2)
@@ -1307,6 +1308,44 @@ def _grade_meter(meta: dict) -> dict:
     )
 
 
+def require_pdf_reader() -> dict[str, str]:
+    """The PDF reader that will extract cited PDFs, or a clear error.
+
+    Without it every cited PDF would be recorded as unverifiable and the cause
+    would be invisible, so grading refuses to start.
+    """
+    try:
+        return pdf_reader_info()
+    except ImportError as exc:
+        raise InsightError(
+            "grading needs a PDF reader to verify cited PDFs; install the 'pdf' extra "
+            "(pip install 'searchlight[pdf]') and grade again"
+        ) from exc
+
+
+def _reusable_page(
+    path: Path, url: str, pdf_reader: dict[str, str]
+) -> dict[str, Any] | None:
+    if not path.is_file():
+        return None
+    page = read_json(path)
+    if page.get("url") != url or not _current_capture_method(page, pdf_reader):
+        return None
+    if re.fullmatch(r"fetch_failed|http_429|http_5[0-9]{2}", page.get("reason") or ""):
+        return None
+    return page
+
+
+def _current_capture_method(page: Mapping[str, Any], pdf_reader: dict[str, str]) -> bool:
+    # Older captures did not distinguish non-PDF pages from PDF text with
+    # unknown provenance. Refetch those pages as well as PDFs from another reader.
+    return (
+        page.get("version") == VERIFY_VERSION
+        and "pdf_reader" in page
+        and page["pdf_reader"] in (None, pdf_reader)
+    )
+
+
 def grade_run(
     run_dir: Path,
     *,
@@ -1328,6 +1367,7 @@ def grade_run(
     max_model_calls: int | None = None,
 ) -> dict[str, Any]:
     """Grade a run. ``extractor`` and ``judge`` build one model per worker thread."""
+    pdf_reader = require_pdf_reader()  # Before any tree is created or page captured.
     manifest = read_json(run_dir / "manifest.json")
     iset = insight_set or load_set(manifest["set_id"], set_root)
     if iset.set_id != manifest["set_id"] or iset.sha256 != manifest["set_sha256"]:
@@ -1420,6 +1460,14 @@ def grade_run(
                         "answer rendering version changed; regrade in a new tree"
                     )
         meta["answer_render_version"] = answers.VERSION
+        # A tree says which reader produced its PDF text; a later resume with
+        # another reader keeps the earlier one on record.
+        if meta.get("pdf_reader") not in (None, pdf_reader):
+            meta["pdf_readers_earlier"] = [
+                *meta.get("pdf_readers_earlier", []),
+                meta["pdf_reader"],
+            ]
+        meta["pdf_reader"] = pdf_reader
         initial_models = {"extractor": extractor(), "judge": judge()}
         requests = {
             kind: _request_identity(instance)
@@ -1606,29 +1654,7 @@ def grade_run(
             return gdir / "pages" / f"{key}.json"
 
         def reusable_page(url: str) -> dict[str, Any] | None:
-            path = page_path(url)
-            if not path.is_file():
-                return None
-            page = read_json(path)
-            if page.get("version") == VERIFY_VERSION:
-                if re.fullmatch(
-                    r"fetch_failed|http_429|http_5[0-9]{2}", page.get("reason") or ""
-                ):
-                    return None
-                return page
-            if "version" in page:
-                return None
-            if page.get("status") == "captured":
-                classified = classify_text(page["text"])
-                if classified["status"] != "captured":
-                    classified["legacy_text"] = page["text"]
-            elif page.get("status") == "empty":
-                classified = capture_failed("near_empty")
-            else:
-                return None  # An older failed fetch can be attempted again.
-            page = {**page, **classified, "version": VERIFY_VERSION}
-            save(path, page)
-            return page
+            return _reusable_page(page_path(url), url, pdf_reader)
 
         grounding_pages: dict[str, dict[str, Any] | None] = {}
         started_day = date.fromisoformat(started_at[:10])
@@ -1659,6 +1685,11 @@ def grade_run(
             if progress:
                 progress(warning)
 
+        def archive_evidence(path: Path, record: Mapping[str, Any]) -> None:
+            # A content-addressed copy survives retries and later reader changes.
+            archived = gdir / "verification-history" / path.parent.name / path.stem
+            save(archived / f"{_sha(record)}.json", record, durable=True)
+
         def ensure_page(url: str) -> dict[str, Any]:
             path = page_path(url)
             page = (
@@ -1666,6 +1697,13 @@ def grade_run(
             )
             if page is not None:
                 return page
+            if path.is_file():
+                previous = read_json(path)
+                if not _current_capture_method(previous, pdf_reader):
+                    archive_evidence(path, previous)
+                    verdict_path = gdir / "verify" / path.name
+                    if verdict_path.is_file():
+                        archive_evidence(verdict_path, read_json(verdict_path))
             try:
                 result = (capture or _default_capture)(url)
                 page = classify_text(result) if isinstance(result, str) else result
@@ -1676,8 +1714,9 @@ def grade_run(
             page = {
                 **page,
                 "url": url,
-                "capture_date": now()[:10],
+                "capture_date": page.get("capture_date") or now()[:10],
                 "version": VERIFY_VERSION,
+                "pdf_reader": page.get("pdf_reader"),
             }
             save(path, page)
             return page
@@ -1769,6 +1808,8 @@ def grade_run(
                     and record.get("digest") == digest
                 ):
                     return
+                if record.get("version") != VERIFY_VERSION:
+                    archive_evidence(out, record)
             out.unlink(
                 missing_ok=True
             )  # A failed re-judge must not leave old verdicts active.
@@ -1856,7 +1897,7 @@ def regrade_run(
     extraction_version: str,
     out: str | None = None,
     resume: bool = False,
-    capture: Callable[[str], str] | None = None,
+    capture: Callable[[str], str | dict[str, Any]] | None = None,
     **options: Any,
 ) -> dict[str, Any]:
     """Replay stored cells, reusing independently captured pages."""
@@ -1878,17 +1919,16 @@ def regrade_run(
     if manifest.get("topic"):
         raise InsightError("topic runs use sew topic grade")
     previous = grading_tree(run_dir, "grading")
+    pdf_reader = require_pdf_reader()
     if options.get("seed") is None and (previous / "grading.json").is_file():
         options["seed"] = read_json(previous / "grading.json")["seed"]
 
-    def capture_page(url: str) -> str:
+    def capture_page(url: str) -> str | dict[str, Any]:
         path = (
             previous / "pages" / f"{hashlib.sha256(url.encode()).hexdigest()[:20]}.json"
         )
-        if path.is_file():
-            page = read_json(path)
-            if page.get("status") == "captured" and page.get("url") == url:
-                return page["text"]
+        if (page := _reusable_page(path, url, pdf_reader)) is not None:
+            return page
         return (capture or _default_capture)(url)
 
     return grade_run(
@@ -1901,16 +1941,32 @@ def regrade_run(
     )
 
 
+def claim_urls(claims: Mapping[str, list[Mapping[str, Any]]]) -> set[str]:
+    return {url for qclaims in claims.values() for claim in qclaims if (url := claim.get("url"))}
+
+
 def supported_claims(
     run_dir: Path,
     claims: Mapping[str, list[Mapping[str, Any]]],
     *,
     grading: str = "grading",
+    verify_version: str | None = None,
 ) -> dict[tuple[str, str], int | None]:
     """(question id, claim id) -> 1 supported, 0 unsupported, None unverifiable; uncited claims are absent."""
     verdicts: dict[tuple[str, str], int | None] = {}
+    urls = claim_urls(claims)
     for path in (grading_tree(run_dir, grading) / "verify").glob("*.json"):
         doc = read_json(path)
+        if doc.get("url") not in urls:
+            continue
+        if (
+            verify_version is not None
+            and doc.get("version", "insight-verify-v1") != verify_version
+        ):
+            raise InsightError(
+                f"grading tree {grading!r} has verdicts that differ from its verification "
+                "version; finish grading or regrade into a new tree"
+            )
         for text, verdict in doc["verdicts"].items():
             verdicts[(doc["url"], text)] = verdict
     return {(qid, c["id"]): verdicts.get((c["url"], c["text"]))

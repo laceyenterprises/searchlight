@@ -1272,6 +1272,7 @@
       "stop_statuses = {'partial', 'incomplete', 'stopped', 'budget_exhausted', 'failed', 'cancelled', 'canceled'}"
     ],
     "insight/capture.py": [
+      "fallback['status'] == 'captured'",
       "status = page['status']",
       "status == 'capture_failed'",
       "status: 'capture_failed'",
@@ -1279,10 +1280,7 @@
     ],
     "insight/grade.py": [
       "cell.get('status') == 'ok'",
-      "classified['status'] != 'captured'",
       "outcomes: list[tuple[Any, BaseException | None]] = []",
-      "page.get('status') == 'captured'",
-      "page.get('status') == 'empty'",
       "page['status'] == 'captured'",
       "record.get('status') == 'ok'"
     ],

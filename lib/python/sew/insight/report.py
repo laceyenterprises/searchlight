@@ -29,6 +29,7 @@ from .capture import page_capture_status
 from .grade import (
     EXTRACT_V1,
     _answer_material,
+    claim_urls,
     extract_matches_cell,
     grading_tree,
     judged_texts,
@@ -274,7 +275,10 @@ def score(
     claims = load_claims(
         run_dir, grading=grading, current_cells=cells if audited else None
     )
-    support = supported_claims(run_dir, claims, grading=grading)
+    verify_version = method.get("verify_version", "insight-verify-v1")
+    support = supported_claims(
+        run_dir, claims, grading=grading, verify_version=verify_version
+    )
     by_id = {(qid, c["id"]): c for qid, qc in claims.items() for c in qc}
     renders, graded_cells = {}, set()
     for path in (gdir / "extract").glob("*/*.json"):
@@ -290,13 +294,13 @@ def score(
         for key, cell in cells.items()
         if key[0] in claims
     }
+    urls = claim_urls(claims)
     captures = {}
     for path in (gdir / "verify").glob("*.json"):
         doc = read_json(path)
-        captures[doc["url"]] = (doc.get("capture"), doc.get("resolved_url"))
-    for url in sorted(
-        {c["url"] for c in by_id.values() if c.get("url")} - captures.keys()
-    ):
+        if doc.get("url") in urls:
+            captures[doc["url"]] = (doc.get("capture"), doc.get("resolved_url"))
+    for url in sorted(urls - captures.keys()):
         path = gdir / "pages" / f"{_verify_key(url)}.json"
         if path.is_file():
             page = read_json(path)
@@ -712,7 +716,7 @@ def score(
     method_versions = {
         "extraction": method.get("extraction_version", EXTRACT_V1),
         "render": ", ".join(sorted(render_versions)) or default_render,
-        "verify": method.get("verify_version", "insight-verify-v1"),
+        "verify": verify_version,
         "report": REPORT_VERSION if updated_report else "insight-report-v3",
     }
     extract_mode = method.get("extract_mode", "per-cell")

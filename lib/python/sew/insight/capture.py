@@ -5,14 +5,20 @@ from __future__ import annotations
 import json
 import re
 import time
+import zlib
+from decimal import Decimal
 from html import unescape
+from html.parser import HTMLParser
 from io import BytesIO
 from urllib.error import HTTPError
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urljoin, urlsplit, urlunsplit
 
 from ..gap.calibrate import (
     SOURCE_CAPTURE_LIMIT,
+    SourceRedirect,
+    SourceTooLarge,
     _capture_source,
+    _decode_content,
     _decode_source_text,
     _source_bytes,
     _with_source_response,
@@ -20,6 +26,11 @@ from ..gap.calibrate import (
 from ..gap.source_text import looks_like_html, readable_text
 
 MIN_PAGE_CHARS = 500
+# PDF bytes are read under a larger limit than HTML: a normal paper is several
+# megabytes. The extracted text stays capped at SOURCE_CAPTURE_LIMIT characters.
+PDF_CAPTURE_LIMIT = 20_000_000
+# A meta refresh is followed only when it fires within this many seconds.
+META_REFRESH_MAX_SECONDS = 5
 RETRY_AFTER_MAX_SECONDS = 8
 RETRY_AFTER_DEFAULT_SECONDS = 4
 # The capture subprocess is killed at 30 seconds. A rate-limited page is retried
@@ -81,10 +92,83 @@ def classify_text(text: str, *, title: str = "") -> dict:
     return {"status": "captured", "text": text}
 
 
+def pdf_reader_info() -> dict:
+    """Name and version of the PDF reader; ImportError when the extra is absent."""
+    import pypdf
+
+    return {"name": "pypdf", "version": str(pypdf.__version__)}
+
+
+class _MetaRefresh(HTMLParser):
+    """The first active ``<meta http-equiv="refresh">`` of a page."""
+
+    CDATA_CONTENT_ELEMENTS = (
+        *HTMLParser.CDATA_CONTENT_ELEMENTS,
+        "iframe",
+        "textarea",
+        "title",
+        "xmp",
+        "noembed",
+        "noframes",
+    )
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.content: str | None = None
+        self.base_href: str | None = None
+        self.template_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        # HTML ignores the self-closing slash on raw-text elements.
+        # HTMLParser only enters CDATA mode automatically for ordinary start tags.
+        if tag in self.CDATA_CONTENT_ELEMENTS:
+            self.set_cdata_mode(tag)
+        if tag == "template":
+            self.template_depth += 1
+        if self.template_depth or tag not in ("base", "meta"):
+            return
+        attrs = {key.lower(): value or "" for key, value in attrs}
+        if tag == "base" and self.base_href is None and "href" in attrs:
+            self.base_href = attrs["href"].strip()
+        if (tag == "meta" and self.content is None
+                and attrs.get("http-equiv", "").strip().lower() == "refresh"):
+            self.content = attrs.get("content", "")
+
+    handle_startendtag = handle_starttag
+
+    def handle_endtag(self, tag):
+        if tag == "template" and self.template_depth:
+            self.template_depth -= 1
+
+
+_REFRESH = re.compile(r"\s*(\d+(?:\.\d*)?)\s*[;,\s]\s*(?:url\s*=\s*)?(.*)", re.IGNORECASE | re.DOTALL)
+
+
+def meta_refresh_target(markup: str, response_url: str = "") -> str | None:
+    """URL of a meta refresh that fires within the allowed delay, else None."""
+    parser = _MetaRefresh()
+    parser.feed(markup)
+    parser.close()
+    match = _REFRESH.fullmatch(parser.content or "")
+    if not match or Decimal(match[1]) > META_REFRESH_MAX_SECONDS:
+        return None
+    target = match[2].strip().strip("\"'").strip()
+    if not target:
+        return None
+    try:
+        base = urljoin(response_url, parser.base_href or "")
+    except ValueError:
+        base = response_url
+    return urljoin(base, target)
+
+
 def _pdf_capture(data: bytes) -> dict:
     try:
         from pypdf import PdfReader
-
+        reader_info = pdf_reader_info()
+    except ImportError:  # The optional ``pdf`` extra is not installed.
+        return capture_failed("pdf_reader_missing")
+    try:
         reader = PdfReader(BytesIO(data))
         parts, left = [], SOURCE_CAPTURE_LIMIT
         for page in reader.pages:
@@ -93,34 +177,102 @@ def _pdf_capture(data: bytes) -> dict:
             left -= len(parts[-1]) + 1
             if left <= 0:
                 break
-    except Exception:  # Missing extra, corrupt/encrypted PDF or failed text extraction.
-        return capture_failed("pdf_unreadable")
+    except Exception:  # Corrupt or encrypted PDF, or failed text extraction.
+        return {**capture_failed("pdf_unreadable"), "pdf_reader": reader_info}
     text = "\n".join(parts)
     if not text.strip():  # For example, an image-only scan.
-        return capture_failed("pdf_unreadable")
-    return classify_text(text)
+        return {**capture_failed("pdf_unreadable"), "pdf_reader": reader_info}
+    return {**classify_text(text), "pdf_reader": reader_info}
+
+
+_PDF_HEADER_BYTES = 1024
+_COMPRESSED_PREFIX_WINDOWS = {"gzip": (31,), "x-gzip": (31,), "deflate": (15, -15)}
+
+
+def _sniff_untyped(head: bytes, headers) -> str | None:
+    text, _ = _decode_source_text(head, headers)
+    if looks_like_html(text.lstrip("\ufeff")):
+        return "text/html"
+    if b"%PDF-" in head:
+        return "application/pdf"
+    return None
+
+
+def _read_untyped_body(response) -> tuple[bytes, str | None]:
+    """Use the larger wire and decoded limits only after sniffing a PDF."""
+    encoding = (response.headers.get("Content-Encoding") or "").strip().lower()
+    windows = _COMPRESSED_PREFIX_WINDOWS.get(encoding)
+    if windows:
+        # Compressed framing may use more wire bytes than the decoded prefix.
+        data = response.read(SOURCE_CAPTURE_LIMIT + 1)
+        head = b""
+        for window in windows:
+            try:
+                head = zlib.decompressobj(window).decompress(data, _PDF_HEADER_BYTES)
+                break
+            except zlib.error:
+                continue
+    else:
+        data = response.read(_PDF_HEADER_BYTES)
+        head = data
+
+    media_type = _sniff_untyped(head, response.headers)
+    limit = (
+        PDF_CAPTURE_LIMIT if media_type == "application/pdf" else SOURCE_CAPTURE_LIMIT
+    )
+    if len(data) <= limit:
+        data += response.read(limit + 1 - len(data))
+    if len(data) > limit:
+        raise SourceTooLarge(head=head)
+    return _decode_content(data, encoding, limit=limit), media_type
 
 
 def _read_page(response, final_url: str) -> dict:
-    declared_pdf = response.headers.get_content_type() == "application/pdf"
+    headers = response.headers
+    if is_bot_challenge(headers):
+        return {**capture_failed("bot_challenge"), "resolved_url": final_url}
+    declared_type = headers.get_content_type() if headers.get("Content-Type") else None
+    declared_pdf = declared_type == "application/pdf"
+    untyped = declared_type in (None, "application/octet-stream")
     try:
-        data = _source_bytes(response)
+        if untyped:
+            data, sniffed = _read_untyped_body(response)
+            media_type = sniffed or declared_type
+        else:
+            data = _source_bytes(
+                response, limit=PDF_CAPTURE_LIMIT if declared_pdf else SOURCE_CAPTURE_LIMIT
+            )
+            media_type = declared_type
+    except SourceTooLarge as exc:
+        if declared_pdf or (
+            untyped and _sniff_untyped(exc.head, headers) == "application/pdf"
+        ):
+            return {**capture_failed("pdf_too_large"), "resolved_url": final_url}
+        raise
     except ValueError:
         if declared_pdf:
             return {**capture_failed("pdf_unreadable"), "resolved_url": final_url}
         raise
-    if declared_pdf:
+    if media_type == "application/pdf":
         return {**_pdf_capture(data), "resolved_url": final_url}
-    text, declared = _decode_source_text(data, response.headers)
-    if looks_like_html(text, declared):
+    text, _ = _decode_source_text(data, headers)
+    if looks_like_html(text, media_type):
         title = _TITLE.search(text)
-        page = classify_text(
-            readable_text(text, prefer_main=True),
-            title=unescape(title[1]) if title else "",
-        )
-    elif declared in (None, "application/octet-stream") and b"%PDF-" in data[:1024]:
-        page = _pdf_capture(data)
-    elif declared and not declared.startswith("text/"):
+        title = unescape(title[1]) if title else ""
+        page = classify_text(readable_text(text, prefer_main=True), title=title)
+        if page.get("reason") == "near_empty":
+            # A page rendered with JavaScript may keep its whole article in the
+            # <noscript> fallback, which is what a reader without JavaScript sees.
+            fallback = classify_text(
+                readable_text(text, prefer_main=True, include_noscript=True),
+                title=title,
+            )
+            if fallback["status"] == "captured":
+                page = fallback
+            elif target := meta_refresh_target(text, final_url):
+                # A redirect stub; follow it as one more hop. No script runs.
+                raise SourceRedirect(target)
+    elif media_type and not media_type.startswith("text/"):
         page = capture_failed("unreadable_type")
     else:
         page = classify_text(text)
@@ -157,13 +309,31 @@ def _retry_after(exc: HTTPError) -> int:
     return min(max(seconds, 0), RETRY_AFTER_MAX_SECONDS)
 
 
+_CHALLENGE_HEADERS = ("x-vercel-mitigated", "cf-mitigated")
+
+
+def is_bot_challenge(headers) -> bool:
+    """A challenge page that a host marks in a response header, whatever its status."""
+    return bool(headers) and any(
+        (headers.get(name) or "").strip().lower() == "challenge"
+        for name in _CHALLENGE_HEADERS
+    )
+
+
 def capture_direct(url: str) -> dict:
     url = https_url(url)
     started = time.monotonic()
     for attempt in (1, 2):
         try:
-            return _with_source_response(url, _read_page)
+            # Every redirect target, including a meta refresh, is upgraded to
+            # https before the next hop: plaintext is never fetched.
+            return _with_source_response(
+                url, _read_page, rewrite_url=https_url, stop_redirect=is_bot_challenge
+            )
         except HTTPError as exc:
+            if is_bot_challenge(exc.headers):
+                # Retrying gets the same challenge, and it is not a rate limit.
+                return {**capture_failed("bot_challenge"), "resolved_url": exc.geturl()}
             if exc.code == 429 and attempt == 1:
                 wait = _retry_after(exc)
                 if time.monotonic() - started + wait <= RETRY_WAIT_BUDGET_SECONDS:
