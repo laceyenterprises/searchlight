@@ -86,6 +86,9 @@ class BenchModel(FakeModel):
         meter.reserve("model", "0.002")
         meter.record_charge(billing.Cost(Decimal("0.001"), None, "measured"))
         self.seen.append(payload)
+        return self.reply(payload)
+
+    def reply(self, payload):
         if payload["instructions"] == evidence.EXTRACT:
             return {
                 "claims": [
@@ -128,9 +131,8 @@ def plan_for(inputs, **kw):
         study,
         directory,
         recipe_path=seed,
-        extractor_model=MODEL,
         resolver=resolver,
-        **{"max_usd": "20", **kw},
+        **{"extractor_model": MODEL, "max_usd": "20", **kw},
     )
 
 
@@ -900,3 +902,357 @@ def test_reply_shapes_reach_the_saved_step_without_content(inputs, monkeypatch):
             "reply_shapes": list(shapes),
         }
     ]
+
+
+# --- Subscription writer and extractor (`persona run --extractor-harness`) ---
+
+HARNESS_MODEL = "claude-sonnet-5-5"
+HARNESS_FLAGS = {
+    "extractor_model": HARNESS_MODEL,
+    "extractor_harness": "claude-code",
+    "harness_auth": "broker",
+    "claude_broker_provider": "claude-code",
+}
+
+
+class HarnessFake:
+    """A subscription harness transport: payload in, one JSON object out."""
+
+    def __init__(self, seen):
+        self.seen = seen
+
+    def __call__(self, payload, *, before_dispatch):
+        before_dispatch()
+        self.seen.append(payload)
+        if "objective" in payload.get("response_contract", {}):
+            return {
+                "objective": "find the public profile",
+                "keyword_queries": ["example voice public profile"],
+            }
+        return BenchModel([]).reply(payload)
+
+
+class LoggingResolver(CredentialResolver):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.asked = []
+
+    def resolve(self, provider, *args, **kwargs):
+        self.asked.append(provider)
+        return super().resolve(provider, *args, **kwargs)
+
+
+class _Unexpected(Transport):
+    def request(self, method, url, *, headers, json_body, timeout_seconds):
+        self.calls.append((method, url, dict(headers), json_body))
+        return HttpResponse(500, {})
+
+
+def _harness_factory(seen, made):
+    def factory(harness, model):
+        made.append((harness, model))
+        return HarnessFake(seen)
+
+    return factory
+
+
+@pytest.fixture
+def reservations(monkeypatch):
+    labels = []
+    original = billing.Meter.reserve
+
+    def reserve(self, label, usd):
+        labels.append(label)
+        return original(self, label, usd)
+
+    monkeypatch.setattr(billing.Meter, "reserve", reserve)
+    return labels
+
+
+def test_harness_extractor_runs_through_the_transport_without_dollars_or_openai_key(
+    inputs, reservations
+):
+    _, directory, _, resolver = inputs
+    logging_resolver = LoggingResolver(
+        environ={"SEW_EXA_API_KEY": EXA_KEY, "SEW_YOUTUBE_API_KEY": "fake-youtube-test-key"}
+    )
+    plan = plan_for(inputs, **HARNESS_FLAGS)
+    transport, seen, made = BenchTransport(), [], []
+
+    outcome = bench.run(
+        plan,
+        approved=plan.pin,
+        transport=transport,
+        resolver=logging_resolver,
+        harness_transport=_harness_factory(seen, made),
+    )
+
+    assert made == [("claude-code", HARNESS_MODEL)]
+    assert any(p["instructions"] == evidence.EXTRACT for p in seen)
+    assert all(p["framing"] == billing.MODEL_FRAMING for p in seen)
+    assert "model" not in reservations
+    assert "openai" not in logging_resolver.asked
+    assert outcome["study_committed_usd"] != "0"  # search calls are still paid
+    search_cell = bench.read_json(
+        directory / "cells/discovery-example-persona/exa.search.json"
+    )
+    assert any(row["field"] == "followers" for row in search_cell["records"])
+
+
+def test_harness_query_writer_goes_through_the_transport_without_dollars(
+    inputs, reservations
+):
+    _, directory, _, resolver = inputs
+    plan = plan_for(inputs, **HARNESS_FLAGS)
+    arm = "parallel.search"
+    plan.pin["arms"] = [arm]
+    credentials = bench.credentials_for(resolver, plan.profiles, openai=False)
+    credentials.credentials[plan.profiles[arm].credential] = ("fixture", "test")
+    cell = next(cell for cell in plan.cells if cell.task == "discovery")
+    seen = []
+    model = billing.HarnessModel(HarnessFake(seen), "claude-code", HARNESS_MODEL)
+
+    bench._run_task(
+        plan,
+        cell,
+        StudyLedger(directory, max_usd=plan.cap),
+        credentials,
+        _Unexpected(),
+        model,
+        None,
+    )
+
+    assert [p for p in seen if "objective" in p.get("response_contract", {})]
+    assert "model" not in reservations
+
+
+def test_harness_plan_estimates_no_model_dollars_and_checks_the_model_id(inputs):
+    api = plan_for(inputs)
+    harness = plan_for(inputs, **HARNESS_FLAGS)
+    stage = "estimated_spend_by_stage_usd"
+    assert Decimal(harness.view[stage]["arm_run"]) < Decimal(api.view[stage]["arm_run"])
+    for bad in ("bad model!", "", None):
+        with pytest.raises(PersonaError, match="pinned model id"):
+            plan_for(inputs, **{**HARNESS_FLAGS, "extractor_model": bad})
+    with pytest.raises(PersonaError, match="needs broker or account auth"):
+        plan_for(inputs, **{**HARNESS_FLAGS, "harness_auth": None})
+    with pytest.raises(PersonaError, match="must be claude-code"):
+        plan_for(inputs, **{**HARNESS_FLAGS, "extractor_harness": "other"})
+    with pytest.raises(PersonaError, match="needs an extractor harness"):
+        plan_for(inputs, harness_auth="broker")
+    with pytest.raises(PersonaError, match="no verified request bounds"):
+        plan_for(inputs, extractor_model=HARNESS_MODEL)
+
+
+def test_manifest_records_the_extractor_basis_and_the_api_pin_is_unchanged(inputs):
+    _, directory, _, resolver = inputs
+    plan = plan_for(inputs, **HARNESS_FLAGS)
+    bench.run(
+        plan,
+        approved=plan.pin,
+        transport=BenchTransport(),
+        resolver=resolver,
+        harness_transport=_harness_factory([], []),
+    )
+    manifest = json.loads((directory / "manifest.json").read_text())
+    assert manifest["extractor_model"] == HARNESS_MODEL
+    assert manifest["extractor_harness"] == {
+        "harness": "claude-code",
+        "harness_auth": "broker",
+        "claude_broker_provider": "claude-code",
+    }
+    assert "extractor_harness" not in plan_for(inputs).pin
+
+
+def test_run_started_on_one_extractor_basis_refuses_another(inputs):
+    _, directory, _, resolver = inputs
+    harness = plan_for(inputs, **HARNESS_FLAGS)
+    transport, made = BenchTransport(), []
+    factory = _harness_factory([], made)
+    bench.run(
+        harness,
+        approved=harness.pin,
+        transport=transport,
+        resolver=resolver,
+        harness_transport=factory,
+    )
+    calls = len(transport.calls)
+
+    api = plan_for(inputs)
+    for approved in (api.pin, None):
+        with pytest.raises(PersonaError, match="started on the claude-code subscription"):
+            bench.run(
+                api,
+                approved=approved,
+                transport=transport,
+                resolver=resolver,
+                model=BenchModel([]),
+            )
+    account = plan_for(
+        inputs,
+        **{**HARNESS_FLAGS, "harness_auth": "account", "claude_broker_provider": None},
+    )
+    with pytest.raises(PersonaError, match=r"\(broker auth.*cannot resume on .*\(account auth\)"):
+        bench.run(
+            account,
+            approved=account.pin,
+            transport=transport,
+            resolver=resolver,
+            harness_transport=factory,
+        )
+    # The same basis resumes without a new call.
+    outcome = bench.run(
+        plan_for(inputs, **HARNESS_FLAGS),
+        transport=transport,
+        resolver=resolver,
+        harness_transport=factory,
+    )
+    assert outcome["cells_by_status"] == {"resumed": 55}
+    assert len(transport.calls) == calls
+
+
+def test_an_api_run_refuses_to_resume_on_the_harness(inputs):
+    _, directory, _, resolver = inputs
+    api = plan_for(inputs)
+    directory.mkdir()
+    (directory / "manifest.json").write_text(json.dumps(api.pin))
+    transport = BenchTransport()
+    harness = plan_for(inputs, **HARNESS_FLAGS)
+    with pytest.raises(PersonaError, match="started on the paid OpenAI extractor"):
+        bench.run(
+            harness,
+            approved=harness.pin,
+            transport=transport,
+            resolver=resolver,
+            harness_transport=_harness_factory([], []),
+        )
+    assert not transport.calls
+
+
+def test_a_harness_run_needs_a_transport_and_stops_on_a_signed_out_subscription(
+    inputs,
+):
+    _, directory, _, resolver = inputs
+    plan = plan_for(inputs, **HARNESS_FLAGS)
+    transport = BenchTransport()
+    with pytest.raises(PersonaError, match="needs a harness transport"):
+        bench.run(plan, approved=plan.pin, transport=transport, resolver=resolver)
+
+    def signed_out(harness, model):
+        def call(payload, *, before_dispatch):
+            before_dispatch()
+            raise billing.JudgeTransportError("subscription_login_required")
+
+        return call
+
+    with pytest.raises(billing.SubscriptionLoginError):
+        bench.run(
+            plan,
+            approved=plan.pin,
+            transport=transport,
+            resolver=resolver,
+            harness_transport=signed_out,
+        )
+    # The failed extraction stopped the run before any cell was saved as failed.
+    assert not list((directory / "cells").glob("*/exa.search.json"))
+
+
+def test_without_the_flags_the_openai_extractor_is_unchanged(inputs, reservations):
+    _, _, _, resolver = inputs
+    logging_resolver = LoggingResolver(
+        environ={"SEW_EXA_API_KEY": EXA_KEY, "SEW_YOUTUBE_API_KEY": "fake-youtube-test-key"}
+    )
+    plan = plan_for(inputs)
+    bench.run(
+        plan,
+        approved=plan.pin,
+        transport=BenchTransport(),
+        resolver=logging_resolver,
+        model=BenchModel([]),
+    )
+    assert "openai" in logging_resolver.asked
+    assert "model" in reservations
+
+
+def _cli_run_args(study, directory, seed, *extra):
+    return [
+        "persona",
+        "run",
+        "--set",
+        study.set_id,
+        "--run-dir",
+        str(directory),
+        "--max-usd",
+        "20",
+        "--recipe",
+        str(seed),
+        *extra,
+    ]
+
+
+def test_cli_harness_flags_build_the_json_harness_transport(inputs, monkeypatch, capsys):
+    study, directory, seed, _ = inputs
+    monkeypatch.setattr("sew.persona.catalog.load_set", lambda _: study)
+    monkeypatch.setenv("SEW_LIVE", "1")
+    monkeypatch.setattr(cli, "LIVE_ENV", "SEW_LIVE")
+    monkeypatch.setattr(
+        cli.broker_auth, "auth_source", lambda requested=None, *a, **k: requested
+    )
+    built, captured = [], {}
+
+    class Transport_:
+        def __init__(self, **kwargs):
+            built.append(kwargs)
+
+    monkeypatch.setattr(cli, "HarnessJudgeTransport", Transport_)
+
+    def fake_run(plan, *, approved=None, harness_transport=None, **_):
+        captured["plan"], captured["factory"] = plan, harness_transport
+        return {"cells_by_status": {}}
+
+    monkeypatch.setattr(bench, "run", fake_run)
+    flags = [
+        "--extractor-model",
+        HARNESS_MODEL,
+        "--extractor-harness",
+        "claude-code",
+        "--harness-auth",
+        "broker",
+        "--claude-broker-provider",
+        "claude-code",
+    ]
+    assert cli.main(_cli_run_args(study, directory, seed, *flags)) == 0
+    pin = captured["plan"].pin
+    assert pin["extractor_harness"] == {
+        "harness": "claude-code",
+        "harness_auth": "broker",
+        "claude_broker_provider": "claude-code",
+    }
+    captured["factory"]("claude-code", HARNESS_MODEL)
+    assert built[0]["contract"] == "json"
+    assert built[0]["subscription_only"] is True
+    assert built[0]["harness_id"] == "claude-code"
+    assert built[0]["model_id"] == HARNESS_MODEL
+    assert built[0]["harness_auth"] == "broker"
+    assert built[0]["claude_broker_provider"] == "claude-code"
+
+    # Without the flags the API path gets no harness transport.
+    assert (
+        cli.main(_cli_run_args(study, directory, seed, "--extractor-model", MODEL)) == 0
+    )
+    assert captured["factory"] is None
+    assert "extractor_harness" not in captured["plan"].pin
+
+
+def test_cli_harness_auth_flags_need_a_harness(inputs, monkeypatch, capsys):
+    study, directory, seed, _ = inputs
+    monkeypatch.setattr("sew.persona.catalog.load_set", lambda _: study)
+    for flag in (
+        ["--harness-auth", "broker"],
+        ["--claude-broker-provider", "claude-code"],
+    ):
+        argv = _cli_run_args(
+            study, directory, seed, "--extractor-model", MODEL, "--dry-run", *flag
+        )
+        assert cli.main(argv) == 2
+        assert "need --extractor-harness" in capsys.readouterr().err

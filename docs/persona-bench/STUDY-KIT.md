@@ -118,6 +118,37 @@ SEW_HARNESS_LIVE=1 sew persona run --set synthetic-study --extractor-model MODEL
 - **The manifest.** The first live run writes `manifest.json` from the approved plan. Later runs in the same directory
   must match it.
 
+### Run on a subscription extractor
+
+The run has two model roles: the query writer that prepares shared search inputs, and the extractor that reads
+search results and pulls out claims. By default both make a paid OpenAI call, bounded by the fixed model rates and
+reserved in the ledger first. Both can instead run on the Claude subscription harness, with the same flags as
+`sew persona grade`. Pass the same flags to the dry run and the live run:
+
+```sh
+sew persona run --set synthetic-study --max-usd 150 --dry-run \
+  --recipe config/persona/recipes/persona-seed-v1.yaml \
+  --extractor-harness claude-code --harness-auth broker --claude-broker-provider claude-code \
+  --extractor-model claude-sonnet-5-5 > plan.json
+SEW_HARNESS_LIVE=1 sew persona run --set synthetic-study --max-usd 150 --approved-plan plan.json \
+  --recipe config/persona/recipes/persona-seed-v1.yaml \
+  --extractor-harness claude-code --harness-auth broker --claude-broker-provider claude-code \
+  --extractor-model claude-sonnet-5-5
+```
+
+- **Flags.** `--extractor-harness claude-code` selects the harness, and `--extractor-model` names the Claude model.
+  `--harness-auth` and `--claude-broker-provider` need the harness. `--claude-broker-provider` requires broker auth.
+  `--judge-timeout-seconds` sets the per-call deadline.
+- **No dollars, no OpenAI key.** The writer and the extractor reserve nothing and never read `SEW_OPENAI_API_KEY`.
+  The dry run leaves their allowance out of the estimate. Search providers still reserve and bill as before. Calls use
+  the same transport as harness grading, including its retry after a temporary process launch failure.
+- **The malformed-reply retry applies to both paths.** One more call is made, with no new search.
+- **The basis is pinned.** The manifest records `extractor_model` and an `extractor_harness` block (harness, auth and
+  broker provider). A run started on one basis refuses to resume on another, whether that is the API or a different
+  harness or auth, with a message naming both. Without the flags the manifest is unchanged.
+- **A signed-out subscription stops the run.** The run ends instead of saving every remaining cell as failed. Fix the
+  login and resume with the same flags.
+
 **Import a native-harness arm** (optional):
 
 ```sh

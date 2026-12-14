@@ -16,6 +16,7 @@ from .arms.search import load_search_profiles
 from .artifacts import _FORMATS, project, unsafe_text
 from .billing import (
     CallBlocked,
+    HARNESS_MODEL_ID,
     HarnessModel,
     JsonModel,
     Meter,
@@ -732,16 +733,13 @@ def grade_run(
         )
 
 
-_MODEL_ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}", re.ASCII)
-
-
 def _harness_role(role, harness, model, factory):
     """A subscription grading role, or None when the role keeps its API model."""
     if harness is None:
         return None
     if factory is None:
         raise PersonaError("persona harness grading needs a harness transport")
-    if not isinstance(model, str) or not _MODEL_ID.fullmatch(model):
+    if not isinstance(model, str) or not HARNESS_MODEL_ID.fullmatch(model):
         raise PersonaError(f"persona {role} harness needs a pinned model id")
     return HarnessModel(factory(harness, model), harness, model)
 

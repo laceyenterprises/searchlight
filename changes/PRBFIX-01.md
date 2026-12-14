@@ -21,5 +21,13 @@ Three defects stopped a persona smoke run from producing usable scores.
   bound can be pinned. It is not in the shipped recipe, and it stays blocked
   with the new reason until its price is read.
 
-Persona schema versions do not change: `reply_shapes` and the new reason code
-are additive.
+- **Subscription writer and extractor.** `sew persona run` accepts `--extractor-harness claude-code`,
+  `--harness-auth` and `--claude-broker-provider`, like `sew persona grade`, and `--extractor-model` then names the
+  Claude model. The query writer and extractor use `HarnessModel` over the existing `HarnessJudgeTransport`
+  (`contract="json"`), so they reserve no dollars and the run reads no OpenAI key. The manifest gains an
+  `extractor_harness` block only when the flag is used. A run started on one extractor basis refuses to resume on
+  another. A signed-out subscription stops the run. Without the flag the OpenAI `JsonModel` path and the manifest are
+  unchanged.
+
+Persona schema versions do not change: `reply_shapes`, the new reason code and
+`extractor_harness` are additive.
