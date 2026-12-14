@@ -1500,6 +1500,271 @@ def test_grok_citations_without_text_do_not_count_as_an_answer(monkeypatch, tmp_
     assert (cell["status"], cell["cited_urls"]) == ("empty", [])
 
 
+def _grok_whole_cell(monkeypatch, tmp_path, events, *, exit_code=0):
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    monkeypatch.setenv("GROK_HOME", str(tmp_path))
+    monkeypatch.setattr(
+        live_harness,
+        "spawn_and_capture",
+        lambda *_, **__: live_harness.ProcessOutcome(
+            events=[{"event": event} for event in events], exit_code=exit_code
+        ),
+    )
+    return _execute("grok-native.research", _resolver(), harness_auth="account")
+
+
+def _grok_init(tools=("search_tool", "use_tool", "web_search", "web_fetch")):
+    return {
+        "type": "system",
+        "subtype": "init",
+        "model": "grok-4.6",
+        "apiKeySource": "oauth",
+        "tools": list(tools),
+    }
+
+
+def _grok_usage(input_tokens, output_tokens):
+    return {
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+    }
+
+
+def _grok_result(**fields):
+    return {
+        "type": "result",
+        "subtype": "success",
+        "is_error": False,
+        "num_turns": 1,
+        "stop_reason": "end_turn",
+        **fields,
+    }
+
+
+def test_grok_whole_message_run_without_tools_is_an_answer(monkeypatch, tmp_path):
+    events = [
+        _grok_init(),
+        {
+            "type": "assistant",
+            "message": {
+                "model": "grok-4.6",
+                "content": [{"type": "text", "text": "Synthetic answer."}],
+                "stop_reason": "end_turn",
+                "usage": _grok_usage(11, 5),
+            },
+        },
+        _grok_result(
+            result="Synthetic answer.",
+            usage={**_grok_usage(11, 5), "server_tool_use": {"web_search_requests": 0}},
+            # The served model is keyed with a -build suffix; it is not the cell's model
+            # and not a mismatch.
+            modelUsage={"grok-4.6-build": _grok_usage(11, 5)},
+        ),
+    ]
+    cell = _grok_whole_cell(monkeypatch, tmp_path, events)
+    assert (cell["status"], cell["error_class"]) == ("ok", None)
+    assert cell["response"] == "Synthetic answer." and cell["model"] == "grok-4.6"
+    assert cell["reported_models"] == ["grok-4.6"]
+    assert cell["request"]["body"]["model"] == "grok-4.6"
+    assert cell["tool_counts"] == {"searches": 0, "fetches": 0, "turns": 1}
+    # The result's usage repeats the turn's usage; it must not be added on top.
+    assert cell["usage"] == {
+        "input_tokens": 11,
+        "output_tokens": 5,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+    }
+    assert cell["stop_reason"] == "end_turn"
+
+
+def test_grok_whole_message_run_counts_tools_and_drops_thinking(monkeypatch, tmp_path):
+    source = "https://example.com/page"
+    events = [
+        _grok_init(),
+        {
+            "type": "assistant",
+            "message": {
+                "model": "grok-4.6",
+                "content": [
+                    {"type": "text", "text": "Let me look this up."},
+                    {
+                        "type": "server_tool_use",
+                        "id": "srvtoolu_1",
+                        "name": "web_search",
+                        "input": {"query": "synthetic query"},
+                    },
+                    {
+                        "type": "web_search_tool_result",
+                        "tool_use_id": "srvtoolu_1",
+                        "content": [
+                            {
+                                "type": "web_search_result",
+                                "url": source,
+                                "title": "Synthetic page",
+                            }
+                        ],
+                    },
+                    {
+                        "type": "tool_use",
+                        "id": "toolu_1",
+                        "name": "web_fetch",
+                        "input": {"url": source},
+                    },
+                ],
+                "stop_reason": "tool_use",
+                "usage": _grok_usage(20, 8),
+            },
+        },
+        {
+            "type": "user",
+            "message": {
+                "content": [
+                    {
+                        "type": "tool_result",
+                        "tool_use_id": "toolu_1",
+                        "content": "Synthetic page body.",
+                        "is_error": False,
+                    }
+                ]
+            },
+        },
+        {
+            "type": "assistant",
+            "message": {
+                "model": "grok-4.6",
+                "content": [
+                    {"type": "thinking", "thinking": "private synthetic reasoning"},
+                    {"type": "text", "text": f"Synthetic fact [[1]]({source})."},
+                ],
+                "stop_reason": "end_turn",
+                "usage": _grok_usage(30, 12),
+            },
+        },
+        _grok_result(
+            num_turns=2,
+            result="Synthetic fact.",
+            usage={
+                **_grok_usage(50, 20),
+                "server_tool_use": {"web_search_requests": 1},
+            },
+        ),
+    ]
+    cell = _grok_whole_cell(monkeypatch, tmp_path, events)
+    assert (cell["status"], cell["error_class"]) == ("ok", None)
+    assert cell["response"] == f"Synthetic fact [[1]]({source})."
+    assert "private synthetic reasoning" not in json.dumps(cell["response"])
+    assert cell["tool_counts"] == {"searches": 1, "fetches": 1, "turns": 2}
+    assert cell["usage"]["input_tokens"] == 50
+    assert cell["usage"]["output_tokens"] == 20
+    assert cell["cited_urls"] == [source]
+
+
+def test_grok_result_error_fails_the_cell_as_harness_failed(monkeypatch, tmp_path):
+    events = [
+        _grok_init(),
+        {
+            "type": "assistant",
+            "message": {
+                "model": "grok-4.6",
+                "content": [{"type": "text", "text": "Partial synthetic text."}],
+                "stop_reason": "end_turn",
+            },
+        },
+        _grok_result(is_error=True, result="Partial synthetic text."),
+    ]
+    cell = _grok_whole_cell(monkeypatch, tmp_path, events)
+    assert (cell["status"], cell["error_class"]) == ("failed", "harness_failed")
+    events[-1] = _grok_result(subtype="error_max_turns", num_turns=3)
+    cell = _grok_whole_cell(monkeypatch, tmp_path, events)
+    assert (cell["status"], cell["error_class"]) == ("failed", "harness_failed")
+
+
+def test_grok_result_text_is_the_answer_only_when_no_message_has_one(
+    monkeypatch, tmp_path
+):
+    events = [
+        _grok_init(),
+        {
+            "type": "assistant",
+            "message": {"model": "grok-4.6", "content": [], "stop_reason": "end_turn"},
+        },
+        _grok_result(result="Synthetic result text.", usage=_grok_usage(4, 2)),
+    ]
+    cell = _grok_whole_cell(monkeypatch, tmp_path, events)
+    assert cell["status"] == "ok" and cell["response"] == "Synthetic result text."
+    # With no per-turn usage, the result's usage is the only record of tokens.
+    assert cell["usage"]["input_tokens"] == 4
+
+
+def test_grok_listed_tools_are_not_calls_but_a_foreign_call_is_isolation_failure(
+    monkeypatch, tmp_path
+):
+    def run(extra_blocks):
+        events = [
+            _grok_init(),
+            {
+                "type": "assistant",
+                "message": {
+                    "model": "grok-4.6",
+                    "content": [
+                        *extra_blocks,
+                        {"type": "text", "text": "Synthetic answer."},
+                    ],
+                    "stop_reason": "end_turn",
+                },
+            },
+            _grok_result(),
+        ]
+        return _grok_whole_cell(monkeypatch, tmp_path, events)
+
+    cell = run([])  # search_tool and use_tool are only listed in the init event
+    assert (cell["status"], cell["error_class"]) == ("ok", None)
+    cell = run([{"type": "tool_use", "id": "toolu_9", "name": "use_tool"}])
+    assert (cell["status"], cell["error_class"]) == (
+        "failed",
+        "harness_capture_or_isolation",
+    )
+
+
+def test_grok_stream_with_both_forms_reads_whole_messages_only(monkeypatch, tmp_path):
+    events = [
+        {"type": "message_start", "message": {"model": "stream-model", "usage": {"input_tokens": 9}}},
+        {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}},
+        {"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": "Streamed text."}},
+        {"type": "message_delta", "delta": {"stop_reason": "end_turn"}, "usage": {"output_tokens": 3}},
+        {"type": "message_stop"},
+        {
+            "type": "assistant",
+            "message": {
+                "model": "grok-4.6",
+                "content": [
+                    {"type": "server_tool_use", "id": "srvtoolu_1", "name": "web_search"},
+                    {"type": "text", "text": "Whole text."},
+                ],
+                "stop_reason": "end_turn",
+                "usage": {"input_tokens": 9, "output_tokens": 3},
+            },
+        },
+        _grok_result(usage={"input_tokens": 9, "output_tokens": 3}),
+    ]
+    cell = _grok_whole_cell(monkeypatch, tmp_path, events)
+    assert cell["status"] == "ok" and cell["response"] == "Whole text."
+    assert cell["model"] == "grok-4.6"
+    assert cell["tool_counts"] == {"searches": 1, "fetches": 0, "turns": 1}
+    assert cell["usage"] == {"input_tokens": 9, "output_tokens": 3}
+
+
+def test_grok_protocol_accepts_whole_message_events():
+    from sew.insight.grok import _MessagesProtocol
+
+    protocol = _MessagesProtocol()
+    assert all(protocol.is_ready({"type": kind}) for kind in ("system", "assistant", "message_start"))
+    assert all(protocol.is_output({"type": kind}) for kind in ("assistant", "content_block_delta"))
+    assert not protocol.is_output({"type": "system"})
+
+
 def test_cli_receipt_preserves_requested_and_reported_model_ids(monkeypatch):
     def spawn(*_, **__):
         events = [
