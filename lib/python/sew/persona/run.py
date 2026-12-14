@@ -14,6 +14,7 @@ import re
 import time
 from urllib.error import URLError
 
+from .. import load_gate
 from ..catalog import module_root
 from ..state import default_state_root
 from ..insight import catalog as profiles
@@ -968,6 +969,9 @@ def run(
         counts = Counter()
 
         def execute_task(cell):
+            # With --max-load, start the next arm only when the host is quiet; the
+            # wait ends with the observation day.
+            load_gate.wait(stop=lambda: today() != plan.day)
             return _run_task(plan, cell, ledger, credentials, transport, model, sleep)
 
         if plan.workers == 1:

@@ -33,6 +33,8 @@ class BrokerClaudeEnv(dict[str, str]):
 class BrokerAuthError(RuntimeError):
     """A broker credential was unavailable; the harness must not spawn."""
 
+    transient = False
+
 
 class ReceiptRefused(ValueError):
     """A non-secret receipt validation reason safe to surface to the operator."""
@@ -94,7 +96,7 @@ def _transient(exc: BaseException) -> bool:
     if isinstance(exc, subprocess.TimeoutExpired):
         return True
     if isinstance(exc, OSError):
-        return exc.errno in _TRANSIENT_ERRNOS
+        return exc.errno in _TRANSIENT_ERRNOS or isinstance(exc, ConnectionError)
     if isinstance(exc, subprocess.CalledProcessError):
         stderr = _stderr(exc)
         outcome = re.search(rb"\boutcome=([a-z0-9_-]+)", stderr, re.I)
@@ -122,7 +124,10 @@ def _auth_failure(name: str, log_dir: Path, exc: BaseException) -> BrokerAuthErr
     reason = ""
     if isinstance(exc, ReceiptRefused):
         reason = f"; {exc}"
-    return BrokerAuthError(f"{name} broker auth failed{reason}; diagnostic: {path}")
+    failure = BrokerAuthError(f"{name} broker auth failed{reason}; diagnostic: {path}")
+    # A refused connection or a 5xx may pass; a refused receipt will not.
+    failure.transient = _transient(exc)
+    return failure
 
 
 def auth_source(requested: str | None = None, environ: Mapping[str, str] | None = None, *, model_id: str | None = None) -> str:

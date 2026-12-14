@@ -574,7 +574,7 @@ def test_linkedin_is_excluded_before_robots_lookup(host, monkeypatch):
         pytest.fail("LinkedIn request was attempted")
 
     monkeypatch.setattr(public_page, "_read_page", unexpected)
-    monkeypatch.setattr(public_page.subprocess, "run", unexpected)
+    monkeypatch.setattr(public_page.page_capture, "run_child", unexpected)
     url = f"https://{host}/in/creator-a"
     assert public_page.capture_page(url) is None
     assert public_page.capture_page_direct(url) is None

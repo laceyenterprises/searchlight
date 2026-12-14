@@ -18,7 +18,11 @@ from uuid import uuid4
 import zlib
 
 from ..catalog import module_root
-from ..evaluator import _open_reachability_request, _safe_reachability_target
+from ..evaluator import (
+    _open_reachability_request,
+    _resolve_public_address,
+    _safe_reachability_target,
+)
 from ..harness import HarnessRunConfig, run_harness
 from ..runner import (
     PROVIDER_UNAVAILABLE_MAX_DEFERRALS,
@@ -199,10 +203,32 @@ def _with_source_response(url, read_response, *, rewrite_url=None, stop_redirect
 SOURCE_CAPTURE_LIMIT = 2_000_000
 
 
+class SourceAddressRefused(ValueError):
+    """The host did not resolve to a public address. ``unresolved`` marks a lookup that
+    failed outright (DNS), as opposed to one that returned a non-public address."""
+
+    def __init__(self, message, *, unresolved=False):
+        super().__init__(message)
+        self.unresolved = unresolved
+
+
+def _address_lookup_failed(url):
+    try:
+        _resolve_public_address(urlsplit(url))
+    except OSError:
+        return True
+    except ValueError:
+        return False
+    return False
+
+
 def _open_source(url, *, user_agent):
     target = _safe_reachability_target(url)
     if target is None:
-        raise ValueError("source must resolve only to public addresses")
+        raise SourceAddressRefused(
+            "source must resolve only to public addresses",
+            unresolved=_address_lookup_failed(url),
+        )
     # TLS authenticates the original hostname. No proxies or automatic redirects.
     request = Request(url, headers={"User-Agent": user_agent})
     return _open_reachability_request(request, target, 30)

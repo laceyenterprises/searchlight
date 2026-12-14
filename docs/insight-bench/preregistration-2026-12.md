@@ -330,3 +330,16 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   data was collected or graded, the operator approved `render-v7` and `insight-verify-v4`:
   "approve render-v7 and insight-verify-v[4]" (the final character of the message was lost in
   transmission; v4 was the only verify pin pending).
+- **2026-12-14, transient capture and judge failures are retried and classified (SLREL-01).**
+  Grading on a heavily loaded host lost work that a quiet host does not lose: a page fetch that
+  failed for any reason other than an HTTP status was recorded as `fetch_failed` with its cause
+  dropped, a slow interpreter start-up counted against the fetch deadline, a judge call that timed
+  out ended its question, and nothing paused for host load. Page failures are now typed
+  (`tls_error`, `connection_failed`, `blocked_address`, `source_too_large`, `fetch_timeout`,
+  `capture_worker_failed`, `capture_worker_timeout`), the fetch deadline starts when the capture
+  process is ready, transient failures are retried up to twice more and swept once at the end of
+  grading, a judge call on a subscription harness that times out or fails gets one more attempt,
+  and an optional `--max-load` makes workers wait for a quieter host. The captured text, the
+  fetch, the parser, the size limits and the verdict rules are unchanged, and a page that
+  captured before captures to the same text now. No pin changed: `insight-verify-v4`, `render-v7`
+  and the report and grading versions are as approved. No study data had been collected or graded.

@@ -7,6 +7,7 @@ import json
 import random
 import re
 
+from .. import load_gate
 from ..insight.grade import BRANDS, assert_blind, redact_brands
 from ..insight.report import _seed
 from ..judge import BlindingError
@@ -36,7 +37,7 @@ from .grade_scores import (
     within,
 )
 from .policy import PersonaError
-from .public_page import capture_page_text
+from .public_page import PageFailure, capture_page_text, read_with_retries
 from .run import cell_path, credentials_for, digest, read_json, run_lock, study_cells
 from .spend import StudyLedger, _units
 from .truth import TruthValue
@@ -142,6 +143,9 @@ class Grading:
         self.credentials, self.arms, self.optouts = credentials, arms, optouts
         self.read_page, self.samples = read_page, samples
         self.pages = {}
+        self.page_failures = {}
+        self.transient = []
+        self.sweeping = False
         self.reference = {}
         self.reference_cost = {}
         self.cost = 0.0
@@ -181,7 +185,21 @@ class Grading:
         if url not in self.pages:
             if today() != self.day:
                 raise ObservationEnded("the study's UTC observation day has ended")
-            self.pages[url] = self.text(self.read_page(url))[:12000]
+            result = read_with_retries(
+                self.read_page,
+                url,
+                keep_going=lambda: today() == self.day,
+                # The end-of-run sweep reads a page once more, not three more times.
+                **({"delays": ()} if self.sweeping else {}),
+            )
+            if isinstance(result, PageFailure):
+                self.page_failures[url] = result
+                result = None
+            else:
+                self.page_failures.pop(url, None)
+            self.pages[url] = self.text(result)[:12000]
+        if (failure := self.page_failures.get(url)) and failure.transient:
+            self.transient.append(failure.reason)
         return self.pages[url]
 
     def call_cost(self, saved):
@@ -711,10 +729,16 @@ def grade_run(
     extractor_harness=None,
     extractor_model=None,
     harness_transport=None,
+    sweep=True,
+    capture_report=None,
 ):
+    """Grade a persona run. With ``sweep``, every page read and question that ended on
+    a transient outcome is tried once more before the result is written.
+    ``capture_report``, when a dict, receives the capture summary: it is printed with
+    the command output and never written into the result."""
     if not directory.is_dir():
         raise PersonaError("persona run directory does not exist")
-    with run_lock(directory):
+    with run_lock(directory), load_gate.stop_when(lambda: _day_ended(directory)):
         return _grade_run(
             study,
             directory,
@@ -730,7 +754,17 @@ def grade_run(
             extractor_harness,
             extractor_model,
             harness_transport,
+            sweep,
+            {} if capture_report is None else capture_report,
         )
+
+
+def _day_ended(directory):
+    try:
+        day = date.fromisoformat(read_json(directory / "manifest.json")["observation_date"])
+    except (OSError, ValueError, KeyError):
+        return False
+    return today() != day
 
 
 def _harness_role(role, harness, model, factory):
@@ -760,6 +794,30 @@ def _grading_auth(roles):
                 if value := getattr(model.transport, key, None):
                     auth[key] = value
     return auth
+
+
+def _capture_report(grading, transient):
+    """Page reads by outcome, and questions that stayed transient, after the sweep."""
+    captured, transient_pages, permanent_pages = 0, Counter(), Counter()
+    for url, text in grading.pages.items():
+        failure = grading.page_failures.get(url)
+        if failure is not None:
+            (transient_pages if failure.transient else permanent_pages)[failure.reason] += 1
+        elif text:
+            captured += 1
+        else:
+            permanent_pages["unavailable"] += 1  # Nothing to read, not a failed read.
+    questions = Counter()
+    for reasons in transient.values():
+        questions.update(set(reasons))
+    return {
+        "pages": {
+            "captured": captured,
+            "transient": dict(sorted(transient_pages.items())),
+            "permanent": dict(sorted(permanent_pages.items())),
+        },
+        "questions_transient": dict(sorted(questions.items())),
+    }
 
 
 def _grading_record(grading, roles, auth):
@@ -799,6 +857,8 @@ def _grade_run(
     extractor_harness,
     extractor_model,
     harness_transport,
+    sweep,
+    capture_report,
 ):
     manifest = read_json(directory / "manifest.json")
     if manifest.get("set_sha256") != study_digest(study):
@@ -923,8 +983,7 @@ def _grade_run(
             for post in reference.author_posts(account, day)
         ],
     )
-    rows = []
-    for cell in cells:
+    def grade_cell(cell):
         artifacts = {}
         for arm in arms:
             if arm in imports and cell.id not in imports[arm]:
@@ -1027,8 +1086,10 @@ def _grade_run(
                 row["reason"] = "grading_model_credential_unavailable"
             except BlindingError:
                 row["reason"] = "grading_blinding_refused"
-            except (PersonaError, OSError, ValueError):
+            except (PersonaError, OSError, ValueError) as exc:
                 row["reason"] = "grading_evidence_or_model_unavailable"
+                if reason := getattr(exc, "transient_reason", None):
+                    grading.transient.append(reason)
             row["grading_cost_usd"] = grading.cost
             cell_rows.append(row)
         if cell.task in {"discovery", "communities"}:
@@ -1044,7 +1105,30 @@ def _grade_run(
                 if row["run_cost_usd"] is None
                 else row["run_cost_usd"] + row["grading_cost_usd"]
             )
-        rows.extend(sorted(cell_rows, key=lambda row: row["arm"]))
+        return sorted(cell_rows, key=lambda row: row["arm"])
+
+    rows_by_cell, transient = {}, {}
+
+    def attempt(cell):
+        grading.transient = []
+        rows_by_cell[cell.id] = grade_cell(cell)
+        transient[cell.id] = grading.transient
+
+    for cell in cells:
+        attempt(cell)
+    if sweep and any(transient.values()):
+        # One more try for each page and question that ended on a transient outcome.
+        grading.sweeping = True
+        for url, failure in list(grading.page_failures.items()):
+            if failure.transient:
+                del grading.page_failures[url], grading.pages[url]
+        for cell in cells:
+            if transient[cell.id]:
+                grading.reference.pop(cell.id, None)
+                grading.reference_cost.pop(cell.id, None)
+                attempt(cell)
+    rows = [row for cell in cells for row in rows_by_cell[cell.id]]
+    capture_report.update(_capture_report(grading, transient))
     result = {
         "schema": "sew-persona-grading-v1",
         **pin,

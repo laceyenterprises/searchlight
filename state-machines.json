@@ -906,7 +906,7 @@
     "judge_transport.py": [
       "outcome = spawn_and_capture(argv, prompt=prompt, cwd=cwd, env=child_env, limits=LiveLimits(timeout_seconds, min(30, timeout_seconds), max_total_tokens), protocol=protocol)",
       "outcome.exit_code != 0",
-      "outcome.spawn_errno != errno.EAGAIN"
+      "outcome.spawn_errno in PRELAUNCH_RETRY_ERRNOS"
     ],
     "agent_lane.py": [
       "body.get('status') != 'completed'",
@@ -1275,6 +1275,7 @@
     ],
     "insight/capture.py": [
       "fallback['status'] == 'captured'",
+      "page.get('status') == 'capture_failed'",
       "status = page['status']",
       "status == 'capture_failed'",
       "status: 'capture_failed'",
@@ -1283,6 +1284,7 @@
     "insight/grade.py": [
       "cell.get('status') == 'ok'",
       "outcomes: list[tuple[Any, BaseException | None]] = []",
+      "page.get('status') == 'captured'",
       "page['status'] == 'captured'",
       "record.get('status') == 'ok'"
     ],

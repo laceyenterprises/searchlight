@@ -13,7 +13,7 @@ from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .. import broker_auth
+from .. import broker_auth, load_gate
 from ..arms import audit_transcript, prepare_arm_spawn, provider_tool_calls
 from ..cost_model import load_price_table, model_cost
 from ..harnesses import codex as codex_harness
@@ -419,6 +419,7 @@ def harness_cell(
                 ),
                 *surface.harness_args,
             ]
+        load_gate.wait()  # With --max-load, start only when the host is quiet.
         outcome = spawn_and_capture(
             argv,
             prompt=prompt,

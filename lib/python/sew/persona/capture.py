@@ -17,7 +17,14 @@ from .catalog import StudySet, study_digest
 from .artifacts import StudyCredentials, unsafe_text
 from .first_party import ReferenceClient
 from .policy import PersonaError
-from .public_page import PageSnapshot, capture_page, eligible_page
+from .. import load_gate
+from .public_page import (
+    PageFailure,
+    PageSnapshot,
+    capture_page,
+    eligible_page,
+    read_with_retries,
+)
 from .spend import USD, StudyLedger, _reservation_units
 from .truth import TruthValue
 
@@ -58,7 +65,7 @@ def _public_values(
     study: StudySet,
     run_dir: Path,
     day: str,
-    read_page: Callable[[str], PageSnapshot | None],
+    read_page: Callable[[str], PageSnapshot | PageFailure | None],
     credentials: StudyCredentials,
 ) -> list[TruthValue]:
     targets = [
@@ -79,7 +86,13 @@ def _public_values(
     saved = state["pages"] if state.get("as_of") == day else {}
     urls = {url for _, _, url in targets}
     pages = {url: snapshot for url, snapshot in saved.items() if url in urls}
-    state = {"set_id": study.set_id, "as_of": day, "pages": pages}
+    # Why a page has no value today: the typed reason of the last failed read.
+    failures = {
+        url: reason
+        for url, reason in (state.get("failures") or {}).items()
+        if url in urls and state.get("as_of") == day
+    }
+    state = {"set_id": study.set_id, "as_of": day, "pages": pages, "failures": failures}
     atomic_write_json(manifest, state)
     rows = []
     for subject, platform, url in targets:
@@ -90,7 +103,14 @@ def _public_values(
             # read unavailable for this day instead of fetching the page twice.
             pages[url] = None
             atomic_write_json(manifest, state)
-            snapshot = read_page(url)
+            # A transient failure is tried again while the observation day lasts.
+            snapshot = read_with_retries(
+                read_page, url, keep_going=lambda: _utc_day() == day
+            )
+            if isinstance(snapshot, PageFailure):
+                failures[url] = snapshot.record()
+                atomic_write_json(manifest, state)
+                snapshot = None
             if snapshot is not None:
                 pages[url] = asdict(snapshot)
                 atomic_write_json(manifest, state)
@@ -123,7 +143,7 @@ def capture_truth(
     x_request_max_usd: USD | None = None,
     transport: HttpTransport | None = None,
     resolver: CredentialResolver | None = None,
-    read_page: Callable[[str], PageSnapshot | None] = capture_page,
+    read_page: Callable[[str], PageSnapshot | PageFailure | None] = capture_page,
 ) -> CaptureResult:
     x_bound = (
         _reservation_units(x_request_max_usd) if x_request_max_usd is not None else 0
@@ -147,7 +167,9 @@ def capture_truth(
     path = run_dir / "truth.jsonl"
     with (run_dir / ".truth.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        pages = _public_values(study, run_dir, day, read_page, credentials)
+        # Waits for host load end with the observation day.
+        with load_gate.stop_when(lambda: _utc_day() != day):
+            pages = _public_values(study, run_dir, day, read_page, credentials)
         first_party = []
         for org in study.target_orgs:
             for board in org.job_boards:

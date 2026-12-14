@@ -10,7 +10,11 @@ import json
 
 from ..governed_credentials import PLACEHOLDER
 from ..insight.run import send_http_request
-from ..judge_transport import JudgeTransportError, SUBSCRIPTION_LOGIN_ERRORS
+from ..judge_transport import (
+    SUBSCRIPTION_LOGIN_ERRORS,
+    TRANSIENT_JUDGE_REASONS,
+    JudgeTransportError,
+)
 from ..meter_pricing import measured_spend
 from ..providers import CredentialUnavailable
 from .arms.records import Cost
@@ -351,14 +355,18 @@ class HarnessModel:
         if len(json.dumps(payload, ensure_ascii=True)) > MODEL_INPUT_BYTES:
             raise CallBlocked("model payload exceeds its input bound")
 
-        recorded = False
+        recorded = 0
 
         def before_dispatch():
+            # The transport runs this before every launch. A launch that never
+            # started (no process slot) is not a new attempt; one that did start
+            # but never reached the model (a boot timeout) is, and the transport
+            # has already counted it in ``attempts``.
             nonlocal recorded
             meter.check_day()
-            if not recorded:
+            for _ in range(max(1, getattr(self.transport, "attempts", 1)) - recorded):
                 meter.start_request()
-                recorded = True
+                recorded += 1
                 meter.check_day()
 
         try:
@@ -370,7 +378,12 @@ class HarnessModel:
         except JudgeTransportError as exc:
             if str(exc) in SUBSCRIPTION_LOGIN_ERRORS:
                 raise SubscriptionLoginError(str(exc)) from None
-            raise PersonaError("persona model request failed") from None
+            failure = PersonaError("persona model request failed")
+            # The transport reason is a fixed code; the grade sweep retries a transient one.
+            failure.transient_reason = (
+                str(exc) if str(exc) in TRANSIENT_JUDGE_REASONS else None
+            )
+            raise failure from None
         except (ValueError, OSError):
             # Transport reasons can quote harness output. Keep none of it.
             raise PersonaError("persona model request failed") from None
