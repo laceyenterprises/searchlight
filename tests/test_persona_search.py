@@ -327,7 +327,8 @@ def test_search_arm_recorded_responses(
 
 def test_profiles_mark_unverified_fields_and_reuse_key_slots():
     profiles = search.load_search_profiles()
-    assert set(profiles) == set(ARM_IDS)
+    # perplexity.sonar is retired from the persona bench (PRBFIX-02): load it by name.
+    assert set(profiles) == set(ARM_IDS) - {"perplexity.sonar"}
     for arm, profile in profiles.items():
         assert profile.runnable and profile.unverified
         assert profile.raw["docs"]
@@ -513,6 +514,17 @@ def test_missing_poll_response_fails_arm_without_extraction(monkeypatch, poll_er
     assert result.cost["usd"] > 0
     assert result.evidence == evidence.Evidence((), ())
     assert not model.payloads
+    # A poll timeout reports the limit that elapsed; any other poll failure is a
+    # poll-stage failure. Neither carries provider text.
+    profile = search.load_search_profiles([arm])[arm]
+    assert result.error_class == "ProviderError"
+    if poll_error == "poll_timeout":
+        assert (result.stage, result.timeout_seconds) == (
+            "timeout",
+            float(profile.timeout_seconds),
+        )
+    else:
+        assert (result.stage, result.timeout_seconds) == ("poll", None)
 
 
 def test_unsupported_claims_use_only_the_selected_source():

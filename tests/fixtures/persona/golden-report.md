@@ -174,3 +174,13 @@ Recipe fallback order — `parallel.task`, `exa.search`.
 | --- | ---: |
 | `@example-voice (youtube)` | 150000 |
 | `voice-01` | 2500 |
+
+## Spend by arm
+
+| Arm | Spent | Unreconciled |
+| --- | ---: | ---: |
+| `exa.people` | $5.000 | $0.000 |
+| `exa.search` | $5.000 | $0.000 |
+| `recipe.default` | $5.000 | $0.000 |
+
+Spent is each arm's run spend, before grading. Unreconciled dollars are reservations that never settled to a measured charge, such as after a timed-out step. They are part of Spent, and every cost per correct answer includes them at their reserved amount, so an arm cannot look cheaper by leaving a charge unsettled.

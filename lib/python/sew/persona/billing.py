@@ -45,6 +45,25 @@ class SubscriptionLoginError(PersonaError):
     pass
 
 
+class ModelReplyInvalid(PersonaError):
+    """The model answered, but not with the one JSON object its contract asks for.
+
+    ``shape`` is content-free: a type name, never any of the reply.
+    """
+
+    def __init__(self, message, shape):
+        super().__init__(message)
+        self.shape = shape
+
+
+# Harness transport reasons that mean "the reply broke the contract" rather than
+# "the call could not be made" (login, timeout, process failure).
+_REPLY_REASONS = {
+    "response_not_json": {"type": "not_json"},
+    "response_not_object": {"type": "not_object"},
+}
+
+
 class Meter:
     def __init__(
         self, ledger, arm, arm_cap, day: date | None, *, on_attempt=None, grading_call=None
@@ -331,9 +350,13 @@ class JsonModel:
         try:
             answer = json.loads(response.body["choices"][0]["message"]["content"])
         except (IndexError, KeyError, TypeError, ValueError):
-            raise PersonaError("persona model returned invalid JSON") from None
+            raise ModelReplyInvalid(
+                "persona model returned invalid JSON", {"type": "not_json"}
+            ) from None
         if not isinstance(answer, dict):
-            raise PersonaError("persona model returned invalid JSON")
+            raise ModelReplyInvalid(
+                "persona model returned invalid JSON", {"type": "not_object"}
+            )
         return answer
 
 
@@ -378,6 +401,10 @@ class HarnessModel:
         except JudgeTransportError as exc:
             if str(exc) in SUBSCRIPTION_LOGIN_ERRORS:
                 raise SubscriptionLoginError(str(exc)) from None
+            if str(exc) in _REPLY_REASONS:
+                raise ModelReplyInvalid(
+                    "persona model request failed", dict(_REPLY_REASONS[str(exc)])
+                ) from None
             failure = PersonaError("persona model request failed")
             # The transport reason is a fixed code; the grade sweep retries a transient one.
             failure.transient_reason = (
@@ -388,5 +415,7 @@ class HarnessModel:
             # Transport reasons can quote harness output. Keep none of it.
             raise PersonaError("persona model request failed") from None
         if not isinstance(answer, dict):
-            raise PersonaError("persona model returned invalid JSON")
+            raise ModelReplyInvalid(
+                "persona model returned invalid JSON", {"type": "not_object"}
+            )
         return answer

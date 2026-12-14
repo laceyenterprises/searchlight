@@ -543,9 +543,39 @@ def test_reproduce_preserves_roles_from_a_published_bundle(
 def test_a_summary_saved_before_grading_basis_existed_stays_valid(graded_run):
     run, _, optout = graded_run
     summary = summarize(run, optout_path=optout)
-    del summary["grading"], summary["step_failures"]
+    del summary["grading"], summary["step_failures"], summary["spend_by_arm"]
     validate_summary(summary)
+    assert "Spend by arm" not in render(summary)
+    assert "Unreconciled spend" not in report._methodology(summary)
     assert "Grading basis" not in render(summary)
     assert "Grading basis" not in report._methodology(summary)
     reproduce = report._reproduce(summary)
     assert f"`sew persona grade --seed {summary['seed']}`" in reproduce
+
+
+def test_unreconciled_spend_is_reported_per_arm_next_to_spent(graded_run, study):
+    run, _, optout = graded_run
+    cells = {cell.task: cell for cell in study_cells(study)}
+    path = cell_path(run, cells["communities"], "exa.search")
+    # A timed-out step leaves its reservation open; the cell's cost counts it.
+    atomic_write_json(
+        path,
+        {
+            **read_json(path),
+            "cost": {"usd": 1.25, "credits": 0.0, "unreconciled_usd": 0.05},
+        },
+    )
+    summary = summarize(run, optout_path=optout)
+    validate_summary(summary)
+    rows = {row["arm"]: row for row in summary["spend_by_arm"]}
+    assert rows["exa.search"] == {
+        "arm": "exa.search",
+        "spent_usd": 5.25,
+        "unreconciled_usd": 0.05,
+    }
+    assert rows["exa.people"]["unreconciled_usd"] == 0
+    text = render(summary)
+    assert "| `exa.search` | $5.250 | $0.050 |" in text
+    assert "| `exa.people` | $5.000 | $0.000 |" in text
+    assert "at their reserved amount" in text
+    assert "included at its reserved amount" in report._methodology(summary)

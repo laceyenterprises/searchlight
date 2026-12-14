@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from datetime import date
+from decimal import Decimal
 from math import isfinite
 from pathlib import Path
 from shlex import join
@@ -283,6 +284,38 @@ def _step_failures(directory, manifest):
     ]
 
 
+def _spend_by_arm(directory, manifest):
+    """Run spend per arm, and the part of it that was never reconciled.
+
+    A saved cell's cost counts an unsettled reservation (for example after a
+    timed-out step) at its reserved amount, so `spent_usd` includes it. A cell saved
+    without a cost counts as zero.
+    """
+    totals = {arm: [Decimal(0), Decimal(0)] for arm in manifest["arms"]}
+    for item in manifest["cells"]:
+        cell = Cell(item["task"], identifier(item["subject"], "persona subject"), ())
+        for arm in manifest["arms"]:
+            path = cell_path(directory, cell, arm)
+            if not path.is_file():
+                continue
+            cost = read_json(path).get("cost")
+            if not isinstance(cost, dict):
+                continue
+            for index, key in enumerate(("usd", "unreconciled_usd")):
+                value = cost.get(key, 0)
+                if type(value) in (int, float) and isfinite(value) and value >= 0:
+                    totals[arm][index] += Decimal(str(value))
+    return [
+        {
+            "arm": arm,
+            "spent_usd": float(round(spent, 6)),
+            "unreconciled_usd": float(round(open_usd, 6)),
+        }
+        for arm, (spent, open_usd) in sorted(totals.items())
+        if _ARM.fullmatch(arm)
+    ]
+
+
 def _public_voices(directory, grading, optouts):
     verified = {}
     names = defaultdict(set)
@@ -427,6 +460,7 @@ def summarize(directory: Path, study_id=None, *, optout_path=None, publishing=Fa
         },
         "discovered_voices": _public_voices(directory, grading, optouts),
         "step_failures": _step_failures(directory, manifest),
+        "spend_by_arm": _spend_by_arm(directory, manifest),
     }
     if recorded := _grading_summary(grading.get("grading")):
         summary["grading"] = recorded
@@ -471,6 +505,13 @@ def ranking_text(data):
         return f"{leaders[0]} leads."
     return f"Top ranges overlap for {', '.join(leaders)}."
 
+
+UNRECONCILED_NOTE = (
+    "Spent is each arm's run spend, before grading. Unreconciled dollars are "
+    "reservations that never settled to a measured charge, such as after a timed-out "
+    "step. They are part of Spent, and every cost per correct answer includes them "
+    "at their reserved amount, so an arm cannot look cheaper by leaving a charge unsettled."
+)
 
 _BASIS = {
     "subscription": "subscription calls with no dollar charge",
@@ -580,6 +621,18 @@ def render(summary):
             for row in summary["step_failures"]
         ]
         lines.append("")
+    if summary.get("spend_by_arm"):
+        lines += [
+            "## Spend by arm",
+            "",
+            "| Arm | Spent | Unreconciled |",
+            "| --- | ---: | ---: |",
+        ]
+        lines += [
+            f"| `{row['arm']}` | ${row['spent_usd']:.3f} | ${row['unreconciled_usd']:.3f} |"
+            for row in summary["spend_by_arm"]
+        ]
+        lines += ["", UNRECONCILED_NOTE, ""]
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -597,6 +650,12 @@ def bundle_files(summary):
 
 def _methodology(summary):
     grading = f"\n{grading_text(summary['grading'])}" if summary.get("grading") else ""
+    unreconciled = (
+        " Unreconciled spend, a reservation that never settled to a measured charge, "
+        "is included at its reserved amount."
+        if summary.get("spend_by_arm")
+        else ""
+    )
     return f"""# Persona research methodology
 
 The `{summary["set"]["set_id"]}` study ran on {summary["observation_date"]} UTC.
@@ -615,8 +674,8 @@ ${summary["spend"]["cap_usd"]:.2f} cap, including outstanding reservations.{grad
 The grader bootstraps whole cells. Overlapping 95% ranges form tied groups, including
 when one range overlaps two others. The report lists tied arms alphabetically within
 each group.
-Spend per correct answer includes attributable run and grading cost. Ungraded cells can
-reflect missing truth, an unavailable arm, or a budget refusal.
+Spend per correct answer includes attributable run and grading cost.{unreconciled}
+Ungraded cells can reflect missing truth, an unavailable arm, or a budget refusal.
 
 The recipe uses the highest-ranked executable arms. Imports participate in the report
 ranking. Tied discovery arms run as a union. Other ties use fallback order. Both start

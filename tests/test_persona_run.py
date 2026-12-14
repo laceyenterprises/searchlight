@@ -10,10 +10,11 @@ from conftest import FakeModel, Transport
 
 from sew import cli
 from sew.catalog import module_root
+from sew.judge_transport import JudgeTransportError
 from sew.persona import billing, research, run as bench
 from sew.persona.arms import evidence
 from sew.persona.arms.search import Evidence, SearchResult
-from sew.persona.arms.structured import ArmError, ArmResult
+from sew.persona.arms.structured import AlexandriaTool, ArmError, ArmResult
 from sew.persona.catalog import load_study_set
 from sew.persona.importer import import_arm
 from sew.persona.policy import PersonaError, PublicAccount
@@ -164,14 +165,15 @@ def test_cli_dry_run_prints_full_study_without_resolving_credentials(
     assert cli.main(args) == 0
     output = json.loads(capsys.readouterr().out)
     assert output["tasks"] == {task: 1 for task in study.task_families}
-    assert output["cells"] == 55
+    assert output["cells"] == 50
     assert output["estimated_source_eligibility"] == {
         "planned_metric_fields": 10,
         "first_party_percent": 20,
         "public_page_percent": 0,
     }
     assert output["measured_leave_one_out_consensus_coverage"] == "pending grading"
-    assert "perplexity.sonar" in output["unverified_profile_fields"]
+    assert "perplexity.sonar" not in output["unverified_profile_fields"]
+    assert "perplexity.sonar" not in output["approval"]["arms"]
     assert set(output["estimated_spend_by_stage_usd"]) == {
         "truth_capture",
         "arm_run",
@@ -265,7 +267,7 @@ def test_run_preserves_professional_evidence_and_charge_without_contact_or_key(
     outcome = bench.run(
         plan_for(inputs), transport=transport, resolver=resolver, model=model
     )
-    assert outcome["cells_by_status"] == {"resumed": 55}
+    assert outcome["cells_by_status"] == {"resumed": 50}
     assert len(transport.calls) == calls
 
 
@@ -530,7 +532,10 @@ def test_structured_step_keeps_earlier_account_records(
 
     result = bench._cell_result(plan, cell, arm, execute, meter, credentials)
     assert result["status"] == "ok"
-    assert result["steps"] == [{"arm": arm, "status": status, "reason": reason}]
+    expected = {"arm": arm, "status": status, "reason": reason}
+    if status == "failed":
+        expected |= {"error_class": "ArmError", "stage": "search"}
+    assert result["steps"] == [expected]
     assert [row["value"] for row in result["records"]] == [12345]
 
 
@@ -643,7 +648,11 @@ def test_failed_step_saves_a_reason_code_never_the_message(raised, status, reaso
         raise raised
 
     outcomes = _collect(execute)
-    assert outcomes == [{"arm": "exa.search", "status": status, "reason": reason}]
+    expected = {"arm": "exa.search", "status": status, "reason": reason}
+    if status == "failed":
+        # A failed step names the exception class and a stage, never the message.
+        expected |= {"error_class": type(raised).__name__, "stage": "search"}
+    assert outcomes == [expected]
     assert "raw" not in json.dumps(outcomes)
 
 
@@ -690,7 +699,13 @@ def test_not_applicable_steps_keep_their_saved_shape():
 
 def test_a_plain_three_tuple_step_saves_an_unspecified_reason():
     assert _collect(lambda step: ("failed", [], [])) == [
-        {"arm": "exa.search", "status": "failed", "reason": "unspecified"}
+        {
+            "arm": "exa.search",
+            "status": "failed",
+            "reason": "unspecified",
+            "error_class": "ProviderError",
+            "stage": "search",
+        }
     ]
 
 
@@ -729,7 +744,13 @@ def test_search_arm_failure_reaches_the_saved_cell(inputs, monkeypatch):
     result = bench._cell_result(plan, cell, arm, execute, meter, credentials)
     assert result["status"] == "failed"
     assert result["steps"] == [
-        {"arm": arm, "status": "failed", "reason": "extractor_invalid_claims"}
+        {
+            "arm": arm,
+            "status": "failed",
+            "reason": "extractor_invalid_claims",
+            "error_class": "InvalidExtractorClaims",
+            "stage": "extract",
+        }
     ]
 
 
@@ -767,8 +788,18 @@ def _assert_blocked_steps_explained(result, reason):
     assert blocked and all(step.get("reason") == reason for step in blocked)
 
 
-def test_unpinned_billing_shape_is_blocked_with_its_own_reason(inputs):
-    arm = "perplexity.sonar"
+UNPINNED = "tavily.search"
+
+
+@pytest.fixture
+def unpinned(monkeypatch):
+    """A bench arm whose request shape has no billing pin."""
+    monkeypatch.delitem(billing._SHAPES, UNPINNED)
+    return UNPINNED
+
+
+def test_unpinned_billing_shape_is_blocked_with_its_own_reason(inputs, unpinned):
+    arm = unpinned
     assert billing.search_bounds(bench.load_search_profiles()[arm]) == ()
     result = _saved_cell(inputs, "discovery", arm)
     assert result["status"] == "blocked"
@@ -777,8 +808,10 @@ def test_unpinned_billing_shape_is_blocked_with_its_own_reason(inputs):
     ]
 
 
-def test_search_transport_refuses_unpinned_billing_before_reserving_or_sending():
-    arm = "perplexity.sonar"
+def test_search_transport_refuses_unpinned_billing_before_reserving_or_sending(
+    unpinned,
+):
+    arm = unpinned
     profile = bench.load_search_profiles()[arm]
     transport = Transport()
     meter = billing.Meter(None, arm, Decimal("1"), day=None)
@@ -793,13 +826,13 @@ def test_search_transport_refuses_unpinned_billing_before_reserving_or_sending()
 
 
 @pytest.fixture
-def research_cell(inputs):
+def research_cell(inputs, unpinned):
     plan = plan_for(inputs)
-    arm = "perplexity.sonar"
+    arm = unpinned
     execution = research._Execution(plan.optouts, plan.profiles, plan.tools, MODEL, DAY)
     recipe = Recipe("test", None, "", {"discovery": (arm,)})
     credentials = bench.credentials_for(
-        CredentialResolver(environ={"SEW_PERPLEXITY_API_KEY": "fixture-sonar-key"}),
+        CredentialResolver(environ={"SEW_TAVILY_API_KEY": "fixture-tavily-key"}),
         plan.profiles,
     )
     runner = research._Research(
@@ -832,7 +865,7 @@ def test_research_cell_records_blocked_unpinned_billing(research_cell):
 
     assert runner.cell(cell) == []
     assert runner.outcomes[cell.task] == [
-        {"arm": "perplexity.sonar", "status": "blocked", "reason": "billing_shape_unpinned"}
+        {"arm": UNPINNED, "status": "blocked", "reason": "billing_shape_unpinned"}
     ]
     assert not runner.transport.calls
 
@@ -872,6 +905,26 @@ def test_every_blocked_or_unavailable_step_in_a_cell_has_a_valid_reason(inputs):
                 assert step["reason"] != "unspecified"
 
 
+def test_perplexity_sonar_is_not_a_persona_bench_arm():
+    # Retired by PRBFIX-02: no billing pin, so every cell blocked.
+    assert "perplexity.sonar" not in bench.load_search_profiles()
+    assert "perplexity.sonar" not in bench.recipe_executors()
+    assert "perplexity.sonar" not in plan_for_arms()
+
+
+def plan_for_arms():
+    study = load_study_set(FIXTURES / "synthetic-study.yaml")
+    plan = bench.plan_run(
+        study,
+        Path("unused-run-dir"),
+        recipe_path=module_root() / bench.SEED,
+        resolver=CredentialResolver(environ={}),
+        extractor_model=MODEL,
+        max_usd="20",
+    )
+    return plan.pin["arms"]
+
+
 def test_perplexity_sonar_is_not_in_the_default_recipe():
     from sew.persona.recipe import load_recipe
 
@@ -900,6 +953,8 @@ def test_reply_shapes_reach_the_saved_step_without_content(inputs, monkeypatch):
             "status": "failed",
             "reason": "extractor_invalid_claims",
             "reply_shapes": list(shapes),
+            "error_class": "InvalidExtractorClaims",
+            "stage": "extract",
         }
     ]
 
@@ -1107,7 +1162,7 @@ def test_run_started_on_one_extractor_basis_refuses_another(inputs):
         resolver=resolver,
         harness_transport=factory,
     )
-    assert outcome["cells_by_status"] == {"resumed": 55}
+    assert outcome["cells_by_status"] == {"resumed": 50}
     assert len(transport.calls) == calls
 
 
@@ -1256,3 +1311,426 @@ def test_cli_harness_auth_flags_need_a_harness(inputs, monkeypatch, capsys):
         )
         assert cli.main(argv) == 2
         assert "need --extractor-harness" in capsys.readouterr().err
+
+
+# --- PRBFIX-02: the query writer explains its failures ---
+
+PLANTED = "PLANTED-REPLY-TEXT"
+GOOD_QUERIES = {
+    "objective": "find public professional voices on agent testing",
+    "keyword_queries": ["agent testing public voices", "example agent testing"],
+}
+
+
+class TextHarness:
+    """A harness transport that, like the CLI's, accepts only a bare JSON object.
+
+    A fenced block or prose around the object is a `response_not_json` failure.
+    The last reply repeats once the list runs out.
+    """
+
+    def __init__(self, replies):
+        self.replies = list(replies)
+        self.seen = []
+
+    def __call__(self, payload, *, before_dispatch):
+        before_dispatch()
+        self.seen.append(payload)
+        reply = self.replies.pop(0) if len(self.replies) > 1 else self.replies[0]
+        if isinstance(reply, Exception):
+            raise reply
+        try:
+            answer = json.loads(reply)
+        except ValueError:
+            raise JudgeTransportError("response_not_json", retryable_reply=True) from None
+        if not isinstance(answer, dict):
+            raise JudgeTransportError("response_not_object")
+        return answer
+
+
+FENCED = "```json\n" + json.dumps(GOOD_QUERIES) + "\n```"
+PROSE = "Here are the queries you asked for: " + json.dumps(GOOD_QUERIES)
+WRITER_ARM = "parallel.search"
+
+
+def _writer_setup(inputs, replies):
+    _, directory, _, resolver = inputs
+    plan = plan_for(inputs, **HARNESS_FLAGS)
+    plan.pin["arms"] = [WRITER_ARM]
+    credentials = bench.credentials_for(resolver, plan.profiles, openai=False)
+    credentials.credentials[plan.profiles[WRITER_ARM].credential] = ("fixture", "test")
+    cell = next(cell for cell in plan.cells if cell.task == "discovery")
+    fake = TextHarness(replies)
+    model = billing.HarnessModel(fake, "claude-code", HARNESS_MODEL)
+    return plan, credentials, cell, fake, model, directory
+
+
+def _write(inputs, replies):
+    plan, credentials, cell, fake, model, _ = _writer_setup(inputs, replies)
+    meter = billing.Meter(None, WRITER_ARM, plan.arm_cap, DAY)
+    outcome = bench.write_queries_for(
+        bench._task_request(plan, cell, credentials),
+        [plan.profiles[WRITER_ARM]],
+        lambda payload: model.ask(payload, meter),
+        credentials,
+        plan.optouts,
+    )
+    return outcome, fake
+
+
+def _saved_writer_step(inputs, replies):
+    plan, credentials, cell, fake, model, directory = _writer_setup(inputs, replies)
+    bench._run_task(
+        plan,
+        cell,
+        StudyLedger(directory, max_usd=plan.cap),
+        credentials,
+        _Unexpected(),
+        model,
+        None,
+    )
+    path = bench.cell_path(directory, cell, WRITER_ARM)
+    return bench.read_json(path)["steps"], path.read_text(), fake
+
+
+@pytest.mark.parametrize("bad", [FENCED, PROSE], ids=["fenced", "prose-wrapped"])
+def test_a_writer_reply_that_breaks_the_json_contract_gets_one_retry(inputs, bad):
+    (written, failure), fake = _write(inputs, [bad, json.dumps(GOOD_QUERIES)])
+    assert failure is None
+    assert written["objective"] == GOOD_QUERIES["objective"]
+    # One retry, and only the writer asked: no search was made.
+    assert len(fake.seen) == 2
+    assert all("objective" in p["response_contract"] for p in fake.seen)
+
+
+@pytest.mark.parametrize(
+    ("replies", "shapes"),
+    [
+        ([PROSE + PLANTED], [{"type": "not_json"}, {"type": "not_json"}]),
+        (
+            [json.dumps({"unexpected": PLANTED})],
+            [
+                {"type": "object", "keys": ["unexpected"]},
+                {"type": "object", "keys": ["unexpected"]},
+            ],
+        ),
+        (["[1, 2]"], [{"type": "not_object"}, {"type": "not_object"}]),
+    ],
+    ids=["prose", "wrong-keys", "not-an-object"],
+)
+def test_two_bad_writer_replies_save_shapes_and_no_content(inputs, replies, shapes):
+    steps, text, fake = _saved_writer_step(inputs, replies)
+    assert steps == [
+        {
+            "arm": WRITER_ARM,
+            "status": "unavailable",
+            "reason": "query_writer_invalid_reply",
+            "reply_shapes": shapes,
+        }
+    ]
+    assert len(fake.seen) == 2
+    assert PLANTED not in text
+
+
+@pytest.mark.parametrize(
+    ("objective", "tripped"),
+    [
+        ("Find voices. Skip contact details and personal topics.", "unsafe_text"),
+        (f"Find voices {EXA_KEY}", "secret"),
+    ],
+)
+def test_an_unsafe_writer_output_names_the_filter_and_never_the_text(
+    inputs, objective, tripped
+):
+    reply = json.dumps({**GOOD_QUERIES, "objective": objective})
+    (written, failure), _ = _write(inputs, [reply])
+    assert written is None
+    assert (failure.reason, failure.detail["filter"]) == (
+        "query_writer_unsafe_output",
+        tripped,
+    )
+    steps, text, _ = _saved_writer_step(inputs, [reply])
+    assert steps == [
+        {
+            "arm": WRITER_ARM,
+            "status": "unavailable",
+            "reason": "query_writer_unsafe_output",
+            "filter": tripped,
+        }
+    ]
+    assert objective not in text and EXA_KEY not in text
+
+
+def test_a_writer_that_raises_saves_the_exception_class_only(inputs):
+    steps, text, _ = _saved_writer_step(inputs, [KeyError(PLANTED)])
+    assert steps == [
+        {
+            "arm": WRITER_ARM,
+            "status": "unavailable",
+            "reason": "query_writer_error",
+            "error_class": "KeyError",
+        }
+    ]
+    assert PLANTED not in text
+
+
+def test_a_transport_failure_is_a_writer_error_not_an_invalid_reply(inputs):
+    steps, _, _ = _saved_writer_step(inputs, [JudgeTransportError("timed_out")])
+    assert steps[0]["reason"] == "query_writer_error"
+    assert "reply_shapes" not in steps[0]
+
+
+def test_query_writer_unavailable_is_kept_for_no_writer(inputs):
+    result = _saved_cell(inputs, "discovery", WRITER_ARM)
+    assert result["steps"] == [
+        {"arm": WRITER_ARM, "status": "unavailable", "reason": "query_writer_unavailable"}
+    ]
+
+
+# --- PRBFIX-02: failed steps explain themselves ---
+
+
+def _search_cell(inputs, transport, model, arm="exa.search"):
+    _, directory, _, resolver = inputs
+    plan = plan_for(inputs)
+    credentials = bench.credentials_for(resolver, plan.profiles)
+    cell = next(cell for cell in plan.cells if cell.task == "discovery")
+    query = bench._task_request(plan, cell, credentials)
+    meter = billing.Meter(
+        StudyLedger(directory, max_usd=plan.cap), arm, plan.arm_cap, DAY
+    )
+
+    def execute(step):
+        return bench._execute_step(
+            plan,
+            cell,
+            step,
+            meter,
+            transport,
+            model,
+            credentials,
+            query,
+            None,
+            None,
+            writer_blocked=False,
+        )
+
+    return bench._cell_result(plan, cell, arm, execute, meter, credentials)
+
+
+class _RaisesAfterBilling(Transport):
+    def request(self, method, url, *, headers, json_body, timeout_seconds):
+        self.calls.append((method, url))
+        raise PersonaError("PLANTED https://example.com/private?q=planted-query")
+
+
+def test_a_search_that_raises_after_billing_saves_its_class_and_stage(inputs):
+    result = _search_cell(inputs, _RaisesAfterBilling(), BenchModel([]))
+    assert result["steps"] == [
+        {
+            "arm": "exa.search",
+            "status": "failed",
+            "reason": "persona_error",
+            "error_class": "PersonaError",
+            "stage": "search",
+        }
+    ]
+    # The reservation made before the request is still unreconciled.
+    assert result["cost"]["unreconciled_usd"] > 0
+    assert "PLANTED" not in json.dumps(result) and "planted-query" not in json.dumps(result)
+
+
+def test_an_extractor_that_raises_is_an_extract_stage_failure(inputs):
+    class Failing(BenchModel):
+        def ask(self, payload, meter):
+            raise PersonaError("PLANTED model text")
+
+    result = _search_cell(inputs, BenchTransport(), Failing([]))
+    step = result["steps"][0]
+    assert (step["reason"], step["error_class"], step["stage"]) == (
+        "persona_error",
+        "PersonaError",
+        "extract",
+    )
+    assert "PLANTED" not in json.dumps(result)
+
+
+def test_a_timeout_step_saves_the_limit_that_elapsed():
+    raised = ArmError("PLANTED timed out", stage="timeout", timeout_seconds=300)
+
+    def execute(step):
+        raise raised
+
+    [saved] = _collect(execute)
+    assert saved == {
+        "arm": "exa.search",
+        "status": "failed",
+        "reason": "arm_error",
+        "error_class": "ArmError",
+        "stage": "timeout",
+        "timeout_seconds": 300,
+    }
+
+
+def test_a_returned_timeout_carries_its_limit_through_the_cell():
+    def execute(step):
+        return bench.step_result(
+            "failed",
+            [],
+            [],
+            "poll_timeout",
+            error_class="ProviderError",
+            stage="timeout",
+            timeout_seconds=1800.0,
+        )
+
+    [saved] = _collect(execute)
+    assert (saved["stage"], saved["timeout_seconds"]) == ("timeout", 1800.0)
+
+
+def test_failure_detail_outside_the_fixed_vocabulary_is_never_saved():
+    assert bench._saved_detail(
+        {
+            "error_class": "not a class name!",
+            "stage": "somewhere",
+            "timeout_seconds": 5,
+            "filter": "my own text",
+        }
+    ) == {}
+    # A limit belongs to a timeout only.
+    assert bench._saved_detail({"stage": "poll", "timeout_seconds": 5}) == {
+        "stage": "poll"
+    }
+
+
+@pytest.mark.parametrize(
+    ("reason", "stage"),
+    [
+        ("poll_timeout", "timeout"),
+        ("post_step_timeout", "timeout"),
+        ("post_step_http_429", "post_step"),
+        ("async_run_failed", "poll"),
+        ("http_503", "search"),
+    ],
+)
+def test_a_failed_step_without_detail_gets_the_stage_its_reason_names(reason, stage):
+    [saved] = _collect(lambda step: bench.step_result("failed", [], [], reason))
+    assert saved["stage"] == stage
+
+
+# --- PRBFIX-02: the plan lists the cells it already knows will block ---
+
+
+def _tools():
+    tools = {}
+    for platform in ("linkedin", "x"):
+        tools[platform, "profiles"] = AlexandriaTool(
+            f"synthetic-{platform}",
+            "user",
+            "username",
+            {"handle": "username", "followers": "followersCount"},
+            6,
+            rows_path="accounts",
+        )
+        tools[platform, "posts"] = AlexandriaTool(
+            f"synthetic-{platform}",
+            "posts",
+            "username",
+            {"source_url": "url", "is_quote": "quoted"},
+            15,
+            rows_path="items",
+            limit_option="limit",
+        )
+    return tools
+
+
+def _blocked(plan):
+    return {(row["task"], row["arm"]): row for row in plan.view["known_blocked"]}
+
+
+def _with_x_accounts(inputs):
+    """The synthetic panel plus an X account, which Firecrawl's structured arm serves."""
+    study, *rest = inputs
+    panel = tuple(
+        replace(
+            creator,
+            accounts=(*creator.accounts, PublicAccount("twitter", "example_voice")),
+        )
+        for creator in study.panel
+    )
+    return (replace(study, panel=panel), *rest)
+
+
+def test_the_plan_lists_recipe_cells_that_block_without_firecrawl_tools(inputs):
+    plan = plan_for(_with_x_accounts(inputs))
+    blocked = _blocked(plan)
+    for task in ("metrics", "content"):
+        assert blocked[task, "firecrawl.structured"]["reason"] == "tool_not_approved"
+        assert blocked[task, bench.RECIPE_ARM] == {
+            "task": task,
+            "arm": bench.RECIPE_ARM,
+            "reason": "recipe_steps_blocked",
+            "cells": 1,
+            "steps": {"firecrawl.structured": "tool_not_approved"},
+        }
+    assert (
+        plan.view["known_blocked_cells"]
+        == sum(row["cells"] for row in plan.view["known_blocked"])
+        > 0
+    )
+    # The plan reports and never refuses.
+    assert plan.view["fits_cap"] is True
+
+
+def test_reviewed_firecrawl_contracts_clear_the_tool_blocks(inputs):
+    with_x = _with_x_accounts(inputs)
+    plan = plan_for(with_x, firecrawl_tools=_tools())
+    # With the contracts but no Firecrawl key, the block is the missing credential.
+    assert _blocked(plan)["metrics", "firecrawl.structured"]["reason"] == (
+        "credential_unavailable"
+    )
+    keyed = (
+        *with_x[:3],
+        CredentialResolver(
+            environ={"SEW_EXA_API_KEY": EXA_KEY, "SEW_FIRECRAWL_API_KEY": "fixture-key"}
+        ),
+    )
+    plan = plan_for(keyed, firecrawl_tools=_tools())
+    assert not [
+        row for row in plan.view["known_blocked"] if row["arm"] == "firecrawl.structured"
+    ]
+    assert ("metrics", bench.RECIPE_ARM) not in _blocked(plan)
+
+
+def test_a_panel_without_firecrawl_accounts_has_no_tool_block(inputs):
+    # Firecrawl's structured arm serves LinkedIn and X only: its steps are unused,
+    # not blocked, for a YouTube and Bluesky panel.
+    assert ("metrics", "firecrawl.structured") not in _blocked(plan_for(inputs))
+
+
+def test_the_plan_names_missing_credentials_and_unpinned_shapes(inputs, unpinned):
+    blocked = _blocked(plan_for(inputs))
+    # The inputs configure an Exa key only.
+    assert blocked["discovery", "brave.search"]["reason"] == "missing_credential"
+    assert blocked["discovery", "parallel.task"]["reason"] == "credential_unavailable"
+    assert ("discovery", "exa.search") not in blocked
+    # A missing pin is reported ahead of a missing key.
+    assert blocked["discovery", unpinned]["reason"] == "billing_shape_unpinned"
+    assert all(bench.valid_step_reason(row["reason"]) for row in blocked.values()
+               if row["reason"] != "recipe_steps_blocked")
+
+
+def test_dry_run_prints_the_known_blocked_cells(inputs, monkeypatch, capsys):
+    study, directory, seed, _ = _with_x_accounts(inputs)
+    monkeypatch.setattr("sew.persona.catalog.load_set", lambda _: study)
+    args = [
+        "persona", "run", "--set", study.set_id, "--run-dir", str(directory),
+        "--max-usd", "20", "--extractor-model", MODEL, "--recipe", str(seed),
+        "--dry-run",
+    ]
+    assert cli.main(args) == 0
+    output = json.loads(capsys.readouterr().out)
+    assert output["known_blocked_cells"] == sum(r["cells"] for r in output["known_blocked"])
+    assert {
+        (row["task"], row["arm"], row["reason"]) for row in output["known_blocked"]
+    } >= {("metrics", "firecrawl.structured", "tool_not_approved")}

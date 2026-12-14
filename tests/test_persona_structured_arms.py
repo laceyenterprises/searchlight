@@ -522,8 +522,11 @@ def test_parallel_get_retries_respect_deadline(tmp_path, monkeypatch, expires):
     executor.clock = lambda: now
     cell = ArmCell("discovery", "Example Voice", OBSERVED)
     if expires:
-        with pytest.raises(ArmError, match="timed out"):
+        with pytest.raises(ArmError, match="timed out") as raised:
             executor.execute(PARALLEL_TASK, cell)
+        # The saved step names the stage and the limit that elapsed, nothing else.
+        assert raised.value.persona_stage == "timeout"
+        assert raised.value.timeout_seconds == 300
         assert requests == [("POST", "runs", 30), ("GET", "run_1", 1)]
     else:
         result = executor.execute(PARALLEL_TASK, cell)

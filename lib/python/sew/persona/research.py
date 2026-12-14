@@ -16,7 +16,7 @@ from ..insight.run import Ledger
 from ..providers import CredentialResolver, UrllibTransport
 from .arms.evidence import _URL_IN_VALUE
 from .arms.records import post_link, profile
-from .arms.search import load_search_profiles, write_search_queries
+from .arms.search import load_search_profiles
 from .arms.structured import _community_url, _job_url
 from .artifacts import unsafe_text
 from .billing import (
@@ -49,6 +49,7 @@ from .run import (
     collect_steps,
     credentials_for,
     recipe_executors,
+    write_queries_for,
 )
 from .spend import _units
 
@@ -199,6 +200,7 @@ class _Research:
             return []
         steps = self.recipe.tasks[cell.task]
         written = None
+        writer_failure = None
         writer_attempted = False
 
         def safe(raw):
@@ -223,7 +225,7 @@ class _Research:
             )
 
         def execute(step):
-            nonlocal written, writer_attempted
+            nonlocal written, writer_failure, writer_attempted
             prof = self.plan.profiles.get(step)
             credential = prof.credential if prof else _CREDENTIALS[step]
             if credential not in self.credentials.credentials:
@@ -242,23 +244,19 @@ class _Research:
                 if not writer_attempted:
                     writer_attempted = True
                     try:
-                        candidate = write_search_queries(
+                        written, writer_failure = write_queries_for(
                             query,
                             [prof],
-                            writer=lambda payload: self.model.ask(payload, meter),
+                            lambda payload: self.model.ask(payload, meter),
+                            self.credentials,
+                            self.plan.optouts,
                         )
                     except CallBlocked as exc:
                         # Query generation retries invalid replies, including ValueError.
                         raise _WriterStopped from exc
-                    if candidate and all(
-                        safe(text)
-                        for text in (
-                            candidate["objective"],
-                            *candidate["keyword_queries"],
-                        )
-                    ):
-                        written = candidate
                 if written is None:
+                    if writer_failure is not None:
+                        return writer_failure.result("blocked")
                     return step_result("blocked", [], [], "query_writer_unavailable")
             return _execute_step(
                 replace(self.plan, day=plan.day),

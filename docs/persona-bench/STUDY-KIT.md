@@ -75,7 +75,14 @@ The dry run makes no calls and writes nothing. It prints the plan as JSON:
 - the estimated share of planned metric fields that a first-party or public-page source can cover;
 - leave-one-out consensus coverage, marked `pending grading` because it can only be measured after grading;
 - the profile fields still to confirm (`--questions` lists them for named cells);
-- the opted-out and below-floor counts.
+- the opted-out and below-floor counts;
+- `known_blocked_cells` and `known_blocked`: every (task, arm) the plan already knows will block before any call, with
+  its reason code and how many cells it covers. The reasons are `tool_not_approved` (an unapproved Firecrawl tool: pass
+  `--firecrawl-tools` with the reviewed Alexandria contracts), `missing_credential` or `credential_unavailable` (the
+  provider has no key in local configuration, which the dry run checks without reading a key) and
+  `billing_shape_unpinned`. A recipe cell is listed as `recipe_steps_blocked`, with each step's reason under `steps`,
+  when every step it would try is blocked. The list only reports: it never refuses the run, and a step the task does
+  not use (Firecrawl structured for a panel without LinkedIn or X accounts) is not listed.
 
 The `approval` block in `plan.json` pins the set digest, the observation date, the caps, the extractor model, every
 profile digest and the recipe's digest and resolved steps. Review it, then run on the same UTC day.
@@ -240,6 +247,18 @@ records `reply_shapes` whether the retry succeeds or the step fails with `extrac
 records the reply type and up to 10 top-level keys for an object, with unsafe or overlong keys replaced by
 `<redacted>`. Reply values are omitted. `REPORT.md` counts diagnostics by arm and reason. Historical failures
 without a reason count as `not_recorded`.
+
+A step that failed also saves `error_class` (the exception's class name, or `ProviderError` when the provider
+answered with an error status) and `stage`: `search`, `post_step`, `extract`, `poll` or `timeout`. A `timeout`
+also saves `timeout_seconds`, the limit that elapsed. A step that never sent a request fails in `search`. No
+message, URL, query or reply is saved. The subscription query writer saves one of four reasons on every step that
+needed its queries: `query_writer_invalid_reply` (the reply broke the JSON contract twice; `reply_shapes` says how),
+`query_writer_unsafe_output` (`filter` is `secret` or `unsafe_text`, never the text), `query_writer_error`
+(`error_class` is the exception class only) and `query_writer_unavailable` (no writer was configured).
+
+`REPORT.md` also shows spend by arm: the dollars each arm spent and, beside them, the unreconciled dollars, which are
+reservations that never settled to a measured charge (a timed-out step leaves one). Unreconciled spend is part of
+spent, and every cost per correct answer includes it at its reserved amount.
 
 ## 7. Resume from the same ledger
 

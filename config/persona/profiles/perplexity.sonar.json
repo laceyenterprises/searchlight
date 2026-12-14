@@ -70,5 +70,7 @@
     }
   ],
   "kind": "answer",
-  "migration_note": "Sonar Chat Completions support ended. This arm keeps its study ID and uses the documented Agent API migration."
+  "migration_note": "Sonar Chat Completions support ended. This arm keeps its study ID and uses the documented Agent API migration.",
+  "default_arm": false,
+  "retired_note": "PRBFIX-02: retired from the persona bench. The Sonar name is a retired product (see docs), and this shape has no published per-effort price, so it has no billing pin and every cell blocked with billing_shape_unpinned. Kept only for the answer-parser tests; load it by name."
 }

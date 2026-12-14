@@ -24,6 +24,8 @@ from .arms.records import account_url
 from .arms.search import (
     FIELDS,
     PROFILE_DIR,
+    QueryWriterError,
+    exception_class,
     load_search_profiles,
     run_search_arm,
     search_task,
@@ -241,6 +243,82 @@ def _step_cost(cell, arm, search, tools, extraction=_EXTRACTION_ESTIMATE):
     return credits * Decimal(str(credit_reservation_rate("firecrawl")))
 
 
+def _credential_missing(resolver, provider):
+    """True only when local configuration shows the provider has no key.
+
+    A dry run never resolves a key, so this checks configuration, not the vault.
+    An unknown provider is not reported.
+    """
+    try:
+        return not resolver.locally_available(provider)
+    except (KeyError, AttributeError, OSError):
+        return False
+
+
+def _step_block(cell, step, search, tools, resolver):
+    """The reason a step is certain to block before any call, or None.
+
+    `"not_applicable"` marks a step the task does not use.
+    """
+    if step in search:
+        if not search_bounds(search[step]):
+            return "billing_shape_unpinned"
+        if _credential_missing(resolver, search[step].credential):
+            return "missing_credential"
+        return None
+    if cell.task not in _STRUCTURED[step]:
+        return "not_applicable"
+    accounts = _accounts(cell, step)
+    if not accounts:
+        return "not_applicable"
+    if step == FIRECRAWL_STRUCTURED and all(
+        any((_identity(account)[0], kind) not in tools for kind in _groups(cell.task))
+        for account in accounts
+    ):
+        return "tool_not_approved"
+    if _credential_missing(resolver, _CREDENTIALS[step]):
+        return "credential_unavailable"
+    return None
+
+
+def known_blocks(cells, executors, recipe, search, tools, resolver):
+    """Every (task, arm) cell the plan already knows will block, by reason.
+
+    The report never refuses a run. A recipe cell is listed when each of its steps
+    is blocked or unused and at least one is blocked.
+    """
+    groups = {}
+    for cell in cells:
+        for arm in executors:
+            if cell.task not in executors[arm]:
+                continue
+            reason = _step_block(cell, arm, search, tools, resolver)
+            if reason not in (None, "not_applicable"):
+                groups.setdefault((cell.task, arm, reason, ()), []).append(cell.id)
+        reasons = {
+            step: _step_block(cell, step, search, tools, resolver)
+            for step in recipe.tasks[cell.task]
+        }
+        blocked = {
+            step: reason for step, reason in reasons.items() if reason != "not_applicable"
+        }
+        if blocked and all(blocked.values()):
+            steps = tuple(sorted(blocked.items()))
+            groups.setdefault(
+                (cell.task, RECIPE_ARM, "recipe_steps_blocked", steps), []
+            ).append(cell.id)
+    return [
+        {
+            "task": task,
+            "arm": arm,
+            "reason": reason,
+            "cells": len(ids),
+            **({"steps": dict(steps)} if steps else {}),
+        }
+        for (task, arm, reason, steps), ids in sorted(groups.items())
+    ]
+
+
 def plan_run(
     study,
     directory,
@@ -427,6 +505,9 @@ def plan_run(
         ),
     }
     view["fits_cap"] = total <= cap
+    blocks = known_blocks(cells, executors, recipe, search, tools, resolver)
+    view["known_blocked_cells"] = sum(row["cells"] for row in blocks)
+    view["known_blocked"] = blocks
     if questions:
         view["questions"] = [
             {
@@ -517,7 +598,10 @@ STEP_REASONS = frozenset(
         "poll_timeout",
         "pre_send_error",
         "provider_error",
+        "query_writer_error",
+        "query_writer_invalid_reply",
         "query_writer_unavailable",
+        "query_writer_unsafe_output",
         "timeout",
         "tool_not_approved",
         "transport_error",
@@ -549,13 +633,124 @@ class _StepResult(tuple):
 
     reason = None
     reply_shapes = ()
+    detail = {}
 
 
-def step_result(status, records, traps, reason=None, reply_shapes=()):
+def step_result(status, records, traps, reason=None, reply_shapes=(), **detail):
     result = _StepResult((status, records, traps))
     result.reason = reason
     result.reply_shapes = tuple(reply_shapes)
+    result.detail = {key: value for key, value in detail.items() if value is not None}
     return result
+
+
+# A failed step saves the class of its exception and the stage it failed in. These
+# are the only parts of a failure a saved cell keeps: never a message, URL, query or
+# reply. A provider's own error status has no exception: it saves `ProviderError`.
+STAGES = ("search", "post_step", "extract", "poll", "timeout")
+WRITER_FILTERS = ("secret", "unsafe_text")
+_FAILED = frozenset({"failed", "timeout", "rate_limited", "refused"})
+_CLASS_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,63}", re.ASCII)
+
+
+def _saved_detail(detail):
+    """The whitelisted, content-free part of a step's failure detail."""
+    saved = {}
+    name = detail.get("error_class")
+    if isinstance(name, str) and _CLASS_NAME.fullmatch(name):
+        saved["error_class"] = name
+    stage = detail.get("stage")
+    if stage in STAGES:
+        saved["stage"] = stage
+        limit = detail.get("timeout_seconds")
+        if (
+            stage == "timeout"
+            and type(limit) in (int, float)
+            and 0 < limit < float("inf")
+        ):
+            saved["timeout_seconds"] = limit
+    if detail.get("filter") in WRITER_FILTERS:
+        saved["filter"] = detail["filter"]
+    return saved
+
+
+def _reason_detail(reason):
+    """Class and stage implied by a returned failure's reason code alone."""
+    if reason == "extractor_invalid_claims":
+        return {"error_class": "InvalidExtractorClaims", "stage": "extract"}
+    stage = "search"
+    if isinstance(reason, str):
+        if reason.startswith(("poll_", "async_", "run_")):
+            stage = "poll"
+        elif reason.startswith("post_step_"):
+            stage = "post_step"
+        if reason in {"timeout", "poll_timeout", "post_step_timeout"}:
+            stage = "timeout"
+    return {"error_class": "ProviderError", "stage": stage}
+
+
+def _raised(exc, default_stage="search"):
+    """Failure detail for an exception: its class, and the stage it was tagged with."""
+    stage = getattr(exc, "persona_stage", None)
+    return {
+        "error_class": exception_class(exc),
+        "stage": stage if stage in STAGES else default_stage,
+        "timeout_seconds": getattr(exc, "timeout_seconds", None),
+    }
+
+
+class WriterFailure:
+    """Why a task has no written queries, for each step that needed them."""
+
+    def __init__(self, reason, *, error_class=None, reply_shapes=(), filter=None):
+        self.reason = reason
+        self.detail = {"error_class": error_class, "filter": filter}
+        self.reply_shapes = tuple(reply_shapes)
+
+    @classmethod
+    def raised(cls, exc):
+        return cls(
+            exc.reason, error_class=exc.error_class, reply_shapes=exc.reply_shapes
+        )
+
+    def result(self, status):
+        return step_result(
+            status, [], [], self.reason, self.reply_shapes, **self.detail
+        )
+
+
+def writer_filter(written, credentials, optouts):
+    """Name the filter that rejects written queries, or None when they are safe."""
+    if credentials.contains_secret(written):
+        return "secret"
+    if any(
+        unsafe_text(text, credentials, optouts)
+        for text in (written["objective"], *written["keyword_queries"])
+    ):
+        return "unsafe_text"
+    return None
+
+
+def write_queries_for(query, writer_profiles, ask, credentials, optouts):
+    """Write one task's shared queries: `(written, failure)`, one of them None.
+
+    Run controls raised by `ask` that are not `ValueError`s pass through.
+    """
+    try:
+        written = write_search_queries(
+            query,
+            writer_profiles,
+            writer=ask,
+            optouts=optouts,
+            safe=lambda text: not unsafe_text(text, credentials, optouts),
+        )
+    except QueryWriterError as exc:
+        return None, WriterFailure.raised(exc)
+    if written is None:
+        return None, None
+    if tripped := writer_filter(written, credentials, optouts):
+        return None, WriterFailure("query_writer_unsafe_output", filter=tripped)
+    return written, None
 
 
 def valid_step_reason(reason):
@@ -617,6 +812,7 @@ def _execute_step(
     sleep,
     *,
     writer_blocked,
+    writer_failure=None,
     current_day=None,
     source_allowed=None,
     source_text_allowed=None,
@@ -631,6 +827,8 @@ def _execute_step(
         if prof.needs_writer and written is None:
             if writer_blocked:
                 raise CallBlocked("query writer blocked")
+            if writer_failure is not None:
+                return writer_failure.result("unavailable")
             return step_result("unavailable", [], [], "query_writer_unavailable")
         search = run_search_arm(
             prof,
@@ -657,6 +855,15 @@ def _execute_step(
             traps,
             reason,
             search.reply_shapes or search.evidence.reply_shapes,
+            **(
+                {
+                    "error_class": search.error_class,
+                    "stage": search.stage,
+                    "timeout_seconds": search.timeout_seconds,
+                }
+                if status in _FAILED
+                else {}
+            ),
         )
     if cell.task not in _STRUCTURED[step]:
         return "not_applicable", [], []
@@ -672,7 +879,7 @@ def _execute_step(
         request_allowed=meter.check_day,
     )
     records, traps = [], []
-    status, reason = "ok", None
+    status, reason, detail = "ok", None, {}
     for account in accounts:
         if step == FIRECRAWL_STRUCTURED and any(
             (_identity(account)[0], kind) not in plan.tools
@@ -698,13 +905,20 @@ def _execute_step(
         except CallBlocked:
             status, reason = "blocked", "call_blocked"
             continue
-        except ArmError:
+        except ArmError as exc:
             if status != "blocked":
                 status, reason = "failed", "arm_error"
+                detail = detail or _raised(exc)
             continue
         records.extend(result.records)
         traps.extend(asdict(trap) for trap in result.traps)
-    return step_result(status, records, traps, None if status == "ok" else reason)
+    return step_result(
+        status,
+        records,
+        traps,
+        None if status == "ok" else reason,
+        **(detail if status == "failed" else {}),
+    )
 
 
 def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None, current_day=None):
@@ -713,6 +927,7 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
     for step in steps:
         usable = False
         outcome = None
+        detail = {}
         try:
             outcome = execute(step)
             status, raw, hits = outcome
@@ -744,14 +959,14 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
             status, reason = "blocked", "call_blocked"
         except CredentialUnavailable:
             status, reason = "unavailable", "credential_unavailable"
-        except ArmError:
-            status, reason = "failed", "arm_error"
-        except PersonaError:
-            status, reason = "failed", "persona_error"
-        except (OSError, URLError):
-            status, reason = "failed", "io_error"
-        except (ValueError, TypeError, KeyError):
-            status, reason = "failed", "invalid_data"
+        except ArmError as exc:
+            status, reason, detail = "failed", "arm_error", _raised(exc)
+        except PersonaError as exc:
+            status, reason, detail = "failed", "persona_error", _raised(exc)
+        except (OSError, URLError) as exc:
+            status, reason, detail = "failed", "io_error", _raised(exc)
+        except (ValueError, TypeError, KeyError) as exc:
+            status, reason, detail = "failed", "invalid_data", _raised(exc)
         saved = {"arm": step, "status": status}
         if status not in {"ok", "not_applicable"}:
             saved["reason"] = reason if valid_step_reason(reason) else "unspecified"
@@ -759,6 +974,14 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
             saved["reason"] = "no_usable_evidence"
         if shapes := getattr(outcome, "reply_shapes", ()):
             saved["reply_shapes"] = list(shapes)
+        detail = {**getattr(outcome, "detail", {}), **detail}
+        if status != "ok" and status != "not_applicable":
+            saved.update(_saved_detail(detail))
+        if status in _FAILED:
+            # Every failed step explains itself: a step that carried no detail gets
+            # the stage its reason code names.
+            for key, value in _reason_detail(saved.get("reason")).items():
+                saved.setdefault(key, value)
         outcomes.append(saved)
         if cell.task != "discovery" and any(
             record["field"] != "creator_name" for record in records.values()
@@ -823,6 +1046,7 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
         (prof.arm_id for prof in writer_profiles if prof.arm_id in remaining),
         RECIPE_ARM,
     )
+    writer_failure = None
     if writer_profiles:
         writer_meter = Meter(ledger, writer_arm, plan.arm_cap, plan.day)
 
@@ -833,19 +1057,14 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
                 raise _WriterInterrupted from exc
 
         try:
-            written = write_search_queries(query, writer_profiles, writer=write)
-            if credentials.contains_secret(written) or any(
-                unsafe_text(text, credentials, plan.study.optouts)
-                for text in (written["objective"], *written["keyword_queries"])
-            ):
-                written = None
+            written, writer_failure = write_queries_for(
+                query, writer_profiles, write, credentials, plan.study.optouts
+            )
         except _WriterInterrupted as exc:
             # A signed-out subscription fails every later call: stop the run.
             if isinstance(exc.__cause__, (ObservationEnded, SubscriptionLoginError)):
                 raise exc.__cause__ from None
             writer_blocked = True
-        except (PersonaError, CredentialUnavailable, ValueError, OSError):
-            pass
     for arm in remaining:
         meter = Meter(ledger, arm, plan.arm_cap, plan.day)
         if arm == writer_arm and writer_profiles:
@@ -866,6 +1085,7 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
                 written,
                 sleep,
                 writer_blocked=writer_blocked,
+                writer_failure=writer_failure,
             )
 
         result = _cell_result(plan, cell, arm, execute, meter, credentials)
