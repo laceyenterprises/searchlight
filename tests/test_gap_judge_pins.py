@@ -13,6 +13,7 @@ from sew.gap.calibrate import CalibrationError, calibrate, load_calibration
 from sew.gap.judges import default_brief_judges, judge_manifest
 from sew.gap.runner import run
 from sew.judge import Judge
+from sew.live_harness import ProcessOutcome
 from sew.runner import RunnerError
 from test_bakeoff_report import PRICES
 
@@ -293,7 +294,7 @@ def test_config_model_is_enforced_after_battery_compatibility_check(battery, mon
     def spawn(argv, *, cwd, **kwargs):
         spawned_models.append(argv[argv.index("--model") + 1])
         (cwd / "last.txt").write_text('{"dimensions": {}}')
-        return SimpleNamespace(events=[], budget_killed=False, timed_out=False, exit_code=0)
+        return ProcessOutcome(exit_code=0)
 
     def grade(task, directory, root, wheelhouse, judges):
         config.write_text('model = "gpt-6.1-terra"\n')

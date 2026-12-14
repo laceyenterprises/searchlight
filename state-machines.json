@@ -905,7 +905,8 @@
     ],
     "judge_transport.py": [
       "outcome = spawn_and_capture(argv, prompt=prompt, cwd=cwd, env=child_env, limits=LiveLimits(timeout_seconds, min(30, timeout_seconds), max_total_tokens), protocol=protocol)",
-      "outcome.exit_code != 0"
+      "outcome.exit_code != 0",
+      "outcome.spawn_errno != errno.EAGAIN"
     ],
     "agent_lane.py": [
       "body.get('status') != 'completed'",
@@ -1009,6 +1010,7 @@
       "outcome.ready_at is not None",
       "outcome.running_tokens = sum(usage_seen.values())",
       "outcome.running_tokens > limits.max_total_tokens",
+      "outcome.spawn_errno = exc.errno",
       "outcome.spawn_error = f'{type(exc).__name__}: {exc.strerror or exc}'",
       "outcome.spawn_error = remove_token(outcome.spawn_error)",
       "outcome.spawn_error is not None",
@@ -1396,16 +1398,24 @@
       "status: str"
     ],
     "persona/run.py": [
+      "outcome = execute(step)",
       "records, traps, outcomes = ({}, [], [])",
       "records, traps, outcomes = collect_steps(plan, cell, steps, execute, credentials, benchmark_arm=arm)",
       "status != 'blocked'",
-      "status = 'blocked'",
-      "status = 'failed'",
-      "status = 'ok'",
       "status = 'ok' if records else outcomes[-1]['status']",
-      "status = 'unavailable'",
+      "status = _status(search.status)",
+      "status == 'ok'",
       "status in {'ok', 'unavailable', 'timeout', 'rate_limited', 'refused'}",
-      "status, raw, hits = execute(step)",
+      "status not in {'ok', 'not_applicable'}",
+      "status, raw, hits = outcome",
+      "status, reason = ('blocked', 'call_blocked')",
+      "status, reason = ('blocked', reason or 'tool_not_approved')",
+      "status, reason = ('failed', 'arm_error')",
+      "status, reason = ('failed', 'invalid_data')",
+      "status, reason = ('failed', 'io_error')",
+      "status, reason = ('failed', 'persona_error')",
+      "status, reason = ('ok', None)",
+      "status, reason = ('unavailable', 'credential_unavailable')",
       "status: status"
     ],
     "persona/importer.py": [
@@ -1432,7 +1442,10 @@
     ],
     "persona/report.py": [
       "CELL_STATUSES = {'graded', 'partial', 'ungraded'}",
-      "row['status'] in {'graded', 'partial'}"
+      "name, status = (step.get('arm'), step.get('status'))",
+      "row['status'] in {'graded', 'partial'}",
+      "status == 'not_applicable'",
+      "status == 'ok'"
     ],
     "topic/brief.py": [
       "sources[c['url']]['capture_status'] != 'captured'"

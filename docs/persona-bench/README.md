@@ -12,7 +12,8 @@ Teams that build a public voice, plan content or pick accounts to reach start wi
 Every vendor claims to answer these questions. PRB measures which one does.
 
 PRB has three parts. The **bench** sends every arm (one service, with its request frozen in a profile) the same
-persona research tasks on the same day. It grades every answer against reference values captured that day. The
+persona research tasks on the same day. It grades every answer against reference values captured that day, and a
+blind judge, on a subscription harness or on a pinned API model, grades what a reference cannot settle. The
 **tool**, `sew persona research`, turns a persona spec into a research pack. Its default **recipe** is the set of arms
 that won each task in the newest published study. The recipe is also graded as an arm, `recipe.default`, so every
 study shows whether the mix beats every single vendor.
@@ -185,10 +186,10 @@ study merges.
   truth.jsonl          reference values with field, subject, value, as_of, source URL and tier
   public-pages.json    content hashes of the public pages the reference fetcher read
   manifest.json        set, profile and recipe digests, observation date, extractor model, caps
-  cells/<cell>/<arm>.json   each cell's filtered request, allowed evidence, cost and latency
+  cells/<cell>/<arm>.json   each cell's filtered request, allowed evidence, per-step status and reason code, cost and latency
   imports.json         imported arms
-  grading/             inputs.json (pinned grading inputs), calls/ (one file per model call),
-                       grading.json (seed, scores, ungraded work)
+  grading/             inputs.json (pinned grading inputs and roles), calls/ (attempts and cached answer per request key),
+                       grading.json (seed, scores, recorded attempts and accepted answers per role, ungraded work)
   report/              the result bundle
 ```
 

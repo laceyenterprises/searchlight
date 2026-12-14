@@ -1,15 +1,21 @@
 """Offline grading fixtures use synthetic public profiles and recorded responses."""
 
 from dataclasses import asdict, replace
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
+import errno
 import json
 from pathlib import Path
+import re
+import subprocess
+import sys
+from types import SimpleNamespace
 
 import pytest
 from conftest import FakeModel, Transport
 
 from sew import cli
+from sew.judge_transport import HarnessJudgeTransport, JudgeTransportError
 from sew.persona import billing, grade
 from sew.persona.catalog import load_study_set, study_digest
 from sew.persona.first_party import parse_job_board
@@ -104,7 +110,7 @@ def study(monkeypatch):
     )
 
 
-def make_run(directory, study, arms, families, refs=()):
+def make_run(directory, study, arms, families, refs=(), *, max_usd="150"):
     directory.mkdir(exist_ok=True)
     cells = {cell.task: cell for cell in study_cells(study) if cell.task in families}
     atomic_write_json(
@@ -112,7 +118,7 @@ def make_run(directory, study, arms, families, refs=()):
         {
             "set_sha256": study_digest(study),
             "observation_date": DAY.isoformat(),
-            "max_usd": "150",
+            "max_usd": max_usd,
             "x_request_max_usd": "0",
             "arm_max_usd": "150",
             "extractor_model": MODEL,
@@ -128,7 +134,7 @@ def make_run(directory, study, arms, families, refs=()):
         (directory / "truth.jsonl").write_text(
             "".join(json.dumps(asdict(row)) + "\n" for row in refs)
         )
-    return cells, StudyLedger(directory, max_usd="150")
+    return cells, StudyLedger(directory, max_usd=max_usd)
 
 
 def make_cell(directory, cell, arm, claims, *, traps=()):
@@ -636,3 +642,667 @@ def test_cli_grade_parses_arguments_and_refuses_unapproved_live_invocation(
     assert cli.build_parser().parse_args(argv).seed == 9
     assert cli.main(argv) == 2
     assert "can make paid calls" in capsys.readouterr().err
+
+
+class HarnessStub:
+    """A subscription harness transport: payload in, one JSON object out."""
+
+    def __init__(self, seen, *, fail=False):
+        self.model, self.seen, self.fail = PersonaModel(seen), seen, fail
+
+    def __call__(self, payload, *, before_dispatch):
+        before_dispatch()
+        if self.fail:
+            raise ValueError("response_not_json: private vendor text")
+        return self.model(payload)
+
+
+def harness_run(directory, study, *, fail=False, **kwargs):
+    """Grade with both roles on a stub harness and no OpenAI credential."""
+    seen, made = [], []
+
+    def factory(harness, model):
+        made.append((harness, model))
+        return HarnessStub(seen, fail=fail)
+
+    options = {
+        "judge_harness": "claude-code",
+        "judge_model": "judge-fixture-1",
+        "extractor_harness": "codex",
+        "extractor_model": "extract-fixture-2",
+        "harness_transport": factory,
+        "extractor": None,
+        "judge": None,
+        "transport": BlueskyTransport(),
+        "read_page": lambda _: "public profile 150,000 followers",
+    }
+    result, _ = run_grade(directory, study, **(options | kwargs))
+    return result, seen, made
+
+
+def harness_study(tmp_path, study, arms=("exa.search", "exa.people")):
+    cells, ledger = make_run(tmp_path, study, list(arms), {"discovery", "content"})
+    for arm in arms:
+        make_cell(tmp_path, cells["discovery"], arm, [("followers", 1, PROFILE_A)])
+        make_cell(tmp_path, cells["content"], arm, [("format", "video", PROFILE_A)])
+    return ledger
+
+
+def test_harness_grading_needs_no_openai_credential_and_reserves_nothing(
+    tmp_path, study
+):
+    ledger = harness_study(tmp_path, study)
+    result, seen, made = harness_run(tmp_path, study)
+    # run_grade's resolver has no environment: no OpenAI credential exists.
+    assert made == [("claude-code", "judge-fixture-1"), ("codex", "extract-fixture-2")]
+    assert {row["status"] for row in result["cells"]} == {"graded"}
+    assert ledger.total() == Decimal(0)
+    assert all(row["grading_cost_usd"] == 0 for row in result["cells"])
+    record = result["grading"]
+    assert record["basis"] == "subscription"
+    assert record["roles"]["judge"] == {
+        "harness": "claude-code",
+        "model": "judge-fixture-1",
+        "calls": 4,
+        "attempts": 4,
+        "usd": 0.0,
+    }
+    assert record["roles"]["extractor"] == {
+        "harness": "codex",
+        "model": "extract-fixture-2",
+        "calls": 1,
+        "attempts": 1,
+        "usd": 0.0,
+    }
+    assert len(seen) == 5
+
+
+def test_inputs_pin_harness_and_model_and_resume_refuses_another_judge(
+    tmp_path, study
+):
+    harness_study(tmp_path, study)
+    result, seen, _ = harness_run(tmp_path, study)
+    pin = json.loads((tmp_path / "grading" / "inputs.json").read_text())
+    assert pin["judge"] == {"harness": "claude-code", "model": "judge-fixture-1"}
+    assert pin["grading_extractor"] == {"harness": "codex", "model": "extract-fixture-2"}
+    # The run's own extractor stays recorded beside the grading extractor.
+    assert pin["extractor"] == MODEL
+    assert result["judge"] == pin["judge"]
+    repeated, again, _ = harness_run(tmp_path, study, seed=None)
+    assert not again and repeated == result
+    for change in (
+        {"judge_model": "judge-fixture-9"},
+        {"judge_harness": "codex"},
+        {"extractor_model": "extract-fixture-9"},
+        {"extractor_harness": "claude-code"},
+    ):
+        with pytest.raises(PersonaError, match="inputs changed"):
+            harness_run(tmp_path, study, seed=None, **change)
+    api = PersonaModel([])
+    with pytest.raises(PersonaError, match="inputs changed"):
+        run_grade(tmp_path, study, seed=None, extractor=api, judge=api)
+
+
+def test_harness_judge_payload_is_blind_and_framed(tmp_path, study):
+    harness_study(tmp_path, study)
+    # Evidence that names a vendor or an arm reaches the judge redacted.
+    page = "public profile 150,000 followers found by Exa, Brave, Claude and exa.search"
+    _, seen, _ = harness_run(tmp_path, study, read_page=lambda _: page)
+    assert any("[redacted]" in json.dumps(payload) for payload in seen)
+    for payload in seen:
+        assert payload["framing"] == billing.MODEL_FRAMING
+    text = json.dumps(seen).casefold()
+    for name in (
+        "exa.search",
+        "exa.people",
+        "exa",
+        "brave",
+        "parallel",
+        "openai",
+        "anthropic",
+        "claude",
+        "codex",
+    ):
+        assert not re.search(rf"(?<![\w]){re.escape(name)}(?![\w])", text)
+
+
+def test_harness_roles_are_independent(tmp_path, study):
+    harness_study(tmp_path, study)
+    api = PersonaModel([])
+    result, seen, made = harness_run(
+        tmp_path, study, extractor_harness=None, extractor_model=None, extractor=api
+    )
+    assert made == [("claude-code", "judge-fixture-1")]
+    assert result["grading"]["basis"] == "mixed"
+    assert result["grading"]["roles"]["extractor"] == {
+        "model": MODEL,
+        "calls": 1,
+        "attempts": 1,
+        "usd": 0.01,
+    }
+    assert "grading_extractor" not in json.loads(
+        (tmp_path / "grading" / "inputs.json").read_text()
+    )
+
+
+def test_harness_role_needs_a_model_and_a_transport(tmp_path, study):
+    harness_study(tmp_path, study)
+    with pytest.raises(PersonaError, match="judge harness needs a pinned model"):
+        harness_run(tmp_path, study, judge_model=None)
+    with pytest.raises(PersonaError, match="extractor harness needs a pinned model"):
+        harness_run(tmp_path, study, extractor_model="bad model!")
+    with pytest.raises(PersonaError, match="needs a harness transport"):
+        harness_run(tmp_path, study, harness_transport=None)
+    with pytest.raises(PersonaError, match="needs an extractor harness"):
+        run_grade(tmp_path, study, extractor_model="extract-fixture-2")
+
+
+def test_invalid_harness_reply_fails_the_call_like_a_bad_api_reply(tmp_path, study):
+    harness_study(tmp_path, study)
+    result, seen, _ = harness_run(tmp_path, study, fail=True)
+    assert not seen
+    assert {row["status"] for row in result["cells"]} == {"ungraded"}
+    assert {row["reason"] for row in result["cells"]} == {
+        "grading_evidence_or_model_unavailable"
+    }
+    assert "private vendor text" not in json.dumps(result)
+    roles = result["grading"]["roles"]
+    assert roles["judge"]["attempts"] == 2 and roles["judge"]["calls"] == 0
+    assert roles["extractor"]["attempts"] == 1 and roles["extractor"]["calls"] == 0
+
+    resumed, _, _ = harness_run(tmp_path, study)
+    roles = resumed["grading"]["roles"]
+    assert roles["judge"]["attempts"] == 6 and roles["judge"]["calls"] == 4
+    assert roles["extractor"]["attempts"] == 2 and roles["extractor"]["calls"] == 1
+    repeated, seen, _ = harness_run(tmp_path, study, seed=None)
+    assert not seen
+    assert repeated == resumed
+
+
+def test_paid_invalid_json_persists_before_a_successful_resume(tmp_path, study):
+    arm = "exa.search"
+    cells, _ = make_run(tmp_path, study, [arm], {"discovery"})
+    make_cell(tmp_path, cells["discovery"], arm, [("followers", 1, PROFILE_A)])
+    resolver = CredentialResolver(environ={"SEW_OPENAI_API_KEY": "fixture-model-key"})
+
+    class ModelTransport:
+        def request(self, method, url, *, headers, json_body, timeout_seconds):
+            path, = (tmp_path / "grading" / "calls").glob("*.json")
+            saved = json.loads(path.read_text())
+            assert saved["role"] == "judge" and saved["attempts"] == 1
+            assert saved["usd"] > 0 and "answer" not in saved
+            return HttpResponse(200, {
+                "usage": {"prompt_tokens": 1, "completion_tokens": 1},
+                "choices": [{"message": {"content": "invalid JSON"}}],
+            })
+
+    result, _ = run_grade(
+        tmp_path, study, judge=None, resolver=resolver, transport=ModelTransport(),
+        read_page=lambda _: "public profile",
+    )
+    role = result["grading"]["roles"]["judge"]
+    assert role["attempts"] == 1 and role["calls"] == 0 and role["usd"] > 0
+    resumed, seen = run_grade(tmp_path, study, read_page=lambda _: "public profile")
+    role = resumed["grading"]["roles"]["judge"]
+    assert len(seen) == 1 and role["attempts"] == 2 and role["calls"] == 1
+    assert role["usd"] > 0.01
+
+
+@pytest.mark.parametrize("write_failure", ["before_dispatch", "after_dispatch", "utc_rollover"])
+def test_paid_grading_reconciles_attempt_write_failure(
+    tmp_path, study, monkeypatch, write_failure
+):
+    arm, cap = "exa.search", "0.006"
+    cells, ledger = make_run(tmp_path, study, [arm], {"discovery"}, max_usd=cap)
+    make_cell(tmp_path, cells["discovery"], arm, [("followers", 1, PROFILE_A)])
+    reservations = []
+    dispatched = []
+
+    class ModelTransport:
+        def request(self, *_args, **_kwargs):
+            dispatched.append(True)
+            return HttpResponse(
+                200,
+                {
+                    "usage": {"prompt_tokens": 10, "completion_tokens": 10},
+                    "choices": [
+                        {
+                            "message": {
+                                "content": json.dumps(
+                                    {
+                                        "verified": True,
+                                        "relevance": 3,
+                                        "followers": 1,
+                                    }
+                                )
+                            }
+                        }
+                    ],
+                },
+            )
+
+    def fail_attempt_write(path, record):
+        if write_failure == "utc_rollover" and reservations:
+            return atomic_write_json(path, record)
+        if path.parent.name == "calls" and (
+            ("answer" in record) == (write_failure == "after_dispatch")
+        ):
+            if dispatched:
+                assert ledger.total() == Decimal("0.00002")
+            else:
+                assert Decimal(cap) / 2 < ledger.total() <= Decimal(cap)
+            reservations.extend(record["reservation_ids"])
+            if write_failure == "utc_rollover":
+                atomic_write_json(path, record)
+                patch.setattr(billing, "today", lambda: DAY + timedelta(days=1))
+                return
+            raise OSError("fixture attempt write failure")
+        atomic_write_json(path, record)
+
+    options = {
+        "max_usd": cap,
+        "judge": None,
+        "resolver": CredentialResolver(
+            environ={"SEW_OPENAI_API_KEY": "fixture-model-key"}
+        ),
+        "transport": ModelTransport(),
+        "read_page": lambda _: "public profile",
+    }
+    with monkeypatch.context() as patch:
+        patch.setattr(grade, "atomic_write_json", fail_attempt_write)
+        first, _ = run_grade(tmp_path, study, **options)
+    assert first["cells"][0]["status"] == "ungraded"
+    if write_failure == "utc_rollover":
+        assert first["cells"][0]["reason"] == "observation_day_ended"
+        assert first["grading"]["roles"]["judge"]["attempts"] == 0
+    previous = Decimal("0.00002") if write_failure == "after_dispatch" else Decimal(0)
+    assert len(dispatched) == int(bool(previous))
+    assert ledger.reservation_total(reservations) == ledger.total() == previous
+
+    result, _ = run_grade(tmp_path, study, **options)
+    charge = previous + Decimal("0.00002")
+    assert len(dispatched) == int(bool(previous)) + 1
+    assert result["cells"][0]["status"] == "graded"
+    assert result["grading"]["roles"]["judge"]["attempts"] == len(dispatched)
+    assert result["grading"]["roles"]["judge"]["usd"] == pytest.approx(float(charge))
+    assert Decimal(result["study_committed_usd"]) == ledger.total() == charge
+
+    reads = []
+    reservation_balances = StudyLedger.reservation_balances
+
+    def read_balances(self, attempts):
+        reads.append(set(attempts))
+        return reservation_balances(self, attempts)
+
+    monkeypatch.setattr(StudyLedger, "reservation_balances", read_balances)
+    cached, _ = run_grade(tmp_path, study, **options)
+    assert cached == result
+    assert len(reads) == 1
+
+
+def test_pending_grading_reservation_is_recovered_without_releasing_dispatched_budget(
+    tmp_path,
+):
+    ledger = StudyLedger(tmp_path, max_usd=2)
+    pending = ledger.reserve("exa.search", 1, grading_call="before-call-file")
+    dispatched = ledger.reserve("exa.search", 1, grading_call="before-http")
+    ledger.begin_grading_dispatch(dispatched)
+
+    resumed = StudyLedger(tmp_path, max_usd=2)
+    resumed.skip_grading_dispatch()
+    assert resumed.reservation_balances([pending, dispatched]) == {
+        pending: (Decimal(0), True),
+        dispatched: (Decimal(1), False),
+    }
+    assert resumed.total() == Decimal(1)
+
+
+def test_harness_auth_is_pinned_before_cached_grading_answers_can_be_reused(
+    tmp_path, study
+):
+    harness_study(tmp_path, study)
+    seen = []
+    auth = "account"
+
+    def factory(*_):
+        transport = HarnessStub(seen)
+        transport.harness_auth = auth
+        return transport
+
+    first, _, _ = harness_run(tmp_path, study, harness_transport=factory)
+    calls = len(seen)
+    inputs_path = tmp_path / "grading" / "inputs.json"
+    inputs = grade.read_json(inputs_path)
+    assert inputs.pop("grading_auth") == {"harness_auth": "account"}
+    atomic_write_json(inputs_path, inputs)
+    compatible, _, _ = harness_run(tmp_path, study, harness_transport=factory)
+    assert compatible == first and len(seen) == calls
+
+    auth = "broker"
+    with pytest.raises(PersonaError, match="grading inputs changed"):
+        harness_run(tmp_path, study, harness_transport=factory)
+    assert len(seen) == calls
+    assert grade.read_json(inputs_path)["grading_auth"] == {"harness_auth": "account"}
+
+
+def test_harness_grading_keeps_the_frozen_set_refusal(tmp_path, study):
+    harness_study(tmp_path, study)
+    manifest = json.loads((tmp_path / "manifest.json").read_text())
+    atomic_write_json(tmp_path / "manifest.json", {**manifest, "set_sha256": "0" * 64})
+    with pytest.raises(PersonaError, match="frozen study set"):
+        harness_run(tmp_path, study)
+
+
+def test_without_harness_flags_pins_and_ledger_are_unchanged(tmp_path, study):
+    ledger = harness_study(tmp_path, study)
+    result, seen = run_grade(
+        tmp_path,
+        study,
+        transport=BlueskyTransport(),
+        read_page=lambda _: "public profile 150,000 followers",
+    )
+    pin = json.loads((tmp_path / "grading" / "inputs.json").read_text())
+    assert set(pin) == {"version", "seed", "extractor", "judge", "truth_sha256"}
+    assert pin["extractor"] == pin["judge"] == MODEL
+    assert ledger.total() > 0
+    assert result["grading"]["basis"] == "api"
+    assert result["grading"]["roles"]["judge"] == {
+        "model": MODEL,
+        "calls": 4,
+        "attempts": 4,
+        "usd": pytest.approx(0.04),
+    }
+    # A pinned API model that differs from the run's is still refused.
+    other = PersonaModel([])
+    other.model_id = "another-model"
+    with pytest.raises(PersonaError, match="must match the pinned model IDs"):
+        run_grade(tmp_path, study, seed=None, judge=other)
+
+
+def _cli_grade(monkeypatch, tmp_path, study, *flags):
+    from sew.persona import catalog, grade as grade_module
+
+    seen = {}
+    monkeypatch.setenv(cli.LIVE_ENV, "1")
+    monkeypatch.setattr(catalog, "load_set", lambda _set_id: study)
+    monkeypatch.setattr(
+        grade_module,
+        "grade_run",
+        lambda *_a, **kwargs: seen.update(kwargs) or {"cells": []},
+    )
+    code = cli.main(
+        ["persona", "grade", "--set", "synthetic-study", "--run-dir", str(tmp_path)]
+        + ["--max-usd", "150", *flags]
+    )
+    return code, seen
+
+
+def test_cli_without_harness_flags_keeps_the_api_path(monkeypatch, tmp_path, study):
+    code, seen = _cli_grade(monkeypatch, tmp_path, study, "--seed", "72")
+    assert code == 0
+    assert seen["judge_harness"] is None and seen["extractor_harness"] is None
+    assert seen["harness_transport"] is None
+    assert seen["judge_model"] is None and seen["extractor_model"] is None
+
+
+def test_cli_harness_flags_build_json_contract_transports(
+    monkeypatch, tmp_path, study
+):
+    built = []
+
+    class Transport:
+        def __init__(self, **kwargs):
+            built.append(kwargs)
+
+    monkeypatch.setattr(cli, "HarnessJudgeTransport", Transport)
+    monkeypatch.setattr(cli.broker_auth, "auth_source", lambda selected: selected)
+    code, seen = _cli_grade(
+        monkeypatch,
+        tmp_path,
+        study,
+        "--judge-harness", "claude-code",
+        "--judge-model", "judge-fixture-1",
+        "--extractor-harness", "codex",
+        "--extractor-model", "extract-fixture-2",
+        "--harness-auth", "broker",
+        "--claude-broker-provider", "claude-code-corp",
+        "--judge-timeout-seconds", "45",
+    )
+    assert code == 0
+    assert seen["judge_harness"] == "claude-code"
+    assert seen["extractor_harness"] == "codex"
+    seen["harness_transport"]("codex", "extract-fixture-2")
+    assert built == [
+        {
+            "harness_id": "codex",
+            "model_id": "extract-fixture-2",
+            "contract": "json",
+            "harness_auth": "broker",
+            "claude_broker_provider": None,
+            "timeout_seconds": 45.0,
+            "retry_non_json": False,
+            "subscription_only": True,
+        }
+    ]
+    seen["harness_transport"]("claude-code", "judge-fixture-1")
+    assert built[1]["claude_broker_provider"] == "claude-code-corp"
+
+
+@pytest.mark.parametrize("value", ["nan", "inf", "0", "-1"])
+def test_cli_refuses_an_invalid_grading_timeout(monkeypatch, tmp_path, study, capsys, value):
+    code, seen = _cli_grade(
+        monkeypatch, tmp_path, study, "--judge-harness", "claude-code",
+        "--judge-model", "judge-fixture-1", "--judge-timeout-seconds", value,
+    )
+    assert code == 2 and not seen
+    assert "finite and strictly positive" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("auth", ["account", "broker", "api-login"])
+def test_subscription_transport_uses_only_subscription_credentials(monkeypatch, tmp_path, auth):
+    from sew import judge_transport
+    from sew.live_harness import BIN_ENV
+
+    child = tmp_path / "claude-fixture"
+    child.write_text(
+        f"#!{sys.executable}\n"
+        "import json, os, sys\n"
+        "assert all(key not in os.environ for key in ('ANTHROPIC_API_KEY', "
+        "'OPENAI_API_KEY', 'ANTHROPIC_BASE_URL', 'OPENAI_BASE_URL'))\n"
+        "assert sys.argv[sys.argv.index('--setting-sources') + 1] == ''\n"
+        f"mode = {auth!r}\n"
+        "assert os.environ.get('ANTHROPIC_AUTH_TOKEN') == "
+        "('fixture-broker-token' if mode == 'broker' else None)\n"
+        "if 'auth' in sys.argv:\n"
+        "    assert mode != 'broker'\n"
+        "    print(json.dumps(dict(loggedIn=True, apiProvider='firstParty', "
+        "authMethod='apiKey' if mode == 'api-login' else 'claude.ai', "
+        "subscriptionType='max')))\n"
+        "else:\n"
+        "    assert mode != 'api-login'\n"
+        "    prompt = sys.stdin.read()\n"
+        "    assert 'output requirements in instructions if response_contract is absent' in prompt\n"
+        "    assert json.loads(prompt.split('\\n', 1)[1])['instructions'] == 'Return an empty object.'\n"
+        "    print(json.dumps(dict(type='result', subtype='success', result='{}')))\n",
+        encoding="utf-8",
+    )
+    child.chmod(0o700)
+    monkeypatch.setenv(BIN_ENV["claude-code"], str(child))
+    for key in (
+        "ANTHROPIC_API_KEY",
+        "OPENAI_API_KEY",
+        "ANTHROPIC_AUTH_TOKEN",
+        "ANTHROPIC_BASE_URL",
+        "OPENAI_BASE_URL",
+    ):
+        monkeypatch.setenv(key, "inherited-fixture")
+    selected = "broker" if auth == "broker" else "account"
+    monkeypatch.setattr(judge_transport.broker_auth, "auth_source", lambda _: selected)
+    monkeypatch.setattr(
+        judge_transport.broker_auth,
+        "claude_code_env",
+        lambda *_a, **_kw: {"ANTHROPIC_AUTH_TOKEN": "fixture-broker-token"},
+    )
+    transport = HarnessJudgeTransport(
+        "claude-code",
+        "judge-fixture-1",
+        contract="json",
+        retry_non_json=False,
+        harness_auth=selected,
+        subscription_only=True,
+    )
+    if auth == "api-login":
+        with pytest.raises(JudgeTransportError, match="subscription_login_required"):
+            transport({})
+    else:
+        assert transport({"instructions": "Return an empty object."}) == {}
+
+
+@pytest.mark.parametrize(
+    ("scenario", "reason"),
+    [
+        ("eagain", None),
+        ("model_eagain", None),
+        ("timeout", None),
+        ("account_rollover", "observation_day_ended"),
+        ("broker_rollover", "observation_day_ended"),
+        ("exhausted", "subscription_login_check_transient_failure"),
+        ("logged_out", "subscription_login_required"),
+    ],
+)
+def test_cli_subscription_dispatch_after_auth(
+    monkeypatch, tmp_path, study, agent_os_host, scenario, reason
+):
+    from sew import judge_transport
+    from sew.live_harness import BIN_ENV
+    from sew.persona import catalog
+
+    arm = "exa.search"
+    cells, ledger = make_run(tmp_path, study, [arm], {"discovery"})
+    make_cell(tmp_path, cells["discovery"], arm, [("followers", 1, PROFILE_A)])
+    dispatched = tmp_path / "model-dispatched"
+    child = tmp_path / "claude-fixture"
+    child.write_text(
+        f"#!{sys.executable}\n"
+        "import json, sys\n"
+        "from pathlib import Path\n"
+        "if 'auth' in sys.argv:\n"
+        f"    print(json.dumps(dict(loggedIn={scenario != 'logged_out'!r}, "
+        "authMethod='claude.ai', apiProvider='firstParty', subscriptionType='max')))\n"
+        f"    sys.exit({int(scenario == 'logged_out')})\n"
+        f"Path({str(dispatched)!r}).touch()\n"
+        "assert 'output requirements in instructions' in sys.stdin.read()\n"
+        "answer = dict(verified=True, relevance=3, followers=1)\n"
+        "print(json.dumps(dict(type='result', subtype='success', result=json.dumps(answer))))\n",
+        encoding="utf-8",
+    )
+    child.chmod(0o700)
+    day = DAY
+    elapsed = 0.0
+    auth_calls = []
+    broker_calls = []
+    run = subprocess.run
+    popen = subprocess.Popen
+    model_launches = []
+
+    def launch(argv, **kwargs):
+        if argv[0] == str(child) and "auth" not in argv:
+            model_launches.append(argv)
+            if scenario == "model_eagain" and len(model_launches) == 1:
+                raise BlockingIOError(errno.EAGAIN, "fixture model launch failure")
+        return popen(argv, **kwargs)
+
+    def auth_run(argv, **kwargs):
+        nonlocal day, elapsed
+        if argv[0] != str(child) or "auth" not in argv:
+            return run(argv, **kwargs)
+        auth_calls.append(kwargs["timeout"])
+        if len(auth_calls) == 1:
+            if scenario == "eagain":
+                raise BlockingIOError(errno.EAGAIN, "fixture launch failure")
+            if scenario in {"timeout", "exhausted"}:
+                if scenario == "exhausted":
+                    elapsed += kwargs["timeout"]
+                raise subprocess.TimeoutExpired(argv, kwargs["timeout"])
+        result = run(argv, **kwargs)
+        if scenario == "account_rollover":
+            day += timedelta(days=1)
+        return result
+
+    def broker_env(*_args, provider, **_kwargs):
+        nonlocal day
+        broker_calls.append(provider)
+        if scenario != "broker_rollover":
+            pytest.fail("explicit account auth tried the unavailable default broker")
+        day += timedelta(days=1)
+        return {"ANTHROPIC_AUTH_TOKEN": "fixture-broker-token"}
+
+    monkeypatch.setenv(cli.LIVE_ENV, "1")
+    monkeypatch.setenv(BIN_ENV["claude-code"], str(child))
+    monkeypatch.setattr(catalog, "load_set", lambda _: study)
+    original_grade = grade.grade_run
+    monkeypatch.setattr(
+        grade,
+        "grade_run",
+        lambda *a, **kw: original_grade(*a, **kw, read_page=lambda _: "public profile"),
+    )
+    monkeypatch.setattr(billing, "today", lambda: day)
+    monkeypatch.setattr(subprocess, "run", auth_run)
+    monkeypatch.setattr(subprocess, "Popen", launch)
+    monkeypatch.setattr(judge_transport.broker_auth, "claude_code_env", broker_env)
+    if scenario == "exhausted":
+        monkeypatch.setattr(
+            judge_transport, "time", SimpleNamespace(monotonic=lambda: elapsed)
+        )
+    flags = ["--harness-auth", "account"]
+    if scenario == "broker_rollover":
+        flags = ["--harness-auth", "broker", "--claude-broker-provider", "claude-code"]
+    assert (
+        cli.main(
+            [
+                "persona",
+                "grade",
+                "--set",
+                "synthetic-study",
+                "--run-dir",
+                str(tmp_path),
+                "--max-usd",
+                "150",
+                "--judge-harness",
+                "claude-code",
+                "--judge-model",
+                "judge-fixture-1",
+                "--judge-timeout-seconds",
+                "0.08" if scenario == "exhausted" else "30",
+                *flags,
+            ]
+        )
+        == 0
+    )
+    result = grade.read_json(tmp_path / "grading" / "grading.json")
+    assert result["cells"][0].get("reason") == reason
+    assert dispatched.exists() == (reason is None)
+    assert result["grading"]["roles"]["judge"]["attempts"] == int(reason is None)
+    assert result["grading"]["harness_auth"] == flags[1]
+    if scenario == "model_eagain":
+        assert len(model_launches) == 2
+    if scenario == "broker_rollover":
+        assert not auth_calls and broker_calls == ["claude-code"]
+        assert result["grading"]["claude_broker_provider"] == "claude-code"
+    else:
+        assert not broker_calls
+        assert len(auth_calls) == (2 if scenario in {"eagain", "timeout"} else 1)
+    assert ledger.total() == 0
+
+
+def test_cli_refuses_harness_options_without_a_harness_role(
+    monkeypatch, tmp_path, study, capsys
+):
+    for flags in (
+        ("--harness-auth", "account"),
+        ("--claude-broker-provider", "claude-code"),
+        ("--extractor-model", "extract-fixture-2"),
+    ):
+        code, seen = _cli_grade(monkeypatch, tmp_path, study, *flags)
+        assert code == 2 and not seen
+        assert "need --extractor-harness or --judge-harness" in capsys.readouterr().err

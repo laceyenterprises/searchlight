@@ -4,6 +4,8 @@ Observed 2026-12-07 UTC. Each task family has its own ranking and 95% bootstrap 
 
 [Dashboard](dashboard.html) · [Summary data](summary.json) · [Selected recipe](recipe.yaml) · [Methodology](methodology.md) · [Reproduce](reproduce.md)
 
+Grading basis: paid API calls charged to the study ledger. The judge ran `gpt-4.1-mini-2025-04-14` on the paid API (14 recorded attempts, 14 accepted answers). The extractor ran `gpt-4.1-mini-2025-04-14` on the paid API (1 recorded attempt, 1 accepted answer). Dollar totals include only API calls.
+
 ## Discovery
 
 **Verified relevant voices per persona.** Top ranges overlap for exa.people, recipe.default.

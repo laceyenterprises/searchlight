@@ -12,12 +12,13 @@ from sew import cli
 from sew.catalog import module_root
 from sew.persona import billing, run as bench
 from sew.persona.arms import evidence
+from sew.persona.arms.search import Evidence, SearchResult
 from sew.persona.arms.structured import ArmError, ArmResult
 from sew.persona.catalog import load_study_set
 from sew.persona.importer import import_arm
 from sew.persona.policy import PersonaError, PublicAccount
 from sew.persona.spend import StudyLedger
-from sew.providers import CredentialResolver, HttpResponse
+from sew.providers import CredentialResolver, CredentialUnavailable, HttpResponse
 
 FIXTURES = Path(__file__).parent / "fixtures" / "persona"
 DAY = date(2026, 12, 7)
@@ -473,11 +474,14 @@ def test_firecrawl_distinguishes_missing_contracts_from_unsupported_accounts(inp
 
 
 @pytest.mark.parametrize(
-    ("error", "status"),
-    [(ArmError, "failed"), (billing.CallBlocked, "blocked")],
+    ("error", "status", "reason"),
+    [
+        (ArmError, "failed", "arm_error"),
+        (billing.CallBlocked, "blocked", "call_blocked"),
+    ],
 )
 def test_structured_step_keeps_earlier_account_records(
-    inputs, monkeypatch, error, status
+    inputs, monkeypatch, error, status, reason
 ):
     _, directory, _, resolver = inputs
     plan = plan_for(inputs)
@@ -523,7 +527,7 @@ def test_structured_step_keeps_earlier_account_records(
 
     result = bench._cell_result(plan, cell, arm, execute, meter, credentials)
     assert result["status"] == "ok"
-    assert result["steps"] == [{"arm": arm, "status": status}]
+    assert result["steps"] == [{"arm": arm, "status": status, "reason": reason}]
     assert [row["value"] for row in result["records"]] == [12345]
 
 
@@ -608,3 +612,119 @@ def test_bounded_model_reconciles_reported_usage_and_blocks_when_reservation_won
         billing.Meter(ledger, "recipe.default", "0.01", DAY),
     ) == {"claims": []}
     assert ledger.total() == Decimal("0.000044")
+
+
+def _collect(execute):
+    plan = type("Plan", (), {"day": DAY, "optouts": None})()
+    cell = type("Cell", (), {"task": "discovery", "subject": "fixture-persona"})()
+    return bench.collect_steps(plan, cell, ["exa.search"], execute, None)[2]
+
+
+@pytest.mark.parametrize(
+    ("raised", "status", "reason"),
+    [
+        (billing.CallBlocked("raw blocked text"), "blocked", "call_blocked"),
+        (
+            CredentialUnavailable("raw secret-token"),
+            "unavailable",
+            "credential_unavailable",
+        ),
+        (ArmError("raw secret-token"), "failed", "arm_error"),
+        (PersonaError("raw page content"), "failed", "persona_error"),
+        (OSError("raw vendor text"), "failed", "io_error"),
+        (ValueError("raw vendor text"), "failed", "invalid_data"),
+    ],
+)
+def test_failed_step_saves_a_reason_code_never_the_message(raised, status, reason):
+    def execute(step):
+        raise raised
+
+    outcomes = _collect(execute)
+    assert outcomes == [{"arm": "exa.search", "status": status, "reason": reason}]
+    assert "raw" not in json.dumps(outcomes)
+
+
+@pytest.mark.parametrize(
+    ("error", "reason"),
+    [
+        ("extractor_invalid_claims", "extractor_invalid_claims"),
+        ("post_step_http_429", "post_step_http_429"),
+        ("http_503", "http_503"),
+        ("post_step_timeout", "post_step_timeout"),
+        ("missing_credential", "missing_credential"),
+        ("run_failed", "async_run_failed"),
+        ("something the vendor said", "provider_error"),
+        ("http_99999", "provider_error"),
+        (None, "unspecified"),
+    ],
+)
+def test_search_errors_map_into_the_fixed_reason_vocabulary(error, reason):
+    def execute(step):
+        return bench.step_result("failed", [], [], bench.step_reason(error))
+
+    assert _collect(execute)[0]["reason"] == reason
+
+
+@pytest.mark.parametrize("rows", [
+    [],
+    [{
+        "task": "discovery", "persona_or_subject": "fixture-persona",
+        "field": "unknown_field", "value": "ignored", "as_of": None,
+        "source_url": "https://example.com/public",
+    }],
+])
+def test_ok_step_without_usable_evidence_saves_a_reason(rows):
+    assert _collect(lambda step: ("ok", rows, [])) == [
+        {"arm": "exa.search", "status": "ok", "reason": "no_usable_evidence"}
+    ]
+
+
+def test_not_applicable_steps_keep_their_saved_shape():
+    assert _collect(lambda step: ("not_applicable", [], [])) == [
+        {"arm": "exa.search", "status": "not_applicable"}
+    ]
+
+
+def test_a_plain_three_tuple_step_saves_an_unspecified_reason():
+    assert _collect(lambda step: ("failed", [], [])) == [
+        {"arm": "exa.search", "status": "failed", "reason": "unspecified"}
+    ]
+
+
+def test_search_arm_failure_reaches_the_saved_cell(inputs, monkeypatch):
+    _, _, _, resolver = inputs
+    plan = plan_for(inputs)
+    arm = "exa.search"
+    credentials = bench.credentials_for(resolver, plan.profiles)
+    cell = next(cell for cell in plan.cells if cell.task == "discovery")
+    query = bench._task_request(plan, cell, credentials)
+    meter = billing.Meter(None, arm, plan.arm_cap, DAY)
+    monkeypatch.setattr(bench, "search_bounds", lambda _profile: ("0.01",))
+    monkeypatch.setattr(
+        bench,
+        "run_search_arm",
+        lambda *_a, **_k: SearchResult(
+            "failed", "extractor_invalid_claims", Evidence((), ()), {}, 0.0
+        ),
+    )
+
+    def execute(step):
+        return bench._execute_step(
+            plan,
+            cell,
+            step,
+            meter,
+            None,
+            None,
+            credentials,
+            query,
+            None,
+            None,
+            writer_blocked=False,
+        )
+
+    result = bench._cell_result(plan, cell, arm, execute, meter, credentials)
+    assert result["status"] == "failed"
+    assert result["steps"] == [
+        {"arm": arm, "status": "failed", "reason": "extractor_invalid_claims"}
+    ]

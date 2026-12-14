@@ -44,6 +44,7 @@ from .run import (
     Cell,
     _CREDENTIALS,
     _execute_step,
+    step_result,
     _task_request,
     collect_steps,
     credentials_for,
@@ -225,15 +226,15 @@ class _Research:
             prof = self.plan.profiles.get(step)
             credential = prof.credential if prof else _CREDENTIALS[step]
             if credential not in self.credentials.credentials:
-                return "unavailable", [], []
+                return step_result("unavailable", [], [], "missing_credential")
             if (
                 prof
                 and isinstance(self.model, JsonModel)
                 and "openai" not in self.credentials.credentials
             ):
-                return "unavailable", [], []
+                return step_result("unavailable", [], [], "missing_credential")
             if prof and not search_bounds(prof):
-                return "blocked", [], []
+                return step_result("blocked", [], [], "call_blocked")
             # Research can span UTC dates while retaining one spend cap.
             meter = Meter(self.ledger, step, self.cap, day=None)
             if prof and prof.needs_writer:
@@ -257,7 +258,7 @@ class _Research:
                     ):
                         written = candidate
                 if written is None:
-                    return "blocked", [], []
+                    return step_result("blocked", [], [], "query_writer_unavailable")
             return _execute_step(
                 replace(self.plan, day=plan.day),
                 cell,
