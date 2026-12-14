@@ -5,6 +5,7 @@ from datetime import date
 from decimal import Decimal
 import json
 from pathlib import Path
+import re
 
 import pytest
 from conftest import FakeModel, Transport
@@ -636,3 +637,273 @@ def test_cli_grade_parses_arguments_and_refuses_unapproved_live_invocation(
     assert cli.build_parser().parse_args(argv).seed == 9
     assert cli.main(argv) == 2
     assert "can make paid calls" in capsys.readouterr().err
+
+
+class HarnessStub:
+    """A subscription harness transport: payload in, one JSON object out."""
+
+    def __init__(self, seen, *, fail=False):
+        self.model, self.seen, self.fail = PersonaModel(seen), seen, fail
+
+    def __call__(self, payload):
+        if self.fail:
+            raise ValueError("response_not_json: private vendor text")
+        return self.model(payload)
+
+
+def harness_run(directory, study, *, fail=False, **kwargs):
+    """Grade with both roles on a stub harness and no OpenAI credential."""
+    seen, made = [], []
+
+    def factory(harness, model):
+        made.append((harness, model))
+        return HarnessStub(seen, fail=fail)
+
+    options = {
+        "judge_harness": "claude-code",
+        "judge_model": "judge-fixture-1",
+        "extractor_harness": "codex",
+        "extractor_model": "extract-fixture-2",
+        "harness_transport": factory,
+        "extractor": None,
+        "judge": None,
+        "transport": BlueskyTransport(),
+        "read_page": lambda _: "public profile 150,000 followers",
+    }
+    result, _ = run_grade(directory, study, **(options | kwargs))
+    return result, seen, made
+
+
+def harness_study(tmp_path, study, arms=("exa.search", "exa.people")):
+    cells, ledger = make_run(tmp_path, study, list(arms), {"discovery", "content"})
+    for arm in arms:
+        make_cell(tmp_path, cells["discovery"], arm, [("followers", 1, PROFILE_A)])
+        make_cell(tmp_path, cells["content"], arm, [("format", "video", PROFILE_A)])
+    return ledger
+
+
+def test_harness_grading_needs_no_openai_credential_and_reserves_nothing(
+    tmp_path, study
+):
+    ledger = harness_study(tmp_path, study)
+    result, seen, made = harness_run(tmp_path, study)
+    # run_grade's resolver has no environment: no OpenAI credential exists.
+    assert made == [("claude-code", "judge-fixture-1"), ("codex", "extract-fixture-2")]
+    assert {row["status"] for row in result["cells"]} == {"graded"}
+    assert ledger.total() == Decimal(0)
+    assert all(row["grading_cost_usd"] == 0 for row in result["cells"])
+    record = result["grading"]
+    assert record["basis"] == "subscription"
+    assert record["roles"]["judge"] == {
+        "harness": "claude-code",
+        "model": "judge-fixture-1",
+        "calls": 4,
+        "usd": 0.0,
+    }
+    assert record["roles"]["extractor"] == {
+        "harness": "codex",
+        "model": "extract-fixture-2",
+        "calls": 1,
+        "usd": 0.0,
+    }
+    assert len(seen) == 5
+
+
+def test_inputs_pin_harness_and_model_and_resume_refuses_another_judge(
+    tmp_path, study
+):
+    harness_study(tmp_path, study)
+    result, seen, _ = harness_run(tmp_path, study)
+    pin = json.loads((tmp_path / "grading" / "inputs.json").read_text())
+    assert pin["judge"] == {"harness": "claude-code", "model": "judge-fixture-1"}
+    assert pin["grading_extractor"] == {"harness": "codex", "model": "extract-fixture-2"}
+    # The run's own extractor stays recorded beside the grading extractor.
+    assert pin["extractor"] == MODEL
+    assert result["judge"] == pin["judge"]
+    repeated, again, _ = harness_run(tmp_path, study, seed=None)
+    assert not again and repeated == result
+    for change in (
+        {"judge_model": "judge-fixture-9"},
+        {"judge_harness": "codex"},
+        {"extractor_model": "extract-fixture-9"},
+        {"extractor_harness": "claude-code"},
+    ):
+        with pytest.raises(PersonaError, match="inputs changed"):
+            harness_run(tmp_path, study, seed=None, **change)
+    api = PersonaModel([])
+    with pytest.raises(PersonaError, match="inputs changed"):
+        run_grade(tmp_path, study, seed=None, extractor=api, judge=api)
+
+
+def test_harness_judge_payload_is_blind_and_framed(tmp_path, study):
+    harness_study(tmp_path, study)
+    # Evidence that names a vendor or an arm reaches the judge redacted.
+    page = "public profile 150,000 followers found by Exa, Brave, Claude and exa.search"
+    _, seen, _ = harness_run(tmp_path, study, read_page=lambda _: page)
+    assert any("[redacted]" in json.dumps(payload) for payload in seen)
+    for payload in seen:
+        assert payload["framing"] == billing.MODEL_FRAMING
+    text = json.dumps(seen).casefold()
+    for name in (
+        "exa.search",
+        "exa.people",
+        "exa",
+        "brave",
+        "parallel",
+        "openai",
+        "anthropic",
+        "claude",
+        "codex",
+    ):
+        assert not re.search(rf"(?<![\w]){re.escape(name)}(?![\w])", text)
+
+
+def test_harness_roles_are_independent(tmp_path, study):
+    harness_study(tmp_path, study)
+    api = PersonaModel([])
+    result, seen, made = harness_run(
+        tmp_path, study, extractor_harness=None, extractor_model=None, extractor=api
+    )
+    assert made == [("claude-code", "judge-fixture-1")]
+    assert result["grading"]["basis"] == "mixed"
+    assert result["grading"]["roles"]["extractor"] == {
+        "model": MODEL,
+        "calls": 1,
+        "usd": 0.01,
+    }
+    assert "grading_extractor" not in json.loads(
+        (tmp_path / "grading" / "inputs.json").read_text()
+    )
+
+
+def test_harness_role_needs_a_model_and_a_transport(tmp_path, study):
+    harness_study(tmp_path, study)
+    with pytest.raises(PersonaError, match="judge harness needs a pinned model"):
+        harness_run(tmp_path, study, judge_model=None)
+    with pytest.raises(PersonaError, match="extractor harness needs a pinned model"):
+        harness_run(tmp_path, study, extractor_model="bad model!")
+    with pytest.raises(PersonaError, match="needs a harness transport"):
+        harness_run(tmp_path, study, harness_transport=None)
+    with pytest.raises(PersonaError, match="needs an extractor harness"):
+        run_grade(tmp_path, study, extractor_model="extract-fixture-2")
+
+
+def test_invalid_harness_reply_fails_the_call_like_a_bad_api_reply(tmp_path, study):
+    harness_study(tmp_path, study)
+    result, seen, _ = harness_run(tmp_path, study, fail=True)
+    assert not seen
+    assert {row["status"] for row in result["cells"]} == {"ungraded"}
+    assert {row["reason"] for row in result["cells"]} == {
+        "grading_evidence_or_model_unavailable"
+    }
+    assert "private vendor text" not in json.dumps(result)
+
+
+def test_harness_grading_keeps_the_frozen_set_refusal(tmp_path, study):
+    harness_study(tmp_path, study)
+    manifest = json.loads((tmp_path / "manifest.json").read_text())
+    atomic_write_json(tmp_path / "manifest.json", {**manifest, "set_sha256": "0" * 64})
+    with pytest.raises(PersonaError, match="frozen study set"):
+        harness_run(tmp_path, study)
+
+
+def test_without_harness_flags_pins_and_ledger_are_unchanged(tmp_path, study):
+    ledger = harness_study(tmp_path, study)
+    result, seen = run_grade(
+        tmp_path,
+        study,
+        transport=BlueskyTransport(),
+        read_page=lambda _: "public profile 150,000 followers",
+    )
+    pin = json.loads((tmp_path / "grading" / "inputs.json").read_text())
+    assert set(pin) == {"version", "seed", "extractor", "judge", "truth_sha256"}
+    assert pin["extractor"] == pin["judge"] == MODEL
+    assert ledger.total() > 0
+    assert result["grading"]["basis"] == "api"
+    assert result["grading"]["roles"]["judge"] == {
+        "model": MODEL,
+        "calls": 4,
+        "usd": pytest.approx(0.04),
+    }
+    # A pinned API model that differs from the run's is still refused.
+    other = PersonaModel([])
+    other.model_id = "another-model"
+    with pytest.raises(PersonaError, match="must match the pinned model IDs"):
+        run_grade(tmp_path, study, seed=None, judge=other)
+
+
+def _cli_grade(monkeypatch, tmp_path, study, *flags):
+    from sew.persona import catalog, grade as grade_module
+
+    seen = {}
+    monkeypatch.setenv(cli.LIVE_ENV, "1")
+    monkeypatch.setattr(catalog, "load_set", lambda _set_id: study)
+    monkeypatch.setattr(
+        grade_module,
+        "grade_run",
+        lambda *_a, **kwargs: seen.update(kwargs) or {"cells": []},
+    )
+    code = cli.main(
+        ["persona", "grade", "--set", "synthetic-study", "--run-dir", str(tmp_path)]
+        + ["--max-usd", "150", *flags]
+    )
+    return code, seen
+
+
+def test_cli_without_harness_flags_keeps_the_api_path(monkeypatch, tmp_path, study):
+    code, seen = _cli_grade(monkeypatch, tmp_path, study, "--seed", "72")
+    assert code == 0
+    assert seen["judge_harness"] is None and seen["extractor_harness"] is None
+    assert seen["harness_transport"] is None
+    assert seen["judge_model"] is None and seen["extractor_model"] is None
+
+
+def test_cli_harness_flags_build_json_contract_transports(
+    monkeypatch, tmp_path, study
+):
+    built = []
+
+    class Transport:
+        def __init__(self, **kwargs):
+            built.append(kwargs)
+
+    monkeypatch.setattr(cli, "HarnessJudgeTransport", Transport)
+    monkeypatch.setattr(cli, "_claude_provider_auth", lambda _args, _roles: "account")
+    code, seen = _cli_grade(
+        monkeypatch,
+        tmp_path,
+        study,
+        "--judge-harness", "claude-code",
+        "--judge-model", "judge-fixture-1",
+        "--extractor-harness", "codex",
+        "--extractor-model", "extract-fixture-2",
+        "--judge-timeout-seconds", "45",
+    )
+    assert code == 0
+    assert seen["judge_harness"] == "claude-code"
+    assert seen["extractor_harness"] == "codex"
+    seen["harness_transport"]("codex", "extract-fixture-2")
+    assert built == [
+        {
+            "harness_id": "codex",
+            "model_id": "extract-fixture-2",
+            "contract": "json",
+            "harness_auth": "account",
+            "claude_broker_provider": None,
+            "timeout_seconds": 45.0,
+            "retry_non_json": False,
+        }
+    ]
+
+
+def test_cli_refuses_harness_options_without_a_harness_role(
+    monkeypatch, tmp_path, study, capsys
+):
+    for flags in (
+        ("--harness-auth", "account"),
+        ("--claude-broker-provider", "claude-code"),
+        ("--extractor-model", "extract-fixture-2"),
+    ):
+        code, seen = _cli_grade(monkeypatch, tmp_path, study, *flags)
+        assert code == 2 and not seen
+        assert "need --extractor-harness or --judge-harness" in capsys.readouterr().err

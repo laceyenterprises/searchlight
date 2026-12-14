@@ -19,7 +19,14 @@ from .grade import FOLLOWER_LABELS
 from .grade_scores import TIERS
 from .policy import FOLLOWER_FLOOR, OptOuts, PersonaError, identifier, load_optouts
 from .recipe import RECIPE_ARM, recipe_from_pin
-from .run import Cell, cell_path, read_json, recipe_executors, run_lock
+from .run import (
+    Cell,
+    cell_path,
+    read_json,
+    recipe_executors,
+    run_lock,
+    valid_step_reason,
+)
 
 SCHEMA = "sew-persona-summary"
 TASK_LABELS = {
@@ -209,6 +216,61 @@ def select_recipe(summary, pinned, executors):
     }
 
 
+def _judge_id(judge):
+    return judge["model"] if isinstance(judge, dict) else judge
+
+
+def _grading_summary(raw):
+    """The grading basis and per-role calls, or None for a grading that saved none."""
+    if not isinstance(raw, dict):
+        return None
+    roles = {}
+    for name in ("judge", "extractor"):
+        data = raw["roles"][name]
+        role = {"model": data["model"], "calls": int(_number(data["calls"]))}
+        if data.get("harness") is not None:
+            role["harness"] = data["harness"]
+        role["usd"] = _number(float(data["usd"]))
+        roles[name] = role
+    return {"basis": raw["basis"], "roles": roles}
+
+
+def _step_failures(directory, manifest):
+    """Count failed or blocked steps by arm and reason from the saved cells.
+
+    A cell saved before reasons were recorded counts as `not_recorded`.
+    """
+    counts = defaultdict(int)
+    for item in manifest["cells"]:
+        subject = identifier(item["subject"], "persona subject")
+        cell = Cell(item["task"], subject, ())
+        for arm in manifest["arms"]:
+            path = cell_path(directory, cell, arm)
+            if not path.is_file():
+                continue
+            steps = read_json(path).get("steps", [])
+            for step in steps if isinstance(steps, list) else ():
+                if not isinstance(step, dict):
+                    continue
+                name, status = step.get("arm"), step.get("status")
+                if (
+                    not isinstance(name, str)
+                    or not _ARM.fullmatch(name)
+                    or status in {"ok", "not_applicable"}
+                ):
+                    continue
+                reason = step.get("reason")
+                if "reason" not in step:
+                    reason = "not_recorded"
+                elif not valid_step_reason(reason):
+                    reason = "unrecognized"
+                counts[name, reason] += 1
+    return [
+        {"arm": arm, "reason": reason, "count": count}
+        for (arm, reason), count in sorted(counts.items())
+    ]
+
+
 def _public_voices(directory, grading, optouts):
     verified = {}
     names = defaultdict(set)
@@ -343,7 +405,7 @@ def summarize(directory: Path, study_id=None, *, optout_path=None, publishing=Fa
         },
         "seed": grading["seed"],
         "extractor": grading["extractor"],
-        "judge": grading["judge"],
+        "judge": _judge_id(grading["judge"]),
         "truth_sha256": grading["truth_sha256"],
         "spend": {"committed_usd": committed, "cap_usd": cap},
         "input_recipe": pinned.pin(),
@@ -352,7 +414,10 @@ def summarize(directory: Path, study_id=None, *, optout_path=None, publishing=Fa
             for task in TASK_FAMILIES
         },
         "discovered_voices": _public_voices(directory, grading, optouts),
+        "step_failures": _step_failures(directory, manifest),
     }
+    if recorded := _grading_summary(grading.get("grading")):
+        summary["grading"] = recorded
     # Freeze only the executable arms that matter to this study's ranking or
     # input recipe. Catalog retirement can then leave historical bundles intact.
     frozen = defaultdict(list)
@@ -395,6 +460,34 @@ def ranking_text(data):
     return f"Top ranges overlap for {', '.join(leaders)}."
 
 
+_BASIS = {
+    "subscription": "subscription calls with no dollar charge",
+    "api": "paid API calls charged to the study ledger",
+    "mixed": "subscription calls with no dollar charge, and paid API calls charged "
+    "to the study ledger",
+}
+
+
+def grading_text(grading):
+    """Name each grading role and state what its calls cost."""
+    roles = []
+    for name in ("judge", "extractor"):
+        role = grading["roles"][name]
+        where = (
+            f"the `{role['harness']}` subscription harness"
+            if "harness" in role
+            else "the paid API"
+        )
+        calls = f"{role['calls']} call{'s' if role['calls'] != 1 else ''}"
+        roles.append(f"the {name} ran `{role['model']}` on {where} ({calls})")
+    detail = "; ".join(roles)
+    return (
+        f"Grading basis: {_BASIS[grading['basis']]}. "
+        f"{detail[0].upper()}{detail[1:]}. "
+        "Dollar totals include only API calls."
+    )
+
+
 def render(summary):
     lines = [
         f"# {summary['set']['title']}",
@@ -406,6 +499,8 @@ def render(summary):
         "[Methodology](methodology.md) · [Reproduce](reproduce.md)",
         "",
     ]
+    if summary.get("grading"):
+        lines += [grading_text(summary["grading"]), ""]
     for task, label in TASK_LABELS.items():
         data = summary["tasks"][task]
         metric = data["metric"]
@@ -456,6 +551,21 @@ def render(summary):
                 f"| `{row['voice']}` | {count if count is not None else 'Unknown'} |"
             )
         lines.append("")
+    if summary.get("step_failures"):
+        lines += [
+            "## Step failures",
+            "",
+            "Steps that did not return usable evidence, by arm and reason. "
+            "`not_recorded` marks a cell saved before reasons were kept.",
+            "",
+            "| Arm | Reason | Steps |",
+            "| --- | --- | ---: |",
+        ]
+        lines += [
+            f"| `{row['arm']}` | `{row['reason']}` | {row['count']} |"
+            for row in summary["step_failures"]
+        ]
+        lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -472,12 +582,13 @@ def bundle_files(summary):
 
 
 def _methodology(summary):
+    grading = f"\n{grading_text(summary['grading'])}" if summary.get("grading") else ""
     return f"""# Persona research methodology
 
 The `{summary["set"]["set_id"]}` study ran on {summary["observation_date"]} UTC.
 Extractor `{summary["extractor"]}`, judge `{summary["judge"]}`, seed {summary["seed"]}.
 The shared ledger committed ${summary["spend"]["committed_usd"]:.2f} against a
-${summary["spend"]["cap_usd"]:.2f} cap, including outstanding reservations.
+${summary["spend"]["cap_usd"]:.2f} cap, including outstanding reservations.{grading}
 
 - Discovery ranks verified voices with blind relevance of at least 2 out of 3 per persona.
 - Reach and cadence rank the highest available truth tier across the study. First-party,

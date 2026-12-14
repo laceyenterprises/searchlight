@@ -10,6 +10,7 @@ import fcntl
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import time
 from urllib.error import URLError
 
@@ -461,6 +462,74 @@ def _status(status):
     )
 
 
+# A saved step reason is one of these codes, never vendor text, secrets or page
+# content. Provider HTTP codes are the only parameterized form.
+STEP_REASONS = frozenset(
+    {
+        "arm_error",
+        "async_run_failed",
+        "async_run_handle_missing",
+        "async_status_blocked_term",
+        "async_stop_blocked_term",
+        "blocked_term",
+        "call_blocked",
+        "credential_unavailable",
+        "extractor_invalid_claims",
+        "invalid_data",
+        "io_error",
+        "missing_credential",
+        "persona_error",
+        "poll_response_missing",
+        "poll_timeout",
+        "pre_send_error",
+        "provider_error",
+        "query_writer_unavailable",
+        "timeout",
+        "tool_not_approved",
+        "transport_error",
+        "unspecified",
+    }
+)
+_HTTP_REASON = re.compile(r"(?:post_step_)?http_[1-5][0-9]{2}", re.ASCII)
+_POST_STEP_REASON = re.compile(
+    r"post_step_(?:blocked_term|failed|pre_send_error|rate_limited|refused|timeout|transport_error|unavailable)",
+    re.ASCII,
+)
+
+
+def step_reason(error):
+    """Map a search arm's error string into the fixed step reason vocabulary."""
+    if not isinstance(error, str) or not error:
+        return "unspecified"
+    if error in STEP_REASONS or _HTTP_REASON.fullmatch(error):
+        return error
+    if _POST_STEP_REASON.fullmatch(error):
+        return error
+    if error.startswith("run_"):
+        return "async_run_failed"
+    return "provider_error"
+
+
+class _StepResult(tuple):
+    """`(status, records, traps)` that also carries the step's reason code."""
+
+    reason = None
+
+
+def step_result(status, records, traps, reason=None):
+    result = _StepResult((status, records, traps))
+    result.reason = reason
+    return result
+
+
+def valid_step_reason(reason):
+    return isinstance(reason, str) and (
+        reason in STEP_REASONS
+        or bool(_HTTP_REASON.fullmatch(reason))
+        or bool(_POST_STEP_REASON.fullmatch(reason))
+    )
+
+
 def _task_request(plan, cell, credentials):
     optouts = plan.optouts
     persona = cell.personas[0]
@@ -526,7 +595,7 @@ def _execute_step(
         if prof.needs_writer and written is None:
             if writer_blocked:
                 raise CallBlocked("query writer blocked")
-            return "unavailable", [], []
+            return step_result("unavailable", [], [], "query_writer_unavailable")
         search = run_search_arm(
             prof,
             query,
@@ -544,7 +613,9 @@ def _execute_step(
             on_withdrawn=on_withdrawn,
         )
         traps = [{"reason": drop.reason} for drop in search.evidence.dropped]
-        return _status(search.status), search.evidence.records, traps
+        status = _status(search.status)
+        reason = None if status == "ok" else step_reason(search.error)
+        return step_result(status, search.evidence.records, traps, reason)
     if cell.task not in _STRUCTURED[step]:
         return "not_applicable", [], []
     accounts = _accounts(cell, step)
@@ -559,13 +630,13 @@ def _execute_step(
         request_allowed=meter.check_day,
     )
     records, traps = [], []
-    status = "ok"
+    status, reason = "ok", None
     for account in accounts:
         if step == FIRECRAWL_STRUCTURED and any(
             (_identity(account)[0], kind) not in plan.tools
             for kind in _groups(cell.task)
         ):
-            status = "blocked"
+            status, reason = "blocked", reason or "tool_not_approved"
             continue
         try:
             result = runner.execute(
@@ -583,15 +654,15 @@ def _execute_step(
                 ),
             )
         except CallBlocked:
-            status = "blocked"
+            status, reason = "blocked", "call_blocked"
             continue
         except ArmError:
             if status != "blocked":
-                status = "failed"
+                status, reason = "failed", "arm_error"
             continue
         records.extend(result.records)
         traps.extend(asdict(trap) for trap in result.traps)
-    return status, records, traps
+    return step_result(status, records, traps, None if status == "ok" else reason)
 
 
 def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None, current_day=None):
@@ -599,7 +670,9 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
     records, traps, outcomes = {}, [], []
     for step in steps:
         try:
-            status, raw, hits = execute(step)
+            outcome = execute(step)
+            status, raw, hits = outcome
+            reason = getattr(outcome, "reason", None)
             traps.extend(hits)
             for row in raw:
                 evidence = project(
@@ -621,12 +694,21 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
         except ObservationEnded:
             raise
         except CallBlocked:
-            status = "blocked"
+            status, reason = "blocked", "call_blocked"
         except CredentialUnavailable:
-            status = "unavailable"
-        except (PersonaError, OSError, URLError, ValueError, TypeError, KeyError):
-            status = "failed"
-        outcomes.append({"arm": step, "status": status})
+            status, reason = "unavailable", "credential_unavailable"
+        except ArmError:
+            status, reason = "failed", "arm_error"
+        except PersonaError:
+            status, reason = "failed", "persona_error"
+        except (OSError, URLError):
+            status, reason = "failed", "io_error"
+        except (ValueError, TypeError, KeyError):
+            status, reason = "failed", "invalid_data"
+        saved = {"arm": step, "status": status}
+        if status not in {"ok", "not_applicable"}:
+            saved["reason"] = reason if valid_step_reason(reason) else "unspecified"
+        outcomes.append(saved)
         if cell.task != "discovery" and any(
             record["field"] != "creator_name" for record in records.values()
         ):

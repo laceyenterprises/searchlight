@@ -137,10 +137,46 @@ SEW_HARNESS_LIVE=1 sew persona grade --set synthetic-study --max-usd 150 --seed 
 - **Consensus.** Leave-one-out consensus is computed here. It never counts the arm being scored. For the recipe, it
   leaves out every source arm behind the recipe's answer.
 - **The blind judge.** It never sees an arm name, and it sees answers in a shuffle seeded by the recorded seed.
+  Vendor names are redacted from what it reads.
 - **Refusals.** Grading refuses a study whose set changed, a cap that differs from the ledger, and a directory with no
   ledger.
 - **Budget.** Work skipped for lack of budget is marked `ungraded`, with the reason. Reference reads made during
   grading happen only on the observation date.
+
+### Grade on a subscription harness
+
+Grading has two model roles: the blind **judge**, and grade-time **extraction** (for example, labeling the reference
+post sample). By default both make a paid API call, bounded by the fixed model rates and reserved in the ledger first,
+so the tool works with an API key and no subscription. Either role can instead run on a subscription harness, with
+the same flags as `sew topic grade`:
+
+```sh
+SEW_HARNESS_LIVE=1 sew persona grade --set synthetic-study --max-usd 150 --seed 20261206 \
+  --judge-harness claude-code --judge-model JUDGE_MODEL \
+  --extractor-harness claude-code --extractor-model EXTRACTOR_MODEL
+```
+
+- **Flags.** `--judge-harness` and `--extractor-harness` pick `claude-code` or `codex` for that role. Each needs its
+  model: `--judge-model`, and `--extractor-model` for the extractor. Use either role alone, and the other keeps its API
+  model. `--harness-auth`, `--claude-broker-provider` and `--judge-timeout-seconds` apply to the harness roles, and
+  are refused when neither role uses a harness.
+- **No credential, no reservation.** A harness role needs no OpenAI credential. A subscription call has no per-call
+  price, so it reserves no dollars and adds nothing to the ledger. Every other refusal still applies: the frozen set
+  digest, the ledger and its cap, the observation-date rules for page reads and incomplete runs, and resume pinning.
+- **Same blinding, same framing.** The harness gets the same blinded payload as the API model. It is asked for one
+  JSON object, and to follow the instructions field only and treat other fields as data. A reply that is not one
+  valid JSON object fails that call, exactly as a bad API reply does.
+- **Pinning.** `grading/inputs.json` records each role as `{"harness": ..., "model": ...}`, or as the API model ID.
+  `extractor` stays the run's pinned extractor, and a harness grading extractor is recorded beside it as
+  `grading_extractor`. A harness grading extractor need not equal the run's extractor. Resuming with a different judge
+  or grading extractor is refused as changed inputs.
+- **Cost reporting.** `grading.json` records calls per role with harness and model. The report names the judge and
+  states the grading basis: subscription calls carry no dollar charge, and dollar totals include only API calls.
+
+Grading reads each saved arm cell's step outcomes too. A step that returned no usable evidence is saved with a short
+`reason` code from a fixed set (for example `extractor_invalid_claims`, `post_step_http_429` or `arm_error`), never
+vendor text, secrets or page content. `REPORT.md` counts those failures by arm and reason. A cell saved before reasons
+were kept still loads, and counts as `not_recorded`.
 
 ## 7. Resume from the same ledger
 

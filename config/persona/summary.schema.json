@@ -84,9 +84,52 @@
         }
       }
     },
-    "recipe": {"$ref": "#/$defs/recipe"}
+    "recipe": {"$ref": "#/$defs/recipe"},
+    "grading": {
+      "type": "object",
+      "description": "Grading basis and calls per role. Subscription calls carry no dollar charge; dollar totals include only API calls.",
+      "required": ["basis", "roles"],
+      "additionalProperties": false,
+      "properties": {
+        "basis": {"enum": ["subscription", "api", "mixed"]},
+        "roles": {
+          "type": "object",
+          "required": ["judge", "extractor"],
+          "additionalProperties": false,
+          "properties": {
+            "judge": {"$ref": "#/$defs/grading_role"},
+            "extractor": {"$ref": "#/$defs/grading_role"}
+          }
+        }
+      }
+    },
+    "step_failures": {
+      "type": "array",
+      "description": "Steps that returned no usable evidence, counted by arm and fixed reason code.",
+      "items": {
+        "type": "object",
+        "required": ["arm", "reason", "count"],
+        "additionalProperties": false,
+        "properties": {
+          "arm": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*\\.[a-z0-9][a-z0-9_-]*$"},
+          "reason": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+          "count": {"type": "integer", "minimum": 1}
+        }
+      }
+    }
   },
   "$defs": {
+    "grading_role": {
+      "type": "object",
+      "required": ["model", "calls", "usd"],
+      "additionalProperties": false,
+      "properties": {
+        "harness": {"enum": ["claude-code", "codex"]},
+        "model": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"},
+        "calls": {"type": "integer", "minimum": 0},
+        "usd": {"type": "number", "minimum": 0}
+      }
+    },
     "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
     "score": {
       "type": "object",

@@ -783,12 +783,39 @@ def _persona_grade(args):
         raise SchemaError(f"persona grading can make paid calls; set {LIVE_ENV}=1")
     study = load_set(args.set)
     directory = study_dir(study, args.run_dir)
+    harnesses = [h for h in (args.extractor_harness, args.judge_harness) if h]
+    if not harnesses and (
+        args.harness_auth or args.claude_broker_provider or args.extractor_model
+    ):
+        raise SchemaError(
+            "--harness-auth, --claude-broker-provider and --extractor-model "
+            "need --extractor-harness or --judge-harness"
+        )
+    factory = None
+    if harnesses:
+        auth = _claude_provider_auth(args, harnesses)
+
+        def factory(harness, model):
+            return HarnessJudgeTransport(
+                harness_id=harness,
+                model_id=model,
+                contract="json",
+                harness_auth=auth,
+                claude_broker_provider=args.claude_broker_provider,
+                timeout_seconds=args.judge_timeout_seconds,
+                retry_non_json=False,
+            )
+
     result = grade_run(
         study,
         directory,
         max_usd=args.max_usd,
         seed=args.seed,
         judge_model=args.judge_model,
+        judge_harness=args.judge_harness,
+        extractor_harness=args.extractor_harness,
+        extractor_model=args.extractor_model,
+        harness_transport=factory,
     )
     ungraded = sum(cell["status"] == "ungraded" for cell in result["cells"])
     print(f"Wrote {directory / 'grading' / 'grading.json'} ({ungraded} ungraded cells)")
@@ -2300,7 +2327,27 @@ def build_parser() -> argparse.ArgumentParser:
         "--seed", type=int, help="recorded seed for blind ordering and intervals"
     )
     persona_grade.add_argument(
-        "--judge-model", help="bounded judge model ID (defaults to the run's extractor)"
+        "--judge-model",
+        help="judge model ID: the bounded API model (defaults to the run's extractor), "
+        "or the harness model with --judge-harness",
+    )
+    for role in ("extractor", "judge"):
+        persona_grade.add_argument(
+            f"--{role}-harness",
+            choices=("claude-code", "codex"),
+            help=f"run grading {'extraction' if role == 'extractor' else 'judging'} on "
+            "this subscription harness instead of the paid API",
+        )
+    persona_grade.add_argument(
+        "--extractor-model",
+        help="grade-time extraction model ID, with --extractor-harness",
+    )
+    persona_grade.add_argument("--harness-auth", choices=("broker", "account"))
+    persona_grade.add_argument(
+        "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
+    )
+    persona_grade.add_argument(
+        "--judge-timeout-seconds", type=float, default=DEFAULT_JUDGE_TIMEOUT_SECONDS
     )
     persona_grade.set_defaults(func=_persona_grade)
     persona_report = persona_sub.add_parser(

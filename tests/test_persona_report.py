@@ -28,7 +28,7 @@ from sew.persona.policy import PersonaError
 from sew.persona.recipe import load_recipe
 from sew.persona.publish import publish
 from sew.persona.report import render, summarize, validate_summary, write_report
-from sew.persona.run import Cell, cell_path, read_json, recipe_executors
+from sew.persona.run import Cell, cell_path, read_json, recipe_executors, study_cells
 from sew.persona.truth import TruthValue
 from sew.runner import atomic_write_json
 
@@ -368,3 +368,114 @@ def test_interrupted_report_staging_keeps_existing_bundle(graded_run, monkeypatc
     with pytest.raises(OSError, match="simulated write failure"):
         write_report(run, optout_path=optout)
     assert {path.name: path.read_bytes() for path in output.iterdir()} == original
+
+
+def _write_steps(run, cell, arm, steps):
+    path = cell_path(run, cell, arm)
+    atomic_write_json(path, {**read_json(path), "steps": steps})
+
+
+def test_step_failures_count_by_arm_and_reason_and_old_cells_still_report(
+    graded_run, study
+):
+    run, _, optout = graded_run
+    cells = {cell.task: cell for cell in study_cells(study)}
+    _write_steps(
+        run,
+        cells["discovery"],
+        "exa.search",
+        [{"arm": "exa.search", "status": "failed", "reason": "post_step_http_429"}],
+    )
+    _write_steps(
+        run,
+        cells["communities"],
+        "exa.search",
+        [{"arm": "exa.search", "status": "failed", "reason": "post_step_http_429"}],
+    )
+    _write_steps(
+        run,
+        cells["content"],
+        "exa.people",
+        [
+            {"arm": "exa.people", "status": "ok"},
+            # A cell saved before reasons were kept has no reason at all.
+            {"arm": "exa.people", "status": "unavailable"},
+        ],
+    )
+    # Anything outside the fixed vocabulary is counted, never copied.
+    _write_steps(
+        run,
+        cells["org_signals"],
+        "exa.search",
+        [{"arm": "exa.search", "status": "failed", "reason": "raw vendor text"}],
+    )
+    summary = summarize(run, optout_path=optout)
+    assert summary["step_failures"] == [
+        {"arm": "exa.people", "reason": "not_recorded", "count": 1},
+        {"arm": "exa.search", "reason": "post_step_http_429", "count": 2},
+        {"arm": "exa.search", "reason": "unrecognized", "count": 1},
+    ]
+    validate_summary(summary)
+    text = render(summary)
+    assert "## Step failures" in text
+    assert "| `exa.search` | `post_step_http_429` | 2 |" in text
+    assert "raw vendor text" not in text
+
+
+def test_a_run_without_failed_steps_renders_no_failure_section(graded_run):
+    run, _, optout = graded_run
+    summary = summarize(run, optout_path=optout)
+    assert summary["step_failures"] == []
+    assert "Step failures" not in render(summary)
+
+
+def test_report_names_the_judge_and_states_the_subscription_basis(graded_run):
+    run, _, optout = graded_run
+    api = summarize(run, optout_path=optout)
+    assert api["grading"]["basis"] == "api"
+    assert "paid API calls charged to the study ledger" in render(api)
+    path = run / "grading/grading.json"
+    grading = read_json(path)
+    roles = {
+        "judge": {
+            "harness": "claude-code",
+            "model": "judge-fixture-1",
+            "calls": 14,
+            "usd": 0.0,
+        },
+        "extractor": {
+            "harness": "codex",
+            "model": "extract-fixture-2",
+            "calls": 1,
+            "usd": 0.0,
+        },
+    }
+    atomic_write_json(
+        path,
+        {
+            **grading,
+            "judge": {"harness": "claude-code", "model": "judge-fixture-1"},
+            "grading_extractor": {"harness": "codex", "model": "extract-fixture-2"},
+            "grading": {"basis": "subscription", "roles": roles},
+        },
+    )
+    summary = summarize(run, optout_path=optout)
+    validate_summary(summary)
+    assert summary["judge"] == "judge-fixture-1"
+    assert summary["grading"] == {"basis": "subscription", "roles": roles}
+    output = write_report(run, optout_path=optout)
+    for name in ("REPORT.md", "methodology.md"):
+        text = (output / name).read_text()
+        assert "Grading basis: subscription calls with no dollar charge." in text
+        assert "The judge ran `judge-fixture-1` on the `claude-code` subscription" in text
+        assert "Dollar totals include only API calls." in text
+    assert "judge `judge-fixture-1`" in (output / "methodology.md").read_text()
+
+
+def test_a_summary_saved_before_grading_basis_existed_stays_valid(graded_run):
+    run, _, optout = graded_run
+    summary = summarize(run, optout_path=optout)
+    del summary["grading"], summary["step_failures"]
+    validate_summary(summary)
+    assert "Grading basis" not in render(summary)
+    assert "Grading basis" not in report._methodology(summary)

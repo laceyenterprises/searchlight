@@ -1,0 +1,37 @@
+# PRBJUDGE-01 — Persona grading on a subscription judge
+
+Operator decision, 2026-12-14T00:29Z, asked whether persona grading should keep the pinned paid API model or move to
+the subscription judge: "Subscription judge".
+
+`sew persona grade` can now run both of its model roles, the blind judge and grade-time extraction, on a subscription
+harness through `HarnessJudgeTransport` (`contract="json"`), as the insight and topic graders already do. With no
+harness flag the behavior is unchanged: `JsonModel`, an API key, `MODEL_RATES` and a ledger reservation per call.
+
+- **Flags.** `--extractor-harness`, `--judge-harness`, `--extractor-model`, `--judge-model`, `--harness-auth`,
+  `--claude-broker-provider` and `--judge-timeout-seconds`. Either role may use a harness alone.
+- **No credential, no reservation.** A harness role needs no OpenAI credential and reserves no dollars. It still obeys
+  the frozen set digest, the ledger and cap identity, the observation-date rules and resume pinning.
+- **Pinning.** `grading/inputs.json` records a harness role as `{"harness", "model"}` and keeps `extractor` for the
+  run's pinned extractor. A harness grading extractor is recorded as `grading_extractor`, and need not equal the run's
+  extractor. A resume with a different judge or grading extractor is refused. Inputs pinned without harness flags keep
+  their shape.
+- **Blinding unchanged.** The payload goes through the same `_blind` and carries the same framing sentence the API
+  model gets. A non-JSON or invalid reply fails that call as a bad API reply does, and the transport's reason text
+  is not kept.
+- **Cost reporting.** `grading.json` gains `grading`: the basis (`subscription`, `api` or `mixed`) and, per role, the
+  harness, model, calls and dollars. `summary.json` carries the same under an optional `grading` key, and `REPORT.md`
+  and `methodology.md` name the judge and state the basis. Dollar totals include only API calls.
+  `config/persona/summary.schema.json` gains the optional `grading` and `step_failures` keys; summaries without them
+  stay valid.
+- **Step failure reasons.** `collect_steps` saves `{"arm", "status", "reason"}` for any step that is not `ok` or
+  `not_applicable`. The reason is a code from a fixed vocabulary (`sew.persona.run.STEP_REASONS`, plus provider HTTP
+  codes), never raw vendor text. Cells already written stay valid, and a step without a reason counts as
+  `not_recorded`. The summary and `REPORT.md` count failures by arm and reason.
+
+Not changed: the run-stage writer and extractor, `MODEL_RATES`, the insight and topic graders, CI and dependencies,
+and published reports.
+
+Tests: `tests/test_persona_grade.py` grades a synthetic study on a stub harness with no OpenAI credential and no
+reservation, and covers the pins, the refused resume, the blind payload, role independence, invalid replies, the
+unchanged API path and the CLI flags. `tests/test_persona_run.py` covers the saved reason codes and
+`tests/test_persona_report.py` covers failure counts, old cells without a reason and the grading basis text.

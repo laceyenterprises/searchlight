@@ -14,7 +14,14 @@ from ..providers import CredentialResolver, CredentialUnavailable, UrllibTranspo
 from ..runner import atomic_write_json
 from .arms.search import load_search_profiles
 from .artifacts import _FORMATS, project, unsafe_text
-from .billing import CallBlocked, JsonModel, Meter, ObservationEnded, today
+from .billing import (
+    CallBlocked,
+    HarnessModel,
+    JsonModel,
+    Meter,
+    ObservationEnded,
+    today,
+)
 from .catalog import study_digest
 from .first_party import ReferenceClient
 from .grade_scores import (
@@ -141,6 +148,9 @@ class Grading:
         self.reference = {}
         self.reference_cost = {}
         self.cost = 0.0
+        # Answered calls and dollars per role, across every cell and resume.
+        self.calls = Counter()
+        self.role_usd = Counter()
 
     def text(self, text):
         if not isinstance(text, str):
@@ -166,11 +176,14 @@ class Grading:
 
     def ask(self, arm, kind, key, payload, check, *, extraction=False):
         model = self.model if extraction else self.judge
+        role = "extractor" if extraction else "judge"
         path = self.directory / "grading" / "calls" / f"{digest([arm, kind, key])}.json"
         saved = read_json(path) if path.is_file() else {"usd": 0.0}
         self.cost += saved["usd"]
+        self.role_usd[role] += saved["usd"]
         # Older runs saved a null answer when the input could not be fetched.
         if saved.get("answer") is not None:
+            self.calls[role] += 1
             return saved["answer"]
         saved.pop("answer", None)
         if callable(payload):
@@ -185,7 +198,10 @@ class Grading:
         finally:
             charge = meter.cost["usd"]
             self.cost += charge
+            self.role_usd[role] += charge
             saved["usd"] += charge
+            if "answer" in saved:
+                self.calls[role] += 1
             if charge or "answer" in saved:
                 atomic_write_json(path, saved)
         return saved["answer"]
@@ -626,6 +642,10 @@ def grade_run(
     extractor=None,
     judge=None,
     read_page=capture_page_text,
+    judge_harness=None,
+    extractor_harness=None,
+    extractor_model=None,
+    harness_transport=None,
 ):
     if not directory.is_dir():
         raise PersonaError("persona run directory does not exist")
@@ -641,7 +661,51 @@ def grade_run(
             extractor,
             judge,
             read_page,
+            judge_harness,
+            extractor_harness,
+            extractor_model,
+            harness_transport,
         )
+
+
+_MODEL_ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}", re.ASCII)
+
+
+def _harness_role(role, harness, model, factory):
+    """A subscription grading role, or None when the role keeps its API model."""
+    if harness is None:
+        return None
+    if factory is None:
+        raise PersonaError("persona harness grading needs a harness transport")
+    if not isinstance(model, str) or not _MODEL_ID.fullmatch(model):
+        raise PersonaError(f"persona {role} harness needs a pinned model id")
+    return HarnessModel(factory(harness, model), harness, model)
+
+
+def _subscription(model):
+    return getattr(model, "subscription", False)
+
+
+def _pinned_role(model):
+    return {"harness": model.harness_id, "model": model.model_id}
+
+
+def _grading_record(grading, roles):
+    harness = {name: _subscription(model) for name, model in roles.items()}
+    api = [name for name, on_harness in harness.items() if not on_harness]
+    basis = "api" if len(api) == len(roles) else "mixed" if api else "subscription"
+    return {
+        "basis": basis,
+        "roles": {
+            name: {
+                **({"harness": model.harness_id} if harness[name] else {}),
+                "model": model.model_id,
+                "calls": grading.calls[name],
+                "usd": 0.0 if harness[name] else float(grading.role_usd[name]),
+            }
+            for name, model in roles.items()
+        },
+    }
 
 
 def _grade_run(
@@ -655,6 +719,10 @@ def _grade_run(
     extractor,
     judge,
     read_page,
+    judge_harness,
+    extractor_harness,
+    extractor_model,
+    harness_transport,
 ):
     manifest = read_json(directory / "manifest.json")
     if manifest.get("set_sha256") != study_digest(study):
@@ -680,14 +748,27 @@ def _grade_run(
         transport if transport is not None else UrllibTransport(follow_redirects=False)
     )
     extractor_id = manifest["extractor_model"]
+    if extractor_model is not None and extractor_harness is None:
+        raise PersonaError("a grading extractor model needs an extractor harness")
     judge_id = judge_model or extractor_id
-    extractor = (
-        extractor
-        if extractor is not None
-        else JsonModel(extractor_id, transport, credentials)
+    harness_judge = _harness_role(
+        "judge", judge_harness, judge_model, harness_transport
     )
-    judge = judge if judge is not None else JsonModel(judge_id, transport, credentials)
-    if (extractor.model_id, judge.model_id) != (extractor_id, judge_id):
+    harness_extractor = _harness_role(
+        "extractor", extractor_harness, extractor_model, harness_transport
+    )
+    if harness_extractor is not None:
+        extractor = harness_extractor
+    elif extractor is None:
+        extractor = JsonModel(extractor_id, transport, credentials)
+    if harness_judge is not None:
+        judge = harness_judge
+    elif judge is None:
+        judge = JsonModel(judge_id, transport, credentials)
+    # A harness role is pinned by its own harness and model, not the run's API model.
+    if (harness_extractor is None and extractor.model_id != extractor_id) or (
+        harness_judge is None and judge.model_id != judge_id
+    ):
         raise PersonaError("persona grading models must match the pinned model IDs")
     inputs = directory / "grading" / "inputs.json"
     old = read_json(inputs) if inputs.is_file() else None
@@ -713,11 +794,13 @@ def _grade_run(
         "version": 1,
         "seed": seed,
         "extractor": extractor_id,
-        "judge": judge_id,
+        "judge": _pinned_role(judge) if harness_judge else judge_id,
         "truth_sha256": digest(
             {key: [asdict(item) for item in items] for key, items in refs.items()}
         ),
     }
+    if harness_extractor:
+        pin["grading_extractor"] = _pinned_role(extractor)
     if credentials.contains_secret(pin):
         raise PersonaError("persona grading metadata includes disallowed information")
     if old and old != pin:
@@ -871,6 +954,7 @@ def _grade_run(
         "recipe": manifest["recipe"],
         "scores": _summarize(rows, seed),
         "cells": rows,
+        "grading": _grading_record(grading, {"judge": judge, "extractor": extractor}),
         "study_committed_usd": str(ledger.total()),
     }
     if credentials.contains_secret(result):
