@@ -24,7 +24,6 @@ import threading
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
-from fcntl import LOCK_EX, LOCK_NB, flock
 from functools import partial
 from itertools import combinations, islice, zip_longest
 from pathlib import Path
@@ -37,6 +36,7 @@ from ..judge import BlindingError
 from ..judge_transport import (
     HARNESS_RETRY_REASONS,
     TRANSIENT_JUDGE_REASONS,
+    ClaudeUsageLimit,
     HarnessJudgeTransport,
     JudgeTransportError,
 )
@@ -55,6 +55,7 @@ from .run import (
     RUN_VERSION,
     _SURROGATES,
     _sanitize_json_keys,
+    _wait_for_lock,
     now,
     read_cells,
     read_json,
@@ -94,6 +95,24 @@ ROUND_BATCHES = 8
 PROBE_MEMBERS = 2
 
 Model = Callable[[Mapping[str, Any]], Mapping[str, Any]]
+
+
+class GradeUsageLimit(InsightError):
+    def __init__(self, reset_at: str | None) -> None:
+        self.reset_at = reset_at
+        reset = f" (resets {reset_at})" if reset_at else ""
+        super().__init__(
+            f"Claude subscription limit reached{reset}. Run the same command to resume the grade."
+        )
+
+
+class _GradePaused(Exception):
+    """A concurrent call reached the subscription limit before this call started."""
+
+
+class _GradeCallLimit(InsightError):
+    """The current invocation has no free model-call slots."""
+
 
 EXTRACT = (
     "Turn the retrieved material below into atomic claims that help answer the question. "
@@ -170,6 +189,8 @@ def _ask(model: Model, payload: Mapping[str, Any], check: Callable[[Any], Any]) 
     while replies:
         try:
             reply = model(copy.deepcopy(dict(payload)))
+        except ClaudeUsageLimit:
+            raise
         except JudgeTransportError as exc:
             error = exc
             if str(exc) in HARNESS_RETRY_REASONS and harness:
@@ -1184,10 +1205,17 @@ def _request_identity(model: Model) -> dict[str, Any]:
     descriptor = _describe(model)
     descriptor.pop("reported_models", None)
     if hasattr(model, "harness_auth"):
-        from ..broker_auth import auth_source
+        from ..broker_auth import auth_source, require_claude_provider
 
         descriptor["auth_source"] = auth_source(model.harness_auth)
-        descriptor["broker_provider"] = getattr(model, "claude_broker_provider", None)
+        provider = getattr(model, "claude_broker_provider", None)
+        if (
+            isinstance(model, HarnessJudgeTransport)
+            and model.harness_id == "claude-code"
+            and descriptor["auth_source"] == "broker"
+        ):
+            provider = require_claude_provider(provider)
+        descriptor["broker_provider"] = provider
     return descriptor
 
 
@@ -1449,6 +1477,7 @@ def grade_run(
     fresh_tree: bool = False,
     max_model_calls: int | None = None,
     sweep: bool = True,
+    lock_deadline: float = 0,
 ) -> dict[str, Any]:
     """Grade a run. ``extractor`` and ``judge`` build one model per worker thread.
 
@@ -1500,12 +1529,16 @@ def grade_run(
     failures: list[tuple[str, frozenset[str], bool]] = []
     sweep_pages: set[str] = set()
     stats = {"model_calls": 0}
+    paused = threading.Event()
+    reset_at = None
     fd = os.open(gdir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
-        try:
-            flock(fd, LOCK_EX | LOCK_NB)
-        except BlockingIOError as exc:
-            raise InsightError(f"grading tree {grading!r} is in use") from exc
+        _wait_for_lock(
+            fd,
+            f"grading tree {grading!r}",
+            f"grading tree {grading!r} is in use",
+            lock_deadline,
+        )
         started_at = now()
         meta_path = gdir / "grading.json"
         if meta_path.is_file():
@@ -1603,20 +1636,28 @@ def grade_run(
 
         def count_attempt():
             if before_model_call is not None:
+                if paused.is_set():
+                    raise _GradePaused
                 before_model_call()
             with lock:
+                if paused.is_set():
+                    raise _GradePaused
                 if (
                     max_model_calls is not None
                     and stats["model_calls"] >= max_model_calls
                 ):
-                    raise InsightError(
+                    raise _GradeCallLimit(
                         f"grading reached --max-model-calls ({max_model_calls})"
                     )
                 stats["model_calls"] += 1
 
         def call(payload):
+            nonlocal reset_at
+            if paused.is_set():
+                raise _GradePaused
             instance = instance_for_thread()
             count_attempt()
+            refused = False
             try:
                 if isinstance(instance, HarnessJudgeTransport):
                     if record_reply is not None:
@@ -1631,6 +1672,13 @@ def grade_run(
                 if record_reply is not None:
                     record_reply(payload, reply)
                 return reply
+            except ClaudeUsageLimit as exc:
+                refused = True
+                with lock:
+                    stats["model_calls"] -= 1
+                    reset_at = reset_at or exc.reset_at
+                    paused.set()
+                raise
             finally:
                 with lock:
                     descriptor = _describe(instance)
@@ -1640,7 +1688,8 @@ def grade_run(
                     if reported:
                         descriptor["reported_models"] = sorted(reported)
                     meta[kind] = descriptor
-                    _meter_call(meter["by_role"][kind], instance, prices)
+                    if not refused or getattr(instance, "attempts", 0):
+                        _meter_call(meter["by_role"][kind], instance, prices)
 
         return call
 
@@ -1654,23 +1703,36 @@ def grade_run(
         *,
         worker_limit: int = workers,
     ) -> None:
+        capped = []
+
+        def record_failure(job, exc):
+            label = job if isinstance(job, str) else f"{job.parent.name}/{job.stem}"
+            questions = frozenset(questions_for_job(job))
+            errors.append(f"{label}: {exc}")
+            failed_questions.update(questions)
+            failures.append((errors[-1], questions, _transient_failure(exc)))
+
         def safe(job: Any) -> None:
+            if paused.is_set():
+                return
             try:
                 fn(job)
-            except (InsightError, BlindingError, JudgeTransportError) as exc:
-                label = job if isinstance(job, str) else f"{job.parent.name}/{job.stem}"
+            except (ClaudeUsageLimit, _GradePaused):
+                return
+            except _GradeCallLimit as exc:
+                # Another call can still give its slot back if Claude refuses it.
                 with lock:
-                    errors.append(f"{label}: {exc}")
-                    failed_questions.update(questions_for_job(job))
-                    failures.append(
-                        (
-                            errors[-1],
-                            frozenset(questions_for_job(job)),
-                            _transient_failure(exc),
-                        )
-                    )
+                    capped.append((job, exc))
+            except (InsightError, BlindingError, JudgeTransportError) as exc:
+                with lock:
+                    record_failure(job, exc)
+
         with ThreadPoolExecutor(max_workers=max(1, worker_limit)) as pool:
             list(pool.map(safe, jobs))
+        if paused.is_set():
+            raise GradeUsageLimit(reset_at)
+        for job, exc in capped:
+            record_failure(job, exc)
 
     try:
         for sweeping in (False, True):
@@ -2067,6 +2129,7 @@ def regrade_run(
     if grading in {
         "grading",
         "cells",
+        "cell-history",
         "report",
         "manifest.json",
         "ledger.json",

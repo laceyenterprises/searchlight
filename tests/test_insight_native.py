@@ -555,6 +555,7 @@ def test_cli_subscription_research_skips_key_resolution(
 
     monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
     monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("SEW_CLAUDE_BROKER_PROVIDER", "fixture-provider")
     for name in (
         "ANTHROPIC_API_KEY",
         "OPENAI_API_KEY",
@@ -636,6 +637,11 @@ def test_cli_subscription_research_skips_key_resolution(
     cell = read_json(run_dir / "cells" / "Q01" / f"{arm}.json")
     assert read_json(run_dir / "manifest.json")["profiles"][arm]["harness_auth"] == mode
     assert result["spent_usd_total"] == 0
+    assert result["claude_calls_by_provider"] == (
+        {"fixture-provider": 1}
+        if mode == "broker" and arm == "claude-native.research.cli"
+        else {}
+    )
     assert cell["status"] == "ok"
     assert cell["auth"] == cell["cost"]["basis"] == "subscription"
     assert cell["cost"]["usd"] == 0 and cell["usage"]["output"] == 5
@@ -688,10 +694,19 @@ def test_interrupted_subscription_research_keeps_zero_cost_on_resume(
     with pytest.raises(KeyboardInterrupt):
         run(plan, progress=None)
 
+    def collect(profile, record, **kwargs):
+        archived = list(Path(plan["run_dir"]).glob("cell-history/Q01/*/*.json"))
+        assert len(archived) == 1
+        assert read_json(archived[0])["error_class"] == "interrupted_submission"
+        assert not (Path(plan["run_dir"]) / "cells" / "Q01" / f"{arm}.json").exists()
+        return {**record, "status": "ok"}
+
+    monkeypatch.setattr(native, "harness_cell", collect)
     result = run(plan, progress=None)
     run_dir = Path(result["run_dir"])
     cell = read_json(run_dir / "cells" / "Q01" / f"{arm}.json")
-    assert cell["error_class"] == "interrupted_submission"
+    assert cell["status"] == "ok"
+    assert result["archived_interrupted_cells"] == 1
     assert cell["auth"] == cell["cost"]["basis"] == "subscription"
     assert cell["cost"]["usd"] == result["spent_usd_total"] == 0
     assert "pending" not in read_json(run_dir / "ledger.json")

@@ -37,7 +37,15 @@ from .grade import (
     stale_valuation,
     supported_claims,
 )
-from .run import LEGACY_RUN_VERSION, RUN_VERSION, now, read_cells, read_json, write_json
+from .run import (
+    LEGACY_RUN_VERSION,
+    RUN_VERSION,
+    count_archived_cells,
+    now,
+    read_cells,
+    read_json,
+    write_json,
+)
 
 SCHEMA_VERSION = 3
 REPORT_VERSION = "insight-report-v5"
@@ -797,6 +805,10 @@ def score(
                        "tests use only questions both arms ran.")
     if incomplete:
         caveats.append(f"{len(incomplete)} cells did not return ok and earn nothing.")
+    if archived := count_archived_cells(run_dir):
+        caveats.append(
+            f"Archived {archived} interrupted subscription cell receipts before retrying."
+        )
     if off_day:
         caveats.append(f"{len(off_day)} cells ran on a different day from the run date.")
     caveats += [f"{i['arm_id']} is imported: {i['note'] or 'produced outside this run'}." for i in imported]

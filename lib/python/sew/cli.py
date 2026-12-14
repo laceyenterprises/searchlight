@@ -7,6 +7,7 @@ import json
 import math
 import os
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 import functools
@@ -1164,49 +1165,97 @@ def _topic_brief(args):
     return 0
 
 
-def _insight_run(args):
-    from .insight.run import dry_run_view, plan_run, run
+def _add_insight_lock_flag(parser):
+    from .insight.run import DEFAULT_LOCK_WAIT_SECONDS
 
+    parser.add_argument(
+        "--lock-wait-seconds",
+        type=float,
+        default=DEFAULT_LOCK_WAIT_SECONDS,
+        help="wait for busy run or set locks for up to this many seconds "
+        "(default: %(default)s, 0 fails immediately)",
+    )
+
+
+def _insight_run(args):
+    from .insight.catalog import load_set
+    from .insight.run import (
+        default_run_id,
+        dry_run_view,
+        plan_run,
+        run_locks,
+        runs_root,
+    )
+
+    iset = load_set(args.set)
     arms = [a for value in args.arm or [] for a in value.split(",") if a]
     questions = [q for q in (args.questions or "").split(",") if q]
-    plan = plan_run(
-        args.set,
-        arms=arms or None,
-        question_ids=questions or None,
-        max_usd=args.max_usd,
-        arm_max_usd=args.arm_max_usd,
-        arm_cap_multiplier=args.arm_cap_multiplier,
-        max_model_calls=args.max_model_calls,
-        run_id=args.run,
-        state_root=Path(args.state_root) if args.state_root else None,
-        extractor_model=args.extractor_model,
-        profile_dir=args.profile_dir,
-        baseline_profile_dir=args.baseline_profile_dir,
-        harness_auth=args.harness_auth,
-    )
+    state_root = Path(args.state_root) if args.state_root else None
+    run_id = args.run or default_run_id(iset.set_id, datetime.now(UTC).date())
+
+    def plan():
+        return plan_run(
+            iset,
+            arms=arms or None,
+            question_ids=questions or None,
+            max_usd=args.max_usd,
+            arm_max_usd=args.arm_max_usd,
+            arm_cap_multiplier=args.arm_cap_multiplier,
+            max_model_calls=args.max_model_calls,
+            run_id=run_id,
+            state_root=state_root,
+            extractor_model=args.extractor_model,
+            profile_dir=args.profile_dir,
+            baseline_profile_dir=args.baseline_profile_dir,
+            harness_auth=args.harness_auth,
+        )
+
     if args.dry_run:
-        print(json.dumps(dry_run_view(plan), indent=2, sort_keys=True))
+        print(json.dumps(dry_run_view(plan()), indent=2, sort_keys=True))
         return 0
     if os.environ.get(LIVE_ENV) != "1":
         raise SchemaError(f"an insight run makes paid provider calls; set {LIVE_ENV}=1 (or --dry-run)")
+    run_dir = runs_root(state_root) / run_id
+    with run_locks(run_dir, iset.set_id, wait_seconds=args.lock_wait_seconds):
+        result = _insight_run_locked(args, plan())
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return int("stopped" in result)
+
+
+def _insight_run_locked(args, plan):
+    from .insight.run import _execute_plan
+
     model_id = plan.get("extractor_model", args.extractor_model)
     needs_writer = plan["query_writer_questions"] or plan.get("followup_cells")
-    selected_auth = (
-        broker_auth.auth_source(None if args.harness_auth == "api-key" else args.harness_auth)
-        if needs_writer and model_id else None
+    # Allow the same provider selection when a previous invocation filled the cache.
+    selects_cached_writer = args.claude_broker_provider and any(
+        profile.needs_writer or profile.followup
+        for arm, profile in plan.get("profiles", {}).items()
+        if arm not in plan.get("baseline", {})
     )
-    writer_provider = (
-        args.claude_broker_provider
-        if selected_auth == "broker" and args.extractor_harness == CLAUDE_CODE_SPEC.id
+    selected_auth = (
+        broker_auth.auth_source(
+            None if args.harness_auth == "api-key" else args.harness_auth
+        )
+        if (needs_writer or selects_cached_writer) and model_id
         else None
     )
-    if args.claude_broker_provider and not writer_provider and not any(
+    claude_writer = (
+        selected_auth == "broker" and args.extractor_harness == CLAUDE_CODE_SPEC.id
+    )
+    claude_arms = any(
         mode == "broker" and plan["profiles"][arm].harness == CLAUDE_CODE_SPEC.id
         for arm, mode in plan["auth_modes"].items()
-    ):
+    )
+    if args.claude_broker_provider and not (claude_writer or claude_arms):
         raise SchemaError(
             "--claude-broker-provider requires broker auth and claude-code harnesses"
         )
+    provider = (
+        broker_auth.require_claude_provider(args.claude_broker_provider)
+        if claude_writer or claude_arms
+        else None
+    )
 
     def writer():
         return HarnessJudgeTransport(
@@ -1214,17 +1263,15 @@ def _insight_run(args):
             model_id=model_id,
             contract="json",
             harness_auth=selected_auth,
-            claude_broker_provider=writer_provider,
+            claude_broker_provider=provider if claude_writer else None,
             retry_non_json=False,
         )
 
-    result = run(
+    return _execute_plan(
         plan,
         writer=writer if model_id else None,
-        claude_broker_provider=args.claude_broker_provider,
+        claude_broker_provider=provider,
     )
-    print(json.dumps(result, indent=2, sort_keys=True))
-    return int("stopped" in result)
 
 
 def _insight_reconcile(args):
@@ -1237,12 +1284,35 @@ def _insight_reconcile(args):
 
 
 def _insight_grade(args):
-    from .insight.grade import grade_run, regrade_run
-    from .insight.run import read_json, resolve_run
+    from .insight.grade import GradeUsageLimit
+    from .insight.run import resolve_run, run_locks
 
-    run_dir = resolve_run(args.run, Path(args.state_root) if args.state_root else None)
+    run_dir = resolve_run(
+        args.run,
+        Path(args.state_root) if args.state_root else None,
+        allow_initializing=True,
+    )
     if os.environ.get(LIVE_ENV) != "1":
         raise SchemaError(f"grading spawns live extractor and judge models; set {LIVE_ENV}=1")
+    with run_locks(run_dir, None, wait_seconds=args.lock_wait_seconds) as deadline:
+        try:
+            summary = _insight_grade_locked(args, run_dir, deadline)
+        except GradeUsageLimit as exc:
+            if args.insight_command == "regrade" and not args.resume:
+                reset = f" (resets {exc.reset_at})" if exc.reset_at else ""
+                raise SchemaError(
+                    f"Claude subscription limit reached{reset}. "
+                    "Run the same command with --resume to resume the grade."
+                ) from None
+            raise
+    print(json.dumps(summary, indent=2, sort_keys=True))
+    return 1 if summary["errors"] else 0
+
+
+def _insight_grade_locked(args, run_dir, deadline):
+    from .insight.grade import grade_run, regrade_run
+    from .insight.run import read_json
+
     regrade = args.insight_command == "regrade"
     manifest = read_json(run_dir / "manifest.json")
     if regrade and manifest.get("topic"):
@@ -1251,7 +1321,17 @@ def _insight_grade(args):
     if pinned and args.extractor_model not in (None, pinned):
         raise SchemaError(f"this run pinned extractor {pinned}; grade with the same model")
     args.extractor_model = args.extractor_model or pinned
-    selected_auth = _claude_provider_auth(args, [args.extractor_harness, args.judge_harness])
+    selected_auth = broker_auth.auth_source(args.harness_auth)
+    uses_claude = CLAUDE_CODE_SPEC.id in {args.extractor_harness, args.judge_harness}
+    if args.claude_broker_provider and (selected_auth != "broker" or not uses_claude):
+        raise SchemaError(
+            "--claude-broker-provider requires broker auth and claude-code harnesses"
+        )
+    provider = (
+        broker_auth.require_claude_provider(args.claude_broker_provider)
+        if selected_auth == "broker" and uses_claude
+        else None
+    )
     if selected_auth == "broker" and not (args.extractor_model and args.judge_model):
         raise SchemaError("broker grading requires pinned --extractor-model and --judge-model")
 
@@ -1261,14 +1341,12 @@ def _insight_grade(args):
             model_id=model,
             contract="json",
             harness_auth=selected_auth,
-            claude_broker_provider=(
-                args.claude_broker_provider if harness == CLAUDE_CODE_SPEC.id else None
-            ),
+            claude_broker_provider=provider if harness == CLAUDE_CODE_SPEC.id else None,
             timeout_seconds=args.judge_timeout_seconds,
         )
 
     action = regrade_run if regrade else grade_run
-    summary = action(
+    return action(
         run_dir,
         extractor=transport(args.extractor_harness, args.extractor_model),
         judge=transport(args.judge_harness, args.judge_model),
@@ -1278,10 +1356,9 @@ def _insight_grade(args):
         extraction_version=args.extraction,
         extract_mode=args.extract_mode,
         max_model_calls=args.max_model_calls,
+        lock_deadline=deadline,
         **({"out": args.out, "resume": args.resume} if regrade else {}),
     )
-    print(json.dumps(summary, indent=2, sort_keys=True))
-    return 1 if summary["errors"] else 0
 
 
 def _insight_import(args):
@@ -2015,8 +2092,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     insight_run.add_argument("--harness-auth", choices=("broker", "account", "api-key"))
     insight_run.add_argument(
-        "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
+        "--claude-broker-provider",
+        choices=("claude-code", "claude-code-corp"),
+        help="Claude Code broker provider (required, or set SEW_CLAUDE_BROKER_PROVIDER)",
     )
+    _add_insight_lock_flag(insight_run)
     _add_load_flags(insight_run)
     insight_run.set_defaults(func=_gated(_insight_run))
     insight_reconcile = insight_sub.add_parser(
@@ -2056,7 +2136,9 @@ def build_parser() -> argparse.ArgumentParser:
         command.add_argument("--judge-model", help="pin the judge model (recorded)")
         command.add_argument("--harness-auth", choices=("broker", "account"))
         command.add_argument(
-            "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
+            "--claude-broker-provider",
+            choices=("claude-code", "claude-code-corp"),
+            help="Claude Code broker provider (required, or set SEW_CLAUDE_BROKER_PROVIDER)",
         )
         command.add_argument(
             "--judge-timeout-seconds", type=float, default=DEFAULT_JUDGE_TIMEOUT_SECONDS
@@ -2075,6 +2157,7 @@ def build_parser() -> argparse.ArgumentParser:
             choices=EXTRACT_MODES,
             help="new extract-v2 trees default to per-result",
         )
+        _add_insight_lock_flag(command)
         _add_load_flags(command)
         command.set_defaults(func=_gated(_insight_grade))
     insight_grade.add_argument(
