@@ -15,19 +15,23 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shlex
 import shutil
 import subprocess
 import sys
 from collections.abc import Mapping
+from fcntl import LOCK_EX, flock
 from pathlib import Path
+from tempfile import TemporaryDirectory, mkdtemp
 from typing import Any
+from urllib.parse import urlsplit, urlunsplit
 
 from ..catalog import module_root
 from ..harnesses import claude_code, codex
 from .catalog import SET_DIR, InsightError, Profile, load_set, parse_profile
-from .grade import EXTRACT_V1, RAW_REPLIES, extract_matches_cell
+from .grade import EXTRACT_V1, RAW_REPLIES, claim_urls, extract_matches_cell, load_claims
 from .receipts import is_stub, is_truncated_receipt, load_response, read_cell
 from .report import LOCAL_ONLY, _method_versions_line, score, write_bundle
 from .run import RUN_VERSION, _normalized, _text, read_json, write_json
@@ -115,6 +119,25 @@ def _local_only(path: Path) -> bool:
     return len(parts) > 1 and parts[0] == "grading" and parts[1] in LOCAL_ONLY_GRADING
 
 
+def _public_resolved_url(url: str | None) -> str | None:
+    if not url:
+        return None
+    try:
+        parts = urlsplit(url)
+        if parts.scheme in ("http", "https") and parts.hostname and "@" not in parts.netloc:
+            return urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
+    except ValueError:
+        pass
+    return None
+
+
+def _public_evidence(record: Mapping[str, Any]) -> dict[str, Any]:
+    public = dict(record)
+    if "resolved_url" in public:
+        public["resolved_url"] = _public_resolved_url(public["resolved_url"])
+    return public
+
+
 def relink(value: Any) -> Any:
     """Report links (``../X``) become bundle links (``data/X``), or ``local-only:X``."""
     if isinstance(value, str) and value.startswith("../"):
@@ -126,7 +149,11 @@ def relink(value: Any) -> Any:
             else f"{LOCAL_ONLY}{target}"
         )
     if isinstance(value, Mapping):
-        return {k: v if k in ("text", "quote") else relink(v) for k, v in value.items()}
+        return {
+            k: v if k in ("text", "quote", "resolved_url") else relink(v)
+            for k, v in _public_evidence(value).items()
+            if k != "resolved_url" or v
+        }
     if isinstance(value, list):
         return [relink(v) for v in value]
     return value
@@ -294,11 +321,52 @@ def publish(run_dir: Path, to: Path, *, set_root: Path | None = None) -> dict[st
         (manifest.get("topic") or {}).get("visibility"),
     ):
         raise InsightError("private topic runs cannot be published")
-    if to.exists() and any(to.iterdir()):
-        previous = to / "summary.json"
-        if not (previous.is_file() and read_json(previous).get("schema") == "sew-insight-summary"):
+    to.parent.mkdir(parents=True, exist_ok=True)
+    lock = os.open(to.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        flock(lock, LOCK_EX)
+        if to.is_symlink() or (to.exists() and not to.is_dir()):
             raise InsightError(f"{to} exists and is not an insight bundle; refusing to overwrite it")
-        shutil.rmtree(to)
+        if to.exists() and any(to.iterdir()):
+            previous = to / "summary.json"
+            if not (previous.is_file() and read_json(previous).get("schema") == "sew-insight-summary"):
+                raise InsightError(f"{to} exists and is not an insight bundle; refusing to overwrite it")
+        with TemporaryDirectory(prefix=f".{to.name}-stage-", dir=to.parent) as temp:
+            stage = Path(temp) / to.name
+            paths, summary = _stage_bundle(run_dir, stage, manifest, set_root)
+            backup_dir = Path(mkdtemp(prefix=f".{to.name}-backup-", dir=to.parent)) if to.exists() else None
+            backup = backup_dir / to.name if backup_dir else None
+            installed = False
+            try:
+                if backup is not None:
+                    to.rename(backup)
+                stage.rename(to)
+                installed = True
+                site = rebuild_site(to.parent.parent)
+                _link_from_index(to.parent / "README.md", to, summary)
+            except BaseException:
+                if installed:
+                    to.rename(stage)
+                if backup is not None and backup.exists():
+                    backup.rename(to)
+                if backup_dir is not None:
+                    backup_dir.rmdir()
+                raise
+            if backup_dir is not None:
+                shutil.rmtree(backup_dir)
+        return {
+            **{name: str(to / Path(path).name) for name, path in paths.items()},
+            "bundle": str(to),
+            "files": sum(1 for path in to.rglob("*") if path.is_file()),
+            "site": site,
+        }
+    finally:
+        os.close(lock)
+
+
+def _stage_bundle(
+    run_dir: Path, to: Path, manifest: Mapping[str, Any], set_root: Path | None,
+) -> tuple[dict[str, str], dict[str, Any]]:
     iset = load_set(manifest["set_id"], set_root)
     if iset.sha256 != manifest["set_sha256"]:
         raise InsightError(f"set {iset.set_id} changed since the run; publish from the run's version")
@@ -324,6 +392,7 @@ def publish(run_dir: Path, to: Path, *, set_root: Path | None = None) -> dict[st
         (doc["question_id"], doc["arm_id"]): doc
         for doc in (read_cell(path) for path in sorted((run_dir / "cells").glob("*/*.json")))
     }
+    urls = claim_urls(load_claims(run_dir, current_cells=local_cells if audited else None))
     data = to / "data"
     for name in COPIED:
         source = run_dir / name
@@ -342,15 +411,17 @@ def publish(run_dir: Path, to: Path, *, set_root: Path | None = None) -> dict[st
                 ]
             if name == "cells":
                 doc = sanitize_cell(doc, profiles.get(doc["arm_id"]))
+            if name == "grading/verify" and doc.get("url") not in urls:
+                continue
             if name == "grading/extract":
                 qid, arm = doc["question_id"], doc["arm_id"]
                 if audited and not extract_matches_cell(doc, local_cells.get((qid, arm), {})):
                     continue  # The report rejects it, so the bundle must not restore it.
                 doc["claims"] = [
-                    {**claim, **claim_metadata.get((qid, f"{arm}#{n}"), {})}
+                    _public_evidence({**claim, **claim_metadata.get((qid, f"{arm}#{n}"), {})})
                     for n, claim in enumerate(doc["claims"], 1)
                 ]
-            write_json(data / relative, doc)
+            write_json(data / relative, _public_evidence(doc) if name == "grading/verify" else doc)
     (to / "set").mkdir(parents=True)
     shutil.copy((set_root or module_root()) / SET_DIR / f"{iset.set_id}.json", to / "set")
     for arm, entry in manifest["profiles"].items():
@@ -365,9 +436,7 @@ def publish(run_dir: Path, to: Path, *, set_root: Path | None = None) -> dict[st
     (to / "reproduce.md").write_text(
         _reproduce(summary, manifest, method=method), encoding="utf-8"
     )
-    _link_from_index(to.parent / "README.md", to, summary)
-    site = rebuild_site(to.parent.parent)
-    return {**paths, "bundle": str(to), "files": sum(1 for p in to.rglob("*") if p.is_file()), "site": site}
+    return paths, summary
 
 
 def rebuild_site(repo: Path) -> str:

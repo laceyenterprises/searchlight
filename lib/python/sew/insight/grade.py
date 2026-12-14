@@ -1329,15 +1329,21 @@ def _reusable_page(
     if not path.is_file():
         return None
     page = read_json(path)
-    if page.get("url") != url or page.get("version") != VERIFY_VERSION:
-        return None
-    # Older captures did not distinguish non-PDF pages from PDF text with
-    # unknown provenance. Refetch those pages as well as PDFs from another reader.
-    if "pdf_reader" not in page or page["pdf_reader"] not in (None, pdf_reader):
+    if page.get("url") != url or not _current_capture_method(page, pdf_reader):
         return None
     if re.fullmatch(r"fetch_failed|http_429|http_5[0-9]{2}", page.get("reason") or ""):
         return None
     return page
+
+
+def _current_capture_method(page: Mapping[str, Any], pdf_reader: dict[str, str]) -> bool:
+    # Older captures did not distinguish non-PDF pages from PDF text with
+    # unknown provenance. Refetch those pages as well as PDFs from another reader.
+    return (
+        page.get("version") == VERIFY_VERSION
+        and "pdf_reader" in page
+        and page["pdf_reader"] in (None, pdf_reader)
+    )
 
 
 def grade_run(
@@ -1679,6 +1685,11 @@ def grade_run(
             if progress:
                 progress(warning)
 
+        def archive_evidence(path: Path, record: Mapping[str, Any]) -> None:
+            # A content-addressed copy survives retries and later reader changes.
+            archived = gdir / "verification-history" / path.parent.name / path.stem
+            save(archived / f"{_sha(record)}.json", record, durable=True)
+
         def ensure_page(url: str) -> dict[str, Any]:
             path = page_path(url)
             page = (
@@ -1686,6 +1697,13 @@ def grade_run(
             )
             if page is not None:
                 return page
+            if path.is_file():
+                previous = read_json(path)
+                if not _current_capture_method(previous, pdf_reader):
+                    archive_evidence(path, previous)
+                    verdict_path = gdir / "verify" / path.name
+                    if verdict_path.is_file():
+                        archive_evidence(verdict_path, read_json(verdict_path))
             try:
                 result = (capture or _default_capture)(url)
                 page = classify_text(result) if isinstance(result, str) else result
@@ -1790,6 +1808,8 @@ def grade_run(
                     and record.get("digest") == digest
                 ):
                     return
+                if record.get("version") != VERIFY_VERSION:
+                    archive_evidence(out, record)
             out.unlink(
                 missing_ok=True
             )  # A failed re-judge must not leave old verdicts active.
@@ -1921,6 +1941,10 @@ def regrade_run(
     )
 
 
+def claim_urls(claims: Mapping[str, list[Mapping[str, Any]]]) -> set[str]:
+    return {url for qclaims in claims.values() for claim in qclaims if (url := claim.get("url"))}
+
+
 def supported_claims(
     run_dir: Path,
     claims: Mapping[str, list[Mapping[str, Any]]],
@@ -1930,8 +1954,11 @@ def supported_claims(
 ) -> dict[tuple[str, str], int | None]:
     """(question id, claim id) -> 1 supported, 0 unsupported, None unverifiable; uncited claims are absent."""
     verdicts: dict[tuple[str, str], int | None] = {}
+    urls = claim_urls(claims)
     for path in (grading_tree(run_dir, grading) / "verify").glob("*.json"):
         doc = read_json(path)
+        if doc.get("url") not in urls:
+            continue
         if (
             verify_version is not None
             and doc.get("version", "insight-verify-v1") != verify_version

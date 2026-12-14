@@ -1053,3 +1053,85 @@ def test_report_rejects_mixed_verification_versions(tmp_path):
     }
     with pytest.raises(grade.InsightError, match="finish grading or regrade"):
         report.score(run, set_root=tmp_path)
+
+
+@pytest.mark.parametrize("legacy_version", ["insight-verify-v3", grade.VERIFY_VERSION])
+def test_verification_upgrade_archives_evidence_before_a_failed_refetch(tmp_path, legacy_version):
+    run, _, _ = _grade(tmp_path)
+    url = "https://a.example/1"
+    name = f"{report._verify_key(url)}.json"
+    tree = run / "grading"
+    page_path, verdict_path = tree / "pages" / name, tree / "verify" / name
+    page = read_json(page_path)
+    del page["pdf_reader"]
+    page["version"] = legacy_version
+    record = read_json(verdict_path)
+    record["version"] = legacy_version
+    write_json(page_path, page)
+    write_json(verdict_path, record)
+    history = tree / "verification-history"
+
+    def expired(target):
+        assert target == url
+        assert [read_json(p) for p in (history / "pages" / name[:-5]).glob("*.json")] == [page]
+        assert [read_json(p) for p in (history / "verify" / name[:-5]).glob("*.json")] == [record]
+        return capture.capture_failed("http_404")
+
+    result = grade.grade_run(
+        run, extractor=lambda: FakeModel([]), judge=lambda: FakeModel([]),
+        capture=expired, set_root=tmp_path, progress=None,
+    )
+    assert not result["errors"]
+    assert read_json(page_path)["reason"] == "http_404"
+    assert set(read_json(verdict_path)["verdicts"].values()) == {None}
+
+
+def test_publish_redacts_signed_redirect_and_preserves_previous_bundle(tmp_path, monkeypatch):
+    from sew.insight import publish
+
+    url = "https://a.example/1"
+    signed = "https://publisher.example/article?signature=synthetic-bearer#fragment"
+    opened = []
+
+    def open_source(target, **kwargs):
+        opened.append(target)
+        if target == url:
+            headers = Message()
+            headers["Location"] = signed.replace("https:", "http:")
+            raise HTTPError(target, 302, "Found", headers, BytesIO())
+        assert target == signed.split("#")[0]
+        return Response(PAGES[url].encode(), "text/plain")
+
+    monkeypatch.setattr(calibrate, "_open_source", open_source)
+    run, _, _ = _grade(
+        tmp_path, page_capture=lambda target: capture.capture_direct(target) if target == url else PAGES[target],
+    )
+    assert opened == [url, signed.split("#")[0]]
+    tree = run / "grading" / "verify"
+    active = tree / f"{report._verify_key(url)}.json"
+    record = read_json(active)
+    assert record["resolved_url"] == signed.split("#")[0]
+    obsolete = tree / "obsolete.json"
+    write_json(obsolete, {**record, "url": "https://old.example/unused", "version": "insight-verify-v3"})
+
+    to = tmp_path / "reports" / "2026-11-11-demo-insight"
+    publish.publish(run, to, set_root=tmp_path)
+    assert not (to / "data/grading/verify" / obsolete.name).exists()
+    assert read_json(to / "data/grading/verify" / active.name)["resolved_url"] == "https://publisher.example/article"
+    assert read_json(active) == record
+    bundle = {path.relative_to(to): path.read_bytes() for path in to.rglob("*") if path.is_file()}
+    assert all(b"synthetic-bearer" not in content for content in bundle.values())
+
+    write_json(active, {**record, "version": "insight-verify-v3"})
+    with pytest.raises(grade.InsightError, match="finish grading or regrade"):
+        publish.publish(run, to, set_root=tmp_path)
+    assert {path.relative_to(to): path.read_bytes() for path in to.rglob("*") if path.is_file()} == bundle
+
+    write_json(active, record)
+    def fail_site(_repo):
+        raise grade.InsightError("site build failed")
+
+    monkeypatch.setattr(publish, "rebuild_site", fail_site)
+    with pytest.raises(grade.InsightError, match="site build failed"):
+        publish.publish(run, to, set_root=tmp_path)
+    assert {path.relative_to(to): path.read_bytes() for path in to.rglob("*") if path.is_file()} == bundle

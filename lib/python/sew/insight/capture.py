@@ -11,7 +11,7 @@ from html import unescape
 from html.parser import HTMLParser
 from io import BytesIO
 from urllib.error import HTTPError
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urljoin, urlsplit, urlunsplit
 
 from ..gap.calibrate import (
     SOURCE_CAPTURE_LIMIT,
@@ -115,6 +115,7 @@ class _MetaRefresh(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.content: str | None = None
+        self.base_href: str | None = None
         self.template_depth = 0
 
     def handle_starttag(self, tag, attrs):
@@ -124,10 +125,13 @@ class _MetaRefresh(HTMLParser):
             self.set_cdata_mode(tag)
         if tag == "template":
             self.template_depth += 1
-        if tag != "meta" or self.template_depth or self.content is not None:
+        if self.template_depth or tag not in ("base", "meta"):
             return
         attrs = {key.lower(): value or "" for key, value in attrs}
-        if attrs.get("http-equiv", "").strip().lower() == "refresh":
+        if tag == "base" and self.base_href is None and "href" in attrs:
+            self.base_href = attrs["href"].strip()
+        if (tag == "meta" and self.content is None
+                and attrs.get("http-equiv", "").strip().lower() == "refresh"):
             self.content = attrs.get("content", "")
 
     handle_startendtag = handle_starttag
@@ -140,7 +144,7 @@ class _MetaRefresh(HTMLParser):
 _REFRESH = re.compile(r"\s*(\d+(?:\.\d*)?)\s*[;,\s]\s*(?:url\s*=\s*)?(.*)", re.IGNORECASE | re.DOTALL)
 
 
-def meta_refresh_target(markup: str) -> str | None:
+def meta_refresh_target(markup: str, response_url: str = "") -> str | None:
     """URL of a meta refresh that fires within the allowed delay, else None."""
     parser = _MetaRefresh()
     parser.feed(markup)
@@ -148,7 +152,14 @@ def meta_refresh_target(markup: str) -> str | None:
     match = _REFRESH.fullmatch(parser.content or "")
     if not match or Decimal(match[1]) > META_REFRESH_MAX_SECONDS:
         return None
-    return match[2].strip().strip("\"'").strip() or None
+    target = match[2].strip().strip("\"'").strip()
+    if not target:
+        return None
+    try:
+        base = urljoin(response_url, parser.base_href or "")
+    except ValueError:
+        base = response_url
+    return urljoin(base, target)
 
 
 def _pdf_capture(data: bytes) -> dict:
@@ -258,7 +269,7 @@ def _read_page(response, final_url: str) -> dict:
             )
             if fallback["status"] == "captured":
                 page = fallback
-            elif target := meta_refresh_target(text):
+            elif target := meta_refresh_target(text, final_url):
                 # A redirect stub; follow it as one more hop. No script runs.
                 raise SourceRedirect(target)
     elif media_type and not media_type.startswith("text/"):

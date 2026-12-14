@@ -192,6 +192,19 @@ def test_meta_refresh_stub_is_followed_to_its_target(transport):
     assert opened == checked == [start, "https://factory.example.org/new/path/"]
 
 
+def test_meta_refresh_uses_first_active_document_base(transport):
+    routes, opened, checked, _ = transport
+    start = "https://factory.example.org/legacy/start"
+    target = "https://factory.example.org/docs/article.html"
+    routes[start] = _Page(_stub("article.html").replace(
+        "<head>", '<head><template><base href="/ignored/"></template>'
+        '<base href="http://factory.example.org/docs/"><base href="/also-ignored/">',
+    ))
+    routes[target] = _Page()
+    assert capture.capture_direct(start)["resolved_url"] == target
+    assert opened == checked == [start, target]
+
+
 def test_meta_refresh_to_http_is_upgraded(transport):
     routes, opened, _, _ = transport
     start = "https://factory.example.org/old"

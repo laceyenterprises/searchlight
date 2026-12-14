@@ -489,7 +489,10 @@ delivered and kept text. The delivered digest is null if the full text is unavai
 older, clipped response. Claims keep their source index, short quote and quote match when
 available, verdict and capture status. The recorded verdicts, clusters and values reproduce
 the scoring arithmetic. Result text, raw responses, raw extractor replies and captured pages stay local, and their
-links read *local only*. The published bundle passes `scripts/check_reports.py`. The gates and the site find
+links read *local only*. Resolved redirect URLs keep their full form in local evidence. Public
+bundles omit query strings and fragments from resolved redirect URLs. Publish validates and stages
+its replacement before swapping the existing bundle, and restores the previous bundle if installation
+or site generation fails. The published bundle passes `scripts/check_reports.py`. The gates and the site find
 studies by their summary's `schema`, so rebuilding the site adds the study with no list to edit.
 
 ## Grading
@@ -500,13 +503,14 @@ query, with a port only when a non-default one was cited, because some search ve
 `http://` for pages served over HTTPS. Every redirect target, including one that names
 `http://`, is upgraded the same way before the next hop. The capture never requests plaintext,
 and every hop keeps the HTTPS, credential and public-address checks and the limit of 5
-redirects. `resolved_url` records the URL actually fetched.
+redirects. Local `resolved_url` records the URL actually fetched.
 
 A page that classifies as `near_empty` gets two more chances, with no script run. First, its
 text is extracted again with `<noscript>` content included, since some pages keep the whole
 article in that fallback, and that text is used if it captures. Second, an active meta refresh
 of at most 5 seconds with a URL is followed as one more redirect hop (same upgrade, checks and
-limit). Refresh tags inside templates and script content are inert. Pages that already capture keep exactly the same text.
+limit). Relative refresh targets use the document's first active `<base href>`, when present.
+Refresh tags inside templates and script content are inert. Pages that already capture keep exactly the same text.
 
 PDFs need the optional reader: **install `searchlight[pdf]` before grading, because insight
 `grade` and `regrade` refuse to start without it.** The grading metadata records the installed
@@ -526,8 +530,11 @@ before any redirect or retry. GAP's own capture is unchanged. A verify record is
 matches and its failure reason does not warrant retrying. Grade and regrade refetch older
 captures with unknown PDF provenance and PDFs extracted with a different reader. Regrade keeps
 the original capture date and resolved URL when reusing a capture. A regrade under v4 never
-reuses v3 captures or verdicts. Report and publish require the verdicts to match the tree's
-recorded verification version. Finish grading or regrade into a separate tree if they differ.
+reuses v3 captures or verdicts. Before replacing evidence from an older verification method
+in place, grading saves the prior page and verdict records under `verification-history/` in
+that grading tree. Those records stay local. Report and publish require verdicts for current
+claim URLs to match the tree's recorded verification version. Obsolete verdicts stay local.
+Finish grading or regrade into a separate tree if current verdicts differ.
 Unreadable PDFs, block, login and consent pages, bot challenges, and captures with fewer than 500 characters of main
 text get a capture-failure reason. The verifier skips those pages and their claims earn no
 credit. Captures are kept in the local grading cache. A fresh grading directory permits a new

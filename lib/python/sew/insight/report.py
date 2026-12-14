@@ -29,6 +29,7 @@ from .capture import page_capture_status
 from .grade import (
     EXTRACT_V1,
     _answer_material,
+    claim_urls,
     extract_matches_cell,
     grading_tree,
     judged_texts,
@@ -293,13 +294,13 @@ def score(
         for key, cell in cells.items()
         if key[0] in claims
     }
+    urls = claim_urls(claims)
     captures = {}
     for path in (gdir / "verify").glob("*.json"):
         doc = read_json(path)
-        captures[doc["url"]] = (doc.get("capture"), doc.get("resolved_url"))
-    for url in sorted(
-        {c["url"] for c in by_id.values() if c.get("url")} - captures.keys()
-    ):
+        if doc.get("url") in urls:
+            captures[doc["url"]] = (doc.get("capture"), doc.get("resolved_url"))
+    for url in sorted(urls - captures.keys()):
         path = gdir / "pages" / f"{_verify_key(url)}.json"
         if path.is_file():
             page = read_json(path)
