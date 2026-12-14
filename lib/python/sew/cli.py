@@ -796,7 +796,10 @@ def _persona_grade(args):
         )
     factory = None
     if harnesses:
-        auth = _claude_provider_auth(args, harnesses)
+        # The provider targets Claude alone, even when the other role uses Codex.
+        auth = _claude_provider_auth(
+            args, [CLAUDE_CODE_SPEC.id] if CLAUDE_CODE_SPEC.id in harnesses else harnesses
+        )
 
         def factory(harness, model):
             return HarnessJudgeTransport(
@@ -804,7 +807,9 @@ def _persona_grade(args):
                 model_id=model,
                 contract="json",
                 harness_auth=auth,
-                claude_broker_provider=args.claude_broker_provider,
+                claude_broker_provider=(
+                    args.claude_broker_provider if harness == CLAUDE_CODE_SPEC.id else None
+                ),
                 timeout_seconds=args.judge_timeout_seconds,
                 retry_non_json=False,
                 subscription_only=True,

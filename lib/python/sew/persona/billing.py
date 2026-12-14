@@ -38,9 +38,12 @@ class SubscriptionLoginError(PersonaError):
 
 
 class Meter:
-    def __init__(self, ledger, arm, arm_cap, day: date | None, *, on_attempt=None):
+    def __init__(
+        self, ledger, arm, arm_cap, day: date | None, *, on_attempt=None, grading_call=None
+    ):
         self.ledger, self.arm, self.arm_cap, self.day = ledger, arm, arm_cap, day
         self.on_attempt = on_attempt
+        self.grading_call = grading_call
         self.attempt = None
         self.committed = Decimal(0)
         self.credits = 0.0
@@ -54,14 +57,20 @@ class Meter:
     def reserve(self, arm, usd):
         self.check_day()
         bound = dollars(usd)
-        attempt = self.ledger.reserve(self.arm, bound, arm_max_usd=self.arm_cap)
+        options = {"arm_max_usd": self.arm_cap}
+        if self.grading_call is not None:
+            options["grading_call"] = self.grading_call
+        attempt = self.ledger.reserve(self.arm, bound, **options)
         if attempt is None:
             raise CallBlocked("study or arm balance cannot cover the next call")
         if self.on_attempt is not None:
             try:
                 self.on_attempt(float(self.committed + bound), attempt)
-            except Exception:
-                self.ledger.settle(attempt, 0)
+            except BaseException:
+                if self.grading_call is None:
+                    self.ledger.settle(attempt, 0)
+                else:
+                    self.ledger.skip_grading_dispatch(attempt)
                 raise
         self.attempt = attempt
         self.committed += bound
@@ -72,6 +81,23 @@ class Meter:
     def start_request(self):
         if self.on_attempt is not None:
             self.on_attempt(self.cost["usd"], None)
+
+    def start_paid_request(self):
+        try:
+            self.check_day()
+            if self.grading_call is not None:
+                self.ledger.begin_grading_dispatch(self.attempt)
+                # The SQLite commit can itself cross midnight.
+                self.check_day()
+        except ObservationEnded:
+            if self.grading_call is None:
+                self.record_charge(Cost(0, None, "rejected"))
+            else:
+                self.ledger.skip_grading_dispatch(self.attempt)
+                self.committed -= self.pending
+                self.unreconciled -= self.pending
+                self.pending = Decimal(0)
+            raise
 
     def record_charge(self, cost: Cost):
         if cost.credits is not None:
@@ -247,6 +273,7 @@ class JsonModel:
         # ASCII bytes bound input tokens. Include room for message framing.
         input_bound = len(prompt) + 256
         meter.reserve("model", input_bound * rates[0] + MODEL_OUTPUT * rates[1])
+        meter.start_paid_request()
         response, _ = send_http_request(
             self.transport,
             "POST",
@@ -316,10 +343,15 @@ class HarnessModel:
         if len(json.dumps(payload, ensure_ascii=True)) > MODEL_INPUT_BYTES:
             raise CallBlocked("model payload exceeds its input bound")
 
+        recorded = False
+
         def before_dispatch():
+            nonlocal recorded
             meter.check_day()
-            meter.start_request()
-            meter.check_day()
+            if not recorded:
+                meter.start_request()
+                recorded = True
+                meter.check_day()
 
         try:
             answer = self.transport(

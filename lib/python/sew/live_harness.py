@@ -237,6 +237,7 @@ class ProcessOutcome:
     stderr_tail: str = ""
     exit_code: int | None = None
     spawn_error: str | None = None
+    spawn_errno: int | None = field(default=None, kw_only=True)
     ready: bool = False
     timed_out: bool = False
     boot_timed_out: bool = False
@@ -1228,6 +1229,7 @@ def spawn_and_capture(
         )
     except OSError as exc:
         outcome.spawn_error = f"{type(exc).__name__}: {exc.strerror or exc}"
+        outcome.spawn_errno = exc.errno
         outcome.ended_at = datetime.now(UTC)
         _write_provisional_meters(provisional_meters_path, outcome)
         return outcome

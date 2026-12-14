@@ -848,7 +848,7 @@ def test_paid_invalid_json_persists_before_a_successful_resume(tmp_path, study):
     assert role["usd"] > 0.01
 
 
-@pytest.mark.parametrize("write_failure", ["before_dispatch", "after_dispatch"])
+@pytest.mark.parametrize("write_failure", ["before_dispatch", "after_dispatch", "utc_rollover"])
 def test_paid_grading_reconciles_attempt_write_failure(
     tmp_path, study, monkeypatch, write_failure
 ):
@@ -882,6 +882,8 @@ def test_paid_grading_reconciles_attempt_write_failure(
             )
 
     def fail_attempt_write(path, record):
+        if write_failure == "utc_rollover" and reservations:
+            return atomic_write_json(path, record)
         if path.parent.name == "calls" and (
             ("answer" in record) == (write_failure == "after_dispatch")
         ):
@@ -890,6 +892,10 @@ def test_paid_grading_reconciles_attempt_write_failure(
             else:
                 assert Decimal(cap) / 2 < ledger.total() <= Decimal(cap)
             reservations.extend(record["reservation_ids"])
+            if write_failure == "utc_rollover":
+                atomic_write_json(path, record)
+                patch.setattr(billing, "today", lambda: DAY + timedelta(days=1))
+                return
             raise OSError("fixture attempt write failure")
         atomic_write_json(path, record)
 
@@ -906,6 +912,9 @@ def test_paid_grading_reconciles_attempt_write_failure(
         patch.setattr(grade, "atomic_write_json", fail_attempt_write)
         first, _ = run_grade(tmp_path, study, **options)
     assert first["cells"][0]["status"] == "ungraded"
+    if write_failure == "utc_rollover":
+        assert first["cells"][0]["reason"] == "observation_day_ended"
+        assert first["grading"]["roles"]["judge"]["attempts"] == 0
     previous = Decimal("0.00002") if write_failure == "after_dispatch" else Decimal(0)
     assert len(dispatched) == int(bool(previous))
     assert ledger.reservation_total(reservations) == ledger.total() == previous
@@ -917,6 +926,63 @@ def test_paid_grading_reconciles_attempt_write_failure(
     assert result["grading"]["roles"]["judge"]["attempts"] == len(dispatched)
     assert result["grading"]["roles"]["judge"]["usd"] == pytest.approx(float(charge))
     assert Decimal(result["study_committed_usd"]) == ledger.total() == charge
+
+    reads = []
+    reservation_balances = StudyLedger.reservation_balances
+
+    def read_balances(self, attempts):
+        reads.append(set(attempts))
+        return reservation_balances(self, attempts)
+
+    monkeypatch.setattr(StudyLedger, "reservation_balances", read_balances)
+    cached, _ = run_grade(tmp_path, study, **options)
+    assert cached == result
+    assert len(reads) == 1
+
+
+def test_pending_grading_reservation_is_recovered_without_releasing_dispatched_budget(
+    tmp_path,
+):
+    ledger = StudyLedger(tmp_path, max_usd=2)
+    pending = ledger.reserve("exa.search", 1, grading_call="before-call-file")
+    dispatched = ledger.reserve("exa.search", 1, grading_call="before-http")
+    ledger.begin_grading_dispatch(dispatched)
+
+    resumed = StudyLedger(tmp_path, max_usd=2)
+    resumed.skip_grading_dispatch()
+    assert resumed.reservation_balances([pending, dispatched]) == {
+        pending: (Decimal(0), True),
+        dispatched: (Decimal(1), False),
+    }
+    assert resumed.total() == Decimal(1)
+
+
+def test_harness_auth_is_pinned_before_cached_grading_answers_can_be_reused(
+    tmp_path, study
+):
+    harness_study(tmp_path, study)
+    seen = []
+    auth = "account"
+
+    def factory(*_):
+        transport = HarnessStub(seen)
+        transport.harness_auth = auth
+        return transport
+
+    first, _, _ = harness_run(tmp_path, study, harness_transport=factory)
+    calls = len(seen)
+    inputs_path = tmp_path / "grading" / "inputs.json"
+    inputs = grade.read_json(inputs_path)
+    assert inputs.pop("grading_auth") == {"harness_auth": "account"}
+    atomic_write_json(inputs_path, inputs)
+    compatible, _, _ = harness_run(tmp_path, study, harness_transport=factory)
+    assert compatible == first and len(seen) == calls
+
+    auth = "broker"
+    with pytest.raises(PersonaError, match="grading inputs changed"):
+        harness_run(tmp_path, study, harness_transport=factory)
+    assert len(seen) == calls
+    assert grade.read_json(inputs_path)["grading_auth"] == {"harness_auth": "account"}
 
 
 def test_harness_grading_keeps_the_frozen_set_refusal(tmp_path, study):
@@ -989,7 +1055,7 @@ def test_cli_harness_flags_build_json_contract_transports(
             built.append(kwargs)
 
     monkeypatch.setattr(cli, "HarnessJudgeTransport", Transport)
-    monkeypatch.setattr(cli, "_claude_provider_auth", lambda _args, _roles: "account")
+    monkeypatch.setattr(cli.broker_auth, "auth_source", lambda selected: selected)
     code, seen = _cli_grade(
         monkeypatch,
         tmp_path,
@@ -998,6 +1064,8 @@ def test_cli_harness_flags_build_json_contract_transports(
         "--judge-model", "judge-fixture-1",
         "--extractor-harness", "codex",
         "--extractor-model", "extract-fixture-2",
+        "--harness-auth", "broker",
+        "--claude-broker-provider", "claude-code-corp",
         "--judge-timeout-seconds", "45",
     )
     assert code == 0
@@ -1009,13 +1077,15 @@ def test_cli_harness_flags_build_json_contract_transports(
             "harness_id": "codex",
             "model_id": "extract-fixture-2",
             "contract": "json",
-            "harness_auth": "account",
+            "harness_auth": "broker",
             "claude_broker_provider": None,
             "timeout_seconds": 45.0,
             "retry_non_json": False,
             "subscription_only": True,
         }
     ]
+    seen["harness_transport"]("claude-code", "judge-fixture-1")
+    assert built[1]["claude_broker_provider"] == "claude-code-corp"
 
 
 @pytest.mark.parametrize("value", ["nan", "inf", "0", "-1"])
@@ -1092,6 +1162,7 @@ def test_subscription_transport_uses_only_subscription_credentials(monkeypatch, 
     ("scenario", "reason"),
     [
         ("eagain", None),
+        ("model_eagain", None),
         ("timeout", None),
         ("account_rollover", "observation_day_ended"),
         ("broker_rollover", "observation_day_ended"),
@@ -1131,6 +1202,15 @@ def test_cli_subscription_dispatch_after_auth(
     auth_calls = []
     broker_calls = []
     run = subprocess.run
+    popen = subprocess.Popen
+    model_launches = []
+
+    def launch(argv, **kwargs):
+        if argv[0] == str(child) and "auth" not in argv:
+            model_launches.append(argv)
+            if scenario == "model_eagain" and len(model_launches) == 1:
+                raise BlockingIOError(errno.EAGAIN, "fixture model launch failure")
+        return popen(argv, **kwargs)
 
     def auth_run(argv, **kwargs):
         nonlocal day, elapsed
@@ -1168,6 +1248,7 @@ def test_cli_subscription_dispatch_after_auth(
     )
     monkeypatch.setattr(billing, "today", lambda: day)
     monkeypatch.setattr(subprocess, "run", auth_run)
+    monkeypatch.setattr(subprocess, "Popen", launch)
     monkeypatch.setattr(judge_transport.broker_auth, "claude_code_env", broker_env)
     if scenario == "exhausted":
         monkeypatch.setattr(
@@ -1203,6 +1284,8 @@ def test_cli_subscription_dispatch_after_auth(
     assert dispatched.exists() == (reason is None)
     assert result["grading"]["roles"]["judge"]["attempts"] == int(reason is None)
     assert result["grading"]["harness_auth"] == flags[1]
+    if scenario == "model_eagain":
+        assert len(model_launches) == 2
     if scenario == "broker_rollover":
         assert not auth_calls and broker_calls == ["claude-code"]
         assert result["grading"]["claude_broker_provider"] == "claude-code"

@@ -905,7 +905,8 @@
     ],
     "judge_transport.py": [
       "outcome = spawn_and_capture(argv, prompt=prompt, cwd=cwd, env=child_env, limits=LiveLimits(timeout_seconds, min(30, timeout_seconds), max_total_tokens), protocol=protocol)",
-      "outcome.exit_code != 0"
+      "outcome.exit_code != 0",
+      "outcome.spawn_errno != errno.EAGAIN"
     ],
     "agent_lane.py": [
       "body.get('status') != 'completed'",
@@ -1009,6 +1010,7 @@
       "outcome.ready_at is not None",
       "outcome.running_tokens = sum(usage_seen.values())",
       "outcome.running_tokens > limits.max_total_tokens",
+      "outcome.spawn_errno = exc.errno",
       "outcome.spawn_error = f'{type(exc).__name__}: {exc.strerror or exc}'",
       "outcome.spawn_error = remove_token(outcome.spawn_error)",
       "outcome.spawn_error is not None",

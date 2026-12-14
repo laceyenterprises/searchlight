@@ -327,24 +327,33 @@ class HarnessJudgeTransport:
                         "-c",
                         'cli_auth_credentials_store="file"',
                     ]
-            timeout_seconds = deadline - time.monotonic()
-            if timeout_seconds <= 0:
-                self._fail("timed_out")
-            if before_dispatch is not None:
-                before_dispatch()
+            retry = 0
+            while True:
                 timeout_seconds = deadline - time.monotonic()
                 if timeout_seconds <= 0:
                     self._fail("timed_out")
-            outcome = spawn_and_capture(
-                argv,
-                prompt=prompt,
-                cwd=cwd,
-                env=child_env,
-                limits=LiveLimits(
-                    timeout_seconds, min(30, timeout_seconds), max_total_tokens
-                ),
-                protocol=protocol,
-            )
+                if before_dispatch is not None:
+                    before_dispatch()
+                    timeout_seconds = deadline - time.monotonic()
+                    if timeout_seconds <= 0:
+                        self._fail("timed_out")
+                outcome = spawn_and_capture(
+                    argv,
+                    prompt=prompt,
+                    cwd=cwd,
+                    env=child_env,
+                    limits=LiveLimits(
+                        timeout_seconds, min(30, timeout_seconds), max_total_tokens
+                    ),
+                    protocol=protocol,
+                )
+                if outcome.spawn_errno != errno.EAGAIN:
+                    break
+                delay = bounded_exponential_delay(retry, base_seconds=0.1, max_seconds=2)
+                if delay >= deadline - time.monotonic():
+                    self._fail("timed_out")
+                time.sleep(delay)
+                retry += 1
             secrets = tuple(broker_tokens)
             # spawn_and_capture wraps each stream event as {"received_at", "event"};
             # the protocol summarizers read the bare events, as the arm path does

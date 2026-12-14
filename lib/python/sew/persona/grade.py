@@ -145,7 +145,21 @@ class Grading:
         self.reference_cost = {}
         self.cost = 0.0
         self.call_directory = directory / "grading" / "calls"
+        self.reservations = {}
+        self.load_reservations(
+            read_json(path) for path in self.call_directory.glob("*.json")
+        )
         self.legacy_roles = {}
+
+    def load_reservations(self, calls):
+        missing = {
+            attempt
+            for saved in calls
+            for attempt in saved.get("reservation_ids", ())
+            if attempt not in self.reservations
+        }
+        if missing:
+            self.reservations.update(self.ledger.reservation_balances(missing))
 
     def text(self, text):
         if not isinstance(text, str):
@@ -173,7 +187,7 @@ class Grading:
         if "reservation_ids" not in saved:
             return saved["usd"]
         return saved["unlinked_usd"] + float(
-            self.ledger.reservation_total(saved["reservation_ids"])
+            sum(self.reservations[attempt][0] for attempt in saved["reservation_ids"])
         )
 
     def ask(self, arm, kind, key, payload, check, *, extraction=False):
@@ -181,6 +195,7 @@ class Grading:
         role = "extractor" if extraction else "judge"
         path = self.call_directory / f"{digest([arm, kind, key])}.json"
         saved = read_json(path) if path.is_file() else {"usd": 0.0}
+        self.load_reservations([saved])
         prior_usd = self.call_cost(saved)
         self.cost += prior_usd
         if "role" not in saved:
@@ -219,6 +234,7 @@ class Grading:
             None if extraction else self.arm_cap,
             self.day,
             on_attempt=record_attempt,
+            grading_call=path.stem if isinstance(model, JsonModel) else None,
         )
         try:
             saved["answer"] = check(model.ask(payload, meter))
@@ -234,8 +250,12 @@ class Grading:
 
     def call_totals(self):
         totals = defaultdict(Counter)
-        for path in sorted(self.call_directory.glob("*.json")):
-            saved = read_json(path)
+        calls = {
+            path: read_json(path)
+            for path in sorted(self.call_directory.glob("*.json"))
+        }
+        self.load_reservations(calls.values())
+        for path, saved in calls.items():
             role = saved.get("role", self.legacy_roles.get(path))
             if role is None:
                 continue
@@ -243,6 +263,9 @@ class Grading:
             totals[role]["calls"] += answered
             totals[role]["attempts"] += saved.get(
                 "attempts", int(answered or saved["usd"] > 0)
+            ) - sum(
+                self.reservations[attempt][1]
+                for attempt in saved.get("reservation_ids", ())
             )
             totals[role]["usd"] += self.call_cost(saved)
         return totals
@@ -731,12 +754,23 @@ def _pinned_role(model):
     return {"harness": model.harness_id, "model": model.model_id}
 
 
-def _grading_record(grading, roles):
+def _grading_auth(roles):
+    auth = {}
+    for model in roles.values():
+        if _subscription(model):
+            for key in ("harness_auth", "claude_broker_provider"):
+                if value := getattr(model.transport, key, None):
+                    auth[key] = value
+    return auth
+
+
+def _grading_record(grading, roles, auth):
     harness = {name: _subscription(model) for name, model in roles.items()}
     api = [name for name, on_harness in harness.items() if not on_harness]
     basis = "api" if len(api) == len(roles) else "mixed" if api else "subscription"
     totals = grading.call_totals()
     record = {
+        **auth,
         "basis": basis,
         "roles": {
             name: {
@@ -749,12 +783,6 @@ def _grading_record(grading, roles):
             for name, model in roles.items()
         },
     }
-    for model in roles.values():
-        if _subscription(model):
-            for key in ("harness_auth", "claude_broker_provider"):
-                if value := getattr(model.transport, key, None):
-                    record[key] = value
-            break
     return record
 
 
@@ -851,12 +879,32 @@ def _grade_run(
     }
     if harness_extractor:
         pin["grading_extractor"] = _pinned_role(extractor)
+    roles = {"judge": judge, "extractor": extractor}
+    auth = _grading_auth(roles)
+    if auth:
+        pin["grading_auth"] = auth
     if credentials.contains_secret(pin):
         raise PersonaError("persona grading metadata includes disallowed information")
-    if old and old != pin:
-        raise PersonaError("persona grading inputs changed after grading began")
-    if old is None:
+    if old is not None and old != pin:
+        unpinned = {key: value for key, value in pin.items() if key != "grading_auth"}
+        if not auth or old != unpinned:
+            raise PersonaError("persona grading inputs changed after grading began")
+        # Older completed grades recorded auth in the result. Adopt that selection
+        # only when it matches, or when the run has no existing call records.
+        prior_path = inputs.with_name("grading.json")
+        if prior_path.is_file() or any((inputs.parent / "calls").glob("*.json")):
+            prior = read_json(prior_path).get("grading", {}) if prior_path.is_file() else {}
+            prior_auth = {
+                key: prior[key]
+                for key in ("harness_auth", "claude_broker_provider")
+                if key in prior
+            }
+            if auth != prior_auth:
+                raise PersonaError("persona grading authentication changed or was not recorded")
+    if old != pin:
         atomic_write_json(inputs, pin)
+    # grade_run holds the same run lock across reservation, dispatch and recovery.
+    ledger.skip_grading_dispatch()
     reference = ReferenceClient(
         transport, credentials, ledger, request_allowed=lambda: today() == day
     )
@@ -1006,7 +1054,7 @@ def _grade_run(
         "recipe": manifest["recipe"],
         "scores": _summarize(rows, seed),
         "cells": rows,
-        "grading": _grading_record(grading, {"judge": judge, "extractor": extractor}),
+        "grading": _grading_record(grading, roles, auth),
         "study_committed_usd": str(ledger.total()),
     }
     if credentials.contains_secret(result):

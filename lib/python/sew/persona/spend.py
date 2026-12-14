@@ -58,6 +58,11 @@ class StudyLedger:
                 reserved_units INTEGER NOT NULL,
                 charged_units INTEGER
             )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS grading_dispatch (
+                attempt_id INTEGER PRIMARY KEY REFERENCES attempts(id),
+                call_key TEXT NOT NULL,
+                state TEXT NOT NULL CHECK (state IN ('pending', 'dispatched', 'skipped'))
+            )""")
         self._cap = cap
 
     @contextmanager
@@ -80,17 +85,34 @@ class StudyLedger:
 
     def reservation_total(self, attempts: Iterable[int]) -> Decimal:
         """Return the charges or outstanding bounds for a call's linked attempts."""
+        attempts = list(attempts)
+        balances = self.reservation_balances(attempts)
+        return sum((balances[attempt][0] for attempt in attempts), Decimal(0))
+
+    def reservation_balances(self, attempts: Iterable[int]) -> dict[int, tuple[Decimal, bool]]:
+        """Read linked costs and skipped dispatch flags in one SQLite snapshot."""
+        ids = list(dict.fromkeys(attempts))
+        if not ids:
+            return {}
+        balances = {}
         with closing(sqlite3.connect(self.path, timeout=30)) as db, db:
-            total = 0
-            for attempt in attempts:
-                row = db.execute(
-                    "SELECT COALESCE(charged_units, reserved_units) FROM attempts WHERE id = ?",
-                    (attempt,),
-                ).fetchone()
-                if row is None:
-                    raise PersonaError("unknown study spend reservation")
-                total += row[0]
-        return Decimal(total) / _NANODOLLARS
+            db.execute("BEGIN")
+            for start in range(0, len(ids), 500):
+                batch = ids[start : start + 500]
+                placeholders = ", ".join("?" for _ in batch)
+                rows = db.execute(
+                    "SELECT id, COALESCE(charged_units, reserved_units), state "
+                    "FROM attempts LEFT JOIN grading_dispatch ON attempt_id = id "
+                    f"WHERE id IN ({placeholders})",
+                    batch,
+                )
+                balances.update(
+                    (attempt, (Decimal(units) / _NANODOLLARS, state == "skipped"))
+                    for attempt, units, state in rows
+                )
+        if len(balances) != len(ids):
+            raise PersonaError("unknown study spend reservation")
+        return balances
 
     def bind(self, key: str, value: str) -> None:
         """Pin an immutable study input alongside the approved cap."""
@@ -108,7 +130,12 @@ class StudyLedger:
                 raise PersonaError("study identity does not match the existing ledger")
 
     def reserve(
-        self, operation: str, maximum_usd: USD, *, arm_max_usd: USD | None = None
+        self,
+        operation: str,
+        maximum_usd: USD,
+        *,
+        arm_max_usd: USD | None = None,
+        grading_call: str | None = None,
     ) -> int | None:
         """Return the durable attempt ID, or None if the bound does not fit."""
         amount = _reservation_units(maximum_usd)
@@ -128,10 +155,42 @@ class StudyLedger:
                 ).fetchone()[0]
                 if arm_total + amount > _units(arm_max_usd):
                     return None
-            return db.execute(
+            attempt = db.execute(
                 "INSERT INTO attempts (operation, reserved_units) VALUES (?, ?)",
                 (operation, amount),
             ).lastrowid
+            if grading_call is not None:
+                db.execute(
+                    "INSERT INTO grading_dispatch VALUES (?, ?, 'pending')",
+                    (attempt, grading_call),
+                )
+            return attempt
+
+    def begin_grading_dispatch(self, attempt: int) -> None:
+        with self._transaction() as db:
+            cursor = db.execute(
+                "UPDATE grading_dispatch SET state = 'dispatched' "
+                "WHERE attempt_id = ? AND state = 'pending'",
+                (attempt,),
+            )
+            if cursor.rowcount != 1:
+                raise PersonaError("grading reservation is no longer pending")
+
+    def skip_grading_dispatch(self, attempt: int | None = None) -> None:
+        """Release a known unused reservation, or recover pending rows under the run lock."""
+        with self._transaction() as db:
+            if attempt is None:
+                where, parameters = "state = 'pending'", ()
+            else:
+                where, parameters = "attempt_id = ?", (attempt,)
+            db.execute(
+                "UPDATE attempts SET charged_units = 0 WHERE charged_units IS NULL "
+                f"AND id IN (SELECT attempt_id FROM grading_dispatch WHERE {where})",
+                parameters,
+            )
+            db.execute(
+                f"UPDATE grading_dispatch SET state = 'skipped' WHERE {where}", parameters
+            )
 
     def settle(self, attempt: int, actual_usd: USD) -> None:
         amount = _units(actual_usd)

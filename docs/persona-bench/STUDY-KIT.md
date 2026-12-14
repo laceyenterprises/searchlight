@@ -158,13 +158,15 @@ SEW_HARNESS_LIVE=1 sew persona grade --set synthetic-study --max-usd 150 --seed 
 
 - **Flags.** `--judge-harness` and `--extractor-harness` pick `claude-code` or `codex` for that role. Each needs its
   model: `--judge-model`, and `--extractor-model` for the extractor. Use either role alone, and the other keeps its API
-  model. `--harness-auth` and `--claude-broker-provider` require a harness role.
+  model. `--harness-auth` requires a harness role. `--claude-broker-provider` requires
+  broker auth and applies only to the Claude Code roles in the grade.
   `--judge-timeout-seconds` sets the harness deadline and must be finite and strictly positive.
 - **Subscription credentials.** A harness role uses the selected broker or a subscription login. The harness child
   excludes inherited API keys and endpoint overrides. Claude Code account mode verifies a first-party subscription
   login, and Codex requires ChatGPT auth. Subscription requests reserve no dollars. The frozen set digest, ledger
   and cap, observation-date rules and resume pins still apply. Grading checks the UTC date again after authentication,
-  immediately before starting the model. Transient Claude Code account login checks retry with backoff within the
+  immediately before starting the model, including each retry after a temporary process launch failure.
+  Transient Claude Code account login checks retry with backoff within the
   harness deadline. `subscription_login_check_transient_failure` reports exhausted retries, while
   `subscription_login_required` reports a completed check that rejected the login.
 - **Same blinding, same framing.** The harness gets the same blinded payload as the API model. It is asked for one
@@ -173,12 +175,19 @@ SEW_HARNESS_LIVE=1 sew persona grade --set synthetic-study --max-usd 150 --seed 
 - **Pinning.** `grading/inputs.json` records each role as `{"harness": ..., "model": ...}`, or as the API model ID.
   `extractor` stays the run's pinned extractor, and a harness grading extractor is recorded beside it as
   `grading_extractor`. A harness grading extractor need not equal the run's extractor. Resuming with a different judge
-  or grading extractor is refused as changed inputs.
+  or grading extractor is refused as changed inputs. `grading_auth` pins the selected authentication mode and
+  any explicit Claude broker provider. A legacy run with recorded grading calls can adopt the pin when its
+  previous grading result records the same choices.
 - **Cost reporting.** `grading.json` records attempts and accepted answers per role with harness and model.
   An attempt is recorded immediately before dispatch to the API or harness model, including retries on resume.
   Paid call files under `grading/calls/` link to the ledger through `reservation_ids`. `unlinked_usd` preserves
-  any costs carried forward from older records. If the attempt write fails before dispatch, the unused reservation
-  is settled at zero. On resume the ledger supplies the charge or outstanding bound for each linked reservation.
+  any costs carried forward from older records. The SQLite ledger's `grading_dispatch` table links each new paid
+  grading reservation (`attempt_id`, referencing `attempts.id`) to the call file stem (`call_key`).
+  A `pending` reservation is committed with the spend bound, then marked `dispatched` before the HTTP request.
+  Grading checks the UTC date again after saving the attempt and after marking dispatch. If the date has changed,
+  the reservation is marked `skipped` and settled at zero. A resume releases remaining `pending` reservations
+  and retains the bounds of `dispatched` requests with uncertain outcomes. The ledger supplies linked balances in
+  batches and excludes skipped dispatches from request totals.
   Older call records can establish an accepted answer or at least one attempt with a recorded charge.
 - **Reproduction.** A new-observation command in `reproduce.md` uses the recorded judge model and any subscription
   role flags, the selected harness authentication mode and any explicit Claude broker provider. For API extraction,
@@ -192,8 +201,8 @@ reason count as `not_recorded`.
 ## 7. Resume from the same ledger
 
 Every stage resumes when you run the same command again with the same directory and cap:
-- **The ledger.** Nothing is reset. Settled charges stay settled. An interrupted attempt's reservation counts as spent
-  until its charge is reconciled.
+- **The ledger.** Settled charges stay settled. An interrupted attempt's reservation counts as spent until its
+  charge is reconciled. Grading releases pending reservations that could not have reached HTTP dispatch.
 - **The run.** Cells already written are skipped, and only missing cells run. The run's output counts the skipped
   cells as `resumed`.
   Each new attempt must fit the remaining balance.

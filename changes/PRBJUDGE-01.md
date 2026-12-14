@@ -47,3 +47,9 @@ diagnostics and publishes the selected authentication mode and any explicit Clau
 The JSON transport uses the payload instructions for output requirements when there is no response contract.
 Paid call files link attempt IDs to the spend ledger for reconciliation, and a failed pre-dispatch attempt write
 settles its unused reservation at zero.
+
+Model launches retry temporary process pressure within the existing deadline and recheck the observation date
+before each launch. Paid grading records pending dispatch alongside the reservation, reclaims unused pending
+bounds on resume, and rechecks the date before HTTP dispatch. Grading reuses batched ledger balances for cached
+calls and totals. Resume pins the selected auth mode and explicit Claude provider, which applies only to Claude
+Code roles in a mixed-harness grade.
