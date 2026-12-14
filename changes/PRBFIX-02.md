@@ -18,14 +18,14 @@ defects remained. None of them measured a provider.
   failure and a transport failure are no longer the same `PersonaError`. No message,
   URL, query or reply is saved.
 - **`perplexity.sonar` retired.** Its profile is `default_arm: false`, so the persona bench
-  no longer plans it (50 cells, not 55, for the synthetic study). The file stays because the
-  answer-parser tests load it by name.
+  omits it for new studies (50 cells, not 55, for the synthetic study). Same-day resumes
+  retain the original manifest and record a billing block for missing Sonar cells.
 - **Plan-time block list.** `persona run --dry-run` adds `known_blocked_cells` and
   `known_blocked`: each (task, arm) already certain to block, with its reason code. It reports
-  and never refuses.
+  and never refuses. Configured vault references can remain unresolved at plan time.
 - **Unreconciled spend.** `summary.json` gains `spend_by_arm`. `REPORT.md` shows each arm's
-  spent and unreconciled dollars, and states that cost per correct answer includes unreconciled
-  spend at its reserved amount.
+  spent and unreconciled dollars from durable reservations. A resumed cell includes any
+  linked prior attempts. The report shows spend outside saved cell costs separately.
 
 Persona schema versions do not change: every new field and code is additive, and a summary
 saved without `spend_by_arm` still validates and renders as before.

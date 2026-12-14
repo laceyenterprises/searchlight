@@ -201,7 +201,8 @@ def write_search_queries(
             (
                 "reply",
                 reply_shape(
-                    reply, optouts=optouts, secret="", source_text_allowed=safe
+                    reply, optouts=optouts, secret="", source_text_allowed=safe,
+                    allowed_keys=payload["response_contract"],
                 ),
             )
         )

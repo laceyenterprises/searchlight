@@ -81,6 +81,7 @@ _EXTRACTION_ESTIMATE = Decimal("0.015")
 _WRITER_ESTIMATE = Decimal("0.004")
 EXTRACTOR_HARNESSES = frozenset({"claude-code"})
 _GRADE_ESTIMATE = Decimal("0.01")
+_RETIRED_SONAR = "perplexity.sonar"
 
 
 class _WriterInterrupted(Exception):
@@ -105,6 +106,19 @@ def recipe_executors(search=None):
             arm: prof for arm, prof in load_search_profiles().items() if prof.runnable
         }
     return {**{arm: set(FIELDS) for arm in search}, **_STRUCTURED}
+
+
+def _legacy_sonar(manifest):
+    if isinstance(manifest, dict) and _RETIRED_SONAR in manifest.get("arms", []):
+        profile = load_search_profiles([_RETIRED_SONAR])[_RETIRED_SONAR]
+        # The retirement changed only planning metadata. Recompute the old
+        # profile hash so the approval still detects changes to the actual profile.
+        raw = {
+            key: value for key, value in profile.raw.items()
+            if key not in {"default_arm", "retired_note"}
+        }
+        return replace(profile, sha256=profiles.digest(raw))
+    return None
 
 
 def load_tools(path):
@@ -250,7 +264,7 @@ def _credential_missing(resolver, provider):
     An unknown provider is not reported.
     """
     try:
-        return not resolver.locally_available(provider)
+        return not resolver.locally_available(provider, allow_unresolved=True)
     except (KeyError, AttributeError, OSError):
         return False
 
@@ -261,7 +275,7 @@ def _step_block(cell, step, search, tools, resolver):
     `"not_applicable"` marks a step the task does not use.
     """
     if step in search:
-        if not search_bounds(search[step]):
+        if step == _RETIRED_SONAR or not search_bounds(search[step]):
             return "billing_shape_unpinned"
         if _credential_missing(resolver, search[step].credential):
             return "missing_credential"
@@ -375,6 +389,9 @@ def plan_run(
     search = {
         arm: prof for arm, prof in load_search_profiles().items() if prof.runnable
     }
+    manifest_path = directory / "manifest.json"
+    if manifest_path.is_file() and (sonar := _legacy_sonar(read_json(manifest_path))):
+        search = dict(sorted({**search, _RETIRED_SONAR: sonar}.items()))
     executors = recipe_executors(search)
     recipe = load_recipe(recipe_path, executors)
     if (
@@ -822,7 +839,7 @@ def _execute_step(
     optouts = plan.optouts
     if step in plan.profiles:
         prof = plan.profiles[step]
-        if not search_bounds(prof):
+        if step == _RETIRED_SONAR or not search_bounds(prof):
             raise BillingShapeUnpinned("search arm has no pinned billing shape")
         if prof.needs_writer and written is None:
             if writer_blocked:
@@ -1038,7 +1055,8 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
     writer_profiles = [
         prof
         for arm, prof in plan.profiles.items()
-        if arm in writer_steps
+        if arm != _RETIRED_SONAR
+        and arm in writer_steps
         and prof.needs_writer
         and prof.credential in credentials.credentials
     ]
@@ -1048,7 +1066,7 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
     )
     writer_failure = None
     if writer_profiles:
-        writer_meter = Meter(ledger, writer_arm, plan.arm_cap, plan.day)
+        writer_meter = Meter(ledger, writer_arm, plan.arm_cap, plan.day, run_cell=cell.id)
 
         def write(payload):
             try:
@@ -1066,11 +1084,9 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
                 raise exc.__cause__ from None
             writer_blocked = True
     for arm in remaining:
-        meter = Meter(ledger, arm, plan.arm_cap, plan.day)
+        meter = Meter(ledger, arm, plan.arm_cap, plan.day, run_cell=cell.id)
         if arm == writer_arm and writer_profiles:
-            meter.committed = writer_meter.committed
             meter.credits = writer_meter.credits
-            meter.unreconciled = writer_meter.unreconciled
 
         def execute(step):
             return _execute_step(
@@ -1089,6 +1105,8 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
             )
 
         result = _cell_result(plan, cell, arm, execute, meter, credentials)
+        spent, unreconciled = ledger.run_cell_balance(arm, cell.id)
+        result["cost"].update(usd=float(spent), unreconciled_usd=float(unreconciled))
         if credentials.contains_secret(result):
             raise PersonaError("study artifact includes disallowed information")
         atomic_write_json(cell_path(plan.directory, cell, arm), result)

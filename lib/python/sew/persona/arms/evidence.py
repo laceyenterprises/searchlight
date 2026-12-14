@@ -83,7 +83,8 @@ _SHAPE_KEY_CHARS = 64
 
 
 def reply_shape(
-    reply: object, *, optouts: OptOuts, secret: str, source_text_allowed=None
+    reply: object, *, optouts: OptOuts, secret: str, source_text_allowed=None,
+    allowed_keys=None,
 ) -> dict[str, Any]:
     """Describe a reply's type and safe top-level keys, never its values."""
     if isinstance(reply, Mapping):
@@ -91,7 +92,8 @@ def reply_shape(
         for key in list(reply)[:_SHAPE_KEYS]:
             text = str(key)
             if (
-                len(text) > _SHAPE_KEY_CHARS
+                (allowed_keys is not None and text not in allowed_keys)
+                or len(text) > _SHAPE_KEY_CHARS
                 or not text.isprintable()
                 or _safe_text(text, optouts, secret, source_text_allowed) != text
             ):

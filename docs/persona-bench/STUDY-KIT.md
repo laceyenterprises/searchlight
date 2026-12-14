@@ -255,10 +255,13 @@ message, URL, query or reply is saved. The subscription query writer saves one o
 needed its queries: `query_writer_invalid_reply` (the reply broke the JSON contract twice; `reply_shapes` says how),
 `query_writer_unsafe_output` (`filter` is `secret` or `unsafe_text`, never the text), `query_writer_error`
 (`error_class` is the exception class only) and `query_writer_unavailable` (no writer was configured).
+Writer reply shapes retain only field names from the writer contract, with other keys shown as `<redacted>`.
 
-`REPORT.md` also shows spend by arm: the dollars each arm spent and, beside them, the unreconciled dollars, which are
-reservations that never settled to a measured charge (a timed-out step leaves one). Unreconciled spend is part of
-spent, and every cost per correct answer includes it at its reserved amount.
+`REPORT.md` reads each arm's run spend from the ledger, including attempts interrupted before a cell was saved.
+Unreconciled reservations count at their reserved amount. A resumed cell includes every ledger attempt linked to
+that cell. Older attempts without a cell link stay in the arm total. The Outside saved cells column shows how
+much of the arm total is absent from the run costs used for cost per correct answer. Grading attempts with
+durable grading links are excluded from the run totals. Older grading attempts can lack those links.
 
 ## 7. Resume from the same ledger
 
@@ -267,7 +270,9 @@ Every stage resumes when you run the same command again with the same directory 
   charge is reconciled. Grading releases pending reservations that could not have reached HTTP dispatch.
 - **The run.** Cells already written are skipped, and only missing cells run. The run's output counts the skipped
   cells as `resumed`.
-  Each new attempt must fit the remaining balance.
+  Each new attempt must fit the remaining balance. Within the same UTC day, a manifest approved before the
+  retirement of `perplexity.sonar` keeps its frozen arms and original approval checks. Any missing Sonar cells
+  save `billing_shape_unpinned` before dispatch. New study directories omit Sonar.
 - **Grading.** Grading resumes from `grading/inputs.json`, and refuses inputs that changed after grading began.
 - **The observation date.** It bounds every paid stage. On a new UTC day the same directory refuses further paid work.
 

@@ -936,6 +936,74 @@ def test_perplexity_sonar_is_not_in_the_default_recipe():
     }
 
 
+def test_same_day_resume_keeps_the_pre_retirement_sonar_pin(inputs):
+    _, directory, _, resolver = inputs
+    fresh = plan_for(inputs)
+    arm = "perplexity.sonar"
+    original_pin = deepcopy(fresh.pin)
+    original_pin["profiles"][arm] = (
+        "1dc4181c5bc44fe7b405b8bbebe7e005329bfc801849ff72ae9b1213fdba6c30"
+    )
+    original_pin["arms"] = sorted([*fresh.pin["arms"][:-1], arm]) + ["recipe.default"]
+    bench.atomic_write_json(directory / "manifest.json", original_pin)
+    missing = bench.cell_path(directory, fresh.cells[0], arm)
+    for cell in fresh.cells:
+        for prior_arm in original_pin["arms"]:
+            path = bench.cell_path(directory, cell, prior_arm)
+            if path != missing:
+                bench.atomic_write_json(path, {"status": "ok"})
+
+    resumed = plan_for(inputs)
+    assert resumed.pin == original_pin
+    transport = BenchTransport()
+    with pytest.raises(PersonaError, match="matching approved"):
+        bench.run(resumed, approved=fresh.pin, transport=transport, resolver=resolver)
+    counts = bench.run(resumed, transport=transport, resolver=resolver, model=BenchModel([]))
+    assert counts["cells_by_status"] == {"resumed": 54, "blocked": 1}
+    assert bench.read_json(missing)["steps"] == [
+        {"arm": arm, "status": "blocked", "reason": "billing_shape_unpinned"}
+    ]
+    assert bench.read_json(directory / "manifest.json") == original_pin
+    assert not transport.calls
+
+
+def test_resume_saves_both_a_previous_reservation_and_the_new_cell_cost(inputs, monkeypatch):
+    _, directory, _, resolver = inputs
+    plan = plan_for(inputs)
+    arm = "exa.search"
+    cell = plan.cells[0]
+    plan.pin["arms"] = [arm]
+    credentials = bench.credentials_for(resolver, plan.profiles)
+    ledger = StudyLedger(directory, max_usd=plan.cap)
+    path = bench.cell_path(directory, cell, arm)
+    write = bench.atomic_write_json
+
+    def interrupt(*args):
+        raise KeyboardInterrupt
+
+    def execute(_plan, _cell, step, meter, *_args, **_kwargs):
+        meter.reserve(step, "0.02")
+        return bench.step_result("failed", [], [], "provider_error")
+
+    def run_task():
+        bench._run_task(plan, cell, ledger, credentials, None, None, None)
+
+    monkeypatch.setattr(bench, "_execute_step", execute)
+    monkeypatch.setattr(bench, "atomic_write_json", interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        run_task()
+    assert not path.exists()
+    assert ledger.total() == Decimal("0.02")
+
+    monkeypatch.setattr(bench, "atomic_write_json", write)
+    run_task()
+    assert bench.read_json(path)["cost"] == {
+        "usd": 0.04, "unreconciled_usd": 0.04, "credits": 0.0,
+    }
+    run_task()
+    assert ledger.total() == Decimal("0.04")
+
+
 def test_reply_shapes_reach_the_saved_step_without_content(inputs, monkeypatch):
     monkeypatch.setattr(bench, "search_bounds", lambda _profile: ("0.01",))
     shapes = ({"type": "object", "keys": ["items"]}, {"type": "array"})
@@ -1443,13 +1511,17 @@ def test_a_writer_reply_that_breaks_the_json_contract_gets_one_retry(inputs, bad
         (
             [json.dumps({"unexpected": PLANTED})],
             [
-                {"type": "object", "keys": ["unexpected"]},
-                {"type": "object", "keys": ["unexpected"]},
+                {"type": "object", "keys": ["<redacted>"]},
+                {"type": "object", "keys": ["<redacted>"]},
             ],
+        ),
+        (
+            ['{"https://example.org/?token=synthetic-test": 1, "objective": 2}'],
+            [{"type": "object", "keys": ["<redacted>", "objective"]}] * 2,
         ),
         (["[1, 2]"], [{"type": "not_object"}, {"type": "not_object"}]),
     ],
-    ids=["prose", "wrong-keys", "not-an-object"],
+    ids=["prose", "wrong-keys", "url-key", "not-an-object"],
 )
 def test_two_bad_writer_replies_save_shapes_and_no_content(inputs, replies, shapes):
     steps, text, fake = _saved_writer_step(inputs, replies)
@@ -1463,6 +1535,7 @@ def test_two_bad_writer_replies_save_shapes_and_no_content(inputs, replies, shap
     ]
     assert len(fake.seen) == 2
     assert PLANTED not in text
+    assert "https://example.org" not in text
 
 
 @pytest.mark.parametrize(
@@ -1585,6 +1658,29 @@ def test_an_extractor_that_raises_is_an_extract_stage_failure(inputs):
         "PersonaError",
         "extract",
     )
+    assert "PLANTED" not in json.dumps(result)
+
+
+def test_paid_extractor_timeout_preserves_the_limit_and_reservation(inputs):
+    class ExtractorTimeout(BenchTransport):
+        def request(self, method, url, *, headers, json_body, timeout_seconds):
+            if url.endswith("/chat/completions"):
+                assert timeout_seconds == 90
+                raise TimeoutError("PLANTED transport detail")
+            return super().request(
+                method, url, headers=headers, json_body=json_body, timeout_seconds=timeout_seconds
+            )
+
+    transport = ExtractorTimeout()
+    model = billing.JsonModel(
+        MODEL, transport, CredentialResolver(environ={"SEW_OPENAI_API_KEY": "fixture-key"})
+    )
+    result = _search_cell(inputs, transport, model)
+    assert result["steps"][0] == {
+        "arm": "exa.search", "status": "failed", "reason": "persona_error",
+        "error_class": "ModelRequestTimeout", "stage": "timeout", "timeout_seconds": 90,
+    }
+    assert result["cost"]["unreconciled_usd"] > 0
     assert "PLANTED" not in json.dumps(result)
 
 
@@ -1751,6 +1847,19 @@ def test_the_plan_names_missing_credentials_and_unpinned_shapes(inputs, unpinned
     assert blocked["discovery", unpinned]["reason"] == "billing_shape_unpinned"
     assert all(bench.valid_step_reason(row["reason"]) for row in blocked.values()
                if row["reason"] != "recipe_steps_blocked")
+
+
+def test_dry_run_never_resolves_or_flags_configured_vault_references(inputs, monkeypatch):
+    study, directory, seed, _ = inputs
+    reference = "op://" + "/".join(("vault", "item", "field"))
+    resolver = CredentialResolver(environ={"SEW_EXA_API_KEY_REF": reference})
+    monkeypatch.setattr(
+        CredentialResolver, "resolve", lambda *_: pytest.fail("dry run resolved a key")
+    )
+    blocked = _blocked(plan_for((study, directory, seed, resolver)))
+    assert ("discovery", "exa.search") not in blocked
+    assert ("discovery", "recipe.default") not in blocked
+    assert blocked["discovery", "brave.search"]["reason"] == "missing_credential"
 
 
 def test_dry_run_prints_the_known_blocked_cells(inputs, monkeypatch, capsys):

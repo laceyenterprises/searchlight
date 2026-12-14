@@ -115,7 +115,8 @@
         "properties": {
           "arm": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*\\.[a-z0-9][a-z0-9_-]*$"},
           "spent_usd": {"type": "number", "minimum": 0},
-          "unreconciled_usd": {"type": "number", "minimum": 0}
+          "unreconciled_usd": {"type": "number", "minimum": 0},
+          "outside_cells_usd": {"type": "number", "minimum": 0}
         }
       }
     },

@@ -22,6 +22,7 @@ from .grade_scores import TIERS
 from .policy import FOLLOWER_FLOOR, OptOuts, PersonaError, identifier, load_optouts
 from .recipe import RECIPE_ARM, recipe_from_pin
 from .run import (
+    _legacy_sonar,
     Cell,
     cell_path,
     read_json,
@@ -29,6 +30,7 @@ from .run import (
     run_lock,
     valid_step_reason,
 )
+from .spend import StudyLedger
 
 SCHEMA = "sew-persona-summary"
 TASK_LABELS = {
@@ -285,13 +287,8 @@ def _step_failures(directory, manifest):
 
 
 def _spend_by_arm(directory, manifest):
-    """Run spend per arm, and the part of it that was never reconciled.
-
-    A saved cell's cost counts an unsettled reservation (for example after a
-    timed-out step) at its reserved amount, so `spent_usd` includes it. A cell saved
-    without a cost counts as zero.
-    """
-    totals = {arm: [Decimal(0), Decimal(0)] for arm in manifest["arms"]}
+    """Use ledger totals and show the portion absent from saved cell costs."""
+    saved = {arm: [Decimal(0), Decimal(0)] for arm in manifest["arms"]}
     for item in manifest["cells"]:
         cell = Cell(item["task"], identifier(item["subject"], "persona subject"), ())
         for arm in manifest["arms"]:
@@ -304,16 +301,19 @@ def _spend_by_arm(directory, manifest):
             for index, key in enumerate(("usd", "unreconciled_usd")):
                 value = cost.get(key, 0)
                 if type(value) in (int, float) and isfinite(value) and value >= 0:
-                    totals[arm][index] += Decimal(str(value))
-    return [
-        {
-            "arm": arm,
-            "spent_usd": float(round(spent, 6)),
-            "unreconciled_usd": float(round(open_usd, 6)),
-        }
-        for arm, (spent, open_usd) in sorted(totals.items())
-        if _ARM.fullmatch(arm)
-    ]
+                    saved[arm][index] += Decimal(str(value))
+    path = directory / "spend.sqlite3"
+    ledger = StudyLedger.run_balances(path) if path.is_file() else None
+    rows = []
+    for arm, cell_costs in sorted(saved.items()):
+        if not _ARM.fullmatch(arm):
+            continue
+        spent, open_usd = cell_costs if ledger is None else ledger.get(arm, (0, 0))
+        row = {"arm": arm, "spent_usd": float(spent), "unreconciled_usd": float(open_usd)}
+        if ledger is not None:
+            row["outside_cells_usd"] = float(max(0, round(spent - cell_costs[0], 9)))
+        rows.append(row)
+    return rows
 
 
 def _public_voices(directory, grading, optouts):
@@ -422,6 +422,8 @@ def summarize(directory: Path, study_id=None, *, optout_path=None, publishing=Fa
         study_id or f"{day}-persona-research-bakeoff", "selecting study"
     )
     executors = recipe_executors()
+    if sonar := _legacy_sonar(manifest):
+        executors[sonar.arm_id] = set(TASK_FAMILIES)
     pinned = recipe_from_pin(manifest["recipe"], executors)
     catalog = module_root() / SET_DIR
     policies = [load_optouts(catalog / "optout.txt")]
@@ -507,10 +509,12 @@ def ranking_text(data):
 
 
 UNRECONCILED_NOTE = (
-    "Spent is each arm's run spend, before grading. Unreconciled dollars are "
+    "Spent is each arm's run spend. The ledger excludes attempts linked to grading "
+    "and can include older grading attempts without those links. Unreconciled dollars are "
     "reservations that never settled to a measured charge, such as after a timed-out "
-    "step. They are part of Spent, and every cost per correct answer includes them "
-    "at their reserved amount, so an arm cannot look cheaper by leaving a charge unsettled."
+    "step. They count toward Spent at their reserved amount. Outside saved cells "
+    "shows ledger spend missing from the run costs used for cost per correct answer. "
+    "A dash means the comparison to the ledger is unavailable."
 )
 
 _BASIS = {
@@ -625,13 +629,16 @@ def render(summary):
         lines += [
             "## Spend by arm",
             "",
-            "| Arm | Spent | Unreconciled |",
-            "| --- | ---: | ---: |",
+            "| Arm | Spent | Unreconciled | Outside saved cells |",
+            "| --- | ---: | ---: | ---: |",
         ]
-        lines += [
-            f"| `{row['arm']}` | ${row['spent_usd']:.3f} | ${row['unreconciled_usd']:.3f} |"
-            for row in summary["spend_by_arm"]
-        ]
+        for row in summary["spend_by_arm"]:
+            outside = row.get("outside_cells_usd")
+            display = "—" if outside is None else f"${outside:.3f}"
+            lines.append(
+                f"| `{row['arm']}` | ${row['spent_usd']:.3f} | "
+                f"${row['unreconciled_usd']:.3f} | {display} |"
+            )
         lines += ["", UNRECONCILED_NOTE, ""]
     return "\n".join(lines).rstrip() + "\n"
 
@@ -651,8 +658,8 @@ def bundle_files(summary):
 def _methodology(summary):
     grading = f"\n{grading_text(summary['grading'])}" if summary.get("grading") else ""
     unreconciled = (
-        " Unreconciled spend, a reservation that never settled to a measured charge, "
-        "is included at its reserved amount."
+        " Unreconciled reservations in saved cell costs count at their reserved "
+        "amount. Run spend outside saved cells is excluded."
         if summary.get("spend_by_arm")
         else ""
     )
