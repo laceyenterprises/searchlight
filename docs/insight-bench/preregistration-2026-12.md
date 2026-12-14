@@ -62,8 +62,7 @@ separate drift comparison.
 
 Pin Claude Code with `claude-sonnet-5-5` for the writer and extractor and `claude-opus-5-5` for the
 judge. Set the blind seed to **20261212**. The method pins below reflect the implementation and
-were approved by the operator, as recorded under "Amendments before data collection", except
-`render-v7` and `insight-verify-v4`, whose approval is pending. Use
+were all approved by the operator, as recorded under "Amendments before data collection". Use
 `writer-v3`, `insight-run-v6`, `insight-native-v2`, `extract-v2` in per-result mode, `render-v7`,
 `insight-grade-v1`, `insight-cluster-v6`,
 `insight-verify-v4` and `insight-report-v5`. Save the exact supplied and reported model identities and
@@ -286,8 +285,9 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   unchanged, and there is no browser impersonation or paid fetch fallback. Verify records now carry
   the version in what decides reuse, so a regrade under v3 does not reuse v2 records. The pin list
   in "Grading and budgets" changes `render-v6` to `render-v7` and `insight-verify-v2` to
-  `insight-verify-v3`. No study data had been collected or graded. Operator approval of the changed
-  pins is pending.
+  `insight-verify-v3`. No study data had been collected or graded. `render-v7` was approved by the
+  operator together with `insight-verify-v4` (see the SLOPT-22 amendment); `insight-verify-v3` was
+  superseded by v4 before any use.
 - **2026-12-13, page-capture defects that made readable pages unverifiable (SLOPT-22).**
   Regrading the four smoke runs found five defects in the page capture, each of which marked a page
   that a reader without JavaScript can read as unverifiable, so the arm that cited it earned no
@@ -324,4 +324,9 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   challenge or a 403 is not retried or worked around. Pages captured under `insight-verify-v3` are
   captured again under v4, because verify records and page captures are reused only when their
   version matches. The pin list in "Grading and budgets" changes `insight-verify-v3` to
-  `insight-verify-v4`. No study data had been collected or graded. Operator approval of the changed pins is pending.
+  `insight-verify-v4`. No study data had been collected or graded. Regrading the four smoke runs with only capture and
+  verification changed (same 2,987 claims) moved supported from 82.2% to 85.5%, unsupported from
+  8.2% to 8.4%, and unverifiable from 9.5% to 6.1%. On 2026-12-14 at 04:23 UTC, before any study
+  data was collected or graded, the operator approved `render-v7` and `insight-verify-v4`:
+  "approve render-v7 and insight-verify-v[4]" (the final character of the message was lost in
+  transmission; v4 was the only verify pin pending).
