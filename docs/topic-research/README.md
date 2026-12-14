@@ -26,6 +26,16 @@ From a checkout with the [Quickstart](../../README.md#quickstart) keys set, usin
 [`examples/topic/gpai-obligations.yaml`](../../examples/topic/gpai-obligations.yaml). `MODEL_ID` and `JUDGE_ID` stand
 for the model ids you pin; the judge must differ from the extractor.
 
+Before starting a paid run, install the PDF reader in the same environment as `sew`.
+`sew topic grade` requires it at startup, even for runs without PDF citations. If you
+installed Searchlight with the Quickstart's `pipx` command, run:
+
+```sh
+pipx inject searchlight 'pypdf>=4,<6'
+```
+
+For a pip-managed install, install Searchlight with the `[pdf]` extra in that environment.
+
 ```sh
 mkdir -p ~/topics && cp examples/topic/gpai-obligations.yaml ~/topics/
 sew topic validate --topic ~/topics/gpai-obligations.yaml   # prints every problem, or "Topic file is valid"
@@ -148,7 +158,8 @@ Quote YAML values that could read as a number, date or boolean, such as `"NO"` f
    `--expect-topic-digest` and `--expect-set-digest` (each `sha256:<hex>`) make the run refuse, before any model or
    service call, when the topic file or frozen set is not the approved one; with them, the topic must declare `arms`.
 7. **Grade.** `sew topic grade --run R --extractor-model M --judge-model J` extracts claims, clusters them per question
-   and checks each claim on the page it cites, using the INS grader without its value step. For a run created with
+   and checks each claim on the page it cites, using the INS grader without its value step. Install the PDF reader
+   in the `sew` environment during [setup](#the-pipeline-in-60-seconds). For a run created with
    a custom `--state-root`, pass that same option to `grade`, even when `--run` is an absolute path. The grader writes:
    - `grading/sources.json` lists cited URLs with capture records, including each domain, capture status and date,
      citing arms and tier. Questions with absent capture records appear in `questions_with_missing_captures`.

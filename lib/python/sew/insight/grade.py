@@ -1323,6 +1323,17 @@ def require_pdf_reader() -> dict[str, str]:
         ) from exc
 
 
+def _reusable_page(path: Path, url: str) -> dict[str, Any] | None:
+    if not path.is_file():
+        return None
+    page = read_json(path)
+    if page.get("url") != url or page.get("version") != VERIFY_VERSION:
+        return None
+    if re.fullmatch(r"fetch_failed|http_429|http_5[0-9]{2}", page.get("reason") or ""):
+        return None
+    return page
+
+
 def grade_run(
     run_dir: Path,
     *,
@@ -1631,29 +1642,7 @@ def grade_run(
             return gdir / "pages" / f"{key}.json"
 
         def reusable_page(url: str) -> dict[str, Any] | None:
-            path = page_path(url)
-            if not path.is_file():
-                return None
-            page = read_json(path)
-            if page.get("version") == VERIFY_VERSION:
-                if re.fullmatch(
-                    r"fetch_failed|http_429|http_5[0-9]{2}", page.get("reason") or ""
-                ):
-                    return None
-                return page
-            if "version" in page:
-                return None
-            if page.get("status") == "captured":
-                classified = classify_text(page["text"])
-                if classified["status"] != "captured":
-                    classified["legacy_text"] = page["text"]
-            elif page.get("status") == "empty":
-                classified = capture_failed("near_empty")
-            else:
-                return None  # An older failed fetch can be attempted again.
-            page = {**page, **classified, "version": VERIFY_VERSION}
-            save(path, page)
-            return page
+            return _reusable_page(page_path(url), url)
 
         grounding_pages: dict[str, dict[str, Any] | None] = {}
         started_day = date.fromisoformat(started_at[:10])
@@ -1701,7 +1690,7 @@ def grade_run(
             page = {
                 **page,
                 "url": url,
-                "capture_date": now()[:10],
+                "capture_date": page.get("capture_date") or now()[:10],
                 "version": VERIFY_VERSION,
             }
             save(path, page)
@@ -1881,7 +1870,7 @@ def regrade_run(
     extraction_version: str,
     out: str | None = None,
     resume: bool = False,
-    capture: Callable[[str], str] | None = None,
+    capture: Callable[[str], str | dict[str, Any]] | None = None,
     **options: Any,
 ) -> dict[str, Any]:
     """Replay stored cells, reusing independently captured pages."""
@@ -1906,14 +1895,12 @@ def regrade_run(
     if options.get("seed") is None and (previous / "grading.json").is_file():
         options["seed"] = read_json(previous / "grading.json")["seed"]
 
-    def capture_page(url: str) -> str:
+    def capture_page(url: str) -> str | dict[str, Any]:
         path = (
             previous / "pages" / f"{hashlib.sha256(url.encode()).hexdigest()[:20]}.json"
         )
-        if path.is_file():
-            page = read_json(path)
-            if page.get("status") == "captured" and page.get("url") == url:
-                return page["text"]
+        if (page := _reusable_page(path, url)) is not None:
+            return page
         return (capture or _default_capture)(url)
 
     return grade_run(

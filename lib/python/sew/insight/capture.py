@@ -100,20 +100,37 @@ def pdf_reader_info() -> dict:
 
 
 class _MetaRefresh(HTMLParser):
-    """The first ``<meta http-equiv="refresh">`` of a page; nothing is executed."""
+    """The first active ``<meta http-equiv="refresh">`` of a page."""
+
+    CDATA_CONTENT_ELEMENTS = (
+        *HTMLParser.CDATA_CONTENT_ELEMENTS,
+        "iframe",
+        "textarea",
+        "title",
+        "xmp",
+        "noembed",
+        "noframes",
+    )
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.content: str | None = None
+        self.template_depth = 0
 
     def handle_starttag(self, tag, attrs):
-        if tag != "meta" or self.content is not None:
+        if tag == "template":
+            self.template_depth += 1
+        if tag != "meta" or self.template_depth or self.content is not None:
             return
         attrs = {key.lower(): value or "" for key, value in attrs}
         if attrs.get("http-equiv", "").strip().lower() == "refresh":
             self.content = attrs.get("content", "")
 
     handle_startendtag = handle_starttag
+
+    def handle_endtag(self, tag):
+        if tag == "template" and self.template_depth:
+            self.template_depth -= 1
 
 
 _REFRESH = re.compile(r"\s*(\d+(?:\.\d*)?)\s*[;,\s]\s*(?:url\s*=\s*)?(.*)", re.IGNORECASE | re.DOTALL)
@@ -156,7 +173,16 @@ _PDF_HEADER_BYTES = 1024
 _COMPRESSED_PREFIX_WINDOWS = {"gzip": (31,), "x-gzip": (31,), "deflate": (15, -15)}
 
 
-def _read_untyped_body(response) -> bytes:
+def _sniff_untyped(head: bytes, headers) -> str | None:
+    text, _ = _decode_source_text(head, headers)
+    if looks_like_html(text.lstrip("\ufeff")):
+        return "text/html"
+    if b"%PDF-" in head:
+        return "application/pdf"
+    return None
+
+
+def _read_untyped_body(response) -> tuple[bytes, str | None]:
     """Use the larger wire and decoded limits only after sniffing a PDF."""
     encoding = (response.headers.get("Content-Encoding") or "").strip().lower()
     windows = _COMPRESSED_PREFIX_WINDOWS.get(encoding)
@@ -174,12 +200,15 @@ def _read_untyped_body(response) -> bytes:
         data = response.read(_PDF_HEADER_BYTES)
         head = data
 
-    limit = PDF_CAPTURE_LIMIT if b"%PDF-" in head else SOURCE_CAPTURE_LIMIT
+    media_type = _sniff_untyped(head, response.headers)
+    limit = (
+        PDF_CAPTURE_LIMIT if media_type == "application/pdf" else SOURCE_CAPTURE_LIMIT
+    )
     if len(data) <= limit:
         data += response.read(limit + 1 - len(data))
     if len(data) > limit:
         raise SourceTooLarge(head=head)
-    return _decode_content(data, encoding, limit=limit)
+    return _decode_content(data, encoding, limit=limit), media_type
 
 
 def _read_page(response, final_url: str) -> dict:
@@ -191,23 +220,27 @@ def _read_page(response, final_url: str) -> dict:
     untyped = declared_type in (None, "application/octet-stream")
     try:
         if untyped:
-            data = _read_untyped_body(response)
+            data, sniffed = _read_untyped_body(response)
+            media_type = sniffed or declared_type
         else:
             data = _source_bytes(
                 response, limit=PDF_CAPTURE_LIMIT if declared_pdf else SOURCE_CAPTURE_LIMIT
             )
+            media_type = declared_type
     except SourceTooLarge as exc:
-        if declared_pdf or (untyped and b"%PDF-" in exc.head):
+        if declared_pdf or (
+            untyped and _sniff_untyped(exc.head, headers) == "application/pdf"
+        ):
             return {**capture_failed("pdf_too_large"), "resolved_url": final_url}
         raise
     except ValueError:
         if declared_pdf:
             return {**capture_failed("pdf_unreadable"), "resolved_url": final_url}
         raise
-    if declared_pdf:
+    if media_type == "application/pdf":
         return {**_pdf_capture(data), "resolved_url": final_url}
-    text, declared = _decode_source_text(data, response.headers)
-    if looks_like_html(text, declared):
+    text, _ = _decode_source_text(data, headers)
+    if looks_like_html(text, media_type):
         title = _TITLE.search(text)
         title = unescape(title[1]) if title else ""
         page = classify_text(readable_text(text, prefer_main=True), title=title)
@@ -223,9 +256,7 @@ def _read_page(response, final_url: str) -> dict:
             elif target := meta_refresh_target(text):
                 # A redirect stub; follow it as one more hop. No script runs.
                 raise SourceRedirect(target)
-    elif declared in (None, "application/octet-stream") and b"%PDF-" in data[:1024]:
-        page = _pdf_capture(data)
-    elif declared and not declared.startswith("text/"):
+    elif media_type and not media_type.startswith("text/"):
         page = capture_failed("unreadable_type")
     else:
         page = classify_text(text)
@@ -280,7 +311,9 @@ def capture_direct(url: str) -> dict:
         try:
             # Every redirect target, including a meta refresh, is upgraded to
             # https before the next hop: plaintext is never fetched.
-            return _with_source_response(url, _read_page, rewrite_url=https_url)
+            return _with_source_response(
+                url, _read_page, rewrite_url=https_url, stop_redirect=is_bot_challenge
+            )
         except HTTPError as exc:
             if is_bot_challenge(exc.headers):
                 # Retrying gets the same challenge, and it is not a rate limit.

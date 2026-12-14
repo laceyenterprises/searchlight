@@ -20,7 +20,8 @@ class _Page(BytesIO):
     def __init__(self, body=LONG, content_type="text/html; charset=utf-8"):
         super().__init__(body.encode() if isinstance(body, str) else body)
         self.headers = Message()
-        self.headers["Content-Type"] = content_type
+        if content_type is not None:
+            self.headers["Content-Type"] = content_type
 
     def __enter__(self):
         return self
@@ -222,6 +223,28 @@ def test_slow_meta_refresh_is_not_followed(transport):
     assert opened == [start]
 
 
+@pytest.mark.parametrize("active", [False, True])
+def test_template_refresh_is_inert(transport, active):
+    routes, opened, _, _ = transport
+    start, target = "https://example.org/start", "https://example.org/active"
+    markup = (
+        '<html><head><template><template></template>'
+        '<meta http-equiv="refresh" content="0;url=/inert"></template>'
+    )
+    if active:
+        markup += '<meta http-equiv="refresh" content="0;url=/active">'
+        routes[target] = _Page()
+    routes[start] = _Page(markup + "</head></html>")
+    page = capture.capture_direct(start)
+    if active:
+        assert page["resolved_url"] == target
+        assert page["status"] == "captured"
+        assert opened == [start, target]
+    else:
+        assert page["reason"] == "near_empty"
+        assert opened == [start]
+
+
 def test_fractional_meta_refresh_respects_the_exact_delay_limit():
     assert capture.meta_refresh_target(_stub("/new", delay="5.0")) == "/new"
     assert capture.meta_refresh_target(_stub("/new", delay="5.5")) is None
@@ -297,6 +320,20 @@ def test_an_untyped_non_pdf_body_keeps_the_smaller_limit():
         capture._read_page(_Page(body, "application/octet-stream"), "https://example.org/")
 
 
+@pytest.mark.parametrize("compresslevel", [None, 0, 6])
+def test_untyped_html_with_a_pdf_marker_keeps_the_smaller_limit(compresslevel):
+    body = b"<html><main>Documentation of the %PDF- header. "
+    body += b"Readable text. " * 200_000 + b"</main></html>"
+    if compresslevel is not None:
+        body = gzip.compress(body, compresslevel=compresslevel)
+    response = _Page(body, None)
+    if compresslevel is not None:
+        response.headers["Content-Encoding"] = "gzip"
+    with pytest.raises(gap.SourceTooLarge):
+        capture._read_page(response, "https://example.org/")
+    assert response.tell() == min(len(body), gap.SOURCE_CAPTURE_LIMIT + 1)
+
+
 @pytest.mark.parametrize("compressed", [False, True])
 def test_untyped_non_pdf_never_reads_past_the_smaller_wire_limit(compressed):
     body = b"a" * (gap.SOURCE_CAPTURE_LIMIT + 1)
@@ -349,6 +386,23 @@ def test_a_marked_challenge_is_recorded_at_once_without_a_retry(transport, code,
     assert (page["status"], page["reason"]) == ("capture_failed", "bot_challenge")
     assert page["resolved_url"] == url
     assert opened == [url] and sleeps == []
+
+
+def test_challenge_stops_an_insight_redirect_but_gap_still_follows(transport):
+    routes, opened, _, sleeps = transport
+    start, target = "https://example.org/start", "https://example.org/target"
+    routes[start] = _error(start, 302, Location="/target", cf_mitigated="challenge")
+    routes[target] = _Page()
+    assert capture.capture_direct(start) == {
+        **capture.capture_failed("bot_challenge"),
+        "resolved_url": start,
+    }
+    assert opened == [start] and sleeps == []
+
+    routes[start] = _error(start, 302, Location="/target", cf_mitigated="challenge")
+    opened.clear()
+    assert "ring buffers" in gap._capture_source_direct(start)
+    assert opened == [start, target]
 
 
 def test_a_plain_429_then_200_still_captures(transport):

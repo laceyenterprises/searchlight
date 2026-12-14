@@ -303,22 +303,23 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   captured; a page that already captured keeps byte-for-byte the same text. (3) A page that is only
   a redirect stub, an HTML meta refresh plus a script redirect with no prose, was recorded as
   `near_empty` although its target serves the full article. One such page carried 16 claims. When
-  an HTML page is `near_empty` and has a meta refresh of at most 5 seconds with a URL, the capture
+  an HTML page is `near_empty` and has an active meta refresh of at most 5 seconds with a URL, the capture
   follows that URL as one more redirect hop (resolved against the page, upgraded to `https`,
   counted against the same limit of 5, same checks) and records the final URL in `resolved_url`.
-  No script is run or parsed. (4) The PDF reader is the optional `pdf` extra. Without it every
+  Refresh tags inside templates are inert. No script is run or parsed. (4) The PDF reader is the optional `pdf` extra. Without it every
   cited PDF was recorded as `pdf_unreadable` and nothing said why, and PDF bytes were read under the
   2,000,000-byte limit sized for HTML, so a normal 2.9 MB paper was refused. Insight `grade` and
   `regrade` now stop with an error naming the `pdf` extra when the reader cannot be imported, and
   record the reader and its version in the grading metadata. A missing reader inside the capture is
   `pdf_reader_missing`. PDFs, declared or recognised by their `%PDF-` header, are read up to
   20,000,000 bytes; a larger one is `pdf_too_large`. Extracted text stays capped at 2,000,000
-  characters, and HTML and text keep the 2,000,000-byte limit. (5) Some hosts answer automated
+  characters, and HTML and text keep the 2,000,000-byte limit. That limit also applies to
+  recognizable HTML that has no declared type and mentions `%PDF-`. (5) Some hosts answer automated
   requests with a bot-challenge page sent as 429 (or another error status) and marked with a
   response header, `x-vercel-mitigated: challenge` or `cf-mitigated: challenge`. The 4-second retry
   added for rate limits got the same challenge and recorded `http_429`, which suggests a rate
-  limit. A response carrying either marker is now recorded as `bot_challenge` at once, with no
-  retry, whatever its status code; other 429s keep the single retry. The capture user agent is
+  limit. A response carrying either marker is now recorded as `bot_challenge` at once, before
+  following a redirect or retrying, whatever its status code. Other 429s keep the single retry. The capture user agent is
   unchanged, there is no browser impersonation, JavaScript execution or paid fetch fallback, and a
   challenge or a 403 is not retried or worked around. Pages captured under `insight-verify-v3` are
   captured again under v4, because verify records and page captures are reused only when their

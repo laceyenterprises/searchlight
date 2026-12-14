@@ -587,27 +587,30 @@ def test_capture_retries_only_transient_failures_across_passes(tmp_path, reason)
     assert page["status"] == ("capture_failed" if reason == "http_404" else "captured")
 
 
-def test_unversioned_capture_is_upgraded_without_refetching(tmp_path):
+@pytest.mark.parametrize("status", ["captured", "empty"])
+def test_unversioned_capture_is_refetched(tmp_path, status):
     url = "https://a.example/1"
     path = Path("grading/pages") / f"{report._verify_key(url)}.json"
 
     run, _, _ = _grade(tmp_path)
-    original = PAGES[url]
-    write_json(run / path, {"url": url, "status": "captured", "text": original})
+    write_json(run / path, {"url": url, "status": status, "text": None})
+    seen = []
 
-    def no_refetch(target):
-        pytest.fail(f"unexpected capture of {target}")
+    def capture_again(target):
+        seen.append(target)
+        return PAGES[target]
 
     result = grade.grade_run(
         run,
         extractor=lambda: FakeModel([]),
         judge=lambda: FakeModel([]),
-        capture=no_refetch,
+        capture=capture_again,
         set_root=tmp_path,
         progress=None,
     )
     assert not result["errors"]
-    assert read_json(run / path)["text"] == original
+    assert seen == [url]
+    assert read_json(run / path)["text"] == PAGES[url]
     assert read_json(run / path)["version"] == grade.VERIFY_VERSION
 
 
@@ -924,6 +927,56 @@ def test_a_v3_page_capture_is_captured_again_under_v4(tmp_path):
     fresh = read_json(path)
     assert fresh["version"] == grade.VERIFY_VERSION == "insight-verify-v4"
     assert fresh["text"] != "stale v3 capture"
+
+
+@pytest.mark.parametrize(
+    "version, reason, refetch",
+    [
+        ("insight-verify-v3", None, True),
+        (grade.VERIFY_VERSION, "http_429", True),
+        (grade.VERIFY_VERSION, "http_404", False),
+        (grade.VERIFY_VERSION, None, False),
+    ],
+)
+def test_regrade_reuses_only_current_nonretryable_captures(tmp_path, version, reason, refetch):
+    run, _, _ = _grade(tmp_path)
+    url = "https://a.example/1"
+    path = Path("pages") / f"{report._verify_key(url)}.json"
+    previous = {
+        **read_json(run / "grading" / path),
+        "version": version,
+        "capture_date": "2026-01-01",
+        "resolved_url": "https://other.example/final",
+        "text": "Text of previous capture. " * 30,
+    }
+    if reason is not None:
+        previous.update(capture.capture_failed(reason))
+    write_json(run / "grading" / path, previous)
+    seen = []
+
+    def capture_again(target):
+        seen.append(target)
+        return PAGES[target]
+
+    result = grade.regrade_run(
+        run,
+        extraction_version=grade.EXTRACT_V2,
+        extractor=lambda: FakeModel([]),
+        judge=lambda: FakeModel([]),
+        capture=capture_again,
+        workers=1,
+        set_root=tmp_path,
+        progress=None,
+    )
+    assert not result["errors"]
+    assert read_json(run / "grading" / path) == previous
+    page = read_json(run / f"grading-{grade.EXTRACT_V2}" / path)
+    assert seen == ([url] if refetch else [])
+    if refetch:
+        assert page["version"] == grade.VERIFY_VERSION
+        assert page["text"] == PAGES[url]
+    else:
+        assert page == previous
 
 
 def test_grading_refuses_to_start_without_the_pdf_reader(tmp_path, monkeypatch):

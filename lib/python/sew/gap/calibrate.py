@@ -159,7 +159,7 @@ class SourceTooLarge(ValueError):
         self.head = head
 
 
-def _with_source_response(url, read_response, *, rewrite_url=None):
+def _with_source_response(url, read_response, *, rewrite_url=None, stop_redirect=None):
     # Redirects are followed by hand so every hop passes the same HTTPS and
     # public-address checks: a correct citation of a moved or versioned page
     # (docs ".../enterprise-server@latest/..." answers 302) is not unsupported.
@@ -167,6 +167,7 @@ def _with_source_response(url, read_response, *, rewrite_url=None):
     # next hop, so a caller that never fetches plaintext can upgrade it. The
     # checks below still run on the rewritten URL, and hops share one limit.
     # A reader may raise SourceRedirect to follow a target it found in the body.
+    # A caller can ask to receive a redirect as an HTTPError instead.
     rewrite = rewrite_url or (lambda target: target)
     for _hop in range(MAX_SOURCE_REDIRECTS + 1):
         parsed = urlsplit(url)
@@ -184,10 +185,12 @@ def _with_source_response(url, read_response, *, rewrite_url=None):
             url = rewrite(urljoin(url, redirect.url))
         except HTTPError as exc:
             location = (
-                exc.headers.get("Location") if exc.code in REDIRECT_CODES else None
+                exc.headers.get("Location")
+                if exc.code in REDIRECT_CODES and exc.headers
+                else None
             )
             exc.close()
-            if not location:
+            if not location or (stop_redirect and stop_redirect(exc.headers)):
                 raise
             url = rewrite(urljoin(url, location))
     raise ValueError(f"source exceeds {MAX_SOURCE_REDIRECTS} redirects")
