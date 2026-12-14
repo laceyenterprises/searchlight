@@ -16,8 +16,11 @@ study data had been collected or graded; operator approval of the changed pin is
   `pdf_reader_missing`. Declared PDFs and `%PDF-` bodies are read up to 20,000,000 bytes
   (`pdf_too_large` above that); extracted text stays capped at `SOURCE_CAPTURE_LIMIT`.
   `_source_bytes` takes a `limit` keyword whose default is unchanged.
+  Untyped and octet-stream bodies qualify for the PDF limit only after the decoded
+  prefix contains `%PDF-`; other bodies keep the smaller source limit.
 - **Bot challenges.** An `HTTPError` marked `x-vercel-mitigated: challenge` or
   `cf-mitigated: challenge` is `bot_challenge` at once, with no retry. Other 429s keep the retry.
+  A successful response with either marker is also `bot_challenge` before any body read.
 - `VERIFY_VERSION` is `insight-verify-v4`; v3 page captures and verify records are not reused.
   Gap capture behaviour is unchanged. The capture user agent is unchanged.
 - Tests: the grading tests stub the reader check in `tests/conftest.py`; the tests of the check

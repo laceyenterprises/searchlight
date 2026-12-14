@@ -1,5 +1,6 @@
 """Insight capture: https only, redirects and noscript, PDFs, rate limits and challenges."""
 
+import gzip
 from email.message import Message
 from io import BytesIO
 import sys
@@ -114,6 +115,15 @@ def test_redirect_to_plain_http_is_upgraded_and_never_fetched_as_http(transport)
     assert opened == checked == [start, "https://factory.example.org/a/b/"]
 
 
+def test_plain_http_redirect_with_credentials_is_refused(transport):
+    routes, opened, _, _ = transport
+    start = "https://factory.example.org/"
+    routes[start] = _error(start, 301, Location="http://user:pw@factory.example.org/x")
+    with pytest.raises(ValueError, match="HTTPS"):
+        capture.capture_direct(start)
+    assert opened == [start]
+
+
 def test_redirect_upgrade_keeps_the_hop_limit(transport):
     routes, opened, _, _ = transport
     hops = gap.MAX_SOURCE_REDIRECTS
@@ -212,6 +222,12 @@ def test_slow_meta_refresh_is_not_followed(transport):
     assert opened == [start]
 
 
+def test_fractional_meta_refresh_respects_the_exact_delay_limit():
+    assert capture.meta_refresh_target(_stub("/new", delay="5.0")) == "/new"
+    assert capture.meta_refresh_target(_stub("/new", delay="5.5")) is None
+    assert capture.meta_refresh_target(_stub("/new", delay="5.00000000000000001")) is None
+
+
 def test_meta_refresh_on_a_page_with_prose_is_not_followed(transport):
     routes, opened, _, _ = transport
     start = "https://factory.example.org/old"
@@ -281,6 +297,38 @@ def test_an_untyped_non_pdf_body_keeps_the_smaller_limit():
         capture._read_page(_Page(body, "application/octet-stream"), "https://example.org/")
 
 
+@pytest.mark.parametrize("compressed", [False, True])
+def test_untyped_non_pdf_never_reads_past_the_smaller_wire_limit(compressed):
+    body = b"a" * (gap.SOURCE_CAPTURE_LIMIT + 1)
+    if compressed:
+        body = gzip.compress(body, compresslevel=0)
+    response = _Page(body, "application/octet-stream")
+    if compressed:
+        response.headers["Content-Encoding"] = "gzip"
+    with pytest.raises(gap.SourceTooLarge):
+        capture._read_page(response, "https://example.org/")
+    assert response.tell() == gap.SOURCE_CAPTURE_LIMIT + 1
+
+
+@pytest.mark.parametrize("compresslevel", [0, 6])
+@pytest.mark.parametrize("oversized", [False, True])
+def test_untyped_gzip_pdf_uses_pdf_limits(monkeypatch, compresslevel, oversized):
+    monkeypatch.setattr(capture, "SOURCE_CAPTURE_LIMIT", 2048)
+    monkeypatch.setattr(capture, "PDF_CAPTURE_LIMIT", 4096)
+    seen = []
+    _fake_pypdf(monkeypatch, seen)
+    body = b"%PDF-1.4\n".ljust(4097 if oversized else 3000, b"0")
+    response = _Page(gzip.compress(body, compresslevel=compresslevel), "application/octet-stream")
+    response.headers["Content-Encoding"] = "gzip"
+    page = capture._read_page(response, "https://example.org/p.pdf")
+    if oversized:
+        assert page["reason"] == "pdf_too_large"
+        assert seen == []
+    else:
+        assert page["status"] == "captured"
+        assert seen == [len(body)]
+
+
 def test_a_missing_pdf_reader_is_recorded_as_such(monkeypatch):
     monkeypatch.setitem(sys.modules, "pypdf", None)
     page = capture._read_page(_Page(b"%PDF-1.4\n", "application/pdf"), "https://example.org/p.pdf")
@@ -309,6 +357,18 @@ def test_a_plain_429_then_200_still_captures(transport):
     routes[url] = [_error(url, 429, x_vercel_mitigated="deny"), _Page()]
     assert capture.capture_direct(url)["status"] == "captured"
     assert opened == [url, url] and sleeps == [4]
+
+
+@pytest.mark.parametrize("header", ["x-vercel-mitigated", "cf-mitigated"])
+def test_a_successful_challenge_is_classified_without_reading_the_body(transport, header):
+    routes, opened, _, sleeps = transport
+    url = "https://example.org/guarded"
+    response = routes[url] = _Page()
+    response.headers[header] = "Challenge"
+    page = capture.capture_direct(url)
+    assert page == {**capture.capture_failed("bot_challenge"), "resolved_url": url}
+    assert response.tell() == 0
+    assert opened == [url] and sleeps == []
 
 
 def test_https_failure_is_recorded_as_before(transport):

@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import re
 import time
+import zlib
+from decimal import Decimal
 from html import unescape
 from html.parser import HTMLParser
 from io import BytesIO
@@ -16,6 +18,7 @@ from ..gap.calibrate import (
     SourceRedirect,
     SourceTooLarge,
     _capture_source,
+    _decode_content,
     _decode_source_text,
     _source_bytes,
     _with_source_response,
@@ -113,7 +116,7 @@ class _MetaRefresh(HTMLParser):
     handle_startendtag = handle_starttag
 
 
-_REFRESH = re.compile(r"\s*(\d+)(?:\.\d*)?\s*[;,\s]\s*(?:url\s*=\s*)?(.*)", re.IGNORECASE | re.DOTALL)
+_REFRESH = re.compile(r"\s*(\d+(?:\.\d*)?)\s*[;,\s]\s*(?:url\s*=\s*)?(.*)", re.IGNORECASE | re.DOTALL)
 
 
 def meta_refresh_target(markup: str) -> str | None:
@@ -122,7 +125,7 @@ def meta_refresh_target(markup: str) -> str | None:
     parser.feed(markup)
     parser.close()
     match = _REFRESH.fullmatch(parser.content or "")
-    if not match or int(match[1]) > META_REFRESH_MAX_SECONDS:
+    if not match or Decimal(match[1]) > META_REFRESH_MAX_SECONDS:
         return None
     return match[2].strip().strip("\"'").strip() or None
 
@@ -149,25 +152,52 @@ def _pdf_capture(data: bytes) -> dict:
     return classify_text(text)
 
 
+_PDF_HEADER_BYTES = 1024
+_COMPRESSED_PREFIX_WINDOWS = {"gzip": (31,), "x-gzip": (31,), "deflate": (15, -15)}
+
+
+def _read_untyped_body(response) -> bytes:
+    """Use the larger wire and decoded limits only after sniffing a PDF."""
+    encoding = (response.headers.get("Content-Encoding") or "").strip().lower()
+    windows = _COMPRESSED_PREFIX_WINDOWS.get(encoding)
+    if windows:
+        # Compressed framing may use more wire bytes than the decoded prefix.
+        data = response.read(SOURCE_CAPTURE_LIMIT + 1)
+        head = b""
+        for window in windows:
+            try:
+                head = zlib.decompressobj(window).decompress(data, _PDF_HEADER_BYTES)
+                break
+            except zlib.error:
+                continue
+    else:
+        data = response.read(_PDF_HEADER_BYTES)
+        head = data
+
+    limit = PDF_CAPTURE_LIMIT if b"%PDF-" in head else SOURCE_CAPTURE_LIMIT
+    if len(data) <= limit:
+        data += response.read(limit + 1 - len(data))
+    if len(data) > limit:
+        raise SourceTooLarge(head=head)
+    return _decode_content(data, encoding, limit=limit)
+
+
 def _read_page(response, final_url: str) -> dict:
     headers = response.headers
+    if is_bot_challenge(headers):
+        return {**capture_failed("bot_challenge"), "resolved_url": final_url}
     declared_type = headers.get_content_type() if headers.get("Content-Type") else None
-    declared_pdf = headers.get_content_type() == "application/pdf"
-    # A body of unknown type may be a PDF, so it is read under the PDF limit;
-    # anything that turns out not to be one still obeys the HTML limit.
-    maybe_pdf = declared_pdf or declared_type in (None, "application/octet-stream")
+    declared_pdf = declared_type == "application/pdf"
+    untyped = declared_type in (None, "application/octet-stream")
     try:
-        data = _source_bytes(
-            response, limit=PDF_CAPTURE_LIMIT if maybe_pdf else SOURCE_CAPTURE_LIMIT
-        )
-        if (
-            not declared_pdf
-            and len(data) > SOURCE_CAPTURE_LIMIT
-            and b"%PDF-" not in data[:1024]
-        ):
-            raise SourceTooLarge()
+        if untyped:
+            data = _read_untyped_body(response)
+        else:
+            data = _source_bytes(
+                response, limit=PDF_CAPTURE_LIMIT if declared_pdf else SOURCE_CAPTURE_LIMIT
+            )
     except SourceTooLarge as exc:
-        if declared_pdf or (maybe_pdf and b"%PDF-" in exc.head):
+        if declared_pdf or (untyped and b"%PDF-" in exc.head):
             return {**capture_failed("pdf_too_large"), "resolved_url": final_url}
         raise
     except ValueError:
@@ -235,9 +265,8 @@ def _retry_after(exc: HTTPError) -> int:
 _CHALLENGE_HEADERS = ("x-vercel-mitigated", "cf-mitigated")
 
 
-def is_bot_challenge(exc: HTTPError) -> bool:
+def is_bot_challenge(headers) -> bool:
     """A challenge page that a host marks in a response header, whatever its status."""
-    headers = exc.headers
     return bool(headers) and any(
         (headers.get(name) or "").strip().lower() == "challenge"
         for name in _CHALLENGE_HEADERS
@@ -253,7 +282,7 @@ def capture_direct(url: str) -> dict:
             # https before the next hop: plaintext is never fetched.
             return _with_source_response(url, _read_page, rewrite_url=https_url)
         except HTTPError as exc:
-            if is_bot_challenge(exc):
+            if is_bot_challenge(exc.headers):
                 # Retrying gets the same challenge, and it is not a rate limit.
                 return {**capture_failed("bot_challenge"), "resolved_url": exc.geturl()}
             if exc.code == 429 and attempt == 1:

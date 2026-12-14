@@ -1272,6 +1272,7 @@
       "stop_statuses = {'partial', 'incomplete', 'stopped', 'budget_exhausted', 'failed', 'cancelled', 'canceled'}"
     ],
     "insight/capture.py": [
+      "fallback['status'] == 'captured'",
       "status = page['status']",
       "status == 'capture_failed'",
       "status: 'capture_failed'",
