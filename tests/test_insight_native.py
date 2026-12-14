@@ -1927,6 +1927,131 @@ def test_grok_other_tools_still_trip_isolation_beside_search_steps(
     )
 
 
+def _grok_tool_run(monkeypatch, tmp_path, blocks):
+    events = [
+        _grok_init(),
+        _grok_assistant(blocks),
+        _grok_answer(),
+        _grok_result(num_turns=2),
+    ]
+    return _grok_whole_cell(monkeypatch, tmp_path, events)
+
+
+def _grok_web_block(name="web_search"):
+    return {
+        "type": "server_tool_use",
+        "id": f"srv_{name}",
+        "name": name,
+        "input": {"query": "synthetic query"},
+    }
+
+
+def test_grok_tool_catalog_lookup_is_harness_meta(monkeypatch, tmp_path):
+    lookup = {
+        "type": "tool_use",
+        "id": "toolu_meta",
+        "name": "Search_Tool",
+        "input": {"query": "synthetic phrase", "limit": 5},
+    }
+    base = _grok_tool_run(monkeypatch, tmp_path, [_grok_web_block()])
+    cell = _grok_tool_run(monkeypatch, tmp_path, [_grok_web_block(), lookup])
+    assert (cell["status"], cell["error_class"]) == ("ok", None)
+    assert cell["tool_counts"] == base["tool_counts"]
+    assert cell["harness_meta_calls"] == {"search_tool": 1}
+    assert "foreign_tools" not in cell
+    assert "harness_meta_calls" not in base
+
+
+def test_grok_use_tool_naming_a_web_tool_counts_as_that_tool(monkeypatch, tmp_path):
+    for field in ("name", "tool_name", "tool"):
+        cell = _grok_tool_run(
+            monkeypatch,
+            tmp_path,
+            [
+                {
+                    "type": "tool_use",
+                    "id": "toolu_u",
+                    "name": "use_tool",
+                    "input": {field: "web_fetch"},
+                }
+            ],
+        )
+        assert (cell["status"], cell["error_class"]) == ("ok", None)
+        assert cell["tool_counts"]["fetches"] == 1
+        assert cell["tool_counts"]["searches"] == 0
+        assert "foreign_tools" not in cell
+    cell = _grok_tool_run(
+        monkeypatch,
+        tmp_path,
+        [
+            {
+                "type": "tool_use",
+                "id": "toolu_v",
+                "name": "use_tool",
+                "input": {"name": "WebSearch"},
+            }
+        ],
+    )
+    assert cell["status"] == "ok"
+    assert cell["tool_counts"]["searches"] == 1
+
+
+def test_grok_use_tool_naming_a_foreign_tool_fails_isolation_and_names_it(
+    monkeypatch, tmp_path
+):
+    cell = _grok_tool_run(
+        monkeypatch,
+        tmp_path,
+        [
+            {
+                "type": "tool_use",
+                "id": "toolu_w",
+                "name": "use_tool",
+                "input": {"name": "bash", "arguments": {}},
+            }
+        ],
+    )
+    assert (cell["status"], cell["error_class"]) == (
+        "failed",
+        "harness_capture_or_isolation",
+    )
+    assert cell["foreign_tools"] == ["bash"]
+
+
+def test_grok_use_tool_with_an_unreadable_input_is_foreign_as_use_tool(
+    monkeypatch, tmp_path
+):
+    for tool_input in (None, {}, {"name": 3}, {"name": " "}, "web_fetch"):
+        cell = _grok_tool_run(
+            monkeypatch,
+            tmp_path,
+            [{"type": "tool_use", "id": "toolu_x", "name": "use_tool", "input": tool_input}],
+        )
+        assert cell["error_class"] == "harness_capture_or_isolation"
+        assert cell["foreign_tools"] == ["use_tool"]
+
+
+def test_grok_direct_foreign_tool_is_named_sorted_and_meta_is_kept(
+    monkeypatch, tmp_path
+):
+    cell = _grok_tool_run(
+        monkeypatch,
+        tmp_path,
+        [
+            {"type": "tool_use", "id": "toolu_y", "name": "bash", "input": {}},
+            {"type": "tool_use", "id": "toolu_z", "name": "Read", "input": {}},
+            {"type": "tool_use", "id": "toolu_m", "name": "search_tool", "input": {}},
+            _grok_web_block("web_fetch"),
+        ],
+    )
+    assert (cell["status"], cell["error_class"]) == (
+        "failed",
+        "harness_capture_or_isolation",
+    )
+    assert cell["foreign_tools"] == ["bash", "read"]
+    assert cell["harness_meta_calls"] == {"search_tool": 1}
+
+
 def test_grok_protocol_accepts_whole_message_events():
     from sew.insight.grok import _MessagesProtocol
 
