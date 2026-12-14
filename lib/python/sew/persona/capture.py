@@ -17,7 +17,7 @@ from .catalog import StudySet, study_digest
 from .artifacts import StudyCredentials, unsafe_text
 from .first_party import ReferenceClient
 from .policy import PersonaError
-from .. import load_gate
+from .. import load_gate, page_capture
 from .public_page import (
     PageFailure,
     PageSnapshot,
@@ -92,15 +92,24 @@ def _public_values(
         for url, reason in (state.get("failures") or {}).items()
         if url in urls and state.get("as_of") == day
     }
+    retryable = {
+        url
+        for url, failure in failures.items()
+        if url in pages
+        and pages[url] is None
+        and page_capture.is_transient(failure.get("reason"))
+    }
     state = {"set_id": study.set_id, "as_of": day, "pages": pages, "failures": failures}
     atomic_write_json(manifest, state)
     rows = []
     for subject, platform, url in targets:
-        if url not in pages:
+        if url not in pages or url in retryable:
             if _utc_day() != day:
                 continue
             # Checkpoint the attempt before reading. A restart keeps an interrupted
             # read unavailable for this day instead of fetching the page twice.
+            retryable.discard(url)
+            failures.pop(url, None)
             pages[url] = None
             atomic_write_json(manifest, state)
             # A transient failure is tried again while the observation day lasts.

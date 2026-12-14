@@ -174,3 +174,13 @@ Recipe fallback order — `parallel.task`, `exa.search`.
 | --- | ---: |
 | `@example-voice (youtube)` | 150000 |
 | `voice-01` | 2500 |
+
+## Spend by arm
+
+| Arm | Spent | Unreconciled | Outside saved cells |
+| --- | ---: | ---: | ---: |
+| `exa.people` | $5.000 | $0.000 | $0.000 |
+| `exa.search` | $5.000 | $0.000 | $0.000 |
+| `recipe.default` | $5.000 | $0.000 | $0.000 |
+
+Spent is each arm's run spend. The ledger excludes attempts linked to grading and can include older grading attempts without those links. Unreconciled dollars are reservations that never settled to a measured charge, such as after a timed-out step. They count toward Spent at their reserved amount. Outside saved cells shows ledger spend missing from the run costs used for cost per correct answer. A dash means the comparison to the ledger is unavailable.

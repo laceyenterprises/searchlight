@@ -3,8 +3,10 @@
 from pathlib import Path
 import shlex
 import shutil
+import sqlite3
 import subprocess
 import sys
+from contextlib import closing
 
 import pytest
 import yaml
@@ -30,6 +32,7 @@ from sew.persona.recipe import load_recipe
 from sew.persona.publish import publish
 from sew.persona.report import render, summarize, validate_summary, write_report
 from sew.persona.run import Cell, cell_path, read_json, recipe_executors, study_cells
+from sew.persona.spend import StudyLedger
 from sew.persona.truth import TruthValue
 from sew.runner import atomic_write_json
 
@@ -39,6 +42,10 @@ WITHDRAWN = "https://www.youtube.com/@example-withdrawn-new"
 
 
 class ReportModel(PersonaModel):
+    def ask(self, payload, meter):
+        meter.grading_call = "fixture-grade"
+        return super().ask(payload, meter)
+
     def __call__(self, payload):
         reply = super().__call__(payload)
         if "2,500 followers" in payload.get("page", "") and reply.get("verified"):
@@ -68,7 +75,7 @@ def graded_run(tmp_path, study):
             "first_party",
         ),
     ]
-    cells, _ = make_run(run, study, arms, study.task_families, refs)
+    cells, ledger = make_run(run, study, arms, study.task_families, refs)
     prior = tmp_path / "prior.yaml"
     prior.write_text(
         """recipe: persona-default
@@ -94,6 +101,8 @@ sources:
     manifest.update(schema="sew-persona-run-v1", set_id=study.set_id, recipe=pin)
     atomic_write_json(run / "manifest.json", manifest)
     for arm in arms:
+        for cell in cells.values():
+            ledger.settle(ledger.reserve(arm, 1, run_cell=cell.id), 1)
         candidates = (
             (PROFILE_A, PROFILE_B, WITHDRAWN) if arm != "exa.search" else (PROFILE_C,)
         )
@@ -543,9 +552,70 @@ def test_reproduce_preserves_roles_from_a_published_bundle(
 def test_a_summary_saved_before_grading_basis_existed_stays_valid(graded_run):
     run, _, optout = graded_run
     summary = summarize(run, optout_path=optout)
-    del summary["grading"], summary["step_failures"]
+    del summary["grading"], summary["step_failures"], summary["spend_by_arm"]
     validate_summary(summary)
+    assert "Spend by arm" not in render(summary)
+    assert "Unreconciled spend" not in report._methodology(summary)
     assert "Grading basis" not in render(summary)
     assert "Grading basis" not in report._methodology(summary)
     reproduce = report._reproduce(summary)
     assert f"`sew persona grade --seed {summary['seed']}`" in reproduce
+
+
+def test_unreconciled_spend_is_reported_per_arm_next_to_spent(graded_run, study):
+    run, _, optout = graded_run
+    cells = {cell.task: cell for cell in study_cells(study)}
+    cell = cells["communities"]
+    path = cell_path(run, cell, "exa.search")
+    ledger = StudyLedger(run, max_usd=150)
+    ledger.settle(ledger.reserve("exa.search", "0.20", run_cell=cell.id), "0.20")
+    ledger.reserve("exa.search", "0.05", run_cell=cell.id)
+    # A legacy interrupted attempt has no durable cell link. Accounting keeps it
+    # in the run total even though the completed cell cannot claim that cost.
+    ledger.reserve("exa.search", "0.10")
+    atomic_write_json(
+        path,
+        {
+            **read_json(path),
+            "cost": {"usd": 1.25, "credits": 0.0, "unreconciled_usd": 0.05},
+        },
+    )
+    summary = summarize(run, optout_path=optout, publishing=True)
+    validate_summary(summary)
+    rows = {row["arm"]: row for row in summary["spend_by_arm"]}
+    assert rows["exa.search"] == {
+        "arm": "exa.search",
+        "spent_usd": 5.35,
+        "unreconciled_usd": 0.15,
+        "outside_cells_usd": 0.10,
+    }
+    assert rows["exa.people"]["unreconciled_usd"] == 0
+    text = render(summary)
+    assert "| `exa.search` | $5.350 | $0.150 | $0.100 |" in text
+    assert "| `exa.people` | $5.000 | $0.000 | $0.000 |" in text
+    assert "at their reserved amount" in text
+    assert "Run spend outside saved cells is excluded." in report._methodology(summary)
+
+
+def test_report_and_publish_read_a_pre_dispatch_ledger(graded_run, tmp_path):
+    run, _, optout = graded_run
+    path = run / "spend.sqlite3"
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute("DROP TABLE grading_dispatch")
+        db.execute("DROP TABLE run_cell_attempts")
+        db.execute(
+            "INSERT INTO attempts (operation, reserved_units) VALUES ('exa.search', 125000000)"
+        )
+    before = path.read_bytes()
+    offline = write_report(run, optout_path=optout)
+    public = publish(run, tmp_path / f"{DAY}-historical-persona", optout_path=optout)
+    for bundle in (offline, public):
+        rows = read_json(bundle / "summary.json")["spend_by_arm"]
+        exa = next(row for row in rows if row["arm"] == "exa.search")
+        assert exa["spent_usd"] >= 5.125
+        assert exa["unreconciled_usd"] == 0.125
+        assert (
+            "older grading attempts without those links"
+            in (bundle / "REPORT.md").read_text()
+        )
+    assert path.read_bytes() == before

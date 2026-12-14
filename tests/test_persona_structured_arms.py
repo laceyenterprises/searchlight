@@ -474,7 +474,7 @@ def test_provider_failures_settle_reservation(
 
     executor.sleep = sleep
     executor.clock = lambda: now
-    with pytest.raises(ArmError, match=message):
+    with pytest.raises(ArmError, match=message) as raised:
         executor.execute(
             arm,
             ArmCell(
@@ -484,6 +484,9 @@ def test_provider_failures_settle_reservation(
                 account=PublicAccount("x", "example_voice"),
             ),
         )
+    if isinstance(responses[0], TimeoutError):
+        assert raised.value.persona_stage == "timeout"
+        assert raised.value.timeout_seconds == 30
     assert executor.ledger.reserved[arm] == 0
     reopened = Ledger(tmp_path / "ledger.json", max_usd=spent, arm_caps={})
     assert reopened.spent == pytest.approx({arm: spent})
@@ -522,8 +525,11 @@ def test_parallel_get_retries_respect_deadline(tmp_path, monkeypatch, expires):
     executor.clock = lambda: now
     cell = ArmCell("discovery", "Example Voice", OBSERVED)
     if expires:
-        with pytest.raises(ArmError, match="timed out"):
+        with pytest.raises(ArmError, match="timed out") as raised:
             executor.execute(PARALLEL_TASK, cell)
+        # The saved step names the stage and the limit that elapsed, nothing else.
+        assert raised.value.persona_stage == "timeout"
+        assert raised.value.timeout_seconds == 300
         assert requests == [("POST", "runs", 30), ("GET", "run_1", 1)]
     else:
         result = executor.execute(PARALLEL_TASK, cell)
@@ -539,6 +545,37 @@ def test_parallel_get_retries_respect_deadline(tmp_path, monkeypatch, expires):
     assert json.loads(executor.ledger.path.read_text())["spent"] == pytest.approx(
         {PARALLEL_TASK: 0.025}
     )
+
+
+@pytest.mark.parametrize(
+    ("remaining", "last_limit", "reported_limit"),
+    [(70, 7, 300), (120, 30, 30)],
+)
+def test_parallel_final_get_distinguishes_poll_deadline_from_request_timeout(
+    tmp_path, monkeypatch, remaining, last_limit, reported_limit
+):
+    transport = PersonaTransport()
+    executor = _executor(tmp_path, transport)
+    now = 300 - remaining
+    limits = []
+
+    def sleep(seconds):
+        nonlocal now
+        now += seconds
+
+    def request(*args, timeout_seconds, **kwargs):
+        limits.append(timeout_seconds)
+        sleep(timeout_seconds)
+        raise TimeoutError()
+
+    monkeypatch.setattr(transport, "request", request)
+    executor.sleep = sleep
+    executor.clock = lambda: now
+    with pytest.raises(ArmError) as raised:
+        executor._get("https://api.parallel.ai/v1/tasks/runs/run_1", {}, deadline=300)
+    assert limits == [30, 30, last_limit]
+    assert raised.value.persona_stage == "timeout"
+    assert raised.value.timeout_seconds == reported_limit
 
 
 def test_alexandria_without_receipt_uses_estimate(tmp_path):

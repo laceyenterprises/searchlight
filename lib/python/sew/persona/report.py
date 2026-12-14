@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from datetime import date
+from decimal import Decimal
 from math import isfinite
 from pathlib import Path
 from shlex import join
@@ -21,6 +22,7 @@ from .grade_scores import TIERS
 from .policy import FOLLOWER_FLOOR, OptOuts, PersonaError, identifier, load_optouts
 from .recipe import RECIPE_ARM, recipe_from_pin
 from .run import (
+    _legacy_sonar,
     Cell,
     cell_path,
     read_json,
@@ -28,6 +30,7 @@ from .run import (
     run_lock,
     valid_step_reason,
 )
+from .spend import StudyLedger
 
 SCHEMA = "sew-persona-summary"
 TASK_LABELS = {
@@ -283,6 +286,36 @@ def _step_failures(directory, manifest):
     ]
 
 
+def _spend_by_arm(directory, manifest):
+    """Use ledger totals and show the portion absent from saved cell costs."""
+    saved = {arm: [Decimal(0), Decimal(0)] for arm in manifest["arms"]}
+    for item in manifest["cells"]:
+        cell = Cell(item["task"], identifier(item["subject"], "persona subject"), ())
+        for arm in manifest["arms"]:
+            path = cell_path(directory, cell, arm)
+            if not path.is_file():
+                continue
+            cost = read_json(path).get("cost")
+            if not isinstance(cost, dict):
+                continue
+            for index, key in enumerate(("usd", "unreconciled_usd")):
+                value = cost.get(key, 0)
+                if type(value) in (int, float) and isfinite(value) and value >= 0:
+                    saved[arm][index] += Decimal(str(value))
+    path = directory / "spend.sqlite3"
+    ledger = StudyLedger.run_balances(path) if path.is_file() else None
+    rows = []
+    for arm, cell_costs in sorted(saved.items()):
+        if not _ARM.fullmatch(arm):
+            continue
+        spent, open_usd = cell_costs if ledger is None else ledger.get(arm, (0, 0))
+        row = {"arm": arm, "spent_usd": float(spent), "unreconciled_usd": float(open_usd)}
+        if ledger is not None:
+            row["outside_cells_usd"] = float(max(0, round(spent - cell_costs[0], 9)))
+        rows.append(row)
+    return rows
+
+
 def _public_voices(directory, grading, optouts):
     verified = {}
     names = defaultdict(set)
@@ -389,6 +422,8 @@ def summarize(directory: Path, study_id=None, *, optout_path=None, publishing=Fa
         study_id or f"{day}-persona-research-bakeoff", "selecting study"
     )
     executors = recipe_executors()
+    if sonar := _legacy_sonar(manifest):
+        executors[sonar.arm_id] = set(TASK_FAMILIES)
     pinned = recipe_from_pin(manifest["recipe"], executors)
     catalog = module_root() / SET_DIR
     policies = [load_optouts(catalog / "optout.txt")]
@@ -427,6 +462,7 @@ def summarize(directory: Path, study_id=None, *, optout_path=None, publishing=Fa
         },
         "discovered_voices": _public_voices(directory, grading, optouts),
         "step_failures": _step_failures(directory, manifest),
+        "spend_by_arm": _spend_by_arm(directory, manifest),
     }
     if recorded := _grading_summary(grading.get("grading")):
         summary["grading"] = recorded
@@ -471,6 +507,15 @@ def ranking_text(data):
         return f"{leaders[0]} leads."
     return f"Top ranges overlap for {', '.join(leaders)}."
 
+
+UNRECONCILED_NOTE = (
+    "Spent is each arm's run spend. The ledger excludes attempts linked to grading "
+    "and can include older grading attempts without those links. Unreconciled dollars are "
+    "reservations that never settled to a measured charge, such as after a timed-out "
+    "step. They count toward Spent at their reserved amount. Outside saved cells "
+    "shows ledger spend missing from the run costs used for cost per correct answer. "
+    "A dash means the comparison to the ledger is unavailable."
+)
 
 _BASIS = {
     "subscription": "subscription calls with no dollar charge",
@@ -580,6 +625,21 @@ def render(summary):
             for row in summary["step_failures"]
         ]
         lines.append("")
+    if summary.get("spend_by_arm"):
+        lines += [
+            "## Spend by arm",
+            "",
+            "| Arm | Spent | Unreconciled | Outside saved cells |",
+            "| --- | ---: | ---: | ---: |",
+        ]
+        for row in summary["spend_by_arm"]:
+            outside = row.get("outside_cells_usd")
+            display = "—" if outside is None else f"${outside:.3f}"
+            lines.append(
+                f"| `{row['arm']}` | ${row['spent_usd']:.3f} | "
+                f"${row['unreconciled_usd']:.3f} | {display} |"
+            )
+        lines += ["", UNRECONCILED_NOTE, ""]
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -597,6 +657,12 @@ def bundle_files(summary):
 
 def _methodology(summary):
     grading = f"\n{grading_text(summary['grading'])}" if summary.get("grading") else ""
+    unreconciled = (
+        " Unreconciled reservations in saved cell costs count at their reserved "
+        "amount. Run spend outside saved cells is excluded."
+        if summary.get("spend_by_arm")
+        else ""
+    )
     return f"""# Persona research methodology
 
 The `{summary["set"]["set_id"]}` study ran on {summary["observation_date"]} UTC.
@@ -615,8 +681,8 @@ ${summary["spend"]["cap_usd"]:.2f} cap, including outstanding reservations.{grad
 The grader bootstraps whole cells. Overlapping 95% ranges form tied groups, including
 when one range overlaps two others. The report lists tied arms alphabetically within
 each group.
-Spend per correct answer includes attributable run and grading cost. Ungraded cells can
-reflect missing truth, an unavailable arm, or a budget refusal.
+Spend per correct answer includes attributable run and grading cost.{unreconciled}
+Ungraded cells can reflect missing truth, an unavailable arm, or a budget refusal.
 
 The recipe uses the highest-ranked executable arms. Imports participate in the report
 ranking. Tied discovery arms run as a union. Other ties use fallback order. Both start

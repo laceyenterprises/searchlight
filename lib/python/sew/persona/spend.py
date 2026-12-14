@@ -63,6 +63,12 @@ class StudyLedger:
                 call_key TEXT NOT NULL,
                 state TEXT NOT NULL CHECK (state IN ('pending', 'dispatched', 'skipped'))
             )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS run_cell_attempts (
+                attempt_id INTEGER PRIMARY KEY REFERENCES attempts(id),
+                cell_id TEXT NOT NULL
+            )""")
+            db.execute("""CREATE INDEX IF NOT EXISTS run_cell_attempts_cell
+                ON run_cell_attempts (cell_id)""")
         self._cap = cap
 
     @contextmanager
@@ -82,6 +88,48 @@ class StudyLedger:
         """Known charges plus outstanding reservations, in USD."""
         with self._transaction() as db:
             return Decimal(self._committed(db)) / _NANODOLLARS
+
+    @staticmethod
+    def _run_balances(db, join, where, parameters=()):
+        return {
+            arm: (Decimal(spent) / _NANODOLLARS, Decimal(open_usd) / _NANODOLLARS)
+            for arm, spent, open_usd in db.execute(
+                "SELECT operation, SUM(COALESCE(charged_units, reserved_units)), "
+                "SUM(CASE WHEN charged_units IS NULL THEN reserved_units ELSE 0 END) "
+                f"FROM attempts {join} WHERE {where} GROUP BY operation",
+                parameters,
+            )
+        }
+
+    def run_cell_balance(self, arm: str, cell_id: str) -> tuple[Decimal, Decimal]:
+        """Include all linked charges and reservations, even across a restart."""
+        with closing(sqlite3.connect(self.path, timeout=30)) as db:
+            balances = self._run_balances(
+                db, "JOIN run_cell_attempts ON attempt_id = id",
+                "operation = ? AND cell_id = ?", (arm, cell_id),
+            )
+        return balances.get(arm, (Decimal(0), Decimal(0)))
+
+    @classmethod
+    def run_balances(cls, path: Path) -> dict[str, tuple[Decimal, Decimal]]:
+        """Read run spend by ledger operation without creating or changing the ledger."""
+        with (
+            closing(
+                sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)
+            ) as db,
+            db,
+        ):
+            db.execute("BEGIN")
+            linked = db.execute(
+                "SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = 'grading_dispatch'"
+            ).fetchone()
+            # Historical grading charges lack links and remain in their operation totals.
+            where = (
+                "NOT EXISTS (SELECT 1 FROM grading_dispatch WHERE attempt_id = id)"
+                if linked
+                else "1"
+            )
+            return cls._run_balances(db, "", where)
 
     def reservation_total(self, attempts: Iterable[int]) -> Decimal:
         """Return the charges or outstanding bounds for a call's linked attempts."""
@@ -136,6 +184,7 @@ class StudyLedger:
         *,
         arm_max_usd: USD | None = None,
         grading_call: str | None = None,
+        run_cell: str | None = None,
     ) -> int | None:
         """Return the durable attempt ID, or None if the bound does not fit."""
         amount = _reservation_units(maximum_usd)
@@ -164,6 +213,8 @@ class StudyLedger:
                     "INSERT INTO grading_dispatch VALUES (?, ?, 'pending')",
                     (attempt, grading_call),
                 )
+            if run_cell is not None:
+                db.execute("INSERT INTO run_cell_attempts VALUES (?, ?)", (attempt, run_cell))
             return attempt
 
     def begin_grading_dispatch(self, attempt: int) -> None:

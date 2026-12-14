@@ -248,9 +248,27 @@ class CredentialResolver:
         self._environ_lock = Lock()
         self._worker_class = worker_class
 
-    def locally_available(self, provider_id: str) -> bool:
-        """Check local credential configuration without contacting a host or vault."""
+    def locally_available(
+        self, provider_id: str, *, allow_unresolved=False, allow_governed=True
+    ) -> bool:
+        """Check local credentials, optionally counting references and governed leases."""
         from .host import credential_environment
+
+        if allow_unresolved:
+            from .governed_credentials import GovernedCredentialError, lease_config
+            from .host import HostUnavailable
+
+            try:
+                lease = lease_config(provider_id, self._host_environ)
+            except GovernedCredentialError:
+                return False
+            except HostUnavailable:
+                return True
+            if lease is not None:
+                return (
+                    allow_governed
+                    and self._host_environ.get("SEW_MODE") != "standalone"
+                )
 
         with self._environ_lock:
             if self._environ is None:
@@ -260,6 +278,7 @@ class CredentialResolver:
         return bool(
             self._environ.get(value_env)
             or (ref.startswith("env:") and self._environ.get(ref.removeprefix("env:")))
+            or (allow_unresolved and ref.startswith("op://"))
         )
 
     def resolve(self, provider_id: str) -> tuple[str, str]:

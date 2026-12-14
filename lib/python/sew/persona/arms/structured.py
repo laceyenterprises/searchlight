@@ -92,8 +92,27 @@ class Ledger(Protocol):
     ) -> None: ...
 
 
+# One Parallel task run may poll for this long before the arm gives up.
+PARALLEL_POLL_SECONDS = 300
+
+
 class ArmError(PersonaError):
-    """A structured call or its declared configuration could not be used."""
+    """A structured call or its declared configuration could not be used.
+
+    ``stage`` and ``timeout_seconds`` are content-free detail for the saved step:
+    where the call failed (``search``, ``post_step``, ``extract``, ``poll`` or
+    ``timeout``) and, for a timeout, the limit that elapsed. An error raised
+    before any request leaves ``stage`` unset. ``provider_response`` marks an
+    HTTP error status.
+    """
+
+    def __init__(
+        self, message, *, stage=None, timeout_seconds=None, provider_response=False
+    ):
+        super().__init__(message)
+        self.persona_stage = stage
+        self.timeout_seconds = timeout_seconds
+        self.provider_response = provider_response
 
 
 @dataclass(frozen=True)
@@ -353,6 +372,14 @@ def _community_url(value: object) -> str | None:
     return None
 
 
+def _poll_timeout():
+    return ArmError(
+        "Parallel task timed out",
+        stage="timeout",
+        timeout_seconds=PARALLEL_POLL_SECONDS,
+    )
+
+
 class StructuredArms:
     """Execute a cell with injected transport, credentials and spend accounting.
 
@@ -427,14 +454,15 @@ class StructuredArms:
                 self.request_allowed()
             remaining = deadline - self.clock()
             if remaining <= 0:
-                raise ArmError("Parallel task timed out")
+                raise _poll_timeout()
+            request_limit = min(30, remaining)
             response, error = send_http_request(
                 self.transport,
                 "GET",
                 url,
                 headers,
                 None,
-                timeout=min(30, remaining),
+                timeout=request_limit,
                 sleep=self.sleep,
                 retries=0,
             )
@@ -444,16 +472,36 @@ class StructuredArms:
                 break
             if attempt < 2:
                 self.sleep(min(2**attempt, max(0, deadline - self.clock())))
-        return self._response_body(response, error)
+        if deadline - self.clock() <= 0:
+            raise _poll_timeout()
+        return self._response_body(
+            response, error, stage="poll", request_limit=request_limit
+        )
 
     @staticmethod
-    def _response_body(response: HttpResponse | None, error: str | None) -> Mapping:
+    def _response_body(
+        response: HttpResponse | None,
+        error: str | None,
+        *,
+        stage: str,
+        request_limit: float,
+    ) -> Mapping:
         if response is None:
-            raise ArmError(f"structured provider {error}")
+            if error == "timeout":
+                raise ArmError(
+                    "structured provider timeout",
+                    stage="timeout",
+                    timeout_seconds=request_limit,
+                )
+            raise ArmError(f"structured provider {error}", stage=stage)
         if not 200 <= response.status_code < 300:
-            raise ArmError(f"structured provider HTTP {response.status_code}")
+            raise ArmError(
+                f"structured provider HTTP {response.status_code}",
+                stage=stage,
+                provider_response=True,
+            )
         if not isinstance(response.body, Mapping):
-            raise ArmError("structured provider returned invalid JSON")
+            raise ArmError("structured provider returned invalid JSON", stage=stage)
         return response.body
 
     def _paid_request(
@@ -470,6 +518,7 @@ class StructuredArms:
         cost = Cost(bound, None, "estimate")
         if not self.ledger.reserve(arm, bound):
             raise ArmError("structured call exceeds the spend budget")
+        request_limit = 30
         try:
             response, error = send_http_request(
                 self.transport,
@@ -477,7 +526,7 @@ class StructuredArms:
                 url,
                 headers,
                 body,
-                timeout=30,
+                timeout=request_limit,
                 sleep=self.sleep,
                 retries=0,
             )
@@ -485,7 +534,9 @@ class StructuredArms:
                 if response.status_code in _REJECTED_POST:
                     cost = Cost(0.0, None, "rejected")
                 cost = self._cost(obj(response.body), cost, firecrawl=firecrawl)
-            reply = self._response_body(response, error)
+            reply = self._response_body(
+                response, error, stage="search", request_limit=request_limit
+            )
             if finish is not None:
                 reply = finish(reply)
                 if cost.basis == "estimate":
@@ -668,7 +719,7 @@ class StructuredArms:
             or not isinstance(replies, list)
             or len(replies) != len(selected)
         ):
-            raise ArmError("invalid Alexandria results envelope")
+            raise ArmError("invalid Alexandria results envelope", stage="extract")
         result = ArmResult(cost=cost)
         for (kind, tool, call), reply in zip(selected, replies):
             reply = obj(reply)
@@ -676,7 +727,8 @@ class StructuredArms:
                 reply.get(key) != call[key] for key in ("provider", "capability")
             ):
                 raise ArmError(
-                    "Alexandria tool failed or returned an unexpected identity"
+                    "Alexandria tool failed or returned an unexpected identity",
+                    stage="extract",
                 )
             candidates = tool.project(reply.get("data"), kind, platform)
             result.extend(
@@ -714,7 +766,7 @@ class StructuredArms:
         if output.get("type") != "json" or not isinstance(
             output.get("content"), Mapping
         ):
-            raise ArmError("Parallel task returned no structured output")
+            raise ArmError("Parallel task returned no structured output", stage="extract")
         result = ArmResult(cost=cost)
         if "profiles" in groups:
             result.extend(
@@ -739,17 +791,17 @@ class StructuredArms:
     def _parallel_result(self, state: Mapping, headers: Mapping) -> Mapping:
         run_id = state.get("run_id")
         if not is_valid_async_run_handle(run_id):
-            raise ArmError("invalid Parallel task run ID")
+            raise ArmError("invalid Parallel task run ID", stage="poll")
         url = f"{_PARALLEL_URL}/{run_id}"
-        deadline = self.clock() + 300
+        deadline = self.clock() + PARALLEL_POLL_SECONDS
         while state.get("status") in ("queued", "running", "cancelling"):
             remaining = deadline - self.clock()
             if remaining <= 0:
-                raise ArmError("Parallel task timed out")
+                raise _poll_timeout()
             self.sleep(min(5, remaining))
             state = self._get(url, headers, deadline=deadline)
         if state.get("status") != "completed":
-            raise ArmError("Parallel task did not complete")
+            raise ArmError("Parallel task did not complete", stage="poll")
         return self._get(f"{url}/result", headers, deadline=deadline)
 
     def _signals(

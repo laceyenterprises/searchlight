@@ -75,7 +75,14 @@ The dry run makes no calls and writes nothing. It prints the plan as JSON:
 - the estimated share of planned metric fields that a first-party or public-page source can cover;
 - leave-one-out consensus coverage, marked `pending grading` because it can only be measured after grading;
 - the profile fields still to confirm (`--questions` lists them for named cells);
-- the opted-out and below-floor counts.
+- the opted-out and below-floor counts;
+- `known_blocked_cells` and `known_blocked`: every (task, arm) the plan already knows will block before any call, with
+  its reason code and how many cells it covers. The reasons are `tool_not_approved` (an unapproved Firecrawl tool: pass
+  `--firecrawl-tools` with the reviewed Alexandria contracts), `missing_credential` or `credential_unavailable` (the
+  provider has no key in local configuration, which the dry run checks without reading a key) and
+  `billing_shape_unpinned`. A recipe cell is listed as `recipe_steps_blocked`, with each step's reason under `steps`,
+  when every step it would try is blocked. The list only reports: it never refuses the run, and a step the task does
+  not use (Firecrawl structured for a panel without LinkedIn or X accounts) is not listed.
 
 The `approval` block in `plan.json` pins the set digest, the observation date, the caps, the extractor model, every
 profile digest and the recipe's digest and resolved steps. Review it, then run on the same UTC day.
@@ -241,6 +248,21 @@ records the reply type and up to 10 top-level keys for an object, with unsafe or
 `<redacted>`. Reply values are omitted. `REPORT.md` counts diagnostics by arm and reason. Historical failures
 without a reason count as `not_recorded`.
 
+A step that failed also saves `error_class` (the exception's class name, or `ProviderError` when the provider
+answered with an error status) and `stage`: `search`, `post_step`, `extract`, `poll` or `timeout`. A `timeout`
+also saves `timeout_seconds`, the limit that elapsed. A step that never sent a request fails in `search`. No
+message, URL, query or reply is saved. The subscription query writer saves one of four reasons on every step that
+needed its queries: `query_writer_invalid_reply` (the reply broke the JSON contract twice; `reply_shapes` says how),
+`query_writer_unsafe_output` (`filter` is `secret` or `unsafe_text`, never the text), `query_writer_error`
+(`error_class` is the exception class only) and `query_writer_unavailable` (no writer was configured).
+Writer reply shapes retain only field names from the writer contract, with other keys shown as `<redacted>`.
+
+`REPORT.md` reads each arm's run spend from the ledger, including attempts interrupted before a cell was saved.
+Unreconciled reservations count at their reserved amount. A resumed cell includes every ledger attempt linked to
+that cell. Older attempts without a cell link stay in the arm total. The Outside saved cells column shows how
+much of the arm total is absent from the run costs used for cost per correct answer. Grading attempts with
+durable grading links are excluded from the run totals. Older grading attempts can lack those links.
+
 ## 7. Resume from the same ledger
 
 Every stage resumes when you run the same command again with the same directory and cap:
@@ -248,7 +270,9 @@ Every stage resumes when you run the same command again with the same directory 
   charge is reconciled. Grading releases pending reservations that could not have reached HTTP dispatch.
 - **The run.** Cells already written are skipped, and only missing cells run. The run's output counts the skipped
   cells as `resumed`.
-  Each new attempt must fit the remaining balance.
+  Each new attempt must fit the remaining balance. Within the same UTC day, a manifest approved before the
+  retirement of `perplexity.sonar` keeps its frozen arms and original approval checks. Any missing Sonar cells
+  save `billing_shape_unpinned` before dispatch. New study directories omit Sonar.
 - **Grading.** Grading resumes from `grading/inputs.json`, and refuses inputs that changed after grading began.
 - **The observation date.** It bounds every paid stage. On a new UTC day the same directory refuses further paid work.
 

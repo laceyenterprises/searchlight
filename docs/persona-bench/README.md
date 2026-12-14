@@ -149,7 +149,7 @@ tasks:
 
 | Arm | What it returns |
 |---|---|
-| `exa.search`, `exa.research`, `firecrawl.search`, `parallel.search`, `brave.search`, `tavily.search`, `perplexity.sonar` | Pages or answers. Profiles in [`config/persona/profiles/`](../../config/persona/profiles/) use the INS profile format and follow each vendor's documentation ([provider best practices](../insight-bench/provider-best-practices.md)) |
+| `exa.search`, `exa.research`, `firecrawl.search`, `parallel.search`, `brave.search`, `tavily.search` | Pages or answers. Profiles in [`config/persona/profiles/`](../../config/persona/profiles/) use the INS profile format and follow each vendor's documentation ([provider best practices](../insight-bench/provider-best-practices.md)) |
 | `exa.people` | Exa search with `category: people` |
 | `firecrawl.structured` | Firecrawl's catalogued LinkedIn and X profile and post providers, through the documented provider API |
 | `parallel.task` | A Parallel task with a JSON output schema |

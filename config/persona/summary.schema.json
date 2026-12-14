@@ -105,6 +105,21 @@
         }
       }
     },
+    "spend_by_arm": {
+      "type": "array",
+      "description": "Run spend per arm in dollars. Unreconciled dollars are reservations that never settled to a measured charge; spent_usd includes them at their reserved amount.",
+      "items": {
+        "type": "object",
+        "required": ["arm", "spent_usd", "unreconciled_usd"],
+        "additionalProperties": false,
+        "properties": {
+          "arm": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*\\.[a-z0-9][a-z0-9_-]*$"},
+          "spent_usd": {"type": "number", "minimum": 0},
+          "unreconciled_usd": {"type": "number", "minimum": 0},
+          "outside_cells_usd": {"type": "number", "minimum": 0}
+        }
+      }
+    },
     "step_failures": {
       "type": "array",
       "description": "Steps that returned no usable evidence, counted by arm and fixed reason code.",

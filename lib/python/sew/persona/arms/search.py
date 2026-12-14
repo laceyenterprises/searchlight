@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import re
 import time
 from collections.abc import Callable, Mapping, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -19,6 +21,7 @@ from ...providers import (
     classify_http_status,
 )
 from ..catalog import PersonaSpec, TargetOrg
+from ..billing import ModelReplyInvalid
 from ..policy import Creator, OptOuts, PersonaError
 from . import sources
 from .evidence import (
@@ -27,6 +30,7 @@ from .evidence import (
     evidence_url,
     extract_records,
     opted_out,
+    reply_shape,
 )
 
 PROFILE_DIR = Path("config/persona/profiles")
@@ -138,17 +142,84 @@ def search_task(
     return SearchTask(task, subject, query, accounts, freshness_days)
 
 
+WRITER_INVALID_REPLY = "query_writer_invalid_reply"
+WRITER_ERROR = "query_writer_error"
+_CLASS_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,63}", re.ASCII)
+
+
+def exception_class(exc: BaseException) -> str:
+    """The exception's class name, the only part of it a saved step may keep."""
+    name = type(exc).__name__
+    return name if _CLASS_NAME.fullmatch(name) else "Exception"
+
+
+class QueryWriterError(PersonaError):
+    """The query writer produced nothing usable.
+
+    ``reason`` is ``query_writer_invalid_reply`` (the reply broke the writer's JSON
+    contract; ``reply_shapes`` says how, without content) or ``query_writer_error``
+    (the call or setup raised; ``error_class`` names the exception class only).
+    """
+
+    def __init__(self, reason, *, error_class=None, reply_shapes=()):
+        super().__init__(reason)
+        self.reason = reason
+        self.error_class = error_class
+        self.reply_shapes = tuple(reply_shapes)
+
+
 def write_search_queries(
     task: SearchTask,
     arms: Sequence[profiles.Profile],
     *,
     writer: insight.Model,
+    optouts: OptOuts = OptOuts(),
+    safe: Callable[[str], bool] | None = None,
 ) -> dict[str, Any] | None:
-    """Prepare once for a task and share the result across arms and retries."""
+    """Prepare once for a task and share the result across arms and retries.
+
+    A failure raises ``QueryWriterError`` with a fixed reason. An exception that is
+    not a ``ValueError`` (the caller's run controls) passes through untouched.
+    """
     if not any(arm.needs_writer for arm in arms):
         return None
     shared = profiles.load_shared(module_root() / PROFILE_DIR)
-    return insight.write_queries(writer, shared, task.question)
+    # ("reply", shape) is a reply that came back and was not accepted,
+    # ("error", class) is a call that raised. The last one explains the failure.
+    events: list[tuple[str, Any]] = []
+
+    def watched(payload: Mapping[str, Any]) -> Mapping[str, Any]:
+        try:
+            reply = writer(payload)
+        except ModelReplyInvalid as exc:
+            events.append(("reply", dict(exc.shape)))
+            raise
+        except Exception as exc:
+            events.append(("error", exception_class(exc)))
+            raise
+        events.append(
+            (
+                "reply",
+                reply_shape(
+                    reply, optouts=optouts, secret="", source_text_allowed=safe,
+                    allowed_keys=payload["response_contract"],
+                ),
+            )
+        )
+        return reply
+
+    try:
+        return insight.write_queries(watched, shared, task.question)
+    except (PersonaError, CredentialUnavailable, ValueError, OSError) as exc:
+        if isinstance(exc, QueryWriterError):
+            raise
+        if events and events[-1][0] == "reply":
+            raise QueryWriterError(
+                WRITER_INVALID_REPLY,
+                reply_shapes=[shape for kind, shape in events if kind == "reply"][-2:],
+            ) from None
+        name = events[-1][1] if events else exception_class(exc)
+        raise QueryWriterError(WRITER_ERROR, error_class=name) from None
 
 
 @dataclass(frozen=True)
@@ -160,6 +231,35 @@ class SearchResult:
     latency_ms: float
     # Shape (type and keys, no content) of each rejected extractor reply.
     reply_shapes: tuple[Mapping[str, Any], ...] = ()
+    # Content-free detail of a failure: the exception class (a fixed marker when
+    # the provider answered with an error status), the stage, and the limit that
+    # elapsed for a timeout.
+    error_class: str | None = None
+    stage: str | None = None
+    timeout_seconds: float | None = None
+
+
+@contextmanager
+def _staged(stage: str):
+    """Mark an exception with the stage it was raised in, then let it propagate."""
+    try:
+        yield
+    except Exception as exc:
+        if getattr(exc, "persona_stage", None) is None:
+            try:
+                exc.persona_stage = stage  # type: ignore[attr-defined]
+            except AttributeError:
+                pass
+        raise
+
+
+def _failure(stage: str, *, limit: float, timed_out: bool) -> dict[str, Any]:
+    """Content-free detail for a failure the provider returned instead of raising."""
+    return {
+        "error_class": "ProviderError",
+        "stage": "timeout" if timed_out else stage,
+        **({"timeout_seconds": limit} if timed_out else {}),
+    }
 
 
 def run_search_arm(
@@ -215,16 +315,18 @@ def run_search_arm(
     except CredentialUnavailable:
         return SearchResult("unavailable", "missing_credential", empty, no_cost, 0.0)
     headers = insight._headers(profile, secret)
-    response, error = insight.send_http_request(
-        transport,
-        profile.method,
-        profile.endpoint,
-        headers,
-        request,
-        timeout=180.0 if profile.poll else profile.timeout_seconds,
-        sleep=sleep,
-        retries=0,
-    )
+    request_limit = 180.0 if profile.poll else float(profile.timeout_seconds)
+    with _staged("search"):
+        response, error = insight.send_http_request(
+            transport,
+            profile.method,
+            profile.endpoint,
+            headers,
+            request,
+            timeout=request_limit,
+            sleep=sleep,
+            retries=0,
+        )
     status = (
         classify_http_status(response.status_code) if response is not None else error
     )
@@ -237,21 +339,34 @@ def run_search_arm(
             empty,
             cost,
             (clock() - started) * 1000,
+            **_failure(
+                "search",
+                limit=request_limit,
+                timed_out=response is None and status == "timeout",
+            ),
         )
+    detail: dict[str, Any] = {}
     if profile.poll:
-        polled, error, _ = insight._poll(
-            profile,
-            response,
-            transport,
-            headers,
-            started + profile.timeout_seconds,
-            sleep,
-            clock,
-        )
+        with _staged("poll"):
+            polled, error, _ = insight._poll(
+                profile,
+                response,
+                transport,
+                headers,
+                started + profile.timeout_seconds,
+                sleep,
+                clock,
+            )
         if polled is None:
             error = error or "poll_response_missing"
         else:
             response = polled
+        if error:
+            detail = _failure(
+                "poll",
+                limit=float(profile.timeout_seconds),
+                timed_out=error == "poll_timeout",
+            )
     bodies = [response.body]
     billed = 1
     evidence = empty
@@ -266,56 +381,65 @@ def run_search_arm(
                 url if url and (source_allowed is None or source_allowed(url)) else None
             )
 
-        answer, pages = sources.material(profile, response.body, project_url)
+        with _staged("extract"):
+            answer, pages = sources.material(profile, response.body, project_url)
         for step in profile.post_steps:
             targets = list(pages)[: step.get("top_k", 3)]
             if not targets:
                 continue
             method, endpoint = step["endpoint"].split(maxsplit=1)
             body = profiles.render(step["params"], {**values, "TOP_K_URLS": targets})
-            fetched, fetch_error = insight.send_http_request(
-                transport,
-                method,
-                endpoint,
-                headers,
-                body,
-                timeout=120.0,
-                sleep=sleep,
-                retries=0,
-            )
+            with _staged("post_step"):
+                fetched, fetch_error = insight.send_http_request(
+                    transport,
+                    method,
+                    endpoint,
+                    headers,
+                    body,
+                    timeout=120.0,
+                    sleep=sleep,
+                    retries=0,
+                )
             if fetched is None:
                 billed += 1
                 status = fetch_error or "failed"
                 error = f"post_step_{status}"
+                detail = _failure(
+                    "post_step", limit=120.0, timed_out=status == "timeout"
+                )
                 break
             status = classify_http_status(fetched.status_code)
             if status != "ok":
                 billed += fetched.status_code >= 500
                 error = f"post_step_http_{fetched.status_code}"
+                detail = _failure("post_step", limit=120.0, timed_out=False)
                 break
             billed += 1
             bodies.append(fetched.body)
-            sources.merge_pages(profile, pages, targets, fetched.body, project_url)
+            with _staged("post_step"):
+                sources.merge_pages(profile, pages, targets, fetched.body, project_url)
         if not error:
             try:
-                evidence = extract_records(
-                    extractor,
-                    task,
-                    FIELDS[task.task].split(),
-                    profile.arm_id,
-                    run_date,
-                    answer,
-                    pages,
-                    optouts=optouts,
-                    secret=secret,
-                    source_text_allowed=source_text_allowed,
-                    on_withdrawn=on_withdrawn,
-                    current_day=current_day,
-                )
+                with _staged("extract"):
+                    evidence = extract_records(
+                        extractor,
+                        task,
+                        FIELDS[task.task].split(),
+                        profile.arm_id,
+                        run_date,
+                        answer,
+                        pages,
+                        optouts=optouts,
+                        secret=secret,
+                        source_text_allowed=source_text_allowed,
+                        on_withdrawn=on_withdrawn,
+                        current_day=current_day,
+                    )
             except InvalidExtractorClaims as exc:
                 status = "failed"
                 error = "extractor_invalid_claims"
                 reply_shapes = exc.reply_shapes
+                detail = {"error_class": exception_class(exc), "stage": "extract"}
             else:
                 reply_shapes = evidence.reply_shapes
     return SearchResult(
@@ -325,4 +449,5 @@ def run_search_arm(
         insight._cost(profile, bodies, billed),
         (clock() - started) * 1000,
         reply_shapes,
+        **detail,
     )
