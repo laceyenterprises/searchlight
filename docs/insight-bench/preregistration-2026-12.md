@@ -380,3 +380,10 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   so all earlier grading files stay valid and are reused. No grading method, prompt, model, pin or
   version changed. Grading resumes from a clean checkout of the commit that merges this fix, and the
   report names that commit.
+
+- **2026-12-14, captured pages cleaned in memory (GRADESURROGATE-02).** GRADESURROGATE-01 cleaned
+  the saved copy of a page but not the copy grading used in the same run, so the verify step could
+  still stop on a freshly captured page with unpaired surrogates. A rerun read the clean saved copy
+  and continued, so no grading result depended on the raw text. Captured pages are now cleaned
+  before use. Clean pages, and pages already saved, have the same digest as before, so no saved
+  verdict changes. No grading method, prompt, model, pin or version changed.

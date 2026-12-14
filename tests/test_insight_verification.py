@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from email.message import Message
 from hashlib import sha256
 from io import BytesIO
+import json
 from pathlib import Path
 from random import Random
 import sys
@@ -110,6 +111,91 @@ def _grade(tmp_path, *, setup=None, page_capture=PAGES.__getitem__, model=FakeMo
     )
     assert not result["errors"]
     return run, seen, result
+
+
+@pytest.mark.parametrize("grounding", [False, True])
+def test_fresh_page_is_clean_in_memory_and_on_disk(tmp_path, monkeypatch, grounding):
+    source = "https://a.example/1"
+    url = (
+        "https://vertexaisearch.cloud.google.com/grounding-api-redirect/fixture"
+        if grounding
+        else source
+    )
+    text = PAGES[source] + " Synthetic a\ud83db."
+    clean_key = "key\ufffd"
+    page = {
+        **capture.classify_text(text),
+        "metadata": [{"key\ud800": "\udfff", clean_key: "existing"}],
+    }
+    in_memory = {}
+    digest_page = grade._digest_page
+
+    def observe(page):
+        in_memory[page["url"]] = page
+        return digest_page(page)
+
+    def setup(run):
+        path = run / "cells/Q1/exa.search.json"
+        cell = read_json(path)
+        cell["items"][0]["url"] = url
+        write_json(path, cell)
+
+    monkeypatch.setattr(grade, "_digest_page", observe)
+    run, seen, _ = _grade(
+        tmp_path,
+        setup=setup,
+        page_capture=lambda requested: page if requested == url else PAGES[requested],
+    )
+    name = f"{report._verify_key(url)}.json"
+    saved = read_json(run / "grading/pages" / name)
+    assert in_memory[url] == saved
+    assert saved["text"] == text.replace("\ud83d", "\ufffd")
+    assert saved["metadata"] == [{clean_key: "existing", f"{clean_key} (2)": "\ufffd"}]
+    assert any(payload.get("page") == saved["text"] for payload in seen)
+    path = run / "grading/verify" / name
+    verdict = path.read_bytes()
+
+    seen.clear()
+    result = grade.grade_run(
+        run,
+        extractor=lambda: FakeModel(seen),
+        judge=lambda: FakeModel(seen),
+        capture=lambda requested: pytest.fail(f"Unexpected recapture of {requested}"),
+        seed=7,
+        workers=1,
+        set_root=tmp_path,
+        progress=None,
+    )
+    assert not result["errors"]
+    assert not any(payload["instructions"] == grade.VERIFY for payload in seen)
+    assert path.read_bytes() == verdict
+
+
+def test_clean_page_verify_digest_matches_previous_serialization(tmp_path):
+    url = "https://a.example/1"
+    text = PAGES[url] + " Café 😃."
+    run, _, _ = _grade(tmp_path, page_capture={**PAGES, url: text}.__getitem__)
+    name = f"{report._verify_key(url)}.json"
+    page = read_json(run / "grading/pages" / name)
+    record = read_json(run / "grading/verify" / name)
+    assert page["text"] == text
+    del page["attempts"]
+    serialized = json.dumps(
+        ["insight-verify-v4", sorted(record["verdicts"]), page],
+        sort_keys=True,
+        ensure_ascii=False,
+        default=str,
+    )
+    assert record["digest"] == sha256(serialized.encode("utf-8")).hexdigest()[:16]
+
+
+def test_sha_preserves_clean_hashes_and_replaces_surrogates():
+    clean = {"text": ["café 😃", "a\ufffdb"], "key\ufffd": "\ufffd"}
+    serialized = json.dumps(clean, sort_keys=True, ensure_ascii=False, default=str)
+    assert grade._sha(clean) == sha256(serialized.encode("utf-8")).hexdigest()[:16]
+    assert grade._sha(
+        {"text": ["café 😃", "a\ud83db"], "key\ud800": "\udfff"}
+    ) == grade._sha(clean)
 
 
 def test_capture_failure_is_not_judged_and_rates_are_distinct(tmp_path):
