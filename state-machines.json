@@ -906,7 +906,8 @@
     "judge_transport.py": [
       "outcome = spawn_and_capture(argv, prompt=prompt, cwd=cwd, env=child_env, limits=LiveLimits(timeout_seconds, min(30, timeout_seconds), max_total_tokens), protocol=protocol)",
       "outcome.exit_code != 0",
-      "outcome.spawn_errno in PRELAUNCH_RETRY_ERRNOS"
+      "outcome.spawn_errno in PRELAUNCH_RETRY_ERRNOS",
+      "outcome.spawn_errno is not None"
     ],
     "agent_lane.py": [
       "body.get('status') != 'completed'",

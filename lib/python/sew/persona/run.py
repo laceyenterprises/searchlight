@@ -17,6 +17,7 @@ from urllib.error import URLError
 
 from .. import load_gate
 from ..catalog import module_root
+from ..harnesses.claude_code import SPEC as CLAUDE_CODE_SPEC
 from ..state import default_state_root
 from ..insight import catalog as profiles
 from ..providers import CredentialResolver, CredentialUnavailable, UrllibTransport
@@ -380,7 +381,7 @@ def plan_run(
             raise PersonaError("persona extractor harness needs broker or account auth")
         if claude_broker_provider is not None and (
             harness_auth != "broker"
-            or claude_broker_provider not in {"claude-code", "claude-code-corp"}
+            or claude_broker_provider not in {CLAUDE_CODE_SPEC.id, "claude-code-corp"}
         ):
             raise PersonaError("persona extractor broker provider needs broker auth and a valid provider")
     # A subscription extractor and query writer make no priced model call.

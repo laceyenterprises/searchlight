@@ -66,7 +66,8 @@ def _record_transports(monkeypatch):
 
 
 @pytest.mark.usefixtures("agent_os_host")
-def test_insight_cli_forwards_broker_selection(tmp_path, monkeypatch, insight_helpers):
+@pytest.mark.parametrize("judge_harness", ["claude-code", "codex"])
+def test_insight_cli_forwards_broker_selection(tmp_path, monkeypatch, insight_helpers, judge_harness):
     plan, _ = insight_helpers.run(tmp_path)
     calls, sentinel = _record_transports(monkeypatch)
     monkeypatch.setenv("CLAUDE_BROKER_PROVIDER", "claude-code")
@@ -81,11 +82,16 @@ def test_insight_cli_forwards_broker_selection(tmp_path, monkeypatch, insight_he
     args = cli.build_parser().parse_args([
         "insight", "grade", "--run", plan["run_dir"],
         "--extractor-model", "claude-opus-5-5", "--judge-model", "claude-sonnet-5-5",
+        "--judge-harness", judge_harness,
         "--harness-auth", "broker", "--claude-broker-provider", "claude-code-corp",
     ])
     assert args.func(args) == 0
     assert [c["model_id"] for c in calls] == ["claude-opus-5-5", "claude-sonnet-5-5"]
-    assert all(c["claude_broker_provider"] == "claude-code-corp" for c in calls)
+    assert [c["harness_id"] for c in calls] == ["claude-code", judge_harness]
+    assert calls[0]["claude_broker_provider"] == "claude-code-corp"
+    assert calls[1]["claude_broker_provider"] == (
+        "claude-code-corp" if judge_harness == "claude-code" else None
+    )
     assert all(c["harness_auth"] == "broker" for c in calls)
 
 
@@ -136,7 +142,7 @@ def test_insight_run_validates_broker_provider_for_retrieval_without_writer(tmp_
 
 @pytest.mark.parametrize("flags", [
     ["--harness-auth", "account"],
-    ["--harness-auth", "broker", "--judge-harness", "codex"],
+    ["--harness-auth", "broker", "--extractor-harness", "codex", "--judge-harness", "codex"],
     [],
 ])
 def test_provider_flag_rejects_account_or_wrong_harness(tmp_path, monkeypatch, flags, insight_helpers):
@@ -149,7 +155,7 @@ def test_provider_flag_rejects_account_or_wrong_harness(tmp_path, monkeypatch, f
         "insight", "grade", "--run", plan["run_dir"],
         "--claude-broker-provider", "claude-code-corp", *flags,
     ])
-    with pytest.raises(cli.SchemaError, match="requires broker auth and claude-code"):
+    with pytest.raises(cli.SchemaError, match="requires broker auth and a claude-code harness"):
         args.func(args)
 
 
