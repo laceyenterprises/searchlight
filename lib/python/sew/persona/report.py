@@ -235,7 +235,15 @@ def _grading_summary(raw):
             role["harness"] = data["harness"]
         role["usd"] = _number(float(data["usd"]))
         roles[name] = role
-    return {"basis": raw["basis"], "roles": roles}
+    return {
+        "basis": raw["basis"],
+        "roles": roles,
+        **{
+            key: raw[key]
+            for key in ("harness_auth", "claude_broker_provider")
+            if key in raw
+        },
+    }
 
 
 def _step_failures(directory, manifest):
@@ -629,6 +637,9 @@ def _reproduce(summary):
     command = ["sew", "persona", "grade", "--seed", str(summary["seed"])]
     run_inputs = "the frozen set, that recipe, the extractor"
     if grading := summary.get("grading"):
+        for key in ("harness_auth", "claude_broker_provider"):
+            if key in grading:
+                command.extend(("--" + key.replace("_", "-"), grading[key]))
         for name in ("judge", "extractor"):
             role = grading["roles"][name]
             if "harness" in role:

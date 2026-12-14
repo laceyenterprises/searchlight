@@ -40,3 +40,10 @@ unchanged API path and the CLI flags. `tests/test_persona_run.py` covers the sav
 `tests/test_persona_report.py` covers failure counts, old cells without a reason and the grading basis text.
 
 The state-machine source inventory in `state-machines.json` was refreshed for `persona/run.py` and `persona/report.py`; no state or transition changed.
+
+The review repair checks the UTC observation date at model launch after authentication. Claude Code account
+checks retry transient launch failures and timeouts within the harness deadline. Grading records fixed login
+diagnostics and publishes the selected authentication mode and any explicit Claude broker provider for reproduction.
+The JSON transport uses the payload instructions for output requirements when there is no response contract.
+Paid call files link attempt IDs to the spend ledger for reconciliation, and a failed pre-dispatch attempt write
+settles its unused reservation at zero.

@@ -1,12 +1,15 @@
 """Offline grading fixtures use synthetic public profiles and recorded responses."""
 
 from dataclasses import asdict, replace
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
+import errno
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
+from types import SimpleNamespace
 
 import pytest
 from conftest import FakeModel, Transport
@@ -107,7 +110,7 @@ def study(monkeypatch):
     )
 
 
-def make_run(directory, study, arms, families, refs=()):
+def make_run(directory, study, arms, families, refs=(), *, max_usd="150"):
     directory.mkdir(exist_ok=True)
     cells = {cell.task: cell for cell in study_cells(study) if cell.task in families}
     atomic_write_json(
@@ -115,7 +118,7 @@ def make_run(directory, study, arms, families, refs=()):
         {
             "set_sha256": study_digest(study),
             "observation_date": DAY.isoformat(),
-            "max_usd": "150",
+            "max_usd": max_usd,
             "x_request_max_usd": "0",
             "arm_max_usd": "150",
             "extractor_model": MODEL,
@@ -131,7 +134,7 @@ def make_run(directory, study, arms, families, refs=()):
         (directory / "truth.jsonl").write_text(
             "".join(json.dumps(asdict(row)) + "\n" for row in refs)
         )
-    return cells, StudyLedger(directory, max_usd="150")
+    return cells, StudyLedger(directory, max_usd=max_usd)
 
 
 def make_cell(directory, cell, arm, claims, *, traps=()):
@@ -647,7 +650,8 @@ class HarnessStub:
     def __init__(self, seen, *, fail=False):
         self.model, self.seen, self.fail = PersonaModel(seen), seen, fail
 
-    def __call__(self, payload):
+    def __call__(self, payload, *, before_dispatch):
+        before_dispatch()
         if self.fail:
             raise ValueError("response_not_json: private vendor text")
         return self.model(payload)
@@ -844,6 +848,77 @@ def test_paid_invalid_json_persists_before_a_successful_resume(tmp_path, study):
     assert role["usd"] > 0.01
 
 
+@pytest.mark.parametrize("write_failure", ["before_dispatch", "after_dispatch"])
+def test_paid_grading_reconciles_attempt_write_failure(
+    tmp_path, study, monkeypatch, write_failure
+):
+    arm, cap = "exa.search", "0.006"
+    cells, ledger = make_run(tmp_path, study, [arm], {"discovery"}, max_usd=cap)
+    make_cell(tmp_path, cells["discovery"], arm, [("followers", 1, PROFILE_A)])
+    reservations = []
+    dispatched = []
+
+    class ModelTransport:
+        def request(self, *_args, **_kwargs):
+            dispatched.append(True)
+            return HttpResponse(
+                200,
+                {
+                    "usage": {"prompt_tokens": 10, "completion_tokens": 10},
+                    "choices": [
+                        {
+                            "message": {
+                                "content": json.dumps(
+                                    {
+                                        "verified": True,
+                                        "relevance": 3,
+                                        "followers": 1,
+                                    }
+                                )
+                            }
+                        }
+                    ],
+                },
+            )
+
+    def fail_attempt_write(path, record):
+        if path.parent.name == "calls" and (
+            ("answer" in record) == (write_failure == "after_dispatch")
+        ):
+            if dispatched:
+                assert ledger.total() == Decimal("0.00002")
+            else:
+                assert Decimal(cap) / 2 < ledger.total() <= Decimal(cap)
+            reservations.extend(record["reservation_ids"])
+            raise OSError("fixture attempt write failure")
+        atomic_write_json(path, record)
+
+    options = {
+        "max_usd": cap,
+        "judge": None,
+        "resolver": CredentialResolver(
+            environ={"SEW_OPENAI_API_KEY": "fixture-model-key"}
+        ),
+        "transport": ModelTransport(),
+        "read_page": lambda _: "public profile",
+    }
+    with monkeypatch.context() as patch:
+        patch.setattr(grade, "atomic_write_json", fail_attempt_write)
+        first, _ = run_grade(tmp_path, study, **options)
+    assert first["cells"][0]["status"] == "ungraded"
+    previous = Decimal("0.00002") if write_failure == "after_dispatch" else Decimal(0)
+    assert len(dispatched) == int(bool(previous))
+    assert ledger.reservation_total(reservations) == ledger.total() == previous
+
+    result, _ = run_grade(tmp_path, study, **options)
+    charge = previous + Decimal("0.00002")
+    assert len(dispatched) == int(bool(previous)) + 1
+    assert result["cells"][0]["status"] == "graded"
+    assert result["grading"]["roles"]["judge"]["attempts"] == len(dispatched)
+    assert result["grading"]["roles"]["judge"]["usd"] == pytest.approx(float(charge))
+    assert Decimal(result["study_committed_usd"]) == ledger.total() == charge
+
+
 def test_harness_grading_keeps_the_frozen_set_refusal(tmp_path, study):
     harness_study(tmp_path, study)
     manifest = json.loads((tmp_path / "manifest.json").read_text())
@@ -975,32 +1050,166 @@ def test_subscription_transport_uses_only_subscription_credentials(monkeypatch, 
         "subscriptionType='max')))\n"
         "else:\n"
         "    assert mode != 'api-login'\n"
-        "    sys.stdin.read()\n"
+        "    prompt = sys.stdin.read()\n"
+        "    assert 'output requirements in instructions if response_contract is absent' in prompt\n"
+        "    assert json.loads(prompt.split('\\n', 1)[1])['instructions'] == 'Return an empty object.'\n"
         "    print(json.dumps(dict(type='result', subtype='success', result='{}')))\n",
         encoding="utf-8",
     )
     child.chmod(0o700)
     monkeypatch.setenv(BIN_ENV["claude-code"], str(child))
     for key in (
-        "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_AUTH_TOKEN",
-        "ANTHROPIC_BASE_URL", "OPENAI_BASE_URL",
+        "ANTHROPIC_API_KEY",
+        "OPENAI_API_KEY",
+        "ANTHROPIC_AUTH_TOKEN",
+        "ANTHROPIC_BASE_URL",
+        "OPENAI_BASE_URL",
     ):
         monkeypatch.setenv(key, "inherited-fixture")
     selected = "broker" if auth == "broker" else "account"
     monkeypatch.setattr(judge_transport.broker_auth, "auth_source", lambda _: selected)
     monkeypatch.setattr(
-        judge_transport.broker_auth, "claude_code_env",
+        judge_transport.broker_auth,
+        "claude_code_env",
         lambda *_a, **_kw: {"ANTHROPIC_AUTH_TOKEN": "fixture-broker-token"},
     )
     transport = HarnessJudgeTransport(
-        "claude-code", "judge-fixture-1", contract="json", retry_non_json=False,
-        harness_auth=selected, subscription_only=True,
+        "claude-code",
+        "judge-fixture-1",
+        contract="json",
+        retry_non_json=False,
+        harness_auth=selected,
+        subscription_only=True,
     )
     if auth == "api-login":
         with pytest.raises(JudgeTransportError, match="subscription_login_required"):
             transport({})
     else:
-        assert transport({}) == {}
+        assert transport({"instructions": "Return an empty object."}) == {}
+
+
+@pytest.mark.parametrize(
+    ("scenario", "reason"),
+    [
+        ("eagain", None),
+        ("timeout", None),
+        ("account_rollover", "observation_day_ended"),
+        ("broker_rollover", "observation_day_ended"),
+        ("exhausted", "subscription_login_check_transient_failure"),
+        ("logged_out", "subscription_login_required"),
+    ],
+)
+def test_cli_subscription_dispatch_after_auth(
+    monkeypatch, tmp_path, study, agent_os_host, scenario, reason
+):
+    from sew import judge_transport
+    from sew.live_harness import BIN_ENV
+    from sew.persona import catalog
+
+    arm = "exa.search"
+    cells, ledger = make_run(tmp_path, study, [arm], {"discovery"})
+    make_cell(tmp_path, cells["discovery"], arm, [("followers", 1, PROFILE_A)])
+    dispatched = tmp_path / "model-dispatched"
+    child = tmp_path / "claude-fixture"
+    child.write_text(
+        f"#!{sys.executable}\n"
+        "import json, sys\n"
+        "from pathlib import Path\n"
+        "if 'auth' in sys.argv:\n"
+        f"    print(json.dumps(dict(loggedIn={scenario != 'logged_out'!r}, "
+        "authMethod='claude.ai', apiProvider='firstParty', subscriptionType='max')))\n"
+        f"    sys.exit({int(scenario == 'logged_out')})\n"
+        f"Path({str(dispatched)!r}).touch()\n"
+        "assert 'output requirements in instructions' in sys.stdin.read()\n"
+        "answer = dict(verified=True, relevance=3, followers=1)\n"
+        "print(json.dumps(dict(type='result', subtype='success', result=json.dumps(answer))))\n",
+        encoding="utf-8",
+    )
+    child.chmod(0o700)
+    day = DAY
+    elapsed = 0.0
+    auth_calls = []
+    broker_calls = []
+    run = subprocess.run
+
+    def auth_run(argv, **kwargs):
+        nonlocal day, elapsed
+        if argv[0] != str(child) or "auth" not in argv:
+            return run(argv, **kwargs)
+        auth_calls.append(kwargs["timeout"])
+        if len(auth_calls) == 1:
+            if scenario == "eagain":
+                raise BlockingIOError(errno.EAGAIN, "fixture launch failure")
+            if scenario in {"timeout", "exhausted"}:
+                if scenario == "exhausted":
+                    elapsed += kwargs["timeout"]
+                raise subprocess.TimeoutExpired(argv, kwargs["timeout"])
+        result = run(argv, **kwargs)
+        if scenario == "account_rollover":
+            day += timedelta(days=1)
+        return result
+
+    def broker_env(*_args, provider, **_kwargs):
+        nonlocal day
+        broker_calls.append(provider)
+        if scenario != "broker_rollover":
+            pytest.fail("explicit account auth tried the unavailable default broker")
+        day += timedelta(days=1)
+        return {"ANTHROPIC_AUTH_TOKEN": "fixture-broker-token"}
+
+    monkeypatch.setenv(cli.LIVE_ENV, "1")
+    monkeypatch.setenv(BIN_ENV["claude-code"], str(child))
+    monkeypatch.setattr(catalog, "load_set", lambda _: study)
+    original_grade = grade.grade_run
+    monkeypatch.setattr(
+        grade,
+        "grade_run",
+        lambda *a, **kw: original_grade(*a, **kw, read_page=lambda _: "public profile"),
+    )
+    monkeypatch.setattr(billing, "today", lambda: day)
+    monkeypatch.setattr(subprocess, "run", auth_run)
+    monkeypatch.setattr(judge_transport.broker_auth, "claude_code_env", broker_env)
+    if scenario == "exhausted":
+        monkeypatch.setattr(
+            judge_transport, "time", SimpleNamespace(monotonic=lambda: elapsed)
+        )
+    flags = ["--harness-auth", "account"]
+    if scenario == "broker_rollover":
+        flags = ["--harness-auth", "broker", "--claude-broker-provider", "claude-code"]
+    assert (
+        cli.main(
+            [
+                "persona",
+                "grade",
+                "--set",
+                "synthetic-study",
+                "--run-dir",
+                str(tmp_path),
+                "--max-usd",
+                "150",
+                "--judge-harness",
+                "claude-code",
+                "--judge-model",
+                "judge-fixture-1",
+                "--judge-timeout-seconds",
+                "0.08" if scenario == "exhausted" else "30",
+                *flags,
+            ]
+        )
+        == 0
+    )
+    result = grade.read_json(tmp_path / "grading" / "grading.json")
+    assert result["cells"][0].get("reason") == reason
+    assert dispatched.exists() == (reason is None)
+    assert result["grading"]["roles"]["judge"]["attempts"] == int(reason is None)
+    assert result["grading"]["harness_auth"] == flags[1]
+    if scenario == "broker_rollover":
+        assert not auth_calls and broker_calls == ["claude-code"]
+        assert result["grading"]["claude_broker_provider"] == "claude-code"
+    else:
+        assert not broker_calls
+        assert len(auth_calls) == (2 if scenario in {"eagain", "timeout"} else 1)
+    assert ledger.total() == 0
 
 
 def test_cli_refuses_harness_options_without_a_harness_role(

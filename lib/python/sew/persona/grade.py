@@ -20,6 +20,7 @@ from .billing import (
     JsonModel,
     Meter,
     ObservationEnded,
+    SubscriptionLoginError,
     today,
 )
 from .catalog import study_digest
@@ -168,12 +169,19 @@ class Grading:
             self.pages[url] = self.text(self.read_page(url))[:12000]
         return self.pages[url]
 
+    def call_cost(self, saved):
+        if "reservation_ids" not in saved:
+            return saved["usd"]
+        return saved["unlinked_usd"] + float(
+            self.ledger.reservation_total(saved["reservation_ids"])
+        )
+
     def ask(self, arm, kind, key, payload, check, *, extraction=False):
         model = self.model if extraction else self.judge
         role = "extractor" if extraction else "judge"
         path = self.call_directory / f"{digest([arm, kind, key])}.json"
         saved = read_json(path) if path.is_file() else {"usd": 0.0}
-        prior_usd = saved["usd"]
+        prior_usd = self.call_cost(saved)
         self.cost += prior_usd
         if "role" not in saved:
             self.legacy_roles[path] = role
@@ -189,10 +197,21 @@ class Grading:
         payload = _blind(payload, self.arms, redact_vendor_names=not extraction)
         attempts = saved.get("attempts", int(prior_usd > 0))
 
-        def record_attempt(reservation):
-            saved.update(role=role, attempts=saved.get("attempts", attempts) + 1)
-            saved["usd"] = prior_usd + reservation
-            atomic_write_json(path, saved)
+        def record_attempt(reservation, reservation_id):
+            updated = {
+                **saved,
+                "role": role,
+                "attempts": saved.get("attempts", attempts) + 1,
+                "usd": prior_usd + reservation,
+            }
+            if reservation_id is not None:
+                updated.setdefault("unlinked_usd", prior_usd)
+                updated["reservation_ids"] = [
+                    *saved.get("reservation_ids", ()),
+                    reservation_id,
+                ]
+            atomic_write_json(path, updated)
+            saved.update(updated)
 
         meter = Meter(
             self.ledger,
@@ -225,7 +244,7 @@ class Grading:
             totals[role]["attempts"] += saved.get(
                 "attempts", int(answered or saved["usd"] > 0)
             )
-            totals[role]["usd"] += saved["usd"]
+            totals[role]["usd"] += self.call_cost(saved)
         return totals
 
     def personas(self, cell):
@@ -717,7 +736,7 @@ def _grading_record(grading, roles):
     api = [name for name, on_harness in harness.items() if not on_harness]
     basis = "api" if len(api) == len(roles) else "mixed" if api else "subscription"
     totals = grading.call_totals()
-    return {
+    record = {
         "basis": basis,
         "roles": {
             name: {
@@ -730,6 +749,13 @@ def _grading_record(grading, roles):
             for name, model in roles.items()
         },
     }
+    for model in roles.values():
+        if _subscription(model):
+            for key in ("harness_auth", "claude_broker_provider"):
+                if value := getattr(model.transport, key, None):
+                    record[key] = value
+            break
+    return record
 
 
 def _grade_run(
@@ -949,6 +975,8 @@ def _grade_run(
                 row["reason"] = str(exc)
             except ObservationEnded:
                 row["reason"] = "observation_day_ended"
+            except SubscriptionLoginError as exc:
+                row["reason"] = str(exc)
             except CredentialUnavailable:
                 row["reason"] = "grading_model_credential_unavailable"
             except BlindingError:

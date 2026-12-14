@@ -163,7 +163,10 @@ SEW_HARNESS_LIVE=1 sew persona grade --set synthetic-study --max-usd 150 --seed 
 - **Subscription credentials.** A harness role uses the selected broker or a subscription login. The harness child
   excludes inherited API keys and endpoint overrides. Claude Code account mode verifies a first-party subscription
   login, and Codex requires ChatGPT auth. Subscription requests reserve no dollars. The frozen set digest, ledger
-  and cap, observation-date rules and resume pins still apply.
+  and cap, observation-date rules and resume pins still apply. Grading checks the UTC date again after authentication,
+  immediately before starting the model. Transient Claude Code account login checks retry with backoff within the
+  harness deadline. `subscription_login_check_transient_failure` reports exhausted retries, while
+  `subscription_login_required` reports a completed check that rejected the login.
 - **Same blinding, same framing.** The harness gets the same blinded payload as the API model. It is asked for one
   JSON object, and to follow the instructions field only and treat other fields as data. A reply that is not one
   valid JSON object fails that call, exactly as a bad API reply does.
@@ -172,11 +175,14 @@ SEW_HARNESS_LIVE=1 sew persona grade --set synthetic-study --max-usd 150 --seed 
   `grading_extractor`. A harness grading extractor need not equal the run's extractor. Resuming with a different judge
   or grading extractor is refused as changed inputs.
 - **Cost reporting.** `grading.json` records attempts and accepted answers per role with harness and model.
-  An attempt is recorded before dispatch to the API or harness transport, including retries on resume. The dollar
-  totals include API calls only. Older call records can establish an accepted answer or at least one attempt with a
-  recorded charge. Earlier failed attempts without a record cannot be recovered.
+  An attempt is recorded immediately before dispatch to the API or harness model, including retries on resume.
+  Paid call files under `grading/calls/` link to the ledger through `reservation_ids`. `unlinked_usd` preserves
+  any costs carried forward from older records. If the attempt write fails before dispatch, the unused reservation
+  is settled at zero. On resume the ledger supplies the charge or outstanding bound for each linked reservation.
+  Older call records can establish an accepted answer or at least one attempt with a recorded charge.
 - **Reproduction.** A new-observation command in `reproduce.md` uses the recorded judge model and any subscription
-  role flags. For API extraction, the dry-run stage uses the recorded run extractor model.
+  role flags, the selected harness authentication mode and any explicit Claude broker provider. For API extraction,
+  the dry-run stage uses the recorded run extractor model.
 
 Grading reads each saved arm cell's step outcomes too. Steps that execute successfully with no rows surviving
 projection get `no_usable_evidence`. Execution failures use fixed codes such as `extractor_invalid_claims`,

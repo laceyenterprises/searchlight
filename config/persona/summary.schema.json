@@ -92,6 +92,8 @@
       "additionalProperties": false,
       "properties": {
         "basis": {"enum": ["subscription", "api", "mixed"]},
+        "harness_auth": {"enum": ["broker", "account"]},
+        "claude_broker_provider": {"enum": ["claude-code", "claude-code-corp"]},
         "roles": {
           "type": "object",
           "required": ["judge", "extractor"],

@@ -10,6 +10,7 @@ import json
 
 from ..governed_credentials import PLACEHOLDER
 from ..insight.run import send_http_request
+from ..judge_transport import JudgeTransportError, SUBSCRIPTION_LOGIN_ERRORS
 from ..meter_pricing import measured_spend
 from ..providers import CredentialUnavailable
 from .arms.records import Cost
@@ -32,6 +33,10 @@ class ObservationEnded(PersonaError):
     pass
 
 
+class SubscriptionLoginError(PersonaError):
+    pass
+
+
 class Meter:
     def __init__(self, ledger, arm, arm_cap, day: date | None, *, on_attempt=None):
         self.ledger, self.arm, self.arm_cap, self.day = ledger, arm, arm_cap, day
@@ -49,18 +54,24 @@ class Meter:
     def reserve(self, arm, usd):
         self.check_day()
         bound = dollars(usd)
-        self.attempt = self.ledger.reserve(self.arm, bound, arm_max_usd=self.arm_cap)
-        if self.attempt is None:
+        attempt = self.ledger.reserve(self.arm, bound, arm_max_usd=self.arm_cap)
+        if attempt is None:
             raise CallBlocked("study or arm balance cannot cover the next call")
+        if self.on_attempt is not None:
+            try:
+                self.on_attempt(float(self.committed + bound), attempt)
+            except Exception:
+                self.ledger.settle(attempt, 0)
+                raise
+        self.attempt = attempt
         self.committed += bound
         self.pending = bound
         self.unreconciled += bound
-        self.start_request()
         return True
 
     def start_request(self):
         if self.on_attempt is not None:
-            self.on_attempt(self.cost["usd"])
+            self.on_attempt(self.cost["usd"], None)
 
     def record_charge(self, cost: Cost):
         if cost.credits is not None:
@@ -304,9 +315,22 @@ class HarnessModel:
         meter.check_day()
         if len(json.dumps(payload, ensure_ascii=True)) > MODEL_INPUT_BYTES:
             raise CallBlocked("model payload exceeds its input bound")
-        meter.start_request()
+
+        def before_dispatch():
+            meter.check_day()
+            meter.start_request()
+            meter.check_day()
+
         try:
-            answer = self.transport({"framing": MODEL_FRAMING, **payload})
+            answer = self.transport(
+                {"framing": MODEL_FRAMING, **payload}, before_dispatch=before_dispatch
+            )
+        except ObservationEnded:
+            raise
+        except JudgeTransportError as exc:
+            if str(exc) in SUBSCRIPTION_LOGIN_ERRORS:
+                raise SubscriptionLoginError(str(exc)) from None
+            raise PersonaError("persona model request failed") from None
         except (ValueError, OSError):
             # Transport reasons can quote harness output. Keep none of it.
             raise PersonaError("persona model request failed") from None

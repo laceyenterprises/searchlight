@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from contextlib import closing, contextmanager
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -77,6 +77,20 @@ class StudyLedger:
         """Known charges plus outstanding reservations, in USD."""
         with self._transaction() as db:
             return Decimal(self._committed(db)) / _NANODOLLARS
+
+    def reservation_total(self, attempts: Iterable[int]) -> Decimal:
+        """Return the charges or outstanding bounds for a call's linked attempts."""
+        with closing(sqlite3.connect(self.path, timeout=30)) as db, db:
+            total = 0
+            for attempt in attempts:
+                row = db.execute(
+                    "SELECT COALESCE(charged_units, reserved_units) FROM attempts WHERE id = ?",
+                    (attempt,),
+                ).fetchone()
+                if row is None:
+                    raise PersonaError("unknown study spend reservation")
+                total += row[0]
+        return Decimal(total) / _NANODOLLARS
 
     def bind(self, key: str, value: str) -> None:
         """Pin an immutable study input alongside the approved cap."""

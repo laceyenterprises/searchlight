@@ -479,8 +479,18 @@ def test_report_names_the_judge_and_states_the_subscription_basis(graded_run):
     assert "judge `judge-fixture-1`" in (output / "methodology.md").read_text()
 
 
-@pytest.mark.parametrize("subscription_role", ["judge", "extractor", "both"])
-def test_reproduce_preserves_roles_from_a_published_bundle(graded_run, tmp_path, subscription_role):
+@pytest.mark.parametrize(
+    ("subscription_role", "auth", "provider"),
+    [
+        ("judge", "account", None),
+        ("judge", "broker", "claude-code-corp"),
+        ("extractor", None, None),
+        ("both", None, None),
+    ],
+)
+def test_reproduce_preserves_roles_from_a_published_bundle(
+    graded_run, tmp_path, agent_os_host, subscription_role, auth, provider
+):
     run, _, optout = graded_run
     path = run / "grading/grading.json"
     grading = read_json(path)
@@ -492,13 +502,24 @@ def test_reproduce_preserves_roles_from_a_published_bundle(graded_run, tmp_path,
         grading["judge"] = {"harness": "claude-code", "model": "judge-fixture-1"}
     if subscription_role in {"extractor", "both"}:
         roles["extractor"].update(harness="codex", model="extract-fixture-2", usd=0.0)
-        grading["grading_extractor"] = {"harness": "codex", "model": "extract-fixture-2"}
-    grading["grading"]["basis"] = "subscription" if subscription_role == "both" else "mixed"
+        grading["grading_extractor"] = {
+            "harness": "codex",
+            "model": "extract-fixture-2",
+        }
+    grading["grading"]["basis"] = (
+        "subscription" if subscription_role == "both" else "mixed"
+    )
+    if auth:
+        grading["grading"]["harness_auth"] = auth
+    if provider:
+        grading["grading"]["claude_broker_provider"] = provider
     atomic_write_json(path, grading)
     output = tmp_path / f"{DAY.isoformat()}-mixed-fixture"
     publish(run, output, optout_path=optout)
     text = (output / "reproduce.md").read_text()
-    command, = (part for part in text.split("`") if part.startswith("sew persona grade"))
+    (command,) = (
+        part for part in text.split("`") if part.startswith("sew persona grade")
+    )
     args = cli.build_parser().parse_args(
         shlex.split(command)[1:] + ["--set", "synthetic-study", "--max-usd", "150"]
     )
@@ -506,8 +527,17 @@ def test_reproduce_preserves_roles_from_a_published_bundle(graded_run, tmp_path,
     assert args.judge_model == roles["judge"]["model"]
     assert args.judge_harness == roles["judge"].get("harness")
     assert args.extractor_harness == roles["extractor"].get("harness")
-    assert args.extractor_model == ("extract-fixture-2" if args.extractor_harness else None)
-    assert f"`sew persona run --dry-run --extractor-model {grading['extractor']}`" in text
+    assert args.extractor_model == (
+        "extract-fixture-2" if args.extractor_harness else None
+    )
+    assert args.harness_auth == auth
+    assert args.claude_broker_provider == provider
+    assert cli._claude_provider_auth(
+        args, [args.judge_harness or args.extractor_harness]
+    ) == (auth or "broker")
+    assert (
+        f"`sew persona run --dry-run --extractor-model {grading['extractor']}`" in text
+    )
 
 
 def test_a_summary_saved_before_grading_basis_existed_stays_valid(graded_run):
