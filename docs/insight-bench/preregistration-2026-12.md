@@ -354,3 +354,11 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   amendment. Every other arm keeps the earlier frozen commit, and the report names both commits.
   On 2026-12-14 at 14:58Z, before any Grok cell was collected, the operator approved the change:
   "approve grok model grok-4.6".
+- **2026-12-14, Grok CLI output capture (GROKCAPTURE-01).** The first Grok Q01 smoke cell recorded an
+  empty result, although the CLI completed the task. The pinned Grok CLI emits whole-message events,
+  and the cell read only streaming events. The cell now reads the whole-message format. The Grok
+  request (model, tools, limits, brief, argv) is unchanged. Under the smoke rule, the arm is fixed and
+  re-frozen, and the Grok cells run from a clean checkout of the commit that merges this fix instead
+  of the GROKMODEL-01 commit. Q01 is smoked again on both sets before scaling. The one empty cell is
+  re-collected, as the rerun rule does for empty cells. No Grok cell had been graded. Every other arm
+  keeps the frozen commit, and the report names the commits.
