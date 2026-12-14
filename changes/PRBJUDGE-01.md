@@ -35,3 +35,5 @@ Tests: `tests/test_persona_grade.py` grades a synthetic study on a stub harness 
 reservation, and covers the pins, the refused resume, the blind payload, role independence, invalid replies, the
 unchanged API path and the CLI flags. `tests/test_persona_run.py` covers the saved reason codes and
 `tests/test_persona_report.py` covers failure counts, old cells without a reason and the grading basis text.
+
+The state-machine source inventory in `state-machines.json` was refreshed for `persona/run.py` and `persona/report.py`; no state or transition changed.
