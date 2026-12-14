@@ -351,6 +351,7 @@ def harness_cell(
             for name in ("HOME", "CLAUDE_CONFIG_DIR"):
                 if value := os.environ.get(name):
                     env[name] = value
+        load_gate.wait()  # Wait before obtaining per-spawn credentials.
         if auth_mode == "broker":
             try:
                 if codex:
@@ -419,7 +420,6 @@ def harness_cell(
                 ),
                 *surface.harness_args,
             ]
-        load_gate.wait()  # With --max-load, start only when the host is quiet.
         outcome = spawn_and_capture(
             argv,
             prompt=prompt,

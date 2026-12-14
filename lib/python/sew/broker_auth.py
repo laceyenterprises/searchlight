@@ -9,7 +9,10 @@ import math
 from datetime import datetime
 import os
 import re
+import signal
 import subprocess
+import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Mapping
@@ -158,7 +161,14 @@ def _broker_credentials(
     *,
     model_id: str | None = None,
     provider: str | None = None,
+    timeout_seconds: float | None = None,
+    attempts: int = 3,
 ):
+    if timeout_seconds is not None:
+        return _bounded_broker_credentials(
+            harness, log_dir, environ, model_id, provider, timeout_seconds
+        )
+
     from .host import get_host
 
     host = get_host(environ)
@@ -167,7 +177,7 @@ def _broker_credentials(
     log_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
     from .backoff import bounded_exponential_delay
 
-    for attempt in range(3):
+    for attempt in range(attempts):
         try:
             selectors = {}
             if model_id is not None:
@@ -176,12 +186,80 @@ def _broker_credentials(
                 selectors["provider"] = provider
             return host.harness_auth(harness, **selectors)
         except Exception as exc:
-            if not _transient(exc) or attempt == 2:
+            if not _transient(exc) or attempt == attempts - 1:
                 raise _auth_failure(harness, log_dir, exc) from exc
             time.sleep(
                 bounded_exponential_delay(attempt, base_seconds=0.5, max_seconds=2)
             )
     raise AssertionError("unreachable")
+
+
+def _bounded_broker_credentials(harness, log_dir, environ, model_id, provider, timeout):
+    """Run the SDK reader under a caller deadline, including its internal retries."""
+    deadline = time.monotonic() + timeout
+    log_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    # The SDK does not expose a request timeout. Its subprocesses inherit this
+    # process group, so they can be stopped together if the caller runs out of time.
+    command = [
+        sys.executable, "-c",
+        "import sys; sys.path.insert(0, sys.argv[1]); "
+        "from sew.broker_auth import _credential_worker; _credential_worker()",
+        str(Path(__file__).resolve().parents[1]),
+    ]
+    request = json.dumps([harness, str(log_dir.resolve()), model_id, provider]).encode()
+    try:
+        with tempfile.TemporaryDirectory(prefix="broker-request-", dir=log_dir) as scratch:
+            worker_env = dict(os.environ if environ is None else environ)
+            worker_env["TMPDIR"] = str(Path(scratch).resolve())
+            raw = _read_broker_worker(command, request, worker_env, deadline)
+        result = json.loads(raw)
+        if not isinstance(result, dict):
+            raise ReceiptRefused("invalid broker credential worker reply")
+        if "receipt" in result:
+            return result["receipt"]
+    except (OSError, subprocess.TimeoutExpired, ValueError) as exc:
+        # Invalid worker output can include credential material. Use a fixed diagnostic.
+        if isinstance(exc, json.JSONDecodeError):
+            exc = ReceiptRefused("invalid broker credential worker reply")
+        raise _auth_failure(harness, log_dir, exc) from None
+    failure = BrokerAuthError("broker credential unavailable")
+    failure.transient = result.get("transient") is True
+    raise failure
+
+
+def _read_broker_worker(command, request, environ, deadline):
+    timeout = deadline - time.monotonic()
+    if timeout <= 0:
+        raise subprocess.TimeoutExpired("broker credential request", 0)
+    with subprocess.Popen(
+        command, env=environ, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL, start_new_session=True,
+    ) as worker:
+        try:
+            raw, _ = worker.communicate(
+                request, timeout=max(0, deadline - time.monotonic())
+            )
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(worker.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            raise subprocess.TimeoutExpired("broker credential request", timeout) from None
+        if worker.returncode != 0:
+            raise ReceiptRefused("broker credential worker failed")
+    return raw
+
+
+def _credential_worker() -> None:
+    harness, log_dir, model_id, provider = json.load(sys.stdin)
+    try:
+        receipt = _broker_credentials(
+            harness, Path(log_dir), None, model_id=model_id, provider=provider, attempts=1
+        )
+    except BrokerAuthError as exc:
+        json.dump({"transient": exc.transient}, sys.stdout)
+    else:
+        json.dump({"receipt": receipt}, sys.stdout)
 
 
 def claude_code_env(
@@ -190,9 +268,11 @@ def claude_code_env(
     environ: Mapping[str, str] | None = None,
     model_id: str | None = None,
     provider: str | None = None,
+    timeout_seconds: float | None = None,
 ) -> dict[str, str]:
     receipt = _broker_credentials(
-        "claude-code", log_dir, environ, model_id=model_id, provider=provider
+        "claude-code", log_dir, environ, model_id=model_id, provider=provider,
+        timeout_seconds=timeout_seconds,
     )
     try:
         token = receipt["env"]["ANTHROPIC_AUTH_TOKEN"]
@@ -211,16 +291,18 @@ def claude_code_env(
 
 
 def codex_home_auth(
-    codex_home: Path, log_dir: Path, *, environ: Mapping[str, str] | None = None
+    codex_home: Path, log_dir: Path, *, environ: Mapping[str, str] | None = None,
+    timeout_seconds: float | None = None,
 ) -> dict[str, str]:
     from .host import get_host
 
-    host = get_host(environ)
-    if host.mode == "standalone":
-        raise BrokerAuthError(host.unavailable_message("broker auth"))
+    if timeout_seconds is None:
+        host = get_host(environ)
+        if host.mode == "standalone":
+            raise BrokerAuthError(host.unavailable_message("broker auth"))
     auth_path = codex_home / "auth.json"
     try:
-        receipt = _broker_credentials("codex", log_dir, environ)
+        receipt = _broker_credentials("codex", log_dir, environ, timeout_seconds=timeout_seconds)
         auth = receipt["auth"]
         tokens = auth["tokens"]
         if tokens["refresh_token"] != "agent-os-per-worker-placeholder-no-rotate":

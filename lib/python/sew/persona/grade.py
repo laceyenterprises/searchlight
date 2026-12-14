@@ -11,6 +11,7 @@ from .. import load_gate
 from ..insight.grade import BRANDS, assert_blind, redact_brands
 from ..insight.report import _seed
 from ..judge import BlindingError
+from ..judge_transport import TRANSIENT_JUDGE_REASONS
 from ..providers import CredentialResolver, CredentialUnavailable, UrllibTransport
 from ..runner import atomic_write_json
 from .arms.search import load_search_profiles
@@ -193,6 +194,8 @@ class Grading:
                 **({"delays": ()} if self.sweeping else {}),
             )
             if isinstance(result, PageFailure):
+                if result.reason == "observation_day_ended":
+                    raise ObservationEnded("the study's UTC observation day has ended")
                 self.page_failures[url] = result
                 result = None
             else:
@@ -222,6 +225,14 @@ class Grading:
         # Older runs saved a null answer when the input could not be fetched.
         if saved.get("answer") is not None:
             return saved["answer"]
+        if self.sweeping and isinstance(model, JsonModel) and (
+            saved.get("unlinked_usd", prior_usd) > 0
+            or any(
+                not self.reservations[attempt][1]
+                for attempt in saved.get("reservation_ids", ())
+            )
+        ):
+            raise CallBlocked("paid_grading_reply_unavailable")
         saved.pop("answer", None)
         if callable(payload):
             payload = payload()
@@ -1082,6 +1093,8 @@ def _grade_run(
                 row["reason"] = "observation_day_ended"
             except SubscriptionLoginError as exc:
                 row["reason"] = str(exc)
+                if str(exc) in TRANSIENT_JUDGE_REASONS:
+                    grading.transient.append(str(exc))
             except CredentialUnavailable:
                 row["reason"] = "grading_model_credential_unavailable"
             except BlindingError:

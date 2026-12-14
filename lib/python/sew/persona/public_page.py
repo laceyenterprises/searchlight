@@ -8,6 +8,7 @@ import re
 import sys
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, replace
+from datetime import UTC, datetime, time, timedelta
 from html.parser import HTMLParser
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
@@ -263,9 +264,18 @@ def read_with_retries(
     def reason(result) -> str | None:
         return result.reason if isinstance(result, PageFailure) else None
 
+    stop_at = float("inf")
+    if keep_going is not None:
+        if not keep_going():
+            return PageFailure("observation_day_ended", attempts=0)
+        now = datetime.now(UTC)
+        midnight = datetime.combine(now.date() + timedelta(days=1), time(), UTC)
+        stop_at = page_capture.monotonic() + (midnight - now).total_seconds()
     result, attempts, reasons = page_capture.with_retries(
-        lambda: read(url), reason, keep_going=keep_going, delays=delays
+        lambda: read(url), reason, keep_going=keep_going, delays=delays, stop_at=stop_at
     )
+    if keep_going is not None and not keep_going() and not isinstance(result, PageFailure):
+        result = PageFailure("observation_day_ended")
     if isinstance(result, PageFailure):
         result = replace(result, attempts=attempts, attempt_reasons=tuple(reasons))
     return result

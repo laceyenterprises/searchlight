@@ -35,7 +35,7 @@ class _Gate:
         except (OSError, AttributeError):
             return 0.0  # A host that reports no load cannot be waited on.
 
-    def wait(self, stop: Callable[[], bool] | None) -> float:
+    def wait(self, stop: Callable[[], bool] | None, max_wait_seconds: float) -> float:
         load = self._load()
         if load <= self.max_load:
             return 0.0
@@ -47,7 +47,7 @@ class _Gate:
                 f"waiting up to {self.wait_seconds:g}s per worker step"
             )
         started = self.clock()
-        deadline = started + self.wait_seconds
+        deadline = started + min(self.wait_seconds, max_wait_seconds)
         while not (stop is not None and stop()):
             remaining = deadline - self.clock()
             if remaining <= 0:
@@ -65,10 +65,12 @@ _gate: _Gate | None = None
 _stop: Callable[[], bool] | None = None
 
 
-def wait(stop: Callable[[], bool] | None = None) -> float:
+def wait(
+    stop: Callable[[], bool] | None = None, *, max_wait_seconds: float = math.inf
+) -> float:
     """Wait while the host is over the installed limit; seconds waited (0 if unset)."""
     gate = _gate
-    return 0.0 if gate is None else gate.wait(stop or _stop)
+    return 0.0 if gate is None else gate.wait(stop or _stop, max_wait_seconds)
 
 
 def _log(message: str) -> None:

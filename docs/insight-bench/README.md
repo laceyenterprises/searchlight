@@ -287,7 +287,8 @@ enforces these rules:
      did not finish start-up). The 30-second fetch deadline starts when the child reports it is
      ready, and start-up has its own 30-second bound, so a slow start on a busy host is not
      counted as a slow site. A transient page is retried up to two more times, after about 2 s
-     and then about 8 s, and given up on after 120 s in total. The record keeps `attempts` and
+     and then about 8 s. Start-up, fetch and backoff share a 120-second budget, with optional
+     host-load waits outside that budget. The record keeps `attempts` and
      the reason of each failed attempt. `grade` and `regrade` then try each page and question
      that still ended transient once more, in the same process, before the result is written,
      and print a capture summary: counts by reason, transient apart from permanent. A record that

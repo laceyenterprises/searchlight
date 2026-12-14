@@ -4,6 +4,7 @@ import errno
 import io
 import json
 import os
+import signal
 import socket
 import subprocess
 import sys
@@ -270,12 +271,16 @@ def test_transient_three_times_stops_with_the_transient_reason_and_bounded_time(
     assert clock.now <= 3 * 30 + 2 + 8
 
 
-def test_a_page_stops_retrying_once_it_has_used_its_budget(clock):
-    run, calls = failing("capture_worker_timeout", spend=60.0, clock=clock)
-    page = capture.capture_with_retries(run, URL)
-    assert (
-        page["attempts"] == len(calls) == 2
-    )  # 60 s + 2 s + 60 s, and 8 s more would pass 120 s.
+def test_page_budget_caps_an_in_flight_child(monkeypatch, tmp_path):
+    pid_file = timed_child(monkeypatch, tmp_path, startup=0, fetch=8)
+    started = page_capture.monotonic()
+    page, attempts, reasons = page_capture.with_retries(
+        lambda: capture.capture_page(URL), capture.failed_reason, budget=2.0
+    )
+    assert page_capture.monotonic() - started < 4.0
+    assert page["reason"] == "fetch_timeout"
+    assert attempts == 1 and reasons == ["fetch_timeout"]
+    assert gone(pid_file)
 
 
 @pytest.mark.parametrize(
@@ -661,12 +666,25 @@ def test_persona_retries_stop_when_the_observation_day_ends(clock):
 
     calls.clear()
     day["open"] = False
-    assert (
-        public_page.read_with_retries(
-            read, URL, keep_going=lambda: day["open"]
-        ).attempts
-        == 1
+    result = public_page.read_with_retries(read, URL, keep_going=lambda: day["open"])
+    assert result.reason == "observation_day_ended"
+    assert result.attempts == 0 and calls == []
+
+
+def test_persona_does_not_spawn_when_the_load_wait_crosses_midnight(monkeypatch):
+    day = {"open": True}
+
+    def wait(stop, *, max_wait_seconds):
+        day["open"] = False
+        assert stop()
+        return max_wait_seconds
+
+    monkeypatch.setattr(load_gate, "wait", wait)
+    monkeypatch.setattr(subprocess, "Popen", lambda *a, **k: pytest.fail("late spawn"))
+    result = public_page.read_with_retries(
+        public_page.capture_page_text, URL, keep_going=lambda: day["open"]
     )
+    assert result.reason == "observation_day_ended"
 
 
 def test_persona_read_succeeds_after_a_transient_failure(clock):
@@ -674,6 +692,36 @@ def test_persona_read_succeeds_after_a_transient_failure(clock):
     assert (
         public_page.read_with_retries(lambda url: answers.pop(0), URL) == "profile text"
     )
+
+
+def test_persona_sweep_cannot_redispatch_an_ambiguous_paid_step(tmp_path):
+    from sew.persona.billing import CallBlocked, JsonModel, today
+    from sew.persona.grade import Grading
+    from sew.persona.policy import PersonaError
+    from sew.persona.spend import StudyLedger
+
+    dispatched = []
+
+    class MissingReply(JsonModel):
+        def ask(self, payload, meter):
+            meter.reserve("model", 1)
+            meter.start_paid_request()
+            dispatched.append(payload)
+            raise PersonaError("paid response timed out")
+
+    model = MissingReply("test", None, None)
+    ledger = StudyLedger(tmp_path, max_usd=10)
+    grader = Grading(tmp_path, today(), ledger, None, model, model, None, (), (), None, 1)
+
+    def ask():
+        return grader.ask("arm", "discovery", "cell", {"instructions": "score"}, dict)
+
+    with pytest.raises(PersonaError, match="paid response timed out"):
+        ask()
+    grader.sweeping = True
+    with pytest.raises(CallBlocked, match="paid_grading_reply_unavailable"):
+        ask()
+    assert len(dispatched) == 1
 
 
 # --- judge transport ------------------------------------------------------------
@@ -820,6 +868,56 @@ def test_a_permanent_broker_failure_is_not_retried(monkeypatch):
     with pytest.raises(JudgeTransportError, match="harness_auth_failed"):
         transport({"instructions": "x"})
     assert len(attempts) == 1
+
+
+@pytest.mark.usefixtures("agent_os_host")
+def test_broker_auth_follows_each_load_wait_and_respects_remaining_time(monkeypatch):
+    from sew import broker_auth
+
+    clock = Clock()
+    steps = []
+
+    def wait():
+        steps.append("wait")
+        clock.now += 180
+        return 180
+
+    def token(log_dir, *, timeout_seconds, **selectors):
+        steps.append("token")
+        assert 0 < timeout_seconds <= 5
+        return {"ANTHROPIC_AUTH_TOKEN": "fixture-token"}
+
+    monkeypatch.setattr(load_gate, "wait", wait)
+    monkeypatch.setattr(judge_transport, "time", clock)
+    monkeypatch.setattr(broker_auth, "claude_code_env", token)
+    scripted_spawn(
+        monkeypatch, ProcessOutcome(boot_timed_out=True, exit_code=-9), success_outcome()
+    )
+    transport = HarnessJudgeTransport(
+        "claude-code", harness_auth="broker", contract="json", retry_non_json=False,
+        timeout_seconds=5,
+    )
+    assert transport({"instructions": "x"}) == REPLY
+    assert steps == ["wait", "token", "wait", "token"]
+
+
+def test_broker_deadline_stops_the_credential_worker(monkeypatch, tmp_path):
+    from sew import broker_auth
+
+    popen = subprocess.Popen
+    workers = []
+
+    def launch(_command, **kwargs):
+        worker = popen([sys.executable, "-c", "import time; time.sleep(10)"], **kwargs)
+        workers.append(worker)
+        return worker
+
+    monkeypatch.setattr(subprocess, "Popen", launch)
+    with pytest.raises(broker_auth.BrokerAuthError) as failure:
+        broker_auth.claude_code_env(tmp_path, timeout_seconds=0.5)
+    assert failure.value.transient
+    assert len(workers) == 1 and workers[0].returncode == -signal.SIGKILL
+    assert list(tmp_path.glob("broker-request-*")) == []
 
 
 def test_broker_auth_failure_is_marked_transient_only_for_a_passing_cause(tmp_path):

@@ -15,6 +15,7 @@ from urllib.parse import unquote, urlsplit
 from ..insight import grade as ins
 from ..insight.catalog import load_set_file
 from ..insight.run import read_json, write_json
+from ..judge_transport import HarnessJudgeTransport
 from ..state import default_state_root
 from .artifacts import sha256
 from .catalog import PRACTICE_TIERS, TopicError
@@ -546,6 +547,8 @@ def grade_topic_run(
             if topic_judge is None:
                 topic_judge = judge()
             count_call()
+            if isinstance(topic_judge, HarnessJudgeTransport):
+                return topic_judge(payload, before_retry=count_call)
             return topic_judge(payload)
 
         for qid in manifest["questions"]:

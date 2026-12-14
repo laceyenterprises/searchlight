@@ -28,6 +28,7 @@ import tempfile
 import time
 import traceback
 from collections.abc import Callable
+from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -42,6 +43,25 @@ PAGE_BUDGET_SECONDS = 120.0
 DETAIL_CHARS = 200
 READY = b"ready"
 ADDRESS_MESSAGE = "source must resolve only to public addresses"
+
+
+@dataclass
+class _CaptureWindow:
+    page_deadline: float
+    stop_at: float
+    keep_going: Callable[[], bool] | None
+
+    @property
+    def deadline(self) -> float:
+        return min(self.page_deadline, self.stop_at)
+
+    def closed(self) -> bool:
+        return monotonic() >= self.stop_at or (
+            self.keep_going is not None and not self.keep_going()
+        )
+
+
+_window: ContextVar[_CaptureWindow | None] = ContextVar("capture_window", default=None)
 
 TRANSIENT_REASONS = frozenset(
     {
@@ -215,7 +235,7 @@ def _spawn_failed(exc: OSError) -> ChildResult:
     return ChildResult(reason="capture_worker_failed", error="OSError", detail=name)
 
 
-def _supervise(proc, stderr, url, startup_seconds, fetch_seconds) -> ChildResult:
+def _send_url(proc, url: str) -> None:
     try:
         proc.stdin.write(url.encode("utf-8"))
     except OSError:
@@ -225,13 +245,18 @@ def _supervise(proc, stderr, url, startup_seconds, fetch_seconds) -> ChildResult
             proc.stdin.close()
         except OSError:
             pass
+
+
+def _supervise(proc, stderr, url, startup_seconds, fetch_seconds, window) -> ChildResult:
     fd = proc.stdout.fileno()
     buffer, ready_at, started = bytearray(), None, monotonic()
+    window_end = window.deadline if window is not None else float("inf")
 
     def deadline() -> float:
-        return (
+        stage_end = (
             started + startup_seconds if ready_at is None else ready_at + fetch_seconds
         )
+        return min(stage_end, window_end)
 
     def timed_out() -> ChildResult:
         reason = "capture_worker_timeout" if ready_at is None else "fetch_timeout"
@@ -251,10 +276,17 @@ def _supervise(proc, stderr, url, startup_seconds, fetch_seconds) -> ChildResult
             buffer += chunk
             if ready_at is None and (end := buffer.find(b"\n")) >= 0:
                 ready_at = monotonic()
+                if ready_at >= min(started + startup_seconds, window_end):
+                    return ChildResult(reason="capture_worker_timeout")
                 del buffer[: end + 1]
+                if window is not None and window.closed():
+                    return ChildResult(reason="observation_day_ended")
+                _send_url(proc, url)
     try:
-        code = proc.wait(timeout=max(1.0, deadline() - monotonic()))
+        code = proc.wait(timeout=max(0.0, deadline() - monotonic()))
     except subprocess.TimeoutExpired:
+        return timed_out()
+    if monotonic() >= deadline():
         return timed_out()
     if code == 0:
         return ChildResult(payload=bytes(buffer))
@@ -269,12 +301,24 @@ def run_child(
     fetch_seconds: float = FETCH_SECONDS,
 ) -> ChildResult:
     """Run one capture child. A timed-out child is killed and reaped before returning."""
-    load_gate.wait()
+    window = _window.get()
+    if window is None:
+        load_gate.wait()
+    else:
+        waited = load_gate.wait(
+            window.closed, max_wait_seconds=max(0.0, window.stop_at - monotonic())
+        )
+        window.page_deadline += waited
     try:
         stderr = tempfile.TemporaryFile()
     except OSError as exc:
         return _spawn_failed(exc)
     try:
+        if window is not None:
+            if window.closed():
+                return ChildResult(reason="observation_day_ended")
+            if monotonic() >= window.deadline:
+                return ChildResult(reason="capture_worker_timeout")
         try:
             proc = subprocess.Popen(
                 command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=stderr
@@ -282,11 +326,14 @@ def run_child(
         except OSError as exc:
             return _spawn_failed(exc)
         try:
-            return _supervise(proc, stderr, url, startup_seconds, fetch_seconds)
+            return _supervise(
+                proc, stderr, url, startup_seconds, fetch_seconds, window
+            )
         finally:
             if proc.poll() is None:
                 proc.kill()
             proc.wait()
+            proc.stdin.close()
             proc.stdout.close()
     finally:
         stderr.close()
@@ -299,6 +346,7 @@ def with_retries(
     keep_going: Callable[[], bool] | None = None,
     delays: tuple[float, ...] = RETRY_DELAYS,
     budget: float = PAGE_BUDGET_SECONDS,
+    stop_at: float = float("inf"),
 ) -> tuple[Any, int, list[str]]:
     """Run ``attempt`` again, with backoff, while it fails with a transient reason.
 
@@ -306,20 +354,23 @@ def with_retries(
     attempt. A permanent outcome is never retried. The loop gives up when the
     page has used ``budget`` seconds, or when ``keep_going`` turns false.
     """
-    started, reasons, attempts = monotonic(), [], 0
-    while True:
-        result = attempt()
-        attempts += 1
-        reason = reason_of(result)
-        if reason is not None:
-            reasons.append(reason)
-        if not is_transient(reason) or attempts > len(delays):
-            return result, attempts, reasons
-        wait = jitter(delays[attempts - 1])
-        if monotonic() - started + wait >= budget:
-            return result, attempts, reasons
-        if keep_going is not None and not keep_going():
-            return result, attempts, reasons
-        sleep(wait)
-        if keep_going is not None and not keep_going():
-            return result, attempts, reasons
+    window = _CaptureWindow(monotonic() + budget, stop_at, keep_going)
+    token = _window.set(window)
+    reasons, attempts = [], 0
+    try:
+        while True:
+            result = attempt()
+            attempts += 1
+            reason = reason_of(result)
+            if reason is not None:
+                reasons.append(reason)
+            if not is_transient(reason) or attempts > len(delays):
+                return result, attempts, reasons
+            wait = jitter(delays[attempts - 1])
+            if window.closed() or monotonic() + wait >= window.deadline:
+                return result, attempts, reasons
+            sleep(wait)
+            if window.closed() or monotonic() >= window.deadline:
+                return result, attempts, reasons
+    finally:
+        _window.reset(token)
