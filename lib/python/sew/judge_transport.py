@@ -137,6 +137,18 @@ _CLAUDE_429 = re.compile(
 )
 
 
+def _has_claude_rate_limit_error(errors: list[Any]) -> bool:
+    for error in errors:
+        if isinstance(error, str):
+            try:
+                error = json.loads(error)
+            except (ValueError, RecursionError):
+                continue
+        if isinstance(error, Mapping) and error.get("type") == "rate_limit_error":
+            return True
+    return False
+
+
 def _claude_usage_limit(
     outcome: ProcessOutcome, secrets: tuple[str, ...]
 ) -> ClaudeUsageLimit | None:
@@ -150,8 +162,10 @@ def _claude_usage_limit(
     if not failed:
         return None
     result_fields = [result.get("result")]
-    if isinstance(result.get("errors"), list):
-        result_fields.extend(result["errors"])
+    errors = result.get("errors")
+    if not isinstance(errors, list):
+        errors = []
+    result_fields.extend(errors)
     result_text = _redact_tokens(
         "\n".join(line for line in result_fields if isinstance(line, str)), secrets
     )
@@ -169,6 +183,7 @@ def _claude_usage_limit(
         rejected
         or result.get("api_error") in ("usage_limit_reached", "rate_limit_error")
         or str(result.get("api_error_status")) == "429"
+        or _has_claude_rate_limit_error(errors)
         or _CLAUDE_LIMIT_TEXT.search(text)
         or _CLAUDE_429.search(result_text)
     ):

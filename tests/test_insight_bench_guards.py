@@ -192,8 +192,11 @@ def test_subscription_interruption_is_planned_and_archived(
     tmp_path, monkeypatch, collect_args, error, prepared_queries
 ):
     iset = catalog.load_set(SET_ID)
+    # Topic preparation accepts HTTP profiles only. Seed a historical receipt to
+    # exercise the recovery path without allowing a native CLI arm in that mode.
+    arm_id = "tavily.search" if prepared_queries else ARM
     options = {
-        "arms": [ARM, "exa.search"],
+        "arms": [arm_id, "exa.search"],
         "question_ids": ["Q1"],
         "run_id": "fixture-run",
         "state_root": tmp_path,
@@ -204,12 +207,12 @@ def test_subscription_interruption_is_planned_and_archived(
         "version": run.RUN_VERSION,
         "status": "error",
         "question_id": "Q1",
-        "arm_id": ARM,
+        "arm_id": arm_id,
         "cost": {"basis": "subscription", "usd": 0},
         "error_class": error,
         "uncertain_submission": error == "interrupted_submission",
     }
-    current = run.cell_path(run_dir, "Q1", ARM)
+    current = run.cell_path(run_dir, "Q1", arm_id)
     run.write_json(current, previous)
     paid_path = run.cell_path(run_dir, "Q1", "exa.search")
     paid = {
@@ -222,21 +225,26 @@ def test_subscription_interruption_is_planned_and_archived(
     run.write_json(paid_path, paid)
     plan = run.plan_run(iset, **options)
     assert {cell["arm_id"]: cell["done"] for cell in plan["cells"]} == {
-        ARM: False,
+        arm_id: False,
         "exa.search": True,
     }
 
-    def collect(profile, record, **kwargs):
+    def collect(*args, **kwargs):
         (archive,) = (run_dir / "cell-history").glob("*/*/*.json")
         assert run.read_json(archive) == previous
         assert not current.exists()
-        return {**record, "status": "ok"}
+        return {**previous, "status": "ok"}
 
-    monkeypatch.setattr(native, "harness_cell", collect)
     def prepare(profile, question):
         return catalog.placeholders(question, profile, plan["shared"], plan["run_date"]), None
 
-    result = run.run(plan, progress=None, prepare_cell=prepare if prepared_queries else None)
+    if prepared_queries:
+        monkeypatch.setattr(run, "execute_cell", collect)
+        with run._run_lock(run_dir):
+            result = run.run(plan, progress=None, prepare_cell=prepare)
+    else:
+        monkeypatch.setattr(native, "harness_cell", collect)
+        result = run.run(plan, progress=None)
     assert result["archived_interrupted_cells"] == 1
     assert run.read_json(current)["status"] == "ok"
     assert run.read_json(paid_path) == paid
