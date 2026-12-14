@@ -41,6 +41,20 @@ def _tool_name(block):
     return _TOOL_NAMES.get(name, name)
 
 
+_META_TOOLS = ("search_tool",)
+
+
+def _use_tool_target(block):
+    """The tool a ``use_tool`` call invokes, as its normalized name, else ``use_tool``."""
+    arguments = _dict(block.get("input"))
+    for field in ("name", "tool_name", "tool"):
+        inner = arguments.get(field)
+        if isinstance(inner, str) and inner.strip():
+            inner = inner.strip().casefold()
+            return _TOOL_NAMES.get(inner, inner)
+    return "use_tool"
+
+
 def _is_search_step(block):
     """A ``tool_use`` the CLI shows as "Web search:" (``input.variant`` WebSearch).
 
@@ -103,6 +117,7 @@ def _receipt(events):
     usage, server_tools = Counter(), Counter()
     calls, blocks, turn_usage = {}, {}, {}
     steps, step_results = set(), {}
+    meta = Counter()
     turns, reported_turns = 0, None
     failed, result_text = False, ""
 
@@ -111,9 +126,13 @@ def _receipt(events):
         for index, block in turn_blocks.items():
             if block.get("type") in ("tool_use", "server_tool_use"):
                 key = block.get("id") or (turns, index)
-                if _is_search_step(block):
+                if _tool_name(block) in _META_TOOLS:
+                    meta[_tool_name(block)] += 1  # Harness meta: not a search or fetch.
+                elif _is_search_step(block):
                     calls[key] = "web_search"
                     steps.add(key)
+                elif _tool_name(block) == "use_tool":
+                    calls[key] = _use_tool_target(block)
                 else:
                     calls[key] = _tool_name(block)
         if stop != "tool_use":
@@ -206,7 +225,7 @@ def _receipt(events):
         "fetches": max(counts["web_fetch"], server_tools["web_fetch_requests"]),
         "turns": turns if reported_turns is None else reported_turns,
     }
-    return answer, model, dict(usage), observed, counts, stop_reason, failed
+    return answer, model, dict(usage), observed, counts, stop_reason, failed, meta
 
 
 def grok_cell(profile, record, *, prompt, clock):
@@ -267,14 +286,17 @@ def grok_cell(profile, record, *, prompt, clock):
             protocol=_MessagesProtocol(),
         )
     events = [entry["event"] for entry in outcome.events]
-    answer, model, usage, counts, tools, stop_reason, result_failed = _receipt(events)
+    answer, model, usage, counts, tools, stop_reason, result_failed, meta = _receipt(
+        events
+    )
+    foreign = sorted(tools.keys() - set(TOOLS))
     status = _answer_status(answer)
     error = None if status == "ok" else status
     if outcome.spawn_error is not None:
         status, error = "unavailable", "harness_spawn_error"
     elif outcome.timed_out or outcome.boot_timed_out:
         status, error = "timeout", "harness_timeout"
-    elif outcome.capture_overflow or tools.keys() - set(TOOLS):
+    elif outcome.capture_overflow or foreign:
         status, error = "failed", "harness_capture_or_isolation"
     elif (
         outcome.exit_code != 0
@@ -300,5 +322,9 @@ def grok_cell(profile, record, *, prompt, clock):
         "latency_ms": round((clock() - started) * 1000, 1),
         "ended_at": now(),
     }
+    if meta:
+        result["harness_meta_calls"] = dict(meta)
+    if error == "harness_capture_or_isolation" and foreign:
+        result["foreign_tools"] = foreign
     result["cited_urls"] = [source["url"] for source in render(result).sources]
     return scrub_value(result)
