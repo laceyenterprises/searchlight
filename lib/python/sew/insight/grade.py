@@ -51,7 +51,15 @@ from .capture import (
 )
 from .catalog import _STOPWORDS, InsightError, InsightSet, load_set
 from .receipts import is_truncated_receipt, read_cell
-from .run import RUN_VERSION, now, read_cells, read_json, write_json
+from .run import (
+    RUN_VERSION,
+    _SURROGATES,
+    _sanitize_json_keys,
+    now,
+    read_cells,
+    read_json,
+    write_json,
+)
 
 GRADE_VERSION = "insight-grade-v1"
 CLUSTER_VERSION = "insight-cluster-v6"
@@ -128,6 +136,7 @@ _REPLY_ERRORS = (InsightError, ValueError, KeyError, TypeError)
 
 def _sha(value: Any) -> str:
     text = json.dumps(value, sort_keys=True, ensure_ascii=False, default=str)
+    text = _SURROGATES.sub("\ufffd", text)
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
@@ -1380,6 +1389,16 @@ def _reusable_page(
     return page
 
 
+def _clean_captured_page(page: dict[str, Any]) -> dict[str, Any]:
+    """Apply the JSON writer's surrogate handling before grading uses the page."""
+    text = json.dumps(page, sort_keys=True, ensure_ascii=False, default=str)
+    if not _SURROGATES.search(text):
+        return page
+    cleaned = json.loads(text, object_pairs_hook=_sanitize_json_keys)
+    text = json.dumps(cleaned, ensure_ascii=False)
+    return json.loads(_SURROGATES.sub("\ufffd", text))
+
+
 def _digest_page(page: Mapping[str, Any]) -> dict[str, Any]:
     """The page as verification digests it: retry bookkeeping is not evidence."""
     return {k: v for k, v in page.items() if k not in ("attempts", "attempt_reasons")}
@@ -1807,6 +1826,7 @@ def grade_run(
                     "version": VERIFY_VERSION,
                     "pdf_reader": page.get("pdf_reader"),
                 }
+                page = _clean_captured_page(page)
                 save(path, page)
                 return page
 
