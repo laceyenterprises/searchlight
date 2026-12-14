@@ -907,7 +907,11 @@
       "outcome = spawn_and_capture(argv, prompt=prompt, cwd=cwd, env=child_env, limits=LiveLimits(timeout_seconds, min(30, timeout_seconds), max_total_tokens), protocol=protocol)",
       "outcome.exit_code != 0",
       "outcome.spawn_errno in PRELAUNCH_RETRY_ERRNOS",
-      "outcome.spawn_errno is not None"
+      "outcome.spawn_errno is not None",
+      "outcome.spawn_errno is None",
+      "outcome.spawn_error is None",
+      "rate_info.get('status') == 'rejected'",
+      "str(result.get('api_error_status')) == '429'"
     ],
     "agent_lane.py": [
       "body.get('status') != 'completed'",
@@ -1488,6 +1492,7 @@
       "item.get('status') == 'completed'",
       "outcome = spawn_and_capture(argv, prompt=prompt, cwd=scratch, env=env, limits=resolve_live_limits(config), protocol=protocol, contract=surface.contract)",
       "outcome.exit_code != 0",
+      "outcome.spawn_errno is None",
       "outcome.spawn_error is None",
       "outcome.spawn_error is not None",
       "response.status_code >= 300",

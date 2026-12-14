@@ -32,6 +32,7 @@ from urllib.parse import parse_qsl, urlsplit
 
 from .. import page_capture
 from ..cost_model import load_price_table, model_cost
+from ..harnesses.claude_code import SPEC as CLAUDE_CODE_SPEC
 from ..judge import BlindingError
 from ..judge_transport import (
     HARNESS_RETRY_REASONS,
@@ -1213,7 +1214,7 @@ def _request_identity(model: Model) -> dict[str, Any]:
         provider = getattr(model, "claude_broker_provider", None)
         if (
             isinstance(model, HarnessJudgeTransport)
-            and model.harness_id == "claude-code"
+            and model.harness_id == CLAUDE_CODE_SPEC.id
             and descriptor["auth_source"] == "broker"
         ):
             provider = require_claude_provider(provider)

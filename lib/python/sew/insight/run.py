@@ -54,6 +54,7 @@ from ..bakeoff_report import _priceable_usage
 from ..catalog import module_root
 from ..cost_model import PriceTable, PriceTableError, load_price_table, model_cost, pricing_date
 from ..harnesses import grok as grok_harness
+from ..harnesses.claude_code import SPEC as CLAUDE_CODE_SPEC
 from ..providers import (
     CredentialResolver,
     CredentialUnavailable,
@@ -2663,7 +2664,7 @@ def _execute_plan(
 ) -> dict[str, Any]:
     """Execute with the caller holding the run and set locks."""
     if any(
-        profile.harness == "claude-code" and plan["auth_modes"][arm] == "broker"
+        profile.harness == CLAUDE_CODE_SPEC.id and plan["auth_modes"][arm] == "broker"
         for arm, profile in plan["profiles"].items()
     ):
         claude_broker_provider = broker_auth.require_claude_provider(
