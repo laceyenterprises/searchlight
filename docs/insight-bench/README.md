@@ -95,8 +95,9 @@ sew insight publish --run software-factories-2026-11-20261111 --to reports/2026-
   `claude_calls_by_provider` gives cumulative counts of recorded Claude broker calls for retrieval,
   query writing and follow-up planning.
 
-`sew insight run` and `sew insight grade` wait for a busy run or set lock for up to 1,800 seconds.
-They print the lock name when they start waiting. Use `--lock-wait-seconds` to change the deadline
+`sew insight run` waits for busy run and set locks for up to 1,800 seconds. `sew insight grade`
+and `sew insight regrade` use the same deadline for the run and grading-tree locks. They print
+the lock name when they start waiting. Use `--lock-wait-seconds` to change the deadline
 or set it to `0` to fail immediately.
 
 `--profile-dir DIR` loads the request profiles and `_shared.json` from a frozen set or local
@@ -912,5 +913,8 @@ for executed extractor/judge calls. A provider selector requires broker auth and
 Code role. Broker grading requires both models to be pinned (the extractor may come from the
 manifest). An explicit provider flag takes precedence over `SEW_CLAUDE_BROKER_PROVIDER`.
 A requested provider must be confirmed in the broker receipt or the call is refused.
+If a legacy Claude broker grading tree recorded `broker_provider: null` for a role, start a fresh
+`sew insight regrade --out NEW_TREE` with the provider selected. Existing checkpoints lack the
+provider identity needed to resume consistently.
 Deploy the updated agent-os SDK before floating Searchlight; older hosts fail with a named
 model/provider-selector error. Standalone account login is unchanged.

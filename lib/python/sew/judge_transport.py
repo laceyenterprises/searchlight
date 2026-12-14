@@ -132,7 +132,8 @@ _CLAUDE_LIMIT_RESET = re.compile(
     re.IGNORECASE,
 )
 _CLAUDE_429 = re.compile(
-    r"\brate_limit_error\b|(?:HTTP|API Error:|api_error_status)\s*429\b", re.IGNORECASE
+    r"^\s*(?:(?:HTTP|API Error:)\s*429\b|rate_limit_error\b)",
+    re.IGNORECASE | re.MULTILINE,
 )
 
 
@@ -148,12 +149,13 @@ def _claude_usage_limit(
     )
     if not failed:
         return None
-    diagnostics = [outcome.stderr_tail, result.get("result")]
+    result_fields = [result.get("result")]
     if isinstance(result.get("errors"), list):
-        diagnostics.extend(result["errors"])
-    text = _redact_tokens(
-        "\n".join(line for line in diagnostics if isinstance(line, str)), secrets
+        result_fields.extend(result["errors"])
+    result_text = _redact_tokens(
+        "\n".join(line for line in result_fields if isinstance(line, str)), secrets
     )
+    text = _redact_tokens(outcome.stderr_tail, secrets) + "\n" + result_text
     rate_info = next(
         (
             e.get("rate_limit_info")
@@ -168,7 +170,7 @@ def _claude_usage_limit(
         or result.get("api_error") in ("usage_limit_reached", "rate_limit_error")
         or str(result.get("api_error_status")) == "429"
         or _CLAUDE_LIMIT_TEXT.search(text)
-        or _CLAUDE_429.search(text)
+        or _CLAUDE_429.search(result_text)
     ):
         if (
             rejected
@@ -335,11 +337,12 @@ class HarnessJudgeTransport:
                 self._fail("subscription_login_required")
             if self.claude_broker_provider and auth_source != "broker":
                 raise ValueError("--claude-broker-provider requires broker auth")
-            claude_provider = (
-                broker_auth.require_claude_provider(self.claude_broker_provider)
-                if self.harness_id == "claude-code" and auth_source == "broker"
-                else None
-            )
+            claude_provider = None
+            if self.harness_id == "claude-code" and auth_source == "broker":
+                selected = self.claude_broker_provider or os.environ.get(
+                    "SEW_CLAUDE_BROKER_PROVIDER", ""
+                )
+                claude_provider = selected.strip() or None
             surface = prepare_arm_spawn(config, cwd, os.environ, harness_auth=auth_source)
             config = replace(config, harness_args=surface.harness_args, env=dict(surface.env))
             def refresh_broker_auth():
@@ -354,7 +357,9 @@ class HarnessJudgeTransport:
                             ),
                             deadline,
                         )
-                        self.broker_provider = claude_provider
+                        self.broker_provider = getattr(auth_env, "metadata", {}).get(
+                            "provider", claude_provider
+                        )
                         token = auth_env["ANTHROPIC_AUTH_TOKEN"]
                         broker_tokens.append(token)
                         child_env["ANTHROPIC_AUTH_TOKEN"] = token

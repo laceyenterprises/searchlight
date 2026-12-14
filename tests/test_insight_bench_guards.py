@@ -9,6 +9,7 @@ import pytest
 
 from conftest import KEYS, SET_ID, WRITTEN, Transport, _profiles, _set
 from sew import broker_auth, cli, judge_transport, live_harness
+from sew.gap.judges import default_brief_judges
 from sew.insight import catalog, grade, native, run
 from sew.providers import CredentialResolver
 
@@ -108,6 +109,7 @@ def test_grade_waits_for_a_collector_to_initialize_manifest(tmp_path, monkeypatc
             assert not queued.done()
             run.write_json(run_dir / "manifest.json", {"set_id": SET_ID})
         assert queued.result(timeout=3) == 0
+    assert not (run_dir.parent / ".locks").exists()
 
 
 def test_lock_wait_retries_after_final_sleep(monkeypatch):
@@ -185,8 +187,9 @@ def test_initializing_named_run_takes_precedence_over_local_directory(
 @pytest.mark.parametrize(
     "error", ["interrupted_submission", "interrupted_before_submission"]
 )
+@pytest.mark.parametrize("prepared_queries", [False, True])
 def test_subscription_interruption_is_planned_and_archived(
-    tmp_path, monkeypatch, collect_args, error
+    tmp_path, monkeypatch, collect_args, error, prepared_queries
 ):
     iset = catalog.load_set(SET_ID)
     options = {
@@ -230,7 +233,10 @@ def test_subscription_interruption_is_planned_and_archived(
         return {**record, "status": "ok"}
 
     monkeypatch.setattr(native, "harness_cell", collect)
-    result = run.run(plan, progress=None)
+    def prepare(profile, question):
+        return catalog.placeholders(question, profile, plan["shared"], plan["run_date"]), None
+
+    result = run.run(plan, progress=None, prepare_cell=prepare if prepared_queries else None)
     assert result["archived_interrupted_cells"] == 1
     assert run.read_json(current)["status"] == "ok"
     assert run.read_json(paid_path) == paid
@@ -323,6 +329,25 @@ def _result(text, *, is_error=False, **fields):
         ],
         exit_code=int(is_error),
     )
+
+
+@pytest.mark.usefixtures("agent_os_host")
+def test_gap_claude_judge_uses_default_broker_provider(monkeypatch):
+    monkeypatch.delenv("SEW_CLAUDE_BROKER_PROVIDER", raising=False)
+    monkeypatch.delenv("SEW_GAP_JUDGES", raising=False)
+
+    def credential(log_dir, *, model_id, provider, timeout_seconds):
+        assert provider is None
+        return broker_auth.BrokerClaudeEnv("fake-token", "fake-hash", "soon", "default")
+
+    response = {"dimensions": {"accuracy": {"score": 1, "reason": "Fixture"}}}
+    monkeypatch.setattr(broker_auth, "claude_code_env", credential)
+    monkeypatch.setattr(
+        judge_transport, "spawn_and_capture", lambda *a, **kw: _result(json.dumps(response))
+    )
+    transport = default_brief_judges(None, second_judge_model="codex-test")[0].transport
+    assert transport({}) == response
+    assert transport.broker_provider == "default"
 
 
 @pytest.mark.parametrize("commands", ["roles", "codex"])
@@ -573,3 +598,13 @@ def test_claude_transport_classifies_documented_limit_forms(
         transport({})
     assert caught.value.reset_at == reset
     assert transport.attempts == 0
+
+
+def test_claude_transport_does_not_pause_on_unrelated_429(monkeypatch):
+    outcome = _result("tool failed after proxy reported HTTP 429", is_error=True)
+    outcome.stderr_tail = "HTTP 429 from unrelated tool"
+    monkeypatch.setattr(judge_transport, "spawn_and_capture", lambda *a, **kw: outcome)
+    transport = judge_transport.HarnessJudgeTransport(harness_auth="account")
+    with pytest.raises(judge_transport.JudgeTransportError) as caught:
+        transport({})
+    assert not isinstance(caught.value, judge_transport.ClaudeUsageLimit)

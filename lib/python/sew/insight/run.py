@@ -2695,12 +2695,11 @@ def run_locks(run_dir: Path, set_id: str | None, *, wait_seconds: float):
     deadline = time.monotonic() + wait_seconds
     with _run_lock(run_dir, deadline=deadline):
         if set_id is None:
-            try:
-                set_id = read_json(run_dir / "manifest.json")["set_id"]
-            except FileNotFoundError:
-                raise InsightError(
-                    f"no insight run {run_dir.name!r} (missing manifest.json)"
-                ) from None
+            # Grading waits for its own collector and has a separate tree lock.
+            if not (run_dir / "manifest.json").is_file():
+                raise InsightError(f"no insight run {run_dir.name!r} (missing manifest.json)")
+            yield deadline
+            return
         set_lock = run_dir.parent / ".locks" / digest(set_id)
         set_lock.mkdir(parents=True, exist_ok=True)
         with _run_lock(set_lock, label=f"set {set_id}", deadline=deadline):
@@ -3143,6 +3142,16 @@ def _run_plan(
             }
         )
 
+    def archive_interrupted_cell(arm_id: str, qid: str) -> None:
+        path = cell_path(run_dir, qid, arm_id)
+        previous = read_json(path) if path.is_file() else {}
+        if _interrupted_subscription(previous):
+            archived = run_dir / "cell-history" / qid / arm_id
+            write_json(
+                archived / f"{digest(previous)}.json", previous, private=private, durable=True
+            )
+            path.unlink()
+
     prepared = {}
     if prepare_cell is not None:
         # Prepare serially so query caches and the model budget have a single writer.
@@ -3151,6 +3160,7 @@ def _run_plan(
                 arm_id, qid = cell["arm_id"], cell["question_id"]
                 if _completed(cell_path(run_dir, qid, arm_id), statuses):
                     continue
+                archive_interrupted_cell(arm_id, qid)
                 try:
                     values, hit = prepare_cell(profiles[arm_id], iset.question(qid))
                 except WriterReplyError as exc:
@@ -3173,12 +3183,7 @@ def _run_plan(
 
     def one(arm_id: str, qid: str) -> None:
         if prepare_cell is None:
-            path = cell_path(run_dir, qid, arm_id)
-            previous = read_json(path) if path.is_file() else {}
-            if _interrupted_subscription(previous):
-                archived = run_dir / "cell-history" / qid / arm_id
-                save_json(archived / f"{digest(previous)}.json", previous)
-                path.unlink()
+            archive_interrupted_cell(arm_id, qid)
         profile, question = profiles[arm_id], iset.question(qid)
         auth_mode = auth_modes[arm_id]
         subscription = auth_mode != "api-key"
