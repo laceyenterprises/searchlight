@@ -145,6 +145,32 @@ def now() -> str:
     return datetime.now(UTC).isoformat().replace("+00:00", "Z")
 
 
+def _sanitize_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Preserve each value when a cleaned key collides with another key."""
+    cleaned = [(key, _SURROGATES.sub("\ufffd", key), value) for key, value in pairs]
+    reserved = {replacement for _, replacement, _ in cleaned}
+    result = {key: value for key, replacement, value in cleaned if key == replacement}
+    next_suffix: dict[str, int] = {}
+
+    for key, replacement, value in cleaned:
+        if key == replacement:
+            continue
+        if replacement not in result:
+            result[replacement] = value
+            continue
+
+        suffix = next_suffix.get(replacement, 2)
+        candidate = f"{replacement} ({suffix})"
+        while candidate in reserved:
+            suffix += 1
+            candidate = f"{replacement} ({suffix})"
+        reserved.add(candidate)
+        next_suffix[replacement] = suffix + 1
+        result[candidate] = value
+
+    return result
+
+
 def write_json(
     path: Path, data: Any, *, private: bool = False, durable: bool = False
 ) -> None:
@@ -156,6 +182,10 @@ def write_json(
             text = json.dumps(
                 data, indent=1, sort_keys=True, ensure_ascii=False, default=str
             )
+            # Keep the original serialization for data that needs no cleaning.
+            if _SURROGATES.search(text):
+                cleaned = json.loads(text, object_pairs_hook=_sanitize_json_keys)
+                text = json.dumps(cleaned, indent=1, sort_keys=True, ensure_ascii=False)
             # Sanitize the serialized keys and values, including default=str output.
             stream.write(_SURROGATES.sub("\ufffd", text))
             if durable:

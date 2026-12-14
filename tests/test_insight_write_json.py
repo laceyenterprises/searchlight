@@ -1,5 +1,6 @@
 import json
 import os
+from pathlib import Path
 
 import pytest
 
@@ -17,6 +18,40 @@ def test_write_json_replaces_unpaired_surrogates_in_values_and_keys(tmp_path):
     assert read_json(path) == {
         "nested": [{"high": "a\ufffdb", "low": "\ufffd", "key\ufffd": 1}]
     }
+
+
+def test_write_json_preserves_values_and_key_order_after_replacement(tmp_path):
+    path = tmp_path / "page.json"
+    data = {
+        "k\ud800": "first surrogate key",
+        "k\ud801": "second surrogate key",
+        "k\ufe00": "sorts before replacement character",
+        "k\ufffd": "existing replacement character",
+        "k\ufffd (2)": "existing suffix",
+        "other\ud800": 1,
+        "other\ud801": 2,
+    }
+
+    write_json(path, {"nested": [data]})
+
+    expected_pairs = [
+        ("k\ufe00", "sorts before replacement character"),
+        ("k\ufffd", "existing replacement character"),
+        ("k\ufffd (2)", "existing suffix"),
+        ("k\ufffd (3)", "first surrogate key"),
+        ("k\ufffd (4)", "second surrogate key"),
+        ("other\ufffd", 1),
+        ("other\ufffd (2)", 2),
+    ]
+    assert json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=list) == [
+        ("nested", [expected_pairs]),
+    ]
+
+
+def test_write_json_replaces_surrogates_in_default_str_output(tmp_path):
+    path = tmp_path / "page.json"
+    write_json(path, {"path": Path("page\udcff")})
+    assert read_json(path) == {"path": "page\ufffd"}
 
 
 def test_write_json_preserves_valid_unicode_bytes(tmp_path):
