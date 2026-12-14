@@ -198,10 +198,11 @@ projection get `no_usable_evidence`. Execution failures use fixed codes such as 
 `post_step_http_429` or `arm_error`. Every blocked or unavailable step carries a code too:
 `billing_shape_unpinned` when the profile has no pinned billing shape and cost bound (the arm never made a
 request), `call_blocked` when a spend cap or another bound refuses a call, `tool_not_approved`, or
-`missing_credential`. A malformed extractor reply is asked for once more; a step that still fails with
-`extractor_invalid_claims` also lists the type and up to 10 top-level keys of each rejected reply as
-`reply_shapes`, never the reply itself. `REPORT.md` counts diagnostics by arm and reason. Historical failures without a
-reason count as `not_recorded`.
+`missing_credential`. A malformed extractor reply triggers one retry. A step that rejects an extractor reply
+records `reply_shapes` whether the retry succeeds or the step fails with `extractor_invalid_claims`. Each shape
+records the reply type and up to 10 top-level keys for an object, with unsafe or overlong keys replaced by
+`<redacted>`. Reply values are omitted. `REPORT.md` counts diagnostics by arm and reason. Historical failures
+without a reason count as `not_recorded`.
 
 ## 7. Resume from the same ledger
 

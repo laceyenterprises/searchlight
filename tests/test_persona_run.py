@@ -10,13 +10,14 @@ from conftest import FakeModel, Transport
 
 from sew import cli
 from sew.catalog import module_root
-from sew.persona import billing, run as bench
+from sew.persona import billing, research, run as bench
 from sew.persona.arms import evidence
 from sew.persona.arms.search import Evidence, SearchResult
 from sew.persona.arms.structured import ArmError, ArmResult
 from sew.persona.catalog import load_study_set
 from sew.persona.importer import import_arm
 from sew.persona.policy import PersonaError, PublicAccount
+from sew.persona.recipe import Recipe
 from sew.persona.spend import StudyLedger
 from sew.providers import CredentialResolver, CredentialUnavailable, HttpResponse
 
@@ -772,6 +773,66 @@ def test_unpinned_billing_shape_is_blocked_with_its_own_reason(inputs):
     assert result["steps"] == [
         {"arm": arm, "status": "blocked", "reason": "billing_shape_unpinned"}
     ]
+
+
+def test_search_transport_refuses_unpinned_billing_before_reserving_or_sending():
+    arm = "perplexity.sonar"
+    profile = bench.load_search_profiles()[arm]
+    transport = Transport()
+    meter = billing.Meter(None, arm, Decimal("1"), day=None)
+    wrapper = billing.SearchTransport(transport, profile, meter)
+
+    with pytest.raises(billing.BillingShapeUnpinned):
+        wrapper.request(
+            profile.method, profile.endpoint, headers={}, json_body={}, timeout_seconds=1
+        )
+    assert not transport.calls
+    assert not wrapper.submitted
+
+
+@pytest.fixture
+def research_cell(inputs):
+    plan = plan_for(inputs)
+    arm = "perplexity.sonar"
+    execution = research._Execution(plan.optouts, plan.profiles, plan.tools, MODEL, DAY)
+    recipe = Recipe("test", None, "", {"discovery": (arm,)})
+    credentials = bench.credentials_for(
+        CredentialResolver(environ={"SEW_PERPLEXITY_API_KEY": "fixture-sonar-key"}),
+        plan.profiles,
+    )
+    runner = research._Research(
+        execution, recipe, None, plan.arm_cap, credentials, Transport(), None, None
+    )
+    cell = next(cell for cell in plan.cells if cell.task == "discovery")
+    return runner, cell
+
+
+@pytest.mark.parametrize(
+    ("error", "reason"),
+    [(billing.CallBlocked, "call_blocked"), (PersonaError, "persona_error")],
+)
+def test_research_cell_records_blocked_task_request(
+    research_cell, monkeypatch, error, reason
+):
+    runner, cell = research_cell
+
+    def refuse(*_):
+        raise error("internal task request details")
+
+    monkeypatch.setattr(research, "_task_request", refuse)
+    assert runner.cell(cell) == []
+    assert runner.outcomes[cell.task] == [{"status": "blocked", "reason": reason}]
+    assert not runner.transport.calls
+
+
+def test_research_cell_records_blocked_unpinned_billing(research_cell):
+    runner, cell = research_cell
+
+    assert runner.cell(cell) == []
+    assert runner.outcomes[cell.task] == [
+        {"arm": "perplexity.sonar", "status": "blocked", "reason": "billing_shape_unpinned"}
+    ]
+    assert not runner.transport.calls
 
 
 def test_spend_cap_block_keeps_the_call_blocked_reason(inputs, monkeypatch):

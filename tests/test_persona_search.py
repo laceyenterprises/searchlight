@@ -855,12 +855,26 @@ def test_bluesky_domain_handle_matches_its_own_domain_only(url, matches):
     assert evidence._matches_account(page, task.accounts) is matches
 
 
+@pytest.mark.parametrize(
+    ("url", "matches"),
+    [
+        ("https://www.example.com/2026/post", True),
+        ("https://sub.www.example.com/2026/post", True),
+        ("https://example.com/2026/post", False),
+        ("https://blog.example.com/2026/post", False),
+    ],
+)
+def test_www_bluesky_handle_matches_its_exact_host_and_subdomains(url, matches):
+    page = sources.Page(url, "An original tutorial post.")
+    assert evidence._matches_account(page, (("bluesky", "www.example.com"),)) is matches
+
+
 def test_domain_handle_rule_is_limited_to_dotted_bluesky_handles():
     page = sources.Page("https://example.com/post", "Nothing relevant.")
     assert not evidence._matches_account(page, (("x", "example.com"),))
     page = sources.Page("https://example/post", "Nothing relevant.")
     assert not evidence._matches_account(page, (("bluesky", "example"),))
-    page = sources.Page("https://example.org/post", "Hello @example.org here.")
+    page = sources.Page("https://other.test/post", "Hello @example.org here.")
     assert evidence._matches_account(page, (("bluesky", "example.org"),))
 
 
@@ -943,3 +957,30 @@ def test_two_invalid_extractor_replies_fail_with_shapes_and_no_content(bad, shap
     assert len(model.payloads) == 2
     assert list(result.reply_shapes) == shapes
     assert "reply content" not in json.dumps(result.reply_shapes)
+
+
+def test_extractor_reply_shapes_redact_unsafe_keys():
+    task = search.search_task("metrics", PERSONA, creator=CREATOR)
+    unsafe_keys = [
+        "contact@example.test",
+        "415-555-0123",
+        "Excluded Creator",
+        "invalid\x00key",
+        "fixture-key",
+        "x" * 64 + " contact@example.test",
+    ]
+    model = FlakyExtractor([], [{"items": [], **dict.fromkeys(unsafe_keys)}])
+    responses = recorded(
+        "brave.search", "https://x.example/example-voice", "@example-voice has 5 followers."
+    )
+    result, _ = _run(
+        "brave.search",
+        task,
+        model,
+        responses,
+        optouts=OptOuts(names=frozenset({"excluded creator"})),
+    )
+    assert result.status == "ok"
+    assert result.reply_shapes == (
+        {"type": "object", "keys": ["items", *(["<redacted>"] * len(unsafe_keys))]},
+    )

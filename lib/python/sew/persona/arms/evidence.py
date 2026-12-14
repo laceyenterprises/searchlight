@@ -82,10 +82,21 @@ _SHAPE_KEYS = 10
 _SHAPE_KEY_CHARS = 64
 
 
-def reply_shape(reply: object) -> dict[str, Any]:
-    """Describe a reply's type and top-level keys, never its values."""
+def reply_shape(
+    reply: object, *, optouts: OptOuts, secret: str, source_text_allowed=None
+) -> dict[str, Any]:
+    """Describe a reply's type and safe top-level keys, never its values."""
     if isinstance(reply, Mapping):
-        keys = [str(key)[:_SHAPE_KEY_CHARS] for key in list(reply)[:_SHAPE_KEYS]]
+        keys = []
+        for key in list(reply)[:_SHAPE_KEYS]:
+            text = str(key)
+            if (
+                len(text) > _SHAPE_KEY_CHARS
+                or not text.isprintable()
+                or _safe_text(text, optouts, secret, source_text_allowed) != text
+            ):
+                text = "<redacted>"
+            keys.append(text)
         return {"type": "object", "keys": keys}
     kind = (
         "array"
@@ -222,7 +233,6 @@ def _is_domain_handle(platform: str, handle: str) -> bool:
 def _on_handle_domain(host: str, handle: str) -> bool:
     """A Bluesky domain handle proves control of that domain and its subdomains."""
     domain = handle.casefold().strip(".")
-    host = host.removeprefix("www.")
     return bool(domain) and (host == domain or host.endswith(f".{domain}"))
 
 
@@ -421,7 +431,14 @@ def extract_records(
         claims = reply.get("claims") if isinstance(reply, Mapping) else None
         if isinstance(claims, list):
             break
-        shapes.append(reply_shape(reply))
+        shapes.append(
+            reply_shape(
+                reply,
+                optouts=optouts,
+                secret=secret,
+                source_text_allowed=source_text_allowed,
+            )
+        )
     else:
         raise InvalidExtractorClaims(
             "persona extractor returned an invalid claim list", shapes
