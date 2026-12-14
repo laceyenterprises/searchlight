@@ -1756,6 +1756,177 @@ def test_grok_stream_with_both_forms_reads_whole_messages_only(monkeypatch, tmp_
     assert cell["usage"] == {"input_tokens": 9, "output_tokens": 3}
 
 
+def _grok_search_step(call_id):
+    return {
+        "type": "tool_use",
+        "id": call_id,
+        "name": "Web search:",
+        "input": {"variant": "WebSearch", "backend": True},
+    }
+
+
+def _grok_step_result(call_id, action):
+    content = {"id": call_id, "status": "completed"}
+    if action is not None:
+        content["action"] = action
+    return {
+        "type": "user",
+        "message": {
+            "content": [
+                {
+                    "type": "tool_result",
+                    "tool_use_id": call_id,
+                    "content": json.dumps(content),
+                }
+            ]
+        },
+    }
+
+
+def _grok_assistant(blocks, stop_reason="tool_use"):
+    return {
+        "type": "assistant",
+        "message": {
+            "model": "grok-4.6",
+            "content": blocks,
+            "stop_reason": stop_reason,
+        },
+    }
+
+
+def _grok_answer():
+    return _grok_assistant(
+        [{"type": "text", "text": "Synthetic answer."}], stop_reason="end_turn"
+    )
+
+
+def test_grok_search_backend_page_reads_count_as_fetches(monkeypatch, tmp_path):
+    page = {"type": "open_page", "url": "https://example.com/page"}
+    events = [
+        _grok_init(),
+        _grok_assistant(
+            [
+                {
+                    "type": "server_tool_use",
+                    "id": "ws_s_call-1-0",
+                    "name": "web_search",
+                    "input": {"query": "synthetic query"},
+                },
+                {
+                    "type": "server_tool_use",
+                    "id": "ws_s_call-1-1",
+                    "name": "web_search",
+                    "input": {"query": "another synthetic query"},
+                },
+                _grok_search_step("ws_s_call-1-2"),
+            ]
+        ),
+        _grok_step_result("ws_s_call-1-2", page),
+        _grok_assistant([_grok_search_step("ws_s_call-1-3")]),
+        _grok_step_result("ws_s_call-1-3", page),
+        _grok_assistant([_grok_search_step("ws_s_call-1-4")]),
+        _grok_step_result("ws_s_call-1-4", page),
+        _grok_answer(),
+        _grok_result(
+            num_turns=1,
+            usage={"server_tool_use": {"web_search_requests": 2}},
+        ),
+    ]
+    cell = _grok_whole_cell(monkeypatch, tmp_path, events)
+    assert (cell["status"], cell["error_class"]) == ("ok", None)
+    assert cell["tool_counts"] == {"searches": 2, "fetches": 3, "turns": 1}
+
+
+def test_grok_search_step_without_an_open_page_result_counts_as_a_search(
+    monkeypatch, tmp_path
+):
+    events = [
+        _grok_init(),
+        _grok_assistant(
+            [
+                _grok_search_step("ws_s_call-2-0"),
+                _grok_search_step("ws_s_call-2-1"),
+                _grok_search_step("ws_s_call-2-2"),
+                _grok_search_step("ws_s_call-2-3"),
+            ]
+        ),
+        _grok_step_result("ws_s_call-2-0", {"type": "search", "query": "q"}),
+        _grok_step_result("ws_s_call-2-1", None),
+        # ws_s_call-2-2 never gets a result; ws_s_call-2-3's result is not JSON.
+        {
+            "type": "user",
+            "message": {
+                "content": [
+                    {
+                        "type": "tool_result",
+                        "tool_use_id": "ws_s_call-2-3",
+                        "content": "not json",
+                    }
+                ]
+            },
+        },
+        _grok_answer(),
+        _grok_result(num_turns=2),
+    ]
+    cell = _grok_whole_cell(monkeypatch, tmp_path, events)
+    assert (cell["status"], cell["error_class"]) == ("ok", None)
+    assert cell["tool_counts"] == {"searches": 4, "fetches": 0, "turns": 2}
+
+
+def test_grok_turns_come_from_num_turns_not_assistant_events(monkeypatch, tmp_path):
+    events = [
+        _grok_init(),
+        *[
+            _grok_assistant([{"type": "text", "text": f"Step {n}."}])
+            for n in range(3)
+        ],
+        _grok_answer(),
+        _grok_result(num_turns=1),
+    ]
+    cell = _grok_whole_cell(monkeypatch, tmp_path, events)
+    assert cell["status"] == "ok"
+    assert cell["tool_counts"]["turns"] == 1
+
+
+def test_grok_turns_fall_back_to_assistant_events_without_a_reported_count(
+    monkeypatch, tmp_path
+):
+    events = [
+        _grok_init(),
+        _grok_assistant([{"type": "text", "text": "Step."}]),
+        _grok_assistant([{"type": "text", "text": "Step."}]),
+        _grok_answer(),
+    ]
+    cell = _grok_whole_cell(monkeypatch, tmp_path, events)
+    assert cell["tool_counts"]["turns"] == 3
+    # A result with no integer num_turns does not replace the count either.
+    events.append(_grok_result(num_turns="3"))
+    cell = _grok_whole_cell(monkeypatch, tmp_path, events)
+    assert cell["tool_counts"]["turns"] == 3
+
+
+def test_grok_other_tools_still_trip_isolation_beside_search_steps(
+    monkeypatch, tmp_path
+):
+    events = [
+        _grok_init(),
+        _grok_assistant(
+            [
+                _grok_search_step("ws_s_call-3-0"),
+                {"type": "tool_use", "id": "toolu_5", "name": "bash", "input": {}},
+            ]
+        ),
+        _grok_step_result("ws_s_call-3-0", {"type": "open_page"}),
+        _grok_answer(),
+        _grok_result(num_turns=1),
+    ]
+    cell = _grok_whole_cell(monkeypatch, tmp_path, events)
+    assert (cell["status"], cell["error_class"]) == (
+        "failed",
+        "harness_capture_or_isolation",
+    )
+
+
 def test_grok_protocol_accepts_whole_message_events():
     from sew.insight.grok import _MessagesProtocol
 
