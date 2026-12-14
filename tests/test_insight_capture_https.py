@@ -1,11 +1,15 @@
-"""Plain-http citations are captured over https; rate limits get one retry."""
+"""Insight capture: https only, redirects and noscript, PDFs, rate limits and challenges."""
 
 from email.message import Message
 from io import BytesIO
+import sys
+import types
 from urllib.error import HTTPError
 
 import pytest
 
+from sew.gap import calibrate as gap
+from sew.gap.source_text import readable_text
 from sew.insight import capture
 
 LONG = "<html><body><p>" + "A page about ring buffers. " * 40 + "</p></body></html>"
@@ -13,7 +17,7 @@ LONG = "<html><body><p>" + "A page about ring buffers. " * 40 + "</p></body></ht
 
 class _Page(BytesIO):
     def __init__(self, body=LONG, content_type="text/html; charset=utf-8"):
-        super().__init__(body.encode())
+        super().__init__(body.encode() if isinstance(body, str) else body)
         self.headers = Message()
         self.headers["Content-Type"] = content_type
 
@@ -88,13 +92,223 @@ def test_http_citation_follows_the_vendors_https_redirect_with_an_explicit_port(
     assert opened == checked == [start, "https://factory.example.org:443/"]
 
 
-def test_redirect_to_plain_http_is_still_refused(transport):
+@pytest.mark.parametrize("location", ["ftp://factory.example.org/x", "https://user:pw@factory.example.org/x"])
+def test_redirect_to_another_scheme_or_credentials_is_still_refused(transport, location):
     routes, opened, _, _ = transport
     start = "https://factory.example.org/"
-    routes[start] = _error(start, 301, Location="http://factory.example.org/x")
+    routes[start] = _error(start, 301, Location=location)
     with pytest.raises(ValueError, match="HTTPS"):
         capture.capture_direct("http://factory.example.org/")
     assert opened == [start]
+
+
+def test_redirect_to_plain_http_is_upgraded_and_never_fetched_as_http(transport):
+    # A trailing-slash redirect that names http:// while the https form answers 200.
+    routes, opened, checked, _ = transport
+    start = "https://factory.example.org/a/b"
+    routes[start] = _error(start, 301, Location="http://factory.example.org/a/b/")
+    routes["https://factory.example.org/a/b/"] = _Page()
+    page = capture.capture_direct(start)
+    assert page["status"] == "captured"
+    assert page["resolved_url"] == "https://factory.example.org/a/b/"
+    assert opened == checked == [start, "https://factory.example.org/a/b/"]
+
+
+def test_redirect_upgrade_keeps_the_hop_limit(transport):
+    routes, opened, _, _ = transport
+    hops = gap.MAX_SOURCE_REDIRECTS
+    for n in range(hops + 2):
+        url = f"https://factory.example.org/{n}"
+        routes[url] = _error(url, 302, Location=f"http://factory.example.org/{n + 1}")
+    with pytest.raises(ValueError, match="redirects"):
+        capture.capture_direct("https://factory.example.org/0")
+    assert len(opened) == hops + 1
+
+
+NOSCRIPT_ARTICLE = (
+    "<html><head><title>Ring buffers</title></head><body><div id=app></div>"
+    "<noscript><article><h1>Ring buffers</h1><p>"
+    + "A ring buffer reuses one fixed block of memory. " * 30
+    + "</p></article></noscript></body></html>"
+)
+
+
+def test_article_only_inside_noscript_is_captured(transport):
+    routes, _, _, _ = transport
+    url = "https://spa.example.org/post"
+    routes[url] = _Page(NOSCRIPT_ARTICLE)
+    page = capture.capture_direct(url)
+    assert page["status"] == "captured"
+    assert "A ring buffer reuses one fixed block of memory." in page["text"]
+
+
+def test_noscript_notice_does_not_change_a_page_that_already_captures():
+    body = LONG.replace("<body>", "<body><noscript>Please enable JavaScript</noscript>")
+    assert readable_text(body, prefer_main=True) == readable_text(LONG, prefer_main=True)
+    page = capture._read_page(_Page(body), "https://example.org/")
+    assert page["text"] == readable_text(LONG, prefer_main=True)
+    assert "enable JavaScript" not in page["text"]
+
+
+def test_noscript_notice_alone_stays_near_empty():
+    html = "<html><body><noscript>Please enable JavaScript</noscript></body></html>"
+    page = capture._read_page(_Page(html), "https://example.org/")
+    assert (page["status"], page["reason"]) == ("capture_failed", "near_empty")
+
+
+def test_readable_text_defaults_are_unchanged():
+    html = "<body><p>Visible</p><noscript><p>Fallback</p></noscript></body>"
+    assert readable_text(html) == "Visible"
+    assert readable_text(html, include_noscript=True) == "Visible\nFallback"
+
+
+def _stub(target, delay="0"):
+    return (
+        f'<html><head><meta http-equiv="Refresh" content="{delay};url={target}">'
+        "<script>location.replace('/x')</script></head><body></body></html>"
+    )
+
+
+def test_meta_refresh_stub_is_followed_to_its_target(transport):
+    routes, opened, checked, _ = transport
+    start = "https://factory.example.org/old"
+    routes[start] = _Page(_stub("/new/path/"))
+    routes["https://factory.example.org/new/path/"] = _Page()
+    page = capture.capture_direct(start)
+    assert page["status"] == "captured"
+    assert "A page about ring buffers." in page["text"]
+    assert page["resolved_url"] == "https://factory.example.org/new/path/"
+    assert opened == checked == [start, "https://factory.example.org/new/path/"]
+
+
+def test_meta_refresh_to_http_is_upgraded(transport):
+    routes, opened, _, _ = transport
+    start = "https://factory.example.org/old"
+    routes[start] = _Page(_stub("http://factory.example.org/new/"))
+    routes["https://factory.example.org/new/"] = _Page()
+    assert capture.capture_direct(start)["status"] == "captured"
+    assert opened == [start, "https://factory.example.org/new/"]
+
+
+@pytest.mark.parametrize(
+    "content", ["5;url=/new", "5; URL='/new'", "0, /new", "1.5;url=/new"]
+)
+def test_meta_refresh_forms(content):
+    html = f'<meta http-equiv="refresh" content="{content}">'
+    assert capture.meta_refresh_target(html) == "/new"
+
+
+@pytest.mark.parametrize("content", ["6;url=/new", "30;url=/new", "0", "0;url=", "soon"])
+def test_meta_refresh_not_followed(content):
+    assert capture.meta_refresh_target(f'<meta http-equiv="refresh" content="{content}">') is None
+
+
+def test_slow_meta_refresh_is_not_followed(transport):
+    routes, opened, _, _ = transport
+    start = "https://factory.example.org/old"
+    routes[start] = _Page(_stub("/new/", delay="30"))
+    page = capture.capture_direct(start)
+    assert (page["status"], page["reason"]) == ("capture_failed", "near_empty")
+    assert opened == [start]
+
+
+def test_meta_refresh_on_a_page_with_prose_is_not_followed(transport):
+    routes, opened, _, _ = transport
+    start = "https://factory.example.org/old"
+    routes[start] = _Page(LONG.replace("<html>", _stub("/new/")[:6] + '<head><meta http-equiv="refresh" content="0;url=/new"></head>'))
+    assert capture.capture_direct(start)["status"] == "captured"
+    assert opened == [start]
+
+
+def test_meta_refresh_loop_stops_at_the_hop_limit(transport):
+    routes, opened, _, _ = transport
+    url = "https://factory.example.org/loop"
+    routes[url] = [_Page(_stub("/loop")) for _ in range(gap.MAX_SOURCE_REDIRECTS + 2)]
+    with pytest.raises(ValueError, match="redirects"):
+        capture.capture_direct(url)
+    assert opened == [url] * (gap.MAX_SOURCE_REDIRECTS + 1)
+
+
+def _fake_pypdf(monkeypatch, seen, text="Twelve jobs completed in the trial. " * 30):
+    class Page:
+        def extract_text(self):
+            return text
+
+    class Reader:
+        def __init__(self, stream):
+            seen.append(len(stream.getvalue()))
+            self.pages = [Page()]
+
+    monkeypatch.setitem(sys.modules, "pypdf", types.SimpleNamespace(PdfReader=Reader, __version__="0"))
+
+
+@pytest.mark.parametrize("content_type", ["application/pdf", "application/octet-stream"])
+def test_a_three_megabyte_pdf_is_read_and_parsed(monkeypatch, content_type):
+    seen = []
+    _fake_pypdf(monkeypatch, seen)
+    body = b"%PDF-1.4\n" + b"0" * 3_000_000
+    page = capture._read_page(_Page(body, content_type), "https://example.org/p.pdf")
+    assert page["status"] == "captured" and "Twelve jobs" in page["text"]
+    assert seen == [len(body)]
+
+
+def test_pdf_text_stays_capped_at_the_character_limit(monkeypatch):
+    _fake_pypdf(monkeypatch, [], text="x" * (gap.SOURCE_CAPTURE_LIMIT + 5000))
+    page = capture._read_page(_Page(b"%PDF-1.4\n", "application/pdf"), "https://example.org/p.pdf")
+    assert len(page["text"]) == gap.SOURCE_CAPTURE_LIMIT
+
+
+@pytest.mark.parametrize("content_type", ["application/pdf", "application/octet-stream"])
+def test_a_pdf_over_the_byte_limit_is_pdf_too_large(monkeypatch, content_type):
+    seen = []
+    _fake_pypdf(monkeypatch, seen)
+    body = b"%PDF-1.4\n" + b"0" * capture.PDF_CAPTURE_LIMIT
+    page = capture._read_page(_Page(body, content_type), "https://example.org/p.pdf")
+    assert (page["status"], page["reason"]) == ("capture_failed", "pdf_too_large")
+    assert seen == []
+
+
+@pytest.mark.parametrize("content_type", ["text/html", "text/plain"])
+def test_html_and_text_keep_the_smaller_limit(content_type):
+    body = b"a" * (gap.SOURCE_CAPTURE_LIMIT + 1)
+    with pytest.raises(ValueError, match="capture limit"):
+        capture._read_page(_Page(body, content_type), "https://example.org/")
+
+
+def test_an_untyped_non_pdf_body_keeps_the_smaller_limit():
+    body = b"a" * (gap.SOURCE_CAPTURE_LIMIT + 1)
+    with pytest.raises(ValueError, match="capture limit"):
+        capture._read_page(_Page(body, "application/octet-stream"), "https://example.org/")
+
+
+def test_a_missing_pdf_reader_is_recorded_as_such(monkeypatch):
+    monkeypatch.setitem(sys.modules, "pypdf", None)
+    page = capture._read_page(_Page(b"%PDF-1.4\n", "application/pdf"), "https://example.org/p.pdf")
+    assert page["reason"] == "pdf_reader_missing"
+    with pytest.raises(ImportError):
+        capture.pdf_reader_info()
+
+
+@pytest.mark.parametrize(
+    "code,header",
+    [(429, "x-vercel-mitigated"), (403, "cf-mitigated"), (429, "CF-Mitigated"), (503, "x-vercel-mitigated")],
+)
+def test_a_marked_challenge_is_recorded_at_once_without_a_retry(transport, code, header):
+    routes, opened, _, sleeps = transport
+    url = "https://example.org/guarded"
+    routes[url] = [_error(url, code, **{header.replace("-", "_"): "challenge"}), _Page()]
+    page = capture.capture_direct(url)
+    assert (page["status"], page["reason"]) == ("capture_failed", "bot_challenge")
+    assert page["resolved_url"] == url
+    assert opened == [url] and sleeps == []
+
+
+def test_a_plain_429_then_200_still_captures(transport):
+    routes, opened, _, sleeps = transport
+    url = "https://example.org/limited"
+    routes[url] = [_error(url, 429, x_vercel_mitigated="deny"), _Page()]
+    assert capture.capture_direct(url)["status"] == "captured"
+    assert opened == [url, url] and sleeps == [4]
 
 
 def test_https_failure_is_recorded_as_before(transport):

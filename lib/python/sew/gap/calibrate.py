@@ -143,10 +143,31 @@ def _capture_source_direct(url):
     return _with_source_response(url, lambda response, _: _source_text(response))
 
 
-def _with_source_response(url, read_response):
+class SourceRedirect(Exception):
+    """Raised by a response reader to continue at ``url`` as one more redirect hop."""
+
+    def __init__(self, url):
+        super().__init__(url)
+        self.url = url
+
+
+class SourceTooLarge(ValueError):
+    """The body exceeds its capture limit; ``head`` holds the bytes read first."""
+
+    def __init__(self, message="source exceeds capture limit", head=b""):
+        super().__init__(message)
+        self.head = head
+
+
+def _with_source_response(url, read_response, *, rewrite_url=None):
     # Redirects are followed by hand so every hop passes the same HTTPS and
     # public-address checks: a correct citation of a moved or versioned page
     # (docs ".../enterprise-server@latest/..." answers 302) is not unsupported.
+    # ``rewrite_url`` (off by default) maps every redirect target before the
+    # next hop, so a caller that never fetches plaintext can upgrade it. The
+    # checks below still run on the rewritten URL, and hops share one limit.
+    # A reader may raise SourceRedirect to follow a target it found in the body.
+    rewrite = rewrite_url or (lambda target: target)
     for _hop in range(MAX_SOURCE_REDIRECTS + 1):
         parsed = urlsplit(url)
         if (
@@ -159,6 +180,8 @@ def _with_source_response(url, read_response):
         try:
             with _open_source(url, user_agent="Agent-OS-SEW-GAP/0.1") as response:
                 return read_response(response, url)
+        except SourceRedirect as redirect:
+            url = rewrite(urljoin(url, redirect.url))
         except HTTPError as exc:
             location = (
                 exc.headers.get("Location") if exc.code in REDIRECT_CODES else None
@@ -166,7 +189,7 @@ def _with_source_response(url, read_response):
             exc.close()
             if not location:
                 raise
-            url = urljoin(url, location)
+            url = rewrite(urljoin(url, location))
     raise ValueError(f"source exceeds {MAX_SOURCE_REDIRECTS} redirects")
 
 
@@ -182,11 +205,11 @@ def _open_source(url, *, user_agent):
     return _open_reachability_request(request, target, 30)
 
 
-def _source_bytes(response):
-    data = response.read(SOURCE_CAPTURE_LIMIT + 1)
-    if len(data) > SOURCE_CAPTURE_LIMIT:
-        raise ValueError("source exceeds capture limit")
-    return _decode_content(data, response.headers.get("Content-Encoding"))
+def _source_bytes(response, *, limit=SOURCE_CAPTURE_LIMIT):
+    data = response.read(limit + 1)
+    if len(data) > limit:
+        raise SourceTooLarge(head=data[:1024])
+    return _decode_content(data, response.headers.get("Content-Encoding"), limit=limit)
 
 
 def _source_text(response):
@@ -207,7 +230,7 @@ def _decode_source_text(data, headers):
     return text, declared
 
 
-def _decode_content(data, encoding):
+def _decode_content(data, encoding, *, limit=SOURCE_CAPTURE_LIMIT):
     """Undo a gzip or deflate transfer, keeping the capture limit after decoding.
 
     Some servers compress whatever the request asks for: www.python.org answers
@@ -224,11 +247,11 @@ def _decode_content(data, encoding):
     for wbits in (31,) if "gzip" in encoding else (15, -15):
         decoder = zlib.decompressobj(wbits)
         try:
-            decoded = decoder.decompress(data, SOURCE_CAPTURE_LIMIT + 1)
+            decoded = decoder.decompress(data, limit + 1)
         except zlib.error:
             continue
-        if len(decoded) > SOURCE_CAPTURE_LIMIT or decoder.unconsumed_tail:
-            raise ValueError("source exceeds capture limit")
+        if len(decoded) > limit or decoder.unconsumed_tail:
+            raise SourceTooLarge(head=decoded[:1024])
         if not decoder.eof:
             raise ValueError(f"incomplete {encoding} source")
         # Strict single-stream policy: never silently discard another gzip

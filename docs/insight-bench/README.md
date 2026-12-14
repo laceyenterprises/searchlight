@@ -488,19 +488,38 @@ studies by their summary's `schema`, so rebuilding the site adds the study with 
 
 ## Grading
 
-The verifier captures each cited page once with a bounded fetch (`insight-verify-v3`). A
+The verifier captures each cited page once with a bounded fetch (`insight-verify-v4`). A
 citation with an `http://` URL is fetched at the `https://` URL of the same host, path and
 query, with a port only when a non-default one was cited, because some search vendors return
-`http://` for pages served over HTTPS. The capture never requests plaintext, and every redirect
-hop keeps the HTTPS and public-address checks. `resolved_url` records the URL actually fetched.
+`http://` for pages served over HTTPS. Every redirect target, including one that names
+`http://`, is upgraded the same way before the next hop. The capture never requests plaintext,
+and every hop keeps the HTTPS, credential and public-address checks and the limit of 5
+redirects. `resolved_url` records the URL actually fetched.
+
+A page that classifies as `near_empty` gets two more chances, with no script run. First, its
+text is extracted again with `<noscript>` content included, since some pages keep the whole
+article in that fallback, and that text is used if it captures. Second, a meta refresh of at
+most 5 seconds with a URL is followed as one more redirect hop (same upgrade, checks and
+limit). Pages that already capture keep exactly the same text.
+
+PDFs need the optional reader: **install `searchlight[pdf]` before grading, because insight
+`grade` and `regrade` refuse to start without it.** The grading metadata records the reader
+and its version. PDF bytes are read up to 20,000,000 bytes (declared PDFs and `%PDF-` bodies);
+a larger one is `pdf_too_large`. The extracted text is capped at 2,000,000 characters, and
+HTML and text keep the 2,000,000-byte limit. Inside the capture, a missing reader is
+`pdf_reader_missing` and a corrupt or image-only PDF is `pdf_unreadable`.
+
 A rate-limited page (HTTP 429) is retried once after its `Retry-After` wait, capped at 8
 seconds and 4 when the header is absent or unreadable. A second 429 is recorded as `http_429`.
-GAP's own capture is unchanged. A verify record is reused only when its `insight-verify`
-version and digest both match, so a regrade under v3 never reuses v2 verdicts. Install `searchlight[pdf]`
-to extract text from PDFs. Missing PDF support, unreadable PDFs, block, login and consent
-pages, and captures with fewer than 500 characters of main text get a capture-failure reason.
-The verifier skips those pages and their claims earn no credit. Captures are kept in the
-local grading cache. A fresh grading directory permits a new capture.
+A response marked `x-vercel-mitigated: challenge` or `cf-mitigated: challenge` is a bot
+challenge, not a rate limit: it is recorded as `bot_challenge` at once, whatever its status,
+with no retry. GAP's own capture is unchanged. A verify record is reused only when its
+`insight-verify` version and digest both match, and a page capture only when its version
+matches, so a regrade under v4 never reuses v3 captures or verdicts. Unreadable PDFs, block,
+login and consent pages, bot challenges, and captures with fewer than 500 characters of main
+text get a capture-failure reason. The verifier skips those pages and their claims earn no
+credit. Captures are kept in the local grading cache. A fresh grading directory permits a new
+capture.
 
 Google grounding links are followed during grading, as soon as their citations are known.
 Run grading within seven days of the cell date. If grading starts later and needs a fresh

@@ -68,8 +68,9 @@ def test_pdf_capture_without_extra(monkeypatch):
     page = capture._read_page(
         Response(_pdf(), "application/pdf"), "https://fixture.example/trial.pdf"
     )
-    assert capture.page_capture_status(page) == "capture_failed: pdf_unreadable"
+    assert capture.page_capture_status(page) == "capture_failed: pdf_reader_missing"
     assert page["text"] is None
+    assert capture._pdf_capture(_pdf())["reason"] == "pdf_reader_missing"
 
 
 @pytest.mark.parametrize(
@@ -849,12 +850,12 @@ def test_resume_assigns_all_cluster_workers_to_the_only_unfinished_question(tmp_
     assert assigned == [4]
 
 
-def test_a_v2_verify_record_is_not_reused_under_v3(tmp_path):
+def test_a_v2_verify_record_is_not_reused_under_v4(tmp_path):
     url = "https://a.example/1"
     run, _, _ = _grade(tmp_path)
     path = run / "grading/verify" / f"{report._verify_key(url)}.json"
     record = read_json(path)
-    assert record["version"] == grade.VERIFY_VERSION == "insight-verify-v3"
+    assert record["version"] == grade.VERIFY_VERSION == "insight-verify-v4"
     page = read_json(run / "grading/pages" / f"{report._verify_key(url)}.json")
     texts = sorted(record["verdicts"])
     # The record exactly as v2 wrote it: same page, same claims, old digest and pin.
@@ -882,7 +883,7 @@ def test_a_v2_verify_record_is_not_reused_under_v3(tmp_path):
     assert fresh["version"] == grade.VERIFY_VERSION
     assert fresh["verdicts"] != stale["verdicts"]
 
-    # A v3 record whose digest matches is still reused.
+    # A v4 record whose digest matches is still reused.
     write_json(path, {**fresh, "verdicts": {text: 0 for text in texts}})
     grade.grade_run(
         run,
@@ -895,3 +896,57 @@ def test_a_v2_verify_record_is_not_reused_under_v3(tmp_path):
         progress=None,
     )
     assert set(read_json(path)["verdicts"].values()) == {0}
+
+
+def test_a_v3_page_capture_is_captured_again_under_v4(tmp_path):
+    url = "https://a.example/1"
+    run, _, _ = _grade(tmp_path)
+    path = run / "grading/pages" / f"{report._verify_key(url)}.json"
+    stale = {**read_json(path), "version": "insight-verify-v3", "text": "stale v3 capture"}
+    write_json(path, stale)
+    calls = []
+
+    def capture_page(page_url):
+        calls.append(page_url)
+        return PAGES[page_url]
+
+    grade.grade_run(
+        run,
+        extractor=lambda: FakeModel([]),
+        judge=lambda: FakeModel([]),
+        capture=capture_page,
+        seed=7,
+        workers=1,
+        set_root=tmp_path,
+        progress=None,
+    )
+    assert url in calls
+    fresh = read_json(path)
+    assert fresh["version"] == grade.VERIFY_VERSION == "insight-verify-v4"
+    assert fresh["text"] != "stale v3 capture"
+
+
+def test_grading_refuses_to_start_without_the_pdf_reader(tmp_path, monkeypatch):
+    plan, _ = _run(tmp_path)
+    run = Path(plan["run_dir"])
+    monkeypatch.setitem(sys.modules, "pypdf", None)
+    monkeypatch.setattr(grade, "pdf_reader_info", capture.pdf_reader_info)  # The real check.
+    for action, options in ((grade.grade_run, {}), (grade.regrade_run, {"extraction_version": "extract-v2"})):
+        with pytest.raises(grade.InsightError, match=r"'pdf' extra.*searchlight\[pdf\]"):
+            action(
+                run,
+                extractor=lambda: FakeModel([]),
+                judge=lambda: FakeModel([]),
+                capture=lambda url: pytest.fail("captured without a PDF reader"),
+                set_root=tmp_path,
+                progress=None,
+                **options,
+            )
+    assert not (run / "grading").exists()
+
+
+def test_grading_records_the_pdf_reader(tmp_path, monkeypatch):
+    monkeypatch.setattr(grade, "pdf_reader_info", lambda: {"name": "pypdf", "version": "9.9.9"})
+    run, _, _ = _grade(tmp_path)
+    meta = read_json(run / "grading/grading.json")
+    assert meta["pdf_reader"] == {"name": "pypdf", "version": "9.9.9"}

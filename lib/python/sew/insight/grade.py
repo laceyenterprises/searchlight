@@ -41,6 +41,7 @@ from .capture import (
     classify_text,
     is_grounding_redirect,
     page_capture_status,
+    pdf_reader_info,
 )
 from .catalog import _STOPWORDS, InsightError, InsightSet, load_set
 from .receipts import is_truncated_receipt, read_cell
@@ -48,7 +49,7 @@ from .run import RUN_VERSION, now, read_cells, read_json, write_json
 
 GRADE_VERSION = "insight-grade-v1"
 CLUSTER_VERSION = "insight-cluster-v6"
-VERIFY_VERSION = "insight-verify-v3"
+VERIFY_VERSION = "insight-verify-v4"
 EXTRACT_V1 = "extract-v1"
 EXTRACT_V2 = "extract-v2"
 EXTRACT_VERSIONS = (EXTRACT_V1, EXTRACT_V2)
@@ -1307,6 +1308,21 @@ def _grade_meter(meta: dict) -> dict:
     )
 
 
+def require_pdf_reader() -> dict[str, str]:
+    """The PDF reader that will extract cited PDFs, or a clear error.
+
+    Without it every cited PDF would be recorded as unverifiable and the cause
+    would be invisible, so grading refuses to start.
+    """
+    try:
+        return pdf_reader_info()
+    except ImportError as exc:
+        raise InsightError(
+            "grading needs a PDF reader to verify cited PDFs; install the 'pdf' extra "
+            "(pip install 'searchlight[pdf]') and grade again"
+        ) from exc
+
+
 def grade_run(
     run_dir: Path,
     *,
@@ -1328,6 +1344,7 @@ def grade_run(
     max_model_calls: int | None = None,
 ) -> dict[str, Any]:
     """Grade a run. ``extractor`` and ``judge`` build one model per worker thread."""
+    pdf_reader = require_pdf_reader()  # Before any tree is created or page captured.
     manifest = read_json(run_dir / "manifest.json")
     iset = insight_set or load_set(manifest["set_id"], set_root)
     if iset.set_id != manifest["set_id"] or iset.sha256 != manifest["set_sha256"]:
@@ -1420,6 +1437,14 @@ def grade_run(
                         "answer rendering version changed; regrade in a new tree"
                     )
         meta["answer_render_version"] = answers.VERSION
+        # A tree says which reader produced its PDF text; a later resume with
+        # another reader keeps the earlier one on record.
+        if meta.get("pdf_reader") not in (None, pdf_reader):
+            meta["pdf_readers_earlier"] = [
+                *meta.get("pdf_readers_earlier", []),
+                meta["pdf_reader"],
+            ]
+        meta["pdf_reader"] = pdf_reader
         initial_models = {"extractor": extractor(), "judge": judge()}
         requests = {
             kind: _request_identity(instance)

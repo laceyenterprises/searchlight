@@ -61,6 +61,17 @@ def _isolated_codex_home(
     monkeypatch.setenv("CODEX_HOME", str(tmp_path_factory.mktemp("codex-home")))
 
 
+@pytest.fixture(autouse=True)
+def _stub_pdf_reader_check(monkeypatch: pytest.MonkeyPatch):
+    """Grading refuses to start without the optional ``pdf`` extra; most tests
+    use a fake capture and do not need it. Tests of the check restore the real one."""
+    from sew.insight import grade
+
+    monkeypatch.setattr(
+        grade, "pdf_reader_info", lambda: {"name": "pypdf", "version": "test-stub"}
+    )
+
+
 @pytest.fixture
 def agent_os_host(tmp_path, monkeypatch):
     """Host seam fixture for existing tests that exercise broker-based harnesses."""
