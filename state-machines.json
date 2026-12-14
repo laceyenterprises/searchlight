@@ -780,7 +780,7 @@
       "field": "insight/run.py COMPLETE; insight cell status",
       "owner": "tools/searchlight",
       "disposition": "owned/derived",
-      "reason": "Insight cells are stored result snapshots. Resume skips completed cells and archives interrupted zero-cost subscription receipts before collecting those cells again. A pending reservation or unreconciled paid submission blocks other runs of the same set in the same runs directory. Recover the original reservation before resuming and record verified spend for ambiguous paid submissions. November comparisons admit new cells only on the saved UTC study date. Empty and refused cells count against coverage. A staged response body that lost its receipt is recovered as a status=error cell with error_class recovered_staged_response and an uncertain submission, never as interrupted_submission; it reuses the existing error status and adds no state. Topic recovery uses the ledger's pending reservation to finish a staged receipt and settle its hold before checking the spend cap or releasing a confirmed unbilled hold. Legacy stages for arms outside the current plan are retained with a warning."
+      "reason": "Insight cells are stored result snapshots. Resume skips completed cells and makes receipts with error_class interrupted_submission or interrupted_before_submission eligible for collection again when cost.basis is subscription and cost.usd is zero. It saves the old receipt in cell-history before removing it from the active cells. The next attempt writes its own result snapshot. A pending reservation or unreconciled paid submission blocks other runs of the same set in the same runs directory. Recover the original reservation before resuming and record verified spend for ambiguous paid submissions. November comparisons admit new cells only on the saved UTC study date. Empty and refused cells count against coverage. A staged response body that lost its receipt is recovered as a status=error cell with error_class recovered_staged_response and an uncertain submission, never as interrupted_submission; it reuses the existing error status and adds no state. Topic recovery uses the ledger's pending reservation to finish a staged receipt and settle its hold before checking the spend cap or releasing a confirmed unbilled hold. Legacy stages for arms outside the current plan are retained with a warning."
     },
     {
       "field": "EVALUATION_OUTCOMES; gap/brief_grade.py status; agreement measured/not_measured; verify JUnit statuses",
@@ -907,8 +907,8 @@
       "outcome = spawn_and_capture(argv, prompt=prompt, cwd=cwd, env=child_env, limits=LiveLimits(timeout_seconds, min(30, timeout_seconds), max_total_tokens), protocol=protocol)",
       "outcome.exit_code != 0",
       "outcome.spawn_errno in PRELAUNCH_RETRY_ERRNOS",
-      "outcome.spawn_errno is not None",
       "outcome.spawn_errno is None",
+      "outcome.spawn_errno is not None",
       "outcome.spawn_error is None",
       "rate_info.get('status') == 'rejected'",
       "str(result.get('api_error_status')) == '429'"

@@ -329,8 +329,10 @@ enforces these rules:
      it settles a saved receipt once or retains the estimate for an ambiguous cell. An async receipt
      preserves the vendor run handle when available. Definite pre-send failures are uncharged and
      remain eligible on resume.
-   - Resume archives interrupted $0 subscription receipts in `cell-history/` and collects those
-     cells again. The run summary and report count the archived receipts.
+   - Resume can collect a $0 subscription cell again when its receipt records
+     `interrupted_submission` or `interrupted_before_submission`. It saves the old receipt
+     in `cell-history/` before removing it from the active cells. The run summary and report
+     count the archived receipts.
    - An ambiguous paid submission stops the run. The runner blocks other runs of the same set in the
      same runs directory while a reservation is pending or spend is unreconciled. If a process
      interrupted the run, repeat the original command with `--run RUN` using the original run ID

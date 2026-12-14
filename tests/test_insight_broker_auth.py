@@ -154,7 +154,11 @@ def test_insight_run_validates_broker_provider_for_retrieval_without_writer(tmp_
         assert args.func(args) == 0
         assert seen == [{"writer": None, "claude_broker_provider": "claude-code-corp"}]
     else:
-        with pytest.raises(cli.SchemaError, match="requires broker auth and claude-code"):
+        with pytest.raises(
+            cli.SchemaError,
+            match="^--claude-broker-provider requires broker auth "
+            "and at least one claude-code harness$",
+        ):
             args.func(args)
         assert not seen
 
@@ -184,7 +188,11 @@ def test_provider_flag_rejects_account_or_wrong_harness(tmp_path, monkeypatch, f
         "insight", "grade", "--run", plan["run_dir"],
         "--claude-broker-provider", "claude-code-corp", *flags,
     ])
-    with pytest.raises(cli.SchemaError, match="requires broker auth and a claude-code harness"):
+    with pytest.raises(
+        cli.SchemaError,
+        match="^--claude-broker-provider requires broker auth "
+        "and at least one claude-code harness$",
+    ):
         args.func(args)
 
 

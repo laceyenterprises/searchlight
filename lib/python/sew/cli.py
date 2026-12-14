@@ -1249,7 +1249,8 @@ def _insight_run_locked(args, plan):
     )
     if args.claude_broker_provider and not (claude_writer or claude_arms):
         raise SchemaError(
-            "--claude-broker-provider requires broker auth and claude-code harnesses"
+            "--claude-broker-provider requires broker auth "
+            "and at least one claude-code harness"
         )
     provider = (
         broker_auth.require_claude_provider(args.claude_broker_provider)
@@ -1325,7 +1326,8 @@ def _insight_grade_locked(args, run_dir, deadline):
     uses_claude = CLAUDE_CODE_SPEC.id in {args.extractor_harness, args.judge_harness}
     if args.claude_broker_provider and (selected_auth != "broker" or not uses_claude):
         raise SchemaError(
-            "--claude-broker-provider requires broker auth and claude-code harnesses"
+            "--claude-broker-provider requires broker auth "
+            "and at least one claude-code harness"
         )
     provider = (
         broker_auth.require_claude_provider(args.claude_broker_provider)
