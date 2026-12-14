@@ -43,6 +43,7 @@ DEFAULT_JUDGE_TIMEOUT_SECONDS = 300.0
 PRELAUNCH_RETRY_ERRNOS = frozenset({errno.EAGAIN, errno.ENOMEM})
 MAX_BOOT_RETRIES = 2
 MAX_BROKER_RETRIES = 3
+MAX_BROKER_ATTEMPT_SECONDS = 30
 # A harness call that ends in one of these may pass on another try. Insight and
 # topic ``_ask`` give it one more attempt; the grade sweeps try a failed step once more.
 HARNESS_RETRY_REASONS = frozenset({"timed_out", "process_failed"})
@@ -452,13 +453,17 @@ class HarnessJudgeTransport:
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 self._fail("timed_out")
+            delay = bounded_exponential_delay(retry, base_seconds=0.5, max_seconds=4)
+            attempt_budget = remaining
+            if retry < MAX_BROKER_RETRIES and delay < remaining:
+                attempt_budget -= delay
             try:
-                return fetch(remaining)
+                # A stuck worker must leave time for backoff, recovery and the judge.
+                return fetch(min(MAX_BROKER_ATTEMPT_SECONDS, attempt_budget / 2))
             except broker_auth.BrokerAuthError as exc:
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     self._fail("timed_out")
-                delay = bounded_exponential_delay(retry, base_seconds=0.5, max_seconds=4)
                 if (
                     not exc.transient
                     or retry >= MAX_BROKER_RETRIES

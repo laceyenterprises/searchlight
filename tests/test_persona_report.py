@@ -3,8 +3,10 @@
 from pathlib import Path
 import shlex
 import shutil
+import sqlite3
 import subprocess
 import sys
+from contextlib import closing
 
 import pytest
 import yaml
@@ -593,3 +595,27 @@ def test_unreconciled_spend_is_reported_per_arm_next_to_spent(graded_run, study)
     assert "| `exa.people` | $5.000 | $0.000 | $0.000 |" in text
     assert "at their reserved amount" in text
     assert "Run spend outside saved cells is excluded." in report._methodology(summary)
+
+
+def test_report_and_publish_read_a_pre_dispatch_ledger(graded_run, tmp_path):
+    run, _, optout = graded_run
+    path = run / "spend.sqlite3"
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute("DROP TABLE grading_dispatch")
+        db.execute("DROP TABLE run_cell_attempts")
+        db.execute(
+            "INSERT INTO attempts (operation, reserved_units) VALUES ('exa.search', 125000000)"
+        )
+    before = path.read_bytes()
+    offline = write_report(run, optout_path=optout)
+    public = publish(run, tmp_path / f"{DAY}-historical-persona", optout_path=optout)
+    for bundle in (offline, public):
+        rows = read_json(bundle / "summary.json")["spend_by_arm"]
+        exa = next(row for row in rows if row["arm"] == "exa.search")
+        assert exa["spent_usd"] >= 5.125
+        assert exa["unreconciled_usd"] == 0.125
+        assert (
+            "older grading attempts without those links"
+            in (bundle / "REPORT.md").read_text()
+        )
+    assert path.read_bytes() == before

@@ -102,13 +102,17 @@ class ArmError(PersonaError):
     ``stage`` and ``timeout_seconds`` are content-free detail for the saved step:
     where the call failed (``search``, ``post_step``, ``extract``, ``poll`` or
     ``timeout``) and, for a timeout, the limit that elapsed. An error raised
-    before any request leaves ``stage`` unset.
+    before any request leaves ``stage`` unset. ``provider_response`` marks an
+    HTTP error status.
     """
 
-    def __init__(self, message, *, stage=None, timeout_seconds=None):
+    def __init__(
+        self, message, *, stage=None, timeout_seconds=None, provider_response=False
+    ):
         super().__init__(message)
         self.persona_stage = stage
         self.timeout_seconds = timeout_seconds
+        self.provider_response = provider_response
 
 
 @dataclass(frozen=True)
@@ -491,7 +495,11 @@ class StructuredArms:
                 )
             raise ArmError(f"structured provider {error}", stage=stage)
         if not 200 <= response.status_code < 300:
-            raise ArmError(f"structured provider HTTP {response.status_code}", stage=stage)
+            raise ArmError(
+                f"structured provider HTTP {response.status_code}",
+                stage=stage,
+                provider_response=True,
+            )
         if not isinstance(response.body, Mapping):
             raise ArmError("structured provider returned invalid JSON", stage=stage)
         return response.body

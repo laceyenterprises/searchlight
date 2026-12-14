@@ -113,10 +113,23 @@ class StudyLedger:
     @classmethod
     def run_balances(cls, path: Path) -> dict[str, tuple[Decimal, Decimal]]:
         """Read run spend by ledger operation without creating or changing the ledger."""
-        with closing(sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)) as db:
-            return cls._run_balances(
-                db, "", "NOT EXISTS (SELECT 1 FROM grading_dispatch WHERE attempt_id = id)",
+        with (
+            closing(
+                sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)
+            ) as db,
+            db,
+        ):
+            db.execute("BEGIN")
+            linked = db.execute(
+                "SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = 'grading_dispatch'"
+            ).fetchone()
+            # Historical grading charges lack links and remain in their operation totals.
+            where = (
+                "NOT EXISTS (SELECT 1 FROM grading_dispatch WHERE attempt_id = id)"
+                if linked
+                else "1"
             )
+            return cls._run_balances(db, "", where)
 
     def reservation_total(self, attempts: Iterable[int]) -> Decimal:
         """Return the charges or outstanding bounds for a call's linked attempts."""

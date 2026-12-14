@@ -4,14 +4,16 @@ from datetime import date
 from decimal import Decimal
 import json
 from pathlib import Path
+import subprocess
+from types import SimpleNamespace
 
 import pytest
 from conftest import FakeModel, Transport
 
-from sew import cli
+from sew import broker_auth, cli, judge_transport
 from sew.catalog import module_root
 from sew.judge_transport import JudgeTransportError
-from sew.persona import billing, research, run as bench
+from sew.persona import billing, capture, public_page, research, run as bench
 from sew.persona.arms import evidence
 from sew.persona.arms.search import Evidence, SearchResult
 from sew.persona.arms.structured import AlexandriaTool, ArmError, ArmResult
@@ -1587,10 +1589,30 @@ def test_a_transport_failure_is_a_writer_error_not_an_invalid_reply(inputs):
 
 
 def test_query_writer_unavailable_is_kept_for_no_writer(inputs):
-    result = _saved_cell(inputs, "discovery", WRITER_ARM)
+    resolver = CredentialResolver(environ={"SEW_PARALLEL_WEB_API_KEY": "fixture-key"})
+    result = _saved_cell((*inputs[:3], resolver), "discovery", WRITER_ARM)
     assert result["steps"] == [
         {"arm": WRITER_ARM, "status": "unavailable", "reason": "query_writer_unavailable"}
     ]
+
+
+def test_missing_parallel_key_takes_precedence_over_writer_availability(inputs):
+    plan, credentials, cell, fake, model, directory = _writer_setup(inputs, [])
+    del credentials.credentials[plan.profiles[WRITER_ARM].credential]
+    bench._run_task(
+        plan,
+        cell,
+        StudyLedger(directory, max_usd=plan.cap),
+        credentials,
+        _Unexpected(),
+        model,
+        None,
+    )
+    saved = bench.read_json(bench.cell_path(directory, cell, WRITER_ARM))
+    assert saved["steps"] == [
+        {"arm": WRITER_ARM, "status": "unavailable", "reason": "missing_credential"}
+    ]
+    assert not fake.seen
 
 
 # --- PRBFIX-02: failed steps explain themselves ---
@@ -1699,6 +1721,51 @@ def test_a_timeout_step_saves_the_limit_that_elapsed():
         "stage": "timeout",
         "timeout_seconds": 300,
     }
+
+
+def test_structured_http_error_preserves_the_poll_stage(inputs):
+    resolver = CredentialResolver(environ={"SEW_PARALLEL_WEB_API_KEY": "fixture-key"})
+    plan = plan_for((*inputs[:3], resolver))
+    arm = "parallel.task"
+    credentials = bench.credentials_for(resolver, plan.profiles)
+    cell = next(cell for cell in plan.cells if cell.task == "org_signals")
+    query = bench._task_request(plan, cell, credentials)
+    meter = billing.Meter(
+        StudyLedger(plan.directory, max_usd=plan.cap), arm, plan.arm_cap, DAY
+    )
+
+    class ProviderUnavailable(Transport):
+        def request(self, method, url, *, headers, json_body, timeout_seconds):
+            if method == "POST":
+                return HttpResponse(200, {"run_id": "fixture-run", "status": "queued"})
+            return HttpResponse(503, {"private": "PLANTED"})
+
+    def execute(step):
+        return bench._execute_step(
+            plan,
+            cell,
+            step,
+            meter,
+            ProviderUnavailable(),
+            None,
+            credentials,
+            query,
+            None,
+            lambda _: None,
+            writer_blocked=False,
+        )
+
+    result = bench._cell_result(plan, cell, arm, execute, meter, credentials)
+    assert result["steps"] == [
+        {
+            "arm": arm,
+            "status": "failed",
+            "reason": "arm_error",
+            "error_class": "ProviderError",
+            "stage": "poll",
+        }
+    ]
+    assert "PLANTED" not in json.dumps(result)
 
 
 def test_a_returned_timeout_carries_its_limit_through_the_cell():
@@ -1862,6 +1929,22 @@ def test_dry_run_never_resolves_or_flags_configured_vault_references(inputs, mon
     assert blocked["discovery", "brave.search"]["reason"] == "missing_credential"
 
 
+def test_dry_run_lists_brave_blocked_by_a_governed_lease(inputs, monkeypatch):
+    resolver = CredentialResolver(
+        environ={"SEW_MODE": "agent-os", "SEW_BRAVE_CREDENTIAL_LEASE": "fixture-brave"}
+    )
+    assert resolver.locally_available("brave", allow_unresolved=True)
+    assert (
+        "brave"
+        not in bench.credentials_for(resolver, plan_for(inputs).profiles).credentials
+    )
+    monkeypatch.setattr(
+        CredentialResolver, "resolve", lambda *_: pytest.fail("dry run resolved a key")
+    )
+    blocked = _blocked(plan_for((*inputs[:3], resolver)))
+    assert blocked["discovery", "brave.search"]["reason"] == "missing_credential"
+
+
 def test_dry_run_prints_the_known_blocked_cells(inputs, monkeypatch, capsys):
     study, directory, seed, _ = _with_x_accounts(inputs)
     monkeypatch.setattr("sew.persona.catalog.load_set", lambda _: study)
@@ -1876,3 +1959,105 @@ def test_dry_run_prints_the_known_blocked_cells(inputs, monkeypatch, capsys):
     assert {
         (row["task"], row["arm"], row["reason"]) for row in output["known_blocked"]
     } >= {("metrics", "firecrawl.structured", "tool_not_approved")}
+
+
+def test_truth_resumes_a_transient_read_once_and_keeps_other_checkpoints(
+    inputs, monkeypatch
+):
+    study, directory, _, resolver = inputs
+    directory.mkdir()
+    creator = study.panel[0]
+    transient = "https://example.org/transient"
+    permanent = "https://example.org/permanent"
+    interrupted = "https://example.org/interrupted"
+    panel = (
+        replace(
+            creator,
+            accounts=(
+                replace(creator.accounts[0], public_url=transient),
+                PublicAccount("newsletter", "same-page", public_url=transient),
+                PublicAccount("newsletter", "permanent", public_url=permanent),
+                PublicAccount("newsletter", "interrupted", public_url=interrupted),
+            ),
+        ),
+    )
+    study = replace(study, panel=panel)
+    day = DAY.isoformat()
+    checkpoint = directory / "public-pages.json"
+    bench.atomic_write_json(
+        checkpoint,
+        {
+            "set_id": study.set_id,
+            "as_of": day,
+            "pages": {permanent: None, interrupted: None},
+            "failures": {permanent: {"reason": "tls_error"}},
+        },
+    )
+    monkeypatch.setattr(capture, "_utc_day", lambda: day)
+    monkeypatch.setattr(
+        capture,
+        "read_with_retries",
+        lambda *args, **kwargs: public_page.read_with_retries(
+            *args, **kwargs, delays=()
+        ),
+    )
+    credentials = bench.credentials_for(resolver, {})
+    seen = []
+
+    def read(url):
+        seen.append(url)
+        if len(seen) == 1:
+            return public_page.PageFailure("connection_failed")
+        return public_page.PageSnapshot("a" * 64, 42, 42)
+
+    assert capture._public_values(study, directory, day, read, credentials) == []
+    assert (
+        bench.read_json(checkpoint)["failures"][transient]["reason"]
+        == "connection_failed"
+    )
+    rows = capture._public_values(study, directory, day, read, credentials)
+    assert seen == [transient, transient]
+    assert [row.value for row in rows] == [42, 42]
+    assert bench.read_json(checkpoint)["failures"] == {
+        permanent: {"reason": "tls_error"}
+    }
+
+
+@pytest.mark.parametrize("judge_deadline", [1.0, 5.0])
+def test_a_timed_out_broker_worker_leaves_time_to_retry(
+    tmp_path, monkeypatch, judge_deadline
+):
+    now = 0.0
+    attempts = []
+
+    def advance(seconds):
+        nonlocal now
+        now += seconds
+
+    def read_worker(command, request, environ, deadline):
+        attempts.append(deadline)
+        if len(attempts) == 1:
+            advance(deadline - now)
+            raise subprocess.TimeoutExpired("broker credential request", deadline)
+        return json.dumps(
+            {
+                "receipt": {
+                    "env": {"ANTHROPIC_AUTH_TOKEN": "fixture-token"},
+                    "fingerprint": "fixture",
+                    "expires_at": "2026-12-07T12:00:00Z",
+                }
+            }
+        ).encode()
+
+    clock = SimpleNamespace(monotonic=lambda: now, sleep=advance)
+    monkeypatch.setattr(judge_transport, "time", clock)
+    monkeypatch.setattr(broker_auth, "time", clock)
+    monkeypatch.setattr(broker_auth, "_read_broker_worker", read_worker)
+    judge = judge_transport.HarnessJudgeTransport()
+    auth = judge._broker_call(
+        lambda limit: broker_auth.claude_code_env(tmp_path, timeout_seconds=limit),
+        deadline=judge_deadline,
+    )
+    assert auth["ANTHROPIC_AUTH_TOKEN"] == "fixture-token"
+    assert len(attempts) == 2
+    assert 0 < attempts[0] < now < attempts[1] < judge_deadline

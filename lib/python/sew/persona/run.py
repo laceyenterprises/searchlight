@@ -258,13 +258,15 @@ def _step_cost(cell, arm, search, tools, extraction=_EXTRACTION_ESTIMATE):
 
 
 def _credential_missing(resolver, provider):
-    """True only when local configuration shows the provider has no key.
+    """True when local configuration shows persona has no usable credential.
 
     A dry run never resolves a key, so this checks configuration, not the vault.
     An unknown provider is not reported.
     """
     try:
-        return not resolver.locally_available(provider, allow_unresolved=True)
+        return not resolver.locally_available(
+            provider, allow_unresolved=True, allow_governed=False
+        )
     except (KeyError, AttributeError, OSError):
         return False
 
@@ -663,7 +665,7 @@ def step_result(status, records, traps, reason=None, reply_shapes=(), **detail):
 
 # A failed step saves the class of its exception and the stage it failed in. These
 # are the only parts of a failure a saved cell keeps: never a message, URL, query or
-# reply. A provider's own error status has no exception: it saves `ProviderError`.
+# reply. A provider's own error status saves `ProviderError`.
 STAGES = ("search", "post_step", "extract", "poll", "timeout")
 WRITER_FILTERS = ("secret", "unsafe_text")
 _FAILED = frozenset({"failed", "timeout", "rate_limited", "refused"})
@@ -710,7 +712,11 @@ def _raised(exc, default_stage="search"):
     """Failure detail for an exception: its class, and the stage it was tagged with."""
     stage = getattr(exc, "persona_stage", None)
     return {
-        "error_class": exception_class(exc),
+        "error_class": (
+            "ProviderError"
+            if isinstance(exc, ArmError) and exc.provider_response
+            else exception_class(exc)
+        ),
         "stage": stage if stage in STAGES else default_stage,
         "timeout_seconds": getattr(exc, "timeout_seconds", None),
     }
@@ -841,6 +847,8 @@ def _execute_step(
         prof = plan.profiles[step]
         if step == _RETIRED_SONAR or not search_bounds(prof):
             raise BillingShapeUnpinned("search arm has no pinned billing shape")
+        if prof.credential not in credentials.credentials:
+            return step_result("unavailable", [], [], "missing_credential")
         if prof.needs_writer and written is None:
             if writer_blocked:
                 raise CallBlocked("query writer blocked")
