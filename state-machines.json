@@ -1398,6 +1398,7 @@
       "status: str"
     ],
     "persona/run.py": [
+      "outcome = None",
       "outcome = execute(step)",
       "records, traps, outcomes = ({}, [], [])",
       "records, traps, outcomes = collect_steps(plan, cell, steps, execute, credentials, benchmark_arm=arm)",
@@ -1408,6 +1409,7 @@
       "status in {'ok', 'unavailable', 'timeout', 'rate_limited', 'refused'}",
       "status not in {'ok', 'not_applicable'}",
       "status, raw, hits = outcome",
+      "status, reason = ('blocked', 'billing_shape_unpinned')",
       "status, reason = ('blocked', 'call_blocked')",
       "status, reason = ('blocked', reason or 'tool_not_approved')",
       "status, reason = ('failed', 'arm_error')",

@@ -42,13 +42,17 @@ from .arms.structured import (
 )
 from .artifacts import StudyCredentials, project, unsafe_text
 from .billing import (
+    HARNESS_MODEL_ID,
     MODEL_RATES,
     search_bounds,
+    BillingShapeUnpinned,
     CallBlocked,
+    HarnessModel,
     JsonModel,
     Meter,
     ObservationEnded,
     SearchTransport,
+    SubscriptionLoginError,
     today,
 )
 from .catalog import TASK_FAMILIES, PersonaSpec, StudySet, TargetOrg, study_digest
@@ -72,6 +76,7 @@ _CREDENTIALS = {
 # typical search cell, and a separate blind grading allowance per cell.
 _EXTRACTION_ESTIMATE = Decimal("0.015")
 _WRITER_ESTIMATE = Decimal("0.004")
+EXTRACTOR_HARNESSES = frozenset({"claude-code"})
 _GRADE_ESTIMATE = Decimal("0.01")
 
 
@@ -212,9 +217,9 @@ def _identity(account):
     return platform, account.handle.removeprefix("@").casefold()
 
 
-def _step_cost(cell, arm, search, tools):
+def _step_cost(cell, arm, search, tools, extraction=_EXTRACTION_ESTIMATE):
     if arm in search:
-        return Decimal(str(search[arm].est_cost_usd)) + _EXTRACTION_ESTIMATE
+        return Decimal(str(search[arm].est_cost_usd)) + extraction
     accounts = _accounts(cell, arm)
     if arm == EXA_PEOPLE:
         return Decimal(str(_EXA_MAX_USD)) * len(accounts)
@@ -248,6 +253,9 @@ def plan_run(
     resolver=None,
     questions=None,
     workers=1,
+    extractor_harness=None,
+    harness_auth=None,
+    claude_broker_provider=None,
 ):
     if recipe_path is None:
         published = sorted(
@@ -260,8 +268,23 @@ def plan_run(
         recipe_path = published[-1]
     if not 1 <= workers <= 16:
         raise PersonaError("persona workers must be between 1 and 16")
-    if extractor_model not in MODEL_RATES:
-        raise PersonaError("extractor model has no verified request bounds")
+    if extractor_harness is None:
+        if harness_auth or claude_broker_provider:
+            raise PersonaError("harness authentication needs an extractor harness")
+        if extractor_model not in MODEL_RATES:
+            raise PersonaError("extractor model has no verified request bounds")
+    else:
+        if extractor_harness not in EXTRACTOR_HARNESSES:
+            raise PersonaError("persona extractor harness must be claude-code")
+        if not isinstance(extractor_model, str) or not HARNESS_MODEL_ID.fullmatch(
+            extractor_model
+        ):
+            raise PersonaError("persona extractor harness needs a pinned model id")
+        if harness_auth not in {"broker", "account"}:
+            raise PersonaError("persona extractor harness needs broker or account auth")
+    # A subscription extractor and query writer make no priced model call.
+    extraction = Decimal(0) if extractor_harness else _EXTRACTION_ESTIMATE
+    writer = Decimal(0) if extractor_harness else _WRITER_ESTIMATE
     cap = Decimal(_units(max_usd)) / 10**9
     arm_cap = cap if arm_max_usd is None else Decimal(_units(arm_max_usd)) / 10**9
     x_bound = (
@@ -285,18 +308,15 @@ def plan_run(
     arms = (*sorted(executors), RECIPE_ARM)
     stage_run = Decimal(0)
     for cell in cells:
-        stage_run += (
-            _WRITER_ESTIMATE
-            if any(prof.needs_writer for prof in search.values())
-            else 0
-        )
+        stage_run += writer if any(prof.needs_writer for prof in search.values()) else 0
         stage_run += sum(
-            _step_cost(cell, arm, search, tools)
+            _step_cost(cell, arm, search, tools, extraction)
             for arm in executors
             if cell.task in executors[arm]
         )
         stage_run += sum(
-            _step_cost(cell, arm, search, tools) for arm in recipe.tasks[cell.task]
+            _step_cost(cell, arm, search, tools, extraction)
+            for arm in recipe.tasks[cell.task]
         )
     platforms = {
         account.platform for creator in study.panel for account in creator.accounts
@@ -346,6 +366,17 @@ def plan_run(
         "cells": [{"task": cell.task, "subject": cell.subject} for cell in cells],
         "arms": list(arms),
     }
+    if extractor_harness:
+        # Absent for the API extractor, so existing manifests keep their pin.
+        pin["extractor_harness"] = {
+            "harness": extractor_harness,
+            "harness_auth": harness_auth,
+            **(
+                {"claude_broker_provider": claude_broker_provider}
+                if claude_broker_provider
+                else {}
+            ),
+        }
     if questions and not set(questions) <= {cell.id for cell in cells}:
         raise PersonaError("unknown persona question id")
     view = {
@@ -440,11 +471,11 @@ def read_json(path):
         raise PersonaError("invalid or missing persona run artifact") from None
 
 
-def credentials_for(resolver, search_profiles):
+def credentials_for(resolver, search_profiles, *, openai=True):
     return StudyCredentials(
         resolver,
         {
-            "openai",
+            *(("openai",) if openai else ()),
             "youtube",
             "github",
             "x",
@@ -471,6 +502,7 @@ STEP_REASONS = frozenset(
         "async_run_handle_missing",
         "async_status_blocked_term",
         "async_stop_blocked_term",
+        "billing_shape_unpinned",
         "blocked_term",
         "call_blocked",
         "credential_unavailable",
@@ -515,11 +547,13 @@ class _StepResult(tuple):
     """`(status, records, traps)` that also carries the step's reason code."""
 
     reason = None
+    reply_shapes = ()
 
 
-def step_result(status, records, traps, reason=None):
+def step_result(status, records, traps, reason=None, reply_shapes=()):
     result = _StepResult((status, records, traps))
     result.reason = reason
+    result.reply_shapes = tuple(reply_shapes)
     return result
 
 
@@ -592,7 +626,7 @@ def _execute_step(
     if step in plan.profiles:
         prof = plan.profiles[step]
         if not search_bounds(prof):
-            raise CallBlocked("search arm has no verified cost bound")
+            raise BillingShapeUnpinned("search arm has no pinned billing shape")
         if prof.needs_writer and written is None:
             if writer_blocked:
                 raise CallBlocked("query writer blocked")
@@ -616,7 +650,13 @@ def _execute_step(
         traps = [{"reason": drop.reason} for drop in search.evidence.dropped]
         status = _status(search.status)
         reason = None if status == "ok" else step_reason(search.error)
-        return step_result(status, search.evidence.records, traps, reason)
+        return step_result(
+            status,
+            search.evidence.records,
+            traps,
+            reason,
+            search.reply_shapes or search.evidence.reply_shapes,
+        )
     if cell.task not in _STRUCTURED[step]:
         return "not_applicable", [], []
     accounts = _accounts(cell, step)
@@ -671,6 +711,7 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
     records, traps, outcomes = {}, [], []
     for step in steps:
         usable = False
+        outcome = None
         try:
             outcome = execute(step)
             status, raw, hits = outcome
@@ -694,8 +735,10 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
                     record = records.setdefault(key, {**evidence, "source_arms": []})
                     if step not in record["source_arms"]:
                         record["source_arms"].append(step)
-        except ObservationEnded:
+        except (ObservationEnded, SubscriptionLoginError):
             raise
+        except BillingShapeUnpinned:
+            status, reason = "blocked", "billing_shape_unpinned"
         except CallBlocked:
             status, reason = "blocked", "call_blocked"
         except CredentialUnavailable:
@@ -713,6 +756,8 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
             saved["reason"] = reason if valid_step_reason(reason) else "unspecified"
         elif status == "ok" and not usable:
             saved["reason"] = "no_usable_evidence"
+        if shapes := getattr(outcome, "reply_shapes", ()):
+            saved["reply_shapes"] = list(shapes)
         outcomes.append(saved)
         if cell.task != "discovery" and any(
             record["field"] != "creator_name" for record in records.values()
@@ -783,7 +828,7 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
         def write(payload):
             try:
                 return model.ask(payload, writer_meter)
-            except (CallBlocked, ObservationEnded) as exc:
+            except (CallBlocked, ObservationEnded, SubscriptionLoginError) as exc:
                 raise _WriterInterrupted from exc
 
         try:
@@ -794,7 +839,8 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
             ):
                 written = None
         except _WriterInterrupted as exc:
-            if isinstance(exc.__cause__, ObservationEnded):
+            # A signed-out subscription fails every later call: stop the run.
+            if isinstance(exc.__cause__, (ObservationEnded, SubscriptionLoginError)):
                 raise exc.__cause__ from None
             writer_blocked = True
         except (PersonaError, CredentialUnavailable, ValueError, OSError):
@@ -829,8 +875,39 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep):
     return counts
 
 
+def extractor_basis(pin):
+    """The extractor's billing basis in a run pin: "api", or its harness and auth."""
+    harness = pin.get("extractor_harness") if isinstance(pin, dict) else None
+    return "api" if not isinstance(harness, dict) else dict(harness)
+
+
+def _describe_basis(basis):
+    if basis == "api":
+        return "the paid OpenAI extractor"
+    detail = [f"{basis.get('harness_auth')} auth"]
+    if basis.get("claude_broker_provider"):
+        detail.append(f"{basis['claude_broker_provider']} broker provider")
+    return f"the {basis.get('harness')} subscription extractor ({', '.join(detail)})"
+
+
+def _harness_model(plan, factory):
+    harness = plan.pin["extractor_harness"]["harness"]
+    if factory is None:
+        raise PersonaError("persona harness extraction needs a harness transport")
+    return HarnessModel(
+        factory(harness, plan.extractor_model), harness, plan.extractor_model
+    )
+
+
 def run(
-    plan, *, approved=None, transport=None, resolver=None, model=None, sleep=time.sleep
+    plan,
+    *,
+    approved=None,
+    transport=None,
+    resolver=None,
+    model=None,
+    sleep=time.sleep,
+    harness_transport=None,
 ):
     if Decimal(plan.view["estimated_study_usd"]) > plan.cap:
         raise PersonaError("full-study estimate exceeds the approved cap")
@@ -844,6 +921,14 @@ def run(
     if today() != plan.day:
         raise ObservationEnded("the study's UTC observation day has ended")
     manifest = plan.directory / "manifest.json"
+    if manifest.is_file():
+        started = extractor_basis(read_json(manifest))
+        if started != extractor_basis(plan.pin):
+            raise PersonaError(
+                f"persona run started on {_describe_basis(started)} and cannot "
+                f"resume on {_describe_basis(extractor_basis(plan.pin))}; "
+                "rerun with the original extractor flags"
+            )
     pin = (
         approved
         if approved is not None
@@ -851,19 +936,24 @@ def run(
     )
     if pin != plan.pin:
         raise PersonaError("persona run requires a matching approved dry-run plan")
+    subscription = "extractor_harness" in plan.pin
+    # A subscription writer and extractor need no OpenAI key: never read one.
     credentials = credentials_for(
-        resolver if resolver is not None else CredentialResolver(), plan.profiles
+        resolver if resolver is not None else CredentialResolver(),
+        plan.profiles,
+        openai=not subscription,
     )
     if credentials.contains_secret(plan.pin):
         raise PersonaError("study metadata contains disallowed information")
     transport = (
         transport if transport is not None else UrllibTransport(follow_redirects=False)
     )
-    model = (
-        model
-        if model is not None
-        else JsonModel(plan.extractor_model, transport, credentials)
-    )
+    if model is None:
+        model = (
+            _harness_model(plan, harness_transport)
+            if subscription
+            else JsonModel(plan.extractor_model, transport, credentials)
+        )
     if model.model_id != plan.extractor_model:
         raise PersonaError("persona extractor must match the approved model")
     ledger = StudyLedger(plan.directory, max_usd=plan.cap)

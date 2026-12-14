@@ -55,6 +55,18 @@ sew persona remeasure --pack ./persona-pack --baseline me.csv   # months later: 
   `SEW_PARALLEL_WEB_API_KEY`. The fixed extractor model uses `SEW_OPENAI_API_KEY`. A step whose key is missing is
   marked `unavailable` in the pack; the run continues. Firecrawl's structured LinkedIn and X steps also need reviewed
   provider contracts (`--firecrawl-tools`).
+- **A subscription extractor.** `sew persona run` writes queries and extracts claims with the paid OpenAI model by
+  default. It can use a Claude subscription harness instead, with no OpenAI key and no model dollars reserved. The
+  search providers still bill as before.
+
+  ```sh
+  SEW_HARNESS_LIVE=1 sew persona run --set synthetic-study --max-usd 150 --approved-plan plan.json \
+    --extractor-harness claude-code --harness-auth broker --claude-broker-provider claude-code \
+    --extractor-model claude-sonnet-5-5
+  ```
+
+  The run manifest records the harness, the model and the auth basis, and a run cannot resume on another basis. See
+  [STUDY-KIT.md](STUDY-KIT.md#5-run).
 - **Your own profile stays local.** Put your own handles in `optout.txt` beside the persona spec, or pass `--optout`.
   The persona spec may not name a handle or a URL. `--baseline` is read on your machine after every provider call has
   finished, and it is never sent anywhere. If the CSV is malformed, the dated refresh is still saved with its

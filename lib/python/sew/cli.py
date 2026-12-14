@@ -738,11 +738,30 @@ def _persona_run(args):
     from .persona.run import load_tools, plan_run, read_json, run, study_dir
 
     study = load_set(args.set)
+    if not args.extractor_harness and (
+        args.harness_auth or args.claude_broker_provider
+    ):
+        raise SchemaError(
+            "--harness-auth and --claude-broker-provider need --extractor-harness"
+        )
+    auth = None
+    if args.extractor_harness:
+        if (
+            not math.isfinite(args.judge_timeout_seconds)
+            or args.judge_timeout_seconds <= 0
+        ):
+            raise SchemaError(
+                "--judge-timeout-seconds must be finite and strictly positive"
+            )
+        auth = _claude_provider_auth(args, [args.extractor_harness])
     plan = plan_run(
         study,
         study_dir(study, args.run_dir),
         recipe_path=args.recipe,
         extractor_model=args.extractor_model,
+        extractor_harness=args.extractor_harness,
+        harness_auth=auth,
+        claude_broker_provider=args.claude_broker_provider,
         max_usd=args.max_usd,
         arm_max_usd=args.arm_max_usd,
         x_request_max_usd=args.x_request_max_usd,
@@ -771,7 +790,26 @@ def _persona_run(args):
         ):
             raise SchemaError("invalid persona approval file")
         approved = document["approval"]
-    print(json.dumps(run(plan, approved=approved), indent=2))
+    factory = None
+    if args.extractor_harness:
+
+        def factory(harness, model):
+            return HarnessJudgeTransport(
+                harness_id=harness,
+                model_id=model,
+                contract="json",
+                harness_auth=auth,
+                claude_broker_provider=args.claude_broker_provider,
+                timeout_seconds=args.judge_timeout_seconds,
+                retry_non_json=False,
+                subscription_only=True,
+            )
+
+    print(
+        json.dumps(
+            run(plan, approved=approved, harness_transport=factory), indent=2
+        )
+    )
     return 0
 
 
@@ -2297,7 +2335,24 @@ def build_parser() -> argparse.ArgumentParser:
     persona_run.add_argument(
         "--extractor-model",
         required=True,
-        help="pinned model for writing and extracting",
+        help="pinned model for writing and extracting: the bounded API model, "
+        "or the Claude model with --extractor-harness",
+    )
+    persona_run.add_argument(
+        "--extractor-harness",
+        choices=("claude-code",),
+        help="write queries and extract on the Claude subscription harness "
+        "instead of the paid OpenAI API",
+    )
+    persona_run.add_argument("--harness-auth", choices=("broker", "account"))
+    persona_run.add_argument(
+        "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
+    )
+    persona_run.add_argument(
+        "--judge-timeout-seconds",
+        type=float,
+        default=DEFAULT_JUDGE_TIMEOUT_SECONDS,
+        help="per-call time limit for a harness writer or extractor",
     )
     persona_run.add_argument(
         "--recipe",
