@@ -15,6 +15,8 @@ in the output.
   `message.usage`, and tool calls from `tool_use` and `server_tool_use` blocks keyed by block id, with the existing
   name table. The answer is the text of the last `assistant` message whose `stop_reason` is not `tool_use`, with
   the same citation handling as the stream path. `thinking` blocks are left out.
+  The cell's model is always `assistant.message.model`; the `result` event's `modelUsage` key for the served model
+  (it carries a `-build` suffix) is neither read nor treated as a model mismatch.
 - A `result` event that is not `success`, or has `is_error` true, ends the cell `failed` / `harness_failed`. Its
   `usage.server_tool_use` search and fetch counts are merged with the counted calls, `turns` is the larger of the
   counted turns and `num_turns`, and `stop_reason` is taken from it. Its `result` text is the answer only when no

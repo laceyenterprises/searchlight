@@ -1558,11 +1558,16 @@ def test_grok_whole_message_run_without_tools_is_an_answer(monkeypatch, tmp_path
         _grok_result(
             result="Synthetic answer.",
             usage={**_grok_usage(11, 5), "server_tool_use": {"web_search_requests": 0}},
+            # The served model is keyed with a -build suffix; it is not the cell's model
+            # and not a mismatch.
+            modelUsage={"grok-4.6-build": _grok_usage(11, 5)},
         ),
     ]
     cell = _grok_whole_cell(monkeypatch, tmp_path, events)
     assert (cell["status"], cell["error_class"]) == ("ok", None)
     assert cell["response"] == "Synthetic answer." and cell["model"] == "grok-4.6"
+    assert cell["reported_models"] == ["grok-4.6"]
+    assert cell["request"]["body"]["model"] == "grok-4.6"
     assert cell["tool_counts"] == {"searches": 0, "fetches": 0, "turns": 1}
     # The result's usage repeats the turn's usage; it must not be added on top.
     assert cell["usage"] == {
