@@ -1278,6 +1278,10 @@
       "stop.get('status') in stop_statuses",
       "stop_statuses = {'partial', 'incomplete', 'stopped', 'budget_exhausted', 'failed', 'cancelled', 'canceled'}"
     ],
+    "insight/rubric.py": [
+      "cell.get('status') != 'ok'",
+      "page.get('status') != 'captured'"
+    ],
     "insight/capture.py": [
       "fallback['status'] == 'captured'",
       "page.get('status') == 'capture_failed'",

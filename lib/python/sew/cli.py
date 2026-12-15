@@ -15,6 +15,7 @@ import functools
 from . import broker_auth, load_gate
 from . import harnesses as harness_registry
 from .harnesses.claude_code import SPEC as CLAUDE_CODE_SPEC
+from .harnesses.codex import SPEC as CODEX_SPEC
 from .host import HostUnavailable
 from .agent_lane import AGENT_ARMS, CONTROL_ARM, TIERS, AgentLaneError
 from .agent_lane import run_lane as run_agent_lane
@@ -1380,7 +1381,9 @@ def _insight_rubric(args):
 
     run_dir = resolve_run(args.run, Path(args.state_root) if args.state_root else None)
     agreement = args.agreement_judge or (
-        "codex" if args.judge_harness == "claude-code" else "claude-code"
+        CODEX_SPEC.id
+        if args.judge_harness == CLAUDE_CODE_SPEC.id
+        else CLAUDE_CODE_SPEC.id
     )
     settings = {
         "writer": (

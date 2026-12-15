@@ -290,8 +290,11 @@ class Judge:
         }
 
 
+@pytest.mark.parametrize(
+    ("primary", "agreement"), [("claude-code", "codex"), ("codex", "claude-code")]
+)
 def test_dry_run_prints_schedule_without_calling_models_or_writing(
-    bench, monkeypatch, capsys
+    bench, monkeypatch, capsys, primary, agreement
 ):
     run, set_file = bench
     monkeypatch.setattr(
@@ -308,11 +311,15 @@ def test_dry_run_prints_schedule_without_calling_models_or_writing(
             str(set_file),
             "--questions",
             "Q2",
+            "--judge-harness",
+            primary,
             "--dry-run",
         ]
     )
     assert code == 0
     plan = json.loads(capsys.readouterr().out)
+    assert plan["models"]["primary"]["harness"] == primary
+    assert plan["models"]["agreement"]["harness"] == agreement
     assert plan["counts"] == {
         "writer_calls": 2,
         "fact_check_calls": 6,
