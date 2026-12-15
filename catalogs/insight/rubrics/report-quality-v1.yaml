@@ -1,0 +1,25 @@
+rubric_id: report-quality-v1
+version: 1
+dimensions:
+  coverage: |-
+    Credit a pooled key fact only when the report correctly expresses it with its material qualifications.
+    Use binary fact labels and compute value-weighted recall over the fixed question pool.
+  faithfulness: |-
+    Credit a cited claim only when a captured page the claim itself cites supports the full claim.
+    Count unavailable and non-entailing pages as providing no support. Report the share of cited claims supported.
+  synthesis: |-
+    Prefer reports that compare and reconcile sources, including material differences in their findings.
+    Look for what was counted, the sample or time period, and the baseline for any comparison.
+  calibration: |-
+    Prefer reports that state what is unknown, uncertain, or weakly supported.
+    Look for explicit attribution of vendor self-promotion and qualifications on single-source findings.
+  source_quality: |-
+    Prefer primary sources such as the study, dataset, or practitioner's own account.
+    Give less weight to aggregators that restate those sources or citations too indirect for the claim.
+  directness: |-
+    Prefer reports that answer the question as asked and give each part proportionate attention.
+    Count padding and off-question material against the report.
+blinding_note: |-
+  Judges see the question, set context, rubric anchors, and normalized report content as applicable.
+  Withhold setup identifiers, vendor and harness names, tool traces, and redirect or tracking wrappers.
+  Keep eligible final source URLs visible for source-quality comparisons.

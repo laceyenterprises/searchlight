@@ -1,0 +1,481 @@
+"""Report grading runs entirely on synthetic receipts and fixture models."""
+
+import hashlib
+import json
+from collections import Counter
+from itertools import combinations
+
+import pytest
+
+from sew.cli import main
+from sew.insight import grade, rubric, rubric_stats
+from sew.insight.answers import VERSION as RENDER_VERSION
+from sew.insight.catalog import load_set_file
+from sew.insight.run import RUN_VERSION, read_json, write_json
+from sew.judge_transport import ClaudeUsageLimit
+
+SEARCH = "cobalt-api.lookup"
+INDEX = "fern-index.query"
+NATIVE = "lumen-guide.research"
+URL = "https://records.example/study?utm_source=synthetic"
+FINAL = "https://records.example/study"
+REDIRECT = "https://relay.example/redirect/token"
+DEAD = "https://outbound.example/click/token"
+OTHER = "https://notes.example/index"
+FORBIDDEN = (
+    SEARCH,
+    INDEX,
+    NATIVE,
+    "Cobalt API",
+    "Fern Index",
+    "Lumen Guide",
+    "claude-code",
+    "codex",
+    "relay.example",
+    "outbound.example",
+    "tool trace inside",
+)
+
+
+@pytest.fixture
+def bench(tmp_path):
+    run_dir = tmp_path / "bench"
+    set_file = tmp_path / "sample.json"
+    write_json(
+        set_file,
+        {
+            "set_id": "sample",
+            "context_for_judges": "Evaluate sample records, including Lumen Guide material.",
+            "questions": [
+                {"id": qid, "text": f"What did trial {qid} measure?"}
+                for qid in ("Q1", "Q2")
+            ],
+        },
+    )
+    profiles = {
+        SEARCH: {"profile": {"kind": "results"}},
+        INDEX: {"profile": {"kind": "results"}},
+        NATIVE: {"profile": {"kind": "answer"}},
+    }
+    write_json(
+        run_dir / "manifest.json",
+        {
+            "version": RUN_VERSION,
+            "profiles": profiles,
+            "questions": ["Q1", "Q2"],
+            "set_id": "sample",
+            "set_sha256": load_set_file(set_file).sha256,
+        },
+    )
+    gdir = run_dir / "grading"
+    write_json(
+        gdir / "grading.json",
+        {
+            "version": grade.GRADE_VERSION,
+            "verify_version": grade.VERIFY_VERSION,
+            "cluster_version": grade.CLUSTER_VERSION,
+            "extraction_version": grade.EXTRACT_V2,
+            "answer_render_version": RENDER_VERSION,
+            "seed": 52,
+        },
+    )
+    verify = {}
+    for qid in ("Q1", "Q2"):
+        facts = [
+            f"Trial {qid} recorded field {i}." for i in range(42 if qid == "Q1" else 2)
+        ]
+        # The first two setups found all facts. The last one found one additional overlap.
+        all_claims = []
+        for arm, source, texts in (
+            (SEARCH, URL, facts),
+            (INDEX, OTHER, facts),
+            (NATIVE, REDIRECT, facts[-1:]),
+        ):
+            cell = {
+                "version": RUN_VERSION,
+                "arm_id": arm,
+                "question_id": qid,
+                "status": "ok",
+            }
+            if arm == NATIVE:
+                cell["response"] = (
+                    "# Lumen Guide\n<tool_calls>tool trace inside</tool_calls>\n"
+                    f"The **controlled baseline** used ten trials [1]({REDIRECT}). "
+                    f"The schedule changed [2]({DEAD})."
+                )
+            else:
+                cell["items"] = [
+                    {
+                        "url": source,
+                        "title": f"{arm}/{qid}",
+                        "text": f"{arm} own item",
+                        "page_text": f"{arm} own passage",
+                        "irrelevant": "tool trace inside",
+                    }
+                ]
+            write_json(run_dir / "cells" / qid / f"{arm}.json", cell)
+            claims = [{"text": text, "url": source} for text in texts]
+            write_json(
+                gdir / "extract" / qid / f"{arm}.json",
+                {
+                    "arm_id": arm,
+                    "question_id": qid,
+                    "claims": claims,
+                    "cell_sha": grade._sha(cell),
+                },
+            )
+            all_claims.extend(
+                {**claim, "arm_id": arm, "id": f"{arm}#{i}", "question_id": qid}
+                for i, claim in enumerate(claims, 1)
+            )
+            verify.setdefault(source, {}).update(dict.fromkeys(texts, 1))
+        all_claims.sort(key=lambda claim: claim["arm_id"])
+        clusters = [
+            {
+                "id": f"{qid}-k{i:02d}",
+                "members": [c["id"] for c in all_claims if c["text"] == text],
+            }
+            for i, text in enumerate(facts)
+        ]
+        write_json(
+            gdir / "clusters" / f"{qid}.json",
+            {
+                "version": grade.CLUSTER_VERSION,
+                "digest": grade._cluster_digest(all_claims),
+                "clusters": clusters,
+            },
+        )
+        by_cluster = {c["id"]: t for c, t in zip(clusters, facts, strict=True)}
+        write_json(
+            gdir / "judge" / f"{qid}.json",
+            {
+                "digest": grade.judge_digest(by_cluster, load_set_file(set_file)),
+                "values": {cid: {"score": 3} for cid in by_cluster},
+            },
+        )
+    for url, final, text in (
+        (
+            URL,
+            FINAL,
+            "The controlled baseline used ten trials. Trial field measurements followed.",
+        ),
+        (
+            REDIRECT,
+            FINAL,
+            "The controlled baseline used ten trials. Lumen Guide relayed the measurement.",
+        ),
+        (OTHER, OTHER, "A summary that does not contain the claimed measurement."),
+        (DEAD, None, None),
+    ):
+        key = hashlib.sha256(url.encode()).hexdigest()[:20]
+        write_json(
+            gdir / "pages" / f"{key}.json",
+            {
+                "url": url,
+                "resolved_url": final,
+                "text": text,
+                "status": "captured" if text else "capture_failed",
+            },
+        )
+        if url in verify:
+            write_json(
+                gdir / "verify" / f"{key}.json",
+                {"url": url, "version": grade.VERIFY_VERSION, "verdicts": verify[url]},
+            )
+    return run_dir, set_file
+
+
+def _assert_blind(payload):
+    encoded = json.dumps(payload).casefold()
+    assert all(term.casefold() not in encoded for term in FORBIDDEN)
+
+
+class Writer:
+    harness_id = "claude-code"
+    model_id = "fixture-writer"
+
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, payload):
+        self.calls.append(payload)
+        assert set(payload) == {
+            "instructions",
+            "items",
+            "question",
+            "response_contract",
+        }
+        [item] = payload["items"]
+        arm, qid = item["title"].split("/")
+        assert qid in payload["question"] and arm in (SEARCH, INDEX)
+        assert item == {
+            "n": 1,
+            "url": URL if arm == SEARCH else OTHER,
+            "title": f"{arm}/{qid}",
+            "published": None,
+            "text": f"{arm} own item",
+            "page_text": f"{arm} own passage",
+        }
+        claim = "The baseline used ten trials [1]. The report describes one measurement period."
+        return {
+            "brief": claim
+            if arm == SEARCH
+            else claim + " A lengthy explanatory passage." * 15
+        }
+
+
+class Judge:
+    model_id = "fixture-judge"
+
+    def __init__(self, harness_id, *, position_bias=False):
+        self.harness_id = harness_id
+        self.calls = []
+        self.position_bias = position_bias
+        self.stop_on_pair = None
+
+    def __call__(self, payload):
+        _assert_blind(payload)
+        contract = payload["response_contract"]
+        if "dimensions" in contract and self.stop_on_pair == sum(
+            "dimensions" in p["response_contract"] for p in self.calls
+        ):
+            raise ClaudeUsageLimit("fixture reset")
+        self.calls.append(payload)
+        if "present" in contract:
+            assert all("text" in source for source in payload["sources"])
+            return {
+                "present": {
+                    label: int(i % 2 == 0)
+                    for i, label in enumerate(contract["present"])
+                }
+            }
+        if "supported" in contract:
+            return {
+                "supported": {
+                    label: int("ten trials" in payload["page"])
+                    for label in contract["supported"]
+                }
+            }
+        if "claims" in contract:
+            brief = payload["report"]["brief"]
+            claim = (
+                "The controlled baseline used ten trials [1]."
+                if "controlled" in brief
+                else "The baseline used ten trials [1]."
+            )
+            rows = [
+                {
+                    "text": "The baseline used ten trials.",
+                    "quote": claim,
+                    "sources": [1],
+                }
+            ]
+            if "[2]" in brief:
+                rows.append(
+                    {
+                        "text": "The schedule changed.",
+                        "quote": "The schedule changed [2].",
+                        "sources": [2],
+                    }
+                )
+            return {"claims": rows}
+        reports = payload["reports"]
+        a, b = [
+            "controlled baseline" in reports[label]["brief"] for label in ("A", "B")
+        ]
+        pref = "A" if self.position_bias or a > b else "B" if b > a else "tie"
+        return {
+            "dimensions": {
+                d: {"preference": pref, "reason": "I compared the reports."}
+                for d in rubric_stats.DIMENSIONS
+            }
+        }
+
+
+def test_dry_run_prints_schedule_without_calling_models_or_writing(
+    bench, monkeypatch, capsys
+):
+    run, set_file = bench
+    monkeypatch.setattr(
+        "sew.cli.HarnessJudgeTransport",
+        lambda *a, **kw: pytest.fail("unexpected live model"),
+    )
+    code = main(
+        [
+            "insight",
+            "rubric",
+            "--run",
+            str(run),
+            "--set-file",
+            str(set_file),
+            "--questions",
+            "Q2",
+            "--dry-run",
+        ]
+    )
+    assert code == 0
+    plan = json.loads(capsys.readouterr().out)
+    assert plan["counts"] == {
+        "writer_calls": 2,
+        "fact_check_calls": 6,
+        "pairwise_judge_calls": 12,
+        "claim_inventory_calls": 3,
+        "page_verification_calls": None,
+    }
+    assert {tuple(pair["arms"]) for pair in plan["pairwise_jobs"]} == set(
+        combinations(sorted([SEARCH, INDEX, NATIVE]), 2)
+    )
+    assert all(
+        pair["orders"][0] == pair["orders"][1][::-1] for pair in plan["pairwise_jobs"]
+    )
+    assert not (run / "report-rubric").exists()
+
+
+def test_report_metrics_blinding_strict_credit_and_human_calibration(bench, capsys):
+    run, set_file = bench
+    original = {p: p.read_bytes() for p in (run / "grading").rglob("*.json")}
+    writer, primary, secondary = (
+        Writer(),
+        Judge("claude-code"),
+        Judge("codex", position_bias=True),
+    )
+    options = dict(
+        set_file=set_file, writer=writer, primary=primary, agreement=secondary
+    )
+    result = rubric.grade_reports(run, **options, calibration_export=4)
+    out = run / "report-rubric" / rubric.VERSION
+    assert {p: p.read_bytes() for p in (run / "grading").rglob("*.json")} == original
+    assert len(writer.calls) == 4
+    assert result["models"]["writer"]["model"] == "fixture-writer"
+    assert result["writer_prompt_sha256"] == rubric.WRITER_PROMPT_SHA256
+    assert result["coverage_pool"]["Q1"] == {"qualified": 42, "dropped": 2, "kept": 40}
+    first = read_json(out / "key-facts.json")["questions"]["Q1"]["facts"][0]
+    assert first["cluster_id"] == "Q1-k41" and (out / first["snapshot"]).is_file()
+    assert result["coverage"]["primary"][NATIVE]["mean"] == 0.5
+    assert result["faithfulness"]["primary"][NATIVE]["mean"] == 0.5
+    assert result["faithfulness"]["primary"][INDEX]["mean"] == 0
+    assert result["faithfulness"]["primary"][SEARCH]["mean"] == 1
+    assert result["binary_agreement"]["faithfulness"]["exact_agreement"] == 1
+    counts = read_json(out / "schedule.json")["counts"]
+    assert counts["page_verification_calls"] == 6
+    pair_payloads = [p for p in primary.calls if "dimensions" in p["response_contract"]]
+    assert len(pair_payloads) == 12
+    assert any(
+        {"n": 1, "url": FINAL} in p["reports"]["A"]["sources"] for p in pair_payloads
+    )
+    assert all("utm_" not in json.dumps(p) for p in pair_payloads)
+    for forward, reverse in zip(pair_payloads[::2], pair_payloads[1::2], strict=True):
+        assert forward["reports"]["A"] == reverse["reports"]["B"]
+        assert forward["reports"]["B"] == reverse["reports"]["A"]
+    verdicts = read_json(out / "verdicts.json")
+    assert all(
+        set(p["judges"]["agreement"]["preference"].values()) == {"tie"}
+        for p in verdicts["pairs"]
+    )
+    for d in rubric_stats.DIMENSIONS:
+        all_pairs = result["pairwise"]["all"][d]
+        assert all_pairs["agreement"]["label_pairs"] == 6
+        assert all_pairs["agreement"]["exact_agreement"] == pytest.approx(1 / 3)
+        assert all_pairs["judges"]["primary"]["setups"][NATIVE]["log_strength"] > 0
+        assert all_pairs["judges"]["primary"]["setups"][NATIVE]["ci95"] is not None
+        assert all_pairs["judges"]["agreement"]["setups"][NATIVE]["log_strength"] == 0
+        matched = result["pairwise"]["length_matched"][d]
+        assert matched["pairs"] == 2
+        assert matched["judges"]["primary"]["setups"][INDEX]["log_strength"] is None
+
+    cal = out / "calibration"
+    exported, sheet, key = [
+        read_json(cal / f"{name}.json") for name in ("pairs", "labels", "key")
+    ]
+    assert len(exported["pairs"]) == 4
+    for pair in exported["pairs"]:
+        _assert_blind(pair)
+        assert set(pair["anchors"]) == set(rubric_stats.DIMENSIONS)
+        pair_key = key["pairs"][pair["id"]]
+        labels = sheet["labels"][pair["id"]]
+        assert all(value is None for value in labels.values())
+        prefs = verdicts["pairs"][pair_key["pair_index"]]["judges"]["primary"][
+            "preference"
+        ]
+        labels.update(
+            {
+                d: {"A": "B", "B": "A", "tie": "tie"}[p] if pair_key["swapped"] else p
+                for d, p in prefs.items()
+            }
+        )
+    write_json(cal / "labels.json", sheet)
+    assert (
+        main(
+            [
+                "insight",
+                "rubric",
+                "--run",
+                str(run),
+                "--calibration-import",
+                str(cal / "labels.json"),
+            ]
+        )
+        == 0
+    )
+    calibrated = json.loads(capsys.readouterr().out)
+    assert all(
+        row["exact_agreement"] == 1
+        for row in calibrated["human_agreement"]["judges"]["primary"].values()
+    )
+    assert "Human calibration" in (out / "REPORT.md").read_text()
+    assert rubric.grade_reports(run, **options, calibration_export=4) == calibrated
+    assert read_json(cal / "labels.json") == sheet
+
+
+def test_usage_stop_resumes_completed_orders_and_calls(bench):
+    run, set_file = bench
+    writer, primary, secondary = Writer(), Judge("claude-code"), Judge("codex")
+    primary.stop_on_pair = 1
+    options = dict(
+        set_file=set_file,
+        writer=writer,
+        primary=primary,
+        agreement=secondary,
+        questions=["Q2"],
+    )
+    with pytest.raises(grade.GradeUsageLimit, match="fixture reset"):
+        rubric.grade_reports(run, **options)
+    before = {
+        role: Counter(rubric.sha(p) for p in model.calls)
+        for role, model in zip(
+            ("writer", "primary", "agreement"),
+            (writer, primary, secondary),
+            strict=True,
+        )
+    }
+    assert (
+        len(writer.calls) == 2
+        and len([p for p in primary.calls if "dimensions" in p["response_contract"]])
+        == 1
+    )
+    primary.stop_on_pair = None
+    rubric.grade_reports(run, **options)
+    models = {"writer": writer, "primary": primary, "agreement": secondary}
+    for role, model in models.items():
+        counts = Counter(rubric.sha(p) for p in model.calls)
+        assert all(counts[digest] == count for digest, count in before[role].items())
+    out = run / "report-rubric" / rubric.VERSION
+    before_rerun = {p: p.read_bytes() for p in out.rglob("*") if p.is_file()}
+    call_counts = [len(model.calls) for model in models.values()]
+    rubric.grade_reports(run, **options)
+    assert call_counts == [len(model.calls) for model in models.values()]
+    assert before_rerun == {p: p.read_bytes() for p in out.rglob("*") if p.is_file()}
+
+
+@pytest.mark.parametrize("n,opponents", [(9, 3), (10, 3), (9, 6), (10, 6), (4, 6)])
+def test_balanced_schedule(n, opponents):
+    arms = [f"s{i}" for i in range(n)]
+    pairings = rubric_stats.schedule(arms, opponents, 7)
+    degree = Counter(arm for pair in pairings for arm in pair)
+    target = min(n - 1, opponents)
+    assert set(degree) == set(arms)
+    assert sorted(degree.values()) == ([target - 1] if n * target % 2 else []) + [
+        target
+    ] * (n - (n * target % 2))
+    assert pairings == rubric_stats.schedule(arms[::-1], opponents, 7)
+    assert len(pairings) == len(set(pairings))

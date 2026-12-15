@@ -1374,6 +1374,91 @@ def _insight_import(args):
     return 0
 
 
+def _insight_rubric(args):
+    from .insight.rubric import DEFAULT_MODELS, DEFAULT_WRITER_MODEL, grade_reports
+    from .insight.run import resolve_run
+
+    run_dir = resolve_run(args.run, Path(args.state_root) if args.state_root else None)
+    agreement = args.agreement_judge or (
+        "codex" if args.judge_harness == "claude-code" else "claude-code"
+    )
+    settings = {
+        "writer": (
+            args.writer_harness,
+            args.writer_model
+            or (
+                DEFAULT_WRITER_MODEL
+                if args.writer_harness == CLAUDE_CODE_SPEC.id
+                else DEFAULT_MODELS[args.writer_harness]
+            ),
+        ),
+        "primary": (
+            args.judge_harness,
+            args.judge_model or DEFAULT_MODELS[args.judge_harness],
+        ),
+        "agreement": (agreement, args.agreement_model or DEFAULT_MODELS[agreement]),
+    }
+    if not args.calibration_import and args.judge_harness == agreement:
+        raise SchemaError("the report judges must use different model families")
+    models = {}
+    if not (args.dry_run or args.calibration_import):
+        if os.environ.get(LIVE_ENV) != "1":
+            raise SchemaError(
+                f"report grading spawns live models; set {LIVE_ENV}=1 (or --dry-run)"
+            )
+        harnesses = {harness for harness, _ in settings.values()}
+        auth = _claude_provider_auth(args, harnesses)
+        provider = (
+            broker_auth.require_claude_provider(args.claude_broker_provider)
+            if auth == "broker" and CLAUDE_CODE_SPEC.id in harnesses
+            else None
+        )
+
+        def transport(harness, model):
+            return HarnessJudgeTransport(
+                harness_id=harness,
+                model_id=model,
+                contract="json",
+                harness_auth=auth,
+                claude_broker_provider=provider
+                if harness == CLAUDE_CODE_SPEC.id
+                else None,
+                timeout_seconds=args.judge_timeout_seconds,
+            )
+
+        models = {role: transport(*pin) for role, pin in settings.items()}
+
+    def ids(value):
+        return (
+            [part.strip() for part in value.split(",") if part.strip()]
+            if value
+            else None
+        )
+
+    result = grade_reports(
+        run_dir,
+        **models,
+        questions=ids(args.questions),
+        arms=ids(args.arms),
+        opponents=args.opponents,
+        seed=args.seed,
+        dry_run=args.dry_run,
+        calibration_export=args.calibration_export,
+        calibration_import=Path(args.calibration_import)
+        if args.calibration_import
+        else None,
+        set_file=args.set_file,
+        lock_wait_seconds=args.lock_wait_seconds,
+    )
+    if args.dry_run:
+        result["models"] = {
+            role: {"harness": harness, "model": model}
+            for role, (harness, model) in settings.items()
+        }
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0
+
+
 def _insight_publish(args):
     from .insight.publish import publish
     from .insight.run import resolve_run
@@ -2174,6 +2259,61 @@ def build_parser() -> argparse.ArgumentParser:
     insight_regrade.add_argument(
         "--resume", action="store_true", help="continue an existing regrade"
     )
+    insight_rubric = insight_sub.add_parser(
+        "rubric", help="grade research reports on separate quality dimensions"
+    )
+    insight_rubric.add_argument("--run", required=True, help="run id or run directory")
+    insight_rubric.add_argument("--state-root")
+    insight_rubric.add_argument(
+        "--set-file", help="pinned question set file for an out-of-catalog run"
+    )
+    insight_rubric.add_argument("--questions", help="comma-separated question ids")
+    insight_rubric.add_argument("--arms", help="comma-separated setup ids")
+    insight_rubric.add_argument("--opponents", type=int, default=6)
+    insight_rubric.add_argument(
+        "--seed", type=int, help="default: the insight grade seed"
+    )
+    insight_rubric.add_argument(
+        "--writer-harness", choices=("claude-code", "codex"), default="claude-code"
+    )
+    insight_rubric.add_argument("--writer-model")
+    insight_rubric.add_argument(
+        "--judge-harness", choices=("claude-code", "codex"), default="claude-code"
+    )
+    insight_rubric.add_argument("--judge-model")
+    insight_rubric.add_argument(
+        "--agreement-judge",
+        choices=("claude-code", "codex"),
+        help="default: the other harness",
+    )
+    insight_rubric.add_argument("--agreement-model")
+    insight_rubric.add_argument("--harness-auth", choices=("broker", "account"))
+    insight_rubric.add_argument(
+        "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
+    )
+    insight_rubric.add_argument(
+        "--judge-timeout-seconds", type=float, default=DEFAULT_JUDGE_TIMEOUT_SECONDS
+    )
+    insight_rubric.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="print the model call schedule without calling models",
+    )
+    calibration = insight_rubric.add_mutually_exclusive_group()
+    calibration.add_argument(
+        "--calibration-export",
+        type=int,
+        metavar="N",
+        help="export a seeded sample of blinded pairs",
+    )
+    calibration.add_argument(
+        "--calibration-import",
+        metavar="LABELS",
+        help="read a filled calibration sheet offline",
+    )
+    _add_insight_lock_flag(insight_rubric)
+    _add_load_flags(insight_rubric)
+    insight_rubric.set_defaults(func=_gated(_insight_rubric))
     insight_import = insight_sub.add_parser(
         "import", help="join an externally produced arm's claims to a run as a graded arm"
     )
