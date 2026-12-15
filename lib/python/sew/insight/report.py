@@ -119,13 +119,28 @@ def holm(pvalues: Sequence[float]) -> list[float]:
     return adjusted
 
 
-def bootstrap_ci(values: Sequence[float], seed: int, n: int = BOOTSTRAP) -> tuple[float, float]:
+def bootstrap_ci(
+    values: Sequence[float], seed: int, n: int = BOOTSTRAP
+) -> tuple[float, float]:
     """95% percentile interval of the total over a question resample."""
     if not values:
         return (0.0, 0.0)
+    return percentile_ci(
+        [sum(sample) for sample in question_resamples(values, seed, n)]
+    )
+
+
+def question_resamples(values, seed: int, n: int = BOOTSTRAP):
+    """Resample whole questions with replacement, keeping the sample size fixed."""
     rng = random.Random(seed)
-    totals = sorted(sum(rng.choice(values) for _ in values) for _ in range(n))
-    return (totals[int(0.025 * n)], totals[int(0.975 * n) - 1])
+    for _ in range(n):
+        yield [rng.choice(values) for _ in values]
+
+
+def percentile_ci(values: Sequence[float]) -> tuple[float, float]:
+    ordered = sorted(values)
+    n = len(ordered)
+    return ordered[int(0.025 * n)], ordered[max(0, int(0.975 * n) - 1)]
 
 
 def _seed(*parts: Any) -> int:
