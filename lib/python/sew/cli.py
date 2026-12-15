@@ -1252,9 +1252,9 @@ def _insight_run_locked(args, plan):
             "--claude-broker-provider requires broker auth "
             "and at least one claude-code harness"
         )
-    provider = (
+    writer_provider = (
         broker_auth.require_claude_provider(args.claude_broker_provider)
-        if claude_writer or claude_arms
+        if claude_writer and needs_writer
         else None
     )
 
@@ -1264,14 +1264,14 @@ def _insight_run_locked(args, plan):
             model_id=model_id,
             contract="json",
             harness_auth=selected_auth,
-            claude_broker_provider=provider if claude_writer else None,
+            claude_broker_provider=writer_provider,
             retry_non_json=False,
         )
 
     return _execute_plan(
         plan,
         writer=writer if model_id else None,
-        claude_broker_provider=provider,
+        claude_broker_provider=args.claude_broker_provider,
     )
 
 

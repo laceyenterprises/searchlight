@@ -2664,8 +2664,10 @@ def _execute_plan(
 ) -> dict[str, Any]:
     """Execute with the caller holding the run and set locks."""
     if any(
-        profile.harness == CLAUDE_CODE_SPEC.id and plan["auth_modes"][arm] == "broker"
-        for arm, profile in plan["profiles"].items()
+        not cell["done"]
+        and plan["profiles"][cell["arm_id"]].harness == CLAUDE_CODE_SPEC.id
+        and plan["auth_modes"][cell["arm_id"]] == "broker"
+        for cell in plan["cells"]
     ):
         claude_broker_provider = broker_auth.require_claude_provider(
             claude_broker_provider
@@ -2876,8 +2878,6 @@ def _run_plan(
         claude_calls = Counter(
             model.claude_calls_by_provider if model is not None else {}
         )
-        if claude_broker_provider:
-            claude_calls.setdefault(claude_broker_provider, 0)
         if prepare_cell is None:
             for path in (run_dir / "cells").glob("*/*.json"):
                 if provider := read_json(path).get("claude_broker_provider"):

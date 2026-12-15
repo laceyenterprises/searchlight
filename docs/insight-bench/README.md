@@ -90,10 +90,11 @@ sew insight publish --run software-factories-2026-11-20261111 --to reports/2026-
   require no API key, record `auth: "subscription"` and keep tool and token usage with $0 marginal
   API charge. `--harness-auth api-key` selects their metered API path, which remains the default when
   the flag is omitted. Grok uses the CLI login through `GROK_HOME` with account or broker selection.
-  For Claude Code with broker auth, set `--claude-broker-provider` or
-  `SEW_CLAUDE_BROKER_PROVIDER`. The flag takes precedence. The run summary's
-  `claude_calls_by_provider` gives cumulative counts of recorded Claude broker calls for retrieval,
-  query writing and follow-up planning.
+  For pending Claude Code broker work, set `--claude-broker-provider` or
+  `SEW_CLAUDE_BROKER_PROVIDER`. The flag takes precedence. For each provider,
+  `claude_calls_by_provider` adds active retrieval cells that record the provider and
+  recorded query-writing and follow-up calls. Archived cell receipts and retrieval
+  retries are outside the count.
 
 `sew insight run` waits for busy run and set locks for up to 1,800 seconds. `sew insight grade`
 and `sew insight regrade` use the same deadline for the run and grading-tree locks. They print

@@ -1203,7 +1203,7 @@ def _describe(model: Model) -> dict[str, Any]:
     }
 
 
-def _request_identity(model: Model) -> dict[str, Any]:
+def _request_identity(model: Model, *, require_provider: bool = True) -> dict[str, Any]:
     """Identity known before calling a model; receipts remain separate evidence."""
     descriptor = _describe(model)
     descriptor.pop("reported_models", None)
@@ -1213,7 +1213,8 @@ def _request_identity(model: Model) -> dict[str, Any]:
         descriptor["auth_source"] = auth_source(model.harness_auth)
         provider = getattr(model, "claude_broker_provider", None)
         if (
-            isinstance(model, HarnessJudgeTransport)
+            require_provider
+            and isinstance(model, HarnessJudgeTransport)
             and model.harness_id == CLAUDE_CODE_SPEC.id
             and descriptor["auth_source"] == "broker"
         ):
@@ -1598,7 +1599,7 @@ def grade_run(
         meta["pdf_reader"] = pdf_reader
         initial_models = {"extractor": extractor(), "judge": judge()}
         requests = {
-            kind: _request_identity(instance)
+            kind: _request_identity(instance, require_provider=not topic)
             for kind, instance in initial_models.items()
         }
         previous_requests = meta.get("requests")

@@ -5,10 +5,11 @@
 - Resume archives interrupted $0 subscription receipts before collecting those cells again.
   The report counts those receipts. Ambiguous paid submissions retain their reconciliation
   requirement.
-- Insight collection and grading with Claude Code broker auth require a provider selected with
-  `--claude-broker-provider` or `SEW_CLAUDE_BROKER_PROVIDER`. The run summary records
-  `claude_calls_by_provider`, and grading records the provider per role. Legacy Claude broker
-  trees with a null provider require a fresh regrade to keep provider provenance consistent.
+- Pending Insight collection work and Insight grading with Claude Code broker auth require a
+  provider selected with `--claude-broker-provider` or `SEW_CLAUDE_BROKER_PROVIDER`. The run
+  summary counts active retrieval cells and recorded writer calls per provider. Grading
+  records the provider per role. Legacy Insight grading trees with a null provider require a
+  fresh regrade. Topic grading can use the broker default and resume trees saved that way.
 - Claude CLI usage and rate-limit refusals stop grading after in-flight calls finish.
   The command saves checkpoints and prints how to resume, with the reset time when available.
   Classification follows the CLI's `usage_limit_reached` result, rejected `rate_limit_event`,

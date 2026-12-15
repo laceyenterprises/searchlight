@@ -272,7 +272,9 @@ def test_broker_arm_requires_provider_and_reports_served_calls(
     assert "--claude-broker-provider" in err and "SEW_CLAUDE_BROKER_PROVIDER" in err
     assert providers == []
     monkeypatch.setenv("SEW_CLAUDE_BROKER_PROVIDER", "fixture-provider")
-    for _ in range(2):
+    for resume in (False, True):
+        if resume:
+            monkeypatch.delenv("SEW_CLAUDE_BROKER_PROVIDER")
         assert cli.main(command) == 0
         # Progress precedes the JSON result on the first invocation.
         stdout = capsys.readouterr().out
