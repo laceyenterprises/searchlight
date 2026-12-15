@@ -1149,6 +1149,7 @@ def test_subscription_transport_uses_only_subscription_credentials(monkeypatch, 
         contract="json",
         retry_non_json=False,
         harness_auth=selected,
+        claude_broker_provider="fixture-provider" if auth == "broker" else None,
         subscription_only=True,
     )
     if auth == "api-login":

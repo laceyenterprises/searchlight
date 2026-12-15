@@ -96,22 +96,41 @@ def test_insight_cli_forwards_broker_selection(tmp_path, monkeypatch, insight_he
 
 
 @pytest.mark.usefixtures("agent_os_host")
-def test_insight_run_cli_forwards_broker_selection(monkeypatch):
+def test_insight_run_cli_forwards_broker_selection(monkeypatch, tmp_path):
     from sew.insight import run as R
 
     calls, sentinel = _record_transports(monkeypatch)
-    monkeypatch.setattr(R, "plan_run", lambda *a, **kw: {"query_writer_questions": ["Q1"]})
+    monkeypatch.setattr(
+        R,
+        "plan_run",
+        lambda *a, **kw: {
+            "query_writer_questions": ["Q1"],
+            "auth_modes": {},
+        },
+    )
 
     def run(plan, *, writer, claude_broker_provider):
         assert writer() is sentinel
         assert claude_broker_provider == "claude-code-corp"
         return {}
 
-    monkeypatch.setattr(R, "run", run)
-    args = cli.build_parser().parse_args([
-        "insight", "run", "--set", "demo", "--extractor-model", "claude-opus-5-5",
-        "--harness-auth", "broker", "--claude-broker-provider", "claude-code-corp",
-    ])
+    monkeypatch.setattr(R, "_execute_plan", run)
+    args = cli.build_parser().parse_args(
+        [
+            "insight",
+            "run",
+            "--set",
+            "software-factories-2026-11",
+            "--state-root",
+            str(tmp_path),
+            "--extractor-model",
+            "claude-opus-5-5",
+            "--harness-auth",
+            "broker",
+            "--claude-broker-provider",
+            "claude-code-corp",
+        ]
+    )
     assert args.func(args) == 0
     assert calls[0]["model_id"] == "claude-opus-5-5"
     assert calls[0]["claude_broker_provider"] == "claude-code-corp"
@@ -124,7 +143,7 @@ def test_insight_run_validates_broker_provider_for_retrieval_without_writer(tmp_
 
     monkeypatch.setenv(cli.LIVE_ENV, "1")
     seen = []
-    monkeypatch.setattr(R, "run", lambda plan, **kw: seen.append(kw) or {})
+    monkeypatch.setattr(R, "_execute_plan", lambda plan, **kw: seen.append(kw) or {})
     args = cli.build_parser().parse_args([
         "insight", "run", "--set", "software-factories-2026-11", "--questions", "Q01",
         "--arms", "claude-native.research.cli", "--extractor-harness", "codex",
@@ -135,16 +154,30 @@ def test_insight_run_validates_broker_provider_for_retrieval_without_writer(tmp_
         assert args.func(args) == 0
         assert seen == [{"writer": None, "claude_broker_provider": "claude-code-corp"}]
     else:
-        with pytest.raises(cli.SchemaError, match="requires broker auth and claude-code"):
+        with pytest.raises(
+            cli.SchemaError,
+            match="^--claude-broker-provider requires broker auth "
+            "and at least one claude-code harness$",
+        ):
             args.func(args)
         assert not seen
 
 
-@pytest.mark.parametrize("flags", [
-    ["--harness-auth", "account"],
-    ["--harness-auth", "broker", "--extractor-harness", "codex", "--judge-harness", "codex"],
-    [],
-])
+@pytest.mark.parametrize(
+    "flags",
+    [
+        ["--harness-auth", "account"],
+        [
+            "--harness-auth",
+            "broker",
+            "--extractor-harness",
+            "codex",
+            "--judge-harness",
+            "codex",
+        ],
+        [],
+    ],
+)
 def test_provider_flag_rejects_account_or_wrong_harness(tmp_path, monkeypatch, flags, insight_helpers):
     plan, _ = insight_helpers.run(tmp_path)
     monkeypatch.setenv(cli.LIVE_ENV, "1")
@@ -155,7 +188,11 @@ def test_provider_flag_rejects_account_or_wrong_harness(tmp_path, monkeypatch, f
         "insight", "grade", "--run", plan["run_dir"],
         "--claude-broker-provider", "claude-code-corp", *flags,
     ])
-    with pytest.raises(cli.SchemaError, match="requires broker auth and a claude-code harness"):
+    with pytest.raises(
+        cli.SchemaError,
+        match="^--claude-broker-provider requires broker auth "
+        "and at least one claude-code harness$",
+    ):
         args.func(args)
 
 
@@ -164,9 +201,19 @@ def test_provider_flag_rejects_account_or_wrong_harness(tmp_path, monkeypatch, f
 def test_broker_grading_requires_both_pinned_models(tmp_path, monkeypatch, flags, insight_helpers):
     plan, _ = insight_helpers.run(tmp_path)
     monkeypatch.setenv(cli.LIVE_ENV, "1")
-    args = cli.build_parser().parse_args([
-        "insight", "grade", "--run", plan["run_dir"], "--harness-auth", "broker", *flags,
-    ])
+    args = cli.build_parser().parse_args(
+        [
+            "insight",
+            "grade",
+            "--run",
+            plan["run_dir"],
+            "--harness-auth",
+            "broker",
+            "--claude-broker-provider",
+            "claude-code",
+            *flags,
+        ]
+    )
     with pytest.raises(cli.SchemaError, match="requires pinned"):
         args.func(args)
 

@@ -849,7 +849,11 @@ def test_a_transient_broker_token_failure_is_retried_within_the_deadline(monkeyp
     monkeypatch.setattr(judge_transport.time, "sleep", lambda seconds: None)
     scripted_spawn(monkeypatch, success_outcome())
     transport = HarnessJudgeTransport(
-        "claude-code", harness_auth="broker", contract="json", retry_non_json=False
+        "claude-code",
+        harness_auth="broker",
+        contract="json",
+        retry_non_json=False,
+        claude_broker_provider="fixture-provider",
     )
     assert transport({"instructions": "x"}) == REPLY
     assert len(attempts) == 2
@@ -869,7 +873,11 @@ def test_a_permanent_broker_failure_is_not_retried(monkeypatch):
     monkeypatch.setattr(broker_auth, "claude_code_env", token)
     scripted_spawn(monkeypatch)
     transport = HarnessJudgeTransport(
-        "claude-code", harness_auth="broker", contract="json", retry_non_json=False
+        "claude-code",
+        harness_auth="broker",
+        contract="json",
+        retry_non_json=False,
+        claude_broker_provider="fixture-provider",
     )
     with pytest.raises(JudgeTransportError, match="harness_auth_failed"):
         transport({"instructions": "x"})
@@ -900,8 +908,12 @@ def test_broker_auth_follows_each_load_wait_and_respects_remaining_time(monkeypa
         monkeypatch, ProcessOutcome(boot_timed_out=True, exit_code=-9), success_outcome()
     )
     transport = HarnessJudgeTransport(
-        "claude-code", harness_auth="broker", contract="json", retry_non_json=False,
+        "claude-code",
+        harness_auth="broker",
+        contract="json",
+        retry_non_json=False,
         timeout_seconds=5,
+        claude_broker_provider="fixture-provider",
     )
     assert transport({"instructions": "x"}) == REPLY
     assert steps == ["wait", "token", "wait", "token"]

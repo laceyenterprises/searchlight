@@ -387,3 +387,5 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   and continued, so no grading result depended on the raw text. Captured pages are now cleaned
   before use. Clean pages, and pages already saved, have the same digest as before, so no saved
   verdict changes. No grading method, prompt, model, pin or version changed.
+
+- **2026-12-14, bench guards after the study (BENCHGUARD-01).** Four behaviours that the 2026-12 study handled by hand are now in the bench: collectors wait for a busy run lock; an interrupted subscription-billed cell is archived and collected again on resume; broker auth needs an explicit Claude account; and a subscription usage limit stops a grade cleanly for a later resume. This study's data were collected and graded before this change. The manual equivalents it used are listed in the study report.

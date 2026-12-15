@@ -21,10 +21,11 @@ import os
 import re
 import socket
 import ssl
+import sys
 import threading
 import time
 import urllib.error
-from collections import deque
+from collections import Counter, deque
 from contextlib import contextmanager
 from dataclasses import replace
 from datetime import UTC, date, datetime
@@ -40,6 +41,7 @@ from uuid import uuid4
 
 from yaml import YAMLError
 
+from .. import broker_auth
 from ..async_poll import is_valid_async_run_handle
 from ..backoff import (
     HTTP_RETRY_BASE_SECONDS,
@@ -52,6 +54,7 @@ from ..bakeoff_report import _priceable_usage
 from ..catalog import module_root
 from ..cost_model import PriceTable, PriceTableError, load_price_table, model_cost, pricing_date
 from ..harnesses import grok as grok_harness
+from ..harnesses.claude_code import SPEC as CLAUDE_CODE_SPEC
 from ..providers import (
     CredentialResolver,
     CredentialUnavailable,
@@ -135,6 +138,7 @@ ITEM_CHARS = DEFAULT_BENCH["item_chars"]
 PAGE_CHARS = DEFAULT_BENCH["page_chars"]
 RAW_CHARS = 1_000_000
 COMPLETE = frozenset({"ok", "failed", "empty", "refused"})
+DEFAULT_LOCK_WAIT_SECONDS = 1800
 _SURROGATES = re.compile(r"[\ud800-\udfff]")
 
 
@@ -212,13 +216,27 @@ def runs_root(state_root: Path | None = None) -> Path:
     return (state_root or default_state_root()) / "insight" / "runs"
 
 
-def resolve_run(run: str, state_root: Path | None = None) -> Path:
-    path = Path(run)
-    if not (path / "manifest.json").is_file():
-        path = runs_root(state_root) / run
-    if not (path / "manifest.json").is_file():
-        raise InsightError(f"no insight run {run!r} (looked for {path}/manifest.json)")
-    return path
+def default_run_id(set_id: str, today: date) -> str:
+    return f"{set_id}-{today:%Y%m%d}"
+
+
+def resolve_run(
+    run: str, state_root: Path | None = None, *, allow_initializing: bool = False
+) -> Path:
+    direct = Path(run)
+    if (direct / "manifest.json").is_file():
+        return direct
+    named = runs_root(state_root) / run
+    if (named / "manifest.json").is_file():
+        return named
+    if allow_initializing:
+        candidates = (
+            (named, direct) if run == direct.name and run != ".." else (direct, named)
+        )
+        for path in candidates:
+            if path.is_dir():
+                return path
+    raise InsightError(f"no insight run {run!r} (looked for {named}/manifest.json)")
 
 
 def cell_path(run_dir: Path, qid: str, arm_id: str) -> Path:
@@ -249,7 +267,11 @@ class QueryModel:
 
     def __init__(self, run_dir, writer, model_id, limit, *, private=False):
         self.path = run_dir / "model-calls.json"
-        self.calls = read_json(self.path)["calls"] if self.path.is_file() else 0
+        saved = read_json(self.path) if self.path.is_file() else {}
+        self.calls = saved.get("calls", 0)
+        self.claude_calls_by_provider = Counter(
+            saved.get("claude_calls_by_provider", {})
+        )
         self.writer, self.model_id, self.limit, self.private = (
             writer,
             model_id,
@@ -259,10 +281,16 @@ class QueryModel:
         self.model = None
         self.lock = threading.Lock()
 
+    def _save(self, calls):
+        counters = {"calls": calls}
+        if self.claude_calls_by_provider:
+            counters["claude_calls_by_provider"] = dict(self.claude_calls_by_provider)
+        write_json(self.path, counters, private=self.private, durable=True)
+
     def _count_call(self):
         if self.calls >= self.limit:
             raise ModelCallLimit
-        write_json(self.path, {"calls": self.calls + 1}, private=self.private, durable=True)
+        self._save(self.calls + 1)
         self.calls += 1
 
     def _call(self, payload):
@@ -275,9 +303,14 @@ class QueryModel:
         if self.model is None:
             self.model = self.writer()
         self._count_call()
-        if isinstance(self.model, HarnessJudgeTransport):
-            return self.model(payload, before_retry=self._count_call)
-        return self.model(payload)
+        try:
+            if isinstance(self.model, HarnessJudgeTransport):
+                return self.model(payload, before_retry=self._count_call)
+            return self.model(payload)
+        finally:
+            if calls := getattr(self.model, "claude_calls_by_provider", None):
+                self.claude_calls_by_provider.update(calls)
+                self._save(self.calls)
 
     def __call__(self, payload):
         with self.lock:
@@ -333,8 +366,23 @@ class QueryModel:
             return reply, call
 
 
+def _interrupted_subscription(record: Mapping[str, Any]) -> bool:
+    return (
+        record.get("error_class")
+        in {"interrupted_submission", "interrupted_before_submission"}
+        and _field(record, "cost.basis") == "subscription"
+        and _field(record, "cost.usd") == 0
+    )
+
+
+def count_archived_cells(run_dir: Path) -> int:
+    return sum(1 for _ in (run_dir / "cell-history").glob("*/*/*.json"))
+
+
 def _completed(path: Path, statuses: frozenset[str]) -> bool:
     record = read_json(path) if path.is_file() else {}
+    if _interrupted_subscription(record):
+        return False
     rounds = record.get("search_rounds") or []
     # A variant resume would replay the entire round, including paid POSTs.
     if any(
@@ -2329,7 +2377,7 @@ def plan_run(
         iset.question(qid)
     today_override = today
     today = today or datetime.now(UTC).date()
-    run_id = run_id or f"{set_id}-{today:%Y%m%d}"
+    run_id = run_id or default_run_id(set_id, today)
     run_dir = (run_root or runs_root(state_root)) / run_id
     _check_other_run_holds(run_dir, set_id)
     manifest_path = run_dir / "manifest.json"
@@ -2573,6 +2621,32 @@ def dry_run_view(plan: Mapping[str, Any]) -> dict[str, Any]:
 def run(
     plan: Mapping[str, Any] | Path,
     *,
+    lock_wait_seconds: float = DEFAULT_LOCK_WAIT_SECONDS,
+    **options: Any,
+) -> dict[str, Any]:
+    """Execute a prepared plan or plan and execute a set path with defaults."""
+    if options.get("prepare_cell") is not None:
+        if isinstance(plan, Path):
+            plan = plan_run(plan)
+        return _execute_plan(plan, **options)  # Topic already owns the run lock.
+    if isinstance(plan, Path):
+        iset = load_set_file(plan)
+        run_id = default_run_id(iset.set_id, datetime.now(UTC).date())
+        root = runs_root()
+        with run_locks(root / run_id, iset.set_id, wait_seconds=lock_wait_seconds):
+            return _execute_plan(
+                plan_run(iset, run_id=run_id, run_root=root), **options
+            )
+    with run_locks(
+        Path(plan["run_dir"]), plan["set_id"], wait_seconds=lock_wait_seconds
+    ):
+        _check_other_run_holds(Path(plan["run_dir"]), plan["set_id"])
+        return _execute_plan(plan, **options)
+
+
+def _execute_plan(
+    plan: Mapping[str, Any],
+    *,
     writer: Callable[[], Model] | None = None,
     transport: HttpTransport | None = None,
     resolver: CredentialResolver | None = None,
@@ -2588,11 +2662,17 @@ def run(
     followup_model: GapModel | None = None,
     claude_broker_provider: str | None = None,
 ) -> dict[str, Any]:
-    """Execute a prepared plan or plan and execute a set path with defaults."""
-    if isinstance(plan, Path):
-        plan = plan_run(plan)
-    execute = partial(
-        _run_plan,
+    """Execute with the caller holding the run and set locks."""
+    if any(
+        not cell["done"]
+        and plan["profiles"][cell["arm_id"]].harness == CLAUDE_CODE_SPEC.id
+        and plan["auth_modes"][cell["arm_id"]] == "broker"
+        for cell in plan["cells"]
+    ):
+        claude_broker_provider = broker_auth.require_claude_provider(
+            claude_broker_provider
+        )
+    return _run_plan(
         plan,
         writer,
         transport,
@@ -2606,31 +2686,52 @@ def run(
         followup_model,
         claude_broker_provider,
     )
-    if prepare_cell is not None:
-        return execute()  # The topic runner already owns the run directory lock.
-    run_dir = Path(plan["run_dir"])
-    run_dir.mkdir(parents=True, exist_ok=True)
-    set_id = plan["set_id"]
-    set_lock = run_dir.parent / ".locks" / digest(set_id)
-    set_lock.mkdir(parents=True, exist_ok=True)
-    with _run_lock(run_dir):
-        # Serialize sibling runs so a second invocation cannot slip in before
-        # the first one persists its reservation or hold.
-        with _run_lock(set_lock, label=f"set {set_id}"):
-            _check_other_run_holds(run_dir, set_id)
-            return execute()
 
 
 @contextmanager
-def _run_lock(run_dir: Path, *, label: str | None = None):
-    fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY)
-    try:
+def run_locks(run_dir: Path, set_id: str | None, *, wait_seconds: float):
+    if not math.isfinite(wait_seconds) or wait_seconds < 0:
+        raise InsightError("--lock-wait-seconds must be finite and non-negative")
+    run_dir = run_dir.resolve()
+    run_dir.mkdir(parents=True, exist_ok=True)
+    deadline = time.monotonic() + wait_seconds
+    with _run_lock(run_dir, deadline=deadline):
+        if set_id is None:
+            # Grading waits for its own collector and has a separate tree lock.
+            if not (run_dir / "manifest.json").is_file():
+                raise InsightError(f"no insight run {run_dir.name!r} (missing manifest.json)")
+            yield deadline
+            return
+        set_lock = run_dir.parent / ".locks" / digest(set_id)
+        set_lock.mkdir(parents=True, exist_ok=True)
+        with _run_lock(set_lock, label=f"set {set_id}", deadline=deadline):
+            yield deadline
+
+
+def _wait_for_lock(fd: int, label: str, busy_message: str, deadline: float) -> None:
+    announced = False
+    while True:
         try:
             flock(fd, LOCK_EX | LOCK_NB)
+            return
         except BlockingIOError:
-            raise InsightError(
-                f"insight {label or f'run {run_dir.name}'} is already active"
-            ) from None
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise InsightError(busy_message) from None
+            if not announced:
+                print(f"Waiting for {label} lock", file=sys.stderr, flush=True)
+                announced = True
+            time.sleep(min(0.1, remaining))
+
+
+@contextmanager
+def _run_lock(run_dir: Path, *, label: str | None = None, deadline: float = 0):
+    fd = os.open(run_dir, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        label = label or f"run {run_dir.name}"
+        _wait_for_lock(
+            fd, f"insight {label}", f"insight {label} is already active", deadline
+        )
         yield
     finally:
         os.close(fd)
@@ -2774,10 +2875,19 @@ def _run_plan(
     counts: dict[str, int] = {}
 
     def summary():
+        claude_calls = Counter(
+            model.claude_calls_by_provider if model is not None else {}
+        )
+        if prepare_cell is None:
+            for path in (run_dir / "cells").glob("*/*.json"):
+                if provider := read_json(path).get("claude_broker_provider"):
+                    claude_calls[provider] += 1
         return {
             "run_id": manifest["run_id"],
             "run_dir": str(run_dir),
             "status_counts": counts,
+            "claude_calls_by_provider": dict(claude_calls),
+            "archived_interrupted_cells": count_archived_cells(run_dir),
             **({"model_calls_used": model.calls} if model is not None else {}),
             "spent_usd": {k: round(v, 4) for k, v in ledger.spent.items()},
             "spent_usd_total": round(sum(ledger.spent.values()), 4),
@@ -3032,6 +3142,16 @@ def _run_plan(
             }
         )
 
+    def archive_interrupted_cell(arm_id: str, qid: str) -> None:
+        path = cell_path(run_dir, qid, arm_id)
+        previous = read_json(path) if path.is_file() else {}
+        if _interrupted_subscription(previous):
+            archived = run_dir / "cell-history" / qid / arm_id
+            write_json(
+                archived / f"{digest(previous)}.json", previous, private=private, durable=True
+            )
+            path.unlink()
+
     prepared = {}
     if prepare_cell is not None:
         # Prepare serially so query caches and the model budget have a single writer.
@@ -3040,6 +3160,7 @@ def _run_plan(
                 arm_id, qid = cell["arm_id"], cell["question_id"]
                 if _completed(cell_path(run_dir, qid, arm_id), statuses):
                     continue
+                archive_interrupted_cell(arm_id, qid)
                 try:
                     values, hit = prepare_cell(profiles[arm_id], iset.question(qid))
                 except WriterReplyError as exc:
@@ -3061,6 +3182,8 @@ def _run_plan(
                     )
 
     def one(arm_id: str, qid: str) -> None:
+        if prepare_cell is None:
+            archive_interrupted_cell(arm_id, qid)
         profile, question = profiles[arm_id], iset.question(qid)
         auth_mode = auth_modes[arm_id]
         subscription = auth_mode != "api-key"

@@ -17,6 +17,8 @@ import time
 from pathlib import Path
 from typing import Mapping
 
+from .schema import SchemaError
+
 
 class BrokerClaudeEnv(dict[str, str]):
     """Child environment with non-secret broker receipt metadata."""
@@ -153,6 +155,16 @@ def auth_source(requested: str | None = None, environ: Mapping[str, str] | None 
         if requested == "broker"
         else getattr(host, "harness_auth_source", lambda: "broker")()
     )
+
+
+def require_claude_provider(requested: str | None) -> str:
+    provider = (requested or os.environ.get("SEW_CLAUDE_BROKER_PROVIDER", "")).strip()
+    if not provider:
+        raise SchemaError(
+            "Claude Code broker auth requires --claude-broker-provider "
+            "or SEW_CLAUDE_BROKER_PROVIDER"
+        )
+    return provider
 
 
 def _broker_credentials(

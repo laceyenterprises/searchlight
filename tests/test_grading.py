@@ -236,7 +236,9 @@ def test_judge_broker_failure_keeps_safe_diagnostic_in_last_error(monkeypatch) -
     monkeypatch.setattr(
         judge_transport, "spawn_and_capture", lambda *a, **kw: pytest.fail("spawned")
     )
-    transport = HarnessJudgeTransport("claude-code", harness_auth="broker")
+    transport = HarnessJudgeTransport(
+        "claude-code", harness_auth="broker", claude_broker_provider="fixture-provider"
+    )
     with pytest.raises(judge_transport.JudgeTransportError, match="harness_auth_failed"):
         transport({"rubric": {"dimensions": ["quality"]}})
     assert "outcome=oauth-broker-unreachable http=503" in transport.last_error
@@ -699,7 +701,9 @@ def test_failed_broker_fetch_clears_previous_provider(monkeypatch):
         raise broker_auth.BrokerAuthError("refused")
 
     monkeypatch.setattr(broker_auth, "claude_code_env", fail)
-    transport = HarnessJudgeTransport("claude-code", harness_auth="broker")
+    transport = HarnessJudgeTransport(
+        "claude-code", harness_auth="broker", claude_broker_provider="fixture-provider"
+    )
     transport.broker_provider = "claude-code-corp"
     with pytest.raises(judge_transport.JudgeTransportError, match="harness_auth_failed"):
         transport({})

@@ -11,6 +11,7 @@ import tempfile
 import time
 from collections.abc import Callable, Mapping
 from dataclasses import replace
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +24,7 @@ from .live_harness import (
     CodexProtocol,
     codex_profile_model,
     LiveLimits,
+    ProcessOutcome,
     child_environment,
     reported_model_ids,
     resolve_binary,
@@ -113,6 +115,89 @@ class JudgeTransportError(ValueError):
         self.retryable_reply = retryable_reply
 
 
+class ClaudeUsageLimit(JudgeTransportError):
+    def __init__(self, reset_at: str | None = None) -> None:
+        super().__init__("usage_limit")
+        self.reset_at = reset_at
+
+
+_CLAUDE_LIMIT_TEXT = re.compile(
+    r"you(?:['’]ve| have) hit your (?:(?:session|weekly|usage) )?limit\b"
+    r"|(?:subscription )?usage limit (?:has been )?reached",
+    re.IGNORECASE,
+)
+_CLAUDE_LIMIT_RESET = re.compile(
+    r"\bresets?\s+((?:at\s+)?\d{1,2}(?::\d{2})?\s*(?:am|pm)?"
+    r"(?:\s*\([A-Za-z0-9_+/-]+\))?)",
+    re.IGNORECASE,
+)
+_CLAUDE_429 = re.compile(
+    r"^\s*(?:(?:HTTP|API Error:)\s*429\b|rate_limit_error\b)",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
+def _has_claude_rate_limit_error(errors: list[Any]) -> bool:
+    for error in errors:
+        if isinstance(error, str):
+            try:
+                error = json.loads(error)
+            except (ValueError, RecursionError):
+                continue
+        if isinstance(error, Mapping) and error.get("type") == "rate_limit_error":
+            return True
+    return False
+
+
+def _claude_usage_limit(
+    outcome: ProcessOutcome, secrets: tuple[str, ...]
+) -> ClaudeUsageLimit | None:
+    events = [row["event"] for row in outcome.events]
+    result = next((e for e in reversed(events) if e.get("type") == "result"), {})
+    failed = (
+        outcome.exit_code != 0
+        or result.get("is_error")
+        or (result and result.get("subtype") != "success")
+    )
+    if not failed:
+        return None
+    result_fields = [result.get("result")]
+    errors = result.get("errors")
+    if not isinstance(errors, list):
+        errors = []
+    result_fields.extend(errors)
+    result_text = _redact_tokens(
+        "\n".join(line for line in result_fields if isinstance(line, str)), secrets
+    )
+    text = _redact_tokens(outcome.stderr_tail, secrets) + "\n" + result_text
+    rate_info = next(
+        (
+            e.get("rate_limit_info")
+            for e in reversed(events)
+            if e.get("type") == "rate_limit_event"
+        ),
+        None,
+    )
+    rejected = isinstance(rate_info, Mapping) and rate_info.get("status") == "rejected"
+    if (
+        rejected
+        or result.get("api_error") in ("usage_limit_reached", "rate_limit_error")
+        or str(result.get("api_error_status")) == "429"
+        or _has_claude_rate_limit_error(errors)
+        or _CLAUDE_LIMIT_TEXT.search(text)
+        or _CLAUDE_429.search(result_text)
+    ):
+        if (
+            rejected
+            and type(reset := rate_info.get("resetsAt")) is int
+            and 0 < reset < 253402300800
+        ):
+            return ClaudeUsageLimit(datetime.fromtimestamp(reset, UTC).isoformat())
+        match = _CLAUDE_LIMIT_RESET.search(text)
+        return ClaudeUsageLimit(match[1].strip() if match else None)
+    return None
+
+
 class HarnessJudgeTransport:
     def __init__(
         self,
@@ -150,6 +235,7 @@ class HarnessJudgeTransport:
         self.max_total_tokens = max_total_tokens
         self.harness_auth = None if harness_auth == "litellm" else harness_auth
         self.usage: dict[str, int] | None = None
+        self.claude_calls_by_provider: dict[str, int] = {}
         self.attempts = 0
         self.last_error: str | None = None
         self.reported_models: list[str] = []
@@ -168,6 +254,7 @@ class HarnessJudgeTransport:
         # attempt count, and the retry only gets the budget the first left, so
         # a cell never exceeds the configured judge budget or wall clock.
         self.attempts = 1
+        self.claude_calls_by_provider.clear()
         started = time.monotonic()
         reply_options = {}
         if before_dispatch is not None:
@@ -265,6 +352,12 @@ class HarnessJudgeTransport:
                 self._fail("subscription_login_required")
             if self.claude_broker_provider and auth_source != "broker":
                 raise ValueError("--claude-broker-provider requires broker auth")
+            claude_provider = None
+            if self.harness_id == "claude-code" and auth_source == "broker":
+                selected = self.claude_broker_provider or os.environ.get(
+                    "SEW_CLAUDE_BROKER_PROVIDER", ""
+                )
+                claude_provider = selected.strip() or None
             surface = prepare_arm_spawn(config, cwd, os.environ, harness_auth=auth_source)
             config = replace(config, harness_args=surface.harness_args, env=dict(surface.env))
             def refresh_broker_auth():
@@ -274,13 +367,13 @@ class HarnessJudgeTransport:
                             lambda remaining: broker_auth.claude_code_env(
                                 cwd / "broker-log",
                                 model_id=self.model_id,
-                                provider=self.claude_broker_provider,
+                                provider=claude_provider,
                                 timeout_seconds=remaining,
                             ),
                             deadline,
                         )
                         self.broker_provider = getattr(auth_env, "metadata", {}).get(
-                            "provider"
+                            "provider", claude_provider
                         )
                         token = auth_env["ANTHROPIC_AUTH_TOKEN"]
                         broker_tokens.append(token)
@@ -381,6 +474,20 @@ class HarnessJudgeTransport:
                 )
                 if outcome.spawn_errno is not None and on_dispatch_skipped is not None:
                     on_dispatch_skipped()
+                if self.harness_id == "claude-code":
+                    if refusal := _claude_usage_limit(outcome, tuple(broker_tokens)):
+                        self.attempts -= 1
+                        self.last_error = str(refusal)
+                        raise refusal
+                    if (
+                        self.broker_provider
+                        and outcome.spawn_error is None
+                        and outcome.spawn_errno is None
+                    ):
+                        provider = self.broker_provider
+                        self.claude_calls_by_provider[provider] = (
+                            self.claude_calls_by_provider.get(provider, 0) + 1
+                        )
                 if outcome.spawn_errno in PRELAUNCH_RETRY_ERRNOS:
                     delay = bounded_exponential_delay(
                         retry, base_seconds=0.1, max_seconds=2

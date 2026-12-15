@@ -160,7 +160,8 @@ Quote YAML values that could read as a number, date or boolean, such as `"NO"` f
 7. **Grade.** `sew topic grade --run R --extractor-model M --judge-model J` extracts claims, clusters them per question
    and checks each claim on the page it cites, using the INS grader without its value step. Install the PDF reader
    in the `sew` environment during [setup](#the-pipeline-in-60-seconds). For a run created with
-   a custom `--state-root`, pass that same option to `grade`, even when `--run` is an absolute path. The grader writes:
+   a custom `--state-root`, pass that same option to `grade`, even when `--run` is an absolute path.
+   With Claude Code broker auth, Topic grading can use the broker default provider. The grader writes:
    - `grading/sources.json` lists cited URLs with capture records, including each domain, capture status and date,
      citing arms and tier. Questions with absent capture records appear in `questions_with_missing_captures`.
      A domain in `sources.prefer` is `preferred`. The `official` tier recognizes `.gov`, `.mil`, `state.xx.us`,
@@ -173,6 +174,8 @@ Quote YAML values that could read as a number, date or boolean, such as `"NO"` f
      texts only, with no arm ids and no URLs.
    - `grading/completion.json` records questions with incomplete grading. An interrupted pass leaves all
      questions from that pass marked incomplete. If any are incomplete, `brief` asks you to rerun `grade`.
+     If Claude pauses grading at a usage limit, rerun the same `sew topic grade` command after the
+     limit resets. Grading reuses the saved checkpoints.
      For older grades without this record, the fallback checks cell extracts and cluster digests. Verification
      or stance failures in those grades can go undetected.
 8. **Brief.** `sew topic brief --run R --extractor-model M --judge-model J` writes, for each question, an answer of 2

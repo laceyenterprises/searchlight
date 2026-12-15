@@ -366,6 +366,9 @@ def harness_cell(
                         if isinstance(token, str) and token
                     )
                 else:
+                    claude_broker_provider = broker_auth.require_claude_provider(
+                        claude_broker_provider
+                    )
                     auth_env = broker_auth.claude_code_env(
                         scratch / "broker-log",
                         model_id=config.model_id,
@@ -532,6 +535,14 @@ def harness_cell(
         cost = _cost(0.0, "subscription")
     result = {
         **record,
+        **(
+            {"claude_broker_provider": claude_broker_provider}
+            if not codex
+            and auth_mode == "broker"
+            and outcome.spawn_error is None
+            and outcome.spawn_errno is None
+            else {}
+        ),
         "kind": profile.kind,
         "status": status,
         "error_class": error,

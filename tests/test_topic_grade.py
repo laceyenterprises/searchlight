@@ -829,6 +829,30 @@ def test_cli_resolves_a_topic_run_and_requires_live_gate(
     assert seen == []
 
 
+@pytest.mark.usefixtures("agent_os_host")
+def test_topic_grade_resumes_with_legacy_broker_default(topic_grade_case, monkeypatch):
+    run_dir, _, _, seen, grade = topic_grade_case
+    monkeypatch.delenv("SEW_CLAUDE_BROKER_PROVIDER", raising=False)
+    grade()
+    judge = HarnessJudgeTransport(
+        "claude-code", model_id="fixture-judge", contract="json", harness_auth="broker"
+    )
+    method_path = run_dir / "grading/grading.json"
+    method = read_json(method_path)
+    method["requests"]["judge"] = {
+        "harness": "claude-code",
+        "model": "fixture-judge",
+        "kind": "HarnessJudgeTransport",
+        "auth_source": "broker",
+        "broker_provider": None,
+    }
+    write_json(method_path, method)
+    seen.clear()
+    assert grade(judge=lambda: judge)["incomplete_questions"] == []
+    assert read_json(method_path)["requests"] == method["requests"]
+    assert seen == []
+
+
 @pytest.mark.parametrize("topic_grade_case", [True], indirect=True)
 def test_practice_grading_uses_the_tiers_frozen_at_run_time(
     topic_grade_case, monkeypatch

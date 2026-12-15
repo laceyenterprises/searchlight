@@ -90,6 +90,16 @@ sew insight publish --run software-factories-2026-11-20261111 --to reports/2026-
   require no API key, record `auth: "subscription"` and keep tool and token usage with $0 marginal
   API charge. `--harness-auth api-key` selects their metered API path, which remains the default when
   the flag is omitted. Grok uses the CLI login through `GROK_HOME` with account or broker selection.
+  For pending Claude Code broker work, set `--claude-broker-provider` or
+  `SEW_CLAUDE_BROKER_PROVIDER`. The flag takes precedence. For each provider,
+  `claude_calls_by_provider` adds active retrieval cells that record the provider and
+  recorded query-writing and follow-up calls. Archived cell receipts and retrieval
+  retries are outside the count.
+
+`sew insight run` waits for busy run and set locks for up to 1,800 seconds. `sew insight grade`
+and `sew insight regrade` use the same deadline for the run and grading-tree locks. They print
+the lock name when they start waiting. Use `--lock-wait-seconds` to change the deadline
+or set it to `0` to fail immediately.
 
 `--profile-dir DIR` loads the request profiles and `_shared.json` from a frozen set or local
 operator directory without editing the live profiles. Dry runs and manifests identify profiles by
@@ -320,7 +330,11 @@ enforces these rules:
      it settles a saved receipt once or retains the estimate for an ambiguous cell. An async receipt
      preserves the vendor run handle when available. Definite pre-send failures are uncharged and
      remain eligible on resume.
-   - An ambiguous submission stops the run. The runner blocks other runs of the same set in the
+   - Resume can collect a $0 subscription cell again when its receipt records
+     `interrupted_submission` or `interrupted_before_submission`. It saves the old receipt
+     in `cell-history/` before removing it from the active cells. The run summary and report
+     count the archived receipts.
+   - An ambiguous paid submission stops the run. The runner blocks other runs of the same set in the
      same runs directory while a reservation is pending or spend is unreconciled. If a process
      interrupted the run, repeat the original command with `--run RUN` using the original run ID
      to settle the interrupted reservation and surface the stopped cell. Confirm the total charge
@@ -637,6 +651,7 @@ unavailable, with any priced subtotal shown beside vendor spend.
   ledger.json            spend per arm, caps, interrupted reservations and reconciliation
   cells/<Q>/<arm>.json   request (headers with key slots only), raw response, items, notices,
                          cost and usage receipts, latency, stopped_at_timeout, retries, vendor_stop, warnings
+  cell-history/<Q>/<arm>/<digest>.json  interrupted subscription receipts kept on resume
   grading/               grading.json (version, mode, seed, models, auth requests and receipt descriptors),
                          extract/, clusters/, pages/, verify/, judge/
   report/                summary.json, REPORT.md, dashboard.html
@@ -649,6 +664,11 @@ work begins and records any serving model identities reported by the CLI. Resume
 identity. Use `regrade` to select a new tree for extract-v2
 grading. Legacy grades without a request record are reusable only
 when their recorded descriptors match. A resume that makes no calls keeps its receipt metadata.
+When Claude Code refuses a grading call because of a usage limit, grading finishes calls already
+running, saves checkpoints, and exits non-zero with the reset time if available. Repeat the same
+`sew insight grade` command to resume. The refusal consumes no retry and leaves no question marked
+incomplete on its account. If a citation retry is refused, the extraction stays uncheckpointed
+and resume extracts that cell again.
 Raw vendor text stays in the state root and is never committed.
 
 ## How research answers are rendered
@@ -892,9 +912,12 @@ pass `--harness-auth broker --claude-broker-provider claude-code-corp` to
 `sew insight run` (the shared query-writer) and `sew insight grade`. The updated SDK host
 forwards the model entitlement and provider; no `CLAUDE_MODEL_ID` or `CLAUDE_BROKER_PROVIDER` environment overrides
 are needed. `grading/grading.json` records the auth source and broker provider
-for executed extractor/judge calls. A provider selector requires broker auth and Claude Code
-for both roles; broker grading requires both models to be pinned (the extractor may come from
-the manifest). Explicit model/provider flags take precedence over selector environment variables.
+for executed extractor/judge calls. A provider selector requires broker auth and at least one Claude
+Code role. Broker grading requires both models to be pinned (the extractor may come from the
+manifest). An explicit provider flag takes precedence over `SEW_CLAUDE_BROKER_PROVIDER`.
 A requested provider must be confirmed in the broker receipt or the call is refused.
+If a legacy Claude broker grading tree recorded `broker_provider: null` for a role, start a fresh
+`sew insight regrade --out NEW_TREE` with the provider selected. Existing checkpoints lack the
+provider identity needed to resume consistently.
 Deploy the updated agent-os SDK before floating Searchlight; older hosts fail with a named
 model/provider-selector error. Standalone account login is unchanged.
