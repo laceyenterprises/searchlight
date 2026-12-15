@@ -7,6 +7,7 @@ import random
 from collections import Counter, defaultdict
 from functools import lru_cache
 
+from .catalog import InsightError
 from .report import _seed, bootstrap_ci, percentile_ci, question_resamples
 
 DIMENSIONS = ("synthesis", "calibration", "source_quality", "directness")
@@ -116,7 +117,7 @@ def _fit(games):
             largest = max(largest, abs(step))
         if largest < 1e-7:
             return strengths
-    raise RuntimeError("Bradley–Terry fit did not converge")
+    raise InsightError("Bradley–Terry fit did not converge")
 
 
 def _aggregate(samples):
@@ -209,10 +210,14 @@ def metric_summary(rows, arms, judges, seed):
         summary[metric] = {}
         for judge in judges:
             by_arm = {arm: [] for arm in arms}
+            unavailable = Counter()
             for row in rows:
-                score = row["judges"][judge][metric]["score"]
+                verdict = row["judges"][judge][metric]
+                score = verdict["score"]
                 if score is not None:
                     by_arm[row["arm"]].append(score)
+                if metric == "faithfulness":
+                    unavailable[row["arm"]] += verdict["unavailable_cited_pages"]
             summary[metric][judge] = {
                 arm: {
                     "mean": sum(values) / len(values) if values else None,
@@ -223,6 +228,11 @@ def metric_summary(rows, arms, judges, seed):
                     if values
                     else None,
                     "questions": len(values),
+                    **(
+                        {"unavailable_cited_pages": unavailable[arm]}
+                        if metric == "faithfulness"
+                        else {}
+                    ),
                 }
                 for arm, values in by_arm.items()
             }
@@ -244,5 +254,6 @@ def metric_agreement(rows, judges):
             for left, right in zip(
                 a["faithfulness"]["claims"], b["faithfulness"]["claims"], strict=True
             )
+            if left["supported"] is not None and right["supported"] is not None
         )
     return {"coverage": agreement(fact_labels), "faithfulness": agreement(claim_labels)}

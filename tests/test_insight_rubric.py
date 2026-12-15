@@ -8,17 +8,17 @@ from itertools import combinations
 import pytest
 
 from sew.cli import main
-from sew.insight import grade, rubric, rubric_stats
+from sew.insight import grade, rubric, rubric_reports, rubric_stats
 from sew.insight.answers import VERSION as RENDER_VERSION
-from sew.insight.catalog import load_set_file
+from sew.insight.catalog import InsightError, load_set_file
 from sew.insight.run import RUN_VERSION, read_json, write_json
 from sew.judge_transport import ClaudeUsageLimit
 
-SEARCH = "cobalt-api.lookup"
-INDEX = "fern-index.query"
-NATIVE = "lumen-guide.research"
-URL = "https://records.example/study?utm_source=synthetic"
-FINAL = "https://records.example/study"
+SEARCH = "parallel.search"
+INDEX = "tavily.search"
+NATIVE = "grok-native.research"
+URL = "https://records.example/codex/study?utm_source=synthetic"
+FINAL = "https://records.example/codex/study"
 REDIRECT = "https://relay.example/redirect/token"
 DEAD = "https://outbound.example/click/token"
 OTHER = "https://notes.example/index"
@@ -26,11 +26,10 @@ FORBIDDEN = (
     SEARCH,
     INDEX,
     NATIVE,
-    "Cobalt API",
-    "Fern Index",
-    "Lumen Guide",
+    "Parallel Web Systems",
+    "Tavily",
+    "Grok",
     "claude-code",
-    "codex",
     "relay.example",
     "outbound.example",
     "tool trace inside",
@@ -45,10 +44,10 @@ def bench(tmp_path):
         set_file,
         {
             "set_id": "sample",
-            "context_for_judges": "Evaluate sample records, including Lumen Guide material.",
+            "context_for_judges": "Evaluate sample records, including Claude Code material.",
             "questions": [
-                {"id": qid, "text": f"What did trial {qid} measure?"}
-                for qid in ("Q1", "Q2")
+                {"id": "Q1", "text": "How did Codex use parallel tasks in trial Q1?"},
+                {"id": "Q2", "text": "What did trial Q2 measure?"},
             ],
         },
     )
@@ -99,9 +98,9 @@ def bench(tmp_path):
             }
             if arm == NATIVE:
                 cell["response"] = (
-                    "# Lumen Guide\n<tool_calls>tool trace inside</tool_calls>\n"
+                    "# Grok\n<tool_calls>tool trace inside</tool_calls>\n"
                     f"The **controlled baseline** used ten trials [1]({REDIRECT}). "
-                    f"The schedule changed [2]({DEAD})."
+                    f"The schedule changed [2]({DEAD}). Codex ran parallel tasks."
                 )
             else:
                 cell["items"] = [
@@ -157,15 +156,14 @@ def bench(tmp_path):
         (
             URL,
             FINAL,
-            "The controlled baseline used ten trials. Trial field measurements followed.",
+            "The controlled baseline used ten trials. Codex ran parallel tasks.",
         ),
         (
             REDIRECT,
             FINAL,
-            "The controlled baseline used ten trials. Lumen Guide relayed the measurement.",
+            "The controlled baseline used ten trials. Grok relayed the measurement.",
         ),
         (OTHER, OTHER, "A summary that does not contain the claimed measurement."),
-        (DEAD, None, None),
     ):
         key = hashlib.sha256(url.encode()).hexdigest()[:20]
         write_json(
@@ -174,7 +172,7 @@ def bench(tmp_path):
                 "url": url,
                 "resolved_url": final,
                 "text": text,
-                "status": "captured" if text else "capture_failed",
+                "status": "captured",
             },
         )
         if url in verify:
@@ -343,7 +341,7 @@ def test_report_metrics_blinding_strict_credit_and_human_calibration(bench, caps
         set_file=set_file, writer=writer, primary=primary, agreement=secondary
     )
     result = rubric.grade_reports(run, **options, calibration_export=4)
-    out = run / "report-rubric" / rubric.VERSION
+    out = run / "report-rubric" / rubric.VERSION / result["plan_id"]
     assert {p: p.read_bytes() for p in (run / "grading").rglob("*.json")} == original
     assert len(writer.calls) == 4
     assert result["models"]["writer"]["model"] == "fixture-writer"
@@ -355,19 +353,51 @@ def test_report_metrics_blinding_strict_credit_and_human_calibration(bench, caps
     assert result["faithfulness"]["primary"][NATIVE]["mean"] == 0.5
     assert result["faithfulness"]["primary"][INDEX]["mean"] == 0
     assert result["faithfulness"]["primary"][SEARCH]["mean"] == 1
+    assert result["faithfulness"]["primary"][NATIVE]["unavailable_cited_pages"] == 2
     assert result["binary_agreement"]["faithfulness"]["exact_agreement"] == 1
+    assert result["binary_agreement"]["faithfulness"]["label_pairs"] == 6
     counts = read_json(out / "schedule.json")["counts"]
-    assert counts["page_verification_calls"] == 6
+    assert counts["page_verification_calls"] == 12
     pair_payloads = [p for p in primary.calls if "dimensions" in p["response_contract"]]
     assert len(pair_payloads) == 12
+    for p in pair_payloads:
+        if "Q1" in p["question"]:
+            assert p["question"] == "How did Codex use parallel tasks in trial Q1?"
+            assert any(
+                {"n": 1, "url": FINAL} in report["sources"]
+                for report in p["reports"].values()
+            )
+        else:
+            assert "codex" not in json.dumps(p).casefold()
+        assert (
+            p["context"] == "Evaluate sample records, including Claude Code material."
+        )
+        for report in p["reports"].values():
+            if "controlled baseline" in report["brief"]:
+                expected = (
+                    "Codex ran parallel tasks"
+                    if "Q1" in p["question"]
+                    else "[harness] ran parallel tasks"
+                )
+                assert expected in report["brief"]
+    cover_payloads = [p for p in primary.calls if "present" in p["response_contract"]]
     assert any(
-        {"n": 1, "url": FINAL} in p["reports"]["A"]["sources"] for p in pair_payloads
+        "Codex ran parallel tasks" in source["text"] and source["url"] == FINAL
+        for p in cover_payloads
+        for source in p["sources"]
     )
     assert all("utm_" not in json.dumps(p) for p in pair_payloads)
     for forward, reverse in zip(pair_payloads[::2], pair_payloads[1::2], strict=True):
         assert forward["reports"]["A"] == reverse["reports"]["B"]
         assert forward["reports"]["B"] == reverse["reports"]["A"]
     verdicts = read_json(out / "verdicts.json")
+    by_arm = {
+        row["arm"]: row["judges"]["primary"]["faithfulness"]
+        for row in verdicts["reports"]
+    }
+    assert by_arm[NATIVE]["claims"][1]["supported"] is None
+    assert by_arm[NATIVE]["claims"][1]["page_labels"] == {"2": None}
+    assert by_arm[INDEX]["claims"][0]["supported"] is False
     assert all(
         set(p["judges"]["agreement"]["preference"].values()) == {"tie"}
         for p in verdicts["pairs"]
@@ -425,11 +455,19 @@ def test_report_metrics_blinding_strict_credit_and_human_calibration(bench, caps
     assert "Human calibration" in (out / "REPORT.md").read_text()
     assert rubric.grade_reports(run, **options, calibration_export=4) == calibrated
     assert read_json(cal / "labels.json") == sheet
+    full_bundle = {p: p.read_bytes() for p in out.rglob("*") if p.is_file()}
+    subset = rubric.grade_reports(run, **options, questions=["Q2"])
+    assert subset["plan_id"] != result["plan_id"]
+    assert (out.parent / subset["plan_id"] / "summary.json").is_file()
+    assert full_bundle == {p: p.read_bytes() for p in out.rglob("*") if p.is_file()}
 
 
-def test_usage_stop_resumes_completed_orders_and_calls(bench):
+def test_usage_stop_resumes_completed_orders_and_calls(bench, monkeypatch):
     run, set_file = bench
+    monkeypatch.setattr("sew.broker_auth.auth_source", lambda requested: requested)
     writer, primary, secondary = Writer(), Judge("claude-code"), Judge("codex")
+    primary.harness_auth = "broker"
+    primary.claude_broker_provider = "fixture-quota-a"
     primary.stop_on_pair = 1
     options = dict(
         set_file=set_file,
@@ -440,6 +478,8 @@ def test_usage_stop_resumes_completed_orders_and_calls(bench):
     )
     with pytest.raises(grade.GradeUsageLimit, match="fixture reset"):
         rubric.grade_reports(run, **options)
+    out = run / "report-rubric" / rubric.VERSION
+    [initial_plan] = out.glob("*/schedule.json")
     before = {
         role: Counter(rubric.sha(p) for p in model.calls)
         for role, model in zip(
@@ -454,17 +494,41 @@ def test_usage_stop_resumes_completed_orders_and_calls(bench):
         == 1
     )
     primary.stop_on_pair = None
-    rubric.grade_reports(run, **options)
+    primary.claude_broker_provider = "fixture-quota-b"
+    result = rubric.grade_reports(run, **options)
+    assert result["plan_id"] == initial_plan.parent.name
+    assert result["models"]["primary"]["broker_provider"] == "fixture-quota-b"
+    assert {
+        receipt["model"]["broker_provider"]
+        for p in (out / "calls").glob("*.json")
+        if (receipt := read_json(p))["role"] == "primary"
+    } == {"fixture-quota-a", "fixture-quota-b"}
     models = {"writer": writer, "primary": primary, "agreement": secondary}
     for role, model in models.items():
         counts = Counter(rubric.sha(p) for p in model.calls)
         assert all(counts[digest] == count for digest, count in before[role].items())
-    out = run / "report-rubric" / rubric.VERSION
     before_rerun = {p: p.read_bytes() for p in out.rglob("*") if p.is_file()}
     call_counts = [len(model.calls) for model in models.values()]
     rubric.grade_reports(run, **options)
     assert call_counts == [len(model.calls) for model in models.values()]
     assert before_rerun == {p: p.read_bytes() for p in out.rglob("*") if p.is_file()}
+
+
+def test_redirect_does_not_hide_other_urls_on_the_same_host(bench):
+    run, _ = bench
+    blind = rubric_reports.Blinding({}, [], rubric_reports.Pages(run / "grading"))
+    neutral = "https://relay.example/independent-study"
+    blind.register([REDIRECT, DEAD, neutral])
+    view = blind.for_question("What did the Codex study measure?", "")
+    assert view.url(REDIRECT) == FINAL
+    assert view.url(neutral) == neutral
+    assert view.text(f"Related evidence: {neutral}.") == f"Related evidence: {neutral}."
+    assert view.url(DEAD) is None
+
+
+def test_bradley_terry_nonconvergence_is_an_insight_error():
+    with pytest.raises(InsightError, match="Bradley–Terry fit did not converge"):
+        rubric_stats._fit((("left", "right", 100_000, 60_000),))
 
 
 @pytest.mark.parametrize("n,opponents", [(9, 3), (10, 3), (9, 6), (10, 6), (4, 6)])

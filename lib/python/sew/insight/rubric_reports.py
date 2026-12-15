@@ -6,6 +6,7 @@ import hashlib
 import html
 import json
 import re
+from copy import copy
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import parse_qsl, unquote, urlencode, urlsplit
@@ -100,8 +101,6 @@ class Blinding:
         }
         for i, slug in enumerate(sorted(slugs), 1):
             variants = {
-                slug,
-                slug.replace("-", " "),
                 *grade.BRANDS.get(slug, ()),
                 *_ALIASES.get(slug, ()),
                 *(arm for arm in self.arm_ids if arm.split(".")[0] == slug),
@@ -127,24 +126,32 @@ class Blinding:
             page = self.pages.get(url)
             original = _parts(url)
             final = _parts(page.get("resolved_url") or url)
-            if (
-                original
-                and final
-                and original.hostname.removeprefix("www.")
-                != final.hostname.removeprefix("www.")
-            ):
-                self.hosts.add(original.hostname)
             if original and (
                 is_grounding_redirect(url) or _WRAPPER.search(original.hostname)
             ):
                 self.hosts.add(original.hostname)
             self._urls[url] = final
-        variants = self._terms.keys() | self.hosts
+
+    def for_question(self, question, context):
+        blind = copy(self)
+        keep = f"{question}\n{context}".casefold()
+        blind._terms = {
+            term: label
+            for term, label in self._terms.items()
+            if term in self.arm_ids
+            or not re.search(rf"(?<!\w){re.escape(term)}(?!\w)", keep)
+        }
+        variants = blind._terms.keys() | self.hosts
         escaped = [
             re.escape(term)
             for term in sorted(variants, key=lambda term: (-len(term), term))
         ]
-        self.pattern = re.compile(r"(?<!\w)(?:" + "|".join(escaped) + r")(?!\w)", re.I)
+        blind.pattern = (
+            re.compile(r"(?<!\w)(?:" + "|".join(escaped) + r")(?!\w)", re.I)
+            if escaped
+            else re.compile(r"(?!)")
+        )
+        return blind
 
     def text(self, text: str) -> str:
         text = _TRACE.sub("", html.unescape(text))

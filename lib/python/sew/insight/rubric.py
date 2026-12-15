@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -176,10 +177,11 @@ def _preferences(reply):
 class _Calls:
     """Publish each successful call atomically, including each order and verification batch."""
 
-    def __init__(self, path, models, identities, save, arm_ids):
+    def __init__(self, path, models, identities, pins, save, arm_ids):
         self.path = path
         self.models = models
         self.identities = identities
+        self.pins = pins
         self.save = save
         self.arm_ids = arm_ids
 
@@ -195,7 +197,7 @@ class _Calls:
                     raise InsightError(
                         "report judge payload contains setup identity"
                     ) from None
-            identity = sha([VERSION, role, self.identities[role], stage, job, payload])
+            identity = sha([VERSION, role, self.pins[role], stage, job, payload])
             path = self.path / f"{identity}.json"
             if path.is_file():
                 return read_json(path)["reply"]
@@ -217,6 +219,7 @@ class _Calls:
                     "role": role,
                     "stage": stage,
                     "job": job,
+                    "model": self.identities[role],
                     "input_sha256": identity,
                     "reply": reply,
                 },
@@ -312,7 +315,7 @@ def _plan(qids, arms, materials, missing, fact_batches, opponents, seed):
     }
 
 
-def _write_reports(materials, calls, blind):
+def _write_reports(materials, calls, blinding):
     reports, evidence = {}, {}
     for key, (origin, data, urls) in materials.items():
         text = (
@@ -320,7 +323,7 @@ def _write_reports(materials, calls, blind):
             if origin == "writer"
             else data
         )
-        report, evidence[key] = normalize(text, urls, blind)
+        report, evidence[key] = normalize(text, urls, blinding[key[0]])
         reports[key] = {
             "question": key[0],
             "arm": key[1],
@@ -367,9 +370,10 @@ def _coverage(schedule, fact_batches, reports, pool, calls):
     return out
 
 
-def _faithfulness(reports, evidence, pages, blind, calls, seed):
+def _faithfulness(reports, evidence, pages, blinding, calls, seed):
     claims, by_url = {}, defaultdict(set)
     for key, row in reports.items():
+        qid, _ = key
         report = row["report"]
         claims[key] = calls.ask(
             "primary",
@@ -379,57 +383,66 @@ def _faithfulness(reports, evidence, pages, blind, calls, seed):
             lambda reply: cited_claims(reply, report),
         )
         for claim in claims[key]:
-            claim["text"] = blind.text(claim["text"])
+            claim["text"] = blinding[qid].text(claim["text"])
             for n in claim["sources"]:
                 if url := evidence[key][n - 1]:
-                    by_url[url].add(claim["text"])
+                    by_url[qid, url].add(claim["text"])
     verified, jobs = {}, []
-    for url, texts in sorted(by_url.items()):
+    for (qid, url), texts in sorted(by_url.items()):
         page = pages.get(url)
         if page.get("status") != "captured" or not page.get("text"):
             continue
         ordered = sorted(texts)
+        blind = blinding[qid]
         for role in ROLES:
             jobs.append(
                 {
+                    "question": qid,
                     "source_url": url,
                     "judge": role,
                     "claims": len(ordered),
                     "calls": (len(ordered) + 39) // 40,
                 }
             )
-            verified[url, role] = grade.verify_page(
-                calls.model(role, "verify", url),
+            verified[qid, url, role] = grade.verify_page(
+                calls.model(role, "verify", [qid, url]),
                 blind.text(page["text"]),
                 ordered,
-                rng=random.Random(_seed(seed, url, "verify")),
+                rng=random.Random(_seed(seed, qid, url, "verify")),
                 arm_ids=blind.arm_ids,
             )
     out = {}
     for key, rows in claims.items():
+        qid, _ = key
         for role in ROLES:
             verdicts = []
+            unavailable = set()
             for claim in rows:
-                labels = {
-                    str(n): verified.get((evidence[key][n - 1], role), {}).get(
-                        claim["text"]
-                    )
-                    for n in claim["sources"]
-                }
+                labels = {}
+                for n in claim["sources"]:
+                    url = evidence[key][n - 1]
+                    label = verified.get((qid, url, role), {}).get(claim["text"])
+                    labels[str(n)] = label
+                    if url and label is None:
+                        unavailable.add(url)
+                supported = 1 in labels.values()
+                if not supported and None in labels.values():
+                    supported = None
                 verdicts.append(
-                    {**claim, "page_labels": labels, "supported": 1 in labels.values()}
+                    {**claim, "page_labels": labels, "supported": supported}
                 )
-            supported = sum(v["supported"] for v in verdicts)
+            supported = sum(v["supported"] is True for v in verdicts)
             out[*key, role] = {
                 "score": supported / len(rows) if rows else None,
                 "cited": len(rows),
                 "supported": supported,
+                "unavailable_cited_pages": len(unavailable),
                 "claims": verdicts,
             }
     return out, jobs
 
 
-def _pairs(schedule, reports, questions, context, rubric, calls):
+def _pairs(schedule, reports, questions, contexts, rubric, calls):
     rows, payloads = [], {}
     for pair in schedule["pairwise_jobs"]:
         qid, (a, b) = pair["question"], pair["arms"]
@@ -439,7 +452,7 @@ def _pairs(schedule, reports, questions, context, rubric, calls):
             {
                 "instructions": PAIR_PROMPT,
                 "question": questions[qid],
-                "context": context,
+                "context": contexts[qid],
                 "anchors": {d: rubric["dimensions"][d] for d in stats.DIMENSIONS},
                 "reports": {
                     label: row["report"]
@@ -488,8 +501,8 @@ def _safe_directory(path, *, create=False, private=False):
     return path
 
 
-def _export_calibration(out, save, result_id, payloads, n, seed):
-    directory = _safe_directory(out / "calibration", create=True)
+def _export_calibration(out, save, plan_id, result_id, payloads, n, seed, private):
+    directory = _safe_directory(out / "calibration", create=True, private=private)
     rng = random.Random(_seed(seed, "human calibration"))
     chosen = rng.sample(list(payloads), min(n, len(payloads)))
     pairs, key = [], {}
@@ -513,6 +526,7 @@ def _export_calibration(out, save, result_id, payloads, n, seed):
         save(
             sheet,
             {
+                "plan_id": plan_id,
                 "export_id": export_id,
                 "labels": {p["id"]: dict.fromkeys(stats.DIMENSIONS) for p in pairs},
             },
@@ -520,15 +534,14 @@ def _export_calibration(out, save, result_id, payloads, n, seed):
     return {"export_id": export_id, "requested": n, "exported": len(pairs)}
 
 
-def _human_agreement(out, path, summary, rows):
+def _human_agreement(out, sheet, summary, rows):
     directory = _safe_directory(out / "calibration")
     try:
-        key, sheet = read_json(directory / "key.json"), read_json(path)
+        key = read_json(directory / "key.json")
     except (OSError, ValueError) as exc:
         raise InsightError(f"cannot read report calibration input: {exc}") from exc
     if (
-        not isinstance(sheet, dict)
-        or sheet.get("export_id") != key["export_id"]
+        sheet.get("export_id") != key["export_id"]
         or key["result_id"] != summary["result_id"]
     ):
         raise InsightError(
@@ -608,15 +621,16 @@ def _render(summary):
             "",
             "## Coverage and faithfulness",
             "",
-            "| Dimension | Judge | Setup | Mean | 95% interval | Questions |",
-            "| --- | --- | --- | ---: | --- | ---: |",
+            "| Dimension | Judge | Setup | Mean | 95% interval | Questions | Unavailable cited pages |",
+            "| --- | --- | --- | ---: | --- | ---: | ---: |",
         ]
     )
     for dimension in ("coverage", "faithfulness"):
         for judge, setups in summary[dimension].items():
             for arm, row in setups.items():
                 lines.append(
-                    f"| {dimension} | {judge} | {arm} | {_fmt(row['mean'])} | {_fmt_ci(row['ci95'])} | {row['questions']} |"
+                    f"| {dimension} | {judge} | {arm} | {_fmt(row['mean'])} | {_fmt_ci(row['ci95'])} | "
+                    f"{row['questions']} | {row.get('unavailable_cited_pages', '—')} |"
                 )
     lines.append("")
     for dimension, result in summary["binary_agreement"].items():
@@ -759,6 +773,21 @@ def _grade_locked(
 
     out = _safe_directory(_safe_directory(run_dir / "report-rubric") / VERSION)
     if imported is not None:
+        try:
+            sheet = read_json(imported)
+        except (OSError, ValueError) as exc:
+            raise InsightError(f"cannot read report calibration input: {exc}") from exc
+        if not isinstance(sheet, dict):
+            raise InsightError("calibration labels must be a JSON object")
+        if "plan_id" in sheet:
+            plan_id = sheet["plan_id"]
+            if not isinstance(plan_id, str) or not re.fullmatch(
+                r"[0-9a-f]{64}", plan_id
+            ):
+                raise InsightError(
+                    "calibration labels must retain the exported plan ID"
+                )
+            out = _safe_directory(out / plan_id)
         if not (out / "summary.json").is_file():
             raise InsightError(
                 "finish report rubric grading and export calibration pairs before importing labels"
@@ -773,7 +802,7 @@ def _grade_locked(
                 "report rubric verdicts do not match the completed summary"
             )
         summary["human_agreement"] = _human_agreement(
-            out, imported, summary, verdicts["pairs"]
+            out, sheet, summary, verdicts["pairs"]
         )
         _save_summary(out, summary, save, private)
         return summary
@@ -804,10 +833,18 @@ def _grade_locked(
             ),
         ]
     )
-    questions = {qid: blind.text(iset.question(qid)["text"]) for qid in qids}
-    context = blind.text(iset.context)
+    questions = {qid: iset.question(qid)["text"] for qid in qids}
+    blinding = {
+        qid: blind.for_question(question, iset.context)
+        for qid, question in questions.items()
+    }
+    contexts = {qid: blinding[qid].text(iset.context) for qid in qids}
+    questions = {
+        qid: blinding[qid].text(question) for qid, question in questions.items()
+    }
     fact_batches = {
-        qid: list(_fact_batches(pool[qid]["facts"], pages, blind)) for qid in qids
+        qid: list(_fact_batches(pool[qid]["facts"], pages, blinding[qid]))
+        for qid in qids
     }
     rubric = _rubric()
     provenance = {
@@ -851,7 +888,11 @@ def _grade_locked(
         raise InsightError(
             "the primary and agreement judges must use different model families"
         )
-    schedule["models"] = identities
+    pins = {
+        role: {key: descriptor[key] for key in ("harness", "model")}
+        for role, descriptor in identities.items()
+    }
+    schedule["models"] = pins
     plan_id = sha(
         [
             schedule,
@@ -861,10 +902,12 @@ def _grade_locked(
         ]
     )
     schedule["plan_id"] = plan_id
+    schedule["models"] = identities
     _safe_directory(out.parent, create=True, private=private)
     _safe_directory(out, create=True, private=private)
     checkpoint = _safe_directory(out / "calls", create=True, private=private)
-    calls = _Calls(checkpoint, models, identities, save, blind.arm_ids)
+    calls = _Calls(checkpoint, models, identities, pins, save, blind.arm_ids)
+    out = _safe_directory(out / plan_id, create=True, private=private)
     save(out / "schedule.json", schedule)
     snapshots = _safe_directory(out / "snapshots", create=True, private=private)
     for question in pool.values():
@@ -874,7 +917,7 @@ def _grade_locked(
                 save(snapshots / name, {"text": pages.get(fact["source_url"])["text"]})
             fact["snapshot"] = f"snapshots/{name}"
     save(out / "key-facts.json", {"plan_id": plan_id, "questions": pool})
-    reports, evidence = _write_reports(materials, calls, blind)
+    reports, evidence = _write_reports(materials, calls, blinding)
     save(
         out / "reports.json",
         {
@@ -886,8 +929,8 @@ def _grade_locked(
         },
     )
     coverage = _coverage(schedule, fact_batches, reports, pool, calls)
-    faithful, page_jobs = _faithfulness(reports, evidence, pages, blind, calls, seed)
-    pairs, payloads = _pairs(schedule, reports, questions, context, rubric, calls)
+    faithful, page_jobs = _faithfulness(reports, evidence, pages, blinding, calls, seed)
+    pairs, payloads = _pairs(schedule, reports, questions, contexts, rubric, calls)
     rows = [
         {
             "question": qid,
@@ -934,7 +977,7 @@ def _grade_locked(
                 summary[key] = previous[key]
     if export is not None:
         summary["calibration_export"] = _export_calibration(
-            out, save, result_id, payloads, export, seed
+            out, save, plan_id, result_id, payloads, export, seed, private
         )
         if (
             summary.get("human_agreement", {}).get("export_id")
