@@ -43,9 +43,13 @@ _TRACE = re.compile(
 _SOURCE_HEADING = re.compile(
     r"^(?:\s*[#>*_\-]+)*\s*(?:sources|references|citations)\s*[:*_]*\s*$", re.I | re.M
 )
+# Labels and annotations need delimiters so ordinary prose containing a link
+# does not turn a Sources heading into an appendix.
 _SOURCE_ENTRY = re.compile(
-    r"(?:(?:[-*+]|\d+[.)]|\[\d+\])\s+)?"
+    r"(?:(?:[-*+]|\d+[.)]|\[\d+\]:?)\s+)?"
+    r"(?:[^.!?:\[\]]+:\s*)?"
     rf"(?:{answers._LINK.pattern}|{answers._URL.pattern})"
+    r"[.,;:!?]*(?:\s+(?:\([^()\n]+\)|[-–—]\s+\S.*))?[.,;:!?]*"
 )
 _WRAPPER = re.compile(r"(?:^|[.-])(?:redirect|tracking|click|outbound)(?:[.-]|$)", re.I)
 _WRAPPER_PATH = re.compile(r"^/(?:redirect|track|click|out)(?:/|$)", re.I)

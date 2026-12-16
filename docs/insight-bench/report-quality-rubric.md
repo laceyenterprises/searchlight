@@ -35,7 +35,7 @@ The fixed writer and primary judge can share a model family. A judge might prefe
 
 Add `--calibration-export N` to a rubric invocation to draw up to `N` pairs without replacement using the rubric seed. The bundle's `calibration/pairs.json` contains the blinded reports, anchors, and randomized A/B assignments. Give annotators that file and a copy of `calibration/labels.json`. The matching key is for the grader. Annotators fill each dimension with `A`, `B`, or `tie`. Leave unreviewed dimensions as `null` and preserve the plan, export, and pair IDs.
 
-Re-exporting the same sample preserves the existing label sheet. To draw a different sample after filling in labels, save the entire calibration bundle elsewhere and move the filled `calibration/labels.json` out of the export directory first. Keep each completed label sheet with its matching pairs and key.
+Re-exporting the same sample preserves the existing label sheet. Export stops before replacing any calibration files if the existing label sheet cannot be read or its labels or pair judgments are not JSON objects. To draw a different sample after filling in labels, save the entire calibration bundle elsewhere and move the filled `calibration/labels.json` out of the export directory first. Keep each completed label sheet with its matching pairs and key.
 
 ```sh
 sew insight rubric --run RUN --calibration-import LABELS.json

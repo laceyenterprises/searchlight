@@ -583,7 +583,18 @@ def test_bradley_terry_retains_evidence_when_a_fit_fails(monkeypatch, pooled_fai
     assert (setup["ci95"] is None) is pooled_fails
 
 
-def test_normalization_keeps_analysis_and_ignores_unmapped_bracketed_numbers(bench):
+@pytest.mark.parametrize(
+    "entry",
+    [
+        "1. [Other notes]({url})",
+        "- Trial record: {url}",
+        "1. [Other notes]({url}) — summary",
+        "1. [Other notes]({url}).",
+        "Source: {url}",
+        "[1]: {url} (updated version).",
+    ],
+)
+def test_normalization_strips_trailing_references_but_keeps_analysis(bench, entry):
     run, _ = bench
     appendix = "https://records.example/appendix"
     blind = rubric_reports.Blinding({}, [], rubric_reports.Pages(run / "grading"))
@@ -592,14 +603,17 @@ def test_normalization_keeps_analysis_and_ignores_unmapped_bracketed_numbers(ben
     report, urls = rubric_reports.normalize(
         "The first trial ran in [2024].\n\n"
         f"## Sources\n- [Trial record]({OTHER})\n\n"
-        "The timing was independently verified.\n\n"
-        f"## References\n1. [Other notes]({appendix})",
+        f"The timing was independently verified at {OTHER}. The records agree.\n\n"
+        f"## References\n{entry.format(url=appendix)}",
         [OTHER, appendix],
         view,
     )
-    assert "[2024]" in report["brief"]
-    assert "The timing was independently verified." in report["brief"]
-    assert "Other notes" not in report["brief"]
+    assert report["brief"] == (
+        "The first trial ran in [2024].\n"
+        "Sources\nTrial record [1]\n\n"
+        "The timing was independently verified at [1]. The records agree."
+    )
+    assert rubric_reports.length(report) == 18
     assert urls == [OTHER]
     assert report["sources"] == [{"n": 1, "url": OTHER}]
     with pytest.raises(InsightError, match="verbatim passage"):
@@ -615,6 +629,23 @@ def test_normalization_keeps_analysis_and_ignores_unmapped_bracketed_numbers(ben
             },
             report,
         )
+
+
+@pytest.mark.parametrize(
+    "bad_sheet",
+    ["{", "[]", '{"labels": null}', '{"labels": {"pair": []}}'],
+)
+def test_calibration_export_preserves_bundle_with_malformed_labels(tmp_path, bad_sheet):
+    args = (tmp_path, write_json, "plan", "result", [], 1, 0, False)
+    rubric._export_calibration(*args)
+    cal = tmp_path / "calibration"
+    (cal / "labels.json").write_text(bad_sheet, encoding="utf-8")
+    bundle = {p: p.read_bytes() for p in cal.iterdir()}
+
+    with pytest.raises(InsightError, match=r"calibration labels in .*labels\.json"):
+        rubric._export_calibration(*args)
+
+    assert {p: p.read_bytes() for p in cal.iterdir()} == bundle
 
 
 @pytest.mark.parametrize("n,opponents", [(9, 3), (10, 3), (9, 6), (10, 6), (4, 6)])

@@ -514,11 +514,27 @@ def _export_calibration(out, save, plan_id, result_id, payloads, n, seed, privat
         pairs.append({"id": pair_id, **payload})
     export_id = sha([VERSION, result_id, pairs])
     sheet = directory / "labels.json"
-    previous = read_json(sheet) if sheet.is_file() else {}
+    previous = {}
+    labels = {}
+    if sheet.is_file():
+        try:
+            previous = read_json(sheet)
+        except (OSError, ValueError) as exc:
+            raise InsightError(
+                f"cannot read calibration labels in {sheet}: {exc}"
+            ) from exc
+        labels = previous.get("labels") if isinstance(previous, dict) else None
+        if not isinstance(labels, dict) or any(
+            not isinstance(judgments, dict) for judgments in labels.values()
+        ):
+            raise InsightError(
+                f"invalid calibration labels in {sheet}. Expected a labels object "
+                "with a judgment object for each pair."
+            )
     new_sheet = previous.get("export_id") != export_id
     if new_sheet and any(
         label is not None
-        for judgments in previous.get("labels", {}).values()
+        for judgments in labels.values()
         for label in judgments.values()
     ):
         raise InsightError(
