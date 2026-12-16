@@ -54,9 +54,8 @@ from .catalog import _STOPWORDS, InsightError, InsightSet, load_set
 from .receipts import is_truncated_receipt, read_cell
 from .run import (
     RUN_VERSION,
-    _SURROGATES,
-    _sanitize_json_keys,
     _wait_for_lock,
+    json_text,
     now,
     read_cells,
     read_json,
@@ -155,9 +154,7 @@ _REPLY_ERRORS = (InsightError, ValueError, KeyError, TypeError)
 
 
 def _sha(value: Any) -> str:
-    text = json.dumps(value, sort_keys=True, ensure_ascii=False, default=str)
-    text = _SURROGATES.sub("\ufffd", text)
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha256(json_text(value).encode("utf-8")).hexdigest()[:16]
 
 
 def content_tokens(text: str) -> set[str]:
@@ -1208,7 +1205,7 @@ def _request_identity(model: Model, *, require_provider: bool = True) -> dict[st
     descriptor = _describe(model)
     descriptor.pop("reported_models", None)
     if hasattr(model, "harness_auth"):
-        from ..broker_auth import auth_source, require_claude_provider
+        from ..broker_auth import auth_source
 
         descriptor["auth_source"] = auth_source(model.harness_auth)
         provider = getattr(model, "claude_broker_provider", None)
@@ -1217,8 +1214,9 @@ def _request_identity(model: Model, *, require_provider: bool = True) -> dict[st
             and isinstance(model, HarnessJudgeTransport)
             and model.harness_id == CLAUDE_CODE_SPEC.id
             and descriptor["auth_source"] == "broker"
+            and provider is None
         ):
-            provider = require_claude_provider(provider)
+            raise InsightError("Claude Code broker grading requires a provider on the transport")
         descriptor["broker_provider"] = provider
     return descriptor
 
@@ -1438,12 +1436,7 @@ def _reusable_page(
 
 def _clean_captured_page(page: dict[str, Any]) -> dict[str, Any]:
     """Apply the JSON writer's surrogate handling before grading uses the page."""
-    text = json.dumps(page, sort_keys=True, ensure_ascii=False, default=str)
-    if not _SURROGATES.search(text):
-        return page
-    cleaned = json.loads(text, object_pairs_hook=_sanitize_json_keys)
-    text = json.dumps(cleaned, ensure_ascii=False)
-    return json.loads(_SURROGATES.sub("\ufffd", text))
+    return json.loads(json_text(page))
 
 
 def _digest_page(page: Mapping[str, Any]) -> dict[str, Any]:

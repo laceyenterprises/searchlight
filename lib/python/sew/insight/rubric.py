@@ -513,6 +513,19 @@ def _export_calibration(out, save, plan_id, result_id, payloads, n, seed, privat
         key[pair_id] = {"pair_index": index, "swapped": bool(order)}
         pairs.append({"id": pair_id, **payload})
     export_id = sha([VERSION, result_id, pairs])
+    sheet = directory / "labels.json"
+    previous = read_json(sheet) if sheet.is_file() else {}
+    new_sheet = previous.get("export_id") != export_id
+    if new_sheet and any(
+        label is not None
+        for judgments in previous.get("labels", {}).values()
+        for label in judgments.values()
+    ):
+        raise InsightError(
+            f"calibration export would replace completed labels in {sheet}. "
+            "Keep the original export size, or save the calibration bundle "
+            "elsewhere and move labels.json before exporting a new sample."
+        )
     save(
         directory / "pairs.json",
         {"rubric_id": VERSION, "export_id": export_id, "requested": n, "pairs": pairs},
@@ -521,8 +534,7 @@ def _export_calibration(out, save, plan_id, result_id, payloads, n, seed, privat
         directory / "key.json",
         {"export_id": export_id, "result_id": result_id, "pairs": key},
     )
-    sheet = directory / "labels.json"
-    if not sheet.is_file() or read_json(sheet).get("export_id") != export_id:
+    if new_sheet:
         save(
             sheet,
             {
@@ -683,6 +695,17 @@ def _render(summary):
                     lines.append(
                         f"| {role} | {arm} | {components.get(arm, '—')} | {_fmt(row['log_strength'])} | {_fmt_ci(row['ci95'])} | {row['pairs']} |"
                     )
+            for role, fit in result["judges"].items():
+                if fit.get("fit_failed"):
+                    lines.extend([
+                        "",
+                        f"The {role} judge's Bradley–Terry fit did not converge.",
+                    ])
+                elif failed := fit.get("failed_bootstrap_replicates"):
+                    lines.extend([
+                        "",
+                        f"The {role} judge's intervals omit {failed} non-converging bootstrap fits.",
+                    ])
     lines.extend(["", "## Human calibration", ""])
     if "human_agreement" in summary:
         lines.extend(

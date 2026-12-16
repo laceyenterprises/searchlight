@@ -265,7 +265,7 @@ class Judge:
                 {
                     "text": "The baseline used ten trials.",
                     "quote": claim,
-                    "sources": [1],
+                    "sources": ["1"],
                 }
             ]
             if "[2]" in brief:
@@ -462,6 +462,10 @@ def test_report_metrics_blinding_strict_credit_and_human_calibration(bench, caps
     assert "Human calibration" in (out / "REPORT.md").read_text()
     assert rubric.grade_reports(run, **options, calibration_export=4) == calibrated
     assert read_json(cal / "labels.json") == sheet
+    calibration_bundle = {p: p.read_bytes() for p in cal.iterdir()}
+    with pytest.raises(InsightError, match="would replace completed labels"):
+        rubric.grade_reports(run, **options, calibration_export=3)
+    assert calibration_bundle == {p: p.read_bytes() for p in cal.iterdir()}
     full_bundle = {p: p.read_bytes() for p in out.rglob("*") if p.is_file()}
     subset = rubric.grade_reports(run, **options, questions=["Q2"])
     assert subset["plan_id"] != result["plan_id"]
@@ -536,6 +540,81 @@ def test_redirect_does_not_hide_other_urls_on_the_same_host(bench):
 def test_bradley_terry_nonconvergence_is_an_insight_error():
     with pytest.raises(InsightError, match="Bradley–Terry fit did not converge"):
         rubric_stats._fit((("left", "right", 100_000, 60_000),))
+
+
+@pytest.mark.parametrize("pooled_fails", [False, True])
+def test_bradley_terry_retains_evidence_when_a_fit_fails(monkeypatch, pooled_fails):
+    games = (("left", "right", 1, 1.0),)
+    resampled_games = (("left", "right", 2, 2.0),)
+    real_fit = rubric_stats._fit
+
+    def fit(pairs):
+        if pairs == (games if pooled_fails else resampled_games):
+            return real_fit((("left", "right", 100_000, 60_000),))
+        return real_fit(pairs)
+
+    monkeypatch.setattr(rubric_stats, "_fit", fit)
+    monkeypatch.setattr(
+        rubric_stats,
+        "question_resamples",
+        lambda questions, seed: [questions, [questions[0], questions[0]]],
+    )
+    result = rubric_stats.strengths(
+        ["Q1", "Q2"],
+        [
+            {
+                "question": "Q1",
+                "arms": ["left", "right"],
+                "judges": {"primary": {"preference": {"synthesis": "A"}}},
+            }
+        ],
+        ["left", "right"],
+        "primary",
+        "synthesis",
+        7,
+    )
+    assert result["components"] == [["left", "right"]]
+    assert result["fit_failed"] is pooled_fails
+    assert result["failed_bootstrap_replicates"] == (0 if pooled_fails else 1)
+    setup = result["setups"]["left"]
+    assert setup["pairs"] == 1
+    assert setup["bootstrap_replicates"] == (0 if pooled_fails else 1)
+    assert (setup["log_strength"] is None) is pooled_fails
+    assert (setup["ci95"] is None) is pooled_fails
+
+
+def test_normalization_keeps_analysis_and_ignores_unmapped_bracketed_numbers(bench):
+    run, _ = bench
+    appendix = "https://records.example/appendix"
+    blind = rubric_reports.Blinding({}, [], rubric_reports.Pages(run / "grading"))
+    blind.register([OTHER, appendix])
+    view = blind.for_question("What did the records show?", "")
+    report, urls = rubric_reports.normalize(
+        "The first trial ran in [2024].\n\n"
+        f"## Sources\n- [Trial record]({OTHER})\n\n"
+        "The timing was independently verified.\n\n"
+        f"## References\n1. [Other notes]({appendix})",
+        [OTHER, appendix],
+        view,
+    )
+    assert "[2024]" in report["brief"]
+    assert "The timing was independently verified." in report["brief"]
+    assert "Other notes" not in report["brief"]
+    assert urls == [OTHER]
+    assert report["sources"] == [{"n": 1, "url": OTHER}]
+    with pytest.raises(InsightError, match="verbatim passage"):
+        rubric_reports.cited_claims(
+            {
+                "claims": [
+                    {
+                        "text": "The first trial ran in 2024.",
+                        "quote": "The first trial ran in [2024].",
+                        "sources": ["2024"],
+                    }
+                ]
+            },
+            report,
+        )
 
 
 @pytest.mark.parametrize("n,opponents", [(9, 3), (10, 3), (9, 6), (10, 6), (4, 6)])

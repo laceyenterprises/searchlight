@@ -15,6 +15,10 @@ PREFERENCES = ("A", "B", "tie")
 LENGTH_FACTOR = 1.5
 
 
+class _FitDidNotConverge(InsightError):
+    pass
+
+
 def schedule(arms, opponents, seed):
     """Use a seeded cyclic design, with an almost-regular matching for odd parity."""
     order = sorted(arms)
@@ -117,7 +121,7 @@ def _fit(games):
             largest = max(largest, abs(step))
         if largest < 1e-7:
             return strengths
-    raise InsightError("Bradley–Terry fit did not converge")
+    raise _FitDidNotConverge("Bradley–Terry fit did not converge")
 
 
 def _aggregate(samples):
@@ -150,14 +154,27 @@ def strengths(qids, rows, arms, judge, dimension, seed):
         by_question[row["question"]].append(row)
     questions = [_games(by_question[qid], judge, dimension) for qid in qids]
     pooled = _aggregate(questions)
-    fitted = _fit(pooled)
+    fit_failed = False
+    try:
+        fitted = _fit(pooled)
+    except _FitDidNotConverge:
+        fitted = {}
+        fit_failed = True
     counts, _ = _neighbors(pooled)
     replicates = defaultdict(list)
+    failed_replicates = 0
     if fitted:
         for sample in question_resamples(questions, seed):
-            for arm, value in _fit(_aggregate(sample)).items():
+            try:
+                resampled = _fit(_aggregate(sample))
+            except _FitDidNotConverge:
+                failed_replicates += 1
+                continue
+            for arm, value in resampled.items():
                 replicates[arm].append(value)
     return {
+        "fit_failed": fit_failed,
+        "failed_bootstrap_replicates": failed_replicates,
         "components": _components(counts),
         "setups": {
             arm: {

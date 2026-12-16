@@ -198,6 +198,15 @@ def test_sha_preserves_clean_hashes_and_replaces_surrogates():
     ) == grade._sha(clean)
 
 
+def test_sha_matches_saved_json_after_surrogate_key_collisions(tmp_path):
+    page = {"value\ud800": "a", "value\uff01": "b", "value\ufffd": "c"}
+    path = tmp_path / "page.json"
+    write_json(path, page)
+    saved = read_json(path)
+    assert saved == {"value\uff01": "b", "value\ufffd": "c", "value\ufffd (2)": "a"}
+    assert grade._sha(page) == grade._sha(saved)
+
+
 def test_capture_failure_is_not_judged_and_rates_are_distinct(tmp_path):
     blocked_url = "https://a.example/1"
     blocked = "Access denied\n" + PAGES[blocked_url]

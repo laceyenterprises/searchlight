@@ -316,7 +316,13 @@ def test_query_writer_provider_count_survives_resume(
         "--claude-broker-provider",
         "claude-code",
     ]
-    for _ in range(2):
+
+    def unavailable_auth(*args, **kwargs):
+        pytest.fail("a cached writer must not probe auth")
+
+    for resume in (False, True):
+        if resume:
+            monkeypatch.setattr(broker_auth, "auth_source", unavailable_auth)
         assert cli.main(command) == 0
         stdout = capsys.readouterr().out
         summary = json.loads(stdout[stdout.index("{") :])
@@ -343,7 +349,7 @@ def _result(text, *, is_error=False, **fields):
 
 @pytest.mark.usefixtures("agent_os_host")
 def test_gap_claude_judge_uses_default_broker_provider(monkeypatch):
-    monkeypatch.delenv("SEW_CLAUDE_BROKER_PROVIDER", raising=False)
+    monkeypatch.setenv("SEW_CLAUDE_BROKER_PROVIDER", "insight-only")
     monkeypatch.delenv("SEW_GAP_JUDGES", raising=False)
 
     def credential(log_dir, *, model_id, provider, timeout_seconds):
@@ -358,6 +364,39 @@ def test_gap_claude_judge_uses_default_broker_provider(monkeypatch):
     transport = default_brief_judges(None, second_judge_model="codex-test")[0].transport
     assert transport({}) == response
     assert transport.broker_provider == "default"
+
+
+@pytest.mark.usefixtures("agent_os_host")
+@pytest.mark.parametrize("provider", [None, "topic-provider"])
+def test_topic_broker_request_identity_matches_transport(monkeypatch, provider):
+    monkeypatch.setenv("SEW_CLAUDE_BROKER_PROVIDER", "insight-only")
+    requested = []
+
+    def credential(log_dir, *, model_id, provider, timeout_seconds):
+        requested.append(provider)
+        return broker_auth.BrokerClaudeEnv(
+            "fake-token", "fake-hash", "soon", provider or "default"
+        )
+
+    monkeypatch.setattr(broker_auth, "claude_code_env", credential)
+    monkeypatch.setattr(
+        judge_transport, "spawn_and_capture", lambda *a, **kw: _result('{"ok": true}')
+    )
+    args = SimpleNamespace(
+        extractor_harness="codex",
+        judge_harness="claude-code",
+        harness_auth="broker",
+        claude_broker_provider=provider,
+        judge_timeout_seconds=10,
+    )
+    _, judge = cli._topic_model_factories(args, "fixture-extractor", "fixture-judge")
+    identity = grade._request_identity(judge(), require_provider=False)
+    monkeypatch.setenv("SEW_CLAUDE_BROKER_PROVIDER", "changed-insight-provider")
+    if provider is None:
+        with pytest.raises(catalog.InsightError, match="requires a provider on the transport"):
+            grade._request_identity(judge())
+    assert judge()({}) == {"ok": True}
+    assert requested == [identity["broker_provider"]] == [provider]
 
 
 @pytest.mark.parametrize("commands", ["roles", "codex"])
