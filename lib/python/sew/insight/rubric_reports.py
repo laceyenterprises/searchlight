@@ -43,6 +43,14 @@ _TRACE = re.compile(
 _SOURCE_HEADING = re.compile(
     r"^(?:\s*[#>*_\-]+)*\s*(?:sources|references|citations)\s*[:*_]*\s*$", re.I | re.M
 )
+# Labels and annotations need delimiters so ordinary prose containing a link
+# does not turn a Sources heading into an appendix.
+_SOURCE_ENTRY = re.compile(
+    r"(?:(?:[-*+]|\d+[.)]|\[\d+\]:?)\s+)?"
+    r"(?:[^.!?:\[\]]+:\s*)?"
+    rf"(?:{answers._LINK.pattern}|{answers._URL.pattern})"
+    r"[.,;:!?]*(?:\s+(?:\([^()\n]+\)|[-–—]\s+\S.*))?[.,;:!?]*"
+)
 _WRAPPER = re.compile(r"(?:^|[.-])(?:redirect|tracking|click|outbound)(?:[.-]|$)", re.I)
 _WRAPPER_PATH = re.compile(r"^/(?:redirect|track|click|out)(?:/|$)", re.I)
 _TRACKING_KEYS = {"fbclid", "gclid", "msclkid", "dclid", "igshid", "mc_cid", "mc_eid"}
@@ -259,11 +267,14 @@ def normalize(text, urls, blind):
         ) + raw[len(url) :]
 
     text = _TRACE.sub("", text)
-    # Cut a source appendix when the remainder actually contains a reference list.
-    if (heading := _SOURCE_HEADING.search(text)) and answers._URL.search(
-        text[heading.end() :]
-    ):
-        text = text[: heading.start()]
+    # Only strip a trailing reference list. An earlier heading can introduce analysis.
+    for heading in _SOURCE_HEADING.finditer(text):
+        entries = text[heading.end() :].strip().splitlines()
+        if entries and all(
+            _SOURCE_ENTRY.fullmatch(line.strip()) for line in entries if line.strip()
+        ):
+            text = text[: heading.start()]
+            break
     text = re.sub(r"(?im)^\s*source:\s*(?=https?://)", "", text)
     text = answers._LINK.sub(
         lambda m: ("" if m[1].isdigit() else m[1] + " ") + m[2], text
@@ -278,7 +289,7 @@ def normalize(text, urls, blind):
         if match[1] is None:
             return cite_url(match[0])
         n = int(match[1])
-        return register(urls[n - 1]) if 1 <= n <= len(urls) else register(None)
+        return register(urls[n - 1]) if 1 <= n <= len(urls) else match[0]
 
     text = token.sub(replace, text)
     text = re.sub(r"(?m)^\s{0,3}(?:#{1,6}|[-*+]|>|\d+[.)])\s+", "", text)
@@ -305,7 +316,11 @@ def normalize(text, urls, blind):
 
 def length(report):
     """Count prose words with the citation markers removed."""
-    return len(re.findall(r"\b\w+(?:[-’']\w+)*\b", _MARKER.sub("", report["brief"])))
+    body = _MARKER.sub(
+        lambda m: "" if 1 <= int(m[1]) <= len(report["sources"]) else m[0],
+        report["brief"],
+    )
+    return len(re.findall(r"\b\w+(?:[-’']\w+)*\b", body))
 
 
 def claims_payload(report):
@@ -329,11 +344,19 @@ def cited_claims(reply, report):
         raise InsightError("report claim inventory must be an array")
     claims = {}
     body = " ".join(report["brief"].split())
+    source_numbers = {source["n"] for source in report["sources"]}
     for row in reply["claims"]:
         text = " ".join(row["text"].split()) if isinstance(row["text"], str) else ""
         quote = " ".join(row["quote"].split()) if isinstance(row["quote"], str) else ""
         cites = row["sources"]
-        markers = {int(n) for n in _MARKER.findall(quote)}
+        if isinstance(cites, list):
+            cites = [
+                int(n.strip())
+                if isinstance(n, str) and re.fullmatch(r"[0-9]{1,9}", n.strip())
+                else n
+                for n in cites
+            ]
+        markers = {int(n) for n in _MARKER.findall(quote)} & source_numbers
         if (
             not text
             or not quote

@@ -225,7 +225,9 @@ class HarnessJudgeTransport:
         self.contract = contract
         self.retry_non_json = retry_non_json
         self.subscription_only = subscription_only
-        self.claude_broker_provider = claude_broker_provider
+        # Callers that support the Insight environment setting resolve it before
+        # construction, so the request identity and broker request use one value.
+        self.claude_broker_provider = (claude_broker_provider or "").strip() or None
         self.auth_source = None
         self.broker_provider = None
         self.harness_id = harness_id
@@ -354,10 +356,7 @@ class HarnessJudgeTransport:
                 raise ValueError("--claude-broker-provider requires broker auth")
             claude_provider = None
             if self.harness_id == "claude-code" and auth_source == "broker":
-                selected = self.claude_broker_provider or os.environ.get(
-                    "SEW_CLAUDE_BROKER_PROVIDER", ""
-                )
-                claude_provider = selected.strip() or None
+                claude_provider = self.claude_broker_provider
             surface = prepare_arm_spawn(config, cwd, os.environ, harness_auth=auth_source)
             config = replace(config, harness_args=surface.harness_args, env=dict(surface.env))
             def refresh_broker_auth():

@@ -176,6 +176,18 @@ def _sanitize_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return result
 
 
+def json_text(data: Any, *, indent: int | None = None) -> str:
+    """Serialize sorted JSON that can be encoded as UTF-8 without losing keys."""
+    text = json.dumps(
+        data, indent=indent, sort_keys=True, ensure_ascii=False, default=str
+    )
+    if not _SURROGATES.search(text):
+        return text
+    cleaned = json.loads(text, object_pairs_hook=_sanitize_json_keys)
+    text = json.dumps(cleaned, indent=indent, sort_keys=True, ensure_ascii=False)
+    return _SURROGATES.sub("\ufffd", text)
+
+
 def write_json(
     path: Path, data: Any, *, private: bool = False, durable: bool = False
 ) -> None:
@@ -184,16 +196,7 @@ def write_json(
     fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600 if private else 0o666)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as stream:
-            text = json.dumps(
-                data, indent=1, sort_keys=True, ensure_ascii=False, default=str
-            )
-            # Keep the original serialization for data that needs no cleaning.
-            if _SURROGATES.search(text):
-                cleaned = json.loads(text, object_pairs_hook=_sanitize_json_keys)
-                text = json.dumps(cleaned, indent=1, sort_keys=True, ensure_ascii=False)
-                # Sanitize serialized keys and values, including default=str output.
-                text = _SURROGATES.sub("\ufffd", text)
-            stream.write(text)
+            stream.write(json_text(data, indent=1))
             if durable:
                 stream.flush()
                 os.fsync(stream.fileno())

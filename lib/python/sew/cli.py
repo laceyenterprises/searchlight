@@ -1228,27 +1228,37 @@ def _insight_run_locked(args, plan):
 
     model_id = plan.get("extractor_model", args.extractor_model)
     needs_writer = plan["query_writer_questions"] or plan.get("followup_cells")
-    # Allow the same provider selection when a previous invocation filled the cache.
-    selects_cached_writer = args.claude_broker_provider and any(
-        profile.needs_writer or profile.followup
-        for arm, profile in plan.get("profiles", {}).items()
-        if arm not in plan.get("baseline", {})
-    )
     selected_auth = (
         broker_auth.auth_source(
             None if args.harness_auth == "api-key" else args.harness_auth
         )
-        if (needs_writer or selects_cached_writer) and model_id
+        if needs_writer and model_id
         else None
     )
     claude_writer = (
         selected_auth == "broker" and args.extractor_harness == CLAUDE_CODE_SPEC.id
     )
+    # A fully cached writer needs no auth discovery. Validate the flag against
+    # the writer's harness, requested auth, and the profiles that could use it.
+    cached_claude_writer = (
+        not needs_writer
+        and model_id
+        and args.claude_broker_provider
+        and args.extractor_harness == CLAUDE_CODE_SPEC.id
+        and args.harness_auth in (None, "api-key", "broker")
+        and any(
+            profile.needs_writer or profile.followup
+            for arm, profile in plan["profiles"].items()
+            if arm not in plan.get("baseline", {})
+        )
+    )
     claude_arms = any(
         mode == "broker" and plan["profiles"][arm].harness == CLAUDE_CODE_SPEC.id
         for arm, mode in plan["auth_modes"].items()
     )
-    if args.claude_broker_provider and not (claude_writer or claude_arms):
+    if args.claude_broker_provider and not (
+        claude_writer or cached_claude_writer or claude_arms
+    ):
         raise SchemaError(
             "--claude-broker-provider requires broker auth "
             "and at least one claude-code harness"
