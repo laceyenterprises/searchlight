@@ -588,6 +588,11 @@ def test_bradley_terry_retains_evidence_when_a_fit_fails(monkeypatch, pooled_fai
     [
         "1. [Other notes]({url})",
         "- Trial record: {url}",
+        "- **Trial record:** {url}",
+        "- __Trial record:__ {url}",
+        "- U.S. FDA: {url}",
+        "1. [Other notes]({url}): summary",
+        "- {url}: summary",
         "1. [Other notes]({url}) — summary",
         "1. [Other notes]({url}).",
         "Source: {url}",
@@ -604,7 +609,7 @@ def test_normalization_strips_trailing_references_but_keeps_analysis(bench, entr
         "The first trial ran in [2024].\n\n"
         f"## Sources\n- [Trial record]({OTHER})\n\n"
         f"The timing was independently verified at {OTHER}. The records agree.\n\n"
-        f"## References\n{entry.format(url=appendix)}",
+        f"## Sources\n{entry.format(url=appendix)}",
         [OTHER, appendix],
         view,
     )
@@ -629,6 +634,32 @@ def test_normalization_strips_trailing_references_but_keeps_analysis(bench, entr
             },
             report,
         )
+
+
+@pytest.mark.parametrize(
+    ("line", "normalized"),
+    [
+        (
+            "The trials disagreed. See the original record: {url}",
+            "The trials disagreed. See the original record: [1]",
+        ),
+        (
+            "[Trial record]({url}): The enrollment criteria changed mid-trial.",
+            "Trial record [1]: The enrollment criteria changed mid-trial.",
+        ),
+    ],
+)
+def test_normalization_keeps_trailing_source_analysis(bench, line, normalized):
+    run, _ = bench
+    blind = rubric_reports.Blinding({}, [], rubric_reports.Pages(run / "grading"))
+    blind.register([OTHER])
+    report, urls = rubric_reports.normalize(
+        f"## Sources\n{line.format(url=OTHER)}",
+        [OTHER],
+        blind.for_question("What did the records show?", ""),
+    )
+    assert report["brief"] == f"Sources\n{normalized}"
+    assert urls == [OTHER]
 
 
 @pytest.mark.parametrize(
