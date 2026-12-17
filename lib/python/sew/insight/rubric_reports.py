@@ -44,12 +44,16 @@ _SOURCE_HEADING = re.compile(
     r"^(?:\s*[#>*_\-]+)*\s*(?:sources|references|citations)\s*[:*_]*\s*$", re.I | re.M
 )
 # Labels and annotations need delimiters so ordinary prose containing a link
-# does not turn a Sources heading into an appendix.
+# does not turn a Sources heading into an appendix. Dotted initials are valid
+# inside labels, and colon-delimited notes require a list marker.
 _SOURCE_ENTRY = re.compile(
-    r"(?:(?:[-*+]|\d+[.)]|\[\d+\]:?)\s+)?"
-    r"(?:[^.!?:\[\]]+:\s*)?"
+    r"(?P<listed>(?:[-*+]|\d+[.)]|\[\d+\]:?)\s+)?"
+    r"(?:(?P<emphasis>\*\*|\*(?!\*)|__|_(?!_))?"
+    r"(?:\b(?:[A-Za-z]\.){2,}(?!\w)|[^.!?:\[\]])+"
+    r":(?(emphasis)(?P=emphasis))\s*)?"
     rf"(?:{answers._LINK.pattern}|{answers._URL.pattern})"
-    r"[.,;:!?]*(?:\s+(?:\([^()\n]+\)|[-–—]\s+\S.*))?[.,;:!?]*"
+    r"(?:[.,;:!?]*\s+(?:\([^()\n]+\)|[-–—]\s+\S.*)|(?(listed):\s+\S.*))?"
+    r"[.,;:!?]*"
 )
 _WRAPPER = re.compile(r"(?:^|[.-])(?:redirect|tracking|click|outbound)(?:[.-]|$)", re.I)
 _WRAPPER_PATH = re.compile(r"^/(?:redirect|track|click|out)(?:/|$)", re.I)
