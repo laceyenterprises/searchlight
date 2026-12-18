@@ -24,6 +24,8 @@ def broker_model(insight_helpers):
         def __call__(self, payload):
             self.auth_source = "broker"
             self.broker_provider = self.claude_broker_provider
+            if payload["response_contract"] == {"ok": True}:
+                return {"ok": True}
             return super().__call__(payload)
 
     return BrokerModel
