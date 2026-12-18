@@ -27,7 +27,7 @@ from datetime import date
 from functools import partial
 from itertools import combinations, islice, zip_longest
 from pathlib import Path
-from typing import Any, Callable, Iterable, Mapping, Sequence
+from typing import Any, Callable, Iterable, Mapping, NoReturn, Sequence
 from urllib.parse import parse_qsl, urlsplit
 
 from .. import page_capture
@@ -93,6 +93,8 @@ ROUND_BATCHES = 8
 # Merge probe (insight-cluster-v6): before a merge applies, the surviving representative
 # must also be judged equivalent to up to this many other members of the absorbed cluster.
 PROBE_MEMBERS = 2
+DEFAULT_AUTH_FAILURE_THRESHOLD = 5
+_AUTH_FAILURE = "harness_auth_failed"
 
 Model = Callable[[Mapping[str, Any]], Mapping[str, Any]]
 
@@ -106,8 +108,17 @@ class GradeUsageLimit(InsightError):
         )
 
 
+class GradeAuthAbort(InsightError):
+    def __init__(self, count: int) -> None:
+        replies = "reply" if count == 1 else "replies"
+        super().__init__(
+            f"Grading stopped after {count} consecutive {_AUTH_FAILURE} {replies}. "
+            "Restore the model sign-in and resume grading."
+        )
+
+
 class _GradePaused(Exception):
-    """A concurrent call reached the subscription limit before this call started."""
+    """A concurrent call stopped the grade before this call started."""
 
 
 class _GradeCallLimit(InsightError):
@@ -231,6 +242,14 @@ def capture_summary(pages: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
 def _transient_failure(exc: BaseException) -> bool:
     cause = exc if isinstance(exc, JudgeTransportError) else exc.__cause__
     return isinstance(cause, JudgeTransportError) and str(cause) in TRANSIENT_JUDGE_REASONS
+
+
+def _auth_failure(exc: BaseException) -> bool:
+    cause = exc if isinstance(exc, JudgeTransportError) else exc.__cause__
+    return (
+        isinstance(cause, JudgeTransportError)
+        and str(cause).partition(":")[0] == _AUTH_FAILURE
+    )
 
 
 def _binary_map(key: str, labels: Sequence[str]) -> Callable[[Any], dict[str, int]]:
@@ -479,8 +498,8 @@ def _extract_v2(
         reply = model(payload)
     except ClaudeUsageLimit:
         raise
-    except JudgeTransportError:
-        if first is not None:
+    except JudgeTransportError as exc:
+        if first is not None and not _auth_failure(exc):
             return first
         raise
     try:
@@ -703,6 +722,31 @@ def stance_candidate_pairs(
     return pairs
 
 
+def _run_workers(
+    pool: ThreadPoolExecutor,
+    width: int,
+    fn: Callable[[Any], None],
+    jobs: Sequence[Any] | Mapping[Any, Any],
+    stopped: threading.Event | None,
+) -> None:
+    """Give each worker one job at a time so a stop leaves no queued jobs."""
+    pending = iter(jobs)
+    lock = threading.Lock()
+
+    def work(_: int) -> None:
+        while True:
+            with lock:
+                if stopped is not None and stopped.is_set():
+                    return
+                try:
+                    job = next(pending)
+                except StopIteration:
+                    return
+            fn(job)
+
+    list(pool.map(work, range(min(width, len(jobs)))))
+
+
 def cluster_claims(
     model: Model,
     claims: Sequence[Mapping[str, Any]],
@@ -714,6 +758,7 @@ def cluster_claims(
     record_progress: Callable[[dict[str, Any]], None] | None = None,
     announce: Callable[[str], None] | None = None,
     workers: int = 1,
+    stopped: threading.Event | None = None,
 ) -> tuple[list[list[str]], int]:
     """Agglomerative clustering through representatives and merge probes (insight-cluster-v6).
 
@@ -940,7 +985,9 @@ def cluster_claims(
             f"unfiltered batch count before re-queuing is {remaining}"
             + (f" (resuming after {scanned} pairs)" if scanned else "")
         )
-    record()
+    # A grade waiting on its first verdict has nothing to checkpoint if auth fails.
+    if stopped is None or (scanned >= len(pairs) and not requeue):
+        record()
     width = max(1, workers)
     pool = ThreadPoolExecutor(max_workers=width) if width > 1 else None
 
@@ -951,34 +998,46 @@ def cluster_claims(
         # boundaries and labels for batches that had no verdicts saved.
         jobs = [(batch, *request(batch)) for batch in batches
                 if any(pair not in verdicts for pair in batch)]
-        outcomes: list[tuple[Any, BaseException | None]] = []
+        outcomes: list[tuple[Any, BaseException | None] | None] = [None] * len(jobs)
+
+        def judge_batch(index: int) -> None:
+            _, labels, payload = jobs[index]
+            try:
+                outcomes[index] = (
+                    _ask(model, payload, _binary_map("same", labels)),
+                    None,
+                )
+            except Exception as exc:
+                outcomes[index] = (None, exc)
+
         if pool is None:
-            for _, labels, payload in jobs:
-                try:
-                    outcomes.append((_ask(model, payload, _binary_map("same", labels)), None))
-                except Exception as exc:
-                    outcomes.append((None, exc))
+            for index in range(len(jobs)):
+                judge_batch(index)
+                outcome = outcomes[index]
+                if outcome is not None and outcome[1] is not None:
                     break
         else:
-            futures = [
-                pool.submit(_ask, model, payload, _binary_map("same", labels))
-                for _, labels, payload in jobs
-            ]
-            for future in futures:
-                try:
-                    outcomes.append((future.result(), None))
-                except Exception as exc:
-                    outcomes.append((None, exc))
+            _run_workers(pool, width, judge_batch, range(len(jobs)), stopped)
         failure = None
         done = 0
-        for (batch, labels, _), (same, error) in zip(jobs, outcomes):
+        for (batch, labels, _), outcome in zip(jobs, outcomes):
+            if outcome is None:
+                failure = failure or _GradePaused()
+                continue
+            same, error = outcome
             if error is not None:
-                failure = failure or error
+                if failure is None or _auth_failure(error):
+                    failure = error
                 continue
             for lab, pair in zip(labels, batch):
                 learn(pair, same[lab])
             done += len(batch)
         return done, failure
+
+    def checkpoint_failure(failure: BaseException, done: int) -> NoReturn:
+        if done or not (_auth_failure(failure) or isinstance(failure, _GradePaused)):
+            record()
+        raise failure
 
     try:
         while scanned < len(pairs) or requeue:
@@ -999,11 +1058,10 @@ def cluster_claims(
             # Phase 1: the representative pairs. Keep the round's starting clusters and
             # candidate positions until all verdicts are available. Resume maps the same
             # round and reuses the cache.
-            done, failure = judge(to_judge)
-            judged += done
+            reps_done, failure = judge(to_judge)
+            judged += reps_done
             if failure is not None:
-                record()
-                raise failure
+                checkpoint_failure(failure, reps_done)
 
             # Phase 2: probe the merges the judge accepted. No merge has applied yet, so
             # each plan reads the clusters as they stood when the round began.
@@ -1027,8 +1085,7 @@ def cluster_claims(
             done, failure = judge(pending_probes)
             probes_judged += done
             if failure is not None:
-                record()
-                raise failure
+                checkpoint_failure(failure, reps_done + done)
             pending_probes = None
 
             left: list[int] = []
@@ -1219,6 +1276,39 @@ def _request_identity(model: Model, *, require_provider: bool = True) -> dict[st
             raise InsightError("Claude Code broker grading requires a provider on the transport")
         descriptor["broker_provider"] = provider
     return descriptor
+
+
+def _preflight_models(
+    models: Mapping[str, Model], requests: Mapping[str, dict[str, Any]]
+) -> None:
+    def no_retry() -> NoReturn:
+        raise JudgeTransportError("preflight_retry_skipped")
+
+    checked = []
+    for role, request in requests.items():
+        if request["auth_source"] != "broker" or request in checked:
+            continue
+        checked.append(request)
+        payload = {
+            "instructions": "Return the JSON object shown in response_contract.",
+            "response_contract": {"ok": True},
+        }
+        instance = models[role]
+        try:
+            if isinstance(instance, HarnessJudgeTransport):
+                instance(payload, before_retry=no_retry)
+            else:
+                instance(payload)
+        except JudgeTransportError as exc:
+            if _auth_failure(exc):
+                roles = "/".join(
+                    name for name, identity in requests.items() if identity == request
+                )
+                provider = request["broker_provider"] or request["harness"]
+                raise InsightError(
+                    f"The {roles} transport using broker provider {provider} returned {_AUTH_FAILURE}. "
+                    "Restore the model sign-in and rerun grading."
+                ) from None
 
 
 def grading_tree(run_dir: Path, name: str, *, for_write: bool = False) -> Path:
@@ -1473,6 +1563,7 @@ def grade_run(
     grading: str = "grading",
     fresh_tree: bool = False,
     max_model_calls: int | None = None,
+    auth_failure_threshold: int | None = None,
     sweep: bool = True,
     lock_deadline: float = 0,
 ) -> dict[str, Any]:
@@ -1480,6 +1571,8 @@ def grade_run(
 
     With ``sweep`` (the default) every page and question that ended on a transient
     outcome gets one more attempt in this process before the result is written.
+    Topic grading uses its own model budget and leaves the auth gate disabled
+    when it does not pass an auth failure threshold.
     """
     pdf_reader = require_pdf_reader()  # Before any tree is created or page captured.
     manifest = read_json(run_dir / "manifest.json")
@@ -1508,7 +1601,30 @@ def grade_run(
         max_model_calls = manifest.get("max_model_calls")
     if max_model_calls is not None and max_model_calls < 0:
         raise InsightError("--max-model-calls must be non-negative")
+    if auth_failure_threshold is None and not topic:
+        auth_failure_threshold = DEFAULT_AUTH_FAILURE_THRESHOLD
+    if auth_failure_threshold is not None and auth_failure_threshold < 1:
+        raise InsightError("--auth-failure-threshold must be positive")
     gdir = grading_tree(run_dir, grading, for_write=True)
+    tree_exists = gdir.exists()
+    if tree_exists and fresh_tree:
+        raise InsightError(f"grading tree {grading!r} already exists")
+
+    def describe_transports():
+        models = {"extractor": extractor(), "judge": judge()}
+        identities = {
+            kind: _request_identity(instance, require_provider=not topic)
+            for kind, instance in models.items()
+        }
+        descriptors = {kind: _describe(instance) for kind, instance in models.items()}
+        return models, identities, descriptors
+
+    # For a fresh grade, probe before creating its output directory. On a resume,
+    # validate the pinned request under the tree lock before making any live calls.
+    probed = auth_failure_threshold is not None and not tree_exists
+    if probed:
+        initial_models, requests, initial_descriptors = describe_transports()
+        _preflight_models(initial_models, requests)
     try:
         gdir.mkdir(mode=0o700 if private else 0o777, exist_ok=not fresh_tree)
     except FileExistsError as exc:
@@ -1526,7 +1642,8 @@ def grade_run(
     failures: list[tuple[str, frozenset[str], bool]] = []
     sweep_pages: set[str] = set()
     stats = {"model_calls": 0}
-    paused = threading.Event()
+    stopped = threading.Event()
+    auth_failures = 0
     reset_at = None
     fd = os.open(gdir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
@@ -1590,11 +1707,8 @@ def grade_run(
                 meta["pdf_reader"],
             ]
         meta["pdf_reader"] = pdf_reader
-        initial_models = {"extractor": extractor(), "judge": judge()}
-        requests = {
-            kind: _request_identity(instance, require_provider=not topic)
-            for kind, instance in initial_models.items()
-        }
+        if not probed:
+            initial_models, requests, initial_descriptors = describe_transports()
         previous_requests = meta.get("requests")
         if previous_requests is None and any(gdir.glob("extract/*/*.json")):
             previous_requests = {kind: meta.get(kind) for kind in requests}
@@ -1603,8 +1717,10 @@ def grade_run(
                 "grading model/auth identity changed; regrade in a new tree"
             )
         meta["requests"] = requests
-        for kind, instance in initial_models.items():
-            meta.setdefault(kind, _describe(instance))
+        if auth_failure_threshold is not None and not probed:
+            _preflight_models(initial_models, requests)
+        for kind, descriptor in initial_descriptors.items():
+            meta.setdefault(kind, descriptor)
         legacy_unmetered = "grading_cost" not in meta and any(gdir.glob("extract/*/*.json"))
         meter = _grade_meter(meta)
         if legacy_unmetered:
@@ -1633,11 +1749,11 @@ def grade_run(
 
         def count_attempt():
             if before_model_call is not None:
-                if paused.is_set():
+                if stopped.is_set():
                     raise _GradePaused
                 before_model_call()
             with lock:
-                if paused.is_set():
+                if stopped.is_set():
                     raise _GradePaused
                 if (
                     max_model_calls is not None
@@ -1648,23 +1764,31 @@ def grade_run(
                     )
                 stats["model_calls"] += 1
 
+        def count_retry():
+            nonlocal auth_failures
+            with lock:
+                if not stopped.is_set():
+                    auth_failures = 0
+            count_attempt()
+
         def call(payload):
-            nonlocal reset_at
-            if paused.is_set():
+            nonlocal auth_failures, reset_at
+            if stopped.is_set():
                 raise _GradePaused
             instance = instance_for_thread()
             count_attempt()
             refused = False
+            auth_failed = False
             try:
                 if isinstance(instance, HarnessJudgeTransport):
                     if record_reply is not None:
                         return instance(
                             payload,
-                            before_retry=count_attempt,
+                            before_retry=count_retry,
                             preserve_payload_order=True,
                             record_reply=lambda reply: record_reply(payload, reply),
                         )
-                    return instance(payload, before_retry=count_attempt)
+                    return instance(payload, before_retry=count_retry)
                 reply = instance(payload)
                 if record_reply is not None:
                     record_reply(payload, reply)
@@ -1674,10 +1798,17 @@ def grade_run(
                 with lock:
                     stats["model_calls"] -= 1
                     reset_at = reset_at or exc.reset_at
-                    paused.set()
+                    stopped.set()
+                raise
+            except JudgeTransportError as exc:
+                auth_failed = _auth_failure(exc)
                 raise
             finally:
                 with lock:
+                    if auth_failure_threshold is not None and not stopped.is_set():
+                        auth_failures = auth_failures + 1 if auth_failed else 0
+                        if auth_failures >= auth_failure_threshold:
+                            stopped.set()
                     descriptor = _describe(instance)
                     reported = set(meta[kind].get("reported_models", ())) | set(
                         descriptor.get("reported_models", ())
@@ -1710,7 +1841,7 @@ def grade_run(
             failures.append((errors[-1], questions, _transient_failure(exc)))
 
         def safe(job: Any) -> None:
-            if paused.is_set():
+            if stopped.is_set():
                 return
             try:
                 fn(job)
@@ -1724,9 +1855,12 @@ def grade_run(
                 with lock:
                     record_failure(job, exc)
 
-        with ThreadPoolExecutor(max_workers=max(1, worker_limit)) as pool:
-            list(pool.map(safe, jobs))
-        if paused.is_set():
+        width = max(1, worker_limit)
+        with ThreadPoolExecutor(max_workers=width) as pool:
+            _run_workers(pool, width, safe, jobs, stopped)
+        if auth_failure_threshold is not None and auth_failures >= auth_failure_threshold:
+            raise GradeAuthAbort(auth_failures)
+        if stopped.is_set():
             raise GradeUsageLimit(reset_at)
         for job, exc in capped:
             record_failure(job, exc)
@@ -1771,6 +1905,8 @@ def grade_run(
                     "cell_sha": digest,
                 }
                 recorder = None
+                attempts = []
+                raw_path = out.parent / RAW_REPLIES / out.name
                 if extraction_version == EXTRACT_V2:
                     profile = manifest["profiles"][record["arm_id"]].get("profile", {})
                     if not record.get("kind") and profile.get("operation"):
@@ -1778,9 +1914,6 @@ def grade_run(
                             "results" if profile["operation"] == "search" else "answer"
                         )
                         record["kind"] = kind
-                    raw_path = out.parent / RAW_REPLIES / out.name
-                    attempts = []
-
                     def recorder(payload, reply):
                         attempts.append(
                             {
@@ -1788,21 +1921,30 @@ def grade_run(
                                 "reply": reply,
                             }
                         )
-                        write_json(
-                            raw_path, {"cell_sha": digest, "attempts": attempts}, private=True
-                        )
 
                 if rendered is not None:
                     artifact["render_sha"] = render_sha
                     artifact["render"] = rendered.render
                     record["_rendered_answer"] = rendered
-                artifact["claims"] = extract_cell(
-                    model("extractor", recorder),
-                    question,
-                    record,
-                    extraction_version=extraction_version,
-                    extract_mode=extract_mode,
-                )
+                try:
+                    artifact["claims"] = extract_cell(
+                        model("extractor", recorder),
+                        question,
+                        record,
+                        extraction_version=extraction_version,
+                        extract_mode=extract_mode,
+                    )
+                except BaseException as exc:
+                    if _auth_failure(exc) or isinstance(exc, _GradePaused):
+                        attempts.clear()
+                    raise
+                finally:
+                    if attempts:
+                        write_json(
+                            raw_path,
+                            {"cell_sha": digest, "attempts": attempts},
+                            private=True,
+                        )
                 save(out, artifact)
 
             parallel(
@@ -1970,6 +2112,7 @@ def grade_run(
                         else None
                     ),
                     workers=cluster_workers,
+                    stopped=stopped if auth_failure_threshold is not None else None,
                 )
 
             parallel(

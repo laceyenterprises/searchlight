@@ -1296,7 +1296,7 @@ def _insight_reconcile(args):
 
 
 def _insight_grade(args):
-    from .insight.grade import GradeUsageLimit
+    from .insight.grade import GradeAuthAbort, GradeUsageLimit
     from .insight.run import resolve_run, run_locks
 
     run_dir = resolve_run(
@@ -1309,6 +1309,9 @@ def _insight_grade(args):
     with run_locks(run_dir, None, wait_seconds=args.lock_wait_seconds) as deadline:
         try:
             summary = _insight_grade_locked(args, run_dir, deadline)
+        except GradeAuthAbort as exc:
+            print(f"sew: error: {exc}", file=sys.stderr)
+            return 3
         except GradeUsageLimit as exc:
             if args.insight_command == "regrade" and not args.resume:
                 reset = f" (resets {exc.reset_at})" if exc.reset_at else ""
@@ -1369,6 +1372,7 @@ def _insight_grade_locked(args, run_dir, deadline):
         extraction_version=args.extraction,
         extract_mode=args.extract_mode,
         max_model_calls=args.max_model_calls,
+        auth_failure_threshold=args.auth_failure_threshold,
         lock_deadline=deadline,
         **({"out": args.out, "resume": args.resume} if regrade else {}),
     )
@@ -2217,7 +2221,12 @@ def build_parser() -> argparse.ArgumentParser:
         "regrade",
         help="grade stored cells in a new tree without repeating retrieval (live models)",
     )
-    from .insight.grade import EXTRACT_MODES, EXTRACT_V2, EXTRACT_VERSIONS
+    from .insight.grade import (
+        DEFAULT_AUTH_FAILURE_THRESHOLD,
+        EXTRACT_MODES,
+        EXTRACT_V2,
+        EXTRACT_VERSIONS,
+    )
 
     for command in (insight_grade, insight_regrade):
         command.add_argument("--run", required=True, help="run id or run directory")
@@ -2251,6 +2260,12 @@ def build_parser() -> argparse.ArgumentParser:
             "--max-model-calls",
             type=int,
             help="cap extractor and judge calls for this invocation",
+        )
+        command.add_argument(
+            "--auth-failure-threshold",
+            type=int,
+            default=DEFAULT_AUTH_FAILURE_THRESHOLD,
+            help="stop after this many consecutive harness_auth_failed replies (default: %(default)s)",
         )
         command.add_argument(
             "--extract-mode",
