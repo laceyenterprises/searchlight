@@ -44,12 +44,15 @@ _SOURCE_HEADING = re.compile(
     r"^(?:\s*[#>*_\-]+)*\s*(?:sources|references|citations)\s*[:*_]*\s*$", re.I | re.M
 )
 # Labels and annotations need delimiters so ordinary prose containing a link
-# does not turn a Sources heading into an appendix. Dotted initials are valid
-# inside labels, and colon-delimited notes require a list marker.
+# does not turn a Sources heading into an appendix. A list marker is required
+# for mid-label dotted initials and colon-delimited notes.
+_DOTTED_INITIALS = r"(?:[A-Za-z]\.){2,}(?![^\W_])"
+_SOURCE_LABEL_CHAR = r"[^.!?:\[\]]"
 _SOURCE_ENTRY = re.compile(
     r"(?P<listed>(?:[-*+]|\d+[.)]|\[\d+\]:?)\s+)?"
     r"(?:(?P<emphasis>\*\*|\*(?!\*)|__|_(?!_))?"
-    r"(?:\b(?:[A-Za-z]\.){2,}(?!\w)|[^.!?:\[\]])+"
+    rf"(?(listed)(?:(?<![^\W_]){_DOTTED_INITIALS}|{_SOURCE_LABEL_CHAR})+"
+    rf"|(?:{_DOTTED_INITIALS}{_SOURCE_LABEL_CHAR}*|{_SOURCE_LABEL_CHAR}+))"
     r":(?(emphasis)(?P=emphasis))\s*)?"
     rf"(?:{answers._LINK.pattern}|{answers._URL.pattern})"
     r"(?:[.,;:!?]*\s+(?:\([^()\n]+\)|[-–—]\s+\S.*)|(?(listed):\s+\S.*))?"

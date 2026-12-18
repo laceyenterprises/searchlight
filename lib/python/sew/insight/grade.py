@@ -100,12 +100,16 @@ Model = Callable[[Mapping[str, Any]], Mapping[str, Any]]
 
 
 class GradeUsageLimit(InsightError):
-    def __init__(self, reset_at: str | None) -> None:
+    def __init__(self, reset_at: str | None, *, during_preflight: bool = False) -> None:
         self.reset_at = reset_at
+        self.during_preflight = during_preflight
         reset = f" (resets {reset_at})" if reset_at else ""
-        super().__init__(
-            f"Claude subscription limit reached{reset}. Run the same command to resume the grade."
+        recovery = (
+            "Run the same command after the limit resets."
+            if during_preflight
+            else "Run the same command to resume the grade."
         )
+        super().__init__(f"Claude subscription limit reached{reset}. {recovery}")
 
 
 class GradeAuthAbort(InsightError):
@@ -1299,6 +1303,8 @@ def _preflight_models(
                 instance(payload, before_retry=no_retry)
             else:
                 instance(payload)
+        except ClaudeUsageLimit as exc:
+            raise GradeUsageLimit(exc.reset_at, during_preflight=True) from None
         except JudgeTransportError as exc:
             if _auth_failure(exc):
                 roles = "/".join(

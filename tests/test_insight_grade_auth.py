@@ -1,14 +1,16 @@
 import hashlib
+import json
 import threading
 from collections import Counter
 
 import pytest
 
-from sew import cli
+from sew import broker_auth, cli, judge_transport
 from sew.insight import grade
 from sew.insight.catalog import InsightSet
 from sew.insight.run import read_json, write_json
 from sew.judge_transport import JudgeTransportError
+from sew.live_harness import ProcessOutcome
 
 _AUTH_ERROR = "harness_auth_failed: fixture refused the credential"
 _CLAIMS = (
@@ -123,6 +125,114 @@ def _saved_tree(path):
         for entry in path.rglob("*")
         if entry.is_file()
     }
+
+
+@pytest.fixture
+def broker_regrade(grading_case, monkeypatch, agent_os_host):
+    command, _ = grading_case(None, questions=3)
+    monkeypatch.setattr(cli, "HarnessJudgeTransport", judge_transport.HarnessJudgeTransport)
+    command[1] = "regrade"
+    return command + [
+        "--extraction",
+        "extract-v2",
+        "--harness-auth",
+        "broker",
+        "--claude-broker-provider",
+        "claude-code",
+        "--extractor-model",
+        "shared",
+        "--judge-model",
+        "shared",
+        "--auth-failure-threshold",
+        "2",
+    ]
+
+
+@pytest.mark.parametrize("failure", ["auth", "usage"])
+def test_real_broker_probe_stops_fresh_regrade(
+    tmp_path, broker_regrade, monkeypatch, capsys, failure
+):
+    events = []
+
+    def credential(*args, **kwargs):
+        events.append("credential")
+        if failure == "auth":
+            raise broker_auth.BrokerAuthError("fixture refused the credential")
+        return {"ANTHROPIC_AUTH_TOKEN": "fixture-token"}
+
+    def spawn(*args, prompt, **kwargs):
+        events.append(_stage(json.loads(prompt.split("\n", 1)[1])))
+        return ProcessOutcome(
+            exit_code=1, stderr_tail="You've hit your weekly limit · resets 11am (UTC)"
+        )
+
+    monkeypatch.setattr(broker_auth, "claude_code_env", credential)
+    monkeypatch.setattr(judge_transport, "spawn_and_capture", spawn)
+    assert cli.main(broker_regrade) == 2
+    output = capsys.readouterr()
+    assert not output.out
+    (message,) = output.err.splitlines()
+    if failure == "auth":
+        assert events == ["credential"]
+        assert "harness_auth_failed" in message and "Restore the model sign-in" in message
+    else:
+        assert events == ["credential", "probe"]
+        assert "subscription limit reached (resets 11am (UTC))" in message
+        assert "Run the same command" in message
+    assert "--resume" not in message
+    assert not (tmp_path / "grading-extract-v2").exists()
+
+
+def test_real_broker_skips_probe_retry_and_breaks_grading_auth_streak(
+    tmp_path, broker_regrade, monkeypatch, capsys
+):
+    credentials = []
+    launches = []
+
+    def credential(*args, **kwargs):
+        credentials.append(kwargs["model_id"])
+        if len(credentials) not in (1, 3):
+            raise broker_auth.BrokerAuthError("fixture refused the credential")
+        return {"ANTHROPIC_AUTH_TOKEN": "fixture-token"}
+
+    def spawn(*args, prompt, **kwargs):
+        launches.append(_stage(json.loads(prompt.split("\n", 1)[1])))
+        return ProcessOutcome(boot_timed_out=True, timed_out=True)
+
+    monkeypatch.setattr(broker_auth, "claude_code_env", credential)
+    monkeypatch.setattr(judge_transport, "spawn_and_capture", spawn)
+    assert cli.main(broker_regrade) == 3
+    assert launches == ["probe", "extract"]
+    # Probe boot timeout, first refusal, grading boot timeout, then two refusals.
+    assert credentials == ["shared"] * 5
+    assert (tmp_path / "grading-extract-v2/grading.json").is_file()
+    output = capsys.readouterr()
+    assert not output.out
+    assert "2 consecutive harness_auth_failed" in output.err
+
+
+def test_regrade_auth_abort_instructs_operator_how_to_resume(grading_case, capsys):
+    refused = True
+
+    def respond(model, stage, payload):
+        if refused and stage == "extract":
+            raise JudgeTransportError(_AUTH_ERROR)
+
+    command, _ = grading_case(respond)
+    command[1] = "regrade"
+    command += [
+        "--extraction",
+        "extract-v2",
+        "--harness-auth",
+        "account",
+        "--auth-failure-threshold",
+        "1",
+    ]
+    assert cli.main(command) == 3
+    assert "Run the same command with --resume" in capsys.readouterr().err
+
+    refused = False
+    assert cli.main(command + ["--resume"]) == 0
 
 
 @pytest.mark.usefixtures("agent_os_host")
