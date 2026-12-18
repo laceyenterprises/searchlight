@@ -1292,7 +1292,13 @@
     ],
     "insight/grade.py": [
       "cell.get('status') == 'ok'",
-      "outcomes: list[tuple[Any, BaseException | None]] = []",
+      "outcome = outcomes[index]",
+      "outcome is None",
+      "outcome is not None",
+      "outcome[1] is not None",
+      "outcomes: list[tuple[Any, BaseException | None] | None] = [None] * len(jobs)",
+      "outcomes[index] = (None, exc)",
+      "outcomes[index] = (_ask(model, payload, _binary_map('same', labels)), None)",
       "page.get('status') == 'captured'",
       "page['status'] == 'captured'",
       "record.get('status') == 'ok'"
