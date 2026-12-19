@@ -5,6 +5,7 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+from zipfile import ZipFile
 
 import pytest
 
@@ -452,7 +453,10 @@ def test_quoted_third_party_text_is_not_an_internal_identifier(publication, edit
 
 def test_reports_and_studies_are_discovered_by_their_summary_schema(publication, edit_publication):
     assert reports.discover(publication) == reports.REPORTS and GAP in reports.REPORTS and WSB in reports.REPORTS
-    assert reports.discover(publication, 'insight') == ('2026-11-11-software-factory-insight-bakeoff',)
+    assert reports.discover(publication, 'insight') == (
+        '2026-11-11-software-factory-insight-bakeoff',
+        '2026-12-14-practitioner-evidence-insight-bakeoff',
+    )
     new = publication / 'reports' / '2026-12-01-new-gap-run'
     shutil.copytree(publication / 'reports' / GAP, edit_publication(new))
     assert '2026-12-01-new-gap-run' in reports.discover(publication)
@@ -469,3 +473,22 @@ def test_study_dashboards_must_match_their_summary(publication, edit_publication
     assert any('dashboard.html differs' in e for e in reports.check(publication))
     (edit_publication(study / 'REPORT.md')).unlink()
     assert any(e.endswith('missing REPORT.md') and 'insight' in e for e in reports.check(publication))
+
+
+def test_archived_study_evidence_is_checked(tmp_path):
+    study = tmp_path / 'reports' / 'example-study'
+    study.mkdir(parents=True)
+    with ZipFile(study / 'study.zip', 'w') as bundle:
+        bundle.writestr('summary.json', json.dumps({'schema': reports.INSIGHT_SCHEMA}))
+        bundle.writestr(
+            'REPORT.md',
+            '[Evidence](data/missing.json)\n[Available](data/citation.json)',
+        )
+    with ZipFile(study / 'evidence-01.zip', 'w') as bundle:
+        bundle.writestr('data/citation.json', json.dumps({'source': 'op://example'}))
+    errors = reports.check(tmp_path)
+    assert 'reports/example-study/REPORT.md: broken link data/missing.json' in errors
+    assert (
+        'reports/example-study/REPORT.md: broken link data/citation.json' not in errors
+    )
+    assert 'reports/example-study/data/citation.json: internal identifier' in errors

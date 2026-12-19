@@ -6,6 +6,7 @@ import json
 import os
 import re
 import sys
+from zipfile import BadZipFile, Path as ZipPath
 
 ROOT = Path(__file__).resolve().parents[1]
 INSIGHT_SCHEMA = 'sew-insight-summary'
@@ -13,13 +14,18 @@ PERSONA_SCHEMA = 'sew-persona-summary'
 STUDY_KINDS = {INSIGHT_SCHEMA: 'insight', PERSONA_SCHEMA: 'persona'}
 
 
+def study_files(directory):
+    archive = directory / 'study.zip'
+    return ZipPath(archive) if archive.is_file() else directory
+
+
 def _schema(directory):
     """The summary schema a report directory declares.
 
     A summary that cannot be read is a transcription, so the gates below still check and report it."""
     try:
-        data = json.loads((directory / 'summary.json').read_text(encoding='utf-8'))
-    except (OSError, ValueError):
+        data = json.loads((study_files(directory) / 'summary.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError, BadZipFile):
         return 'transcription'
     schema = data.get('schema') if isinstance(data, dict) else None
     return STUDY_KINDS.get(schema, 'transcription') if isinstance(schema, str) else 'transcription'
@@ -130,7 +136,7 @@ def check_insight(root, name):
     from sew.insight.dashboard import render_dashboard
     from sew.insight.report import render as render_insight
 
-    directory = Path(root) / 'reports' / name
+    directory = study_files(Path(root) / 'reports' / name)
     errors = [f'{name}: missing {f}' for f in ('REPORT.md', 'summary.json', 'dashboard.html', 'methodology.md',
                                                'reproduce.md') if not (directory / f).is_file()]
     if errors:
@@ -223,44 +229,84 @@ def check(root=ROOT, reports=None, studies=None):
                 errors.append(f'{name}: incomplete historical catalog hash')
         if data['bench'] == 'GAP':
             errors.extend(check_calibration(name, data, calibration))
-    for path in (root / 'reports').rglob('*'):
+
+    base = root / 'reports'
+    publications = ((path, path.relative_to(root)) for path in base.rglob('*'))
+    errors.extend(
+        check_text(
+            publications, base.relative_to(root), studies, persona, private_names
+        )
+    )
+    for name in studies:
+        directory = base / name
+        members = {}
+        for archive in (
+            directory / 'study.zip',
+            *sorted(directory.glob('evidence-*.zip')),
+        ):
+            if archive.is_file():
+                bundle = ZipPath(archive)
+                for member in bundle.root.namelist():
+                    if not member.endswith('/'):
+                        members[directory.relative_to(root) / member] = bundle / member
+        errors.extend(
+            check_text(
+                ((path, label) for label, path in members.items()),
+                base.relative_to(root),
+                studies,
+                persona,
+                private_names,
+                members,
+            )
+        )
+    return errors
+
+
+def check_text(publications, base, studies, persona, private_names, members=None):
+    errors = []
+    for path, label in publications:
         suffix = path.suffix.lower()
         study_html = suffix == ".html" and any(
-            (parent.name in persona or parent.name in studies)
-            and parent.parent == root / "reports"
-            for parent in path.parents
+            (parent.name in persona or parent.name in studies) and parent.parent == base
+            for parent in label.parents
         )
         if not path.is_file() or (suffix not in TEXT_SUFFIXES and not study_html):
             continue
         try:
             content = path.read_text(encoding='utf-8')
         except UnicodeDecodeError:
-            errors.append(f'{path.relative_to(root)}: publication text is not UTF-8')
+            errors.append(f'{label}: publication text is not UTF-8')
             continue
         if FORBIDDEN.search(content) or has_private_name(content, private_names):
-            errors.append(f'{path.relative_to(root)}: internal identifier')
+            errors.append(f'{label}: internal identifier')
         if suffix in {".md", ".html"}:
             prose = HTML_NON_PROSE.sub("", content) if study_html else content
             if UNRESOLVED_TEMPLATE.search(prose):
-                errors.append(f"{path.relative_to(root)}: unresolved template expression")
+                errors.append(f"{label}: unresolved template expression")
         if path.suffix == '.md':
             for target in re.findall(r'\[[^\]]*\]\(([^)]+)\)', content):
                 if target.startswith(('https://', 'http://')):
                     continue
                 file, _, fragment = target.partition('#')
-                dest = path.parent / file if file else path
-                if not dest.is_file():
-                    errors.append(f'{path.relative_to(root)}: broken link {target}')
+                if members is None:
+                    dest = path.parent / file if file else path
+                else:
+                    dest = members.get(label.parent / file if file else label)
+                if dest is None or not dest.is_file():
+                    errors.append(f'{label}: broken link {target}')
                 elif fragment:
                     try:
                         target_content = dest.read_text(encoding='utf-8')
                     except UnicodeDecodeError:
-                        errors.append(f'{path.relative_to(root)}: link target is not UTF-8: {target}')
+                        errors.append(f'{label}: link target is not UTF-8: {target}')
                         continue
                     headings = re.findall(r'^#+ (.+)$', target_content, re.M)
-                    anchors = [re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-') for h in headings]
+                    anchors = [
+                        re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-')
+                        for h in headings
+                    ]
                     if fragment not in anchors:
-                        errors.append(f'{path.relative_to(root)}: broken anchor {target}')
+                        errors.append(f'{label}: broken anchor {target}')
     return errors
 
 

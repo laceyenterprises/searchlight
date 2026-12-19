@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 for _path in (ROOT / 'scripts', ROOT / 'lib' / 'python'):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
-from check_reports import INSIGHT_SCHEMA, PERSONA_SCHEMA, REPORTS, discover  # noqa: E402,F401
+from check_reports import INSIGHT_SCHEMA, PERSONA_SCHEMA, REPORTS, discover, study_files  # noqa: E402,F401
 from sew import harnesses  # noqa: E402
 
 REPO_URL = 'https://github.com/laceyenterprises/searchlight'
@@ -628,10 +628,18 @@ def persona_studies(root: Path = ROOT) -> list[dict]:
 def _studies(root: Path, kind: str) -> list[dict]:
     studies = []
     for name in discover(root, kind):
-        path = Path(root) / 'reports' / name / 'summary.json'
-        summary = json.loads(path.read_text(encoding='utf-8'))
-        dashboard = path.parent / 'dashboard.html'
+        directory = Path(root) / 'reports' / name
+        bundle = study_files(directory)
+        summary = json.loads((bundle / 'summary.json').read_text(encoding='utf-8'))
+        dashboard = bundle / 'dashboard.html'
         if dashboard.is_file():
-            studies.append({'name': name, 'summary': summary, 'page': f'study-{name}.html',
-                            'dashboard': dashboard.read_text(encoding='utf-8')})
+            studies.append(
+                {
+                    'name': name,
+                    'summary': summary,
+                    'page': f'study-{name}.html',
+                    'dashboard': dashboard.read_text(encoding='utf-8'),
+                    'archived': (directory / 'study.zip').is_file(),
+                }
+            )
     return sorted(studies, key=lambda s: s['name'], reverse=True)
