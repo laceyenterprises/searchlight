@@ -1310,10 +1310,13 @@ def _insight_grade(args):
         try:
             summary = _insight_grade_locked(args, run_dir, deadline)
         except GradeAuthAbort as exc:
-            print(f"sew: error: {exc}", file=sys.stderr)
+            message = str(exc)
+            if args.insight_command == "regrade" and not args.resume:
+                message += " Run the same command with --resume."
+            print(f"sew: error: {message}", file=sys.stderr)
             return 3
         except GradeUsageLimit as exc:
-            if args.insight_command == "regrade" and not args.resume:
+            if args.insight_command == "regrade" and not args.resume and not exc.during_preflight:
                 reset = f" (resets {exc.reset_at})" if exc.reset_at else ""
                 raise SchemaError(
                     f"Claude subscription limit reached{reset}. "
