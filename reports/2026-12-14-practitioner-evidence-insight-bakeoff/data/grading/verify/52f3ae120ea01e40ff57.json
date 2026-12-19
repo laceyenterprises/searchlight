@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "8b6a2c04f86e1de3",
+ "resolved_url": "https://www.galapadigital.com/en/etudes-de-cas/the-client-who-never-existed",
+ "url": "https://www.galapadigital.com/en/etudes-de-cas/the-client-who-never-existed",
+ "verdicts": {
+  "A person reads both language versions of a GALAPA* article before publishing.": 1,
+  "After GALAPA* restricted citations to brief sources, a rerun found zero fabricated attributions, versus six earlier.": 1,
+  "GALAPA* briefs specify an angle, audience, structure, and sources, and a person approves the angle before drafting.": 1,
+  "GALAPA* requiring the writer to source its own figures cut reviewer load from 10 batches to roughly one.": 1,
+  "GALAPA* reviewer accepts numerical corrections only with a consulted page and supporting excerpt, and removes untraceable quotes or examples.": 1,
+  "GALAPA* sends drafts that materially depart from the approved brief back to writing.": 1,
+  "GALAPA* uses a code-level filter restricting the writer's citations to sources from the brief.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,397 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 7.0,
+  "usd": 0.056
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:07:07.301136Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2046,
+   "chars_kept": 2062,
+   "clip": false,
+   "page_chars_delivered": 2096,
+   "page_chars_kept": 2088,
+   "page_clip": true,
+   "page_sha256_kept": "619e52232469bb8f62690b27898ffe5cbb5832f224e24fce64fc4a1b11fa5e82",
+   "post_step": "fetched",
+   "published": "2026-11-10",
+   "sha256": null,
+   "sha256_kept": "e694cefc29b91245c27807cd782b49a874a5f4f27244af59f7b52eed46332248",
+   "title": "Agent Output Sampling: Human QA for Closed Agent Work",
+   "url": "https://isimplifyme.com/blog/agent-qa-sampling"
+  },
+  {
+   "chars_delivered": 2455,
+   "chars_kept": 2445,
+   "clip": true,
+   "post_step": "fetch_failed",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "de4d84f5d60f225fa82fad27ea0b0f9018b420f391035e1569777b8c5ebcb8ce",
+   "title": "LLM-as-Judge vs Human Review | uatgpt",
+   "url": "https://uatgpt.com/llm-as-judge-vs-human-review"
+  },
+  {
+   "chars_delivered": 111,
+   "chars_kept": 111,
+   "clip": false,
+   "page_chars_delivered": 1879,
+   "page_chars_kept": 1873,
+   "page_clip": true,
+   "page_sha256_kept": "de90812e000015a05d507ad5258c3fa290fb79b869a1c9e6c4e91eea6afa0dda",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": "b0174256a49397b529e9d44f9179e6725731e382451e39d311a5d5893bc5ee45",
+   "sha256_kept": "b0174256a49397b529e9d44f9179e6725731e382451e39d311a5d5893bc5ee45",
+   "title": "Routing agent work through human review based on risk and policy with private LLM inference | FlickBloom",
+   "url": "https://flickbloom.com/blog/routing-agent-work-through-human-review-based-on-risk-and-policy-with-private-llm-inference"
+  },
+  {
+   "chars_delivered": 1936,
+   "chars_kept": 1957,
+   "clip": false,
+   "page_chars_delivered": 1408,
+   "page_chars_kept": 1402,
+   "page_clip": true,
+   "page_sha256_kept": "4abe279bd6128d3eb0efd9b53e8b32019534b7c8bba909592c6f887c72420302",
+   "post_step": "fetched",
+   "published": "2026-04-09",
+   "sha256": null,
+   "sha256_kept": "b4796cb728d72a544f545808d8d7cd6b055b267e9c13b2041d9c3aaae9e8231d",
+   "title": "How to set up manual review workflows for AI agent traces - Articles - Braintrust",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces"
+  },
+  {
+   "chars_delivered": 1886,
+   "chars_kept": 1902,
+   "clip": false,
+   "page_chars_delivered": 1924,
+   "page_chars_kept": 1916,
+   "page_clip": true,
+   "page_sha256_kept": "bad80190eaed8deecade0f4de5eadf7697f18e3edb7c46f401af524a14e5d2b6",
+   "post_step": "fetched",
+   "published": "2026-07-03",
+   "sha256": null,
+   "sha256_kept": "1a3f3a8a6fed7b0467e487c1d7ec576c11bfa36faa3732b623fac92fad84c4c9",
+   "title": "Why LLM Confidence Scores Lie — and Break Your Human Gate | USQRD",
+   "url": "https://usqrd.com/insights/llm-confidence-calibration-human-in-the-loop"
+  },
+  {
+   "chars_delivered": 86,
+   "chars_kept": 86,
+   "clip": false,
+   "page_chars_delivered": 2012,
+   "page_chars_kept": 2005,
+   "page_clip": true,
+   "page_sha256_kept": "329de02e8e914341f71f04d4985cffd3dca56862ad9270d90caa298dc0dd263e",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": "d51f3083bcf736a85df3eef1e9b075d896e9de68c48729a9fb41d49e805d8a69",
+   "sha256_kept": "d51f3083bcf736a85df3eef1e9b075d896e9de68c48729a9fb41d49e805d8a69",
+   "title": "Human Approval Thresholds for AI Agent Work: An Operating Workflow | FlickBloom",
+   "url": "https://flickbloom.com/blog/human-approval-thresholds-for-ai-agent-work-workflow"
+  },
+  {
+   "chars_delivered": 2240,
+   "chars_kept": 2256,
+   "clip": false,
+   "page_chars_delivered": 1976,
+   "page_chars_kept": 1970,
+   "page_clip": true,
+   "page_sha256_kept": "47333dc85fb9334415bd83a08061b909a6adc9aa9b23b7269745496e2132450e",
+   "post_step": "fetched",
+   "published": "2026-03-12",
+   "sha256": null,
+   "sha256_kept": "4a153c06aa917937254af694645f1d87313220c32393c1ffa67f4e3593fac122",
+   "title": "AI Agent Evaluation in Production (2026 Guide)",
+   "url": "https://thinking.inc/en/blue-ocean/agentic/ai-agent-evaluation-production"
+  },
+  {
+   "chars_delivered": 1992,
+   "chars_kept": 2012,
+   "clip": false,
+   "page_chars_delivered": 1880,
+   "page_chars_kept": 1878,
+   "page_clip": true,
+   "page_sha256_kept": "2b0ae455e4c5735a771f4ef20185978a5951b84d3582b78876a89bcb74a6870b",
+   "post_step": "fetched",
+   "published": "2026-03-31",
+   "sha256": null,
+   "sha256_kept": "dcef0e894a96e28b830d47be6cf412dbc80d768bf527ab3310c2d851f419598b",
+   "title": "When Can We Trust LLM Graders? Calibrating Confidence for Automated Assessment",
+   "url": "https://arxiv.org/html/2603.29559v1"
+  },
+  {
+   "chars_delivered": 2508,
+   "chars_kept": 2508,
+   "clip": false,
+   "post_step": "fetch_failed",
+   "published": null,
+   "sha256": "ec8a58cb2a6ff260d52d6de01cefe64845383eace0b3c22448812626d5b444fe",
+   "sha256_kept": "ec8a58cb2a6ff260d52d6de01cefe64845383eace0b3c22448812626d5b444fe",
+   "title": "What Is Risk-based Routing? Definition & Examples",
+   "url": "https://nhimg.org/glossary/risk-based-routing"
+  },
+  {
+   "chars_delivered": 865,
+   "chars_kept": 887,
+   "clip": false,
+   "page_chars_delivered": 2287,
+   "page_chars_kept": 2284,
+   "page_clip": true,
+   "page_sha256_kept": "23e12582ac5cf3bd3d8e58de811546d32b813735787a9f3eca1cc8a46add7d74",
+   "post_step": "fetched",
+   "published": "2026-01-30",
+   "sha256": null,
+   "sha256_kept": "31ca058853a88bef23ac6777976e0da0827d5ca8de8a8b675204cca0437186a4",
+   "title": "Measuring Agents in Production",
+   "url": "https://arxiv.org/html/2512.04123v2"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 5900.3,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q22",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What sampling strategies do teams use to select production agent outputs for human review?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q22-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "8852f3f1eff84b289f50fea74f6c57ca",
+ "response": {
+  "chars": 62640,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What sampling strategies do teams use to select production agent outputs for human review?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What sampling strategies do teams use to select production agent outputs for human review?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q22-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://isimplifyme.com/blog/agent-qa-sampling",
+     "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+     "https://thinking.inc/en/blue-ocean/agentic/ai-agent-evaluation-production",
+     "https://arxiv.org/html/2512.04123v2",
+     "https://www.agentcenter.cloud/blogs/how-to-sample-ai-agent-outputs-for-quality-review",
+     "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/before-you-ship-your-agent-a-five-step-path-to-evaluations-you-can-trust/4532311",
+     "https://labelstud.io/learning-center/how-to-evaluate-agent-planning",
+     "https://tianpan.co/blog/2026-07-02-acceptance-sampling-for-agent-output-manufacturing-qa",
+     "https://latitude.so/blog/realtime-evaluation-strategies-llms",
+     "https://vindler.solutions/he/blog/agent-evaluation-at-scale"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How do confidence thresholds or LLM-as-judge scores determine which production agent outputs go to human reviewers?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How do confidence thresholds or LLM-as-judge scores determine which production agent outputs go to human reviewers?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q22-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://uatgpt.com/llm-as-judge-vs-human-review",
+     "https://usqrd.com/insights/llm-confidence-calibration-human-in-the-loop",
+     "https://arxiv.org/html/2603.29559v1",
+     "https://unmeshed.io/blog/llm-as-a-judge-explained",
+     "https://www.digitalocean.com/resources/articles/llm-as-a-judge",
+     "https://www.mercor.com/resources/apex/what-is-llm-as-a-judge",
+     "https://www.braintrust.dev/articles/what-is-llm-as-a-judge",
+     "https://mem0.ai/library/agent-memory/confidence-score-in-ml",
+     "https://futureagi.com/blog/evaluating-llm-confidence-uncertainty-2026",
+     "https://arize.com/guides/llm-as-a-judge"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How do risk-based or action-sensitivity rules route production agent outputs to human approval or review?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How do risk-based or action-sensitivity rules route production agent outputs to human approval or review?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q22-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://flickbloom.com/blog/routing-agent-work-through-human-review-based-on-risk-and-policy-with-private-llm-inference",
+     "https://flickbloom.com/blog/human-approval-thresholds-for-ai-agent-work-workflow",
+     "https://nhimg.org/glossary/risk-based-routing",
+     "https://pub.towardsai.net/i-built-an-azure-ai-agent-that-passed-every-test-heres-why-i-still-added-a-human-approval-step-1fa697a73107",
+     "https://www.dataiku.com/blog/human-in-the-loop-ai-agents",
+     "https://thumbgate.ai/learn/cost-aware-agent-gate-routing",
+     "https://www.arthur.ai/column/human-in-the-loop-governance-for-ai-agents",
+     "https://checkmarx.com/learn/ai-security/ai-agent-security-risks-controls-and-best-practices",
+     "https://suhasbhairav.com/blog/approval-queues-for-ai-agents-designing-human-review-at-scale",
+     "https://www.sonarsource.com/resources/library/what-are-agentic-pipelines"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T12:07:01.400846Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

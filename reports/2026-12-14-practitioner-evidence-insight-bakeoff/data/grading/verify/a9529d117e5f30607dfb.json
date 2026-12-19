@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "c52d44d99ab0f755",
+ "resolved_url": "https://qdrant.tech/articles/rag-is-dead/",
+ "url": "https://qdrant.tech/articles/rag-is-dead/",
+ "verdicts": {
+  "A 2024 study comparing RAG with long-context prompting on three LLMs found long context consistently outperformed RAG on average when given enough resources, while RAG kept a significantly lower cost.": 1,
+  "A manufacturing safety training case study found long-context prompting answered more questions correctly than semantic RAG (73.1% vs 65.4%), at 26 times the per-query token cost.": 1,
+  "Liu et al. found model accuracy depends on where relevant information sits in the input: best at the beginning or end, significantly degraded in the middle.": 1,
+  "NoLiMa, which removed word overlap between question and answer text, found 11 of 13 models claiming at least 128K support fell below 50% of their short-context score at 32K; GPT-4o dropped from 99.3% to 69.7%.": 1,
+  "RULER tested 17 long-context models; almost all scored near perfectly on simple needle-in-a-haystack but lost much accuracy as context grew, and only half kept satisfactory performance at 32K.": 1,
+  "The manufacturing safety study used two small language models and 972 answers, so its sample is limited.": 0
+ },
+ "version": "insight-verify-v4"
+}

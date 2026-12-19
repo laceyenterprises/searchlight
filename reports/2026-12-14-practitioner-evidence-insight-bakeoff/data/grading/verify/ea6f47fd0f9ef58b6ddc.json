@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "01da63e26616b18c",
+ "resolved_url": "https://nicolevanderhoeven.com/blog/20260730-investigations-arena/",
+ "url": "https://nicolevanderhoeven.com/blog/20260730-investigations-arena/",
+ "verdicts": {
+  "Because the cases are past incidents, Grafana restricts agents to the data from the incident's time window so they cannot find the fix (such as the resolving pull request).": 1,
+  "Grafana built an 'arena' for its Investigations feature in which different AI agents, each with its own strategy and tools, tackle the same real incidents from Grafana's own production environment.": 1,
+  "Grafana moved to production-based cases because the demo environment used to test Investigations V1 was too easy and too unlike a real production environment, and V1 had hit a ceiling.": 1,
+  "Grafana scores agents with an LLM-as-judge that compares each agent's answer against a human-verified root cause for each incident, which serves as the ground truth.": 1,
+  "Grafana uses an additional agent alongside the judge to check after the fact that the investigating agents followed every rule.": 1,
+  "The arena compares more than models: it covers different harness versions running Sonnet vs. Opus, Claude Code with the Grafana MCP, and even calling the public API directly with curl.": 1
+ },
+ "version": "insight-verify-v4"
+}

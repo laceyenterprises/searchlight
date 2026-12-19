@@ -1,0 +1,277 @@
+{
+ "arm_id": "codex-native.research",
+ "cell_sha": "552a2f62b68e5034",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "180 to 540 pieces per month with the same editorial headcount",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Quillhouse Media's monthly publishing output tripled from 180 to 540 pieces with the same editorial headcount, per implementation vendor Emerson Technology.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time from brief to editor-ready draft fell **58%**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "At Quillhouse Media, time from brief to editor-ready draft fell 58%.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**87%** of drafts passed the first editorial review",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "At Quillhouse Media, 87% of drafts passed the first editorial review.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "after rolling out the system across 14 coverage areas",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Quillhouse Media rolled out the system across 14 coverage areas.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "going from **5 to as many as 30 articles produced per day**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "A South African newsroom's tool, Pondo Bot, increased production from 5 to as many as 30 articles per day, with the upper figure reported as a peak.",
+   "url": "https://s3.eu-west-2.amazonaws.com/document-api-images-live.ch.gov.uk/docs/hs-txCO_aRJ9i7P94l0O9nu1b8s091y2T7yF7VLM/application-pdf#page=16",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "monthly impressions rising from **2.4 million to 10 million** for three consecutive months",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The Thomson Reuters Foundation reported the South African newsroom's monthly impressions rose from 2.4 million to 10 million for three consecutive months.",
+   "url": "https://s3.eu-west-2.amazonaws.com/document-api-images-live.ch.gov.uk/docs/hs-txCO_aRJ9i7P94l0O9nu1b8s091y2T7yF7VLM/application-pdf#page=16",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "said the tool contributed to a **15% income increase**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The Thomson Reuters Foundation said the Pondo Bot tool contributed to a 15% income increase.",
+   "url": "https://s3.eu-west-2.amazonaws.com/document-api-images-live.ch.gov.uk/docs/hs-txCO_aRJ9i7P94l0O9nu1b8s091y2T7yF7VLM/application-pdf#page=16",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: pdf_unreadable",
+   "quote": "Newsquest published 59,470 local stories in January 2026, up 10.2% year over year**, or **1,918 per day**",
+   "quote_found": false,
+   "resolved_url": "https://s3.eu-west-2.amazonaws.com/document-api-images-live.ch.gov.uk/docs/c6YOlXcvdmlV2Sg4jazvjYlz2UjFim1uAEdRcwo9fm0/application-pdf",
+   "source_index": 3,
+   "text": "Newsquest published 59,470 local stories in January 2026, up 10.2% year over year, or 1,918 per day.",
+   "url": "https://find-and-update.company-information.service.gov.uk/company/01676637/filing-history/MzU0MjU4ODMxMmFkaXF6a2N4/document",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "more than 30 specialist AI-assisted reporters used News Creator to draft **up to 30 stories per day**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "The Reuters Institute reported that more than 30 specialist AI-assisted reporters at Newsquest used News Creator to draft up to 30 stories per day.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/journalism-media-and-technology-trends-and-predictions-2026",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**about 300 articles per reporter per month**",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Reporting put Newsquest's specialist AI-assisted output at about 300 articles per reporter per month.",
+   "url": "https://eviebreese.substack.com/p/it-took-away-everything-i-loved-about",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_401",
+   "quote": "had written **more than 600 stories** since returning to Fortune in July 2025, including **seven on one February Wednesday**",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Fortune's Nick Lichtenberg wrote more than 600 stories since returning in July 2025, including seven on one February Wednesday.",
+   "url": "https://www.wsj.com/business/media/an-ai-upheaval-is-coming-for-media-this-journalist-is-already-all-in-3511d951",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_401",
+   "quote": "took **10 minutes** to get online",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Lichtenberg said a straightforward story about Disney's new CEO took 10 minutes to get online.",
+   "url": "https://www.wsj.com/business/media/an-ai-upheaval-is-coming-for-media-this-journalist-is-already-all-in-3511d951",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reuters expanded earnings coverage to more than 3,600 additional companies.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Reuters' CTO reported earnings coverage expanded to more than 3,600 additional companies a year after launching Super Summaries.",
+   "url": "https://www.thomsonreuters.com/en-us/blog/the-tools-that-keep-reuters-journalists-and-its-customers-ahead-of-the-story/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "bullet summaries covered **94% of major stories**, up from **33%**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Reuters bullet summaries covered 94% of major stories, up from 33% before the summarization tool.",
+   "url": "https://www.thomsonreuters.com/en-us/blog/the-tools-that-keep-reuters-journalists-and-its-customers-ahead-of-the-story/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "a **400% increase in earnings coverage** and publication times of **6–8 seconds**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "A 2026 comparative study reported a 400% increase in earnings coverage and publication times of 6–8 seconds for Reuters' financial-news automation.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/17512786.2026.2665201",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "published 383 of 3,569 AI rewrites, or 10.7%",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "An unnamed industry news site published 383 of 3,569 AI rewrites (10.7%).",
+   "url": "https://eighty9.pl/en/case-studies/ai-in-newsroom-industry-news-site/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ContentWire pulled **3,713 items from 30 sources**, removed **144 duplicates**",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "ContentWire pulled 3,713 items from 30 sources between May 26 and November 19, 2026, and removed 144 duplicates.",
+   "url": "https://eighty9.pl/en/case-studies/ai-in-newsroom-industry-news-site/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**98 went live within one hour** of ingestion and **251 within four hours**",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Of the 383 published articles, 98 went live within one hour of ingestion and 251 within four hours.",
+   "url": "https://eighty9.pl/en/case-studies/ai-in-newsroom-industry-news-site/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "roughly **70 live articles per month**",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "The vendor reported roughly 70 live articles per month at the unnamed industry news site.",
+   "url": "https://eighty9.pl/en/case-studies/ai-in-newsroom-industry-news-site/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Four workflows sent **414 drafts** to the CMS from September 1 to October 28, 2026, with a peak of **21 in one day**",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Stuff's pilot rose from about 9 to 11 drafts per working day, with 414 drafts sent to the CMS from September 1 to October 28, 2026, and a peak of 21 in one day.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/?lang=fr",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Police release-to-CMS time fell **from 20 to 13 minutes**",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Stuff's police release-to-CMS time fell from 20 to 13 minutes.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/?lang=fr",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an increase in the pilot team from **four to five people**",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Stuff's pilot team grew from four to five people during the period of increased draft volume.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/?lang=fr",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "GREY Journal sustained 60–70 drafts per month through 2026.",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "GREY Journal sustained 60–70 drafts per month through 2026.",
+   "url": "https://aidgentic.com/case-studies/editorial-content-pipeline/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**1,040 articles entered the pipeline**, **1,022 reached complete draft**",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "In GREY Journal's first 17 months, 1,040 articles entered the pipeline and 1,022 reached complete draft.",
+   "url": "https://aidgentic.com/case-studies/editorial-content-pipeline/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: connection_failed",
+   "quote": "freed one workday per affected reporter per week",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "The Plain Dealer estimated its AI rewrite desk freed one workday per affected reporter per week.",
+   "url": "https://www.washingtonpost.com/technology/2026/03/01/ai-journalism-writing-cleveland-plain-dealer/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: connection_failed",
+   "quote": "The filing expectation was **four stories per reporter per day**",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "The Plain Dealer's filing expectation was four stories per reporter per day.",
+   "url": "https://www.washingtonpost.com/technology/2026/03/01/ai-journalism-writing-cleveland-plain-dealer/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**163 pieces live in five months**, comprising **110 blog posts and 53 recipes**",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "Cost Cut Meats put 163 pieces live in five months, comprising 110 blog posts and 53 recipes, from June through October 2026.",
+   "url": "https://rankwithjames.com/blog/ai-seo-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "shut down all **11 sites** in its AI-assisted local-news network by March 31, 2026",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "Nota News shut down all 11 sites in its AI-assisted local-news network by March 31, 2026.",
+   "url": "https://www.axios.com/local/richmond/2026/04/03/nota-ai-news-sites-shut-down-plagiarism",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "**more than 70 examples** involving material from **at least 29 outlets and 53 journalists**",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "Poynter identified more than 70 examples involving material from at least 29 outlets and 53 journalists.",
+   "url": "https://www.axios.com/local/richmond/2026/04/03/nota-ai-news-sites-shut-down-plagiarism",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q01",
+ "render": {
+  "chars_in": 7952,
+  "chars_out": 7952,
+  "citations_mapped": 16,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "3c17dc625efb0a7a"
+}

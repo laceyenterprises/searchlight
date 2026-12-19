@@ -1,0 +1,577 @@
+{
+ "arm_id": "exa.search",
+ "cell_sha": "74a7623ca336bc68",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "a lightweight pipeline that verifies extracted evidence against retrieved documents before answer generation, without model retraining",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "EvidenT verifies extracted evidence against retrieved documents using deterministic lexical alignment before answer generation, without model retraining, to filter unsupported content and correct citation drift.",
+   "url": "https://arxiv.org/html/2609.22537v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The system was deployed for one month to 55 users across support, operations, compliance, and product roles, processing approximately 4,000 realworld queries.",
+   "quote_found": true,
+   "resolved_url": "https://lrec.elra.info/lrec2026-ws-fnp-04",
+   "source_index": 2,
+   "text": "Kabra et al. ran a month-long pilot of a standard RAG enterprise assistant with 55 users across support, operations, compliance, and product roles, processing about 4,000 real-world queries, to study citation faithfulness failures.",
+   "url": "https://doi.org/10.63317/25dqodqmcsa4",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "filtering for factual claims, and then assessing whether every claim has a citation, whether the quotations provided are present (verbatim) in the source, and whether these quotes on their own fully s",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2609.15964v2",
+   "source_index": 3,
+   "text": "The study built an end-to-end automated evaluation pipeline that checks answers stage by stage: filtering for factual claims, checking each claim has a citation, checking quotes appear verbatim in the source, and checking the quotes substantiate the claim.",
+   "url": "http://arxiv.org/abs/2609.15964v2",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Does each link or URL provided in the responses directly support the claim it is cited for in the model response?",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Urban's team had human expert evaluators judge whether each link or URL in a model response directly supports the claim it is cited for.",
+   "url": "https://datacatalog.urban.org/data-at-urban/how-we-built-ai-evaluation-framework-experts-loop",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "evidence coverage evaluates whether each factual claim is explicitly supported by retrieved context, independent of surfacelevel correctness.",
+   "quote_found": true,
+   "resolved_url": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.176784505.56675782/v1",
+   "source_index": 5,
+   "text": "The Evidence Coverage Evaluator (ECE) tests whether each factual claim in a RAG answer is explicitly supported by retrieved context, independent of surface-level correctness.",
+   "url": "https://doi.org/10.36227/techrxiv.176784505.56675782/v1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a deterministic, local-first SDK and CLI for evidence-chain forensics that separates claim support, citation state, source condition, abstention need, root cause, repair, and regression prevention",
+   "quote_found": true,
+   "resolved_url": "https://aclanthology.org/2026.groundlm-1.54/",
+   "source_index": 6,
+   "text": "ContextTrace is a deterministic, local-first SDK and CLI that tests RAG answers by separating claim support, citation state, source condition, abstention need, root cause, repair, and regression prevention.",
+   "url": "https://doi.org/10.18653/2026.groundlm-1.54",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "analysts wrote 119 questions about their own topics. Each question came with the answer they expected and the source it should come from.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Grab's Fulfilment Analytics team built a golden dataset of 119 analyst-written questions, each with an expected answer and the source it should come from, and ran the analytics agent over all of them on an internal evaluation platform.",
+   "url": "https://engineering.grab.com/part-1-grading-an-analytics-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we stored each retrieved chunk alongside the answer. Every claim in the answer cited the chunk it relied on.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Rapidflare stored each retrieved evidence chunk alongside the agent's answer, and every claim in the answer cited the chunk it relied on, which allowed answers to be graded against the evidence that produced them.",
+   "url": "https://blog.rapidflare.ai/blog/proving-it-without-a-trusted-answer-key/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The studied validation artifact consisted of a formal 57-case expert-owned test suite with preferred answers, an expert accept/decline review process, a test harness",
+   "quote_found": true,
+   "resolved_url": "https://gupea.ub.gu.se/items/6d2cb7f5-e395-4bad-b7fc-cccd72a8eadd",
+   "source_index": 9,
+   "text": "The Getinge HR knowledge-base chatbot study validated a RAG assistant with a formal 57-case expert-owned test suite that included preferred answers.",
+   "url": "https://hdl.handle.net/2077/93429",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Score groundedness per claim, not per answer, so unsupported facts cannot hide behind one correct sentence.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Technical QA's groundedness testing scores per claim rather than per answer, so unsupported facts cannot hide behind one correct sentence.",
+   "url": "https://technicalqa.com/qa-insights/rag-groundedness-testing-catches-hallucinations",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On approximately 500 real enterprise queries, EvidenT improves gold-source hit rate by an average of 29% over prompting baselines",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "EvidenT was evaluated on approximately 500 real enterprise queries, where it improved gold-source hit rate by an average of 29% over prompting baselines.",
+   "url": "https://arxiv.org/html/2609.22537v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2. Citation drift: Valid documents were cited but did not substantiate the associated claims. 3. Limited traceability",
+   "quote_found": true,
+   "resolved_url": "https://lrec.elra.info/lrec2026-ws-fnp-04",
+   "source_index": 2,
+   "text": "The pilot deployment surfaced three failure modes in citation support: hallucinated links, citation drift (valid documents cited that did not substantiate the claims), and limited traceability.",
+   "url": "https://doi.org/10.63317/25dqodqmcsa4",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we build a standardized harness over four clinical practice guidelines and evaluate twelve LLMs on 222 synthetic clinical questions, measuring each of these stages separately.",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2609.15964v2",
+   "source_index": 3,
+   "text": "The evaluation used a standardized harness over four clinical practice guidelines and twelve LLMs on 222 synthetic clinical questions, measuring each stage separately.",
+   "url": "http://arxiv.org/abs/2609.15964v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Is the URL cited in the response a valid and working link, returning a 200 response?",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Urban paired the human citation-support check with an automated metric that tests whether each cited URL is a valid, working link returning a 200 response.",
+   "url": "https://datacatalog.urban.org/data-at-urban/how-we-built-ai-evaluation-framework-experts-loop",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Mode A, a lightweight NLIbased approach using pre-trained natural language inference models (RoBERTa-MNLI) achieving 0.88-0.91 coverage scores in 2.1-2.8 seconds",
+   "quote_found": true,
+   "resolved_url": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.176784505.56675782/v1",
+   "source_index": 5,
+   "text": "ECE Mode A uses a pre-trained RoBERTa-MNLI natural language inference model, achieving 0.88-0.91 coverage scores in 2.1-2.8 seconds.",
+   "url": "https://doi.org/10.36227/techrxiv.176784505.56675782/v1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it catches 76 of 77 failure-bearing cases and preserves all seven clean cases (balanced accuracy 0.994; MCC 0.929), the same binary confusion counts as a frozen GPT-4.1mini judge",
+   "quote_found": true,
+   "resolved_url": "https://aclanthology.org/2026.groundlm-1.54/",
+   "source_index": 6,
+   "text": "On a fresh 84-case public-document evaluation, ContextTrace caught 76 of 77 failure-bearing cases and preserved all seven clean cases, matching the binary confusion counts of a frozen GPT-4.1mini judge.",
+   "url": "https://doi.org/10.18653/2026.groundlm-1.54",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each document has a stable identifier, so an evaluation case can name the exact document its answer must come from.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Each context document has a stable identifier, so an evaluation case can name the exact document the agent's answer must come from.",
+   "url": "https://engineering.grab.com/part-1-grading-an-analytics-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each (query, answer, evidence) triple then gets three checks:",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Rapidflare ran three checks on each (query, answer, evidence) triple: faithfulness, completeness, and relevance.",
+   "url": "https://blog.rapidflare.ai/blog/proving-it-without-a-trusted-answer-key/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The formal 57-case test suite was executed five times per case, resulting in 285 harness executions.",
+   "quote_found": true,
+   "resolved_url": "https://gupea.ub.gu.se/items/6d2cb7f5-e395-4bad-b7fc-cccd72a8eadd",
+   "source_index": 9,
+   "text": "The Getinge study ran each of the 57 test cases five times through its harness, producing 285 executions.",
+   "url": "https://hdl.handle.net/2077/93429",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Use deterministic citation and entity checks before adding an LLM judge to the pipeline.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Technical QA runs deterministic citation and entity checks before adding an LLM judge to the groundedness pipeline.",
+   "url": "https://technicalqa.com/qa-insights/rag-groundedness-testing-catches-hallucinations",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "produces no citations to non-retrieved urls, and achieves near-saturated answer-to-source lexical coverage.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the EvidenT evaluation, the pipeline produced no citations to non-retrieved URLs and achieved near-saturated answer-to-source lexical coverage.",
+   "url": "https://arxiv.org/html/2609.22537v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "(i) at least one generated citation overlaps with the expertannotated sufficient set, and (ii) no generated citation is hallucinated",
+   "quote_found": true,
+   "resolved_url": "https://lrec.elra.info/lrec2026-ws-fnp-04",
+   "source_index": 2,
+   "text": "The study defines an answer as grounded if at least one generated citation overlaps with the expert-annotated sufficient set and no citation is hallucinated (all citations correspond to retrieved documents).",
+   "url": "https://doi.org/10.63317/25dqodqmcsa4",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The judge is given the question, the claim sentence, and its quotes, and nothing else.",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2609.15964v2",
+   "source_index": 3,
+   "text": "The LLM judge that assesses claim support is given only the question, the claim sentence, and its quotes.",
+   "url": "http://arxiv.org/abs/2609.15964v2",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "we decided not to use an LLM-as-judge evaluation method. Instead, we relied solely on experts and easily understood automated metrics.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Urban deliberately did not use LLM-as-judge for evaluation, relying only on experts and easily understood automated metrics so the evaluation aligned with the framework's intent.",
+   "url": "https://datacatalog.urban.org/data-at-urban/how-we-built-ai-evaluation-framework-experts-loop",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Mode B, an LLM-based judge mode using local Ollama models (Mistral, Llama3, Gemma3, DeepSeek-R1) achieving 0.86 coverage scores with 100% success rates in 23-31 seconds",
+   "quote_found": true,
+   "resolved_url": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.176784505.56675782/v1",
+   "source_index": 5,
+   "text": "ECE Mode B uses local Ollama LLM judges (Mistral, Llama3, Gemma3, DeepSeek-R1), achieving 0.86 coverage with 100% success rates in 23-31 seconds for top-performing models.",
+   "url": "https://doi.org/10.36227/techrxiv.176784505.56675782/v1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "evaluate the system with fresh publicdocument traces, frozen RAGTruth controls, adversarial stress tests, and same-ID baselines.",
+   "quote_found": true,
+   "resolved_url": "https://aclanthology.org/2026.groundlm-1.54/",
+   "source_index": 6,
+   "text": "ContextTrace was evaluated with fresh public-document traces, frozen RAGTruth controls, adversarial stress tests, and same-ID baselines.",
+   "url": "https://doi.org/10.18653/2026.groundlm-1.54",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A named source. The metric, table, or document the answer must come from.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Golden cases must name a source (the metric, table, or document the answer must come from) before entering the golden dataset.",
+   "url": "https://engineering.grab.com/part-1-grading-an-analytics-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Faithfulness. Does every factual claim trace back to retrieved evidence?",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The faithfulness check asks whether every factual claim in an answer traces back to the retrieved evidence.",
+   "url": "https://blog.rapidflare.ai/blog/proving-it-without-a-trusted-answer-key/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "overall Average Quality in Agreement of 72 %, calculated from embedding-based cosine-similarity comparisons between generated answers and expert-defined preferred answers.",
+   "quote_found": true,
+   "resolved_url": "https://gupea.ub.gu.se/items/6d2cb7f5-e395-4bad-b7fc-cccd72a8eadd",
+   "source_index": 9,
+   "text": "The Getinge harness measured answer quality as Average Quality in Agreement, computed via embedding-based cosine similarity between generated answers and expert-defined preferred answers, and reported 72% overall.",
+   "url": "https://hdl.handle.net/2077/93429",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "citation fidelity: does each citation actually back the sentence it sits beside?",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Technical QA's scoring stack includes citation fidelity, which checks whether each citation actually backs the sentence it sits beside.",
+   "url": "https://technicalqa.com/qa-insights/rag-groundedness-testing-catches-hallucinations",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The assistant was deployed to 55 users spanning roles such as operations, legal, and support, and processed approximately 4,000 real-world queries.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The EvidenT authors ran a month-long pilot of a standard RAG enterprise assistant with 55 users and about 4,000 real queries, and used the resulting dataset to evaluate their approach.",
+   "url": "https://arxiv.org/html/2609.22537v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "(a) whether generated claims are factually supported by the cited source documents and (b) whether claims can be linked to specific, verifiable spans within those sources.",
+   "quote_found": true,
+   "resolved_url": "https://lrec.elra.info/lrec2026-ws-fnp-04",
+   "source_index": 2,
+   "text": "The authors characterize faithfulness along two dimensions: whether claims are supported by the cited source documents, and whether claims can be linked to specific verifiable spans within those sources.",
+   "url": "https://doi.org/10.63317/25dqodqmcsa4",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the system prompt requires every citation to quote its source verbatim, but an instruction is not a guarantee.",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2609.15964v2",
+   "source_index": 3,
+   "text": "The system prompt instructs the model to quote sources verbatim for every citation, but the authors verify this rather than assume compliance.",
+   "url": "http://arxiv.org/abs/2609.15964v2",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "context retrieval precision (e.g., pulling the correct section of the correct document), proper citation use, and the model’s ability to calibrate its confidence level.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Urban's evaluation criteria included context retrieval precision, proper citation use, and confidence calibration in addition to accuracy, relevance, and completeness.",
+   "url": "https://datacatalog.urban.org/data-at-urban/how-we-built-ai-evaluation-framework-experts-loop",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "extracts finegrained claims from answers, retrieves relevant evidence passages using BM25 or embedding-based methods, and scores claimevidence pairs to compute coverage metrics.",
+   "quote_found": true,
+   "resolved_url": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.176784505.56675782/v1",
+   "source_index": 5,
+   "text": "The ECE pipeline extracts fine-grained claims from answers, retrieves evidence passages with BM25 or embeddings, and scores claim-evidence pairs to compute coverage metrics.",
+   "url": "https://doi.org/10.36227/techrxiv.176784505.56675782/v1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Groundedness-Truth-Gap, a suite for controlled conformance, while frozen RAGTruth and stress tests serve as failure-safety controls.",
+   "quote_found": true,
+   "resolved_url": "https://aclanthology.org/2026.groundlm-1.54/",
+   "source_index": 6,
+   "text": "The authors introduced the Groundedness-Truth-Gap suite for controlled conformance testing, with frozen RAGTruth and stress tests serving as failure-safety controls.",
+   "url": "https://doi.org/10.18653/2026.groundlm-1.54",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A pass contract. The expected output states the metric, filters, and grain that a grader checks.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Grab's golden cases require a pass contract stating the metric, filters, and grain that a grader checks, plus visible working such as the query behind a data answer.",
+   "url": "https://engineering.grab.com/part-1-grading-an-analytics-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It was an assertion-level dataset, split into three buckets:",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Rapidflare built the answer key as an assertion-level checklist with must-have, good-to-have, and do-not-accept buckets rather than a single golden paragraph.",
+   "url": "https://blog.rapidflare.ai/blog/proving-it-without-a-trusted-answer-key/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the HR validation expert accepted 55 cases and declined 2 cases, highlighting differences between automated similarity indicators and expert judgments of answer acceptability.",
+   "quote_found": true,
+   "resolved_url": "https://gupea.ub.gu.se/items/6d2cb7f5-e395-4bad-b7fc-cccd72a8eadd",
+   "source_index": 9,
+   "text": "In the Getinge study, an HR validation expert accepted 55 of 57 cases and declined 2, showing that automated similarity indicators and expert judgments of acceptability differed.",
+   "url": "https://hdl.handle.net/2077/93429",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "retrieval coverage: did the right chunk or document appear in the retrieved set?",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Technical QA's scoring stack includes retrieval coverage, which checks whether the right chunk or document appeared in the retrieved set.",
+   "url": "https://technicalqa.com/qa-insights/rag-groundedness-testing-catches-hallucinations",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hallucinated Links | Nonexistent citations or urls",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The EvidenT pilot identified three citation failure modes: hallucinated links, citation drift (cited passage doesn't support the claim), and limited traceability.",
+   "url": "https://arxiv.org/html/2609.22537v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "evaluate it using a combination of intrinsic faithfulness metrics, baseline comparisons, and real-world user feedback.",
+   "quote_found": true,
+   "resolved_url": "https://lrec.elra.info/lrec2026-ws-fnp-04",
+   "source_index": 2,
+   "text": "The authors evaluated their inference-time grounding framework in a production financial enterprise assistant using intrinsic faithfulness metrics, baseline comparisons, and real-world user feedback.",
+   "url": "https://doi.org/10.63317/25dqodqmcsa4",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "most models can attach verbatim quotes to over 90% of their claims from prompting alone, apart from some lightweight models such as claude-haiku-4.5.",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2609.15964v2",
+   "source_index": 3,
+   "text": "Most models attached verbatim quotes to over 90% of their claims from prompting alone, with lightweight models such as claude-haiku-4.5 as exceptions.",
+   "url": "http://arxiv.org/abs/2609.15964v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "asked our experts to generate realistic prompts, the requirements a correct answer must meet, and the correct sources in the knowledge base to support the answer.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Urban had domain experts write realistic prompts, the requirements for a correct answer, and the correct knowledge-base sources, then evaluate AI responses against that information.",
+   "url": "https://datacatalog.urban.org/data-at-urban/how-we-built-ai-evaluation-framework-experts-loop",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "ECE outperforms baseline methods (keyword matching, BERTScore, direct NLI) by 10-32% in coverage assessment.",
+   "quote_found": true,
+   "resolved_url": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.176784505.56675782/v1",
+   "source_index": 5,
+   "text": "ECE reported outperforming baseline methods (keyword matching, BERTScore, direct NLI) by 10-32% in coverage assessment.",
+   "url": "https://doi.org/10.36227/techrxiv.176784505.56675782/v1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAGAS decomposes automatic evaluation into faithfulness, answer relevance, and context relevance (Es et al., 2024)",
+   "quote_found": true,
+   "resolved_url": "https://aclanthology.org/2026.groundlm-1.54/",
+   "source_index": 6,
+   "text": "RAGAS evaluates RAG automatically by decomposing it into faithfulness, answer relevance, and context relevance.",
+   "url": "https://doi.org/10.18653/2026.groundlm-1.54",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The headline metric is the correctness score: the share of golden cases the agent answers correctly.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Grab's headline metric is the correctness score, the share of golden cases the agent answers correctly, scored with pass@1 (one attempt per question).",
+   "url": "https://engineering.grab.com/part-1-grading-an-analytics-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If a claim could not be tied to a specific published source, it did not become ground truth.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Every assertion had to trace to a specific published primary source before becoming ground truth, and the assertion set was kept small, focused on facts that change correctness.",
+   "url": "https://blog.rapidflare.ai/blog/proving-it-without-a-trusted-answer-key/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Automated harness indicators provided descriptive monitoring information, while expert review assessed policy consistency, completeness, grounding, scope, and potential consequences for employees.",
+   "quote_found": true,
+   "resolved_url": "https://gupea.ub.gu.se/items/6d2cb7f5-e395-4bad-b7fc-cccd72a8eadd",
+   "source_index": 9,
+   "text": "In the Getinge study, expert review assessed policy consistency, completeness, grounding, scope and consequences for employees, while automated harness indicators served only as descriptive monitoring.",
+   "url": "https://hdl.handle.net/2077/93429",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Split the answer into atomic claims. ... We do this with a lightweight parser first, then manually review edge cases during calibration.",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Technical QA splits answers into atomic claims using a lightweight parser, then manually reviews edge cases during calibration.",
+   "url": "https://technicalqa.com/qa-insights/rag-groundedness-testing-catches-hallucinations",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it contains one or more SME-identified documents that are sufficient to answer the question, but does not aim to cover all valid sources.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The EvidenT gold dataset is intentionally non-exhaustive: it holds SME-identified documents sufficient to answer each question rather than all valid sources.",
+   "url": "https://arxiv.org/html/2609.22537v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Our approach improves groundedness by 29% over baselines, reduces hallucinations to near-zero levels, and achieves near-perfect document-span traceability.",
+   "quote_found": true,
+   "resolved_url": "https://lrec.elra.info/lrec2026-ws-fnp-04",
+   "source_index": 2,
+   "text": "Reported results: groundedness improved by 29% over baselines, hallucinations were reduced to near-zero, and document-span traceability was near-perfect.",
+   "url": "https://doi.org/10.63317/25dqodqmcsa4",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "claude-opus-5 produces verbatim quotes for 98.0% of its claims, but fully substantiates only 37.1%.",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2609.15964v2",
+   "source_index": 3,
+   "text": "Verbatim quoting did not guarantee full substantiation: claude-opus-5 produced verbatim quotes for 98.0% of claims but fully substantiated only 37.1%.",
+   "url": "http://arxiv.org/abs/2609.15964v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "a 1–5 Likert scale for each evaluation criterion, and an open-text field to collect additional thoughts or observations.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Urban built a Shiny app where reviewers rated each criterion on a 1–5 Likert scale with an open-text field, and stored ratings so reviewers could not see each other's, to assess reliability across four reviewers.",
+   "url": "https://datacatalog.urban.org/data-at-urban/how-we-built-ai-evaluation-framework-experts-loop",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Advanced citation quality assessment that evaluates whether citations accurately reference supporting passages.",
+   "quote_found": true,
+   "resolved_url": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.176784505.56675782/v1",
+   "source_index": 5,
+   "text": "ECE also assesses citation quality, checking whether citations accurately reference supporting passages.",
+   "url": "https://doi.org/10.36227/techrxiv.176784505.56675782/v1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ARES uses synthetic training data and lightweight judges for context relevance, answer faithfulness, and answer relevance",
+   "quote_found": true,
+   "resolved_url": "https://aclanthology.org/2026.groundlm-1.54/",
+   "source_index": 6,
+   "text": "ARES evaluates RAG using synthetic training data and lightweight judges for context relevance, answer faithfulness, and answer relevance.",
+   "url": "https://doi.org/10.18653/2026.groundlm-1.54",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The first time we graded the agent, it had a correctness score of 15.1%. Four months later the correctness score was 91.4%.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Grab's agent scored 15.1% correctness on its first grading and 91.4% four months later.",
+   "url": "https://engineering.grab.com/part-1-grading-an-analytics-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "fabricated identifiers, wrong specifications, unsupported dates, deprecated product claims, or saying something is not publicly available",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The 'Do NOT accept' bucket was used as a veto lane to catch polished but wrong claims, such as fabricated identifiers, wrong specifications, or falsely saying a document is unavailable.",
+   "url": "https://blog.rapidflare.ai/blog/proving-it-without-a-trusted-answer-key/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "test-suite adequacy depended primarily on the composition of the test material rather than on the number of test cases.",
+   "quote_found": true,
+   "resolved_url": "https://gupea.ub.gu.se/items/6d2cb7f5-e395-4bad-b7fc-cccd72a8eadd",
+   "source_index": 9,
+   "text": "The Getinge study found test-suite adequacy depended mainly on the composition of test material (realistic phrasing, high-risk and ambiguous scenarios, cases exposing knowledge-base weaknesses) rather than on the number of test cases.",
+   "url": "https://hdl.handle.net/2077/93429",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Use an LLM judge only for semantic support and contradiction. Even then, calibrate it against at least 100 hand-labeled examples.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Technical QA calibrates an LLM judge for semantic support and contradiction against at least 100 hand-labeled examples.",
+   "url": "https://technicalqa.com/qa-insights/rag-groundedness-testing-catches-hallucinations",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q20"
+}

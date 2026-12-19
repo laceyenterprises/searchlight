@@ -1,0 +1,181 @@
+{
+ "arm_id": "perplexity.search.context",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 9
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/context"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": {
+      "cost": {
+       "currency": "USD",
+       "total_cost": 0.002
+      },
+      "fetched_urls": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T05:21:32.427233Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 3173,
+   "chars_kept": 3172,
+   "clip": true,
+   "page_chars_delivered": 8617,
+   "page_chars_kept": 8557,
+   "page_clip": true,
+   "page_sha256_kept": "fa7860f065653dd7b18128fbf0977ad0971781a6cf7add1c5bb902cf5ea258e6",
+   "post_step": "fetched",
+   "published": "2025-12-18",
+   "sha256": null,
+   "sha256_kept": "e7f1cc4eb96082ed843d511e8f1309ac35fabf3f65b895eccec8b400f14f230c",
+   "title": "AI Content Disclosure Policy:",
+   "url": "https://www.human-i-t.org/ai-disclosure/"
+  },
+  {
+   "chars_delivered": 338,
+   "chars_kept": 361,
+   "clip": false,
+   "page_chars_delivered": 17371,
+   "page_chars_kept": 17274,
+   "page_clip": true,
+   "page_sha256_kept": "6f00b60a585d925b904fb487ce6e8a5b12f7b11a9a87a659f87e0e4e12211f83",
+   "post_step": "fetched",
+   "published": "2026-07-24",
+   "sha256": null,
+   "sha256_kept": "1d6badd916000359be7bdb1fdcc40c5ee1f9ca2461dbd9ab932e3b850eb9d214",
+   "title": "Transparency obligations under Article 50 of the AI Act",
+   "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+  },
+  {
+   "chars_delivered": 1889,
+   "chars_kept": 1880,
+   "clip": true,
+   "post_step": "fetch_failed",
+   "published": "2026-01-02",
+   "sha256": null,
+   "sha256_kept": "dc2e0eecacde243c49408352236c0f8a129a1b218dddbe11f7fef26bc0307bd3",
+   "title": "Use of Artificial Intelligence (AI) and Automated Tools Policy",
+   "url": "https://bio-integration.org/use-of-artificial-intelligence-ai-and-automated-tools-policy/"
+  },
+  {
+   "chars_delivered": 363,
+   "chars_kept": 386,
+   "clip": false,
+   "published": "2025-12-21",
+   "sha256": null,
+   "sha256_kept": "6a386f4720a09ee8fcba8bc3dc2936e2896fc8f9bd5bd9486e43d455a8c93cc9",
+   "title": "AI-Assisted Content Workflow: 8-Step Playbook to Cut Draft Time 60%",
+   "url": "https://oleno.ai/blog/ai-assisted-content-workflow-8-step-playbook-to-cut-draft-time-60/"
+  },
+  {
+   "chars_delivered": 1254,
+   "chars_kept": 1257,
+   "clip": false,
+   "published": "2026-01-02",
+   "sha256": null,
+   "sha256_kept": "e7776770e9caede723636ffec47612582de0b7e487daab0252a41febb67bf46a",
+   "title": "On Undisclosed or Improper Use of Generative AI and Sanctions",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21507740.2025.2606302"
+  },
+  {
+   "chars_delivered": 932,
+   "chars_kept": 943,
+   "clip": false,
+   "published": "2025-12-25",
+   "sha256": null,
+   "sha256_kept": "452217c963132ec642109891b98e49d43fca65dfe837c744f5267e23fcc10931",
+   "title": "🇺🇸 AI for Newsrooms: Lessons U.S. Digital Teams Can Use - United States",
+   "url": "https://www.3l3c.ai/us/blog/ai-in-media-entertainment/ai-newsrooms-storytelling"
+  },
+  {
+   "chars_delivered": 922,
+   "chars_kept": 945,
+   "clip": false,
+   "published": "2026-09-02",
+   "sha256": null,
+   "sha256_kept": "47d8f286d6aef4a5820991f8fd8077338ea37e41f7a946ca779500158fa1ac54",
+   "title": "How Journalists Can Use AI To Create Better Article Briefs",
+   "url": "https://www.newsbolts.com/post/how-journalists-can-use-ai-to-create-better-article-briefs"
+  },
+  {
+   "chars_delivered": 766,
+   "chars_kept": 789,
+   "clip": false,
+   "published": "2026-12-11",
+   "sha256": null,
+   "sha256_kept": "d34392ce5bf2571a06310136411d04e9d202ff96183b39e0dd309780a86e5c97",
+   "title": "The AI Policy of The Conversation U.S.",
+   "url": "https://theconversation.com/the-ai-policy-of-the-conversation-u-s-299032"
+  },
+  {
+   "chars_delivered": 1714,
+   "chars_kept": 1725,
+   "clip": false,
+   "published": "2026-07-03",
+   "sha256": null,
+   "sha256_kept": "2e0678a75b0aa9c4e91871f998c20642cca3648c07509b64a602c450bebfe014",
+   "title": "Policy on the Use of Artificial Intelligence",
+   "url": "https://abccardiol.org/en/policy-on-the-use-of-artificial-intelligence/"
+  }
+ ],
+ "latency_ms": 2257.8,
+ "notices": null,
+ "profile_sha256": "b0c34be72bbdfb722775f9b67f4f610c0d0c4c02e8a40387b49571b5f141aeee",
+ "question_id": "Q02",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "editorial brief AI-assisted articles acceptance criteria",
+    "newsroom AI-assisted content brief checklist requirements",
+    "AI-assisted article editorial guidelines human review sign-off"
+   ],
+   "search_after_date_filter": "12/14/2025",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "5b137496b52a42c48e85304a29c50087",
+ "response": {
+  "chars": 13702,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T05:21:30.169434Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

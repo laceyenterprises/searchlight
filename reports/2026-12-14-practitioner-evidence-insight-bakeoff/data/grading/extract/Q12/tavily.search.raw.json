@@ -1,0 +1,575 @@
+{
+ "arm_id": "tavily.search.raw",
+ "cell_sha": "f34735e60da1155e",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Carousels (≈4×): Educational, story-driven content dominates.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In a Q3 2025 LinkedIn analysis of 310,000+ posts, carousels were reported to perform about 4× the baseline, the highest of the formats listed.",
+   "url": "https://www.linkedin.com/posts/kathleenslatterybooth_marketing-seo-kathleenhq-activity-7306341286322589696-xnFa",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The average Instagram engagement rate by followers was 0.48% in 2025, down from 0.50% in 2024, with carousels leading at 0.55%",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Socialinsider's analysis of 67.5 million posts from 579,000 Instagram brand accounts found the average Instagram engagement rate by followers was 0.48% in 2025, down from 0.50% in 2024, with carousels leading at 0.55%.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/instagram",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Carousels earned a median engagement rate of 21.77% — roughly three times that of video and images.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "source_index": 3,
+   "text": "On LinkedIn, carousels earned a median engagement rate of 21.77% in Buffer's dataset, roughly three times that of video and images.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Carousels (document/PDF posts) earned a median engagement rate of 21.77% — roughly three times that of video and images.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/social-media-engagement-guide/",
+   "source_index": 4,
+   "text": "On LinkedIn, Buffer's data shows carousels (document/PDF posts) earned a median engagement rate of 21.77%, roughly three times that of video and images.",
+   "url": "https://buffer.com/resources/social-media-engagement-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engagement rate by format: Not raw engagement, but engagement as a percentage of reach. This tells you what is resonating, not what got lucky with distribution.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Sproutbox guide recommends measuring engagement rate by format as engagement relative to reach rather than raw engagement, so marketers can see which formats resonate rather than which got lucky distribution.",
+   "url": "https://sproutbox.co/organic-social-media-strategy-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "visual posts tend to outperform text-only posts",
+   "quote_found": true,
+   "resolved_url": "https://blog.hootsuite.com/average-engagement-rate/",
+   "source_index": 6,
+   "text": "Hootsuite's benchmarks say visual posts tend to outperform text-only posts in engagement.",
+   "url": "https://blog.hootsuite.com/average-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We compared five leading social media data providers, focusing on the types of social data they offer and the platforms they include.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The AIMultiple source does not provide findings on engagement by post format for organic posts on professional social networks; it only catalogs which data types providers offer.",
+   "url": "https://aimultiple.com/social-media-datasets",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Prepare data from several organic social connectors so you can compare followers, engagement, views and post types across channels.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Funnel's knowledge base article describes preparing data from several organic social connectors so that followers, engagement, views and post types can be compared across channels.",
+   "url": "https://help.funnel.io/en/articles/6637528-prepare-organic-social-data-in-funnel",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Short-form vertical video (such as Instagram Reels, TikToks, and YouTube Shorts) and multi-slide carousels consistently drive higher reach, save rates, and engagement.",
+   "quote_found": true,
+   "resolved_url": "https://www.thesmallbusinessexpo.com/blog/social-media-post-ideas/",
+   "source_index": 9,
+   "text": "The Small Business Expo blog states that short-form vertical video (Reels, TikToks, YouTube Shorts) and multi-slide carousels consistently drive higher reach, save rates, and engagement than other formats.",
+   "url": "https://www.thesmallbusinessexpo.com/blog/social-media-post-ideas",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`num_comments`: Number of comments",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The luminati-io Social-media-dataset-samples repository lists post-level engagement fields (likes, num_comments) for social media posts, but the supplied text reports no engagement findings by post format.",
+   "url": "https://github.com/luminati-io/Social-media-dataset-samples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Infographics (≈3×): Strong for frameworks, insights, and data storytelling.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Infographics were reported to deliver roughly a 3× performance multiplier on LinkedIn, strong for frameworks, insights and data storytelling.",
+   "url": "https://www.linkedin.com/posts/kathleenslatterybooth_marketing-seo-kathleenhq-activity-7306341286322589696-xnFa",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Reels | 0.50% | 0.52% |\n| Carousel | 0.55% | 0.55% |\n| Images | 0.45% | 0.37% |",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Instagram Carousels had an engagement rate of 0.55% in both 2024 and 2025, the most stable of the formats, while Reels rose from 0.50% to 0.52% and Images fell from 0.45% to 0.37%.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/instagram",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Among stronger-performing carousel posts, engagement was above 41%. Among weaker ones, it was around 5.4%",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "source_index": 3,
+   "text": "LinkedIn carousel performance varies widely: stronger-performing carousels exceeded 41% engagement, while weaker ones were around 5.4%, close to the median for video and images.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Even a below-average carousel performs about as well as a typical video or image post on LinkedIn.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/social-media-engagement-guide/",
+   "source_index": 4,
+   "text": "On LinkedIn, even a below-average carousel performs about as well as a typical video or image post.",
+   "url": "https://buffer.com/resources/social-media-engagement-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a **+430% follower count increase** and a **7.5% average engagement rate**, which is roughly 3 to 4x the industry benchmark for accounts of that size.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Sproutbox reports that UGC-style Reels for client Chehalis Light produced a 7.5% average engagement rate, roughly 3 to 4x the benchmark for accounts of that size.",
+   "url": "https://sproutbox.co/organic-social-media-strategy-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Professional services perform best on Instagram (4.1%) and LinkedIn (4.0%)",
+   "quote_found": true,
+   "resolved_url": "https://blog.hootsuite.com/average-engagement-rate/",
+   "source_index": 6,
+   "text": "Hootsuite reports that professional services accounts get 4.1% engagement on Instagram and 4.0% on LinkedIn, while TikTok video engagement is only 0.95%.",
+   "url": "https://blog.hootsuite.com/average-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "People Data Labs is a profile and identity-enrichment data provider, not a social-media content dataset provider.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "People Data Labs is a profile and identity-enrichment provider, not a social media content dataset provider, so it offers no post-level engagement data.",
+   "url": "https://aimultiple.com/social-media-datasets",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "helps small businesses acquire qualified leads at a significantly lower Cost Per Lead (CPL) compared to static, non-interactive promotional posts.",
+   "quote_found": true,
+   "resolved_url": "https://www.thesmallbusinessexpo.com/blog/social-media-post-ideas/",
+   "source_index": 9,
+   "text": "The Small Business Expo blog claims that pairing visual formats with keyword-comment calls to action helps small businesses acquire leads at a significantly lower Cost Per Lead than static, non-interactive promotional posts.",
+   "url": "https://www.thesmallbusinessexpo.com/blog/social-media-post-ideas",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`photos`: URLs of attached photos",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The dataset samples record post format via type, subtype, photos and videos fields, so engagement could be compared by format, but no such comparison is given.",
+   "url": "https://github.com/luminati-io/Social-media-dataset-samples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Personal Stories (≈2.5×): Behind-the-scenes content outperforms polished PR.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Personal stories, especially behind-the-scenes content, were reported to perform about 2.5× baseline and to outperform polished PR content on LinkedIn.",
+   "url": "https://www.linkedin.com/posts/kathleenslatterybooth_marketing-seo-kathleenhq-activity-7306341286322589696-xnFa",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Carousels remain the most effective format**, showing the strongest engagement resilience year over year.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Carousels showed the strongest year-over-year engagement resilience among Instagram formats, holding steady at 0.55%.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/instagram",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "So even a below-average carousel is doing about as well as a typical video or image post.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "source_index": 3,
+   "text": "Even a below-average LinkedIn carousel performs about as well as a typical video or image post.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the engagement data hasn't caught up yet. Our theory: LinkedIn may be headed down a similar path as Instagram, where video drives reach but carousels drive engagement.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/social-media-engagement-guide/",
+   "source_index": 4,
+   "text": "Buffer's analysis suggests LinkedIn video engagement has not yet caught up with the platform's emphasis on video, and hypothesizes LinkedIn may follow Instagram, where video drives reach but carousels drive engagement.",
+   "url": "https://buffer.com/resources/social-media-engagement-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The algorithm also tends to reward content that originates outside your own account, because it signals real-world interest rather than self-promotion.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Sproutbox claims user-generated and collaborative content extends organic reach beyond existing followers and tends to be rewarded by the algorithm because it originates outside the brand's own account.",
+   "url": "https://sproutbox.co/organic-social-media-strategy-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Utilities and energy records the strongest Instagram rate of any sector at 5.5%, alongside 3.4% on LinkedIn.",
+   "quote_found": true,
+   "resolved_url": "https://blog.hootsuite.com/average-engagement-rate/",
+   "source_index": 6,
+   "text": "Hootsuite reports that utilities and energy accounts see 5.5% engagement on Instagram and 3.4% on LinkedIn, and attributes this to short video explainers and service updates.",
+   "url": "https://blog.hootsuite.com/average-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posts, Profiles, Company, Joblistings",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Bright Data offers LinkedIn datasets covering posts, profiles, company data and job listings, making it a source of LinkedIn post-level data.",
+   "url": "https://aimultiple.com/social-media-datasets",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| **Educational & Authority** | Establish Thought Leadership | LinkedIn, Facebook | Saves & Shares |",
+   "quote_found": true,
+   "resolved_url": "https://www.thesmallbusinessexpo.com/blog/social-media-post-ideas/",
+   "source_index": 9,
+   "text": "The Small Business Expo blog's format table lists Educational & Authority posts as best on LinkedIn and Facebook, with saves and shares as the target engagement metric.",
+   "url": "https://www.thesmallbusinessexpo.com/blog/social-media-post-ideas",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`video_length`: Length of video content, if applicable",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The dataset includes a video_length field for video content, allowing analysis of video posts, but no results are presented.",
+   "url": "https://github.com/luminati-io/Social-media-dataset-samples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Face-to-Camera Videos (≈2×): Builds trust quickly and boosts profile visits.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Face-to-camera videos were reported to have about a 2× multiplier on LinkedIn, building trust quickly and boosting profile visits.",
+   "url": "https://www.linkedin.com/posts/kathleenslatterybooth_marketing-seo-kathleenhq-activity-7306341286322589696-xnFa",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Carousels got the most views on Instagram at every account size in 2025, averaging 35,370 views per post for brands with 100K–1M followers",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Carousels got the most views at every account size in 2025, averaging 35,370 views per post for brands with 100K–1M followers.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/instagram",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "But it's carousels (document/PDF posts) that earn the most engagement on LinkedIn.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "source_index": 3,
+   "text": "On LinkedIn, carousels (document/PDF posts) earn the most engagement, even though LinkedIn has been courting video creators.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Video led with a 5.55% median engagement rate, images at 4.55%, and text posts at 2.79%.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/social-media-engagement-guide/",
+   "source_index": 4,
+   "text": "On Threads, video had the highest median engagement rate (5.55%), followed by images (4.55%) and text posts (2.79%).",
+   "url": "https://buffer.com/resources/social-media-engagement-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Retail brands perform most strongly on LinkedIn (4.3%), ahead of Instagram at 3.6%.",
+   "quote_found": true,
+   "resolved_url": "https://blog.hootsuite.com/average-engagement-rate/",
+   "source_index": 6,
+   "text": "Hootsuite reports that retail brands have a LinkedIn engagement rate of 4.3%, above their Instagram rate of 3.6%.",
+   "url": "https://blog.hootsuite.com/average-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engagement metrics (avg. likes, comments, shares)",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Bright Data's datasets include engagement metrics such as average likes, comments and shares.",
+   "url": "https://aimultiple.com/social-media-datasets",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| **Social Proof & UGC** | Build Trust & Credibility | Instagram, LinkedIn | DMs & Conversions |",
+   "quote_found": true,
+   "resolved_url": "https://www.thesmallbusinessexpo.com/blog/social-media-post-ideas/",
+   "source_index": 9,
+   "text": "The Small Business Expo blog's format table lists Social Proof & UGC posts as suited to Instagram and LinkedIn, with DMs and conversions as the target metric.",
+   "url": "https://www.thesmallbusinessexpo.com/blog/social-media-post-ideas",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Get the full Facebook dataset",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The samples cover Facebook, Instagram, Twitter and TikTok datasets; professional networks like LinkedIn are not mentioned in the supplied text.",
+   "url": "https://github.com/luminati-io/Social-media-dataset-samples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Text-Only (≈1×): Still viable, but must exceed 10–14 paragraphs for full dwell time credit.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Text-only posts are the baseline format (≈1×) on LinkedIn and must exceed 10–14 paragraphs to get full dwell time credit.",
+   "url": "https://www.linkedin.com/posts/kathleenslatterybooth_marketing-seo-kathleenhq-activity-7306341286322589696-xnFa",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Instagram Reels earned the most comments of any format in 2025, averaging between 3 comments (1K–5K followers) and 60 comments (100K–1M followers) per post",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Reels earned the most comments of any Instagram format in 2025, averaging from 3 comments per post (1K–5K followers) to 60 comments (100K–1M followers).",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/instagram",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "where videos mean reach, but carousels mean engagement.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "source_index": 3,
+   "text": "Buffer theorizes LinkedIn may follow Instagram's pattern, where videos mean reach but carousels mean engagement.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a strong text post can outperform a mediocre video. Format matters less here than the quality of the conversation you start.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/social-media-engagement-guide/",
+   "source_index": 4,
+   "text": "On Threads, variation within each format is large enough that a strong text post can outperform a mediocre video, so conversation quality matters more than format.",
+   "url": "https://buffer.com/resources/social-media-engagement-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Media brands post below-average results on Instagram (3.2%) and Facebook (2.6%), with LinkedIn at 3.4%.",
+   "quote_found": true,
+   "resolved_url": "https://blog.hootsuite.com/average-engagement-rate/",
+   "source_index": 6,
+   "text": "Hootsuite reports that media brands have a LinkedIn engagement rate of 3.4%, and attributes below-average results elsewhere to high posting volume.",
+   "url": "https://blog.hootsuite.com/average-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "View counts, like counts, share counts",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Post-level datasets include view, like and share counts and engagement ratios, which could be used to compare formats, but the source reports no results by format.",
+   "url": "https://aimultiple.com/social-media-datasets",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| **Interactive & Visual** | Boost Reach & Feed Activity | Instagram, TikTok | Comments & Poll Votes |",
+   "quote_found": true,
+   "resolved_url": "https://www.thesmallbusinessexpo.com/blog/social-media-post-ideas/",
+   "source_index": 9,
+   "text": "The Small Business Expo blog's format table lists Interactive & Visual posts as best on Instagram and TikTok, with comments and poll votes as the target metric.",
+   "url": "https://www.thesmallbusinessexpo.com/blog/social-media-post-ideas",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Based on Socialinsider + internal dataset of 310,000 posts",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The format multipliers are based on Socialinsider data plus an internal dataset of 310,000 posts, so they are self-reported by the post's author and not independently verified.",
+   "url": "https://www.linkedin.com/posts/kathleenslatterybooth_marketing-seo-kathleenhq-activity-7306341286322589696-xnFa",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Carousels lead the way in engagement on Instagram, while Reels are not far behind.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Carousels lead Instagram engagement while Reels are not far behind.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/instagram",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "About 83% of profiles performed better when they replied — the highest rate of any platform in the dataset.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "source_index": 3,
+   "text": "On LinkedIn, about 83% of profiles performed better when they replied, the highest share of any platform in the dataset.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn includes clicks in its engagement rate.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/social-media-engagement-guide/",
+   "source_index": 4,
+   "text": "LinkedIn's engagement rate includes clicks, so engagement rates are not directly comparable across platforms.",
+   "url": "https://buffer.com/resources/social-media-engagement-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average LinkedIn engagement rate: 3.4%",
+   "quote_found": true,
+   "resolved_url": "https://blog.hootsuite.com/average-engagement-rate/",
+   "source_index": 6,
+   "text": "Hootsuite states the average LinkedIn engagement rate is 3.4%, and that a good rate on Instagram and LinkedIn is above 4%.",
+   "url": "https://blog.hootsuite.com/average-engagement-rate",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Media metadata (image, carousel, thumbnail, video indicators)",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Media metadata in these datasets includes indicators of content format (image, carousel, thumbnail, video).",
+   "url": "https://aimultiple.com/social-media-datasets",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posting a single format repeatedly leads to audience fatigue and reduces feed engagement.",
+   "quote_found": true,
+   "resolved_url": "https://www.thesmallbusinessexpo.com/blog/social-media-post-ideas/",
+   "source_index": 9,
+   "text": "The Small Business Expo blog asserts that relying on a single post format causes audience fatigue and reduces feed engagement.",
+   "url": "https://www.thesmallbusinessexpo.com/blog/social-media-post-ideas",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Top accounts use 3+ post formats per week (carousel, text, video).",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Top-performing LinkedIn accounts reportedly use three or more post formats per week (carousel, text, video).",
+   "url": "https://www.linkedin.com/posts/kathleenslatterybooth_marketing-seo-kathleenhq-activity-7306341286322589696-xnFa",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Instagram's average engagement rate by followers was 0.45% in Q3 2026, with carousels leading at 0.50%",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Instagram's average engagement rate by followers was 0.45% in Q3 2026, with carousels leading at 0.50%.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/instagram",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "engagements ÷ reach, where reach is the number of unique accounts that saw the post.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "source_index": 3,
+   "text": "Engagement rate in this study is defined as engagements divided by reach (unique accounts that saw the post), using impressions or views as the closest equivalent where reach is unavailable.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn (~6.2%), Facebook (~5.6%), Instagram (~5.5%), TikTok (~4.6%)",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/social-media-engagement-guide/",
+   "source_index": 4,
+   "text": "Buffer's median overall engagement rate for LinkedIn is about 6.2%, the highest among the platforms listed.",
+   "url": "https://buffer.com/resources/social-media-engagement-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Smaller accounts often see higher rates than large ones",
+   "quote_found": true,
+   "resolved_url": "https://blog.hootsuite.com/average-engagement-rate/",
+   "source_index": 6,
+   "text": "Hootsuite says smaller accounts often see higher engagement rates than large ones.",
+   "url": "https://blog.hootsuite.com/average-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While Cognism does not deliver raw social media posts or comments, it does include public social profile URLs",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Cognism supplies professional identity data and public social profile URLs (mostly LinkedIn) rather than raw posts or comments, so it has no engagement-by-format data.",
+   "url": "https://aimultiple.com/social-media-datasets",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1,300–3,000 character posts generate 35–40% higher dwell time.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Longer LinkedIn posts of 1,300–3,000 characters reportedly generate 35–40% higher dwell time.",
+   "url": "https://www.linkedin.com/posts/kathleenslatterybooth_marketing-seo-kathleenhq-activity-7306341286322589696-xnFa",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "total engagement of a post (the sum of likes and comments) divided by the number of followers of the profile, multiplied by 100.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Engagement rate is computed as likes plus comments divided by follower count, times 100, averaged across posts within each format and time period.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/instagram",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That's less than one percentage point separating images from text.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "source_index": 3,
+   "text": "On Facebook, format matters little: images have a slight edge and link posts are slightly behind, with less than one percentage point separating images from text.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Coresignal recently launched its Employee Posts API to search for content posted by professionals on platforms like Reddit.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Coresignal launched an Employee Posts API to search content posted by professionals, indicating a source of professional-network post content.",
+   "url": "https://aimultiple.com/social-media-datasets",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q12"
+}

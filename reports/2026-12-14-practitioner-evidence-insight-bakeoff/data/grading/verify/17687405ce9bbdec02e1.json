@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "fcb81c54165acb63",
+ "resolved_url": "https://www.contentgrip.com/edelman-ai-thought-leadership-buyers/",
+ "url": "https://www.contentgrip.com/edelman-ai-thought-leadership-buyers",
+ "verdicts": {
+  "56% of surveyed buyers said a clear understanding of their organization's challenges and constraints most improves their confidence in a company, versus 14% who chose an explanation of product or service strength.": 1,
+  "57% of buyers who shared thought leadership privately named relevance to a decision under discussion as a reason for sharing it.": 1,
+  "59% of final decision-makers said poor or absent thought leadership contributed to a vendor being removed from consideration (self-reported influence, not measured win rates).": 1,
+  "Among surveyed B2B buyers who shared thought leadership privately, 73% cited useful research, data or evidence as a reason for sharing it.": 1,
+  "Edelman and LinkedIn report that 82% of surveyed B2B decision-makers believe thought leadership is becoming more valuable as AI becomes a common source of business answers.": 1,
+  "Per the article, content with firsthand research, a distinctive practical example or a specific point of view gives buyers more to consider than generic summaries of common advice.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "55d408d24418afce",
+ "resolved_url": "https://arxiv.org/html/2510.12049v6",
+ "url": "https://arxiv.org/html/2510.12049v6",
+ "verdicts": {
+  "Against the no-service control, the GenAI chatbot raised sales 16.3%, but against a human-reply control it showed no statistically significant difference, suggesting parity with human service rather than superiority.": 1,
+  "In the Pre-sale Service Chatbot experiment, the control group received only a pre-programmed auto response saying no customer service was available, so the GenAI agent was compared against no pre-sale service.": 1,
+  "In the Product Description experiment, the control group saw human-generated descriptions, and the treatment added AI-generated descriptions on top of the human-created ones.": 1,
+  "In the Search Query Refinement experiment, the control used basic query translation without semantic comprehension, compared with GenAI-translated queries with semantic comprehension.": 1,
+  "The GenAI-plus-human-escalation treatment compared with human-only agents yielded an 11.5% sales increase (p<0.1), which the authors treat as a conservative lower bound on GenAI's impact.": 1,
+  "The Pre-sale Service Chatbot study also compared GenAI against human agents and against a hybrid GenAI-plus-human-escalation configuration, using No Service or Human Reply as control.": 1
+ },
+ "version": "insight-verify-v4"
+}

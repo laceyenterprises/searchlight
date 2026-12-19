@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "b4fb73a54dd684f4",
+ "resolved_url": "https://web.inma.org/blogs/newsroom-initiative/post.cfm/legit-s-briefly-news-introduced-an-ai-tool-that-wins-the-newsroom-over",
+ "url": "https://web.inma.org/blogs/newsroom-initiative/post.cfm/legit-s-briefly-news-introduced-an-ai-tool-that-wins-the-newsroom-over",
+ "verdicts": {
+  "Briefly News (Legit) copy editors were able to check double the number of articles per day after the Editorial Eye custom GPT was introduced.": 1,
+  "Each Legit project has 25-40 writers producing up to six articles a day, supported by only one or two copy editors, creating a heavy daily checking workload.": 1,
+  "Editorial Eye gave copy editors nearly perfect copy, according to Briefly director Riannette Cluley.": 1,
+  "Editorial Eye produced hallucinations that flagged nonexistent errors, causing writers to waste time searching for problems that were not there.": 1,
+  "Running all five Editorial Eye steps took between two and 10 minutes, which could add about an hour to the daily deadline for a writer producing six to ten articles.": 1,
+  "Using the custom GPT required switching between browser tabs and the CMS, which slowed work on tight deadlines.": 1
+ },
+ "version": "insight-verify-v4"
+}

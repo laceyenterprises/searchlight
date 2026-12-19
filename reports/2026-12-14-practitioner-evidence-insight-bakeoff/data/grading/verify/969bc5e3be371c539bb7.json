@@ -1,0 +1,10 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "19c0d665c127249d",
+ "resolved_url": "https://www.edelman.com/node/30236",
+ "url": "https://www.edelman.com/node/30236",
+ "verdicts": {
+  "Edelman's accompanying article gives 44% for B2B decision-makers on removing vendors due to weak thought leadership.": null
+ },
+ "version": "insight-verify-v4"
+}

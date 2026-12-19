@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "b7845dff37f697ba",
+ "resolved_url": "https://www.writenexa.com/blog/6-sites-that-lost-traffic-to-bad-ai-content-and-what-broke/",
+ "url": "https://www.writenexa.com/blog/6-sites-that-lost-traffic-to-bad-ai-content-and-what-broke/",
+ "verdicts": {
+  "A Men's Journal AI-generated health article on low testosterone was found by a medical expert to contain 18 errors in roughly 700 words.": 1,
+  "CNET's internal audit of its AI-assisted articles forced corrections on 41 of 77 articles (about 53%).": 1,
+  "Some of CNET's corrections were described as substantial by its editor-in-chief, and several correction notes admitted that phrases were not entirely original.": 1
+ },
+ "version": "insight-verify-v4"
+}

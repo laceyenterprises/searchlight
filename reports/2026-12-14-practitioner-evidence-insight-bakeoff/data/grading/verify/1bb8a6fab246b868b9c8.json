@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "3af721f715a1731b",
+ "resolved_url": "https://arxiv.org/abs/2610.05750",
+ "url": "https://arxiv.org/abs/2610.05750",
+ "verdicts": {
+  "A ReAct-style agentic retrieval loop improved nDCG@10 by 8.7 points over standard retrieval but took 107.4 s per query versus 0.67 s.": 1
+ },
+ "version": "insight-verify-v4"
+}

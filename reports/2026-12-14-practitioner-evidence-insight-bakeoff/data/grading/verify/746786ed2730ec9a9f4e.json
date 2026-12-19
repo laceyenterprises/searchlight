@@ -1,0 +1,29 @@
+{
+ "capture": "captured",
+ "digest": "1bdd2fea6a54f284",
+ "resolved_url": "https://www.nbksocial.com/research/what-works-on-linkedin/",
+ "url": "https://www.nbksocial.com/research/what-works-on-linkedin/",
+ "verdicts": {
+  "Document (carousel) posts had the highest comment share of any format, with a comments index of 1.47 (27.5% of engagement), despite a raw index of 0.93.": 1,
+  "Documents (carousels) have the highest comment share of any format (index 1.47; 27.5% of engagement is comments) despite a raw index of 0.93.": 1,
+  "Image posts indexed 1.07 raw and 1.17 per follower, the best per-follower result among formats.": 1,
+  "In NBK's within-author comparison of 131 authors, posts in busier-than-usual weeks earned 0.93 times the engagement of posts in quieter weeks.": 1,
+  "In an analysis of 74,119 posts from 346 prominent LinkedIn writers, a link card (article preview) was the weakest format on every lens, indexing 0.51 raw against the median post.": 1,
+  "In the NBK Social study of 74,119 LinkedIn posts, a text-only post earns 0.39 of the same author's image posts within the author lens (14 wins in 108 authors).": 1,
+  "Link cards (article previews) are the weakest format on every lens: raw index 0.51, 2.3 engagement per 1,000 followers, and within the author they earn 0.52 of image posts.": 1,
+  "NBK Social collected 74,119 posts from 346 prominent writers, with a learning set of 39,858 posts from 187 authors.": 1,
+  "NBK Social found posts less than 12 hours after the previous one earned 0.82× what posts spaced at least 20 hours apart earned.": 1,
+  "NBK Social found that within an author, posts in busier weeks earned 0.93× what posts in quieter weeks earned, and 48 of 131 authors did better in busier weeks.": 1,
+  "NBK Social found the 20–30 hour gap band had the highest median engagement (362, 1.13× the learning-set median of 320).": 1,
+  "NBK Social found the 40 strongest authors posted 6.2 times a week.": 1,
+  "NBK Social's study collected 74,119 public posts from 346 prominent writers.": 1,
+  "NBK found posts less than 12 hours after the previous post earned 0.82 times the engagement of those at least 20 hours apart.": 1,
+  "Text-only posts index 0.58 raw, with median engagement of 184 across 3,769 posts, well below image posts at 1.07 (median 340).": 1,
+  "Text-only posts indexed 0.58 raw (median engagement 184), well below image posts (1.07, median 340).": 1,
+  "Video has the highest raw engagement index (1.23) of any format in the LinkedIn dataset, with median engagement of 391 across 5,188 posts.": 1,
+  "Video indexed highest on raw engagement (1.23) but fell to 0.84 per follower and 0.67 on comments, suggesting its raw lead reflects large accounts.": 1,
+  "Video's advantage reverses once account size is controlled: it indexes 0.84 per follower and 0.67 on comment share, while image indexes 1.17 per follower.": 1,
+  "Within the same author, text-only posts earned 0.39 of that author's image posts' engagement, and link cards earned 0.52.": 1
+ },
+ "version": "insight-verify-v4"
+}

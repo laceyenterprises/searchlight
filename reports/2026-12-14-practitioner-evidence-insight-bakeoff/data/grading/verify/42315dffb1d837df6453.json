@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "01688ab16e8e6d60",
+ "resolved_url": "https://www.kaizo.com/blog/how-to-qa-fin-ai-agent/",
+ "url": "https://www.kaizo.com/blog/how-to-qa-fin-ai-agent",
+ "verdicts": {
+  "Kaizo says Intercom Fin Monitors can pull a random sample for baseline quality or a targeted set based on higher-risk or higher-impact signals.": 1
+ },
+ "version": "insight-verify-v4"
+}

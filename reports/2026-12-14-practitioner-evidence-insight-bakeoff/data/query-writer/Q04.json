@@ -1,0 +1,24 @@
+{
+ "facets": [
+  "What percentage of AI-assisted articles needed factual corrections in the CNET editorial audit of AI-assisted articles?",
+  "What share of AI-assisted articles in newsroom audits besides CNET required factual corrections, and how many were reviewed?",
+  "What methodology and error types did public editorial audits of AI-assisted articles report when finding factual corrections?",
+  "What do academic or industry studies report on the correction rate of AI-assisted articles compared with human-written articles?"
+ ],
+ "keyword_queries": [
+  "AI-assisted articles audit factual corrections percentage",
+  "AI-generated news articles corrections rate editorial audit",
+  "newsroom AI-written articles errors review corrected share"
+ ],
+ "model": {
+  "harness": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "reported_models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "objective": "Determine what share of AI-assisted articles reviewed in public editorial audits, newsroom reviews, or corrections analyses required factual corrections. Prioritize primary sources such as published audit reports, newsroom editor's notes, and academic or industry studies (e.g., Columbia Journalism Review, Poynter, Nieman Lab), plus credible reporting on cases like CNET, Sports Illustrated, and Gannett. Pages should state the number of articles audited, the number and percentage needing corrections, the audit's date, the methodology, and the type of errors found.",
+ "question_id": "Q04",
+ "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+ "writer_version": "writer-v3"
+}

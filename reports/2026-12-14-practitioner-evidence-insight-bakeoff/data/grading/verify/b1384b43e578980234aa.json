@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "c957123f1aa1904e",
+ "resolved_url": "https://fountaincity.tech/resources/blog/inside-autonomous-ai-content-pipeline/",
+ "url": "https://fountaincity.tech/resources/blog/inside-autonomous-ai-content-pipeline/",
+ "verdicts": {
+  "Fountain City says each brief includes an outline, keyword targets, internal-link tables, search-result analysis, citation gaps, competitive positioning, and instructions for the writing agent, and a person approves, revises, or skips the brief before writing.": 1,
+  "Fountain City's draft review checks that statistics are sourced, required links are present, and prohibited stylistic patterns are absent, with placeholders for unconfirmed material.": 1
+ },
+ "version": "insight-verify-v4"
+}

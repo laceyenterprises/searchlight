@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "24ef76c01b43edcc",
+ "resolved_url": "https://spiderhunts.com/blog/rag-knowledge-base-freshness-updates",
+ "url": "https://spiderhunts.com/blog/rag-knowledge-base-freshness-updates",
+ "verdicts": {
+  "The article recommends a periodic full reconciliation, weekly for example, that compares index contents with the source to catch changes the incremental sync missed.": 1,
+  "The article recommends alerting when a sync fails or when the lag between source changes and indexing exceeds a threshold.": 1,
+  "The article says a RAG knowledge base can be refreshed by incremental syncing that pulls changes from each source using change feeds, webhooks or modified timestamps where the source supports them.": 1,
+  "The article says that when a document's content hash shows a real change, its existing chunks are deleted and it is re-chunked and re-embedded; documents with unchanged content are skipped.": 1,
+  "The article says that when a source document is deleted, every chunk of it and any cached answers built from it are removed from the index.": 1,
+  "The article suggests running test questions about recently changed content after each major update to check freshness.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "5ef8b071b61aece1",
+ "resolved_url": "https://dev.to/mobilitydata/making-open-transit-data-visible-part-2-the-results-3d68",
+ "url": "https://dev.to/mobilitydata/making-open-transit-data-visible-part-2-the-results-3d68",
+ "verdicts": {
+  "MobilityData reports organic search traffic rose 200% (Sept 2025 vs Sept 2026) after migrating from React to Next.js, with indexed pages growing from ~300 to 8.1k.": 1,
+  "MobilityData says AI crawlers do not accept JS-required pages, which was a problem before its SSR/static rendering migration.": 1,
+  "MobilityData's AI Assistant traffic was 4% of total traffic, with GA4 tracking that channel only since May 2026.": 1
+ },
+ "version": "insight-verify-v4"
+}

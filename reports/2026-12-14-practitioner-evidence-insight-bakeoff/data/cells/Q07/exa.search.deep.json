@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search.deep",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "total": 0.012
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.012
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:07:56.789043Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 3944,
+   "chars_kept": 2244,
+   "clip": true,
+   "published": "2026-11-05",
+   "sha256": null,
+   "sha256_kept": "d93d70500756312c3e02bd35abb27ae7f7ab671a497e999e9bf2bcdd2a85a2fe",
+   "title": "Stack Overflow survey finds AI tools second for learning to code | The Yoink Report",
+   "url": "https://codeyoink.com/news/stack-overflow-survey-learning-to-code"
+  },
+  {
+   "chars_delivered": 9102,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-19",
+   "sha256": null,
+   "sha256_kept": "76afff8713642bbde81978614bbac1aafe3e0de02b943e11c22be451584d0762",
+   "title": "40+ Developer Marketing Statistics for 2026, Freshly Verified",
+   "url": "https://devmarklab.com/blog/developer-marketing-statistics-2026/"
+  },
+  {
+   "chars_delivered": 8177,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-06",
+   "sha256": null,
+   "sha256_kept": "ef5f85fc651673bbf065bb5109d1e1ed3a4c65e7a29bc61c2f7dab2d445fdaf3",
+   "title": "Tales from the 2026 Developer Survey results",
+   "url": "https://exa.ai/library/podcast/3zf5g88srns/episode/c29jx1bkt88"
+  },
+  {
+   "chars_delivered": 8727,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-07-29",
+   "sha256": null,
+   "sha256_kept": "db38c7fd233f5f60c9a539a58255a3ebbc6c4019a8f7804692893f7b7d120b10",
+   "title": "Stack Overflow’s 2025 Developer Survey Reveals Trust in AI at an All Time Low  - Press release - Stack Overflow",
+   "url": "https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/"
+  },
+  {
+   "chars_delivered": 7007,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-12-29",
+   "sha256": null,
+   "sha256_kept": "2e3b3ea5801dccc74f489410568ef05b05ac1780d643235fed76970704f37f0a",
+   "title": "Developers remain willing but reluctant to use AI: The 2025 Developer Survey results are here - Stack Overflow",
+   "url": "https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/"
+  },
+  {
+   "chars_delivered": 8038,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2025-01-01",
+   "sha256": null,
+   "sha256_kept": "84b75e50ff016e86ca2b40a02e3cc34155c973a8d5e42be1768e0dba4532905a",
+   "title": "Developers want more, more, more: the 2024 results from Stack Overflow’s Annual Developer Survey - Stack Overflow",
+   "url": "https://stackoverflow.blog/2025/01/01/developers-want-more-more-more-the-2024-results-from-stack-overflow-s-annual-developer-survey/"
+  },
+  {
+   "chars_delivered": 7757,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-04-02",
+   "sha256": null,
+   "sha256_kept": "cf794f74a2e9e201f0b6b62cb1ea7c9a429386b6d99ac35e5f0b31daf8208086",
+   "title": "The State of Web Dev: The Stack Overflow Developer Survey Sparknotes | Assemble Studio - Web Development & Digital Production",
+   "url": "https://www.assemblestudio.com/blog/the-state-of-web-dev-the-stack-overflow-developer-survey-sparknotes"
+  },
+  {
+   "chars_delivered": 9646,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-07-10",
+   "sha256": null,
+   "sha256_kept": "af63d819bafc1dac5adb9b2f92d83759b0e59fa1ca1745d18a940549bd1484da",
+   "title": "2025 Docker State of App Dev: Key Insights Revealed",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/"
+  },
+  {
+   "chars_delivered": 11260,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-11",
+   "sha256": null,
+   "sha256_kept": "e2cee26c419f230a2af45332f2dfcd34f617a809ffd38808225ff6cb0beb2dee",
+   "title": "The 2026 Developer Insights Survey: The Report - SAP Community",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/the-2026-developer-insights-survey-the-report/ba-p/14391535"
+  },
+  {
+   "chars_delivered": 7566,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2025-09-08",
+   "sha256": null,
+   "sha256_kept": "afae12844af3f7f91c694b41bf0174f9c379011830033d9d32ebc24ac08d4a0c",
+   "title": "2025년 Python 현황 - JetBrains 블로그",
+   "url": "https://blog.jetbrains.com/ko/pycharm/2025/09/the-state-of-python-2025/"
+  }
+ ],
+ "latency_ms": 3536.2,
+ "notices": null,
+ "profile_sha256": "18b3a08c0d3ea8b8458af3dfaf52d4ddf05df3830027d11280525958d79f414d",
+ "question_id": "Q07",
+ "request": {
+  "body": {
+   "additionalQueries": [
+    "developer survey learning new tool documentation tutorials",
+    "Stack Overflow survey developers learn new technology resources",
+    "developer survey written documentation versus video learning tool"
+   ],
+   "contents": {
+    "highlights": true,
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "objective": "Find what developer surveys show about which written formats developers use to learn a new tool, such as official documentation, tutorials, blog posts, Stack Overflow, README files, and written guides compared with video. Top-ranking pages should be primary survey reports (for example Stack Overflow Developer Survey, JetBrains Developer Ecosystem, SlashData, GitHub Octoverse) or credible reporting on them. They should contain verifiable details: survey year, sample size, exact question wording, and percentages of developers using each written learning resource, with any breakdown by experience level or age.",
+   "query": "What do developer surveys show about which written formats developers use to learn a new tool?",
+   "startPublishedDate": "2024-12-14T00:00:00.000Z",
+   "type": "deep"
+  },
+  "headers": {
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "b08f9ea62f90454b973f082bae407f55",
+ "response": {
+  "chars": 108433,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:07:53.252820Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

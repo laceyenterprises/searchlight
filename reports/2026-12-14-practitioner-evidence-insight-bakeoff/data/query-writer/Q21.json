@@ -1,0 +1,30 @@
+{
+ "dropped": [
+  {
+   "field": "keyword_queries",
+   "index": 2,
+   "reason": "has 9 words, accepted range 3–8 (target 3–6)"
+  }
+ ],
+ "facets": [
+  "How do teams convert production traces of AI agents into evaluation datasets and test cases?",
+  "What methods do teams use to sample, label, and grade real-world AI agent failures for evals?",
+  "How are AI agent evaluation suites built from production data integrated into CI and regression testing?",
+  "What case studies report measured results from AI agent evals derived from production cases?"
+ ],
+ "keyword_queries": [
+  "production traces to agent evaluation datasets",
+  "AI agent evals from production failures case study"
+ ],
+ "model": {
+  "harness": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "reported_models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "objective": "Find how teams have turned real production cases (logs, traces, user failures, support tickets, feedback) into evaluation suites or datasets for AI agents. Top-ranking pages should be primary sources such as engineering blog posts, case studies, technical documentation, conference talks, and credible reporting from AI teams and eval tooling vendors (e.g., LangSmith, Braintrust, Arize, OpenAI, Anthropic). They should contain verifiable details: the process for mining and sampling production traces, how failures are labeled and converted into test cases, grader or LLM-as-judge design, dataset size, regression testing in CI, feedback loops, and measured results.",
+ "question_id": "Q21",
+ "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+ "writer_version": "writer-v3"
+}

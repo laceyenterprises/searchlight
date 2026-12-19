@@ -1,0 +1,14 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "b062ef5a63e06c8e",
+ "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13587714/pdf/main.pdf",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13587714/pdf/#page=5",
+ "verdicts": {
+  "In jAImes, 45 flagged or feedback-driven cases received detailed assessment and 5 contained confirmed critical events.": null,
+  "In the jAImes deployment, an independent Mistral Medium model assessed all 2,035 chatbot conversations after the fact, giving an adequacy rating and a separate human-review recommendation with a reason.": null,
+  "jAImes drew a reproducible simple random sample of 100 from the 1,803 conversations rated good, and neurologists found 4 additional critical events, all involving answers beyond the system's knowledge coverage.": null,
+  "jAImes reviewer capacity determined the size of the random audit sample.": null,
+  "jAImes routed 212 model-flagged conversations and 28 with negative user feedback into expert screening.": null
+ },
+ "version": "insight-verify-v4"
+}

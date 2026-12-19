@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "30f01f62bef0e245",
+ "resolved_url": "https://quantaintelligence.ai/blog/sampling-approvals-how-often-to-review-agent-output-by-task-risk",
+ "url": "https://quantaintelligence.ai/blog/sampling-approvals-how-often-to-review-agent-output-by-task-risk",
+ "verdicts": {
+  "Quanta Intelligence assigns a risk tier from cost of one bad output and actions per day: Tier 1 gets 5–10% random sampling, Tier 2 gets 20–30%, Tier 3 gets full review plus sampling, Tier 4 gets full review with dual approval.": 1,
+  "Quanta states that a task inherits the tier of its worst consequence, and that an incident from an auto-approved action triggers an immediate tier downgrade.": 1,
+  "Quanta's detection math: 50 reviews at a 5% failure rate give about a 92% chance of seeing a failure, but only about 9% at a 0.2% rate.": 1
+ },
+ "version": "insight-verify-v4"
+}

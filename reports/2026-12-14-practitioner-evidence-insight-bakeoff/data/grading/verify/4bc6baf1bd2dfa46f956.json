@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "1cb6dac7653b3c4f",
+ "resolved_url": "https://datadriven.partners/reach/channels/hacker-news-for-data-tools/",
+ "url": "https://datadriven.partners/reach/channels/hacker-news-for-data-tools/",
+ "verdicts": {
+  "DataDriven Partners claims Hacker News front-page audience is 60-70 percent senior decision-makers, versus 20-40 percent senior on Reddit data subreddits and 25-40 percent for generic developer newsletters.": 1,
+  "DataDriven Partners reports that Show HN posts where the founder responded to the first 10 comments within the first hour produced 2 to 3 times the trial-signup conversion of posts without founder engagement.": 1,
+  "DataDriven Partners states that, in community-reported data tool launch retrospectives, Hacker News is the single largest free attribution source of launch trial signups, commonly exceeding combined paid-channel attribution at launch.": 1,
+  "DataDriven Partners' editorial analysis claims that a successful Show HN for a data infrastructure tool drives 5,000 to 50,000 visits in 48 hours.": 1,
+  "The guide recommends cross-posting Show HN launches to r/dataengineering or other relevant subreddits as a complementary channel.": 1,
+  "The source's figures are described as editorial estimates from public postings and community-reported data, not measured traffic breakdowns from developer blogs.": 1
+ },
+ "version": "insight-verify-v4"
+}

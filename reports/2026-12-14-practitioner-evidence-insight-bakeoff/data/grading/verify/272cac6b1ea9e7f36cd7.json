@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "5018e414c1068d9d",
+ "resolved_url": "https://zylos.ai/research/2026-04-18-llm-calibration-uncertainty-production-agents/",
+ "url": "https://zylos.ai/research/2026-04-18-llm-calibration-uncertainty-production-agents",
+ "verdicts": {
+  "Zylos characterizes confidence-gated escalation as the dominant production pattern, where agents pause and route cases to a human when confidence falls below a threshold.": 1
+ },
+ "version": "insight-verify-v4"
+}

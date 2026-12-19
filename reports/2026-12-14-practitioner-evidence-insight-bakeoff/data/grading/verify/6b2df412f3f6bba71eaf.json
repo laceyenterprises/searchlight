@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "a59926472118f8c5",
+ "resolved_url": "https://www.dakshineshwari.net/post/ai-productization-report-measuring-agents-in-production",
+ "url": "https://www.dakshineshwari.net/post/ai-productization-report-measuring-agents-in-production",
+ "verdicts": {
+  "Research teams have used human-agent baselines, non-agentic workflow comparisons, A/B test cohorts, and adoption-stratified groups, though formal baseline comparisons remain uncommon.": 0
+ },
+ "version": "insight-verify-v4"
+}

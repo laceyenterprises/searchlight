@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "1a77908c82ffe284",
+ "resolved_url": "https://emergent.sh/learn/ai-knowledge-base",
+ "url": "https://emergent.sh/learn/ai-knowledge-base",
+ "verdicts": {
+  "Each answer was scored as correct, partly correct, wrong, or invented, and the tester also recorded whether the answer cited its sources.": 1,
+  "Gemini Notebook answers only from sources the user adds and shows numbered citations for every claim.": 1,
+  "In the test, three of the four tools answered each question correctly, and the one mistake traced back to an outdated document.": 1,
+  "Notion AI showed which page it had loaded and a citation icon for each answer, and for the pricing question it computed a minimum contract value of $10,500 (three months at $3,500) without being asked.": 1,
+  "Questions four to six tested whether a tool could combine rules from more than one document.": 1,
+  "The author tested four AI knowledge base tools (Gemini Notebook, Notion AI, Slite, and an Emergent-built app) by asking the same seven questions about a fictional agency's documents.": 1,
+  "The first test question checked meaning over keywords, because the documents did not use the literal word \"dies.\"": 1
+ },
+ "version": "insight-verify-v4"
+}

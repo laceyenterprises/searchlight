@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "ce01697872ae93c1",
+ "resolved_url": "https://www.anthropic.com/research/employment-at-anthropic",
+ "url": "https://www.anthropic.com/research/employment-at-anthropic",
+ "verdicts": {
+  "Anthropic also compared agent-written and human-written code by the same employee, same month, and same coding directory, finding no difference in later deletion or reversion rates.": 1,
+  "Anthropic compared 192 engineers who adopted agentic coding tools with 74 who did not, and flagged non-random adoption as a confound.": 1,
+  "Anthropic compared 192 engineers who adopted coding agents with 74 who did not, using person and calendar-month two-way fixed effects.": 1,
+  "Anthropic compared commits by the same person in the same month and directory, agent-written versus human-written, and found no difference in lines later removed or reverted.": 1,
+  "Anthropic compared itself with Meta and Google at similar growth stages, reporting 2–4 times as much revenue per employee at five years old.": 1,
+  "Anthropic warns its adopter comparison is non-random: engineers who later adopted fully autonomous agents were already on a steeper output path than non-adopters.": 1
+ },
+ "version": "insight-verify-v4"
+}

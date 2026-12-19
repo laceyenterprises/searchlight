@@ -1,0 +1,191 @@
+{
+ "arm_id": "perplexity.search.context",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 17
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/context"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": {
+      "cost": {
+       "currency": "USD",
+       "total_cost": 0.002
+      },
+      "fetched_urls": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:18:47.245100Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 3864,
+   "chars_kept": 3819,
+   "clip": true,
+   "page_chars_delivered": 13651,
+   "page_chars_kept": 13546,
+   "page_clip": true,
+   "page_sha256_kept": "ab2b62594aa716ec122fd6cb950b114a044ea0e137a587bcc613fc2cfacb6906",
+   "post_step": "fetched",
+   "published": "2026-05-26",
+   "sha256": null,
+   "sha256_kept": "ffadd907cf00d988250184bae9aef74d389ca8dda601286c5d6f06d0702473b7",
+   "title": "Social Media Posting Frequency: The Most-Posted Formats Rarely Get the Most Engagement (2026 Data)",
+   "url": "https://www.socialinsider.io/blog/social-media-posting-frequency/"
+  },
+  {
+   "chars_delivered": 1997,
+   "chars_kept": 1992,
+   "clip": true,
+   "page_chars_delivered": 28682,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "b7e166c1990341c79179146eeb8b158081abd6bbdab78b7b462024cfff0cfd64",
+   "post_step": "fetched",
+   "published": "2026-03-16",
+   "sha256": null,
+   "sha256_kept": "d33bd5b0ba0d924c36f90f3ec231cfddbe6e495a07040d289eaa1ef3fb420157",
+   "title": "2026 LinkedIn Benchmarks",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin"
+  },
+  {
+   "chars_delivered": 687,
+   "chars_kept": 710,
+   "clip": false,
+   "post_step": "fetch_failed",
+   "published": "2025-12-18",
+   "sha256": null,
+   "sha256_kept": "d4e35c98a8ac3945582c3ff76eb80e443e514578314ca81b595b5ac7b853c52b",
+   "title": "Top LinkedIn Feed Questions of 2025",
+   "url": "https://www.linkedin.com/pulse/top-linkedin-feed-questions-2025-gyanda-sachdeva-anl2e"
+  },
+  {
+   "chars_delivered": 1371,
+   "chars_kept": 1374,
+   "clip": false,
+   "published": "2025-11-02",
+   "sha256": null,
+   "sha256_kept": "adf97cb1639d2e85bc3542d5711277015a7545d6d4b7c8781b4e3ed63420533c",
+   "title": "LinkedIn Company Page Posting Frequency: What Actually Works",
+   "url": "https://ligosocial.com/blog/linkedin-company-page-posting-frequency-what-actually-works-in-2025"
+  },
+  {
+   "chars_delivered": 1498,
+   "chars_kept": 1505,
+   "clip": false,
+   "published": "2025-08-01",
+   "sha256": null,
+   "sha256_kept": "df121f0e29fb490b703ad9df51b3f9e3f87f923db44904e3ebf656706f860061",
+   "title": "How Often to Post to LinkedIn",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency"
+  },
+  {
+   "chars_delivered": 1013,
+   "chars_kept": 1024,
+   "clip": false,
+   "published": "2025-08-28",
+   "sha256": null,
+   "sha256_kept": "f7f2277f9aa4606b706c627dd2293716250b8aba3449eb04276c09ee77f4733a",
+   "title": "How Often Should You Post on LinkedIn in 2026? Data From 2 Million+ Posts",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/"
+  },
+  {
+   "chars_delivered": 519,
+   "chars_kept": 542,
+   "clip": false,
+   "published": "2026-04-14",
+   "sha256": null,
+   "sha256_kept": "f5a456810864925ff61ea8c28a0028080141a29e62f6cccd003a3f079af5d026",
+   "title": "LinkedIn Engagement Shifts Toward Clicks as Visible Metrics Decline, Study Finds",
+   "url": "https://www.netinfluencer.com/linkedin-engagement-shifts-toward-clicks-as-visible-metrics-decline-study-finds"
+  },
+  {
+   "chars_delivered": 1066,
+   "chars_kept": 1077,
+   "clip": false,
+   "published": "2025-11-09",
+   "sha256": null,
+   "sha256_kept": "bb0febc22fe2d726afdea38469c67632f26733412a0c7de9ac20d16ae7c27184",
+   "title": "Quality and Authenticity vs. Frequency and Timing in ...",
+   "url": "https://www.linkedin.com/pulse/quality-authenticity-vs-frequency-timing-professional-steven-shaw-zsync"
+  },
+  {
+   "chars_delivered": 882,
+   "chars_kept": 885,
+   "clip": false,
+   "published": "2025-09-21",
+   "sha256": null,
+   "sha256_kept": "537ee15d774183fe268ccf91c917f2b0fc40881bff76bf72294fd7202606beb3",
+   "title": "How Often Should You Post on LinkedIn? Expert Tips",
+   "url": "https://postline.ai/blog/2/how-often-should-you-post-on-linkedin"
+  },
+  {
+   "chars_delivered": 775,
+   "chars_kept": 782,
+   "clip": false,
+   "published": "2025-08-20",
+   "sha256": null,
+   "sha256_kept": "cee6cd7c05e5fcc85ad6cae04ced737e8c1da73995e8439e50ad4d82b89399c0",
+   "title": "How Often to Post on LinkedIn: Data-Backed Answer",
+   "url": "https://www.linkedin.com/posts/muhammad-irfan-20b1b214b_linkedintips-personalbranding-contentstrategy-activity-7363964506856665088-Akyb"
+  }
+ ],
+ "latency_ms": 847.4,
+ "notices": null,
+ "profile_sha256": "b0c34be72bbdfb722775f9b67f4f610c0d0c4c02e8a40387b49571b5f141aeee",
+ "question_id": "Q11",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "LinkedIn posting frequency engagement per post study",
+    "LinkedIn how often to post engagement analysis",
+    "professional social network posting frequency diminishing returns engagement"
+   ],
+   "search_after_date_filter": "12/14/2024",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "34ecd88e97f640beb0de2bb2b511b545",
+ "response": {
+  "chars": 21434,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:18:46.397635Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

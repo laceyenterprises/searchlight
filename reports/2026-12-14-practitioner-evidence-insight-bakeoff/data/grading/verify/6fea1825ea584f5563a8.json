@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "be9cee0853d52995",
+ "resolved_url": "https://www.netinfluencer.com/linkedin-engagement-shifts-toward-clicks-as-visible-metrics-decline-study-finds/",
+ "url": "https://www.netinfluencer.com/linkedin-engagement-shifts-toward-clicks-as-visible-metrics-decline-study-finds/",
+ "verdicts": {
+  "Company Pages averaged 831.96 impressions per post versus 817.67 for Personal Profiles despite the Personal Profiles' higher posting frequency.": 1,
+  "Half of a LinkedIn post's lifetime impressions occur within the first 48 hours of publication, with interactions declining sharply by day three.": 1,
+  "LinkedIn Company Pages averaged 2.34 posts per week in 2026 versus 2.60 in 2025, while average impressions fell 10% and total engagement rose from 12.21% to 13.90%.": 1,
+  "Personal Profiles averaged 3.05 posts per week versus 2.34 for Company Pages, with only 8% more interactions favoring Personal Profiles.": 1,
+  "Personal Profiles posted 30% more often than Company Pages (3.05 vs 2.34 posts per week) and had a 63% higher engagement rate, with comparable impressions per post.": 1,
+  "Technology, Information, and Media had the highest average posting frequency (7.18 posts per week), but Financial Services, not that industry, had the highest interactions per post (174.13) and Oil, Gas, and Mining the highest impressions per post.": 1
+ },
+ "version": "insight-verify-v4"
+}

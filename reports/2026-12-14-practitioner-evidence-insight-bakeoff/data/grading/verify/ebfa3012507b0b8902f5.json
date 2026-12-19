@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "abfc56f5451a34e2",
+ "resolved_url": "https://www.getzep.com/blog/how-zep-tracks-provenance-in-agent-memory/",
+ "url": "https://blog.getzep.com/how-zep-tracks-provenance-in-agent-memory",
+ "verdicts": {
+  "Zep facts are bi-temporal with valid_at and invalid_at, and invalidated facts stay in the graph with full history.": 1,
+  "Zep records which episode invalidated a fact and when, when a new episode contradicts an existing fact.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "b1107da2075febbc",
+ "resolved_url": "https://arxiv.org/html/2608.29606",
+ "url": "https://arxiv.org/html/2608.29606",
+ "verdicts": {
+  "Agent Zero Memory defines five origin categories: scan, infer, doc, dialogue, and manual.": 1,
+  "Agent Zero Memory items carry an origin, immutable creation timestamp, evidence pointer to raw artifacts, and confidence.": 1
+ },
+ "version": "insight-verify-v4"
+}

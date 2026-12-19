@@ -1,0 +1,357 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "a4297f94730dbb7d",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "A single verdict can hide an answer that is about 80% grounded and 20% fabricated.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "agentgrading.ai says a single answer-level verdict can hide an answer that is about 80% grounded and 20% fabricated, so answers should be split into claims and each checked against retrieved passages.",
+   "url": "https://agentgrading.ai/guides/how-to-eval-a-rag-agent-groundedness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "confirm that each cited source is in the retrieved set and contains the attributed information",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "agentgrading.ai recommends confirming that each cited source is in the retrieved set and contains the attributed information.",
+   "url": "https://agentgrading.ai/guides/how-to-eval-a-rag-agent-groundedness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Run NLI to label each claim SUPPORTS, CONTRADICTS or NEUTRAL.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "tianpan.co describes NLI-based citation scoring where each atomic claim is labelled SUPPORTS, CONTRADICTS or NEUTRAL against the cited span.",
+   "url": "https://tianpan.co/blog/2026/04/23/rag-citations-post-hoc-rationalization",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Citation precision is the share of citations that entail their claim. Citation recall is the share of claims that have an entailing citation.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "tianpan.co defines citation precision as the share of citations that entail their claim, and citation recall as the share of claims that have an entailing citation.",
+   "url": "https://tianpan.co/blog/2026/04/23/rag-citations-post-hoc-rationalization",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The article names ALCE as a benchmark using this approach.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "tianpan.co names ALCE as a benchmark that uses the NLI citation-scoring approach.",
+   "url": "https://tianpan.co/blog/2026/04/23/rag-citations-post-hoc-rationalization",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Automated LLM judges score responses against the retrieved context, with human review of edge cases.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Databricks describes using automated LLM judges to score responses against retrieved context, with human review of edge cases.",
+   "url": "https://answers.databricks.com/evaluating-ai-agents-grounded-internal-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "verify that each claim maps to a specific source passage that supports it.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Databricks says to verify that each claim maps to a specific source passage that supports it.",
+   "url": "https://answers.databricks.com/evaluating-ai-agents-grounded-internal-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If it doesn't, the model is relying on parametric memory and the citations are performative.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "tianpan.co describes a counterfactual-document test: if swapping in modified documents does not change the answer, the model relies on parametric memory and citations are performative.",
+   "url": "https://tianpan.co/blog/2026/04/23/rag-citations-post-hoc-rationalization",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The page targets near-100% abstention on deliberately out-of-scope questions and rare abstention on in-scope ones.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "agentgrading.ai recommends abstention testing with questions the corpus cannot answer, targeting near-100% abstention on out-of-scope questions.",
+   "url": "https://agentgrading.ai/guides/how-to-eval-a-rag-agent-groundedness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "will miss the agent's most common and most dangerous failure mode.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "agentgrading.ai says a groundedness eval that skips abstention testing will miss the agent's most common and most dangerous failure mode.",
+   "url": "https://agentgrading.ai/guides/how-to-eval-a-rag-agent-groundedness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a known-good agent should score high, a known-broken agent (loose citations) visibly lower, and a known-sabotaged agent (fabricated citations) near zero.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "agentgrading.ai suggests validating the eval with a reference panel of known-good, known-broken (loose citations) and known-sabotaged (fabricated citations) agents.",
+   "url": "https://agentgrading.ai/guides/how-to-eval-a-rag-agent-groundedness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the eval can't separate them, it may be measuring length or fluency.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "agentgrading.ai warns that if the eval cannot separate the reference agents, it may be measuring length or fluency.",
+   "url": "https://agentgrading.ai/guides/how-to-eval-a-rag-agent-groundedness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Deterministic checks (citation existence, valid page numbers) run as code on every commit.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "agentgrading.ai suggests running deterministic checks such as citation existence and valid page numbers as code on every commit, and the full claim-level LLM-judge pass pre-release.",
+   "url": "https://agentgrading.ai/guides/how-to-eval-a-rag-agent-groundedness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAGAS faithfulness is a reasonable sub-check but doesn't test abstention or citation accuracy.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "agentgrading.ai says RAGAS faithfulness is a reasonable sub-check but does not test abstention or citation accuracy.",
+   "url": "https://agentgrading.ai/guides/how-to-eval-a-rag-agent-groundedness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Build 100–200 human-verified queries with supporting spans. Run them on every prompt change and model upgrade.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "tianpan.co recommends a canary set of 100–200 human-verified queries with supporting spans, run on every prompt change and model upgrade.",
+   "url": "https://tianpan.co/blog/2026/04/23/rag-citations-post-hoc-rationalization",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "faithfulness score, hallucination rate (unsupported claims per response), context relevance, answer correctness and Recall@K",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Databricks names faithfulness score, hallucination rate, context relevance, answer correctness and Recall@K as metrics.",
+   "url": "https://answers.databricks.com/evaluating-ai-agents-grounded-internal-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "auditable lineage from query to source document",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Databricks asks for auditable lineage from query to source document.",
+   "url": "https://answers.databricks.com/evaluating-ai-agents-grounded-internal-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Validate the verifier against human gold labels, not another model's verdicts.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "arXiv 2607.20527 proposes validating the citation verifier against human gold labels rather than another model's verdicts.",
+   "url": "https://arxiv.org/abs/2607.20527",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The chosen verifier had 0.94 recall on the supported class (held out).",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "arXiv 2607.20527 reports the chosen verifier had 0.94 recall on the supported class (held out).",
+   "url": "https://arxiv.org/abs/2607.20527",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A split-conformal guard gives a distribution-free, finite-sample bound on truly unsupported citations that pass the flagging rule.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "arXiv 2607.20527 uses a split-conformal guard to give a distribution-free, finite-sample bound on truly unsupported citations passing the flagging rule.",
+   "url": "https://arxiv.org/abs/2607.20527",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "validated on four open 27–35B models and three agentic pipelines (SciFact, QASA, PubMedQA)",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "arXiv 2607.20527 validated its protocol on four open 27–35B models and three agentic pipelines (SciFact, QASA, PubMedQA).",
+   "url": "https://arxiv.org/abs/2607.20527",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the unsupported-citation rate ranged from about 3% to 18%, depending only on verifier strictness.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "arXiv 2607.20527 found the unsupported-citation rate on identical outputs ranged from about 3% to 18% depending only on verifier strictness.",
+   "url": "https://arxiv.org/abs/2607.20527",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "negative-specific agreement 0.27–0.30",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "arXiv 2607.20527 found verifiers disagreed on which citations to flag, with negative-specific agreement of 0.27–0.30.",
+   "url": "https://arxiv.org/abs/2607.20527",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Cross-paper comparisons are invalid unless the verifier and protocol are named.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "arXiv 2607.20527 concludes cross-paper comparisons are invalid unless the verifier and protocol are named.",
+   "url": "https://arxiv.org/abs/2607.20527",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accuracy was statistically indistinguishable (difference −0.56 points), and the non-generative verifier \"Jev\" cost about 187 times less.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "arXiv 2610.20634 tested on 495 human-labelled LLM-AggreFact claims, finding the non-generative verifier Jev statistically indistinguishable in accuracy (−0.56 points) from a frontier LLM at about 187 times less cost.",
+   "url": "https://arxiv.org/abs/2610.20634",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The two disagreed on 15.2% of claims.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "arXiv 2610.20634 found Jev and the frontier LLM disagreed on 15.2% of claims.",
+   "url": "https://arxiv.org/abs/2610.20634",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Jev admitted 23.2% of claims annotators marked unsupported, versus 14.1% for the frontier model.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "arXiv 2610.20634 found Jev admitted 23.2% of claims annotators marked unsupported, versus 14.1% for the frontier model.",
+   "url": "https://arxiv.org/abs/2610.20634",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A cascade that escalated uncertain claims scored 74.10 at USD 2.92 per 1,000 claims, versus 73.83 at USD 8.93 for the frontier model alone.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "arXiv 2610.20634 reports a cascade scoring 74.10 at USD 2.92 per 1,000 claims versus 73.83 at USD 8.93 for the frontier model alone.",
+   "url": "https://arxiv.org/abs/2610.20634",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A random-escalation baseline at the same budget did about as well",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "arXiv 2610.20634 found a random-escalation baseline at the same budget did about as well as the confidence-based cascade.",
+   "url": "https://arxiv.org/abs/2610.20634",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "50–90% of LLM responses aren't fully supported by their cited sources. On adversarial sets, up to 57% of citations",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "tianpan.co claims 50–90% of LLM responses are not fully supported by their cited sources, and up to 57% of citations on adversarial sets are unfaithful.",
+   "url": "https://tianpan.co/blog/2026/04/23/rag-citations-post-hoc-rationalization",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Teams running a citation eval for the first time often find 40–60% precision.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "tianpan.co says teams running a citation eval for the first time often find 40–60% precision.",
+   "url": "https://tianpan.co/blog/2026/04/23/rag-citations-post-hoc-rationalization",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Generation-time citation (G-Cite) had 94% correctness and 27% coverage. Post-hoc citation (P-Cite) had 75% correctness and 75% coverage.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "tianpan.co reports on FEVER that generation-time citation had 94% correctness and 27% coverage, versus 75% correctness and 75% coverage for post-hoc citation.",
+   "url": "https://tianpan.co/blog/2026/04/23/rag-citations-post-hoc-rationalization",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"Nearest\" is not \"causal.\"",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "tianpan.co describes post-hoc rationalization, where the answer is written first and a separate step matches each sentence to the nearest chunk, which is not necessarily causal.",
+   "url": "https://tianpan.co/blog/2026/04/23/rag-citations-post-hoc-rationalization",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "NLI models struggle with partial support, numerical claims and long spans.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "tianpan.co says NLI models struggle with partial support, numerical claims and long spans, and the judge may share the generator's failure modes.",
+   "url": "https://tianpan.co/blog/2026/04/23/rag-citations-post-hoc-rationalization",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It measures retrieval, not citation faithfulness. Span-to-claim alignment is required.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "tianpan.co says document-level relevance measures retrieval, not citation faithfulness, and span-to-claim alignment is required.",
+   "url": "https://tianpan.co/blog/2026/04/23/rag-citations-post-hoc-rationalization",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Nonexistent but real-looking citations, true claims attributed to the wrong document, grounded answers from outdated sources",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "agentgrading.ai lists failure modes including nonexistent but real-looking citations, true claims attributed to the wrong document, outdated sources, and test sets limited to answerable questions.",
+   "url": "https://agentgrading.ai/guides/how-to-eval-a-rag-agent-groundedness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Evaluating only the final response is insufficient. Failures can come from retrieval, missed documents, or tool misuse.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Databricks says evaluating only the final response is insufficient because failures can come from retrieval, missed documents, or tool misuse.",
+   "url": "https://answers.databricks.com/evaluating-ai-agents-grounded-internal-knowledge",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use span-level citations of about 3–30 tokens with token offsets, highlighted in the UI.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "tianpan.co proposes fixes including inline citation generation during decoding, contiguous-span constraints, and span-level citations of about 3–30 tokens.",
+   "url": "https://tianpan.co/blog/2026/04/23/rag-citations-post-hoc-rationalization",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q20",
+ "render": {
+  "chars_in": 7436,
+  "chars_out": 7436,
+  "citations_mapped": 26,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "91855c7e03ee1f1f"
+}

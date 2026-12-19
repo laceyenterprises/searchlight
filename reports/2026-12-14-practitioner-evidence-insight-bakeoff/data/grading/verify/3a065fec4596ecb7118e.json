@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "7fcd7bb31d473d1f",
+ "resolved_url": "https://geodocs.dev/ai-agents/agent-knowledge-base-spec",
+ "url": "https://geodocs.dev/ai-agents/agent-knowledge-base-spec",
+ "verdicts": {
+  "Documents carry a source_type field (for example \"web\") and descriptive tags (for example \"billing\", \"policy\"), which label where an entry came from and what it covers.": 1,
+  "Live conversations and tickets are refreshed in near real-time, triggered by an event stream.": 1,
+  "Operational runbooks are refreshed daily, triggered by a CI publish hook.": 1,
+  "Slow-moving docs are refreshed as a weekly batch, triggered by a source webhook or a daily diff.": 1,
+  "Static reference content such as legal text and glossaries is refreshed quarterly, triggered by manual review.": 1,
+  "The Agent Knowledge Base Specification requires every chunk to carry a source_uri metadata field, a deep link ideally with a fragment to the section, so the agent can cite and recover provenance.": 1,
+  "The Agent Knowledge Base Specification says refresh cadence should be matched to source volatility, with each cadence tied to a specific trigger.": 1,
+  "The product catalog is refreshed hourly, triggered by a CDC (change data capture) stream.": 1,
+  "The specification uses a deprecated flag on chunks to soft-delete them while keeping them in history.": 1,
+  "The specification uses a document_version metadata field (an ISO timestamp or content hash of the source) to show which version of the source a chunk came from.": 1,
+  "The specification uses an acl metadata field listing role or tenant identifiers, which is used for access filtering.": 1,
+  "The specification uses updated_at and freshness_window_days metadata fields to show how current a chunk is. updated_at is the source change time, not the ingest time.": 1,
+  "When two sources disagree, the document model records both versions and uses a canonical: true flag to mark the chosen one, which signals which source is authoritative.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "fb3b55bd230ae6f7",
+ "resolved_url": "https://www.copytree.io/blog/how-to-start-an-engineering-blog-and-keep-it-going",
+ "url": "https://www.copytree.io/blog/how-to-start-an-engineering-blog-and-keep-it-going",
+ "verdicts": {
+  "A client reported that the security community's response to a blog post Copytree worked on was incredible.": 0,
+  "A client's article that Copytree helped write was featured in the TLDR;sec newsletter and was brought up in conversations at RSAConf and BSidesSF, according to a Slack message from the client.": 0,
+  "Copytree recommends measuring engineering blog success through referral traffic to job postings, mentions by job candidates in interviews, social shares, and community engagement.": 1,
+  "Copytree suggests reviewing stats such as impressions, social media engagement, and anecdotes with engineering partners each quarter.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,3859 @@
+{
+ "digest": "672453eab5dfcd42",
+ "text_digests": {
+  "Q17-k1": "aa6cfc3d37b7115c",
+  "Q17-k100": "5d3aa6e91746bb9e",
+  "Q17-k101": "519cfa630e17e656",
+  "Q17-k102": "07bd348e9d84de4c",
+  "Q17-k103": "1fc97232dda01639",
+  "Q17-k104": "417368263c412d61",
+  "Q17-k105": "afc02c9e5f6f6296",
+  "Q17-k106": "6a18ffd40584830f",
+  "Q17-k107": "9458c2de0e6a3d46",
+  "Q17-k109": "3ec4a63aa5979b68",
+  "Q17-k110": "b834a8f6477f65d7",
+  "Q17-k111": "1c4772ae23e91a4c",
+  "Q17-k112": "069384db3e62d261",
+  "Q17-k113": "8ff5fd8146659dda",
+  "Q17-k114": "69114b650532d20d",
+  "Q17-k115": "a8241e02b40d19ae",
+  "Q17-k116": "4c601023b655599f",
+  "Q17-k117": "bd9a4800e2fa5ac8",
+  "Q17-k118": "0bff44f9ea9a5020",
+  "Q17-k119": "e42aba738a0a0480",
+  "Q17-k12": "7cf1b309d9670e60",
+  "Q17-k120": "52a0e024f17ff70e",
+  "Q17-k121": "508895306cfb3236",
+  "Q17-k122": "fbbec5ad4dca8cd5",
+  "Q17-k123": "abc92afe39065d40",
+  "Q17-k124": "d829a0a19f127aa5",
+  "Q17-k125": "6aba55651fcadb28",
+  "Q17-k126": "f1d929d3f80b1fbf",
+  "Q17-k127": "26a059ffb4c06272",
+  "Q17-k128": "8acdc29529d5f75a",
+  "Q17-k129": "66ab241c221dc3bc",
+  "Q17-k13": "77eab6c95698c9fd",
+  "Q17-k130": "13d1969696632f32",
+  "Q17-k131": "1a503e1f1ae8d33d",
+  "Q17-k132": "0e6dbf15f0c89baf",
+  "Q17-k133": "53b241cb5cf14698",
+  "Q17-k134": "af39ac57585f3132",
+  "Q17-k135": "13f0aa91432945e1",
+  "Q17-k136": "06a722134e6b3f78",
+  "Q17-k137": "7a781fe97b1f6660",
+  "Q17-k138": "8a98c3a4865c6009",
+  "Q17-k139": "078e6efdc96c23ff",
+  "Q17-k14": "46ae7d1936c58e15",
+  "Q17-k140": "2cf675a4f1119d4d",
+  "Q17-k142": "54a71d14358bbeb2",
+  "Q17-k143": "65540abf61ca97c5",
+  "Q17-k144": "db50e0a5f6d56650",
+  "Q17-k145": "fea6b3e24ecb0116",
+  "Q17-k147": "3291833254ab3a5d",
+  "Q17-k148": "15005fa794cc5214",
+  "Q17-k150": "15c75e10666cae3d",
+  "Q17-k151": "87ab18e394c78099",
+  "Q17-k152": "cc19a85f5b43f550",
+  "Q17-k153": "6a805290b0bc2cd2",
+  "Q17-k154": "7ae52cb95b48d53b",
+  "Q17-k155": "c9d14a97cf31672b",
+  "Q17-k156": "3a27ded2153cdc95",
+  "Q17-k157": "53cbe7d2701c4e31",
+  "Q17-k158": "28b98b1d4c1aecf6",
+  "Q17-k159": "d1d163bff56f9a31",
+  "Q17-k16": "f065a80daf318cea",
+  "Q17-k160": "230ed89ec3135ba9",
+  "Q17-k161": "dc1bdc82680f6cd9",
+  "Q17-k162": "2bc24d4bf8d2e042",
+  "Q17-k163": "4aa78e0a9b31fa69",
+  "Q17-k164": "053ef0ad6876651d",
+  "Q17-k165": "e3c443b423c8adaa",
+  "Q17-k166": "65d7e46e7d617b3e",
+  "Q17-k167": "e8fbbdf148cbc57d",
+  "Q17-k168": "f03936c85c0f0189",
+  "Q17-k169": "43f2cf3b1b9046ec",
+  "Q17-k17": "5f4dd67078c1ed3a",
+  "Q17-k170": "91c093e7ee3ccd72",
+  "Q17-k172": "4595565a00091d50",
+  "Q17-k173": "9066e59a72bc14c9",
+  "Q17-k174": "b376a52aee76a199",
+  "Q17-k175": "fd01c1050e5a6de3",
+  "Q17-k176": "38e64399a3bf9781",
+  "Q17-k177": "67423351685ca20b",
+  "Q17-k178": "6cec7b124180c209",
+  "Q17-k179": "ba8b94d2c907aa3b",
+  "Q17-k18": "4700cf9efa31ecaa",
+  "Q17-k180": "d5d572a9ab9a9557",
+  "Q17-k181": "523653720d6eda29",
+  "Q17-k182": "94787ef547a1d4d8",
+  "Q17-k183": "8e4475f5d1ce7688",
+  "Q17-k184": "b64f8f264d348fad",
+  "Q17-k185": "7347fda86ab2522c",
+  "Q17-k186": "9c3a5ad66b522eb6",
+  "Q17-k187": "c0878840faf7f290",
+  "Q17-k188": "84612c8a6c33cc9b",
+  "Q17-k189": "488a6ea5fd0c98bd",
+  "Q17-k190": "c88f8048532ba039",
+  "Q17-k191": "b5e76932c25e1ebe",
+  "Q17-k192": "70f4a0ebfa417de5",
+  "Q17-k193": "502f4cf4258608bb",
+  "Q17-k194": "601359750b89454e",
+  "Q17-k195": "7fac5ea435b57ac7",
+  "Q17-k197": "ee26054d58b9ff9c",
+  "Q17-k198": "e10561147a3df6e4",
+  "Q17-k199": "1d7407310b0e8cbc",
+  "Q17-k2": "9d8e8ba7af5d0099",
+  "Q17-k203": "088093ff19c46c0a",
+  "Q17-k204": "2a1fa7e7b54dda7f",
+  "Q17-k205": "dd9f034fe1b86c95",
+  "Q17-k206": "a2285e9d67cc9257",
+  "Q17-k207": "9fd73d87f369cf78",
+  "Q17-k208": "e71201a5c6ab1091",
+  "Q17-k209": "231617f601c76534",
+  "Q17-k210": "4e99db574c3792ca",
+  "Q17-k211": "0e05dfff48ed08df",
+  "Q17-k212": "21470dcc6b6e64f0",
+  "Q17-k214": "44c6102f49a2385e",
+  "Q17-k215": "ebdd55af643c936d",
+  "Q17-k216": "31adb18d685f4a11",
+  "Q17-k217": "a80b79797004ddd9",
+  "Q17-k218": "db5a241d933454f4",
+  "Q17-k22": "291de39966ed85d9",
+  "Q17-k220": "cb8c4dc3be1ba82a",
+  "Q17-k221": "5dced8097f763c90",
+  "Q17-k223": "087b88cf0745c2fa",
+  "Q17-k224": "6793c1c0871d8da0",
+  "Q17-k225": "4a71e212f7de787f",
+  "Q17-k226": "fd594d88569d9a80",
+  "Q17-k227": "60a65c222e29356a",
+  "Q17-k228": "8e6f837987e7bb55",
+  "Q17-k229": "7a7ba8cbbcbfb474",
+  "Q17-k23": "0eaa0dd0fd8c6552",
+  "Q17-k230": "58ca6ccea4bb7d2f",
+  "Q17-k232": "7b17b757eefbe591",
+  "Q17-k233": "6650f35317d1cda4",
+  "Q17-k234": "200c40eef9bd8c90",
+  "Q17-k235": "98f89cace1eb8eaf",
+  "Q17-k236": "d9786071b12ea265",
+  "Q17-k237": "4ed16c2a1f46a6e5",
+  "Q17-k238": "f6555fbb93c390ee",
+  "Q17-k24": "26cf2043d24f37a1",
+  "Q17-k240": "42f6c7e5975b5e0b",
+  "Q17-k241": "43d7aa0a997751ef",
+  "Q17-k242": "7c5f1fb3b8ca7698",
+  "Q17-k243": "cb3db718ef151f7a",
+  "Q17-k244": "335823e3104e4267",
+  "Q17-k245": "a7486e8ea9e67a06",
+  "Q17-k246": "167e6b68f8b0b133",
+  "Q17-k248": "9b75884562c1264a",
+  "Q17-k249": "7dbce1dbdbb06df9",
+  "Q17-k25": "bd2a7e619cef271a",
+  "Q17-k250": "6f8d76cf55d8af43",
+  "Q17-k251": "ead042a456cf9aa7",
+  "Q17-k252": "0f119d54329de52d",
+  "Q17-k253": "b8dcaddf4e1e0fb2",
+  "Q17-k254": "4693d7a71d8dcee4",
+  "Q17-k255": "32400476529ce091",
+  "Q17-k256": "8c5b687160508f0e",
+  "Q17-k258": "56c10f0cf4af1f37",
+  "Q17-k259": "2c5896ff652fe0e5",
+  "Q17-k26": "e8debf3c065e49de",
+  "Q17-k260": "76475df194b9dcc1",
+  "Q17-k261": "9dea993a5cac8e6e",
+  "Q17-k262": "6dcfcbc4e4eef4b8",
+  "Q17-k263": "d8221cf1f309975e",
+  "Q17-k264": "ca0642220a9488d5",
+  "Q17-k265": "05a36a87a1bd6bc1",
+  "Q17-k266": "ce12bda68ebb9fa1",
+  "Q17-k267": "92ee55ebe37e95c2",
+  "Q17-k268": "d4eb54e1e4cdbca5",
+  "Q17-k269": "15019d0a1d717cb6",
+  "Q17-k27": "41b0e687e06eba00",
+  "Q17-k270": "96d4208c245327ac",
+  "Q17-k271": "7e7fc0efd6ae93fe",
+  "Q17-k272": "8370b74d9f69659c",
+  "Q17-k273": "f78cb5bb95b87803",
+  "Q17-k274": "5576bdb1302e817e",
+  "Q17-k275": "a5fca80941ad3a84",
+  "Q17-k276": "a7e1dd2c9fc8d0d5",
+  "Q17-k277": "46ba7f6f246f4d34",
+  "Q17-k278": "c177d896757e4329",
+  "Q17-k279": "c0f18c7a4397e1d0",
+  "Q17-k28": "caef2603484862c7",
+  "Q17-k281": "94523ad2a29d30dd",
+  "Q17-k282": "535d505febe1e24f",
+  "Q17-k283": "98ccb34d0240e5c8",
+  "Q17-k284": "3ba6f031a83b23cd",
+  "Q17-k285": "06294b553c0e2a17",
+  "Q17-k286": "105a2037a9ed4110",
+  "Q17-k287": "2c663f686daa00cd",
+  "Q17-k289": "fdde745e448011ba",
+  "Q17-k29": "ca58d2294ef6cede",
+  "Q17-k290": "1c3f6d08c411e3d0",
+  "Q17-k291": "835d4577a55d946e",
+  "Q17-k292": "2f1929b342374d76",
+  "Q17-k293": "9cb60d6fd11d8e6c",
+  "Q17-k294": "0fbe4fcf302a6493",
+  "Q17-k295": "9ab38472f900ae30",
+  "Q17-k296": "fe23d5ec88d99fd0",
+  "Q17-k297": "4ddcc821190741c1",
+  "Q17-k298": "ca27771056b99684",
+  "Q17-k299": "0b34fadd4d506e5c",
+  "Q17-k30": "271fde0e9c31b4e7",
+  "Q17-k300": "cea1e7edcd3dd66c",
+  "Q17-k301": "b527cf2f4d54a195",
+  "Q17-k302": "7a461d62499cf17a",
+  "Q17-k303": "13a5d0e8da180dbe",
+  "Q17-k305": "d857c09e792aee55",
+  "Q17-k306": "8e8ccf249a6929f7",
+  "Q17-k307": "3cc2d8b724487523",
+  "Q17-k308": "f95e01338287c3b2",
+  "Q17-k309": "3326601f66f8afb4",
+  "Q17-k31": "93478d8057b62dc4",
+  "Q17-k310": "22198f9b14ef92a3",
+  "Q17-k311": "8785ee33735d1817",
+  "Q17-k312": "a44cde24bab99f02",
+  "Q17-k313": "1c17f1e984f1ca17",
+  "Q17-k314": "338e51da49966e9c",
+  "Q17-k315": "9d6e2ff07d54a737",
+  "Q17-k316": "0f7053d29da0264d",
+  "Q17-k317": "a822b6fdaccf1576",
+  "Q17-k318": "b68a6eca5138b5cd",
+  "Q17-k321": "ec29adb5d0e68202",
+  "Q17-k322": "8a6050819e0c7d68",
+  "Q17-k323": "56877b3ea2eaa09f",
+  "Q17-k324": "619f308096e10584",
+  "Q17-k325": "3569b87be9e1549a",
+  "Q17-k326": "549d9481f14b9f0a",
+  "Q17-k327": "d6568db520513c97",
+  "Q17-k329": "98548b3393b002e3",
+  "Q17-k331": "5782d445721c1aee",
+  "Q17-k332": "9d4f9fcb888691b1",
+  "Q17-k333": "64c140c68b2750e0",
+  "Q17-k334": "91d673eb4ea6c879",
+  "Q17-k335": "af338cc9804d769c",
+  "Q17-k336": "af7ff772af9a73d9",
+  "Q17-k338": "b63623231109d2e6",
+  "Q17-k339": "ddecfdd0841e2155",
+  "Q17-k34": "ab6c6d3639d68812",
+  "Q17-k340": "b361ffefab1688e5",
+  "Q17-k341": "07ef6df465837989",
+  "Q17-k342": "7475b8872888cb77",
+  "Q17-k344": "5a3e403f1e543690",
+  "Q17-k346": "7ca9129c31d6f67b",
+  "Q17-k347": "e3b3aab9840d021c",
+  "Q17-k349": "6a60825376d09ab8",
+  "Q17-k35": "85e3ce7092a62f79",
+  "Q17-k350": "9b52f8f91310156f",
+  "Q17-k351": "bcfb340ecd6e27e2",
+  "Q17-k354": "9555c7cad23d1954",
+  "Q17-k355": "7e06d4f5fc0a49f6",
+  "Q17-k357": "27c18596b6868931",
+  "Q17-k359": "85b6cce78d739f27",
+  "Q17-k36": "fd9dd960160102b9",
+  "Q17-k360": "9f3ab4d10bd45227",
+  "Q17-k361": "dac003662a60841a",
+  "Q17-k362": "e1ff3e9f6bb4e3b7",
+  "Q17-k363": "6471665fa38dd51f",
+  "Q17-k364": "24e93c629e8e5390",
+  "Q17-k365": "4140e9360f8f0f44",
+  "Q17-k367": "af0ed8cbfea43754",
+  "Q17-k368": "4278180ca893e196",
+  "Q17-k369": "f4abb44c3ca30833",
+  "Q17-k37": "68590a03a3900b42",
+  "Q17-k370": "5be9216e9144eb97",
+  "Q17-k373": "5c96a69535b48efe",
+  "Q17-k374": "a0debae29c1823e0",
+  "Q17-k375": "a9049f1d5956ba3c",
+  "Q17-k376": "da703c4331c13a41",
+  "Q17-k377": "766881204f8c2989",
+  "Q17-k378": "f1f855671394da9e",
+  "Q17-k379": "0eaf8abd8bcf4fb7",
+  "Q17-k38": "d288d3113530d620",
+  "Q17-k380": "72d123907360f8f9",
+  "Q17-k381": "a7af756d80e37c24",
+  "Q17-k382": "62b354332719d4d6",
+  "Q17-k383": "9dbe8042326733bf",
+  "Q17-k384": "2e2a6f053c4133e3",
+  "Q17-k387": "ca1de366678ae918",
+  "Q17-k388": "16011e6023d6d755",
+  "Q17-k389": "3ce7278c1451dcd2",
+  "Q17-k39": "d8397d7fe609e52a",
+  "Q17-k390": "dd4a79bd739ea6e9",
+  "Q17-k391": "82f917ee56afa0a7",
+  "Q17-k392": "8d5029f34f28cfa5",
+  "Q17-k393": "6a4dd242d8ce3a8c",
+  "Q17-k394": "c2793d43fd23dbc1",
+  "Q17-k395": "0400edf02454818c",
+  "Q17-k396": "d245520ffb986602",
+  "Q17-k397": "0215effe3deca6ac",
+  "Q17-k398": "67454b0c0aa367ed",
+  "Q17-k399": "478b4193d5b519fc",
+  "Q17-k40": "24347c78ef920dcf",
+  "Q17-k400": "5fe72c55a87e0d7a",
+  "Q17-k401": "f34018764030585c",
+  "Q17-k402": "2ada96f44bdbb392",
+  "Q17-k403": "5ef36d99972345fe",
+  "Q17-k404": "3c0659b945e0df95",
+  "Q17-k405": "ecec28eb89560a00",
+  "Q17-k406": "d7adb089fb1f0b72",
+  "Q17-k407": "4ca33804b004e631",
+  "Q17-k408": "9a4389c83e662873",
+  "Q17-k409": "13196ed8e048c644",
+  "Q17-k41": "5c02bc3b4a692635",
+  "Q17-k410": "8c4f52c233477aa5",
+  "Q17-k411": "540a07f7935276cc",
+  "Q17-k412": "75426fd0c71ed2ec",
+  "Q17-k413": "1903cbcac7ae3b18",
+  "Q17-k414": "d491b4a82898661c",
+  "Q17-k415": "382f37dc16d31c77",
+  "Q17-k416": "1b90d41e5b3d1450",
+  "Q17-k417": "850e8af80fc70816",
+  "Q17-k418": "4d2d33b52518e7db",
+  "Q17-k419": "d50f2410dede9654",
+  "Q17-k420": "1c75bff94d1c0e1a",
+  "Q17-k421": "fbb74c7f17f00a0b",
+  "Q17-k422": "451a7da2cce06345",
+  "Q17-k423": "3d7cfa16fc355405",
+  "Q17-k424": "0ad238b862f5fcd4",
+  "Q17-k425": "633565c73bed2cff",
+  "Q17-k426": "bc18b877d85f5b90",
+  "Q17-k427": "5e0fb31427490564",
+  "Q17-k428": "54b38ab3cba8abd8",
+  "Q17-k429": "88f206d880deb6cc",
+  "Q17-k43": "b04bd2c5f41040ab",
+  "Q17-k430": "a669e2c330b3d137",
+  "Q17-k431": "22e84583596dafb4",
+  "Q17-k432": "65c696368e58def4",
+  "Q17-k435": "e6eae9126a2eaf6d",
+  "Q17-k436": "f926ac45408c38a0",
+  "Q17-k437": "398d6410d7967ba7",
+  "Q17-k438": "610a11fc2e19db25",
+  "Q17-k439": "f0d90a3ceeabb5e0",
+  "Q17-k44": "1502ad9ee41988c0",
+  "Q17-k440": "3a05cc5fe519c4fe",
+  "Q17-k441": "297156b5724edf29",
+  "Q17-k442": "4e4a50122896bd76",
+  "Q17-k443": "1a01a6d6574bb655",
+  "Q17-k444": "1b531b7af2f03597",
+  "Q17-k446": "0c6854269653f26d",
+  "Q17-k447": "377d6f35e303cace",
+  "Q17-k448": "5c51d5cd6064f8a4",
+  "Q17-k449": "9543ce5471a4f941",
+  "Q17-k45": "1bafc2850d257c2e",
+  "Q17-k450": "d3c540f058ffbd28",
+  "Q17-k451": "6c1a4b723ea394ef",
+  "Q17-k452": "5c496e3a1760186a",
+  "Q17-k453": "1f5db5fc091c18c8",
+  "Q17-k454": "56fcefb31771eb70",
+  "Q17-k455": "1a1cf89c4ad53bcf",
+  "Q17-k456": "daf2bb417a322543",
+  "Q17-k457": "eeac8d4facd52e14",
+  "Q17-k458": "45443e3493470728",
+  "Q17-k459": "0d371cb81ff5914b",
+  "Q17-k46": "1eeda956bba60985",
+  "Q17-k460": "a0bc48f66f40d0d6",
+  "Q17-k461": "37d6312fd49f5540",
+  "Q17-k462": "51f145bec7b0eac8",
+  "Q17-k463": "b81686feba126e2f",
+  "Q17-k464": "6fc905ce67b6beb7",
+  "Q17-k465": "2dec076b3d90b063",
+  "Q17-k466": "5ff95c461e393f72",
+  "Q17-k467": "c9f13de5e7ae3ada",
+  "Q17-k469": "41db1f8bbd6ef189",
+  "Q17-k47": "be22de91bad7f606",
+  "Q17-k470": "501cd95c2609cba6",
+  "Q17-k471": "3c5804a26ec57c4c",
+  "Q17-k472": "001880a875e52484",
+  "Q17-k473": "f9b523cf268aa8b4",
+  "Q17-k474": "7e9d1b37a68c97d8",
+  "Q17-k475": "f3f76a00be614e98",
+  "Q17-k476": "fd2d834e5a11436b",
+  "Q17-k477": "b17aaf571e96a7e1",
+  "Q17-k478": "006bae7736338c4a",
+  "Q17-k479": "d49d0d84bee53d64",
+  "Q17-k48": "dc91cd9dd43c94aa",
+  "Q17-k481": "c5e0ac9cc5e5fd8a",
+  "Q17-k482": "fb46fc92a165a144",
+  "Q17-k483": "27d246abcb256432",
+  "Q17-k484": "d85cfe52deae16ee",
+  "Q17-k485": "b9e55c170079b7c1",
+  "Q17-k487": "bd593149044e1d9d",
+  "Q17-k488": "62ee18be095e818b",
+  "Q17-k49": "f30d41087715094a",
+  "Q17-k490": "d2adcb217ef3fa6c",
+  "Q17-k491": "21d0e8506026658f",
+  "Q17-k493": "124065b95031c16f",
+  "Q17-k494": "457fd76934201bab",
+  "Q17-k495": "78f53df955383838",
+  "Q17-k497": "b610c30a3e088015",
+  "Q17-k498": "05e3ef7f7760b15c",
+  "Q17-k499": "116eca0f0fa41b38",
+  "Q17-k500": "6483617b879a205c",
+  "Q17-k501": "645678ccaa346ae9",
+  "Q17-k502": "3e849d5dba689f4b",
+  "Q17-k503": "2487e0b669edaa9c",
+  "Q17-k504": "7b1067215d2d07f6",
+  "Q17-k505": "4c9cd20edd9564d6",
+  "Q17-k506": "ea37a5059fa8b93c",
+  "Q17-k507": "52e3eca07d41fa29",
+  "Q17-k508": "afffebf3e21bd248",
+  "Q17-k51": "8a5b699294ed570e",
+  "Q17-k510": "0902f911ee5c32b6",
+  "Q17-k511": "696915af342319da",
+  "Q17-k512": "c22f538b1c267a70",
+  "Q17-k513": "2d2af0f66a71da43",
+  "Q17-k514": "bc8cee4e149ff1d2",
+  "Q17-k515": "d19d665075bd2ce3",
+  "Q17-k516": "5db7162b22fb9e3b",
+  "Q17-k517": "c64f831f4aa186d8",
+  "Q17-k518": "5d323af50b9612b3",
+  "Q17-k519": "833c98a469dd2841",
+  "Q17-k52": "cad35d9ccce442ef",
+  "Q17-k520": "56421bcf24c8a51e",
+  "Q17-k521": "6d9e7af190704d18",
+  "Q17-k522": "df5eaac7f96af3cd",
+  "Q17-k523": "da754840fa32cba2",
+  "Q17-k524": "0cb1112fcd685660",
+  "Q17-k525": "0d20a75becc6d632",
+  "Q17-k526": "bdd22ae8267ac348",
+  "Q17-k527": "16a3e850e9c84f53",
+  "Q17-k528": "f4c777ed907bb363",
+  "Q17-k529": "1d415003e3dae75c",
+  "Q17-k53": "8c41808bd0e3c47f",
+  "Q17-k530": "6837dc8da12ee650",
+  "Q17-k531": "cb4bdc66caee1c28",
+  "Q17-k532": "edea0dfb72dcbc83",
+  "Q17-k533": "5ddde27f3d81831e",
+  "Q17-k534": "da48d1e8dcfb1c66",
+  "Q17-k535": "e309e07f58ce9753",
+  "Q17-k536": "d179e41629850733",
+  "Q17-k537": "7ecfef2a39e499e2",
+  "Q17-k538": "31422bfcc0ef04a0",
+  "Q17-k539": "3b39ca3a3a95c06a",
+  "Q17-k54": "cf11f4f856e05455",
+  "Q17-k540": "e84b625103a4465d",
+  "Q17-k541": "8a617ab5b95e60dd",
+  "Q17-k542": "8b9952745989870e",
+  "Q17-k543": "bb0b5675bf7c15cf",
+  "Q17-k544": "cefbee7316567a66",
+  "Q17-k545": "3b37c659cfa67393",
+  "Q17-k546": "9beeadf7ac341839",
+  "Q17-k547": "df4e83407f1be83d",
+  "Q17-k548": "4e15bef02e71c0ad",
+  "Q17-k549": "e286ae542af8ecc5",
+  "Q17-k55": "0537a2abc39ed0e0",
+  "Q17-k550": "becaeda946e33b24",
+  "Q17-k551": "6968826d5108e78f",
+  "Q17-k552": "7622c21a4d985d0b",
+  "Q17-k553": "78c9f870b7ac565b",
+  "Q17-k554": "28ae9494dc30c9e4",
+  "Q17-k555": "a0dc3ea7db3f7047",
+  "Q17-k556": "fd37bbcc0d115c4e",
+  "Q17-k557": "01d245bc0475baee",
+  "Q17-k558": "1ba4ea626bce036e",
+  "Q17-k559": "e265e36f76596953",
+  "Q17-k56": "a53135eb29b52c33",
+  "Q17-k560": "edb2449413b9a4f2",
+  "Q17-k561": "102c09a7a575b298",
+  "Q17-k562": "fdfd71f17aa949a5",
+  "Q17-k563": "b6db777a49fdbc62",
+  "Q17-k564": "c969ea5785f63e0b",
+  "Q17-k565": "c8d234acaeb2cc1e",
+  "Q17-k566": "d91528b1ac4c2717",
+  "Q17-k567": "c9b09a5bba84f704",
+  "Q17-k568": "dae4374a85fe87cd",
+  "Q17-k57": "10b2ff7b08fe03db",
+  "Q17-k570": "3d62ee5a4a162f09",
+  "Q17-k571": "5375d89b237f61a5",
+  "Q17-k572": "be35ffe5ab6acba5",
+  "Q17-k573": "391d54c979c71743",
+  "Q17-k574": "d291ba526ccd8f99",
+  "Q17-k575": "ae86918e299976d8",
+  "Q17-k576": "82fb16503ea3de35",
+  "Q17-k577": "e758e9e9b1a4c879",
+  "Q17-k579": "cc65752a478037a9",
+  "Q17-k58": "b6f1643ab47d9ec4",
+  "Q17-k580": "f79cd0f180176bfb",
+  "Q17-k584": "63fe94c8f7355b84",
+  "Q17-k587": "031de022328d734b",
+  "Q17-k588": "fe519fe0a1cb3f4b",
+  "Q17-k589": "f9070a7134844a59",
+  "Q17-k59": "7cf023b8f289696b",
+  "Q17-k590": "f62c1538495e8970",
+  "Q17-k591": "c9dddc268262be0d",
+  "Q17-k592": "dd7672048b2a6d99",
+  "Q17-k593": "9980887a9b55a9c4",
+  "Q17-k594": "4d60c1598de2fa39",
+  "Q17-k595": "7db0a9651912f456",
+  "Q17-k596": "e074958eebe3419f",
+  "Q17-k598": "d3e798fd01706bbb",
+  "Q17-k599": "056432b429835b78",
+  "Q17-k60": "d4d6d05b670f4e15",
+  "Q17-k600": "f0e74ec5c9b18a51",
+  "Q17-k601": "f5a8b26c2113cc88",
+  "Q17-k602": "723e8a64fcf9ef6d",
+  "Q17-k603": "d2e61bdbe858f9a1",
+  "Q17-k604": "979b22d0de60f094",
+  "Q17-k605": "85d5b1cb3732855a",
+  "Q17-k606": "d3050b494c74d108",
+  "Q17-k607": "1c4b90c69d0b9bfb",
+  "Q17-k608": "fa57ed601c1b390f",
+  "Q17-k609": "91aa3f9bdf942cb0",
+  "Q17-k61": "7e3e812afb75e624",
+  "Q17-k610": "e7844b86671e1759",
+  "Q17-k611": "dd6dac720cbb26be",
+  "Q17-k612": "de7a82d1f9479be9",
+  "Q17-k613": "cf9a0703211ab5d8",
+  "Q17-k614": "543c6fe4c224eecc",
+  "Q17-k615": "e1f3f0f9a91a6e49",
+  "Q17-k616": "342dc2578b56bd46",
+  "Q17-k617": "3bbc935953ba20b4",
+  "Q17-k618": "1eb0524d433ac46e",
+  "Q17-k619": "301ef482a5729b12",
+  "Q17-k620": "9303775393f60922",
+  "Q17-k621": "dbd4a92822a0b040",
+  "Q17-k623": "ff4664000e42e448",
+  "Q17-k624": "dbae237092c5ff22",
+  "Q17-k625": "98bb55028fbef2cc",
+  "Q17-k626": "55b14a0bc5c77235",
+  "Q17-k627": "df606c18fd1e4de4",
+  "Q17-k628": "cc15aa1b8eb56ef7",
+  "Q17-k629": "3c27bd1e4791e1f4",
+  "Q17-k63": "629ed09c3e034061",
+  "Q17-k630": "1fc125bf54818c1a",
+  "Q17-k632": "43c754ff96426565",
+  "Q17-k633": "ac694ea65a05b420",
+  "Q17-k634": "17af619fa12410f3",
+  "Q17-k635": "883b15f7a32306df",
+  "Q17-k636": "9c3208a92ed030ef",
+  "Q17-k637": "8cebc6c85b178f08",
+  "Q17-k638": "9434e44ee94812f4",
+  "Q17-k639": "64fe2231330a40bc",
+  "Q17-k64": "5b3cfcf6f2107dd3",
+  "Q17-k640": "fa7fe7ff5fff2a8e",
+  "Q17-k641": "7a43c4feb290a29c",
+  "Q17-k642": "228376b6a6c42b92",
+  "Q17-k643": "41326862639f9265",
+  "Q17-k644": "7c3adb3c3303f9ec",
+  "Q17-k645": "59a9cc574dd4b24a",
+  "Q17-k646": "8c218d80381b7c5a",
+  "Q17-k647": "ae99938a496fdc8e",
+  "Q17-k648": "384aaaaa2b5d96a7",
+  "Q17-k649": "4698014c76551401",
+  "Q17-k65": "b83bc7d9e2a37a8d",
+  "Q17-k650": "9ef838ba0401dac0",
+  "Q17-k651": "2b47d1e81cbc0ca1",
+  "Q17-k652": "af2d03354fdd6bc8",
+  "Q17-k653": "f622dfeb0387f73a",
+  "Q17-k655": "1ccfe84d2568f754",
+  "Q17-k657": "01b3f456a5cf462f",
+  "Q17-k658": "a9508dbfbf2ee3ad",
+  "Q17-k659": "50ef9d38ea9ffc9d",
+  "Q17-k66": "2a93bb3dee5f6a0d",
+  "Q17-k660": "a22a53b6aee4f95d",
+  "Q17-k661": "6b192750fba3f31e",
+  "Q17-k662": "88d2bc2071d00762",
+  "Q17-k664": "cc8d22f7f30a25dc",
+  "Q17-k665": "746bd4c63249a52a",
+  "Q17-k666": "e02301d201fb7be8",
+  "Q17-k667": "73bf47b7f43137f4",
+  "Q17-k669": "db336446ca375398",
+  "Q17-k67": "b75cab06929e8e1f",
+  "Q17-k670": "a14d214a6005b350",
+  "Q17-k671": "28fbef56d0de588b",
+  "Q17-k673": "d096a95f5a773bb9",
+  "Q17-k674": "89667f5bb404bdb9",
+  "Q17-k676": "3f5ac6c6bfaaa78f",
+  "Q17-k677": "75a05b9f2a9da0c6",
+  "Q17-k679": "1bdf438aec7f9b9f",
+  "Q17-k68": "e682c9cbfe3aec3b",
+  "Q17-k680": "14ee23c35f0d3ec1",
+  "Q17-k681": "fc93bf90e093a341",
+  "Q17-k682": "a46d16058b7f778c",
+  "Q17-k683": "bc227d5b9059e61c",
+  "Q17-k684": "e44fcf913beeebd4",
+  "Q17-k685": "eea067692eb46259",
+  "Q17-k687": "7f8fdd7de0926d50",
+  "Q17-k688": "ef62d72f798cf2cd",
+  "Q17-k689": "a69a31785ab50808",
+  "Q17-k690": "40a3945960dbd605",
+  "Q17-k691": "d7c4be80410fe4be",
+  "Q17-k692": "a801fee486703f66",
+  "Q17-k693": "37687784a76bfde5",
+  "Q17-k695": "1494cbb30953420c",
+  "Q17-k696": "0a6338ed734ef96c",
+  "Q17-k697": "4ba2a71de17f9a83",
+  "Q17-k698": "3bd33c12ffdbc9b7",
+  "Q17-k699": "cc5cbe173307493d",
+  "Q17-k70": "21c314df38224197",
+  "Q17-k700": "8d197cf8c739d177",
+  "Q17-k701": "6bb95b943aef8fd6",
+  "Q17-k702": "c09b7fcca5720545",
+  "Q17-k703": "50dcac2c47dc274f",
+  "Q17-k704": "c1d7846f55c64686",
+  "Q17-k705": "519949e20fed9b67",
+  "Q17-k706": "ec7cff17855df4f3",
+  "Q17-k707": "b06050faaf8697f9",
+  "Q17-k708": "04620f8016fc5d8e",
+  "Q17-k709": "0b6f7e72d797fe34",
+  "Q17-k710": "70bea62dba37f1d5",
+  "Q17-k711": "baed3a2f411c3086",
+  "Q17-k712": "87b5cd53c4f9d3f8",
+  "Q17-k713": "f16423f6fd92c429",
+  "Q17-k714": "667726adc3e35159",
+  "Q17-k715": "e7cf3afa25c116b9",
+  "Q17-k716": "e3871d87e0268161",
+  "Q17-k717": "8251f7903c0bda7f",
+  "Q17-k718": "cda619c37597883d",
+  "Q17-k719": "c958c76758bec0e2",
+  "Q17-k72": "8fa90704686bdcba",
+  "Q17-k720": "28d7f53953cf76e8",
+  "Q17-k721": "e6f3f5ed55a3d3c8",
+  "Q17-k722": "2e6921749c4eeb7b",
+  "Q17-k723": "0738ea4f76133c2b",
+  "Q17-k724": "d3ebd7784debae0d",
+  "Q17-k725": "51acfdb939129bf6",
+  "Q17-k726": "7cc56b4be2efa95a",
+  "Q17-k727": "fc2b93e0a4667075",
+  "Q17-k728": "11e07c3e57dbf8c2",
+  "Q17-k729": "cc4238d8f378d7dd",
+  "Q17-k73": "b4066bdc823fffb5",
+  "Q17-k730": "1647da902d4122fc",
+  "Q17-k731": "a743997ff12790ca",
+  "Q17-k732": "936e9eebbccff66f",
+  "Q17-k74": "39b3a87edc0fb194",
+  "Q17-k75": "4607a6fa488ccf3a",
+  "Q17-k76": "e56b4af8e1fb6d9b",
+  "Q17-k77": "99ec9b9174277583",
+  "Q17-k79": "8fd5fbdbccfc9cb9",
+  "Q17-k80": "7c33be35f66b4f27",
+  "Q17-k81": "7fc1414fd1998fc6",
+  "Q17-k82": "d56470d7ae49677a",
+  "Q17-k83": "e8a9c4844114b8e2",
+  "Q17-k84": "595fa131fb9fdfad",
+  "Q17-k86": "ff20d1b225cfe210",
+  "Q17-k87": "33f4c7a094b1e264",
+  "Q17-k89": "65e3ac96417d3423",
+  "Q17-k9": "6564f50da9e2bd51",
+  "Q17-k91": "ad3c5d857cabccf0",
+  "Q17-k92": "59cf93cd87ef84f9",
+  "Q17-k93": "4cd9be9be01a7d99",
+  "Q17-k95": "a01dd1436d7977a4",
+  "Q17-k96": "d09d223cfb645c50",
+  "Q17-k98": "a54bea257ccdb877",
+  "Q17-k99": "28fefbc2bea767e3"
+ },
+ "values": {
+  "Q17-k1": {
+   "position": 178,
+   "reason": "These are specific approval-level labels, including 'needs verification', that content teams use to govern agent use.",
+   "score": 2
+  },
+  "Q17-k100": {
+   "position": 470,
+   "reason": "Tagging user-provided grounding separately from governed knowledge is a specific, useful audit design detail.",
+   "score": 2
+  },
+  "Q17-k101": {
+   "position": 185,
+   "reason": "Verification status driven by behavioral and date-check signals is a vendor feature description with no data.",
+   "score": 1
+  },
+  "Q17-k102": {
+   "position": 425,
+   "reason": "This is a generic rationale for metadata with no specific tags.",
+   "score": 0
+  },
+  "Q17-k103": {
+   "position": 243,
+   "reason": "A five-stage lifecycle status (DRAFT to WITHDRAWN) signaling human-approval progress is a specific design detail.",
+   "score": 2
+  },
+  "Q17-k104": {
+   "position": 37,
+   "reason": "Generic statement about metadata filtering.",
+   "score": 0
+  },
+  "Q17-k105": {
+   "position": 391,
+   "reason": "An ACL field concerns access control rather than source or confidence.",
+   "score": 0
+  },
+  "Q17-k106": {
+   "position": 325,
+   "reason": "Specific separation of generated vs verified fields to distinguish agent authorship from human confirmation.",
+   "score": 2
+  },
+  "Q17-k107": {
+   "position": 133,
+   "reason": "Abstention status tags describe response output, not knowledge-base entry provenance.",
+   "score": 1
+  },
+  "Q17-k109": {
+   "position": 56,
+   "reason": "A generic mention of SUPERSEDES typed relations that only corroborates versioning practices.",
+   "score": 1
+  },
+  "Q17-k110": {
+   "position": 572,
+   "reason": "Modality-specific metadata is a schema detail but not about source or confidence.",
+   "score": 1
+  },
+  "Q17-k111": {
+   "position": 174,
+   "reason": "Per-card verifier, last-verified date, and interval shown in the product is a concrete practice, but vendor-described.",
+   "score": 1
+  },
+  "Q17-k112": {
+   "position": 80,
+   "reason": "Recommends human-in-the-loop metadata tagging in general terms, which is minor.",
+   "score": 1
+  },
+  "Q17-k113": {
+   "position": 67,
+   "reason": "Describes a field-level provenance-by-construction design that could inform architecture, though it is vendor-described.",
+   "score": 2
+  },
+  "Q17-k114": {
+   "position": 163,
+   "reason": "This shows source_type and topic tags as concrete fields, but they are common and minor.",
+   "score": 1
+  },
+  "Q17-k115": {
+   "position": 492,
+   "reason": "Vendor guidance listing broad metadata categories corroborates common practice without specifics.",
+   "score": 1
+  },
+  "Q17-k116": {
+   "position": 469,
+   "reason": "Verification cards as verified-status signals corroborate a known practice with little detail.",
+   "score": 1
+  },
+  "Q17-k117": {
+   "position": 627,
+   "reason": "Standard provenance fields for RAG citation corroborate common practice.",
+   "score": 1
+  },
+  "Q17-k118": {
+   "position": 301,
+   "reason": "Concrete in-production schema from GitHub Copilot memory with citations to file/line as provenance tags.",
+   "score": 2
+  },
+  "Q17-k119": {
+   "position": 137,
+   "reason": "A required basis field with enforced values that rejects saves without it and reads legacy records as unstated is a concrete enforcement design.",
+   "score": 2
+  },
+  "Q17-k12": {
+   "position": 506,
+   "reason": "A confidence score based on the count of corroborating sources is a specific scoring basis.",
+   "score": 2
+  },
+  "Q17-k120": {
+   "position": 359,
+   "reason": "It is a practitioner decision to show confidence but not rank on it because writers' scales aren't comparable, which could shape whether confidence feeds retrieval.",
+   "score": 3
+  },
+  "Q17-k121": {
+   "position": 448,
+   "reason": "It is a specific rule that verified records without evidence get downgraded to inference ranking.",
+   "score": 2
+  },
+  "Q17-k122": {
+   "position": 184,
+   "reason": "This gives a concrete basis-weight scheme (verified 10, observed 9, unstated 8, inferred 6) applied to relevance, which is directly usable.",
+   "score": 2
+  },
+  "Q17-k123": {
+   "position": 329,
+   "reason": "Signing basis and confidence to make them tamper-evident is a specific new design detail.",
+   "score": 2
+  },
+  "Q17-k124": {
+   "position": 401,
+   "reason": "It gives a concrete three-way provenance scheme (observed, asserted, inferred) that a team could adopt directly.",
+   "score": 2
+  },
+  "Q17-k125": {
+   "position": 641,
+   "reason": "Assigning labels from the data path rather than from a model's self-assessed certainty, and never using an inferred memory as a sole premise, could change the architecture.",
+   "score": 3
+  },
+  "Q17-k126": {
+   "position": 273,
+   "reason": "A postmortem-derived proposal for a three-value verification label that includes unavailable_at_write_time, a useful new distinction.",
+   "score": 2
+  },
+  "Q17-k127": {
+   "position": 375,
+   "reason": "It is a first-hand memory-poisoning incident where a summary stored as fact became ground truth, showing why source labels need enforcement.",
+   "score": 3
+  },
+  "Q17-k128": {
+   "position": 472,
+   "reason": "Rules that confidence can rank but not promote and that provenance tags must survive into the prompt are concrete, decision-relevant design constraints.",
+   "score": 2
+  },
+  "Q17-k129": {
+   "position": 410,
+   "reason": "It is a specific practice of verifying cited code before using a memory and storing corrections when they differ.",
+   "score": 2
+  },
+  "Q17-k13": {
+   "position": 526,
+   "reason": "A generic statement that the knowledge base tracks confidence per entry.",
+   "score": 1
+  },
+  "Q17-k130": {
+   "position": 593,
+   "reason": "The proposed six-label claim taxonomy is a specific design detail, though it is only an issue proposal.",
+   "score": 2
+  },
+  "Q17-k131": {
+   "position": 393,
+   "reason": "Distinguishing 'not found' from 'confirmed absent' and treating AGENTS.md as untrusted is a specific design rule.",
+   "score": 2
+  },
+  "Q17-k132": {
+   "position": 272,
+   "reason": "Specific frontmatter fields, including last_verified, evidence and supersedes, from a working knowledge base.",
+   "score": 2
+  },
+  "Q17-k133": {
+   "position": 368,
+   "reason": "Concrete per-domain expiry periods with advance warnings are a specific lifecycle detail.",
+   "score": 2
+  },
+  "Q17-k134": {
+   "position": 413,
+   "reason": "It names a specific inline confidence-tier vocabulary (established, emerging, speculative).",
+   "score": 2
+  },
+  "Q17-k135": {
+   "position": 22,
+   "reason": "Promotion of repeated speculative entries is a niche detail with unclear relevance.",
+   "score": 1
+  },
+  "Q17-k136": {
+   "position": 154,
+   "reason": "Treating agent writes as untrusted by default and stripping self-assigned trust tiers is a specific design detail that bears on the architecture.",
+   "score": 2
+  },
+  "Q17-k137": {
+   "position": 238,
+   "reason": "piia-engram demotes a fact on an invalid anchor and does not restore trust automatically, a specific trust-lifecycle rule.",
+   "score": 2
+  },
+  "Q17-k138": {
+   "position": 545,
+   "reason": "A real cold-start count showing 385 of 400 entries written by agents with 0 confirmed, which could change decisions about relying on human confirmation tags.",
+   "score": 3
+  },
+  "Q17-k139": {
+   "position": 611,
+   "reason": "Refreshing a memory's timestamp after its citations are re-verified is a specific freshness-tagging practice from a production system.",
+   "score": 2
+  },
+  "Q17-k14": {
+   "position": 30,
+   "reason": "Mandatory source association per article is a minor corroborating detail.",
+   "score": 1
+  },
+  "Q17-k140": {
+   "position": 398,
+   "reason": "A useful list of common metadata dimensions, but general.",
+   "score": 1
+  },
+  "Q17-k142": {
+   "position": 548,
+   "reason": "Origin, immutable timestamp, evidence pointer, and confidence mostly corroborate other findings.",
+   "score": 1
+  },
+  "Q17-k143": {
+   "position": 43,
+   "reason": "Reports a measured 40–60% error reduction but is self-reported with no method or baseline, so low reliability.",
+   "score": 1
+  },
+  "Q17-k144": {
+   "position": 510,
+   "reason": "A measured A/B result for memory's effect on PR merge rate, but it is about memory overall, not source or confidence tags, so it is off-question.",
+   "score": 0
+  },
+  "Q17-k145": {
+   "position": 287,
+   "reason": "Code review feedback rates are unrelated to knowledge-base source or confidence tags.",
+   "score": 0
+  },
+  "Q17-k147": {
+   "position": 191,
+   "reason": "Tagging episodes at ingestion with source system and verified=true is a specific practice in a real tool.",
+   "score": 2
+  },
+  "Q17-k148": {
+   "position": 260,
+   "reason": "A specific design detail: verification is aggregated per supporting episode, and the any/all policy is left to the application.",
+   "score": 2
+  },
+  "Q17-k150": {
+   "position": 362,
+   "reason": "Utterance role tags on entity relations are only tangential to source or confidence.",
+   "score": 1
+  },
+  "Q17-k151": {
+   "position": 499,
+   "reason": "Timestamps and free-form tags are generic.",
+   "score": 0
+  },
+  "Q17-k152": {
+   "position": 266,
+   "reason": "A first-hand case where a confidently stored wrong fact was caught by cross-checking sources rather than by confidence ranking, which bears on architecture choices.",
+   "score": 3
+  },
+  "Q17-k153": {
+   "position": 632,
+   "reason": "An honest practitioner admission that provenance is partial for old records and derived summaries; minor corroboration.",
+   "score": 1
+  },
+  "Q17-k154": {
+   "position": 170,
+   "reason": "This is a specific observed interaction where a near-constant retrieval term inflated trust_score weight, which matters when tuning trust-weighted ranking.",
+   "score": 2
+  },
+  "Q17-k155": {
+   "position": 621,
+   "reason": "A measured retrieval gain on a stated sample, but it is not tied to source or confidence tagging and its cause is unclear.",
+   "score": 1
+  },
+  "Q17-k156": {
+   "position": 264,
+   "reason": "A specific source-kind taxonomy for content supplied to agents, including an UNDECLARED category.",
+   "score": 2
+  },
+  "Q17-k157": {
+   "position": 34,
+   "reason": "Binary trust labels largely overlap with k11.",
+   "score": 1
+  },
+  "Q17-k158": {
+   "position": 344,
+   "reason": "Specific metadata key names for source kind, trust level and authority.",
+   "score": 2
+  },
+  "Q17-k159": {
+   "position": 405,
+   "reason": "It shows a concrete prompt-level [SOURCE/TRUST] label paired with a statement that data is not instructions.",
+   "score": 2
+  },
+  "Q17-k16": {
+   "position": 125,
+   "reason": "A sources field of only objective signals, with no subjective scores, is a specific and deliberate design choice.",
+   "score": 2
+  },
+  "Q17-k160": {
+   "position": 172,
+   "reason": "Marking human review with a 'human:' actor prefix and a timestamp is a specific, new provenance convention.",
+   "score": 2
+  },
+  "Q17-k161": {
+   "position": 10,
+   "reason": "Concrete trust-clamping mechanism demoting forged source claims, a new design detail.",
+   "score": 2
+  },
+  "Q17-k162": {
+   "position": 210,
+   "reason": "This is an unrelated framework configuration note that is irrelevant to source or confidence tagging.",
+   "score": 0
+  },
+  "Q17-k163": {
+   "position": 132,
+   "reason": "A concrete mechanism that accepts authority keys only from trusted config and strips them from child state, useful for securing trust tags.",
+   "score": 2
+  },
+  "Q17-k164": {
+   "position": 122,
+   "reason": "Shows that authority/trust tags can be forged or leaked into subgraph state, a concrete security result relevant to trusting provenance tags.",
+   "score": 2
+  },
+  "Q17-k165": {
+   "position": 278,
+   "reason": "A specific expiry field (stale_after) plus timestamp conventions, relevant to freshness tagging.",
+   "score": 2
+  },
+  "Q17-k166": {
+   "position": 120,
+   "reason": "A status field whose values are unknown provides little usable information.",
+   "score": 0
+  },
+  "Q17-k167": {
+   "position": 551,
+   "reason": "A specific OKF element records the computation, executor and attester, a new design detail for provenance on numeric facts.",
+   "score": 2
+  },
+  "Q17-k168": {
+   "position": 371,
+   "reason": "A trust_score column with no range or calibration method is a minor, undercooked detail.",
+   "score": 1
+  },
+  "Q17-k169": {
+   "position": 107,
+   "reason": "A specific author_kind enum (user/agent/third_party/unknown) gives a concrete source-tagging design.",
+   "score": 2
+  },
+  "Q17-k17": {
+   "position": 360,
+   "reason": "Showing owner and review date next to each citation is a modest specific detail.",
+   "score": 1
+  },
+  "Q17-k170": {
+   "position": 71,
+   "reason": "Gives a first-hand practice of the agent creating stubs tagged confidence: low and needs-review on partial evidence, a concrete workflow.",
+   "score": 2
+  },
+  "Q17-k172": {
+   "position": 577,
+   "reason": "Ranking directly saved memories above inferred ones is a specific provenance-based ranking practice.",
+   "score": 2
+  },
+  "Q17-k173": {
+   "position": 19,
+   "reason": "Specific design of linking derived facts back to raw episodes for provenance.",
+   "score": 2
+  },
+  "Q17-k174": {
+   "position": 436,
+   "reason": "It is a specific design in which facts link to the episodes that introduced, reaffirmed, or invalidated them, with validity timestamps.",
+   "score": 2
+  },
+  "Q17-k175": {
+   "position": 485,
+   "reason": "Origin labels pdm_import/agent_write/manual are a concrete source-tag scheme.",
+   "score": 2
+  },
+  "Q17-k176": {
+   "position": 430,
+   "reason": "Making imported entries immutable to agents is a minor detail.",
+   "score": 1
+  },
+  "Q17-k177": {
+   "position": 257,
+   "reason": "A specific threshold (0.6 or below) for staging agent writes outside canonical retrieval, which is architecture-relevant.",
+   "score": 2
+  },
+  "Q17-k178": {
+   "position": 480,
+   "reason": "needs_review triggers for conflicts is a specific review-status design detail.",
+   "score": 2
+  },
+  "Q17-k179": {
+   "position": 303,
+   "reason": "Sourcing requirement for nodes corroborates provenance practice but is not a tag scheme itself.",
+   "score": 1
+  },
+  "Q17-k18": {
+   "position": 275,
+   "reason": "A specific design choice to record provenance signals rather than authority scores.",
+   "score": 2
+  },
+  "Q17-k180": {
+   "position": 639,
+   "reason": "Promotion setting confidence to 1.0 while keeping agent_write provenance, with auto-promotion off by default, is a specific design detail.",
+   "score": 2
+  },
+  "Q17-k181": {
+   "position": 418,
+   "reason": "It gives a specific five-category origin taxonomy (scan, infer, doc, dialogue, manual).",
+   "score": 2
+  },
+  "Q17-k182": {
+   "position": 475,
+   "reason": "Citation restriction to opened evidence and abstention is a related grounding rule, not a tagging scheme.",
+   "score": 1
+  },
+  "Q17-k183": {
+   "position": 423,
+   "reason": "Benchmark scores for a memory system do not address source or confidence tagging.",
+   "score": 0
+  },
+  "Q17-k184": {
+   "position": 597,
+   "reason": "The current/superseded/conflicting status labels are a specific but simple design detail.",
+   "score": 2
+  },
+  "Q17-k185": {
+   "position": 453,
+   "reason": "Product release detail about conflict review that does not describe source or confidence tags.",
+   "score": 1
+  },
+  "Q17-k186": {
+   "position": 477,
+   "reason": "Corroborates use of verified cards for high-risk policies without additional detail.",
+   "score": 1
+  },
+  "Q17-k187": {
+   "position": 114,
+   "reason": "A reference architecture separating source_type, session id, and confidence fields is a specific design detail.",
+   "score": 2
+  },
+  "Q17-k188": {
+   "position": 439,
+   "reason": "This is a measured precision, recall, and review-load result for guarded write policies, though from a vendor's synthetic test.",
+   "score": 2
+  },
+  "Q17-k189": {
+   "position": 622,
+   "reason": "A specific source-precedence rule by document type, used when sources disagree, is a first-hand design detail.",
+   "score": 2
+  },
+  "Q17-k190": {
+   "position": 5,
+   "reason": "A measured result showing auto-promotion without review still admitted about 30% of bad facts, which could change whether to require review gating.",
+   "score": 3
+  },
+  "Q17-k191": {
+   "position": 338,
+   "reason": "Confidence tag plus score on relationships corroborates practice with little detail.",
+   "score": 1
+  },
+  "Q17-k192": {
+   "position": 483,
+   "reason": "EXTRACTED/INFERRED/AMBIGUOUS edge tags with scoring are a concrete provenance-tag scheme.",
+   "score": 2
+  },
+  "Q17-k193": {
+   "position": 532,
+   "reason": "An INFERRED tag with a 0–1 score corroborates the extracted/inferred distinction.",
+   "score": 1
+  },
+  "Q17-k194": {
+   "position": 157,
+   "reason": "The AMBIGUOUS tag for unresolved relationships is a specific confidence-type label, though it is narrow in scope.",
+   "score": 1
+  },
+  "Q17-k195": {
+   "position": 240,
+   "reason": "A two-file demo with 4 of 5 edges extracted and one inferred at 0.8 is a measured result, but the sample is too small to change decisions.",
+   "score": 1
+  },
+  "Q17-k197": {
+   "position": 96,
+   "reason": "Documents four literal inline prompt tags ([verified], [user-stated], [inferred], [stale]), directly answering the question.",
+   "score": 3
+  },
+  "Q17-k198": {
+   "position": 408,
+   "reason": "It gives specific numeric ranking adjustments tied to human-reviewed, deprecated, and stale tags.",
+   "score": 2
+  },
+  "Q17-k199": {
+   "position": 85,
+   "reason": "A concrete first-hand bug where a date-only stale_after bypassed the stale penalty is a specific lesson that could change implementation decisions.",
+   "score": 3
+  },
+  "Q17-k2": {
+   "position": 429,
+   "reason": "A High/Medium/Low confidence scale based on corroboration is common and only lightly specified.",
+   "score": 1
+  },
+  "Q17-k203": {
+   "position": 542,
+   "reason": "Backed/conflicts/missing claim labels with an approval block are a specific workflow design.",
+   "score": 2
+  },
+  "Q17-k204": {
+   "position": 239,
+   "reason": "Agent Red's draft/published/archived statuses with drafts still appearing in active search are a concrete, practically important pitfall for production agents.",
+   "score": 2
+  },
+  "Q17-k205": {
+   "position": 307,
+   "reason": "First-hand failure where read counts promoted pages to [verified], fixed by requiring recorded evidence — a concrete lesson that could change verification design.",
+   "score": 3
+  },
+  "Q17-k206": {
+   "position": 165,
+   "reason": "These are specific bracketed provenance tags ([untrusted-source], [provenance], [user-declared]) used in recall.",
+   "score": 2
+  },
+  "Q17-k207": {
+   "position": 115,
+   "reason": "Specific mechanics: confirms adds +0.1 confidence and challenges marks entries [stale] while keeping them recallable.",
+   "score": 2
+  },
+  "Q17-k208": {
+   "position": 268,
+   "reason": "A controlled measurement over 450 tasks showing that trust markers measurably change agent actions, quantifying how much tags matter.",
+   "score": 3
+  },
+  "Q17-k209": {
+   "position": 517,
+   "reason": "A concrete example of tag values (source, system, classification, verified) that shows the tag set in use.",
+   "score": 2
+  },
+  "Q17-k210": {
+   "position": 511,
+   "reason": "Describes a concrete workflow of one entry per sourced claim with verification before publication, a specific design detail.",
+   "score": 2
+  },
+  "Q17-k211": {
+   "position": 23,
+   "reason": "Concrete min_trust filter in a tool index, a specific implementation detail.",
+   "score": 2
+  },
+  "Q17-k212": {
+   "position": 109,
+   "reason": "A specific confidence-score range and a 0.6 inclusion threshold in a production API is a concrete design detail.",
+   "score": 2
+  },
+  "Q17-k214": {
+   "position": 565,
+   "reason": "A per-source provenance variable with an explicit `unverifiable`/unknown sentinel is a specific, useful design detail.",
+   "score": 2
+  },
+  "Q17-k215": {
+   "position": 361,
+   "reason": "Provenance polynomials, with corroboration as a sum, joins as a product and a trust registry, are a novel, specific design.",
+   "score": 2
+  },
+  "Q17-k216": {
+   "position": 378,
+   "reason": "It is a measured result: the provenance token cut fake-fact acceptance from 40.9% to 16.1% with a 2.8-point recall loss under 50% pollution.",
+   "score": 3
+  },
+  "Q17-k217": {
+   "position": 592,
+   "reason": "Trust classes with Derived-Trusted and Derived-Untrusted labels for LLM-written descendants are a specific design for derived content.",
+   "score": 2
+  },
+  "Q17-k218": {
+   "position": 523,
+   "reason": "A detailed provenance record schema (trust level 0–3, hashes, parent IDs, attribution weights, signatures) that is concrete and new.",
+   "score": 2
+  },
+  "Q17-k22": {
+   "position": 230,
+   "reason": "Listing source citations as a provenance marker is a generic point.",
+   "score": 0
+  },
+  "Q17-k220": {
+   "position": 424,
+   "reason": "It gives specific lifecycle states, including quarantined and refused, that mark how far a write can be trusted.",
+   "score": 2
+  },
+  "Q17-k221": {
+   "position": 406,
+   "reason": "This independent 60-session measurement shows visible trust labels alone failed to stop attacks while runtime enforcement did, which bears directly on architecture.",
+   "score": 3
+  },
+  "Q17-k223": {
+   "position": 186,
+   "reason": "Expiry after 20 sessions and least-trusted propagation on merge are specific research design rules that could shape the architecture.",
+   "score": 2
+  },
+  "Q17-k224": {
+   "position": 352,
+   "reason": "It gives a concrete status vocabulary with an approved-only default search filter, a specific design detail.",
+   "score": 2
+  },
+  "Q17-k225": {
+   "position": 150,
+   "reason": "This is a concrete routing rule: unverified entries are excluded by default and sent to human review, which is a usable design detail but has little context.",
+   "score": 2
+  },
+  "Q17-k226": {
+   "position": 591,
+   "reason": "Access-count promotion tiers with specific thresholds and weights are a new, concrete confidence-decay design.",
+   "score": 2
+  },
+  "Q17-k227": {
+   "position": 136,
+   "reason": "Recommends keeping trust state, epistemic confidence, and retrieval strength separate, a design principle that could shape the schema.",
+   "score": 2
+  },
+  "Q17-k228": {
+   "position": 76,
+   "reason": "Proposes ordinal HIGH/MEDIUM/LOW/UNVERIFIED bands kept separate from citation, a specific design distinction.",
+   "score": 2
+  },
+  "Q17-k229": {
+   "position": 474,
+   "reason": "A practitioner's concrete evidence-kind tags plus confidence grades in use directly answer the question.",
+   "score": 3
+  },
+  "Q17-k23": {
+   "position": 3,
+   "reason": "Generic statement that entries carry topic, source, date and confidence metadata.",
+   "score": 1
+  },
+  "Q17-k230": {
+   "position": 625,
+   "reason": "An explicit evidence-type ordering (observed > partner-confirmed > ... > inferred), with conflicting accounts kept rather than discarded, is a specific and actionable tag scheme.",
+   "score": 2
+  },
+  "Q17-k232": {
+   "position": 498,
+   "reason": "Reserving 'verified' for two independent fresh sources is a specific tag criterion, though only a proposal.",
+   "score": 2
+  },
+  "Q17-k233": {
+   "position": 288,
+   "reason": "Standard source traceability fields in RAG output, which is minor.",
+   "score": 1
+  },
+  "Q17-k234": {
+   "position": 249,
+   "reason": "EY's schema adding a confidence level and an authoritative-source flag to a defined set of minimum governance fields is a specific enterprise practice.",
+   "score": 2
+  },
+  "Q17-k235": {
+   "position": 628,
+   "reason": "Reliability-tier tagging at ingestion (official, semi-official, unreviewed) directly answers the question, though it is a recommendation.",
+   "score": 2
+  },
+  "Q17-k236": {
+   "position": 314,
+   "reason": "Specific five-tier authority scale from Source of Truth to Unverified.",
+   "score": 2
+  },
+  "Q17-k237": {
+   "position": 482,
+   "reason": "Established/emerging/contested grades with explicit consumption behavior are a specific, actionable design.",
+   "score": 2
+  },
+  "Q17-k238": {
+   "position": 367,
+   "reason": "A reliability meta tag for source credibility is a brief detail without specifics.",
+   "score": 1
+  },
+  "Q17-k24": {
+   "position": 525,
+   "reason": "Ranking human-confirmed knowledge as most trusted is common and generic.",
+   "score": 1
+  },
+  "Q17-k240": {
+   "position": 396,
+   "reason": "A namespaced categorical confidence field is a small specific detail.",
+   "score": 1
+  },
+  "Q17-k241": {
+   "position": 341,
+   "reason": "Specific policy of exactly one confidence tag per claim and explicit exclusion of popularity as evidence.",
+   "score": 2
+  },
+  "Q17-k242": {
+   "position": 79,
+   "reason": "Gives a distinctive established/emerging/contested confidence grade from a research paper, a new design detail.",
+   "score": 2
+  },
+  "Q17-k243": {
+   "position": 84,
+   "reason": "Using a reliability tier as an explicit ranking factor is an architecture-relevant design choice.",
+   "score": 2
+  },
+  "Q17-k244": {
+   "position": 381,
+   "reason": "A lifecycle status vocabulary that largely duplicates k3.",
+   "score": 1
+  },
+  "Q17-k245": {
+   "position": 270,
+   "reason": "A concrete frontmatter practice: summary, updated date and a confidence grade on each page.",
+   "score": 2
+  },
+  "Q17-k246": {
+   "position": 183,
+   "reason": "A sources frontmatter list citing raw paths is a minor, corroborating practice.",
+   "score": 1
+  },
+  "Q17-k248": {
+   "position": 83,
+   "reason": "Reveals that GROOM's runtime ignores the confidence metadata, a fact that could affect whether such tags are worth maintaining.",
+   "score": 2
+  },
+  "Q17-k249": {
+   "position": 505,
+   "reason": "A machine-parseable actor prefix distinguishing humans, automation, and agents is a specific design detail.",
+   "score": 2
+  },
+  "Q17-k25": {
+   "position": 569,
+   "reason": "Listing API resource names is trivia with no source or confidence tagging detail.",
+   "score": 0
+  },
+  "Q17-k250": {
+   "position": 366,
+   "reason": "A CONTESTED evidence tag that always carries a caveat is a specific confidence-label design.",
+   "score": 2
+  },
+  "Q17-k251": {
+   "position": 57,
+   "reason": "Provides a concrete optional high/medium/low confidence frontmatter field, a common pattern stated specifically.",
+   "score": 2
+  },
+  "Q17-k252": {
+   "position": 589,
+   "reason": "This is a generic recommendation to hedge by source tier.",
+   "score": 1
+  },
+  "Q17-k253": {
+   "position": 113,
+   "reason": "A consultancy's minimum field set with source system, SME approver, and review date is a specific governance schema.",
+   "score": 2
+  },
+  "Q17-k254": {
+   "position": 176,
+   "reason": "A summary field for progressive disclosure has nothing to do with source or confidence tags.",
+   "score": 0
+  },
+  "Q17-k255": {
+   "position": 62,
+   "reason": "Specifies a raw-evidence tag with source_url, sha256 and status provenance fields, a concrete schema.",
+   "score": 2
+  },
+  "Q17-k256": {
+   "position": 599,
+   "reason": "This identifies a concrete flaw: self-verification earns human-reviewed status, so verifier must differ from generator, which could change how verification tags are enforced.",
+   "score": 3
+  },
+  "Q17-k258": {
+   "position": 601,
+   "reason": "Format portability is not about source or confidence tags.",
+   "score": 0
+  },
+  "Q17-k259": {
+   "position": 349,
+   "reason": "Specific FOLKLORE tag with demotion behavior is a distinctive tag design.",
+   "score": 2
+  },
+  "Q17-k26": {
+   "position": 438,
+   "reason": "Using status tags to separate drafts from approved content is sensible but general advice.",
+   "score": 1
+  },
+  "Q17-k260": {
+   "position": 610,
+   "reason": "An authoritative-source override that suppresses or demotes lower-tier content is a concrete rule for using tier tags, but it is a proposal rather than a measured practice.",
+   "score": 2
+  },
+  "Q17-k261": {
+   "position": 491,
+   "reason": "Current/Deprecated/Superseded status with supersession links is a specific lifecycle tagging practice.",
+   "score": 2
+  },
+  "Q17-k262": {
+   "position": 384,
+   "reason": "Paragraph-level provenance markers only for pages built from three or more sources is a specific design detail.",
+   "score": 2
+  },
+  "Q17-k263": {
+   "position": 310,
+   "reason": "Specific design choice that credibility is consumer-inferred rather than stored, relevant to tag architecture.",
+   "score": 2
+  },
+  "Q17-k264": {
+   "position": 409,
+   "reason": "This is a narrow, idiosyncratic note-format convention (EVIDENCE-BASED, source_type primary) with little general applicability.",
+   "score": 1
+  },
+  "Q17-k265": {
+   "position": 520,
+   "reason": "Recommends a separate official-only index with fallback, a concrete architectural pattern for high-stakes domains.",
+   "score": 2
+  },
+  "Q17-k266": {
+   "position": 199,
+   "reason": "Three organizations independently converging on owner, review date, and current/outdated marker is cross-organization evidence for a minimum tag set.",
+   "score": 3
+  },
+  "Q17-k267": {
+   "position": 376,
+   "reason": "Adopting the OKF v0.2 provenance, trust and lifecycle schema is a moderately specific pointer.",
+   "score": 1
+  },
+  "Q17-k268": {
+   "position": 225,
+   "reason": "A worked OKF example with generated-by-model, verified-by-human, status, stale_after and sources fields shows a concrete combined provenance schema in use.",
+   "score": 2
+  },
+  "Q17-k269": {
+   "position": 481,
+   "reason": "Concrete EVIDENCE-BASED vs. PRACTITIONER tags with a criterion for each directly answer the question.",
+   "score": 2
+  },
+  "Q17-k27": {
+   "position": 553,
+   "reason": "It usefully separates a `generated` provenance field from a `verified` confirmation field, but this largely overlaps the other OKF findings.",
+   "score": 2
+  },
+  "Q17-k270": {
+   "position": 513,
+   "reason": "A concrete monitoring metric with a 95% alert threshold for reliability-tier coverage, a new operational design detail.",
+   "score": 2
+  },
+  "Q17-k271": {
+   "position": 15,
+   "reason": "Specific source-type tags like gov-owned and think-tank, a concrete taxonomy example.",
+   "score": 2
+  },
+  "Q17-k272": {
+   "position": 4,
+   "reason": "Describes an open spec format but not the source or confidence tags themselves.",
+   "score": 1
+  },
+  "Q17-k273": {
+   "position": 101,
+   "reason": "Names a specific four-tag confidence taxonomy for domain claims, directly answering the question with a concrete scheme.",
+   "score": 2
+  },
+  "Q17-k274": {
+   "position": 237,
+   "reason": "A HIGH/MEDIUM/LOW ConfidenceLevel enum defined as stated/inferred/speculative is a concrete schema detail.",
+   "score": 2
+  },
+  "Q17-k275": {
+   "position": 389,
+   "reason": "Strict frontmatter with writing-agent and expiry fields enforced by CI is a concrete practice in use.",
+   "score": 2
+  },
+  "Q17-k276": {
+   "position": 26,
+   "reason": "Practitioner account of extraction-confidence score on knowledge-graph claims at a large firm, corroborating.",
+   "score": 1
+  },
+  "Q17-k277": {
+   "position": 618,
+   "reason": "A source.trust field that sets a default authority weight per source stream is a concrete design detail.",
+   "score": 2
+  },
+  "Q17-k278": {
+   "position": 146,
+   "reason": "Specific default trust values per source stream (0.95/0.80/0.50) give a concrete calibration starting point.",
+   "score": 2
+  },
+  "Q17-k279": {
+   "position": 215,
+   "reason": "OKF v0.2 splits a portable trust summary (provenance, evidence, verification history) in front matter from detailed claims kept in sidecars, which is a specific architectural pattern.",
+   "score": 2
+  },
+  "Q17-k28": {
+   "position": 247,
+   "reason": "Combining last-modified date, review date, retired-system references and negative feedback rates into a staleness signal is a specific multi-signal design.",
+   "score": 2
+  },
+  "Q17-k281": {
+   "position": 494,
+   "reason": "Numeric confidence alongside a categorical level with a default value is a small design detail from a proposal.",
+   "score": 1
+  },
+  "Q17-k282": {
+   "position": 241,
+   "reason": "confidence and expires fields as trust signals are a common pattern that adds minor support.",
+   "score": 1
+  },
+  "Q17-k283": {
+   "position": 629,
+   "reason": "A first-hand practice from Capital One with a separate claim_evidence provenance table and specific fields could shape the architecture.",
+   "score": 3
+  },
+  "Q17-k284": {
+   "position": 489,
+   "reason": "source.kind values with source-dependent default trust are a concrete source-tag design.",
+   "score": 2
+  },
+  "Q17-k285": {
+   "position": 554,
+   "reason": "Storing reconciler confidence separately from source trust is a specific design distinction relevant to schema choice.",
+   "score": 2
+  },
+  "Q17-k286": {
+   "position": 533,
+   "reason": "A version declaration in an index file is interoperability trivia.",
+   "score": 0
+  },
+  "Q17-k287": {
+   "position": 363,
+   "reason": "A proposed four-value provenance enum is a specific design, though it is only a discussion proposal.",
+   "score": 2
+  },
+  "Q17-k289": {
+   "position": 213,
+   "reason": "Provenance fields source_message_id and extraction_model are a specific new design detail for tracing the origin of extracted knowledge.",
+   "score": 2
+  },
+  "Q17-k29": {
+   "position": 97,
+   "reason": "Google's reasoned decision to reject a portable confidence score as subjective and stale-prone could change a schema decision.",
+   "score": 3
+  },
+  "Q17-k290": {
+   "position": 394,
+   "reason": "An audit confirming only 6 of 10 findings led to mandatory verified-until fields, a measured first-hand driver for the practice.",
+   "score": 3
+  },
+  "Q17-k291": {
+   "position": 75,
+   "reason": "Describes a Deprecated claim state linked to its replacement, a specific design detail from a practitioner.",
+   "score": 2
+  },
+  "Q17-k292": {
+   "position": 452,
+   "reason": "Concrete design of per-claim evidence pointers with versioned evidence for revalidation is a specific new detail.",
+   "score": 2
+  },
+  "Q17-k293": {
+   "position": 576,
+   "reason": "This is a first-hand team practice tagging each record with author, agent, confidence and expiry, directly relevant to content teams.",
+   "score": 3
+  },
+  "Q17-k294": {
+   "position": 267,
+   "reason": "A concrete metadata schema with a source enum, a 0–1 confidence value and extraction_model.",
+   "score": 2
+  },
+  "Q17-k295": {
+   "position": 284,
+   "reason": "Corroborates status and confidence metadata on indexed entries.",
+   "score": 1
+  },
+  "Q17-k296": {
+   "position": 586,
+   "reason": "This is a concrete production schema from Capital One with float confidence, lifecycle state, validity window and superseded_by, and it could guide architecture.",
+   "score": 3
+  },
+  "Q17-k297": {
+   "position": 434,
+   "reason": "Its source.ref and source.span fields give specific traceability down to quote character positions.",
+   "score": 2
+  },
+  "Q17-k298": {
+   "position": 606,
+   "reason": "A specific stale flag based on evidence version versus source version, with the useful nuance that stale does not mean wrong.",
+   "score": 2
+  },
+  "Q17-k299": {
+   "position": 140,
+   "reason": "Content-type tags do not indicate source or confidence.",
+   "score": 0
+  },
+  "Q17-k30": {
+   "position": 205,
+   "reason": "Tagging entries with source and authority is stated generically, without any specific scheme.",
+   "score": 1
+  },
+  "Q17-k300": {
+   "position": 112,
+   "reason": "A named company's Proposed/Accepted/Deprecated lifecycle tags show a concrete practice in use.",
+   "score": 2
+  },
+  "Q17-k301": {
+   "position": 274,
+   "reason": "A concrete implementation detail: status and confidence come back with retrieval results and are mapped to the reviewed git source.",
+   "score": 2
+  },
+  "Q17-k302": {
+   "position": 61,
+   "reason": "Shows a derived_from lineage field for synthesized memories, a specific provenance design detail.",
+   "score": 2
+  },
+  "Q17-k303": {
+   "position": 427,
+   "reason": "Revalidating freshness from the stored evidence version is a minor implementation detail.",
+   "score": 1
+  },
+  "Q17-k305": {
+   "position": 175,
+   "reason": "This is a commenter's suggestion of a verified boolean, which is anecdotal and minor.",
+   "score": 1
+  },
+  "Q17-k306": {
+   "position": 153,
+   "reason": "Dated free-text audit notes that record verification status are a specific lightweight practice, though a minor one.",
+   "score": 1
+  },
+  "Q17-k307": {
+   "position": 328,
+   "reason": "Specific evidence schema recording extraction model version and raw confidence per row.",
+   "score": 2
+  },
+  "Q17-k308": {
+   "position": 331,
+   "reason": "Specific structured source object with kind, ref, span, trust and derived_from fields.",
+   "score": 2
+  },
+  "Q17-k309": {
+   "position": 559,
+   "reason": "Giving model-derived facts their own source.kind, a derived_from link and a lower default trust is a specific, decision-relevant design detail.",
+   "score": 3
+  },
+  "Q17-k31": {
+   "position": 637,
+   "reason": "Concrete source metadata exposed to agents at a specific path is a minor platform detail.",
+   "score": 1
+  },
+  "Q17-k310": {
+   "position": 635,
+   "reason": "A detailed pipeline of sources, generated, and verified fields, with verified set only after full reconciliation, is a strong design detail.",
+   "score": 2
+  },
+  "Q17-k311": {
+   "position": 256,
+   "reason": "A specific practice of excluding agent-sourced memories from sensitive flows to prevent hallucination feedback loops.",
+   "score": 2
+  },
+  "Q17-k312": {
+   "position": 530,
+   "reason": "A concrete extracted/inferred tag with a 0.85× rank multiplier and a confidence score, specific numbers that could guide ranking design.",
+   "score": 3
+  },
+  "Q17-k313": {
+   "position": 454,
+   "reason": "Specific set of freshness/trust metadata fields exposed on search hits is a concrete design detail.",
+   "score": 2
+  },
+  "Q17-k314": {
+   "position": 223,
+   "reason": "The EXTRACTED/INFERRED (with confidence)/AMBIGUOUS edge labels are a concrete provenance-confidence scheme in use.",
+   "score": 2
+  },
+  "Q17-k315": {
+   "position": 235,
+   "reason": "Graphify reports a path's confidence as that of its weakest hop on top of EXTRACTED/INFERRED labels, a specific aggregation rule that could inform design.",
+   "score": 2
+  },
+  "Q17-k316": {
+   "position": 204,
+   "reason": "Cognigy's channel-type tag examples describe deployment channels, not source trust or confidence, so they are near-trivia here.",
+   "score": 0
+  },
+  "Q17-k317": {
+   "position": 365,
+   "reason": "It clarifies that Cognigy tags are retrieval filters rather than confidence and gives concrete limits, a specific product detail.",
+   "score": 1
+  },
+  "Q17-k318": {
+   "position": 316,
+   "reason": "Specific source tag values including composites distinguishing human from agent content.",
+   "score": 2
+  },
+  "Q17-k321": {
+   "position": 464,
+   "reason": "Specific evidence-and-freshness field set for inventory records, though for agent inventory rather than KB content.",
+   "score": 1
+  },
+  "Q17-k322": {
+   "position": 624,
+   "reason": "User feedback tags (useful/neutral/negative) on response context form a specific quality-signal loop.",
+   "score": 2
+  },
+  "Q17-k323": {
+   "position": 92,
+   "reason": "Product connector trivia.",
+   "score": 0
+  },
+  "Q17-k324": {
+   "position": 188,
+   "reason": "Tagging sources by authentication requirement is about access, not confidence, so it is tangential.",
+   "score": 0
+  },
+  "Q17-k325": {
+   "position": 549,
+   "reason": "A marketing claim with no specifics.",
+   "score": 0
+  },
+  "Q17-k326": {
+   "position": 195,
+   "reason": "This is generic escalation guidance for low-confidence items.",
+   "score": 1
+  },
+  "Q17-k327": {
+   "position": 290,
+   "reason": "Fallback behavior is a generic feature, not a tag.",
+   "score": 0
+  },
+  "Q17-k329": {
+   "position": 465,
+   "reason": "Approved vs. unresolved distinction is about agent inventory, only loosely related.",
+   "score": 1
+  },
+  "Q17-k331": {
+   "position": 550,
+   "reason": "This describes crowd voting and accepted-answer signals in a general way, so it is minor context for agent knowledge-base tagging.",
+   "score": 1
+  },
+  "Q17-k332": {
+   "position": 141,
+   "reason": "A freshness distinction between synced and live sources is minor and, as the finding itself says, not a tag.",
+   "score": 1
+  },
+  "Q17-k333": {
+   "position": 544,
+   "reason": "Access control rather than a source or confidence tag, so off-question.",
+   "score": 0
+  },
+  "Q17-k334": {
+   "position": 94,
+   "reason": "Generic advice to review AI-generated drafts.",
+   "score": 1
+  },
+  "Q17-k335": {
+   "position": 573,
+   "reason": "This concerns answer citation rather than tags on knowledge-base entries, as the finding itself notes.",
+   "score": 0
+  },
+  "Q17-k336": {
+   "position": 547,
+   "reason": "Sensitivity label behavior concerns access, not source or confidence tagging.",
+   "score": 0
+  },
+  "Q17-k338": {
+   "position": 619,
+   "reason": "This is governance fields for an agent inventory, not tags on knowledge entries.",
+   "score": 0
+  },
+  "Q17-k339": {
+   "position": 617,
+   "reason": "A generic confidence-threshold-plus-escalation pattern.",
+   "score": 1
+  },
+  "Q17-k34": {
+   "position": 501,
+   "reason": "A generic date-collected tag that adds only minor corroboration.",
+   "score": 1
+  },
+  "Q17-k340": {
+   "position": 623,
+   "reason": "Access-level gating is about permissions, not source or confidence.",
+   "score": 1
+  },
+  "Q17-k341": {
+   "position": 581,
+   "reason": "This setting is not described as an entry tag, so it is only loosely related.",
+   "score": 1
+  },
+  "Q17-k342": {
+   "position": 45,
+   "reason": "Generic statement about source type categories.",
+   "score": 0
+  },
+  "Q17-k344": {
+   "position": 111,
+   "reason": "Notes that most enterprise content lacks arbitration metadata and that thresholds depend on calibration, a useful caveat but general.",
+   "score": 1
+  },
+  "Q17-k346": {
+   "position": 13,
+   "reason": "Vendor feature of citing sources, minor and marketing-like.",
+   "score": 0
+  },
+  "Q17-k347": {
+   "position": 196,
+   "reason": "A product limitation on blocking general knowledge does not concern tags.",
+   "score": 0
+  },
+  "Q17-k349": {
+   "position": 44,
+   "reason": "Version history for auditability is generic.",
+   "score": 0
+  },
+  "Q17-k35": {
+   "position": 58,
+   "reason": "Gives a general confidence ordering of evidence types without a concrete tag scheme.",
+   "score": 1
+  },
+  "Q17-k350": {
+   "position": 179,
+   "reason": "This is a generic description of showing sources and confidence.",
+   "score": 0
+  },
+  "Q17-k351": {
+   "position": 89,
+   "reason": "Generic advice that is unrelated to tagging.",
+   "score": 0
+  },
+  "Q17-k354": {
+   "position": 169,
+   "reason": "This is a null result saying the source describes no relevant tags.",
+   "score": 0
+  },
+  "Q17-k355": {
+   "position": 388,
+   "reason": "A coarse Internal or External source label in a product UI is minor.",
+   "score": 1
+  },
+  "Q17-k357": {
+   "position": 282,
+   "reason": "A threshold on agent outputs rather than knowledge-base tags, so it is only tangential.",
+   "score": 1
+  },
+  "Q17-k359": {
+   "position": 355,
+   "reason": "It is a negative finding that Copilot Studio documents no source or confidence tags, which adds little.",
+   "score": 0
+  },
+  "Q17-k36": {
+   "position": 426,
+   "reason": "Pointing entries back to a canonical source with a named owner is a reasonable but general practice.",
+   "score": 1
+  },
+  "Q17-k360": {
+   "position": 74,
+   "reason": "Generic definition that mentions no tags.",
+   "score": 0
+  },
+  "Q17-k361": {
+   "position": 478,
+   "reason": "Mentions confidence and escalation as an acceptance-criteria category, generic for this question.",
+   "score": 0
+  },
+  "Q17-k362": {
+   "position": 68,
+   "reason": "Explicitly mentions no tagging scheme, so it does not answer the question.",
+   "score": 0
+  },
+  "Q17-k363": {
+   "position": 321,
+   "reason": "Explicitly not about tagging entries; generic advice.",
+   "score": 0
+  },
+  "Q17-k364": {
+   "position": 596,
+   "reason": "This concerns trace provenance for agent actions rather than knowledge-base entry tags, as the finding notes.",
+   "score": 0
+  },
+  "Q17-k365": {
+   "position": 232,
+   "reason": "A list of supported knowledge-source connectors is not about tagging source or confidence.",
+   "score": 0
+  },
+  "Q17-k367": {
+   "position": 339,
+   "reason": "Notes that source filtering uses descriptions rather than confidence tags, a minor platform detail.",
+   "score": 1
+  },
+  "Q17-k368": {
+   "position": 604,
+   "reason": "A negative finding that the source describes no tags; it adds only a minor note about agents over-weighting confident-sounding language.",
+   "score": 0
+  },
+  "Q17-k369": {
+   "position": 286,
+   "reason": "A specific four-state confidence taxonomy that includes owner-attested and stale.",
+   "score": 2
+  },
+  "Q17-k37": {
+   "position": 100,
+   "reason": "Gives a concrete, implementable rule for deriving trust tiers from frontmatter verifier types and staleness, a specific design detail.",
+   "score": 2
+  },
+  "Q17-k370": {
+   "position": 254,
+   "reason": "A concrete workflow in which a confidence threshold triggers owner revalidation.",
+   "score": 2
+  },
+  "Q17-k373": {
+   "position": 313,
+   "reason": "Specific source-type taxonomy (normative, explanatory, historical, unofficial) is a usable tag design.",
+   "score": 2
+  },
+  "Q17-k374": {
+   "position": 496,
+   "reason": "A concrete example chunk metadata schema including authority and status fields is a specific design detail.",
+   "score": 2
+  },
+  "Q17-k375": {
+   "position": 128,
+   "reason": "Source access controls are filtering rather than confidence or source tagging.",
+   "score": 0
+  },
+  "Q17-k376": {
+   "position": 535,
+   "reason": "A per-field high/medium/low confidence with citations and reasoning is a specific tagging design.",
+   "score": 2
+  },
+  "Q17-k377": {
+   "position": 177,
+   "reason": "Four specific labels (status, effective date, owner, audience) form a concrete content-team label set, though it is a recommendation.",
+   "score": 1
+  },
+  "Q17-k378": {
+   "position": 224,
+   "reason": "Corpus-level grades of ANSWER-READY/STALE/UNGROUNDED are a specific labeling detail, but they apply at corpus rather than entry level.",
+   "score": 1
+  },
+  "Q17-k379": {
+   "position": 567,
+   "reason": "A controlled status field with the rule that unknown status never defaults to published is a specific lifecycle-tag safeguard.",
+   "score": 2
+  },
+  "Q17-k38": {
+   "position": 214,
+   "reason": "Excluding or labeling drafts and superseded versions is a generic best-practice recommendation.",
+   "score": 1
+  },
+  "Q17-k380": {
+   "position": 54,
+   "reason": "Specifies how verified, owner-attested, inferred and stale facts are each rendered to agents, a concrete actionable tagging policy.",
+   "score": 2
+  },
+  "Q17-k381": {
+   "position": 258,
+   "reason": "A concrete review-status vocabulary for content entries.",
+   "score": 1
+  },
+  "Q17-k382": {
+   "position": 21,
+   "reason": "Concrete schema fields including lifecycle, named validator, and separate raw and calibrated confidence in [0,1].",
+   "score": 2
+  },
+  "Q17-k383": {
+   "position": 468,
+   "reason": "Scheduling-availability tag is trivia unrelated to source or confidence.",
+   "score": 0
+  },
+  "Q17-k384": {
+   "position": 90,
+   "reason": "A product sync-setting detail that is unrelated to source or confidence tags.",
+   "score": 0
+  },
+  "Q17-k387": {
+   "position": 0,
+   "reason": "Concrete example of per-unit confidence and freshness fields in a provenance envelope, a specific design detail though vendor-described.",
+   "score": 2
+  },
+  "Q17-k388": {
+   "position": 277,
+   "reason": "A calibrated confidence level with an automatic-versus-human threshold, described in little detail.",
+   "score": 1
+  },
+  "Q17-k389": {
+   "position": 458,
+   "reason": "Specific provenance fields per fact (repo/commit, file/line, test ID, reviewer/date) are a concrete design detail.",
+   "score": 2
+  },
+  "Q17-k39": {
+   "position": 552,
+   "reason": "The concrete schema detail, a `verified` list of {by, at} entries in OKF frontmatter, directly answers the question.",
+   "score": 2
+  },
+  "Q17-k390": {
+   "position": 521,
+   "reason": "Shows verification status used as a retrieval filter for agents in a production product, a specific design detail.",
+   "score": 2
+  },
+  "Q17-k391": {
+   "position": 99,
+   "reason": "A vendor statistic on manual verification coverage with no stated methodology or sample, though it is relevant to motivation.",
+   "score": 1
+  },
+  "Q17-k392": {
+   "position": 110,
+   "reason": "A 93% verified-knowledge figure is a vendor case metric with no period, baseline, or outcome, so it reads as marketing.",
+   "score": 1
+  },
+  "Q17-k393": {
+   "position": 315,
+   "reason": "Practitioner measurement of verification effort and trust score improvement, though the link to specific tagging is not stated.",
+   "score": 3
+  },
+  "Q17-k394": {
+   "position": 575,
+   "reason": "A production trust score built from authorship, usage, recency, source and conflict is a specific, decision-relevant design from a major vendor.",
+   "score": 2
+  },
+  "Q17-k395": {
+   "position": 231,
+   "reason": "DocsBot's product/topic/audience/version tags scope search rather than signal source trust, so they are minor.",
+   "score": 1
+  },
+  "Q17-k396": {
+   "position": 529,
+   "reason": "Auto-tagging from source system fields is a minor corroborating detail.",
+   "score": 1
+  },
+  "Q17-k397": {
+   "position": 294,
+   "reason": "A specific operational pitfall: manual tags on synced articles are lost on the next sync, which matters for content teams.",
+   "score": 2
+  },
+  "Q17-k398": {
+   "position": 50,
+   "reason": "Describes tag-based scoping of article search, which concerns routing rather than source or confidence tagging.",
+   "score": 1
+  },
+  "Q17-k399": {
+   "position": 306,
+   "reason": "Generic list of tagging fields from a vendor recommendation without source or confidence specifics.",
+   "score": 1
+  },
+  "Q17-k40": {
+   "position": 201,
+   "reason": "Cognigy's arbitrary key-value source metadata (e.g. author) exposed to agents via the Input object is a specific mechanism for custom source attribution.",
+   "score": 2
+  },
+  "Q17-k400": {
+   "position": 466,
+   "reason": "Shows tags used for retrieval scoping and QA triage by source article, a modest practical detail.",
+   "score": 1
+  },
+  "Q17-k401": {
+   "position": 242,
+   "reason": "Kaizo's audience tag keeping internal notes from customers is an access-scope practice, only tangential to source or confidence.",
+   "score": 1
+  },
+  "Q17-k402": {
+   "position": 24,
+   "reason": "Effective-date and review-date tags used to stop stale answers and flag failures, a specific practice in use.",
+   "score": 2
+  },
+  "Q17-k403": {
+   "position": 370,
+   "reason": "Requiring a named person rather than a team alias and a future review date is a small but specific checklist rule.",
+   "score": 1
+  },
+  "Q17-k404": {
+   "position": 490,
+   "reason": "Quoted warning about outdated articles is a generic motivation, not a tagging practice.",
+   "score": 0
+  },
+  "Q17-k405": {
+   "position": 126,
+   "reason": "Generic metadata fields that do not specifically signal source or confidence.",
+   "score": 0
+  },
+  "Q17-k406": {
+   "position": 558,
+   "reason": "This clarifies that DocsBot tags serve organization rather than permissions, which is only marginally related to source or confidence tagging.",
+   "score": 1
+  },
+  "Q17-k407": {
+   "position": 16,
+   "reason": "Lists scope metadata fields unrelated to source or confidence.",
+   "score": 0
+  },
+  "Q17-k408": {
+   "position": 390,
+   "reason": "Marking old versions deprecated is generic advice.",
+   "score": 0
+  },
+  "Q17-k409": {
+   "position": 20,
+   "reason": "Approval workflow gating is a minor, common recommendation.",
+   "score": 1
+  },
+  "Q17-k41": {
+   "position": 180,
+   "reason": "Generic metadata fields (type, time, source agent, confidence) only corroborate existing practice.",
+   "score": 1
+  },
+  "Q17-k410": {
+   "position": 297,
+   "reason": "A common warning about tag inconsistency.",
+   "score": 1
+  },
+  "Q17-k411": {
+   "position": 379,
+   "reason": "Generic filter field names that are not about source or confidence.",
+   "score": 0
+  },
+  "Q17-k412": {
+   "position": 615,
+   "reason": "Revising values accepted with medium or low confidence during a run is a minor use of confidence levels.",
+   "score": 1
+  },
+  "Q17-k413": {
+   "position": 219,
+   "reason": "Attaching a confidence score plus a short reason to each label is a specific design detail, though it comes from a vendor.",
+   "score": 2
+  },
+  "Q17-k414": {
+   "position": 167,
+   "reason": "A product limit on the number of source tags is trivia.",
+   "score": 0
+  },
+  "Q17-k415": {
+   "position": 27,
+   "reason": "Specific Auto/Confirm/Escalate routing using confidence, agreement, class risk and sensitivity.",
+   "score": 2
+  },
+  "Q17-k416": {
+   "position": 182,
+   "reason": "Storing source, agent, reviewer, guideline version, and route on every label is a specific provenance field set.",
+   "score": 2
+  },
+  "Q17-k417": {
+   "position": 417,
+   "reason": "This study on annotator bias toward model suggestions is only tangential to tagging the source of knowledge-base entries.",
+   "score": 1
+  },
+  "Q17-k418": {
+   "position": 332,
+   "reason": "Source tags used for retrieval filtering is minor and not about confidence.",
+   "score": 1
+  },
+  "Q17-k419": {
+   "position": 265,
+   "reason": "Product limits for tags, which is trivia for this question.",
+   "score": 0
+  },
+  "Q17-k420": {
+   "position": 411,
+   "reason": "Bulk CSV management of tags is an administrative feature that says nothing about source or confidence semantics.",
+   "score": 1
+  },
+  "Q17-k421": {
+   "position": 324,
+   "reason": "Access-level tagging controls agent use but signals audience rather than source or confidence.",
+   "score": 1
+  },
+  "Q17-k422": {
+   "position": 292,
+   "reason": "Product behavior about article inclusion that is not about source or confidence tags.",
+   "score": 0
+  },
+  "Q17-k423": {
+   "position": 25,
+   "reason": "Subject tags, not source or confidence.",
+   "score": 0
+  },
+  "Q17-k424": {
+   "position": 369,
+   "reason": "A concrete 0.50 threshold routes low-confidence rows to an expert-review queue.",
+   "score": 2
+  },
+  "Q17-k425": {
+   "position": 364,
+   "reason": "It is a first-hand failure where model-chosen source labels let hostile text be relabeled as tool output, which argues for assigning provenance outside the model.",
+   "score": 3
+  },
+  "Q17-k426": {
+   "position": 207,
+   "reason": "ARTEX's provenance values (recorded_activity, operator_input, unverified) and its downgrade of uncorroborated facts to inference form a concrete enforcement mechanism that could shape architecture.",
+   "score": 2
+  },
+  "Q17-k427": {
+   "position": 397,
+   "reason": "Reserving tool_observed for deterministic tools and labeling interpretations model_inferred is a specific design that guards against provenance laundering.",
+   "score": 2
+  },
+  "Q17-k428": {
+   "position": 248,
+   "reason": "Talunor's 0.5 base confidence for model-inferred web facts is a concrete calibration value that is rare among these findings.",
+   "score": 2
+  },
+  "Q17-k429": {
+   "position": 440,
+   "reason": "It gives a concrete label set (observed_from_source, inferred_by_model, confirmed_by_user, imported_from_transcript) plus a numeric confidence value.",
+   "score": 2
+  },
+  "Q17-k43": {
+   "position": 31,
+   "reason": "Topic tags, not source or confidence.",
+   "score": 0
+  },
+  "Q17-k430": {
+   "position": 229,
+   "reason": "Numbering chunks S1–S3 in confidence order and requiring [S#] citations per claim is a specific, implementable design detail.",
+   "score": 2
+  },
+  "Q17-k431": {
+   "position": 102,
+   "reason": "A note count on its own gives scale context but says nothing about tags or confidence practice.",
+   "score": 1
+  },
+  "Q17-k432": {
+   "position": 162,
+   "reason": "This is a measured result that baseline memory designs asserted untrusted claims as fact in 55–90% of probes, which could justify adopting provenance tagging.",
+   "score": 3
+  },
+  "Q17-k435": {
+   "position": 269,
+   "reason": "A specific five-tier confidence vocabulary, including an explicit Gap tier, from an AWS prototype.",
+   "score": 2
+  },
+  "Q17-k436": {
+   "position": 392,
+   "reason": "It reports that 24 hand-checked rows were too few to calibrate a numeric probability, an evidence-based caution against numeric confidence.",
+   "score": 2
+  },
+  "Q17-k437": {
+   "position": 32,
+   "reason": "Specific numeric trust tier gate with a default for unknown sources.",
+   "score": 2
+  },
+  "Q17-k438": {
+   "position": 380,
+   "reason": "A verification tag with human, process, stale and none values is a specific attestation design.",
+   "score": 2
+  },
+  "Q17-k439": {
+   "position": 444,
+   "reason": "An optional tags field in frontmatter is a minor schema detail.",
+   "score": 1
+  },
+  "Q17-k44": {
+   "position": 346,
+   "reason": "Re-verification refresh or downgrade is a generic recommendation.",
+   "score": 1
+  },
+  "Q17-k440": {
+   "position": 383,
+   "reason": "Caller-owned labels for source system and freshness are a minor vendor documentation detail.",
+   "score": 1
+  },
+  "Q17-k441": {
+   "position": 131,
+   "reason": "Assigning trust tiers by source provenance under a declared policy rather than by fact-checking is a clear design principle.",
+   "score": 2
+  },
+  "Q17-k442": {
+   "position": 377,
+   "reason": "This is vendor feature description of grounding extracted fields back to their source location.",
+   "score": 1
+  },
+  "Q17-k443": {
+   "position": 580,
+   "reason": "A configurable trust floor that filters by authorship tier is a specific design detail for admitting tagged content.",
+   "score": 2
+  },
+  "Q17-k444": {
+   "position": 507,
+   "reason": "Defines the process verification semantics as service-account attestation plus unchanged content, a specific detail.",
+   "score": 2
+  },
+  "Q17-k446": {
+   "position": 29,
+   "reason": "Concrete source_type and source_pointer fields alongside trust tier.",
+   "score": 2
+  },
+  "Q17-k447": {
+   "position": 509,
+   "reason": "A generic recommendation to add a 'Source' field for citation, which corroborates common practice.",
+   "score": 1
+  },
+  "Q17-k448": {
+   "position": 130,
+   "reason": "Specific retrieval behavior that re-sorts results by trust tier while keeping relevance order within tiers.",
+   "score": 2
+  },
+  "Q17-k449": {
+   "position": 546,
+   "reason": "A source_class and actor stamp with a downgrade-only rule is a specific and novel trust-integrity design.",
+   "score": 2
+  },
+  "Q17-k45": {
+   "position": 356,
+   "reason": "Owner-managed review dates and status labels is a minor governance detail.",
+   "score": 1
+  },
+  "Q17-k450": {
+   "position": 41,
+   "reason": "Specific source_class and verified fields with a configurable trust weight in ranking.",
+   "score": 2
+  },
+  "Q17-k451": {
+   "position": 588,
+   "reason": "Tagging agent-inferred claims with an `inferred:` source prefix in a derived tier is a specific, novel convention.",
+   "score": 2
+  },
+  "Q17-k452": {
+   "position": 151,
+   "reason": "This describes a generic classification feature and does not concern source or confidence tagging.",
+   "score": 0
+  },
+  "Q17-k453": {
+   "position": 252,
+   "reason": "A specific detail: trust tier is exposed in citations, but the trust floor does not filter knowledge_search.",
+   "score": 2
+  },
+  "Q17-k454": {
+   "position": 504,
+   "reason": "An evidence-link scope tag (cited/lexical/window/derived) that grades how strongly a fact is tied to its source is a specific, novel design.",
+   "score": 2
+  },
+  "Q17-k455": {
+   "position": 335,
+   "reason": "Specific rule inheriting source trust as default confidence.",
+   "score": 2
+  },
+  "Q17-k456": {
+   "position": 211,
+   "reason": "Oracle's validity-tag filtering is a minor, generic documentation mention.",
+   "score": 1
+  },
+  "Q17-k457": {
+   "position": 441,
+   "reason": "It shows a specific mapping from source types to trust tiers, with corrections placed at the top tier.",
+   "score": 2
+  },
+  "Q17-k458": {
+   "position": 400,
+   "reason": "This is a generic statement that metadata sits beside embeddings, and it names no source or confidence tags.",
+   "score": 0
+  },
+  "Q17-k459": {
+   "position": 28,
+   "reason": "Concrete provenance and review_state fields with explicit states.",
+   "score": 2
+  },
+  "Q17-k46": {
+   "position": 98,
+   "reason": "Clarifies that trust tiers are advisory rather than access control while remaining usable as filters, a specific design detail.",
+   "score": 2
+  },
+  "Q17-k460": {
+   "position": 455,
+   "reason": "Concrete example of a generated-by/verified-by tier label showing human-reviewed status.",
+   "score": 2
+  },
+  "Q17-k461": {
+   "position": 116,
+   "reason": "A concrete source_kind label set derived from source traces is a specific provenance-tagging design.",
+   "score": 2
+  },
+  "Q17-k462": {
+   "position": 428,
+   "reason": "A basic source and tags metadata example offers minor corroboration.",
+   "score": 1
+  },
+  "Q17-k463": {
+   "position": 626,
+   "reason": "Restricting auto-injection to the operator and verified tiers, while keeping lower tiers searchable, is a concrete tier-based retrieval decision.",
+   "score": 2
+  },
+  "Q17-k464": {
+   "position": 143,
+   "reason": "A document-type classification enum is unrelated to source or confidence.",
+   "score": 0
+  },
+  "Q17-k465": {
+   "position": 404,
+   "reason": "It is a specific design detail where the author's role sets the initial review state of a memory, either confirmed or pending.",
+   "score": 2
+  },
+  "Q17-k466": {
+   "position": 53,
+   "reason": "Shows a concrete status: deprecated tag in OKF used to keep superseded concepts, a specific schema detail.",
+   "score": 2
+  },
+  "Q17-k467": {
+   "position": 342,
+   "reason": "Specific action-oriented guidance tags derived from source class, review and freshness.",
+   "score": 2
+  },
+  "Q17-k469": {
+   "position": 308,
+   "reason": "Example source labels in vendor docs; minor corroboration.",
+   "score": 1
+  },
+  "Q17-k47": {
+   "position": 527,
+   "reason": "Citations, dates, owners, and stale warnings are generic presentation practice.",
+   "score": 1
+  },
+  "Q17-k470": {
+   "position": 403,
+   "reason": "It describes a specific ordered four-level trust tier (operator, verified, derived, untrusted) for stored claims.",
+   "score": 2
+  },
+  "Q17-k471": {
+   "position": 515,
+   "reason": "A per-field 0–1 confidence score used to route values to human review, a specific design detail.",
+   "score": 2
+  },
+  "Q17-k472": {
+   "position": 473,
+   "reason": "Per-node temporal metadata with a decaying 0–1 confidence is a specific design detail.",
+   "score": 2
+  },
+  "Q17-k473": {
+   "position": 226,
+   "reason": "kind tags for memory row types are mostly about retrieval routing, not source or confidence.",
+   "score": 1
+  },
+  "Q17-k474": {
+   "position": 432,
+   "reason": "This survey proposes a four-way taxonomy of raw, extracted, inferred, and revised entries, which is a useful research-backed distinction.",
+   "score": 2
+  },
+  "Q17-k475": {
+   "position": 633,
+   "reason": "Free-form tags such as kind:evidence, used to filter, boost, or demote searches, are a specific design detail.",
+   "score": 2
+  },
+  "Q17-k476": {
+   "position": 528,
+   "reason": "A provenance string identifying agent, task, and channel on graph nodes and edges is a specific design detail.",
+   "score": 2
+  },
+  "Q17-k477": {
+   "position": 295,
+   "reason": "A specific design that attaches retention, dedup and conflict policy to tags.",
+   "score": 2
+  },
+  "Q17-k478": {
+   "position": 518,
+   "reason": "An example of a generated field recording the producing agent and model, which mostly illustrates the OKF fields in k15.",
+   "score": 1
+  },
+  "Q17-k479": {
+   "position": 395,
+   "reason": "A comprehensive survey list of provenance fields, though general.",
+   "score": 1
+  },
+  "Q17-k48": {
+   "position": 419,
+   "reason": "It records authorship and verification as structured fields, from which consumers derive unverified, machine-confirmed, or human-reviewed tiers, which is a concrete design.",
+   "score": 2
+  },
+  "Q17-k481": {
+   "position": 614,
+   "reason": "A decayClass tag that sets how fast confidence decays is a distinctive design detail.",
+   "score": 2
+  },
+  "Q17-k482": {
+   "position": 220,
+   "reason": "Loom's source-changed tag, surfaced as '(source changed)' when the source no longer supports a decision, is a concrete and novel provenance-drift mechanism.",
+   "score": 2
+  },
+  "Q17-k483": {
+   "position": 556,
+   "reason": "This example of a `verified` field with a human reviewer and timestamp corroborates the OKF findings.",
+   "score": 1
+  },
+  "Q17-k484": {
+   "position": 59,
+   "reason": "Defines a specific stale verification state meaning attested-but-changed, a useful design detail.",
+   "score": 2
+  },
+  "Q17-k485": {
+   "position": 382,
+   "reason": "A survey recommendation that origin types should carry different trust, which is fairly generic.",
+   "score": 1
+  },
+  "Q17-k487": {
+   "position": 7,
+   "reason": "Specific spec-level frontmatter fields covering producer, verification, currency and computation for trust decisions.",
+   "score": 2
+  },
+  "Q17-k488": {
+   "position": 479,
+   "reason": "Specific decay class with ~21-day half-life adds a concrete freshness parameter detail.",
+   "score": 2
+  },
+  "Q17-k49": {
+   "position": 500,
+   "reason": "Confirms that a vendor exposes source metadata to agents, but it gives no specific tag schema, so it mostly corroborates.",
+   "score": 1
+  },
+  "Q17-k490": {
+   "position": 104,
+   "reason": "An example of a stale_after field corroborates freshness tagging but is minor.",
+   "score": 1
+  },
+  "Q17-k491": {
+   "position": 81,
+   "reason": "A survey's list of trust metadata fields gives a useful but broad checklist.",
+   "score": 1
+  },
+  "Q17-k493": {
+   "position": 578,
+   "reason": "Stamping each row with a human:/process: actor and a source_class derived from the token is a specific, enforceable provenance design.",
+   "score": 2
+  },
+  "Q17-k494": {
+   "position": 386,
+   "reason": "A permanent decay class that never lowers confidence is a specific confidence-lifecycle detail.",
+   "score": 2
+  },
+  "Q17-k495": {
+   "position": 459,
+   "reason": "Specific source_class tag with default exclusion of unattested external content from synthesis is a concrete, actionable design.",
+   "score": 2
+  },
+  "Q17-k497": {
+   "position": 583,
+   "reason": "The human:/process: actor conventions in `verified` entries are a concrete tagging convention, partly overlapping the other OKF findings.",
+   "score": 2
+  },
+  "Q17-k498": {
+   "position": 139,
+   "reason": "Inheriting source metadata into extracted memories is a specific provenance-propagation detail.",
+   "score": 2
+  },
+  "Q17-k499": {
+   "position": 35,
+   "reason": "A checklist of provenance fields for memory writes from a survey, useful corroboration.",
+   "score": 1
+  },
+  "Q17-k500": {
+   "position": 564,
+   "reason": "This is a survey's list of recommended lineage fields, broad and not a first-hand practice.",
+   "score": 1
+  },
+  "Q17-k501": {
+   "position": 138,
+   "reason": "A specific per-line epistemic tag set ([stated]/[observed]/[inferred]/[suggested]).",
+   "score": 2
+  },
+  "Q17-k502": {
+   "position": 416,
+   "reason": "It is a detailed scheme that keeps evidence role separate from the confidence outcome, which is a useful design distinction.",
+   "score": 2
+  },
+  "Q17-k503": {
+   "position": 65,
+   "reason": "Gives concrete admin trust tiers (Always trust, Trusted, Reference, Unverified) used in a product.",
+   "score": 2
+  },
+  "Q17-k504": {
+   "position": 127,
+   "reason": "A distinct provenance taxonomy (source-grounded/user/agent-observed/hypothesis) is a specific design detail.",
+   "score": 2
+  },
+  "Q17-k505": {
+   "position": 571,
+   "reason": "Measured counts for the confirmed, inferred and gap labels show the label distribution in one case, though the case is educational and small.",
+   "score": 2
+  },
+  "Q17-k506": {
+   "position": 192,
+   "reason": "Requiring [UNVERIFIED] plus EXTRACTED/INFERRED/AMBIGUOUS relation labels is a concrete first-hand team convention.",
+   "score": 2
+  },
+  "Q17-k507": {
+   "position": 222,
+   "reason": "memnode's epistemic types (observed, reported, inferred, hypothesized, etc.) kept separate from a source-trust signal form a specific, decision-relevant tagging taxonomy.",
+   "score": 2
+  },
+  "Q17-k508": {
+   "position": 495,
+   "reason": "A three-signal, two-session threshold for promoting inferred preferences is a specific, novel promotion rule.",
+   "score": 2
+  },
+  "Q17-k51": {
+   "position": 358,
+   "reason": "Entity tags and research-context tags recording the generating question are specific provenance design details.",
+   "score": 2
+  },
+  "Q17-k510": {
+   "position": 135,
+   "reason": "Concrete mapping of source types to [verified]/[unverified] tags injected inline into retrieved text.",
+   "score": 2
+  },
+  "Q17-k511": {
+   "position": 147,
+   "reason": "A distinctive claim-level tag set, including AI synthesis and cross-reference markers.",
+   "score": 2
+  },
+  "Q17-k512": {
+   "position": 155,
+   "reason": "This gives specific trust-level tags with numeric weights for user, agent-confirmed, and agent-inferred entries, a concrete scheme the reader could adopt.",
+   "score": 2
+  },
+  "Q17-k513": {
+   "position": 171,
+   "reason": "A source_type field recording which writer created the entry is a concrete vendor schema detail, but common.",
+   "score": 1
+  },
+  "Q17-k514": {
+   "position": 574,
+   "reason": "A `confidence: extracted` frontmatter value with a 1.0x ranking weight is a concrete tag design.",
+   "score": 2
+  },
+  "Q17-k515": {
+   "position": 51,
+   "reason": "Names a concrete source_type tag with AGENT/DREAMER values that distinguishes human-agent from background-process authorship.",
+   "score": 2
+  },
+  "Q17-k516": {
+   "position": 463,
+   "reason": "Generic recommendation of continuous source trust scoring without data or a named practice.",
+   "score": 1
+  },
+  "Q17-k517": {
+   "position": 212,
+   "reason": "Trust tiers that make agents prefer authoritative sources over unreviewed tickets are a concrete practice, but similar items exist elsewhere.",
+   "score": 2
+  },
+  "Q17-k518": {
+   "position": 298,
+   "reason": "A specific origin field structure (system, id, version) as a source indicator.",
+   "score": 2
+  },
+  "Q17-k519": {
+   "position": 309,
+   "reason": "Measured result showing provenance metadata cut false retrieval from 0.711 to 0.122, though in a simulation against a specific adversary.",
+   "score": 3
+  },
+  "Q17-k52": {
+   "position": 208,
+   "reason": "Ada's generic article tags for organizing content say nothing about source or confidence.",
+   "score": 0
+  },
+  "Q17-k520": {
+   "position": 322,
+   "reason": "Specific quality-flag values (auto-extracted, human-verified, disputed) for entries.",
+   "score": 2
+  },
+  "Q17-k521": {
+   "position": 77,
+   "reason": "A trust_score that holds an injection-sanitizer score is a distinctive security-oriented tag design.",
+   "score": 2
+  },
+  "Q17-k522": {
+   "position": 562,
+   "reason": "The composite trust score is a generic article recommendation with no evidence of use.",
+   "score": 1
+  },
+  "Q17-k523": {
+   "position": 594,
+   "reason": "This is a generic description of provenance tagging fields.",
+   "score": 1
+  },
+  "Q17-k524": {
+   "position": 433,
+   "reason": "An immutable source_type set at creation is a small but concrete design constraint.",
+   "score": 1
+  },
+  "Q17-k525": {
+   "position": 189,
+   "reason": "Trust-weighted ranking that demotes low-trust memories is a fairly common design concept.",
+   "score": 1
+  },
+  "Q17-k526": {
+   "position": 228,
+   "reason": "Saying knowledge graphs carry provenance is a generic statement.",
+   "score": 0
+  },
+  "Q17-k527": {
+   "position": 164,
+   "reason": "Origin fallback that keeps provenance intact across export is a specific interoperability design detail.",
+   "score": 2
+  },
+  "Q17-k528": {
+   "position": 456,
+   "reason": "Measured result showing provenance metadata gives no benefit when it can be spoofed could change whether to rely on unauthenticated source tags.",
+   "score": 3
+  },
+  "Q17-k529": {
+   "position": 334,
+   "reason": "PROV-agent metadata recommendation is a guide-level recommendation with modest specificity.",
+   "score": 1
+  },
+  "Q17-k53": {
+   "position": 6,
+   "reason": "Generic statement about agents weighting information by confidence.",
+   "score": 0
+  },
+  "Q17-k530": {
+   "position": 607,
+   "reason": "Named verification fields (metadata.verified, grounding_score) are a concrete design detail for confidence tagging.",
+   "score": 2
+  },
+  "Q17-k531": {
+   "position": 304,
+   "reason": "Generic recommendation to timestamp entries.",
+   "score": 0
+  },
+  "Q17-k532": {
+   "position": 60,
+   "reason": "Describes an optional 0–1 confidence_score for distilled content, a specific design detail.",
+   "score": 2
+  },
+  "Q17-k533": {
+   "position": 105,
+   "reason": "A specific default-behavior detail showing that omitted source_type may be silently stored as AGENT, which matters for provenance integrity.",
+   "score": 2
+  },
+  "Q17-k534": {
+   "position": 330,
+   "reason": "Confidence field in tool output corroborates practice with little detail.",
+   "score": 1
+  },
+  "Q17-k535": {
+   "position": 299,
+   "reason": "A detailed post-write confidence schema with outcome states, verifier type and score, which is a rich design detail.",
+   "score": 2
+  },
+  "Q17-k536": {
+   "position": 348,
+   "reason": "Research finding that independent checks and quarantine cascades, not metadata fields, drove most robust gains could redirect architecture effort.",
+   "score": 3
+  },
+  "Q17-k537": {
+   "position": 209,
+   "reason": "A freshness tag defined as time since last validation is a specific quality-indicator design detail.",
+   "score": 2
+  },
+  "Q17-k538": {
+   "position": 585,
+   "reason": "Checksums for tamper detection concern integrity rather than source or confidence tags, and this is a generic recommendation.",
+   "score": 1
+  },
+  "Q17-k539": {
+   "position": 52,
+   "reason": "Gives a specific evergreen flag design that changes decay and promotion behavior, a new design detail.",
+   "score": 2
+  },
+  "Q17-k54": {
+   "position": 602,
+   "reason": "A risk-based approval gate is a related governance practice, but it names no source or confidence tag.",
+   "score": 1
+  },
+  "Q17-k540": {
+   "position": 640,
+   "reason": "Clarifies that relevance score is not confidence, a useful caution but minor.",
+   "score": 1
+  },
+  "Q17-k541": {
+   "position": 609,
+   "reason": "A specific schema detail where a bare numeric confidence becomes a score object marked unverified, separating confidence from verification.",
+   "score": 2
+  },
+  "Q17-k542": {
+   "position": 166,
+   "reason": "This is a generic statement that guardrails are nonnegotiable, with no specifics.",
+   "score": 0
+  },
+  "Q17-k543": {
+   "position": 317,
+   "reason": "Finding that evidence resolvability was the decisive field is a specific research result that guides which metadata to prioritize.",
+   "score": 3
+  },
+  "Q17-k544": {
+   "position": 36,
+   "reason": "Source_id receipt tracing each fact to exact text is a specific design detail.",
+   "score": 2
+  },
+  "Q17-k545": {
+   "position": 343,
+   "reason": "Provenance-weighted ranking by origin trust is a useful but recommendation-level idea.",
+   "score": 1
+  },
+  "Q17-k546": {
+   "position": 422,
+   "reason": "It describes a generic topic tags field that is not specifically about source or confidence.",
+   "score": 1
+  },
+  "Q17-k547": {
+   "position": 149,
+   "reason": "A tested finding that multi-origin agreement resists a single forger but fails against fabricated identities could change how teams weigh corroboration-based confidence.",
+   "score": 3
+  },
+  "Q17-k548": {
+   "position": 374,
+   "reason": "Separating proven agent identity from transcript-versus-declared origin is a specific provenance design.",
+   "score": 2
+  },
+  "Q17-k549": {
+   "position": 227,
+   "reason": "Ranking multi-source corroborated memories higher is a generic recommendation without measurement.",
+   "score": 1
+  },
+  "Q17-k55": {
+   "position": 305,
+   "reason": "Specific spec fields (stale_after, status values with default) for lifecycle signaling.",
+   "score": 2
+  },
+  "Q17-k550": {
+   "position": 488,
+   "reason": "Generic argument to distinguish trusted from untrusted inputs.",
+   "score": 0
+  },
+  "Q17-k551": {
+   "position": 168,
+   "reason": "Free-form tags plus provenance metadata in COGX is corroborating and lacks specifics.",
+   "score": 1
+  },
+  "Q17-k552": {
+   "position": 279,
+   "reason": "A distinctive tag recording the degree of AI involvement (none, draft, mixed, full) as provenance.",
+   "score": 2
+  },
+  "Q17-k553": {
+   "position": 587,
+   "reason": "These are additional schema fields such as supersedes and contradicts, minor for source or confidence tagging.",
+   "score": 1
+  },
+  "Q17-k554": {
+   "position": 55,
+   "reason": "Details a contributors schema with role, actor, and human/agent/unknown kind plus an accountable human, a specific provenance design.",
+   "score": 2
+  },
+  "Q17-k555": {
+   "position": 345,
+   "reason": "Specific field set used in the simulation, giving context for its results.",
+   "score": 2
+  },
+  "Q17-k556": {
+   "position": 437,
+   "reason": "A confidence score listed as quality metadata is generic guidance.",
+   "score": 1
+  },
+  "Q17-k557": {
+   "position": 333,
+   "reason": "Concrete provenance fields including checksum in a memory table.",
+   "score": 2
+  },
+  "Q17-k558": {
+   "position": 134,
+   "reason": "A generic recommendation to include a source identifier.",
+   "score": 1
+  },
+  "Q17-k559": {
+   "position": 524,
+   "reason": "A generic recommendation to store provenance and confidence as properties.",
+   "score": 1
+  },
+  "Q17-k56": {
+   "position": 160,
+   "reason": "Permission ACL metadata deals with access, not source or confidence, so it is off-topic.",
+   "score": 0
+  },
+  "Q17-k560": {
+   "position": 420,
+   "reason": "Storing source_doc_id and confidence per triple is a common pattern and mainly corroborates other findings.",
+   "score": 1
+  },
+  "Q17-k561": {
+   "position": 613,
+   "reason": "A human-readable description label that is explicitly not a source or confidence tag is minor.",
+   "score": 0
+  },
+  "Q17-k562": {
+   "position": 197,
+   "reason": "This cites research favoring composite multi-signal trust scoring, which is relevant but stated generically.",
+   "score": 1
+  },
+  "Q17-k563": {
+   "position": 435,
+   "reason": "Filtering facts by a trust threshold is a generic statement with no specifics.",
+   "score": 1
+  },
+  "Q17-k564": {
+   "position": 152,
+   "reason": "This is a generic statement of why provenance metadata helps and names no tag.",
+   "score": 0
+  },
+  "Q17-k565": {
+   "position": 598,
+   "reason": "Ranking sources by trust tier, with the system of record winning, is a common, somewhat generic suggestion.",
+   "score": 1
+  },
+  "Q17-k566": {
+   "position": 293,
+   "reason": "A reasoned illustration of why provenance matters for root-cause analysis, without measurement.",
+   "score": 1
+  },
+  "Q17-k567": {
+   "position": 2,
+   "reason": "Specific design detail of relation-specific confidence thresholds for high-impact relations.",
+   "score": 2
+  },
+  "Q17-k568": {
+   "position": 566,
+   "reason": "This is a generic suggestion to show confidence and source when explaining answers.",
+   "score": 1
+  },
+  "Q17-k57": {
+   "position": 399,
+   "reason": "Product field limits are trivia for this question.",
+   "score": 0
+  },
+  "Q17-k570": {
+   "position": 124,
+   "reason": "Defines Glean's verified status as personal user confirmation, a minor product fact.",
+   "score": 1
+  },
+  "Q17-k571": {
+   "position": 319,
+   "reason": "First-hand product practice of verified badges with verifier and date shown on hover.",
+   "score": 2
+  },
+  "Q17-k572": {
+   "position": 117,
+   "reason": "A third-party comparison contrasting Glean's lack of a staleness signal with Guru's verified badges informs tool choice.",
+   "score": 2
+  },
+  "Q17-k573": {
+   "position": 534,
+   "reason": "A comparison of conflict handling across products only loosely concerns tags.",
+   "score": 1
+  },
+  "Q17-k574": {
+   "position": 118,
+   "reason": "Describes the badge's appearance and expiry notifications, a minor product detail.",
+   "score": 1
+  },
+  "Q17-k575": {
+   "position": 608,
+   "reason": "A secondhand report that a verified badge carries into AI citations; specific but minor.",
+   "score": 1
+  },
+  "Q17-k576": {
+   "position": 194,
+   "reason": "Type tags for memories serve filtering, not source or confidence, so they are tangential.",
+   "score": 1
+  },
+  "Q17-k577": {
+   "position": 276,
+   "reason": "A generic recommendation to store confidence in metadata.",
+   "score": 1
+  },
+  "Q17-k579": {
+   "position": 190,
+   "reason": "This is an example record with a numeric confidence and a source of explicit_user_statement, which is concrete but corroborating.",
+   "score": 1
+  },
+  "Q17-k58": {
+   "position": 280,
+   "reason": "A generic caution that tags do not create authority.",
+   "score": 1
+  },
+  "Q17-k580": {
+   "position": 445,
+   "reason": "Distinguishing stated from inferred preferences is a general point that corroborates k2 and k41.",
+   "score": 1
+  },
+  "Q17-k584": {
+   "position": 73,
+   "reason": "Describes an annotate/decay/supersede-not-delete policy, a corroborating design principle.",
+   "score": 1
+  },
+  "Q17-k587": {
+   "position": 9,
+   "reason": "Specific design detail recording which episode invalidated a fact and when.",
+   "score": 2
+  },
+  "Q17-k588": {
+   "position": 516,
+   "reason": "The bi-temporal valid_at/invalid_at design with history retained is a specific design detail that could shape the architecture.",
+   "score": 2
+  },
+  "Q17-k589": {
+   "position": 442,
+   "reason": "Its temporal and episode provenance metadata largely corroborates k37.",
+   "score": 1
+  },
+  "Q17-k59": {
+   "position": 603,
+   "reason": "Linking exceptions to the parent policy with a scope and expiry is a useful design detail, but it is only tangential to source or confidence tagging.",
+   "score": 1
+  },
+  "Q17-k590": {
+   "position": 302,
+   "reason": "Specific bitemporal edge design with t_invalid rather than deletion, relevant to provenance/freshness tagging.",
+   "score": 2
+  },
+  "Q17-k591": {
+   "position": 457,
+   "reason": "Shows a deployed product labeling answer sources by type, but with acknowledged incompleteness and limited detail.",
+   "score": 1
+  },
+  "Q17-k592": {
+   "position": 193,
+   "reason": "Noting that memory files record timestamps but not origin is a minor gap observation.",
+   "score": 1
+  },
+  "Q17-k593": {
+   "position": 522,
+   "reason": "A generic argument that last-verified dates should be tracked.",
+   "score": 1
+  },
+  "Q17-k594": {
+   "position": 636,
+   "reason": "Tier-gated provenance is product-packaging trivia.",
+   "score": 0
+  },
+  "Q17-k595": {
+   "position": 161,
+   "reason": "This is a vendor feature about verifier assignment with no data, and only tangentially relevant.",
+   "score": 1
+  },
+  "Q17-k596": {
+   "position": 86,
+   "reason": "Product review-cadence options are a minor detail that does not concern source or confidence tags.",
+   "score": 1
+  },
+  "Q17-k598": {
+   "position": 144,
+   "reason": "A vendor claim about where its trust state is distributed, without data.",
+   "score": 1
+  },
+  "Q17-k599": {
+   "position": 443,
+   "reason": "The verification and auto-archive queue is a product workflow detail with minor relevance.",
+   "score": 1
+  },
+  "Q17-k60": {
+   "position": 246,
+   "reason": "OKF's claim-level attribution via markdown footnotes matched to sources[].id is a specific, implementable granularity detail.",
+   "score": 2
+  },
+  "Q17-k600": {
+   "position": 519,
+   "reason": "A quality log recording verification decisions, reasoning, and confidence is a specific audit design detail.",
+   "score": 2
+  },
+  "Q17-k601": {
+   "position": 202,
+   "reason": "A public/internal/confidential sensitivity tag is about access control, not source or confidence, so it is only tangentially relevant.",
+   "score": 1
+  },
+  "Q17-k602": {
+   "position": 450,
+   "reason": "Generic explanation of confidence scores with no specific tagging practice or data.",
+   "score": 0
+  },
+  "Q17-k603": {
+   "position": 121,
+   "reason": "A generic recommendation to tag the system of record.",
+   "score": 1
+  },
+  "Q17-k604": {
+   "position": 159,
+   "reason": "This is an example of a confidence field set to 'high', which only corroborates a common practice.",
+   "score": 1
+  },
+  "Q17-k605": {
+   "position": 255,
+   "reason": "A generic vendor recommendation for owner and history metadata.",
+   "score": 1
+  },
+  "Q17-k606": {
+   "position": 407,
+   "reason": "Per-answer source citation is a common vendor-described safeguard and adds little about tagging entries.",
+   "score": 1
+  },
+  "Q17-k607": {
+   "position": 218,
+   "reason": "Version tagging is mentioned generically.",
+   "score": 1
+  },
+  "Q17-k608": {
+   "position": 634,
+   "reason": "A basic Source field repeats what other findings already state.",
+   "score": 0
+  },
+  "Q17-k609": {
+   "position": 221,
+   "reason": "Higher Logic derives confidence from suggestion counts, but the count-to-level mapping is speculative ('would likely map') and concerns tag suggestions rather than KB entries.",
+   "score": 1
+  },
+  "Q17-k61": {
+   "position": 148,
+   "reason": "Generic draft/approved/deprecated status and last-reviewed guidance.",
+   "score": 1
+  },
+  "Q17-k610": {
+   "position": 156,
+   "reason": "This is a specific category taxonomy, but it covers fact types rather than source or confidence, so it is only tangential.",
+   "score": 1
+  },
+  "Q17-k611": {
+   "position": 296,
+   "reason": "A generic recommendation about sensitivity levels.",
+   "score": 1
+  },
+  "Q17-k612": {
+   "position": 323,
+   "reason": "Generic metadata list attributed to OKF, largely overlapping other OKF findings.",
+   "score": 1
+  },
+  "Q17-k613": {
+   "position": 39,
+   "reason": "Vendor explanation of when confidence drops, generic.",
+   "score": 0
+  },
+  "Q17-k614": {
+   "position": 119,
+   "reason": "A generic recommendation for last-updated and verified-by fields.",
+   "score": 1
+  },
+  "Q17-k615": {
+   "position": 281,
+   "reason": "A simple example of a source field value that adds little.",
+   "score": 1
+  },
+  "Q17-k616": {
+   "position": 631,
+   "reason": "A generic vendor recommendation to show source, owner, and timestamp.",
+   "score": 1
+  },
+  "Q17-k617": {
+   "position": 320,
+   "reason": "Generic vendor safeguard duplicating k13.",
+   "score": 0
+  },
+  "Q17-k618": {
+   "position": 91,
+   "reason": "Generic pipeline recommendation.",
+   "score": 0
+  },
+  "Q17-k619": {
+   "position": 69,
+   "reason": "Covers standard created/updated timestamps, which is common and minor.",
+   "score": 1
+  },
+  "Q17-k620": {
+   "position": 538,
+   "reason": "An accept/reject status on suggested tags is a minor detail that is tangential to source or confidence.",
+   "score": 1
+  },
+  "Q17-k621": {
+   "position": 555,
+   "reason": "Actor trust levels from 0 to 1 that weight evidence are a specific mechanism for confidence signalling.",
+   "score": 2
+  },
+  "Q17-k623": {
+   "position": 543,
+   "reason": "A generic claim about user understanding, with no data.",
+   "score": 0
+  },
+  "Q17-k624": {
+   "position": 88,
+   "reason": "Notes that content changes can shift confidence calibration and should trigger threshold reviews, a useful but minor operational point.",
+   "score": 1
+  },
+  "Q17-k625": {
+   "position": 373,
+   "reason": "A generic recommendation to add an owner or team tag.",
+   "score": 0
+  },
+  "Q17-k626": {
+   "position": 447,
+   "reason": "Storing tags in YAML frontmatter is a minor format detail.",
+   "score": 1
+  },
+  "Q17-k627": {
+   "position": 253,
+   "reason": "A generic statement about the value of metadata for scoping retrieval.",
+   "score": 0
+  },
+  "Q17-k628": {
+   "position": 47,
+   "reason": "Generic confidence threshold routing.",
+   "score": 1
+  },
+  "Q17-k629": {
+   "position": 616,
+   "reason": "Generic chunk metadata (source, date, type, tags) used for pre-filtering corroborates common practice.",
+   "score": 1
+  },
+  "Q17-k63": {
+   "position": 461,
+   "reason": "A format spec defining five families of trust signals in frontmatter is a specific schema design.",
+   "score": 2
+  },
+  "Q17-k630": {
+   "position": 216,
+   "reason": "Higher Logic's User-Created Tag Exists column concerns tag curation, not entry source or confidence, so it is minor.",
+   "score": 1
+  },
+  "Q17-k632": {
+   "position": 620,
+   "reason": "A concrete entry schema (owner, source link, permissions, review date, sensitivity) mostly corroborates common practice.",
+   "score": 1
+  },
+  "Q17-k633": {
+   "position": 203,
+   "reason": "AFFiNE's chunk metadata list (source document, author, dates, content type) is a generic recommendation that adds minor support.",
+   "score": 1
+  },
+  "Q17-k634": {
+   "position": 200,
+   "reason": "OKF category, tags and confidence fields used for retrieval filtering is a concrete but common pattern that adds only minor support.",
+   "score": 1
+  },
+  "Q17-k635": {
+   "position": 259,
+   "reason": "A generic vendor evaluation tip about sources and confidence scores with no data behind it.",
+   "score": 0
+  },
+  "Q17-k636": {
+   "position": 312,
+   "reason": "Generic vendor safeguards list without data.",
+   "score": 0
+  },
+  "Q17-k637": {
+   "position": 421,
+   "reason": "This is generic governance language with no concrete tags.",
+   "score": 0
+  },
+  "Q17-k638": {
+   "position": 46,
+   "reason": "Generic mention of optional confidence and owner fields.",
+   "score": 1
+  },
+  "Q17-k639": {
+   "position": 446,
+   "reason": "This is a UI column detail that is irrelevant to source or confidence tagging.",
+   "score": 0
+  },
+  "Q17-k64": {
+   "position": 245,
+   "reason": "An authoritative-vs-supporting authority tier for conflict resolution is concrete, but it overlaps with other trust-tier findings.",
+   "score": 1
+  },
+  "Q17-k640": {
+   "position": 181,
+   "reason": "Scope-driven decay with a 0.1 confidence archive threshold is a specific mechanism for confidence lifecycle.",
+   "score": 2
+  },
+  "Q17-k641": {
+   "position": 263,
+   "reason": "Product area, segment and region are topical tags, not source or confidence indicators.",
+   "score": 0
+  },
+  "Q17-k642": {
+   "position": 64,
+   "reason": "Proposes a freshness metric that relates to the question only tangentially and supplies no data.",
+   "score": 1
+  },
+  "Q17-k643": {
+   "position": 354,
+   "reason": "A generic recommendation that content needs ownership and access metadata.",
+   "score": 0
+  },
+  "Q17-k644": {
+   "position": 129,
+   "reason": "Corroborates the common last-verified-date practice with agent flagging, but is generic.",
+   "score": 1
+  },
+  "Q17-k645": {
+   "position": 300,
+   "reason": "Specific first-hand design detail: flagged tool outputs get a safety-scan trace with tier and confidence and are excluded from fact extraction.",
+   "score": 2
+  },
+  "Q17-k646": {
+   "position": 402,
+   "reason": "This is generic guidance to show sources and timestamps to users, not a tagging scheme for entries.",
+   "score": 1
+  },
+  "Q17-k647": {
+   "position": 142,
+   "reason": "Citations as a guard is a general claim not tied to any measurement.",
+   "score": 1
+  },
+  "Q17-k648": {
+   "position": 449,
+   "reason": "This is generic advice to filter by team or region, not source or confidence tagging.",
+   "score": 0
+  },
+  "Q17-k649": {
+   "position": 372,
+   "reason": "A chunk ID field for traceability is generic.",
+   "score": 0
+  },
+  "Q17-k65": {
+   "position": 514,
+   "reason": "A named spec version listing specific frontmatter fields (generated, verified, sources, status, stale_after) for source and confidence tagging.",
+   "score": 2
+  },
+  "Q17-k650": {
+   "position": 605,
+   "reason": "A concrete confidence scale (Highest/High/Medium), though it rates suggested tags rather than the knowledge entries themselves.",
+   "score": 1
+  },
+  "Q17-k651": {
+   "position": 531,
+   "reason": "A confidence field plus source and target actors on memory facts mostly corroborates other findings.",
+   "score": 1
+  },
+  "Q17-k652": {
+   "position": 63,
+   "reason": "Offers generic guidance to include a source link, with no specific scheme.",
+   "score": 1
+  },
+  "Q17-k653": {
+   "position": 387,
+   "reason": "A generic recommendation to set metadata up front.",
+   "score": 0
+  },
+  "Q17-k655": {
+   "position": 337,
+   "reason": "Counterpart of k28, minor and not about KB entries.",
+   "score": 0
+  },
+  "Q17-k657": {
+   "position": 568,
+   "reason": "This is an access designation, explicitly not a confidence or source tag.",
+   "score": 0
+  },
+  "Q17-k658": {
+   "position": 539,
+   "reason": "A maturity model generality without specifics.",
+   "score": 0
+  },
+  "Q17-k659": {
+   "position": 187,
+   "reason": "A last-verified field with a concrete freshness target (60–80% of top docs verified within 60–90 days) is a specific benchmark, though it is guidance rather than a measurement.",
+   "score": 2
+  },
+  "Q17-k66": {
+   "position": 340,
+   "reason": "Specific requirement of a source_uri deep link with fragment on every chunk for citation.",
+   "score": 2
+  },
+  "Q17-k660": {
+   "position": 600,
+   "reason": "Vendor marketing about provenance and audit trails, with no specific tag or data.",
+   "score": 0
+  },
+  "Q17-k661": {
+   "position": 78,
+   "reason": "A generic statement that answers need source attribution.",
+   "score": 0
+  },
+  "Q17-k662": {
+   "position": 462,
+   "reason": "Color-coded prediction confidence is a minor product UI detail, not knowledge-base entry tagging.",
+   "score": 1
+  },
+  "Q17-k664": {
+   "position": 385,
+   "reason": "Logging which entries were retrieved per run is tangential to tagging.",
+   "score": 1
+  },
+  "Q17-k665": {
+   "position": 236,
+   "reason": "A maturity-model level citing confidence thresholds is generic consultancy framing.",
+   "score": 1
+  },
+  "Q17-k666": {
+   "position": 467,
+   "reason": "Generic advice to add context tags and role metadata.",
+   "score": 0
+  },
+  "Q17-k667": {
+   "position": 327,
+   "reason": "Color-coded confidence on predictions is minor and not about knowledge-base entries.",
+   "score": 1
+  },
+  "Q17-k669": {
+   "position": 486,
+   "reason": "Maturity-model statement that no metadata means no audit trail is generic.",
+   "score": 0
+  },
+  "Q17-k67": {
+   "position": 289,
+   "reason": "A specific version-provenance field (timestamp or content hash) per chunk.",
+   "score": 2
+  },
+  "Q17-k670": {
+   "position": 93,
+   "reason": "Generic remediation advice to add provenance metadata and owners.",
+   "score": 1
+  },
+  "Q17-k671": {
+   "position": 557,
+   "reason": "It explains causes of low-confidence predictions rather than tags on knowledge-base entries, so it is tangential.",
+   "score": 0
+  },
+  "Q17-k673": {
+   "position": 48,
+   "reason": "Vague maturity-model mention of confidence scoring.",
+   "score": 0
+  },
+  "Q17-k674": {
+   "position": 460,
+   "reason": "Outlier tagging for training data exclusion is off-topic for knowledge-base source/confidence tags.",
+   "score": 0
+  },
+  "Q17-k676": {
+   "position": 451,
+   "reason": "Escalation rate is a monitoring metric, only tangentially related to source/confidence tags on entries.",
+   "score": 1
+  },
+  "Q17-k677": {
+   "position": 291,
+   "reason": "Vendor description of thresholds and escalation with no specifics.",
+   "score": 0
+  },
+  "Q17-k679": {
+   "position": 579,
+   "reason": "Green/Yellow/Red labels apply to model predictions rather than knowledge-base entries, so they are minor here.",
+   "score": 1
+  },
+  "Q17-k68": {
+   "position": 590,
+   "reason": "Per-entry source and score fields in a RAG pipeline are a common pattern that corroborates the others.",
+   "score": 1
+  },
+  "Q17-k680": {
+   "position": 412,
+   "reason": "Its tags describe content type rather than source or confidence, so it is only marginally relevant as a contrast.",
+   "score": 1
+  },
+  "Q17-k681": {
+   "position": 217,
+   "reason": "Scoring sources on accuracy, freshness and business criticality is a consultancy methodology without data, so it is only modestly useful.",
+   "score": 1
+  },
+  "Q17-k682": {
+   "position": 541,
+   "reason": "Example precedence rules for source of truth are a specific design detail for ranking authority.",
+   "score": 2
+  },
+  "Q17-k683": {
+   "position": 540,
+   "reason": "A concrete minimum metadata field set, mostly corroborating.",
+   "score": 1
+  },
+  "Q17-k684": {
+   "position": 11,
+   "reason": "Specific distinct status labels (draft, generated summary, approved policy, archived) though from an advisory article.",
+   "score": 2
+  },
+  "Q17-k685": {
+   "position": 508,
+   "reason": "Using source_system and owner for display and filtering is generic corroboration.",
+   "score": 1
+  },
+  "Q17-k687": {
+   "position": 471,
+   "reason": "A four-component per-chunk confidence score is a specific scoring design.",
+   "score": 2
+  },
+  "Q17-k688": {
+   "position": 560,
+   "reason": "Source metadata (system, object, record ID) per contributor is a specific provenance tagging detail, though fairly standard.",
+   "score": 2
+  },
+  "Q17-k689": {
+   "position": 244,
+   "reason": "A per-run confidence log recording source, gap found and resolution status is a specific operational practice for monitoring agents.",
+   "score": 2
+  },
+  "Q17-k690": {
+   "position": 173,
+   "reason": "Combining relevance and provenance to decide whether to synthesize is somewhat generic and has no specifics.",
+   "score": 1
+  },
+  "Q17-k691": {
+   "position": 103,
+   "reason": "Describes a confidence flag that routes to human review during index updates, but it is a vendor description without data.",
+   "score": 1
+  },
+  "Q17-k692": {
+   "position": 271,
+   "reason": "A vendor marketing claim of per-response confidence scores, with no data.",
+   "score": 0
+  },
+  "Q17-k693": {
+   "position": 350,
+   "reason": "This is a generic vendor-blog list of recommended metadata fields with no evidence that a team used them.",
+   "score": 1
+  },
+  "Q17-k695": {
+   "position": 285,
+   "reason": "Generic domain trust scoring without specifics.",
+   "score": 1
+  },
+  "Q17-k696": {
+   "position": 123,
+   "reason": "Merge-confidence metadata comes from MDM and relates only tangentially to agent knowledge-base tags.",
+   "score": 1
+  },
+  "Q17-k697": {
+   "position": 33,
+   "reason": "Notion property setup is a minor corroborating example.",
+   "score": 1
+  },
+  "Q17-k698": {
+   "position": 158,
+   "reason": "This is a generic recommendation to add authority labels, with no data behind it.",
+   "score": 1
+  },
+  "Q17-k699": {
+   "position": 87,
+   "reason": "Describes vendor observability of cited sources without any tag scheme.",
+   "score": 1
+  },
+  "Q17-k70": {
+   "position": 95,
+   "reason": "A concrete enforcement design in which agents see only PUBLISHED, human-approved items is architecture-relevant.",
+   "score": 2
+  },
+  "Q17-k700": {
+   "position": 82,
+   "reason": "Defines a generic observability concept that is not about entry tagging.",
+   "score": 1
+  },
+  "Q17-k701": {
+   "position": 415,
+   "reason": "This is a generic recommendation to carry metadata such as source authority with chunks.",
+   "score": 1
+  },
+  "Q17-k702": {
+   "position": 484,
+   "reason": "Treating missing sensitivity and validation-date fields as a governance failure is a specific enforcement practice.",
+   "score": 2
+  },
+  "Q17-k703": {
+   "position": 326,
+   "reason": "Specific freshness decay threshold of two years is a concrete parameter.",
+   "score": 2
+  },
+  "Q17-k704": {
+   "position": 612,
+   "reason": "Attaching validation-quality metadata (shape version, result, severity, time) is a specific design detail.",
+   "score": 2
+  },
+  "Q17-k705": {
+   "position": 283,
+   "reason": "A workflow in which low-confidence flags feed the documentation backlog, corroborating a common practice.",
+   "score": 1
+  },
+  "Q17-k706": {
+   "position": 497,
+   "reason": "Appending an incompleteness note is a minor user-facing confidence signal.",
+   "score": 1
+  },
+  "Q17-k707": {
+   "position": 311,
+   "reason": "Generic list of recommended metadata fields from an article.",
+   "score": 1
+  },
+  "Q17-k708": {
+   "position": 251,
+   "reason": "Attribution in edit history is a minor provenance feature.",
+   "score": 1
+  },
+  "Q17-k709": {
+   "position": 12,
+   "reason": "Generic recommendation for confidence-based routing without data.",
+   "score": 1
+  },
+  "Q17-k710": {
+   "position": 357,
+   "reason": "It points to a specific published standard with 22 fields in source, provenance and use groups that teams could adopt as a header.",
+   "score": 2
+  },
+  "Q17-k711": {
+   "position": 537,
+   "reason": "Generic advice not to let AI summaries become authoritative.",
+   "score": 1
+  },
+  "Q17-k712": {
+   "position": 17,
+   "reason": "Lineage references are tangentially provenance-related but the finding is generic.",
+   "score": 1
+  },
+  "Q17-k713": {
+   "position": 66,
+   "reason": "Vendor claim of reliability scores and claim attribution, offered without specifics or data.",
+   "score": 1
+  },
+  "Q17-k714": {
+   "position": 347,
+   "reason": "Specific confidence threshold of 0.65 for halting is a concrete parameter.",
+   "score": 2
+  },
+  "Q17-k715": {
+   "position": 40,
+   "reason": "Standard W3C provenance vocabulary offers a concrete tagging basis.",
+   "score": 2
+  },
+  "Q17-k716": {
+   "position": 582,
+   "reason": "This tags the final response rather than knowledge-base entries, so it is minor relevance.",
+   "score": 1
+  },
+  "Q17-k717": {
+   "position": 38,
+   "reason": "Fragment tags of source ID, version, review date and scope are specific but corroborating.",
+   "score": 1
+  },
+  "Q17-k718": {
+   "position": 8,
+   "reason": "Argument for labeling uncertainty in the corpus, a general recommendation.",
+   "score": 1
+  },
+  "Q17-k719": {
+   "position": 584,
+   "reason": "This is a generic description of lineage as provenance.",
+   "score": 1
+  },
+  "Q17-k72": {
+   "position": 106,
+   "reason": "A concrete minimum provenance metadata set, including a content hash, that teams could adopt directly.",
+   "score": 2
+  },
+  "Q17-k720": {
+   "position": 536,
+   "reason": "A verification property that steers which content the AI prefers is a specific first-hand practice.",
+   "score": 2
+  },
+  "Q17-k721": {
+   "position": 353,
+   "reason": "This is a vendor product claim about confidence-based review routing, with no thresholds or data.",
+   "score": 1
+  },
+  "Q17-k722": {
+   "position": 198,
+   "reason": "Showing cosine, BM25, and confidence scores that gate prompt inclusion is a specific UI and gating detail.",
+   "score": 2
+  },
+  "Q17-k723": {
+   "position": 42,
+   "reason": "Per-attribute provenance with confidence via PROV-O largely corroborates k41.",
+   "score": 1
+  },
+  "Q17-k724": {
+   "position": 570,
+   "reason": "It is a generic statement that traceability supports governance.",
+   "score": 1
+  },
+  "Q17-k725": {
+   "position": 14,
+   "reason": "Canonical vs secondary source marking with owner and update process is a specific useful tag scheme.",
+   "score": 2
+  },
+  "Q17-k726": {
+   "position": 595,
+   "reason": "A human approval gate relates to the review workflow but is not a source or confidence tag.",
+   "score": 1
+  },
+  "Q17-k727": {
+   "position": 72,
+   "reason": "Lists generic metadata dimensions that are unrelated to source or confidence.",
+   "score": 0
+  },
+  "Q17-k728": {
+   "position": 638,
+   "reason": "Sensitivity labels assigned before indexing are about access, not source or confidence.",
+   "score": 1
+  },
+  "Q17-k729": {
+   "position": 351,
+   "reason": "Inline [Source N] citation badges are a common, minor answer-side attribution practice.",
+   "score": 1
+  },
+  "Q17-k73": {
+   "position": 502,
+   "reason": "Default Verified with 'Does not expire' is a notable product default that affects how far verification tags can be trusted.",
+   "score": 2
+  },
+  "Q17-k730": {
+   "position": 487,
+   "reason": "Definition-version metadata is a modest but distinct design detail.",
+   "score": 1
+  },
+  "Q17-k731": {
+   "position": 18,
+   "reason": "Specific practice of tagging the fragment used per answer to correlate content with outcomes.",
+   "score": 2
+  },
+  "Q17-k732": {
+   "position": 206,
+   "reason": "Comparing a recency score against a configured threshold for time-sensitive queries is a specific design detail, though it is vendor-described and has no data.",
+   "score": 2
+  },
+  "Q17-k74": {
+   "position": 503,
+   "reason": "A generic temporal metadata recommendation, although the explicit staleness threshold adds a little.",
+   "score": 1
+  },
+  "Q17-k75": {
+   "position": 336,
+   "reason": "Generic guide recommendation for metadata fields traveling with content.",
+   "score": 1
+  },
+  "Q17-k76": {
+   "position": 70,
+   "reason": "Specifies updated_at as source change time rather than ingest time, plus freshness_window_days, a useful precise detail.",
+   "score": 2
+  },
+  "Q17-k77": {
+   "position": 476,
+   "reason": "Inline [Source: title] citation tagging is a common, minor practice.",
+   "score": 1
+  },
+  "Q17-k79": {
+   "position": 49,
+   "reason": "Backend engine tag is trivia, not knowledge source or confidence.",
+   "score": 0
+  },
+  "Q17-k80": {
+   "position": 234,
+   "reason": "Pinecone's argument for field-level source and confidence is a reasonable but generic vendor recommendation without data.",
+   "score": 1
+  },
+  "Q17-k81": {
+   "position": 493,
+   "reason": "Source-system tag for origin filtering is a common, minor detail.",
+   "score": 1
+  },
+  "Q17-k82": {
+   "position": 630,
+   "reason": "Notes that connected external sources have no verification status by default; a minor but practical caveat.",
+   "score": 1
+  },
+  "Q17-k83": {
+   "position": 261,
+   "reason": "A generic recommendation about access tags that does not address source or confidence.",
+   "score": 0
+  },
+  "Q17-k84": {
+   "position": 1,
+   "reason": "Specific mechanism using reranker score as confidence tag with a concrete default threshold of 1.5, actionable for architecture.",
+   "score": 2
+  },
+  "Q17-k86": {
+   "position": 431,
+   "reason": "A deprecated flag used for soft-delete is a minor and common pattern.",
+   "score": 1
+  },
+  "Q17-k87": {
+   "position": 563,
+   "reason": "Checking [Source: ...] tags programmatically against retrieved titles is a concrete validation practice for source tags.",
+   "score": 2
+  },
+  "Q17-k89": {
+   "position": 262,
+   "reason": "A concrete design in which the output is tagged ANSWERED with a confidence or REFUSED with insufficient_verified_knowledge.",
+   "score": 2
+  },
+  "Q17-k9": {
+   "position": 233,
+   "reason": "Cognigy source tags steer search to relevant sources, which is vendor feature description with limited relevance to confidence.",
+   "score": 1
+  },
+  "Q17-k91": {
+   "position": 108,
+   "reason": "A generic point that version numbers help qualify retrieved content.",
+   "score": 1
+  },
+  "Q17-k92": {
+   "position": 250,
+   "reason": "Shows verification status being surfaced at every point of use, including AI answers, which is a concrete but vendor-described practice.",
+   "score": 1
+  },
+  "Q17-k93": {
+   "position": 561,
+   "reason": "Structural context tags concern chunk hierarchy rather than source or confidence, so they are only tangential.",
+   "score": 1
+  },
+  "Q17-k95": {
+   "position": 512,
+   "reason": "A specific conflict-handling design that keeps both versions and marks the authoritative one with a canonical:true flag.",
+   "score": 2
+  },
+  "Q17-k96": {
+   "position": 145,
+   "reason": "Judge-assigned confidence and verdict with a concrete abstention threshold is a specific design detail.",
+   "score": 2
+  },
+  "Q17-k98": {
+   "position": 414,
+   "reason": "It is a specific design rule requiring at least one typed evidence URI before an item can become VERIFIED.",
+   "score": 2
+  },
+  "Q17-k99": {
+   "position": 318,
+   "reason": "Typed null as low-confidence signal is a minor vendor feature detail.",
+   "score": 1
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "arm_id": "parallel.research.pro",
+ "async_run_handle": "trun_f1587b6a22ba4a2997323f0fa4cc9ec8",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v1/tasks/runs"
+    },
+    "response": {
+     "processor": "pro",
+     "run": {
+      "processor": "pro",
+      "status": "completed"
+     },
+     "status": "completed"
+    }
+   }
+  ],
+  "usd": 0.1
+ },
+ "date": "2026-12-14",
+ "ended_at": "2026-12-14T13:43:54.325985Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [],
+ "latency_ms": 76179.9,
+ "notices": null,
+ "profile_sha256": "e347356eb305b46d722511e8532cecf9c1b6c3bd73f7d8fffd1d3bd84c4aa48f",
+ "question_id": "Q17",
+ "request": {
+  "body": {
+   "input": "Research question: What tags have teams used to show the source or confidence level of knowledge-base entries supplied to AI agents?\n\nSearch the web as needed and read primary sources such as engineering posts, documentation, talks, papers, filings, and code. Use credible independent reporting where it adds evidence. Run further searches to investigate material gaps or conflicting evidence. Look for specific facts that answer the question, including mechanisms, components, design decisions, measured results, and reported problems or failure modes. Report every distinct supported finding with enough context to verify it against its cited page. Identify who or what it concerns, what happened or how it works, when it applies, and any relevant numbers with their units. Cite the URL of the page that supports each finding. Say when a detail is not publicly disclosed.\n\nOnly use sources published on or after 2025-12-14.",
+   "processor": "pro",
+   "task_spec": {
+    "output_schema": {
+     "type": "auto"
+    }
+   }
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/tasks/runs"
+ },
+ "reservation_id": "87560e3b3f3c4c5a95b5c73446b23a88",
+ "response": {
+  "chars": 233335,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T13:42:38.145727Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "submission_accepted": true,
+ "vendor_stop": {
+  "status": "completed"
+ },
+ "version": "insight-run-v6",
+ "warnings": [
+  {
+   "message": "enable_events unset for pro. Setting to true by default. Consider setting to false explicitly if you do not want to track events for streaming.",
+   "type": "warning"
+  }
+ ]
+}

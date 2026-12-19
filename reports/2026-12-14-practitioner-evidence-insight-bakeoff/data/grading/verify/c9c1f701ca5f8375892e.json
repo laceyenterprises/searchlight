@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "df1e7fb42fc27c25",
+ "resolved_url": "https://newslabs.io/blog/ai-byline-trust-study",
+ "url": "https://newslabs.io/blog/ai-byline-trust-study",
+ "verdicts": {
+  "In the NewsLabs experiment, credibility scores were 5.78/7 with a journalist's name alone, 5.73 with 'with NewsLabs AI', and 5.73 with 'created by AI'.": 1,
+  "In the NewsLabs reading-intention analysis (n = 675), 38%, 38%, and 39% across the three bylines said they would read to the end.": 1,
+  "In the NewsLabs study, even with the journalist-only byline, 62% of readers believed AI had helped and 18% believed a human wrote the story alone.": 1,
+  "NewsLabs reported it could rule out a credibility penalty larger than about 0.2 points and found no significant penalty in any country.": 1,
+  "NewsLabs' seven-country experiment randomly assigned 679 adults in Croatia, Italy, Germany, France, Spain, the UK, and the U.S. to one of three bylines on a mobile news page about a new bus timetable.": 1,
+  "The NewsLabs online panel skewed younger, more educated, and more comfortable with AI than the general adult population.": 1
+ },
+ "version": "insight-verify-v4"
+}

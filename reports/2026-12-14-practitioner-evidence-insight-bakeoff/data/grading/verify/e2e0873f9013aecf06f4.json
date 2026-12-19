@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "7e81f9f1073dead4",
+ "resolved_url": "https://learn.microsoft.com/en-us/agents/center-of-excellence/measure-report-value",
+ "url": "https://learn.microsoft.com/en-us/agents/center-of-excellence/measure-report-value",
+ "verdicts": {
+  "Microsoft's guidance recommends capturing a pre-rollout baseline (cycle time, cost, error rate, or hours spent) as the before-state for comparison, since later numbers without a baseline are guesses.": 1,
+  "Microsoft's guidance recommends keeping a comparison group by leaving part of the population on the old way of working, to isolate the agent's effect from other concurrent changes.": 1,
+  "Microsoft's guidance recommends keeping a comparison group, leaving part of the population on the old way of working, to isolate an agent's effect from other concurrent changes when measuring business value.": 1,
+  "Microsoft's guidance recommends using a pre-rollout baseline (cycle time, cost, error rate, or hours spent) as the before-and-after comparison for measuring agent business value.": 1,
+  "Without a pre-rollout baseline, later business-value numbers are considered a guess.": 1
+ },
+ "version": "insight-verify-v4"
+}

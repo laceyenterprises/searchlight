@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "b22649f77d2450e0",
+ "resolved_url": "https://www.glean.com/blog/enterprise-search-evaluation-2026",
+ "url": "https://www.glean.com/blog/enterprise-search-evaluation-2026",
+ "verdicts": {
+  "Glean's human enterprise-search comparison showed citations next to answers so graders could verify factual claims, across about 280 queries.": 1
+ },
+ "version": "insight-verify-v4"
+}

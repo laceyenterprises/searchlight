@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "e9a42eafa5707355",
+ "resolved_url": "https://www.opb.org/ai-policy/",
+ "url": "https://www.opb.org/ai-policy/",
+ "verdicts": {
+  "OPB assigns accountability for AI-assisted work to its journalists, who remain responsible for every story published, rather than to the AI tools.": 1,
+  "OPB does not publish AI-generated information without human fact-checking, and keeps journalists fully responsible for the accuracy of published content, including AI-supported material.": 1,
+  "OPB requires that all AI-generated or AI-assisted material be reviewed, verified and approved by OPB journalists and editors before publication.": 1,
+  "OPB states that AI does not make editorial decisions; it may only help with tasks such as research, transcription or data analysis.": 1,
+  "When OPB uses AI in reporting, it reviews outputs for missing context and misleading framing, relying on original reporting, diverse sourcing and editorial judgment.": 1
+ },
+ "version": "insight-verify-v4"
+}

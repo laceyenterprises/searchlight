@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "ffd434b5ac224ba4",
+ "resolved_url": "https://arxiv.org/abs/2610.07003",
+ "url": "https://arxiv.org/abs/2610.07003",
+ "verdicts": {
+  "In the interview-agent study, after adjusting for reviewer effects, estimated reliability rose 0.53 standard deviations from March to August 2026.": 1,
+  "In the interview-agent study, trainers scored 2,611 completed production interviews, and two reviewers assessing the same batches differed by 0.79 standard deviations on the composite score.": 0
+ },
+ "version": "insight-verify-v4"
+}

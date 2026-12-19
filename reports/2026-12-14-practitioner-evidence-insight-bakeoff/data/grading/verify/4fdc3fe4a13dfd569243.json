@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "f7168abac14aa8e8",
+ "resolved_url": "https://help.gohighlevel.com/support/solutions/articles/155000007824-how-ai-agents-use-the-knowledge-base-tool-to-answer-customer-inquiries",
+ "url": "https://help.gohighlevel.com/support/solutions/articles/155000007824-how-ai-agents-use-the-knowledge-base-tool-to-answer-customer-inquiries",
+ "verdicts": {
+  "HighLevel positions the Knowledge Base Tool as grounding agent answers in stored business content rather than unsupported assumptions.": 1,
+  "HighLevel says testing confirms the agent can find and use the selected Knowledge Base content correctly, and reveals whether the instruction is too broad, too narrow, or missing context.": 1,
+  "HighLevel's Agent Studio FAQ advises checking that the Knowledge Base Tool works by comparing the agent's answers to the source content.": 1,
+  "HighLevel's Agent Studio documents testing the Knowledge Base Tool by running a test conversation and asking a question that the selected Knowledge Base should answer.": 1,
+  "HighLevel's Agent Studio gives an example test: for a Knowledge Base with refrigerator product information, ask about the price of a Samsung refrigerator and expect the agent to search the Knowledge Base and answer from its content.": 1,
+  "HighLevel's Agent Studio says testing can reveal whether the tool instruction is too broad, too narrow, or missing important context.": 1,
+  "HighLevel's Agent Studio testing includes asking an unrelated question to check that the agent does not overuse the Knowledge Base.": 1,
+  "HighLevel's Agent Studio testing procedure has the tester confirm that the agent's response matches the Knowledge Base content.": 1,
+  "HighLevel's Knowledge Base Tool documentation recommends testing by asking questions that should be answered from the selected Knowledge Base and comparing the response to the source content.": 1,
+  "HighLevel's test procedure for the Knowledge Base Tool involves running a test conversation and asking a question that the selected Knowledge Base should answer.": 1,
+  "HighLevel's testing workflow ends with saving the configuration and testing again, indicating an iterative approach to refining the agent.": 1,
+  "In HighLevel's Agent Studio, testers adjust the tool instruction if the agent uses the Knowledge Base too often or not often enough, then save and retest.": 1
+ },
+ "version": "insight-verify-v4"
+}

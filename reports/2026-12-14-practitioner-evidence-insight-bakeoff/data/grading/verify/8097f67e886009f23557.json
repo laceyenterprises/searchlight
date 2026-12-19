@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "86297a5ae771f6ee",
+ "resolved_url": "https://twarx.com/case-studies/klarna-openai-customer-service-ai-assistant",
+ "url": "https://twarx.com/case-studies/klarna-openai-customer-service-ai-assistant",
+ "verdicts": {
+  "Amplitude's example holdout withholds a campaign message from 10% of the target cohort to serve as a global control group (a campaign example, not an AI agent).": 0,
+  "In Amplitude's A/B test example, Intercom tag data is ingested under the event name [Intercom] user.tag.created to separate recipients from holdout.": 0
+ },
+ "version": "insight-verify-v4"
+}

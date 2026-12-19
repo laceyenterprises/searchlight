@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "fa93ae49c7e446d4",
+ "resolved_url": "https://www.tsia.com/blog/ai-agent-roi",
+ "url": "https://www.tsia.com/blog/ai-agent-roi",
+ "verdicts": {
+  "Deepchecks defines counterfactual replay as re-running past production requests through the new agent and comparing against the baseline to estimate win/loss before rollout.": 0,
+  "Deepchecks describes a baseline model as a frozen reference point used to detect regressions and drift.": 0,
+  "Deepchecks recommends unbiased sampling, hidden hold-outs, and regular refreshes to avoid overfitting from repeated testing on fixed sets.": 0,
+  "Deepchecks' canary field telemetry method triggers automatic rollback when thresholds are broken.": 0
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "2c02a1695594de6b",
+ "resolved_url": "https://arxiv.org/html/2611.36401",
+ "url": "https://arxiv.org/html/2611.36401",
+ "verdicts": {
+  "A 60-session study found visible trust labels alone left attack success at 15% and 67% for two models, while runtime enforcement prevented planted-item success except when a simulated user approved a bad confirmation.": 1,
+  "The provenance-gated memory study expired untrusted entries after 20 sessions and propagated the least-trusted status when entries were merged.": 1
+ },
+ "version": "insight-verify-v4"
+}

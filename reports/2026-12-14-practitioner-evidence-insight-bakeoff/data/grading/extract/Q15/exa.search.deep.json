@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search.deep",
+ "cell_sha": "2a66ed396805bbe0",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "10-15% of demos could be attributed to LinkedIn across organic and paid content, compared to 2-3% 12 months earlier",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Qwilr reported that 10-15% of its demos could be attributed to LinkedIn across organic and paid content, up from 2-3% twelve months earlier.",
+   "url": "https://www.atlasdigital.co/case-studies/turning-thought-leadership-into-measurable-pipeline-growth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "this single content initiative directly resulted in:\n👤 25 qualified leads",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Vanderbuild founder Mateusz Sekta reported that a single LinkedIn post mapping 2,500+ Seed & Series A VCs in Europe directly resulted in 25 qualified leads.",
+   "url": "https://www.linkedin.com/posts/mateusz-sekta_vanderbuild-leadgeneration-contentmarketing-activity-7426992087553785859-38eL",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "this is four, four perfectly matching ICPs of target accounts.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In a case study, one LinkedIn post about a Fortune 500 financial services VP of engineering moving from REST to GraphQL led to engagement from four ICP-matching enterprise leads at financial services companies.",
+   "url": "https://blog.thormeier.co/p/case-study-4-enterprise-vp-leads-2f6",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Results: Total content-influenced pipeline exceeded €700K ARR, with €318K directly attributable to LinkedIn.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "mbold.io reported that JENTIS, an Austrian B2B SaaS company, generated €318K ARR in LinkedIn-attributed, directly sourced pipeline over a 6-month founder-led content engagement.",
+   "url": "https://mbold.io/jentis-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Total: $340K attributed within 60 days of the original post.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Koka Sexton's article reports that a single LinkedIn post from an executive was attributed with $340K in pipeline within 60 days of publication.",
+   "url": "https://visibilitycreatesopportunity.com/article-340k-pipeline.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Those interactions converted into 1,100 qualified leads, fueling $130K+ in vetted opportunities and $90K in annual recurring revenue.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Sprinklr and LinkedIn \"Proving the Power of Brand\" campaign, built on Best Answer content, converted audience interactions into 1,100 qualified leads.",
+   "url": "https://www.toprankmarketing.com/blog/bam-case-study-sprinklr-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "My LinkedIn post generated 167 demo booked and €1.7M in pipeline in under 4 weeks.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Michael H. reported that his single LinkedIn post, one of more than twenty creator posts in a Sales Tech's Creator-Led Growth campaign, generated 167 demo bookings and €1.7M in pipeline in under 4 weeks.",
+   "url": "https://www.linkedin.com/posts/mfhoffman_my-linkedin-post-generated-167-demo-booked-activity-7420118168217501697-NL_7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "6 qualified meetings booked",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Dylan Hey reported that a single LinkedIn post, written for a Creator-Led Growth company rather than his own business, led to 6 qualified meetings booked.",
+   "url": "https://www.linkedin.com/posts/dylanhey_last-week-one-of-my-posts-generated-240k-activity-7434507913802711040-jbNA",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Here's the exact content strategy that drove $2.8M in pipeline for cybersecurity firm AET Europe",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Niels van Melick's content strategy for cybersecurity firm AET Europe is reported (by the agency itself) to have driven $2.8M in pipeline.",
+   "url": "https://www.linkedin.com/posts/nielsvanmelick_heres-the-exact-content-strategy-that-drove-activity-7288170354059984897-fNdM",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Here's how we built a thought leadership content engine that generated $14M in pipeline for a B2B SaaS company",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A LinkedIn post by a content agency author reports that a thought leadership content engine generated $14M in pipeline for a B2B SaaS cybersecurity client selling $180k+ solutions over twelve months.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7388489630536380417",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Directly attributable LinkedIn SQLs rose by +102%",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Qwilr's directly attributable LinkedIn SQLs rose by 102% in the seven months after implementing the thought leadership strategy, compared with the prior seven months.",
+   "url": "https://www.atlasdigital.co/case-studies/turning-thought-leadership-into-measurable-pipeline-growth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "💰 $380,000 in potential deal value",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Vanderbuild reported that the same LinkedIn post generated $380,000 in potential deal value (pipeline).",
+   "url": "https://www.linkedin.com/posts/mateusz-sekta_vanderbuild-leadgeneration-contentmarketing-activity-7426992087553785859-38eL",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "this person turns out to be the CTO at Payve, which is a financial services company with 3,600 employees.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The post's lead-generating effect came from a reshare by the CTO of Payve, a financial services company with 3,600 employees, whose network of similar peers then commented.",
+   "url": "https://blog.thormeier.co/p/case-study-4-enterprise-vp-leads-2f6",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The contacts either referenced Thomas's posts as the reason they reached out or were engaged by sales following a social signal we tracked.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "JENTIS's content-sourced pipeline consisted of opportunities where contacts either cited the Co-Founder's posts as the reason for reaching out or were engaged by sales after a tracked social signal.",
+   "url": "https://mbold.io/jentis-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "$85K closed (referral), $120K closed (slow-burn), $135K in active pipeline from post-derived inbound.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The $340K broke down into an $85K closed referral deal, a $120K closed slow-burn inbound deal, and $135K in active pipeline.",
+   "url": "https://visibilitycreatesopportunity.com/article-340k-pipeline.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "fueling $130K+ in vetted opportunities and $90K in annual recurring revenue.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Sprinklr and LinkedIn campaign's 1,100 qualified leads fueled more than $130K in vetted opportunities and $90K in annual recurring revenue.",
+   "url": "https://www.toprankmarketing.com/blog/bam-case-study-sprinklr-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "94,000 impressions\n1,500 clicks\n167 demo booked",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Michael H.'s post reached 94,000 impressions and 1,500 clicks, producing 167 booked demos.",
+   "url": "https://www.linkedin.com/posts/mfhoffman_my-linkedin-post-generated-167-demo-booked-activity-7420118168217501697-NL_7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "→ €240K pipeline generated",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Dylan Hey reported that one organic LinkedIn post generated €240K in pipeline.",
+   "url": "https://www.linkedin.com/posts/dylanhey_last-week-one-of-my-posts-generated-240k-activity-7434507913802711040-jbNA",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "After 2 months, we started running LinkedIn Thought Leader Ads to promote the best-performing LinkedIn posts to their target accounts.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "After two months of organic posting on the AET Europe company page and interviewees' personal profiles, the team ran LinkedIn Thought Leader Ads to promote the best-performing posts to target accounts.",
+   "url": "https://www.linkedin.com/posts/nielsvanmelick_heres-the-exact-content-strategy-that-drove-activity-7288170354059984897-fNdM",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Twelve months later:\n📈 +$14M in pipeline",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The agency's B2B SaaS client reported +$14M in pipeline twelve months after launching a thought leadership program built on executive and subject matter expert interviews.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7388489630536380417",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn-influenced pipeline activity increased by +237%",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Qwilr's LinkedIn-influenced pipeline activity increased by 237% in the seven months after the strategy was implemented versus the previous seven months.",
+   "url": "https://www.atlasdigital.co/case-studies/turning-thought-leadership-into-measurable-pipeline-growth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The post generated over 138,000 views and had impressive engagement",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Vanderbuild's post reached over 138,000 views, 1,300 likes, 2,600 comments and 89,000+ unique users, which was the top-of-funnel attention behind the reported leads.",
+   "url": "https://www.linkedin.com/posts/mateusz-sekta_vanderbuild-leadgeneration-contentmarketing-activity-7426992087553785859-38eL",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there’s probably only 5,000 companies in the world who could buy their product. They have, like, a, you know, super large ACV, around half a million",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The company in the case study sells to a niche of roughly 5,000 potential buyer companies worldwide, with an ACV of around $500K, making each ICP lead highly valuable.",
+   "url": "https://blog.thormeier.co/p/case-study-4-enterprise-vp-leads-2f6",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These are not all active deals. They are accounts that content has warmed over six months through profile visits, post engagement, follows, and connections.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "mbold.io reported JENTIS content-influenced pipeline exceeding €700K ARR, based on ICP-matched accounts that engaged with LinkedIn content; these are estimated deal values, not all active deals.",
+   "url": "https://mbold.io/jentis-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They hadn't seen a single inbound lead from LinkedIn in the first eight weeks.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The executive saw no inbound leads from LinkedIn in the first eight weeks of consistent activity, which the author describes as normal infrastructure-building before pipeline.",
+   "url": "https://visibilitycreatesopportunity.com/article-340k-pipeline.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A single LinkedIn carousel post became a breakout hit, delivering a 5.24% engagement rate – 3.7x higher than the platform benchmark for B2B campaigns.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A single LinkedIn carousel post in the Sprinklr and LinkedIn campaign achieved a 5.24% engagement rate, 3.7x higher than the platform benchmark for B2B campaigns.",
+   "url": "https://www.toprankmarketing.com/blog/bam-case-study-sprinklr-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Click to lead: 11%\nCPL: ~€5\nProduct ACV: €10K+",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Sales Tech campaign reported a click-to-lead rate of 11%, a cost per lead of about €5, and a product ACV of €10K+.",
+   "url": "https://www.linkedin.com/posts/mfhoffman_my-linkedin-post-generated-167-demo-booked-activity-7420118168217501697-NL_7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "→ 10.8K impressions\n→ 76 comments\n→ 213 clicks",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The organic post drew 10.8K impressions, 76 comments and 213 clicks, per Dylan Hey.",
+   "url": "https://www.linkedin.com/posts/dylanhey_last-week-one-of-my-posts-generated-240k-activity-7434507913802711040-jbNA",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Using LinkedIn ads data, we identified 150 highly engaged companies—giving the sales team a targeted list to start conversations and book calls.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Using LinkedIn ads data, the team identified 150 highly engaged companies, giving AET Europe's sales team a targeted list for conversations and booking calls.",
+   "url": "https://www.linkedin.com/posts/nielsvanmelick_heres-the-exact-content-strategy-that-drove-activity-7288170354059984897-fNdM",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Gating our content isn't working like it used to. We need a new approach to get more qualified leads,” a CMO told me.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A CMO told the post author that gated content was no longer producing qualified leads as well as it used to, prompting a shift to thought leadership content.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7388489630536380417",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Total LinkedIn spend increased by just 7%, demonstrating strong efficiency gains.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Qwilr increased total LinkedIn spend by only 7% while achieving these gains in pipeline and SQLs.",
+   "url": "https://www.atlasdigital.co/case-studies/turning-thought-leadership-into-measurable-pipeline-growth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Everyone who engaged didn’t just receive a link. We initiated intentional, 1:1 conversations",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Vanderbuild converted engagement into leads by starting intentional 1:1 conversations with everyone who engaged, rather than only sending a link.",
+   "url": "https://www.linkedin.com/posts/mateusz-sekta_vanderbuild-leadgeneration-contentmarketing-activity-7426992087553785859-38eL",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it’s actually not that great. ... and it’s actually below the average of, of the post that we’ve been creating",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The lead-generating post performed below the account's average on engagement; it was not the top-performing post by impressions or likes.",
+   "url": "https://blog.thormeier.co/p/case-study-4-enterprise-vp-leads-2f6",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Deal values estimated based on typical contract sizes for accounts of similar scale and industry. Calculated using the conservative end of estimated deal ranges.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "JENTIS's content-influenced pipeline figure used estimated deal values from typical contract sizes, taking the conservative end of the estimated ranges.",
+   "url": "https://mbold.io/jentis-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They had been posting twice a week consistently, engaging thoughtfully with their ICP's content, and building a network of 600+ first-degree connections",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The pipeline-generating post came after four months of program participation, with twice-weekly posting and a network of 600+ first-degree connections in the target segment.",
+   "url": "https://visibilitycreatesopportunity.com/article-340k-pipeline.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the content reached more than 4.6 million targeted impressions and drove 31,000+ engagements from senior decision-makers",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Sprinklr and LinkedIn campaign reached more than 4.6 million targeted impressions and drove 31,000+ engagements from senior decision-makers across organic and paid channels.",
+   "url": "https://www.toprankmarketing.com/blog/bam-case-study-sprinklr-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CPM: €9.17\nCPC: €0.57\nCTR: 1.60%",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The campaign's reported ad metrics were a CPM of €9.17, a CPC of €0.57, and a CTR of 1.60%.",
+   "url": "https://www.linkedin.com/posts/mfhoffman_my-linkedin-post-generated-167-demo-booked-activity-7420118168217501697-NL_7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CPM: €35.14\n→ CTR: 1.53%\n→ CPC: €1.82\n→ CPL: €63.33",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Dylan Hey reported performance metrics for the post of CPM €35.14, CTR 1.53%, CPC €1.82 and CPL €63.33.",
+   "url": "https://www.linkedin.com/posts/dylanhey_last-week-one-of-my-posts-generated-240k-activity-7434507913802711040-jbNA",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "After 3 months, we launched an employee advocacy program to turn 6 other subject matter experts into a powerful organic marketing channel",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "After 3 months, AET Europe launched an employee advocacy program turning 6 other subject matter experts into an organic channel, reusing previously created content.",
+   "url": "https://www.linkedin.com/posts/nielsvanmelick_heres-the-exact-content-strategy-that-drove-activity-7288170354059984897-fNdM",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Created 1 long-form article, 6 video clips, 8 LinkedIn posts, and 1 newsletter from each interview.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The program published content on the personal LinkedIn profiles of 2 executives and 2 subject matter experts plus the company page, and each monthly interview yielded 1 long-form article, 6 video clips, 8 LinkedIn posts and 1 newsletter.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7388489630536380417",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fibbler to track incremental pipeline influence and revenue contribution, and Hubspot to report on directly attributable LinkedIn SQLs",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Qwilr used HubSpot to report on directly attributable LinkedIn SQLs, and Fibbler to track incremental pipeline influence and revenue contribution.",
+   "url": "https://www.atlasdigital.co/case-studies/turning-thought-leadership-into-measurable-pipeline-growth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "15% of them were interested enough to leave us their email and sign up\nso we have an extra 150 newsletter subscribers!",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Vanderbuild invited ICP-qualified people who engaged with the post to its newsletter, and 15% signed up, yielding about 150 extra subscribers.",
+   "url": "https://www.linkedin.com/posts/mateusz-sekta_vanderbuild-leadgeneration-contentmarketing-activity-7426992087553785859-38eL",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we posted 50 pieces of content and we got 250,000 impressions in total, so roughly 5,000 impressions per post.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Over six months the company posted 50 pieces of content and got 250,000 impressions, about 5,000 impressions per post.",
+   "url": "https://blog.thormeier.co/p/case-study-4-enterprise-vp-leads-2f6",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Once they passed a certain threshold they were handed over to Sales for intent based outbound.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In the JENTIS program, leads were harvested from LinkedIn, ICP-qualified, and engagement-scored; those passing a threshold were handed to sales for intent-based outbound.",
+   "url": "https://mbold.io/jentis-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Eight of the first fifteen comments were from VPs of Sales and CROs at mid-market SaaS companies",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The post reached 4,200 impressions in 24 hours and drew high-quality comments, with eight of the first fifteen from VPs of Sales and CROs at mid-market SaaS companies.",
+   "url": "https://visibilitycreatesopportunity.com/article-340k-pipeline.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Across organic and paid channels, the content reached more than 4.6 million targeted impressions",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The reported lead results for the Sprinklr and LinkedIn campaign came from combined organic and paid channels, so they are not attributed to organic posts alone.",
+   "url": "https://www.toprankmarketing.com/blog/bam-case-study-sprinklr-linkedin/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Once a post proves it works organically, scale it with Thought Leader Ads to keep reaching the right audience while controlling CPL",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The campaign's strategy was to activate creators trusted by the ICP, scale organically proven posts with Thought Leader Ads to control CPL, and run warm outbound to people who liked or commented.",
+   "url": "https://www.linkedin.com/posts/mfhoffman_my-linkedin-post-generated-167-demo-booked-activity-7420118168217501697-NL_7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it will be amplified with Thought Leadership Ad",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Dylan Hey said that, having proven performance organically, the post would be amplified with Thought Leadership Ads, targeted at an ICP audience, and followed by outreach to people who engaged.",
+   "url": "https://www.linkedin.com/posts/dylanhey_last-week-one-of-my-posts-generated-240k-activity-7434507913802711040-jbNA",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "From a 1-hour interview, we typically produce: ➝ 1 long-form article ➝ 5 video clips ➝ 8 LinkedIn posts ➝ 1 newsletter",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "From a single 1-hour expert interview, the agency typically produces one article, five video clips, eight LinkedIn posts and one newsletter.",
+   "url": "https://www.linkedin.com/posts/nielsvanmelick_heres-the-exact-content-strategy-that-drove-activity-7288170354059984897-fNdM",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Shared monthly lists of highly engaged companies from Thought Leader Ads with the sales team to help them book meetings.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The client's sales team received monthly lists of highly engaged companies from LinkedIn Thought Leader Ads to help book meetings, so pipeline results involved paid amplification, not purely organic posting.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7388489630536380417",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the team was struggling to see a correlation between the surface level content performance and acquisition/revenue outcomes.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Before the engagement, Qwilr's LinkedIn content generated high engagement (likes, comments, shares) but the team struggled to correlate it with acquisition or revenue outcomes.",
+   "url": "https://www.atlasdigital.co/case-studies/turning-thought-leadership-into-measurable-pipeline-growth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Focused advisory discussions\n- Tailored proposals addressing specific needs\n- Strategic introductions that extend beyond a single deal",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Vanderbuild reported that the post's conversations progressed to advisory discussions, tailored proposals and strategic introductions.",
+   "url": "https://www.linkedin.com/posts/mateusz-sekta_vanderbuild-leadgeneration-contentmarketing-activity-7426992087553785859-38eL",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "So in terms of business pipeline, this didn’t really do much for them.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The best-performing post (60,000 impressions, 440 likes), a building-in-public offsite story, produced little business pipeline, mostly attracting job inquiries from engineers.",
+   "url": "https://blog.thormeier.co/p/case-study-4-enterprise-vp-leads-2f6",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "~1 hour\nPer week for content creation by the CEO",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The JENTIS CEO spent about 1 hour per week on content creation to achieve these results.",
+   "url": "https://mbold.io/jentis-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That referral conversation turned into a 90-day engagement at $85K.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Two DM conversations from the post became introductory calls within a week; one commenter who did not buy forwarded the post to a peer, producing an $85K engagement.",
+   "url": "https://visibilitycreatesopportunity.com/article-340k-pipeline.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a custom survey of more than 600 enterprise marketing leaders across North America and Europe.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Sprinklr and LinkedIn campaign was anchored in a custom survey of more than 600 enterprise marketing leaders across North America and Europe.",
+   "url": "https://www.toprankmarketing.com/blog/bam-case-study-sprinklr-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I was contacted to promote a Sales Tech as part of a larger Creator-Led Growth strategy.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The results came from a paid-creator campaign with Thought Leader Ads, so they do not isolate purely organic thought-leadership posts. The author was contacted to promote a Sales Tech, and the post ends in a call to action for a CLG solution.",
+   "url": "https://www.linkedin.com/posts/mfhoffman_my-linkedin-post-generated-167-demo-booked-activity-7420118168217501697-NL_7",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Also curious how you are measuring pipeline generated from LI posts?",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A commenter (Elizabeth Donovan) questioned how pipeline generated from LinkedIn posts is measured, and the post itself does not explain the attribution method.",
+   "url": "https://www.linkedin.com/posts/dylanhey_last-week-one-of-my-posts-generated-240k-activity-7434507913802711040-jbNA",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every 6 months, we interview 7+ customers and analyze 15+ sales call recordings to identify common pain points and objections.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The agency grounds content in customer research every 6 months, interviewing 7+ customers and analyzing 15+ sales call recordings.",
+   "url": "https://www.linkedin.com/posts/nielsvanmelick_heres-the-exact-content-strategy-that-drove-activity-7288170354059984897-fNdM",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "+181% follower growth on LinkedIn personal profiles\n📈 +77% follower growth on LinkedIn company page",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The client's LinkedIn personal profile followers grew 181% and company page followers grew 77% over twelve months.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7388489630536380417",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q15"
+}

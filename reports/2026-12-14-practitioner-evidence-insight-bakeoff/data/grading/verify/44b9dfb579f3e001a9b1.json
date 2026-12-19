@@ -1,0 +1,21 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "3410ecf8cf90f81d",
+ "resolved_url": "https://papers.ssrn.com/sol3/papers.cfm",
+ "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7086474",
+ "verdicts": {
+  "In Lee's experiment, a mild label (\"AI-assisted, editorially reviewed\") significantly lowered perceived credibility of the same news article relative to no label (4.55 vs 4.75 on a seven-point scale, p = 0.01).": null,
+  "In Lee's experiment, the strong label (\"AI-generated, editorially reviewed\") did not significantly reduce credibility (4.71), roughly equal to the no-label condition.": null,
+  "In a Korean national quota-sampled survey experiment (n = 923), a mild \"AI-assisted, editorially reviewed\" label significantly lowered perceived credibility of the same news article relative to no label (4.55 vs 4.75 on a seven-point scale, p = 0.01).": null,
+  "Support for a mandatory AI-labelling policy was high in every arm (about 5.7 of 7) and only marginally responsive to the label shown.": null,
+  "Support for a mandatory-labelling policy was high in every arm (about 5.7 of 7) and only marginally responsive to which label was shown.": null,
+  "The credibility effect of AI labelling was small (η² = 0.01) but robust, and was concentrated on trust, accuracy, and fairness judgments.": null,
+  "The credibility effect of AI labels was small (η² = 0.01) but robust, and concentrated on trust, accuracy, and fairness judgments.": null,
+  "The experiment found that label intensity affected perceived credibility non-monotonically, so the ambiguous \"AI-assisted\" label eroded credibility more than the explicit \"AI-generated\" label.": null,
+  "The strong \"AI-generated, editorially reviewed\" label did not reduce perceived credibility relative to no label (4.71, approximately equal to no label), so the effect of label intensity was not monotonic.": null,
+  "The study used a three-arm experiment (no label, mild label, strong label) embedded in a nationally quota-sampled survey of 923 Korean adults, using the same news article across arms.": null,
+  "The study was a three-arm experiment in which the same news article carried no label, a mild label, or a strong label, embedded in a nationally quota-sampled survey of 923 Korean adults.": null,
+  "Willingness to pay an annual levy to fund labelling regulation did not differ across label arms once the non-orthogonal bid assignment was controlled (p = 0.18).": null
+ },
+ "version": "insight-verify-v4"
+}

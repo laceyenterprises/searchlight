@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "f16b9757a8117bd7",
+ "resolved_url": "https://www.commudle.com/blogs/devrelviews-estefany-aguilar-teaching-tools-to-teaching-thinking",
+ "url": "https://www.commudle.com/blogs/devrelviews-estefany-aguilar-teaching-tools-to-teaching-thinking",
+ "verdicts": {
+  "Estefany Aguilar looks at whether developers ask questions that show deeper understanding as a signal that content had an effect.": null,
+  "Estefany Aguilar of NodeSource tracks comments containing real technical discussion as a signal of developer community health and content engagement.": null,
+  "Estefany Aguilar says platforms mostly offer vanity metrics and cannot show whether content changed how developers build or debug, so impact on thinking is unmeasured.": null,
+  "Estefany Aguilar says the best signal from NodeSource content is developers engaging in discussion with the team rather than only consuming.": null,
+  "Estefany Aguilar treats content being shared internally within developer teams as a success signal, and reports teams sharing NodeSource posts as onboarding material.": null,
+  "Estefany Aguilar uses repeat engagement from the same developers as a metric of community health.": null
+ },
+ "version": "insight-verify-v4"
+}

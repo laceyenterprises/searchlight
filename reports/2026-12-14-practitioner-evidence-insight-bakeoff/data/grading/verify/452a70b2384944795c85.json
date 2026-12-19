@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "f8d4dab67b9d023a",
+ "resolved_url": "https://swetrix.com/blog/what-is-scroll-depth-tracking",
+ "url": "https://swetrix.com/blog/what-is-scroll-depth-tracking",
+ "verdicts": {
+  "Swetrix's guide states that long-form articles are considered exceptional if readers pass the 75 percent scroll mark.": 1,
+  "Swetrix's scroll depth guide reports an average scroll depth of 50 to 60 percent as the benchmark for long-form articles.": 1
+ },
+ "version": "insight-verify-v4"
+}

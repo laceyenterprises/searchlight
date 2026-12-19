@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "2d1d6a5ed769fad0",
+ "resolved_url": "https://monzo.com/blog/engineering-the-future-of-customer-operations-the-monzo-ops-agent",
+ "url": "https://monzo.com/blog/engineering-the-future-of-customer-operations-the-monzo-ops-agent",
+ "verdicts": {
+  "At production launch, Monzo's Ops Agent had a human check every message before it went to the customer.": 1,
+  "Monzo moved to conversation-level QA, initially reviewing all conversations and then reducing the sampling rate as confidence grew.": 1,
+  "Monzo triaged QA failures and low satisfaction scores, and confirmed knowledge gaps could lead to article updates within hours.": 1,
+  "Monzo's agent handed conversations to a human specialist when input or output guardrails tripped, including for hallucinations or noncompliant content.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "f9e5dae387db4075",
+ "resolved_url": "https://aclanthology.org/2026.findings-eacl.70/",
+ "url": "https://aclanthology.org/2026.findings-eacl.70",
+ "verdicts": {
+  "A 2026 EACL study found all tested LLM code judges were affected by superficial code variations.": 1
+ },
+ "version": "insight-verify-v4"
+}

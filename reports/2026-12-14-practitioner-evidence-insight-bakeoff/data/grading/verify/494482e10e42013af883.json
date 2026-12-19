@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "7e5347086224304a",
+ "resolved_url": "https://www.parloa.com/knowledge-hub/examples-of-low-latency-ai-agents/",
+ "url": "https://www.parloa.com/knowledge-hub/examples-of-low-latency-ai-agents",
+ "verdicts": {
+  "BarmeniaGothaer achieved a 90% reduction in switchboard workload with its AI agent.": 1,
+  "Berlin-Brandenburg Airport's AI agent achieved zero wait times along with a 65% cost reduction across four languages.": 1,
+  "Swiss Life measured 60% faster call resolution time and 96% routing accuracy after deploying Parloa's AI agent.": 1,
+  "Württembergische Versicherung callers reached the right expert a third faster, a 33% reduction in average wait times, within four weeks of deploying the AI agent.": 1,
+  "Württembergische Versicherung went live four months after proof of concept by directly applying AI models from the evaluation phase.": 1
+ },
+ "version": "insight-verify-v4"
+}

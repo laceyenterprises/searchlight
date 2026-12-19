@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "9866a9b3ed363d9f",
+ "resolved_url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory",
+ "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-memory",
+ "verdicts": {
+  "Copilot memory docs say unused memories are deleted after 28 days.": 0
+ },
+ "version": "insight-verify-v4"
+}

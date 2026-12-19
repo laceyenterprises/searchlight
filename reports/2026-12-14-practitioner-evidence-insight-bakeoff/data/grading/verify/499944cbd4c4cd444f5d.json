@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "6e64796d50d11fbb",
+ "resolved_url": "https://www.withkrew.com/insights/bpo-servicing-collections-case-study",
+ "url": "https://www.withkrew.com/insights/bpo-servicing-collections-case-study",
+ "verdicts": {
+  "Krew reported a 12-week randomized comparison on 79,428 collections accounts with a 4% net liquidation uplift, but the control group's outreach policy was undisclosed.": 0,
+  "Krew's 9× return combines estimated incremental net cash from the uplift with realized labor savings divided by AI program spend, and differs from the $37 collected per dollar figure.": 1,
+  "Krew's collections case reports a 12-week randomized control comparison for a BPO yielding 4% net liquidation uplift.": 1
+ },
+ "version": "insight-verify-v4"
+}

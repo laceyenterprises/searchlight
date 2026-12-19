@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "943570108ef93bc1",
+ "resolved_url": "https://www.neura.market/blog/deploying-enterprise-ai-agents-a-case-study-in-customer-workflow-automation",
+ "url": "https://www.neura.market/blog/deploying-enterprise-ai-agents-a-case-study-in-customer-workflow-automation",
+ "verdicts": {
+  "Before AI deployment, FlowBridge's average handle time was 12 minutes per ticket, and 65% of tickets were simple requests such as password resets, order status checks, or FAQ lookups.": 1,
+  "FlowBridge Inc., a SaaS company, cut average customer response time from 4 hours to 45 minutes after deploying AI agents in its support workflows (a 79% reduction).": 1,
+  "FlowBridge's AI responses were generated in under 3 seconds because the agent received only the last five orders and current subscription status, keeping token usage low.": 1,
+  "FlowBridge's first-level ticket resolution rate rose from 35% to 75% after AI agent deployment.": 1,
+  "FlowBridge's internal IT request resolution time fell from 8 hours to 1.5 hours (an 81% reduction) after deploying AI agents with an n8n self-service portal.": 1,
+  "Within three months of deploying AI voice and chat agents, FlowBridge reduced first-level support ticket volume by 40% and dropped average response time from 4 hours to 45 minutes.": 1
+ },
+ "version": "insight-verify-v4"
+}

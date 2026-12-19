@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "9b54bed5309088c3",
+ "resolved_url": "https://cshl.libguides.com/aitools/aijournalpolicies",
+ "url": "https://cshl.libguides.com/aitools/aijournalpolicies",
+ "verdicts": {
+  "One journal policy states LLM use must be documented in the Methods section (or a suitable alternative), but AI-assisted copy editing does not need to be declared.": 1,
+  "Other journals require authors to disclose that they used AI.": 1,
+  "Science journals do not permit AI-generated images and other multimedia without explicit editor permission, with case-by-case exceptions (e.g., manuscripts about AI/ML).": 1,
+  "Science journals hold authors accountable for accuracy and absence of plagiarism, and require correct source citation and review for AI-introduced bias.": 1,
+  "Science journals prohibit reviewers from using AI to generate or write reviews because of manuscript confidentiality risk.": 1,
+  "Science journals require authors who used AI-assisted technologies to note this in the cover letter and in the acknowledgments section of the manuscript.": 1,
+  "Science journals require disclosure in the methods section of the full prompt used, plus the AI tool and its version.": 1,
+  "Some journals do not allow AI tools to be used to help write a manuscript.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "8c0fc21904fbc777",
+ "resolved_url": "https://campesina.com/politica-de-uso-de-inteligencia-artificial-la-campesina-radio/",
+ "url": "https://campesina.com/politica-de-uso-de-inteligencia-artificial-la-campesina-radio/",
+ "verdicts": {
+  "La Campesina Radio does not treat AI as a primary source; AI answers cannot replace consulting official documents, interviews, public data or verified human sources.": 0,
+  "La Campesina Radio requires that any AI-assisted content be verified by a person before publication, with the responsible editor or journalist confirming key data (names, dates, places, figures, titles, quotes, legal context, attributions).": 0,
+  "La Campesina Radio's policy states that no AI-generated or AI-edited content may be published without human review.": 0,
+  "La Campesina Radio's pre-publication checklist for AI-assisted content includes factual verification of names, dates, figures, places, titles and key data.": 0,
+  "The checklist includes data protection: ensuring no sensitive or identifiable information was included.": 0,
+  "The checklist requires source review: confirming information comes from reliable sources and not solely from AI.": 0
+ },
+ "version": "insight-verify-v4"
+}

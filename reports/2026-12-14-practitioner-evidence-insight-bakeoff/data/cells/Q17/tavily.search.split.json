@@ -1,0 +1,405 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 8.0,
+  "usd": 0.064
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:45:48.506556Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1656,
+   "chars_kept": 1664,
+   "clip": false,
+   "page_chars_delivered": 1990,
+   "page_chars_kept": 1961,
+   "page_clip": true,
+   "page_sha256_kept": "bf6c2230549264c6b221183451e0e6ae020c4adb37f73a728b50895d766677e7",
+   "post_step": "fetched",
+   "published": "2026-04-07",
+   "sha256": null,
+   "sha256_kept": "d9f9456d7b8499d2ab0bb18a08be49e6b1f14b7a2bfb57191feadf563eaa35a6",
+   "title": "LLM Knowledge Base Data Prep: 7-Step Governance Guide",
+   "url": "https://atlan.com/know/knowledge-base-data-preparation-llm"
+  },
+  {
+   "chars_delivered": 2206,
+   "chars_kept": 2227,
+   "clip": false,
+   "page_chars_delivered": 2314,
+   "page_chars_kept": 2314,
+   "page_clip": false,
+   "page_sha256_kept": "14d8e570a30165c4217053eef2c02c68526d0f7549534c294229f35f328b80a7",
+   "post_step": "fetched",
+   "published": "2026-03-23",
+   "sha256": null,
+   "sha256_kept": "d696d6dcebe4d665204ec7a9461044d72a15c011529f6bfee26f15c7d80d3a3f",
+   "title": "What Is an AI Knowledge Base? How Guru, Document360, Notion, and Tribble Compare (2026), | Tribble",
+   "url": "https://tribble.ai/blog/what-is-an-ai-knowledge-base"
+  },
+  {
+   "chars_delivered": 2388,
+   "chars_kept": 2386,
+   "clip": true,
+   "page_chars_delivered": 2299,
+   "page_chars_kept": 2277,
+   "page_clip": true,
+   "page_sha256_kept": "1cffac9779dda05c34e1fdc809c6d37ecb91a46c0327301743fc35ddf0e33d0e",
+   "post_step": "fetched",
+   "published": "2026-05-23",
+   "sha256": null,
+   "sha256_kept": "20aff83f972075fdba4bc832b3e9b06eecd12afeb9c52a80a79c6462f981a8b3",
+   "title": "How to Design a RAG Pipeline for 10 Million Documents with Zero Hallucination ( Live Demo )",
+   "url": "https://medium.com/@visrow/how-to-design-a-rag-pipeline-for-10-million-documents-with-zero-hallucination-live-demo-057e37bcdbf6"
+  },
+  {
+   "chars_delivered": 1940,
+   "chars_kept": 1958,
+   "clip": false,
+   "page_chars_delivered": 2140,
+   "page_chars_kept": 2132,
+   "page_clip": true,
+   "page_sha256_kept": "315ee662693f3bbd06909bd815e9d255176789b822773fe09673d17d65aa14e2",
+   "post_step": "fetched",
+   "published": "2026-12-06",
+   "sha256": null,
+   "sha256_kept": "af5e1789f07931857065da0410a7e068e8c941355bc63b48631bb68489cdb96f",
+   "title": "Provenance, Lineage, and Auditability for Enterprise AI",
+   "url": "https://www.getgalaxy.io/articles/provenance-lineage-auditability-ai-ready-enterprise-context"
+  },
+  {
+   "chars_delivered": 2206,
+   "chars_kept": 2217,
+   "clip": false,
+   "page_chars_delivered": 2211,
+   "page_chars_kept": 2195,
+   "page_clip": true,
+   "page_sha256_kept": "ec8940b6186f261c370c14c5d252ecdcbbf3bdc491cee96cd9728ea80d140db7",
+   "post_step": "fetched",
+   "published": "2026-06-02",
+   "sha256": null,
+   "sha256_kept": "1e58a93d86a8a61d073ba5b47785689a84aa931a37ff85451509c7e34b214c9a",
+   "title": "How To Build A Self-Healing Wiki In Notion",
+   "url": "https://matthiasfrank.de/en/notion-self-healing-wiki"
+  },
+  {
+   "chars_delivered": 1932,
+   "chars_kept": 1954,
+   "clip": false,
+   "page_chars_delivered": 2292,
+   "page_chars_kept": 2291,
+   "page_clip": true,
+   "page_sha256_kept": "fea488aad513ab9ed8a6cd27607b7da99c947b984aa3846e1324342349834297",
+   "post_step": "fetched",
+   "published": "2026-04-29",
+   "sha256": null,
+   "sha256_kept": "65259e3116d544d59550db09f683f6669cd6207d4c255d1e0bfb205595d17214",
+   "title": "Confidence-Aware RAG: Teaching Your AI Pipeline to Acknowledge Uncertainty | Microsoft Community Hub",
+   "url": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/confidence-aware-rag-teaching-your-ai-pipeline-to-acknowledge-uncertainty/4515061"
+  },
+  {
+   "chars_delivered": 2023,
+   "chars_kept": 2041,
+   "clip": false,
+   "page_chars_delivered": 2153,
+   "page_chars_kept": 2149,
+   "page_clip": true,
+   "page_sha256_kept": "7de6318985d64422c76a61834794f7194ca8be325c35e6bd0e71ca7abd514aab",
+   "post_step": "fetched",
+   "published": "2026-10-05",
+   "sha256": null,
+   "sha256_kept": "b2bf52fcddd55565de048b5739544ba217c1a4540bd3c771dfaaa09199e4a230",
+   "title": "What Goes Into an AI Voice Agent Knowledge Base?",
+   "url": "https://sdlccorp.com/post/ai-voice-agent-knowledge-base"
+  },
+  {
+   "chars_delivered": 2384,
+   "chars_kept": 2405,
+   "clip": false,
+   "page_chars_delivered": 1362,
+   "page_chars_kept": 1361,
+   "page_clip": true,
+   "page_sha256_kept": "e512066a3efe819970f88148c3b42b62be381af2cdf7d36922293430c54af7ed",
+   "post_step": "fetched",
+   "published": "2026-11-08",
+   "sha256": null,
+   "sha256_kept": "701e87e14e54a7048b0e439a9e5af84c521693efc031d41b9584f242e6d4dd2a",
+   "title": "AI Knowledge Bases That Learn Over Time: 2026 Picks",
+   "url": "https://www.cognee.ai/ai-knowledge-base-that-learns-over-time"
+  },
+  {
+   "chars_delivered": 2503,
+   "chars_kept": 2503,
+   "clip": false,
+   "page_chars_delivered": 1694,
+   "page_chars_kept": 1689,
+   "page_clip": true,
+   "page_sha256_kept": "c81bb3ecf2e1c95c3a0d896c28346edad8baa6c24db8a296075f3db448e1cd48",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": "9ee091100d0768af2153b9a6bafc31247da944ea5a4d7751c7d429894a7bdcb4",
+   "sha256_kept": "9ee091100d0768af2153b9a6bafc31247da944ea5a4d7751c7d429894a7bdcb4",
+   "title": "RAG Decay: Why AI Retrieval Pipelines Fail Over Time | ArqAI Labs",
+   "url": "https://thearq.ai/blog/rag-decay-is-real-how-retrieval-quality-degrades-silently-in-production"
+  },
+  {
+   "chars_delivered": 1630,
+   "chars_kept": 1649,
+   "clip": false,
+   "page_chars_delivered": 2275,
+   "page_chars_kept": 2269,
+   "page_clip": true,
+   "page_sha256_kept": "e016096eaea20265960799113a8ed29c81305bad96574b2d0389a14837f4ecfa",
+   "post_step": "fetched",
+   "published": "2026-11-19",
+   "sha256": null,
+   "sha256_kept": "1b61b1328026a5d8bf5c2d5fc73e42f569190f738b907871960d875e25b51e7e",
+   "title": "AI Knowledge Base: What It Is, How It Works, and How to Build One – Dymesty AI Glasses",
+   "url": "https://dymesty.com/blogs/articles/ai-knowledge-base"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 7301.7,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q17",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What metadata fields do teams add to AI agent knowledge base entries to record source provenance?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q17-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "e47c003493684a51843eb7cc97480598",
+ "response": {
+  "chars": 66201,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What metadata fields do teams add to AI agent knowledge base entries to record source provenance?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What metadata fields do teams add to AI agent knowledge base entries to record source provenance?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q17-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://atlan.com/know/knowledge-base-data-preparation-llm",
+     "https://www.getgalaxy.io/articles/provenance-lineage-auditability-ai-ready-enterprise-context",
+     "https://sdlccorp.com/post/ai-voice-agent-knowledge-base",
+     "https://dymesty.com/blogs/articles/ai-knowledge-base",
+     "https://www.brainfishai.com/blog/what-is-an-ai-agent-knowledge-base",
+     "https://www.callmissed.com/en/blog/knowledge-base-ai-agent-2026-callmissed-rag",
+     "https://agentengineeringdigest.com/knowledge-base/knowledge-graphs/how-knowledge-graphs-handle-provenance-and-source-tracking",
+     "https://www.mindstudio.ai/blog/what-is-llm-knowledge-base-karpathy-wiki-architecture",
+     "https://www.mindstudio.ai/blog/what-is-open-knowledge-format-okf-google-llm-wiki-standard",
+     "https://safeguard.sh/resources/blog/provenance-and-aibom-for-agent-made-code-skills-and-memory"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How do teams label confidence or verification status on AI agent knowledge base entries?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How do teams label confidence or verification status on AI agent knowledge base entries?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q17-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://tribble.ai/blog/what-is-an-ai-knowledge-base",
+     "https://matthiasfrank.de/en/notion-self-healing-wiki",
+     "https://www.cognee.ai/ai-knowledge-base-that-learns-over-time",
+     "https://www.mavenagi.com/glossary/ai-confidence-score",
+     "https://codelabs.developers.google.com/metadata-as-code-dark-data?hl=en",
+     "https://slite.com/ja/learn/knowledge-base-for-ai-agents",
+     "https://knowmax.ai/blog/knowledge-base-content-verification",
+     "https://medium.com/cwan-engineering/building-an-ai-powered-markdown-knowledge-base-system-for-your-engineering-team-4bccea3cdbfe",
+     "https://www.getguru.com/pt/blog/what-is-an-agentic-knowledge-base",
+     "https://virtualworkforce.ai/ai-assistant-for-customer-service-teams"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How do AI agent prompts or retrieval pipelines use source and confidence tags from the knowledge base?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How do AI agent prompts or retrieval pipelines use source and confidence tags from the knowledge base?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q17-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://medium.com/@visrow/how-to-design-a-rag-pipeline-for-10-million-documents-with-zero-hallucination-live-demo-057e37bcdbf6",
+     "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/confidence-aware-rag-teaching-your-ai-pipeline-to-acknowledge-uncertainty/4515061",
+     "https://thearq.ai/blog/rag-decay-is-real-how-retrieval-quality-degrades-silently-in-production",
+     "https://www.elastic.co/search-labs/blog/pre-computed-context-llm-agent-costs",
+     "https://nhimg.org/glossary/knowledge-base-filtering",
+     "https://valuestreamai.com/blog/ai-knowledge-management",
+     "https://agnt.gg/articles/agents/ai-agent-prompts",
+     "https://www.cognee.ai/ai-knowledge-base",
+     "https://www.honeyhive.ai/learn/agentic-rag",
+     "https://www.rocket.new/blog/ai-prompts-to-build-knowledge-base-for-teams-complete-guide"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:45:41.204792Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

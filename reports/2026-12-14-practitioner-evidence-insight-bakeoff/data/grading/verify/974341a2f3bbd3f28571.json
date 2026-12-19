@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "9c140ae0f8c0c82a",
+ "resolved_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/rag-output-explained",
+ "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/rag-output-explained",
+ "verdicts": {
+  "Google's RAG API reports confidence_scores from 0 to 1 for grounding links and includes only chunks scoring at least 0.6.": 1,
+  "Google's RAG Engine output exposes source_uri, source_display_name, chunk indices and grounding links for traceability.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,163 @@
+{
+ "arm_id": "brave.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/res/v1/llm/context"
+    },
+    "response": {}
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:11:33.584374Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 8642,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2025-12-06",
+   "sha256": null,
+   "sha256_kept": "a15fc1eeaa074616fda4d0ded4c9c5d1fba43ceac24c9c5756ef0bd8c9fb5213",
+   "title": "Best 5 Content Metrics for Software Developers",
+   "url": "https://agcstudio.ai/blog/best-5-content-metrics-for-software-developers-to-monitor"
+  },
+  {
+   "chars_delivered": 8476,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-18",
+   "sha256": null,
+   "sha256_kept": "c9a477fe1273d325bb796000073c0a2936b32732130cbc781df3936088b7f45d",
+   "title": "How We Measured Whether Our Docs Actually Worked - DEV Community",
+   "url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean"
+  },
+  {
+   "chars_delivered": 8579,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-11",
+   "sha256": null,
+   "sha256_kept": "8bc5c58f134f9a4e527aa0cb716c1ca212ee2faff17ddb8608fda1cc5e99dd12",
+   "title": "Developer Audience Monetization Metrics That Actually Matter | Unbuilt Lab Blog",
+   "url": "https://unbuiltlab.com/blog/developer-audience-monetization-metrics-that-matter.html"
+  },
+  {
+   "chars_delivered": 11464,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-29",
+   "sha256": null,
+   "sha256_kept": "96b0cf74c48d396b1aa5856d77baf430e771f04575797e5582dc458ba5933fec",
+   "title": "Developer Lead Generation: From Awareness to Pipeline Without Spamming Engineers | daily.dev Ads",
+   "url": "https://business.daily.dev/resources/developer-lead-generation-awareness-to-pipeline-without-spamming-engineers/"
+  },
+  {
+   "chars_delivered": 3679,
+   "chars_kept": 3692,
+   "clip": false,
+   "published": "2026-08-03",
+   "sha256": null,
+   "sha256_kept": "46bf8db67d34889fe8e82ea9d04897f50d22679715ce18fdc6b2f6c210988031",
+   "title": "Developer Relations | DataTalks.Club Podcast Wiki",
+   "url": "https://datatalksclub.github.io/podwiki/wiki/developer-relations/"
+  },
+  {
+   "chars_delivered": 13008,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-18",
+   "sha256": null,
+   "sha256_kept": "b1fcd23d878101f10579a334ae6bf740603bf21eb3119217632f6f8ced147abd",
+   "title": "How to Measure Developer Awareness: Influencer Hours",
+   "url": "https://blog.stateshift.com/how-to-measure-developer-awareness/"
+  },
+  {
+   "chars_delivered": 5608,
+   "chars_kept": 5631,
+   "clip": false,
+   "published": "2025-03-31",
+   "sha256": null,
+   "sha256_kept": "af9181d3c6f00c8d52515c45ac6616a62327f188e5b52b0350f9b091a9fd6e92",
+   "title": "Measuring the Impact of Developer Content: Metrics That Matter",
+   "url": "https://bekahhw.com/developer-content-metrics"
+  },
+  {
+   "chars_delivered": 6409,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-08",
+   "sha256": null,
+   "sha256_kept": "57e99bc66f06023cc5832ae90a72873fedd9cb260b32c565d334939c1d10d36e",
+   "title": "Why 100 Technical Readers Can Matter More Than 10,000 Page Views - DEV Community",
+   "url": "https://dev.to/germey/why-100-technical-readers-can-matter-more-than-10000-page-views-3h57"
+  },
+  {
+   "chars_delivered": 4191,
+   "chars_kept": 4204,
+   "clip": false,
+   "published": "2026-01-27",
+   "sha256": null,
+   "sha256_kept": "cbc5c336ceb15e717d1dc69f76f588132bdd2621323880c765ff543f41f21920",
+   "title": "DevRel success metrics that actually matter - Tim Benniks",
+   "url": "https://timbenniks.dev/writing/devrel-success-metrics-that-actually-matter"
+  },
+  {
+   "chars_delivered": 3115,
+   "chars_kept": 3133,
+   "clip": false,
+   "published": "2026-07-14",
+   "sha256": null,
+   "sha256_kept": "9b9a39ffed93021a6e83915d959e402ae7af93e15f22eba9fcbc8af46e436c20",
+   "title": "Documentation Metrics That Actually Matter | DocsKoala",
+   "url": "https://docskoala.com/answers/documentation-metrics-to-track"
+  }
+ ],
+ "latency_ms": 718.4,
+ "notices": null,
+ "profile_sha256": "ec96428e1d07afdd1af1c46105fd5b6220b081abf2b8ea77a130c0c95d019f7a",
+ "question_id": "Q10",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2024-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What metrics have developer relations teams used to measure whether readers act on a technical article?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "237223a954d540ec9826f359a0ff1d39",
+ "response": {
+  "chars": 81744,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:11:32.865671Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

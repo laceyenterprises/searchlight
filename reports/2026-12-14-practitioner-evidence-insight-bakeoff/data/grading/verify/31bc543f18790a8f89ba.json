@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "44c7afa417bad0c8",
+ "resolved_url": "https://kodekloud.com/blog/how-to-chunk-documents-for-better-retrieval/",
+ "url": "https://kodekloud.com/blog/how-to-chunk-documents-for-better-retrieval/",
+ "verdicts": {
+  "Adding the section title to each heading-based chunk raised recall at 3 to 100% and answerable at 1 to 90%.": 1,
+  "Heading-based chunking sent 787 characters per question, versus 2,356 for the whole-document approach, which scored 100% on both metrics only by sending everything.": 1,
+  "Heading-based chunking with titles (90% answerable at 1) outperformed fixed 800-char chunks (80%) and fixed 400-char with overlap (80%), and matched fixed 400 chars (90%) while sending a similar amount of text.": 1,
+  "Prepending the section heading to each chunk before embedding raised the top result's answerability from 80 to 90 percent with one line of code.": 1,
+  "Splitting by heading (6 chunks, avg 361 chars) reached 90% recall at 3 and 80% answerable at 1 in the benchmark.": 1,
+  "The gap between the best and worst chunking strategy on the same corpus was 60 percentage points on whether the top result could answer.": 1
+ },
+ "version": "insight-verify-v4"
+}

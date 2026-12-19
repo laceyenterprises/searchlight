@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "a2d0c032d9e9ada5",
+ "resolved_url": "https://mohithg.com/writing/freshness-in-rag",
+ "url": "https://mohithg.com/writing/freshness-in-rag",
+ "verdicts": {
+  "A subscription-based trigger is described, in which the indexing pipeline subscribes to source updates.": 1,
+  "In the article's checksum-based approach, the indexing pipeline subscribes to source changes, computes checksums, and re-indexes documents whose checksum has changed.": 0,
+  "The article describes a canary freshness check: insert a known fact into the source, wait, then query for it. If the fact is missing from the answer, staleness exceeds expectations. It recommends tracking time-to-freshness as a metric and alerting when it exceeds the SLA.": 1,
+  "The article describes a checksum-based trigger in which the indexing pipeline subscribes to source changes, computes checksums, and re-indexes any documents whose checksum has changed.": 0,
+  "The article describes a query-time force-refresh trigger for specific queries where staleness is unacceptable, so that answers are accurate.": 1,
+  "The article describes a refresh-then-search pattern, where for queries on which staleness is unacceptable, the relevant sources are identified and refreshed, and the system waits for the refresh to finish before searching.": 1,
+  "The article describes a refresh-then-search pattern: for queries where staleness is unacceptable, the system identifies the relevant sources, triggers a refresh of them, waits for it to finish, and only then searches.": 1,
+  "The article describes selective refresh, which refreshes only frequently-queried content, as cheap and current for the important parts but uneven elsewhere.": 1,
+  "The article describes selective refresh, which refreshes only frequently-queried content; this keeps the important parts cheap and current but leaves freshness uneven elsewhere.": 1,
+  "The article lists a daily refresh cadence as suitable for most enterprise documentation, FAQs, and knowledge bases.": 1,
+  "The article presents refresh-then-search as a pattern for use cases where staleness is unacceptable on certain queries, with the relevant content refreshed before searching.": 1
+ },
+ "version": "insight-verify-v4"
+}

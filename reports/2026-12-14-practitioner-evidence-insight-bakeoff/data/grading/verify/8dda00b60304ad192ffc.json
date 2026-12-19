@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "ef330fcacffb27cb",
+ "resolved_url": "https://www.teract.ai/resources/reddit-vs-hackernews-tech-marketing-2026",
+ "url": "https://www.teract.ai/resources/reddit-vs-hackernews-tech-marketing-2026",
+ "verdicts": {
+  "A front-page Show HN is reported to drive 8K-25K visits with 2-4% enterprise trial conversion, versus 0.3-0.8% on Reddit.": 1,
+  "Cloudflare's 1.1.1.1 DNS resolver technical post reportedly drove 67K visits from Hacker News, but was downvoted on r/programming with only 40 upvotes.": 1,
+  "Front-page posts in r/programming or r/webdev are reported to drive 15K-50K visits with 15-25% signup conversion for free tools.": 1,
+  "In the author's same-tool comparison, a Reddit r/programming front-page post sent 47,000 visits (2.1% conversion, 987 signups), while a Hacker News front-page post sent 18,000 visits (6.8% conversion, 1,224 signups).": 1,
+  "PlanetScale's Hacker News launch reportedly drove 14K visits and 47 enterprise trials, versus 31K visits and 8 enterprise trials from r/programming.": 1,
+  "PlanetScale's launch on Hacker News drove 14K visits, 420 signups and 47 enterprise trials, versus 31K visits, 890 signups and 8 enterprise trials from Reddit r/programming.": 1,
+  "React Query's launch on r/reactjs reportedly drove 67K visits versus 12K from the same-day Hacker News post.": 1,
+  "The Teract.ai article reports that Warp's terminal launch on r/programming drove 34K visits and 8,900 waitlist signups (26% conversion).": 1,
+  "The article claims Hacker News traffic converts 2-3x better than Reddit traffic.": 1,
+  "The article recommends Hacker News as the primary channel for B2B infrastructure tools and Reddit for developer productivity tools.": 1,
+  "The article's comparison table puts Reddit front-page traffic at 10K-100K visits versus 5K-30K visits for Hacker News.": 1,
+  "The teract.ai author reports that across 30+ developer tool launches, Reddit drove 3-5x more traffic than Hacker News, while Hacker News produced 2-3x better conversion rates.": 1,
+  "Warp terminal's launch on r/programming reportedly drove 34K visits and 8,900 waitlist signups, versus 11K visits and 1,800 signups from Show HN.": 1,
+  "Warp's Show HN launch on Hacker News drove 11K visits and 1,800 signups (16% conversion), so Reddit produced about 3x more signups.": 1
+ },
+ "version": "insight-verify-v4"
+}

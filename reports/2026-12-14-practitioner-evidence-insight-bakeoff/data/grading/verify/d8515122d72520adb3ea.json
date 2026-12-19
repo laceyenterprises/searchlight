@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "ab909c74dd64d1c2",
+ "resolved_url": "https://openai.com/index/cisco/",
+ "url": "https://openai.com/index/cisco/",
+ "verdicts": {
+  "Cisco reported roughly 20% lower build times and over 1,500 engineering hours saved per month using historical/manual effort as the comparison, with no randomized holdout or matched control described.": 0
+ },
+ "version": "insight-verify-v4"
+}

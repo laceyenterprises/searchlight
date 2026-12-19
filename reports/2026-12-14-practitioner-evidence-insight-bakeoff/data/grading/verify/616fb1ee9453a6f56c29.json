@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "b535daaf4ca28b03",
+ "resolved_url": "https://ai-cards.org/ai-disclosure-in-peer-review-what-reviewers-and-editors-should-report/",
+ "url": "https://ai-cards.org/ai-disclosure-in-peer-review-what-reviewers-and-editors-should-report",
+ "verdicts": {
+  "The AI Usage Cards article says editorial checks of a manuscript should ask whether the author discloses AI use and whether the paper separates AI-assisted writing from AI used as part of the method.": 1,
+  "The AI Usage Cards article says many publisher policies bar reviewers from uploading confidential manuscript material into public or non-approved AI tools.": 1,
+  "The AI Usage Cards article says peer review needs a separate AI record from author disclosure because reviewers handle someone else's confidential work, while authors disclose how they made the manuscript.": 1,
+  "The AI Usage Cards article says reviewers and editors should report the tool, the task, the inputs, and the role the output played, not just that AI was used.": 1,
+  "The AI Usage Cards article says that when policy is unclear, reviewers should not upload manuscript material or ask AI to evaluate the paper, and should write the review themselves.": 1,
+  "The AI Usage Cards article says the reviewer-side AI disclosure belongs in the confidential editorial record, and that an AI Usage Card gives the team a consistent format in place of scattered notes.": 1
+ },
+ "version": "insight-verify-v4"
+}

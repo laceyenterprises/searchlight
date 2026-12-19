@@ -1,0 +1,174 @@
+{
+ "arm_id": "tavily.search.raw",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.016
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:07:01.294817Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 19055,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-09",
+   "sha256": null,
+   "sha256_kept": "0cca2f892ad7f1f99b85ab31b7666136c81fc013dce1e88c17c9a34e8186f9d2",
+   "title": "How to set up manual review workflows for AI agent traces - Articles - Braintrust",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces"
+  },
+  {
+   "chars_delivered": 12651,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-15",
+   "sha256": null,
+   "sha256_kept": "ede8c2469495d890f51cb60127c28db5c73c7fa84951922bfc63b11fdb129455",
+   "title": "Microsoft 365 and Teams as the Human Interface for Agent Outputs",
+   "url": "https://www.tfsfventures.com/blog/microsoft-365-and-teams-as-the-human-interface-for-agent-outputs"
+  },
+  {
+   "chars_delivered": 9398,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-30",
+   "sha256": null,
+   "sha256_kept": "05fc3fd1a4533d7b91d41add1c9edd2fdae8d5ff1e7a5d153c11c41774c7ea7e",
+   "title": "How to Set Up Approval Workflows for Agent Outputs | AgentCenter",
+   "url": "https://agentcenter.cloud/blogs/how-to-set-up-approval-workflows-for-agent-outputs"
+  },
+  {
+   "chars_delivered": 11709,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-10",
+   "sha256": null,
+   "sha256_kept": "dbafcf67e0306238a7b181768e0145b475b6b032789d0dd54cff30679d5c2b4b",
+   "title": "Why Reviewing Your Own Agent's Output Doesn't Work | AgentCenter",
+   "url": "https://www.agentcenter.cloud/blogs/why-reviewing-your-own-agents-output-doesnt-work"
+  },
+  {
+   "chars_delivered": 7961,
+   "chars_kept": 5557,
+   "clip": true,
+   "published": "2026-04-07",
+   "sha256": null,
+   "sha256_kept": "f2a804abc5a5dfc40705075a2b78677ce067c336383feaaeef8c1553cb87f500",
+   "title": "Human Review Loops for Production AI Agents | Van Data Team",
+   "url": "https://vandatateam.com/blog/human-review-loops-for-production-ai-agents"
+  },
+  {
+   "chars_delivered": 2379,
+   "chars_kept": 2379,
+   "clip": false,
+   "published": null,
+   "sha256": "56a9ae1119555ee0d31c0ebf1c6cfb0461de6ec08eed27ff572dad25f8111e00",
+   "sha256_kept": "56a9ae1119555ee0d31c0ebf1c6cfb0461de6ec08eed27ff572dad25f8111e00",
+   "title": "How to Set Up Human Review for AI Agent Outputs: A Workflow",
+   "url": "https://ones.com/blog/how-to-set-up-human-review-for-ai-agent-outputs-a-workflow?primary_category=knowledge"
+  },
+  {
+   "chars_delivered": 11386,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-30",
+   "sha256": null,
+   "sha256_kept": "a20071baef6375790f8d0f992a4213da4bd1edfb9a052aee2c2797dcad2ba4b9",
+   "title": "How should engineering teams improve AI coding agent outputs before they create more review debt?",
+   "url": "https://nhimg.org/faq/how-should-engineering-teams-improve-ai-coding-agent-outputs-before-they-create"
+  },
+  {
+   "chars_delivered": 25524,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-08",
+   "sha256": null,
+   "sha256_kept": "cda9836a2ede9655e0df845aecc88b1f872a136204ea3634719a869dfb2ce635",
+   "title": "Human-AI Team Operating Model: Roles, Agents, Workflow Design",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model"
+  },
+  {
+   "chars_delivered": 31228,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-13",
+   "sha256": null,
+   "sha256_kept": "15412849ad2bd6532d5394330babe1ed01d4a046710b20d66cf4d046aa44abf2",
+   "title": "Human-in-the-Loop Workflows for AI Agent Evaluation: Complete Guide - Confident AI",
+   "url": "https://www.confident-ai.com/blog/human-in-the-loop-ai-agent-evaluation"
+  },
+  {
+   "chars_delivered": 12545,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-04",
+   "sha256": null,
+   "sha256_kept": "e6f0bf84a7cc816cb7abe0ee7c5566e86a1c0a5f5e5b3ecfedba8bd6ac71450d",
+   "title": "What Is the Piling Problem in AI Agent Workflows? How to Prevent Output Bottlenecks | MindStudio",
+   "url": "https://mindstudio.ai/blog/piling-problem-ai-agent-workflows"
+  }
+ ],
+ "latency_ms": 3493.1,
+ "notices": null,
+ "profile_sha256": "a676f6ea1b4df4ac6b8e3976dc0b750ae005f85fa5f04505077272673b18cca8",
+ "question_id": "Q22",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": "markdown",
+   "include_usage": true,
+   "max_results": 10,
+   "query": "How have teams chosen which production agent outputs to send to human reviewers?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.raw-Q22-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "9963293ea5c448d9957efc2e4ca2bd3e",
+ "response": {
+  "chars": 149954,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:06:57.801649Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

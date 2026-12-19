@@ -1,0 +1,22 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "b49625b85ef27def",
+ "resolved_url": "https://blog.stateshift.com/metrics-for-devrel/",
+ "url": "https://blog.stateshift.com/metrics-for-devrel/",
+ "verdicts": {
+  "For content, the guide lists watch time and completion rate as signal metrics, in place of video views.": null,
+  "Stateshift (Jan 2026) names documentation dwell time, watch time, completion rate, and repeat views as content signal metrics.": null,
+  "The StateShift DevRel metrics guide lists time spent reading documentation as a signal metric for awareness, in contrast to page views, which it treats as a vanity metric.": null,
+  "The StateShift DevRel metrics guide lists time spent reading documentation as a signal metric for awareness, in place of the vanity metric of page views.": null,
+  "The StateShift guide lists watch time, completion rate, repeat views and documentation dwell time as stronger content metrics.": null,
+  "The StateShift guide names time to first successful integration as a signal metric for onboarding, rather than the vanity metric of signups.": null,
+  "The StateShift guide suggests measuring community through meaningful interactions or contributions rather than total members, and growth through active contributors rather than community member counts.": null,
+  "The StateShift guide treats watch time and completion rate as signal metrics for video content, in place of video views.": null,
+  "The StateShift guide treats weekly active users as a signal metric for product usage, in place of accounts created.": null,
+  "The guide lists active contributors as a growth signal metric, rather than community member counts.": null,
+  "The guide lists stronger content metrics as watch time, completion rate, repeat views, and documentation dwell time.": null,
+  "The guide names time to first successful integration as a signal metric for onboarding, in contrast to signups, which it treats as a vanity metric.": null,
+  "The guide recommends weekly active users as a signal metric for product usage, rather than accounts created.": null
+ },
+ "version": "insight-verify-v4"
+}

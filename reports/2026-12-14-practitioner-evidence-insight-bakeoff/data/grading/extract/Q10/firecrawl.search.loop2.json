@@ -1,0 +1,340 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "cell_sha": "f2c77803252ebd84",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "How often teams successfully push changes to production. Google, LinkedIn, and GitLab rely on this metric to ensure agility and responsiveness to customer needs.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The DX article lists deployment frequency, how often teams successfully push changes to production, as a speed metric used by Google, LinkedIn, and GitLab; this is a general engineering metric, not a developer relations reader-action metric.",
+   "url": "https://getdx.com/blog/developer-productivity-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Developer productivity metrics are team-level signals that show how effectively engineering effort becomes valuable, reliable product change.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source does not address developer relations measurement of article readers; it covers engineering developer productivity metrics, which are team-level signals of how effectively engineering effort becomes valuable, reliable product change.",
+   "url": "https://www.startearly.ai/post/developer-productivity-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "What percentage of work is on adding or updating code documentation?",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "GitClear's Developer Metrics Encyclopedia defines 'Documentation Frequency' as the percentage of work spent adding or updating code documentation, which is a developer-workflow metric rather than a reader-action metric for articles.",
+   "url": "https://www.gitclear.com/developer_metrics_encyclopedia_illustrated_software_metrics_and_measurements",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "DORA has identified five software delivery performance metrics that provide an effective way of measuring the outcomes of the software delivery process.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The source describes DORA's software delivery metrics, which are not developer relations metrics for measuring whether readers act on technical articles; it offers no direct evidence on that question.",
+   "url": "https://dora.dev/guides/dora-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Traditionally, the metrics used by company managers to measure productivity may include total commit count and code churns (sum of added and removed lines of code).",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source paper on SPACE-model developer productivity metrics reports that company managers traditionally measure productivity with total commit count and code churn, which are developer-activity metrics rather than reader-action metrics for technical articles.",
+   "url": "https://arxiv.org/html/2511.20955v1",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Platform metrics can be organized into a three-tier hierarchy: outcomes, drivers, and diagnostics.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Datadog article describes platform engineering metrics in a three-tier hierarchy of outcomes, drivers, and diagnostics, not developer relations content-engagement metrics.",
+   "url": "https://www.datadoghq.com/blog/platform-engineering-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Content | Visits that lead to the getting-started page, and sign-ups that follow",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "KNOTiC recommends tracking content by the share of visits that lead to the getting-started page and the sign-ups that follow, as a measure of whether readers act on content.",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "false measures are worse than no measures because teams optimize for them",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source does not address developer relations or reader action on technical articles; its closest relevant content is that Martin Fowler argues productivity cannot be measured because output cannot be measured, and false measures are worse than none because teams optimize for them.",
+   "url": "https://www.catio.tech/blog/how-to-measure-developer-productivity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "she found that pull request count alone kept fooling people. The companies that got it right paired activity numbers with a quality check before trusting them",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Laura Tacho's research on 18 companies found that pull request count alone kept misleading organizations measuring AI's impact, so successful companies paired activity numbers with a quality check.",
+   "url": "https://leaddev.com/reporting/measuring-engineering-productivity-is-harder-than-ever",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Product outcome | Did the change create value? | Task success, adoption, customer-reported defects |",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source's balanced scorecard combines product outcome, delivery flow, quality and reliability, and developer experience, with product outcome signals including task success, adoption, and customer-reported defects.",
+   "url": "https://www.startearly.ai/post/developer-productivity-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sum of business hours between (`Time when PR merged` \\- `Time of first commit`), divided by the number of PRs that were resolved during the interval",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "GitClear defines Pull Request Cycle Time as business hours between first commit and PR merge, averaged over PRs resolved in the interval; this measures code workflow, not whether readers act on a technical article.",
+   "url": "https://www.gitclear.com/developer_metrics_encyclopedia_illustrated_software_metrics_and_measurements",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Taken together, these two factors for software delivery performance (throughput and instability) give teams a high-level understanding of their software delivery performance.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "DORA groups its software delivery metrics into throughput and instability factors, which are about delivery performance rather than reader behavior.",
+   "url": "https://dora.dev/guides/dora-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Many project managers still rely on simplistic and traditional metrics such as lines of code and commit counts",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Many project managers still rely on simplistic traditional metrics such as lines of code and commit counts to measure developer productivity.",
+   "url": "https://arxiv.org/html/2511.20955v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Developer perception data provides key context when combined with delivery metrics.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Datadog article says developer perception data (surveys) gives context alongside delivery metrics, which is a platform engineering practice rather than a measure of whether readers act on a technical article.",
+   "url": "https://www.datadoghq.com/blog/platform-engineering-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "First success | Share of sign-ups who reach a first working call, and how long it takes | Shows whether onboarding works",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "KNOTiC lists first success as a DevRel metric: the share of sign-ups who reach a first working API call and how long it takes, indicating whether onboarding works.",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Lines of code, commit counts, and story points all measure activity, not value.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The catio.tech article says lines of code, commit counts, and story points measure activity rather than value, which suggests activity counts are poor proxies for impact (a caution that could apply to article engagement metrics).",
+   "url": "https://www.catio.tech/blog/how-to-measure-developer-productivity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Anything counting things produced (commits, pull requests, tickets, story points) is activity. Anything measuring what happened as a result (lead time, rework rate, customer adoption, incident rate) i",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The article says engineering metrics should be sorted into activity (commits, pull requests, tickets, story points) and outcome (lead time, rework rate, customer adoption, incident rate) piles.",
+   "url": "https://leaddev.com/reporting/measuring-engineering-productivity-is-harder-than-ever",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "task completion, feature adoption, successful transactions, retention, support volume, or another observable result.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source defines product outcome measures as depending on the product, such as task completion, feature adoption, successful transactions, retention, or support volume.",
+   "url": "https://www.startearly.ai/post/developer-productivity-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Arguably the #1 essential metric to gauge whether developers feel they are working in an environment conducive to maximizing their potential.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The source lists Developer Satisfaction & Code Sentiments as an essential metric for gauging whether developers feel they work in an environment that lets them maximize their potential, not a measure of article readers' actions.",
+   "url": "https://www.gitclear.com/developer_metrics_encyclopedia_illustrated_software_metrics_and_measurements",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Their findings revealed a major issue in terms of over-reliance on a singular metric.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Lima et al. (2015) found that over-reliance on a single repository-mining metric (e.g., LOC, method complexity, bug resolution) leads to inaccurate conclusions about developer contributions.",
+   "url": "https://arxiv.org/html/2511.20955v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Platform impact metrics provide insight into platform usage and assess whether the platform reduces the cost, time, and effort required to get started.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Datadog article says platform impact metrics assess platform usage and whether the platform reduces the cost, time, and effort of getting started, not reader action on articles.",
+   "url": "https://www.datadoghq.com/blog/platform-engineering-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "First success: sign-ups who make a first API call or deploy, and how long it takes them.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "KNOTiC suggests first success can be measured by sign-ups who make a first API call or deploy, and the time it takes them.",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When a measure becomes a target, it ceases to be a good measure.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Goodhart's Law, as the article cites it, warns that once a measure becomes a target it stops being a good measure.",
+   "url": "https://www.catio.tech/blog/how-to-measure-developer-productivity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Are customers adopting what gets built? Is reliability improving?",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The article suggests customer adoption of what gets built and improving reliability are the outcome questions leaders should ask.",
+   "url": "https://leaddev.com/reporting/measuring-engineering-productivity-is-harder-than-ever",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "measure interaction with a tool, not the result of the work.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source cautions that AI usage measures such as prompts, tokens, or acceptance rate reflect tool interaction rather than the result of the work.",
+   "url": "https://www.startearly.ai/post/developer-productivity-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there is little consensus for a proper metric to measure developer productivity as its definition may differ between individuals and teams",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The paper states there is little consensus on a proper metric for developer productivity because its definition differs between individuals and teams.",
+   "url": "https://arxiv.org/html/2511.20955v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Whether you’re using DORA’s software delivery metrics, SPACE, DevEx, HEART, or the DX Core 4 framework",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source does not describe developer relations teams measuring whether readers act on technical articles; it covers platform engineering metrics such as DORA metrics and their drivers.",
+   "url": "https://www.datadoghq.com/blog/platform-engineering-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "add a source to every campaign link, ask new sign-ups how they heard of you, and mark which API keys came from a program.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "KNOTiC recommends making DevRel metrics trackable by adding a source to every campaign link, asking new sign-ups how they heard of the company, and marking API keys that came from a program.",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "satisfaction and well-being, performance, activity, communication and collaboration, and efficiency and flow",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The SPACE framework measures productivity across satisfaction and well-being, performance, activity, communication and collaboration, and efficiency and flow.",
+   "url": "https://leaddev.com/reporting/measuring-engineering-productivity-is-harder-than-ever",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This is the most important lens and often the hardest to attribute. Results may lag a release",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source notes that product outcome results are hard to attribute and may lag a release, so they should connect delivery to value rather than calculate an individual's contribution.",
+   "url": "https://www.startearly.ai/post/developer-productivity-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Adoption: weekly or monthly active developers, API usage and projects built with the product.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "KNOTiC lists adoption metrics for developers: weekly or monthly active developers, API usage and projects built with the product.",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "deployment frequency, lead time for changes, change failure rate, and mean time to recovery – are the industry benchmark for delivery system performance.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "DORA metrics (deployment frequency, lead time for changes, change failure rate, mean time to recovery) are the industry benchmark for delivery system performance, not individual productivity.",
+   "url": "https://leaddev.com/reporting/measuring-engineering-productivity-is-harder-than-ever",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Creator campaigns | Reach reported alongside the sign-ups and projects it led to",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "KNOTiC says creator campaign reach should be reported alongside the sign-ups and projects it led to.",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "output metrics show what’s happening while developer experience data is what tells you whether it’s actually sustainable.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "CircleCI's Shelly Stuart said output metrics show what is happening while developer experience data indicates whether it is sustainable.",
+   "url": "https://leaddev.com/reporting/measuring-engineering-productivity-is-harder-than-ever",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Page views, followers and registrations are easy to grow without any change in adoption.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "KNOTiC warns that page views, followers and registrations are easy to grow without any change in adoption, so they are only early signals and programs should be judged on whether developers build and keep using the product.",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "commits, pull requests, story points, and deployment frequency have served as proxies for productivity.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Commits, pull requests, story points, and deployment frequency have traditionally served as proxies for productivity.",
+   "url": "https://leaddev.com/reporting/measuring-engineering-productivity-is-harder-than-ever",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The user-generated content around Agora's developer programs reached 5M+ people, and it was reported alongside the registrations and projects it led to",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "KNOTiC cites Agora's developer programs, whose user-generated content reached 5M+ people, with reach reported alongside the registrations and projects it led to.",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q10"
+}

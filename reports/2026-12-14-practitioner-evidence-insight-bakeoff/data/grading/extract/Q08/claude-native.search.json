@@ -1,0 +1,177 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "0db449c19a5ad28b",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "The blog had 463,362 pageviews as of 1 Aug 2026.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The sahansera.dev engineering blog had 463,362 pageviews as of 1 Aug 2026.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It started in December 2019 with no visitors and reached at least 184 countries and territories.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The sahansera.dev blog started in December 2019 with no visitors and reached at least 184 countries and territories.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "There were 307,476 views in the first 3.5 years and 155,886 over the next 3 years.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The sahansera.dev blog had 307,476 views in its first 3.5 years and 155,886 over the next 3 years.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Together they account for about 46% of all pageviews.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The top five posts on the sahansera.dev blog account for about 46% of all pageviews.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Simple In-Memory Caching in .NET with `IMemoryCache` (Jan 2020) | 86,975",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The post 'Simple In-Memory Caching in .NET with IMemoryCache' (Jan 2020) had 86,975 lifetime pageviews on the sahansera.dev blog.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Understanding WebSockets with ASP.NET | 43,272",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The post 'Understanding WebSockets with ASP.NET' had 43,272 lifetime pageviews on the sahansera.dev blog.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Distributed Caching in ASP.NET Core with Redis | 31,911",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The post 'Distributed Caching in ASP.NET Core with Redis' had 31,911 lifetime pageviews on the sahansera.dev blog.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Having Fun with Microsoft IoC Container for .NET Core | 27,812",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The post 'Having Fun with Microsoft IoC Container for .NET Core' had 27,812 lifetime pageviews on the sahansera.dev blog.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Understanding the .NET Generic Host Model | 23,040",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The post 'Understanding the .NET Generic Host Model' had 23,040 lifetime pageviews on the sahansera.dev blog.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2 posts in 2023, 0 in 2024, 7 in 2025.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The sahansera.dev blog published 2 posts in 2023, 0 in 2024 and 7 in 2025.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the gRPC series reinforces readership through internal links.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The sahansera.dev author says the gRPC series reinforces readership through internal links.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Historical reports showed most visitors left after reading a single page.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Historical reports for the sahansera.dev blog showed most visitors left after reading a single page.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "About 35% of views in the recent export have the page title \"(not set)\".",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "About 35% of views in the recent sahansera.dev export have the page title '(not set)'.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "No conversion events are configured.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The sahansera.dev blog has no conversion events configured.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The author wrote 77 posts in 2024 and analyzed about 800 data points across 4+ platforms.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In a personal blog analysis, the author wrote 77 posts in 2024 and analyzed about 800 data points across 4+ platforms.",
+   "url": "https://harshalpatil.substack.com/p/blog-perf-writing-time-vs-views-2024",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Blog views correlate slightly with read time. LinkedIn views show no such correlation.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In the 2024 analysis, blog views correlate slightly with read time, while LinkedIn views show no such correlation.",
+   "url": "https://harshalpatil.substack.com/p/blog-perf-writing-time-vs-views-2024",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Blog views correlate slightly positively with writing time. LinkedIn views correlate slightly negatively.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In the 2024 analysis, blog views correlate slightly positively with writing time, while LinkedIn views correlate slightly negatively.",
+   "url": "https://harshalpatil.substack.com/p/blog-perf-writing-time-vs-views-2024",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Longer year-end review posts did not resonate with readers.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The author found longer year-end review posts did not resonate with readers and now splits long posts into a summary plus appendix-style posts.",
+   "url": "https://harshalpatil.substack.com/p/blog-perf-writing-time-vs-views-2024",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q08",
+ "render": {
+  "chars_in": 3195,
+  "chars_out": 3195,
+  "citations_mapped": 4,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "802dc086d94ccc4d"
+}

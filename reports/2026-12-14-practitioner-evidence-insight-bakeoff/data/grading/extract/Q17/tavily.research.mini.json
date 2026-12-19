@@ -1,0 +1,336 @@
+{
+ "arm_id": "tavily.research.mini",
+ "cell_sha": "78f147ceb3c8d89c",
+ "claims": [
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Verified (green checkmark), meaning reviewed and confirmed accurate and current; **Unverified** (grey indicator)",
+   "quote_found": false,
+   "resolved_url": "https://help.getguru.com/articles/1994471304-what-is-verification",
+   "source_index": 5,
+   "text": "Guru defines three verification states for content: Verified (green checkmark), Unverified (grey indicator), and None (no badge, not yet reviewed).",
+   "url": "https://help.getguru.com/docs/what-is-verifcation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "a trust signal that tells users whether content has been reviewed and confirmed as accurate",
+   "quote_found": false,
+   "resolved_url": "https://help.getguru.com/articles/1994471304-what-is-verification",
+   "source_index": 5,
+   "text": "Guru describes verification as a trust signal showing whether content has been reviewed and confirmed accurate, framed as helping AI tools ground answers in accurate knowledge.",
+   "url": "https://help.getguru.com/docs/what-is-verifcation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a clear timestamp and assigned verifier, so anyone reading it knows whether it's accurate and up to date",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Every Guru Card carries a verification status plus a timestamp and an assigned verifier.",
+   "url": "https://www.getguru.com/features/verification",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an individual or group responsible for keeping it accurate",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Guru's verifier is an individual or group responsible for accuracy, and Guru uses AI to suggest the best verifier based on who created or last updated the content.",
+   "url": "https://www.getguru.com/features/verification",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "weekly, monthly, quarterly, yearly, or a specific date",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Guru Cards have a review schedule of weekly, monthly, quarterly, yearly, or a specific date.",
+   "url": "https://www.getguru.com/features/verification",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "can be automatically excluded from answers and search results",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Guru automatically excludes unverified content from answers and search results, while verified content is used confidently in answers, chat and research.",
+   "url": "https://www.getguru.com/features/automated-knowledge-quality",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "external AI tools and agents (via MCP) rely on the same verified foundation",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Guru's trust state extends to Slack, Teams, browser workflows and external AI agents via MCP.",
+   "url": "https://www.getguru.com/features/automated-knowledge-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "maintain a high trust score and a cleaner knowledge base",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Guru has an auto-archive queue where unverified, unused Cards can be reviewed, verified or archived in bulk by Admins and Workspace Owners.",
+   "url": "https://www.getguru.com/features/verification",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Quality Log records verification decisions, reasoning, and confidence",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "According to a secondary cognee.ai article, Guru's Quality Log records verification decisions, reasoning and confidence.",
+   "url": "https://www.cognee.ai/ai-knowledge-base-that-learns-over-time",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "one of your users has personally confirmed that it's accurate and up to date",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "Glean marks a document verified when a user has personally confirmed it is accurate and up to date.",
+   "url": "https://docs.glean.com/user-guide/knowledge/verification/how-verification-works",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "shows who verified the document and when",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "Glean shows verified search results with a green badge; hovering shows who verified the document and when.",
+   "url": "https://docs.glean.com/user-guide/knowledge/verification/how-verification-works",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "none built in beyond the source document's own last-edited date",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "A third-party comparison says Glean has no built-in staleness signal beyond the source document's last-edited date, whereas Guru shows verified/unverified badges with a visible date.",
+   "url": "https://resources.rework.com/tools/productivity/glean-vs-guru",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "flags duplicate or conflicting cards for merge or archive",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "The same comparison says Guru flags duplicate or conflicting cards for merge or archive, while Glean surfaces multiple sources ranked by relevance.",
+   "url": "https://resources.rework.com/tools/productivity/glean-vs-guru",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "is notified in the Notion inbox and by email",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Notion's verified-page badge is a blue check, and verification can expire, notifying the page owner by inbox and email.",
+   "url": "https://sagnikbhattacharya.com/blog/notion-knowledge-base-support-ai-search",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the badge also appears in AI citations, so staff can see at a glance whether a source is current",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "A third-party guide reports the Notion verified badge also appears in AI citations.",
+   "url": "https://sagnikbhattacharya.com/blog/notion-knowledge-base-support-ai-search",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "retrieval calls can filter by type depending on the agent action",
+   "quote_found": false,
+   "resolved_url": "https://mem0.ai/library/agent-memory/how-to-create-ai-agents-with-long-term-memory",
+   "source_index": 8,
+   "text": "mem0 recommends tagging memories by type (preference, profile, task_state, log, summary) so retrieval can filter by type.",
+   "url": "https://mem0.ai/blog/how-to-create-ai-agents-with-long-term-memory-2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a summarization job can prioritize high-confidence facts and downgrade others",
+   "quote_found": false,
+   "resolved_url": "https://mem0.ai/library/agent-memory/how-to-create-ai-agents-with-long-term-memory",
+   "source_index": 8,
+   "text": "mem0 recommends storing model confidence or heuristic scores in metadata so summarization can prioritize high-confidence facts.",
+   "url": "https://mem0.ai/blog/how-to-create-ai-agents-with-long-term-memory-2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "additional metadata like `source`, `confidence`, `tags`",
+   "quote_found": false,
+   "resolved_url": "https://mem0.ai/library/agent-memory/mem0-vs-building-your-own-vector-store-for-agent-memory",
+   "source_index": 9,
+   "text": "mem0's reference memory schema includes source, confidence and tags as additional metadata alongside id, user_id, agent_id, embedding, text, type and timestamps.",
+   "url": "https://mem0.ai/blog/mem0-vs-building-your-own-vector-store-for-agent-memory",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"confidence\": 0.93, \"source\": \"explicit_user_statement\"",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "A TencentDB agent-memory write-up gives an example record with memory_type, scope, confidence 0.93, source explicit_user_statement and created_at.",
+   "url": "https://www.skakarh.com/blog/tencentdb-agent-memory-storage",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Was it explicitly stated by the user or inferred by the model?",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Metadata lets a memory system tell whether a preference was explicitly stated by the user or inferred by the model.",
+   "url": "https://www.skakarh.com/blog/tencentdb-agent-memory-storage",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a soft-delete pointer for contamination",
+   "quote_found": false,
+   "resolved_url": "https://thenewstack.io/agent-memory-decay-contamination/",
+   "source_index": 18,
+   "text": "A schema discussed by The New Stack uses a superseded_by soft-delete pointer so contradicted memories are excluded from recall but retained for audit.",
+   "url": "https://thenewstack.io/agent-memory-decay-contamination",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "kept for audit and re-summarization",
+   "quote_found": false,
+   "resolved_url": "https://thenewstack.io/agent-memory-decay-contamination/",
+   "source_index": 18,
+   "text": "The New Stack schema keeps summary for recall and raw_payload for audit and re-summarization.",
+   "url": "https://thenewstack.io/agent-memory-decay-contamination",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a decay function applied at recall time, not at write time",
+   "quote_found": false,
+   "resolved_url": "https://thenewstack.io/agent-memory-decay-contamination/",
+   "source_index": 18,
+   "text": "The New Stack schema uses source_count and last_confirmed_at to feed a decay function applied at recall time rather than write time.",
+   "url": "https://thenewstack.io/agent-memory-decay-contamination",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "memory records aren't rewritten or deleted. They're annotated, decayed, or superseded",
+   "quote_found": false,
+   "resolved_url": "https://www.pingcap.com/blog/long-term-memory-ai-agents/",
+   "source_index": 17,
+   "text": "PingCAP states memory records are annotated, decayed or superseded rather than rewritten or deleted.",
+   "url": "https://www.pingcap.com/blog/long-term-memory-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "number of times evidence contradicted the observation",
+   "quote_found": false,
+   "resolved_url": "https://vostride.com/docs/agent-qa/memory/records",
+   "source_index": 19,
+   "text": "agent-qa behavioral memory observations include confirmed_count, contradicted_count and source_test fields in YAML frontmatter.",
+   "url": "https://vostride.com/docs/agent-qa/memory/behavioral-memory-schema",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the frontmatter ID does not match the file name, the observation is ignored",
+   "quote_found": false,
+   "resolved_url": "https://vostride.com/docs/agent-qa/memory/records",
+   "source_index": 19,
+   "text": "agent-qa ignores an observation if its frontmatter ID does not match the file name.",
+   "url": "https://vostride.com/docs/agent-qa/memory/behavioral-memory-schema",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Zep records which episode did the invalidating and when",
+   "quote_found": false,
+   "resolved_url": "https://www.getzep.com/blog/how-zep-tracks-provenance-in-agent-memory/",
+   "source_index": 12,
+   "text": "Zep records which episode invalidated a fact and when, when a new episode contradicts an existing fact.",
+   "url": "https://blog.getzep.com/how-zep-tracks-provenance-in-agent-memory",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "track when something was true in the world, separately from when the system learned it",
+   "quote_found": false,
+   "resolved_url": "https://www.getzep.com/blog/how-zep-tracks-provenance-in-agent-memory/",
+   "source_index": 12,
+   "text": "Zep facts are bi-temporal with valid_at and invalid_at, and invalidated facts stay in the graph with full history.",
+   "url": "https://blog.getzep.com/how-zep-tracks-provenance-in-agent-memory",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "source episodes provide provenance",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "Graphiti edge metadata includes valid_at, invalid_at, expired_at and episode reference_time, with provenance tied to source episodes.",
+   "url": "https://www.cognee.ai/temporal-knowledge-graph-platforms",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "valid time (when the fact was true in the world) and transaction time (when it was ingested)",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "The agentic-design pattern describes temporal knowledge graph edges carrying valid time and transaction time, with contradictions writing a t_invalid timestamp rather than deleting.",
+   "url": "https://agentic-design.ai/patterns/memory-management/temporal-knowledge-graph-memory",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sources may not show every factor that shaped a response",
+   "quote_found": false,
+   "source_index": 16,
+   "text": "ChatGPT memory can show sources below a response, such as past chat, saved memory, custom instruction, file or connected email, but may not show every factor.",
+   "url": "https://dev.to/promptmaster/no-source-no-memory-make-your-agent-show-where-each-fact-came-from-6m",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a write time doesn't tell you where the fact came from or whether the source still agrees with it",
+   "quote_found": false,
+   "source_index": 16,
+   "text": "Claude Code memory files with YAML frontmatter get a modified timestamp showing how current the fact is, but not its origin.",
+   "url": "https://dev.to/promptmaster/no-source-no-memory-make-your-agent-show-where-each-fact-came-from-6m",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "track when entries were last verified",
+   "quote_found": false,
+   "resolved_url": "https://www.mindstudio.ai/blog/what-is-llm-wiki-karpathy-knowledge-base-architecture",
+   "source_index": 10,
+   "text": "MindStudio's summary of the LLM wiki argues stale wikis give confident answers from outdated information, requiring tracking of when entries were last verified.",
+   "url": "https://mindstudio.ai/blog/what-is-llm-knowledge-base-karpathy-wiki-architecture",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "specifically under Enterprise",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The cognee comparison says cognee lists provenance on every answer specifically under its Enterprise tier.",
+   "url": "https://www.cognee.ai/ai-knowledge-base-that-learns-over-time",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q17",
+ "render": {
+  "chars_in": 19132,
+  "chars_out": 19132,
+  "citations_from_list": 71,
+  "citations_mapped": 89,
+  "citations_unmapped": 0,
+  "renderer": "tavily-research"
+ },
+ "render_sha": "cc0a65751775b1a7"
+}

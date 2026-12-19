@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "e9f389e28fcb1fed",
+ "resolved_url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+ "url": "https://cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+ "verdicts": {
+  "At Cleveland.com/Plain Dealer, both the AI rewrite specialist and the reporter verify accuracy, with quotes named as the most likely error.": 1,
+  "Cleveland's editor said reporters gained enough time for an extra day of field reporting.": 1,
+  "Cleveland's editor said the stated objective was more reporting time rather than increased story count.": 1,
+  "Cleveland.com and The Plain Dealer reported the same number of stories per week after introducing an AI rewrite desk, while freeing reporting time.": 1,
+  "Cleveland.com shares the byline with \"Advance Local Express Desk\" when the reporter did minimal work.": 1
+ },
+ "version": "insight-verify-v4"
+}

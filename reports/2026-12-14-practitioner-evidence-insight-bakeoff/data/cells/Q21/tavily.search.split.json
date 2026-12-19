@@ -1,0 +1,396 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 8.0,
+  "usd": 0.064
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.5555555555555556,
+ "duplicates_merged": 1,
+ "ended_at": "2026-12-14T12:02:43.348367Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2239,
+   "chars_kept": 2239,
+   "clip": false,
+   "page_chars_delivered": 2110,
+   "page_chars_kept": 2100,
+   "page_clip": true,
+   "page_sha256_kept": "eeff8731875bf290fee8c656ae76c722cc4a20cd96733a881a8303fb0be87765",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": "47e1394051d4c2386858625f3877036662a7f6d4c936295455ca01f137b9144b",
+   "sha256_kept": "47e1394051d4c2386858625f3877036662a7f6d4c936295455ca01f137b9144b",
+   "title": "Building Evaluation Datasets for AI Agents | Fix My Agent",
+   "url": "https://fixmyagent.agency/guides/ai-agent-evaluation/datasets"
+  },
+  {
+   "chars_delivered": 2026,
+   "chars_kept": 2046,
+   "clip": false,
+   "page_chars_delivered": 2063,
+   "page_chars_kept": 2051,
+   "page_clip": true,
+   "page_sha256_kept": "1a78b95be2e493401bf29d41519d34f3a9d623ad147bbb8807410fe16a4e8c62",
+   "post_step": "fetched",
+   "published": "2026-12-07",
+   "sha256": null,
+   "sha256_kept": "deb3ac4be7eae89bed4eb8b44a5ed4d5c44c27a7acfc01f60f6b4e0a6ef26f1c",
+   "title": "How to evaluate AI agents: what to measure, how to grade it, and a worked example (2026) - DEV Community",
+   "url": "https://dev.to/shubhampalriwala/how-to-evaluate-ai-agents-what-to-measure-how-to-grade-it-and-a-worked-example-2026-3ga9"
+  },
+  {
+   "chars_delivered": 2113,
+   "chars_kept": 2129,
+   "clip": false,
+   "page_chars_delivered": 1685,
+   "page_chars_kept": 1684,
+   "page_clip": true,
+   "page_sha256_kept": "8a97dedab2ec5d710b29bd9685303193cf48ebc014d64e42f52a3aeb2e9174f1",
+   "post_step": "fetched",
+   "published": "2026-06-22",
+   "sha256": null,
+   "sha256_kept": "96ce6c821f756919f9919d52a3b33e23a40143f7cc8a4d820fc0cf9350650156",
+   "title": "AI Agent Evaluation: Build Production-Grade Agents",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation"
+  },
+  {
+   "chars_delivered": 2474,
+   "chars_kept": 2474,
+   "clip": false,
+   "post_step": "fetch_failed",
+   "published": null,
+   "sha256": "f8dad237e8fdb14dd76f8b7940fe1c7fbe33235a2f6052492bfd00d8a359b233",
+   "sha256_kept": "f8dad237e8fdb14dd76f8b7940fe1c7fbe33235a2f6052492bfd00d8a359b233",
+   "title": "Human review turns eval traces into durable golden datasets",
+   "url": "https://nhimg.org/articles/human-review-turns-eval-traces-into-durable-golden-datasets"
+  },
+  {
+   "chars_delivered": 1770,
+   "chars_kept": 1788,
+   "clip": false,
+   "page_chars_delivered": 1812,
+   "page_chars_kept": 1805,
+   "page_clip": true,
+   "page_sha256_kept": "cd677a719c52874d1e627cdf724063ffe743482777ba86d8c0ca07de560a22e0",
+   "post_step": "fetched",
+   "published": "2026-10-27",
+   "sha256": null,
+   "sha256_kept": "f81d48963861b3b3f3e419809a539cac34aade40e78c5eb011ee71da2d71cb5b",
+   "title": "Agent evaluation: How to evaluate AI agents in production",
+   "url": "https://arize.com/ai-agents/agent-evaluation"
+  },
+  {
+   "chars_delivered": 2177,
+   "chars_kept": 2192,
+   "clip": false,
+   "page_chars_delivered": 1939,
+   "page_chars_kept": 1896,
+   "page_clip": true,
+   "page_sha256_kept": "0962f1a05b5618b016e9a317b5411a61fc2412b15951dcb98ff9549bedb729db",
+   "post_step": "fetched",
+   "published": "2026-02-02",
+   "sha256": null,
+   "sha256_kept": "ae058aaa44984f49c9de0a628ad09bd947e335e93cf9c57bda5b865becd10591",
+   "title": "AI agent evaluation: A practical framework for testing multi-step agents - Articles - Braintrust",
+   "url": "https://www.braintrust.dev/articles/ai-agent-evaluation-framework"
+  },
+  {
+   "chars_delivered": 2457,
+   "chars_kept": 2457,
+   "clip": false,
+   "post_step": "fetch_failed",
+   "published": null,
+   "sha256": "17f29cb7d35a3728018ac828e3247044029d953adb1e285866acdb9f94791a17",
+   "sha256_kept": "17f29cb7d35a3728018ac828e3247044029d953adb1e285866acdb9f94791a17",
+   "title": "How do production logs and datasets support AI evaluation and iteration?",
+   "url": "https://nhimg.org/faq/how-do-production-logs-and-datasets-support-ai-evaluation-and-iteration"
+  },
+  {
+   "chars_delivered": 1661,
+   "chars_kept": 1676,
+   "clip": false,
+   "page_chars_delivered": 1697,
+   "page_chars_kept": 1694,
+   "page_clip": true,
+   "page_sha256_kept": "7637797351acd5bf2f30ed9d6a7da9af405c6682263d153ae603febb90cea04e",
+   "post_step": "fetched",
+   "published": "2026-06-02",
+   "sha256": null,
+   "sha256_kept": "5e9f231ae8cd2da304bbb5360fe3bcb7e5de444d6bdae2100a27159b439681ae",
+   "title": "Building an AI Agent Evaluation Pipeline: 2026 Methodology",
+   "url": "https://www.digitalapplied.com/blog/ai-agent-evaluation-pipeline-2026-testing-methodology"
+  },
+  {
+   "chars_delivered": 2057,
+   "chars_kept": 2077,
+   "clip": false,
+   "page_chars_delivered": 2147,
+   "page_chars_kept": 2144,
+   "page_clip": true,
+   "page_sha256_kept": "2c2e1284af6f571c2abe7175e744c1923f612cd4868aab4dafb158167978e6ff",
+   "post_step": "fetched",
+   "published": "2026-10-28",
+   "sha256": null,
+   "sha256_kept": "41f3d5a41730cb51e7ca25010031109f004389853246cc6731d52a07052a3299",
+   "title": "AI Agent Regression Testing: Production Traces to CI - DEV Community",
+   "url": "https://dev.to/devtoaaron/ai-agent-regression-testing-production-traces-to-ci-25i0"
+  },
+  {
+   "chars_delivered": 1942,
+   "chars_kept": 1960,
+   "clip": false,
+   "page_chars_delivered": 2204,
+   "page_chars_kept": 2197,
+   "page_clip": true,
+   "page_sha256_kept": "cea56a26f97c56bd7ed9ea3d527c7fb08b052a95b3c8ee1ceb56f26d5c053f6c",
+   "post_step": "fetched",
+   "published": "2026-06-10",
+   "sha256": null,
+   "sha256_kept": "36f454b5e1566421b592010d5fc35ab7477b857c7494a66fa9cd8b42246fcf82",
+   "title": "AI Agent Evaluation in Production: Traces to Test Suites",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 6426.9,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q21",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "How do teams convert production traces of AI agents into evaluation datasets and test cases?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q21-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "4502177d8ef446b594671986e834cbb6",
+ "response": {
+  "chars": 64825,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How do teams convert production traces of AI agents into evaluation datasets and test cases?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How do teams convert production traces of AI agents into evaluation datasets and test cases?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q21-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://fixmyagent.agency/guides/ai-agent-evaluation/datasets",
+     "https://nhimg.org/articles/human-review-turns-eval-traces-into-durable-golden-datasets",
+     "https://nhimg.org/faq/how-do-production-logs-and-datasets-support-ai-evaluation-and-iteration",
+     "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites",
+     "https://www.langchain.com/resources/llm-evaluation-framework",
+     "https://braintrustdata.com/articles/best-ai-agent-reliability-tools-2026",
+     "https://cubig.ai/articles/agent-observability-traces-to-test-cases",
+     "https://www.braintrust.dev/articles/how-to-eval",
+     "https://www.braintrust.dev/articles/best-ai-agent-reliability-tools-2026"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What methods do teams use to sample, label, and grade real-world AI agent failures for evals?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What methods do teams use to sample, label, and grade real-world AI agent failures for evals?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q21-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://dev.to/shubhampalriwala/how-to-evaluate-ai-agents-what-to-measure-how-to-grade-it-and-a-worked-example-2026-3ga9",
+     "https://arize.com/ai-agents/agent-evaluation",
+     "https://www.digitalapplied.com/blog/ai-agent-evaluation-pipeline-2026-testing-methodology",
+     "https://www.aiacceleratorinstitute.com/your-guide-to-ai-agent-evaluation-metrics-methods-and-best-practices",
+     "https://montecarlo.ai/blog-what-are-ai-evals-a-guide-to-frameworks-agent-trust",
+     "https://www.boundev.ai/blog/ai-agent-observability-vs-evals",
+     "https://www.testdevlab.com/blog/ai-agent-evaluation-metrics-benchmarks-methods",
+     "https://re-cinq.com/topics/ai-agent-evaluation",
+     "https://arize.com/resources/agent-evals-from-traces",
+     "https://alli.pmg.com/learn/ai-agent-evaluation"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How are AI agent evaluation suites built from production data integrated into CI and regression testing?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How are AI agent evaluation suites built from production data integrated into CI and regression testing?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q21-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://mastra.ai/articles/ai-agent-evaluation",
+     "https://www.braintrust.dev/articles/ai-agent-evaluation-framework",
+     "https://dev.to/devtoaaron/ai-agent-regression-testing-production-traces-to-ci-25i0",
+     "https://www.splunk.com/en_us/blog/artificial-intelligence/agent-evaluation-framework.html",
+     "https://www.braintrust.dev/articles/how-to-test-ai-agents",
+     "https://www.algolia.com/blog/ai/ai-agent-evaluation-frameworks-metrics-testing-strategies",
+     "https://answers.databricks.com/ai-agent-evaluation-frameworks",
+     "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites",
+     "https://www.gamut.so/blog/ai-agent-evaluation-guide",
+     "https://slavadubrov.github.io/blog/2026/06/10/agent-evals-traces-to-test-suites"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T12:02:36.921402Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

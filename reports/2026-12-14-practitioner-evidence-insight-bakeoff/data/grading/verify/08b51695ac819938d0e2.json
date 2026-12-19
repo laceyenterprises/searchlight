@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "4d617834a1953620",
+ "resolved_url": "https://arxiv.org/abs/2606.08867",
+ "url": "https://arxiv.org/abs/2606.08867",
+ "verdicts": {
+  "Across five production agents, online A/B tests showed AI tNPS improved in all five domains, and AI tNPS was within a few percentage points of expert human agents on most use cases.": 0,
+  "Nubank also compared AI agent satisfaction (tNPS) with expert human agents, with the card-delivery AI agent coming within 10 percentage points of the expert human-agent tNPS.": 0,
+  "Nubank compared 10 variants of its card-delivery customer support AI agent against its legacy customer support solution across a large number of real customer interactions.": 0,
+  "Nubank launched each agent variant at 1% traffic and then increased it to larger percentages, using evaluator scores to exclude non-promising variants.": 0,
+  "Nubank's card-delivery A/B testing showed a 37 percentage-point improvement in AI tNPS and a 29 percentage-point gain in self-service rate relative to prior agent variants.": 1,
+  "The baseline variant V0 was limited to a knowledge-base retrieval tool and a human-transfer tool and could not perform domain actions, serving as the reference point for later variants.": 0
+ },
+ "version": "insight-verify-v4"
+}

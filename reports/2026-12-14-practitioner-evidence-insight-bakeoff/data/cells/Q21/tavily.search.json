@@ -1,0 +1,231 @@
+{
+ "arm_id": "tavily.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 2,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 4.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   },
+   {
+    "request": {
+     "path": "/extract"
+    },
+    "response": {
+     "result_count": 9,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.032
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:02:32.455445Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2152,
+   "chars_kept": 2167,
+   "clip": false,
+   "page_chars_delivered": 2099,
+   "page_chars_kept": 2093,
+   "page_clip": true,
+   "page_sha256_kept": "7a52739ace02bc0c439cc48defd7e5608673c78ef633ddbe5ae454bb3f41a461",
+   "post_step": "fetched",
+   "published": "2026-04-12",
+   "sha256": null,
+   "sha256_kept": "89b1eae85b0f545a350fd3b81ebf625c0b26f985597f538e732d984776555eb0",
+   "title": "91% of Production AI Agents Degrade Silently: The Rise of Continuous Evaluation Infrastructure | AgentMarketCap",
+   "url": "https://agentmarketcap.ai/blog/2026/04/12/continuous-agent-evaluation-infrastructure-2026"
+  },
+  {
+   "chars_delivered": 2154,
+   "chars_kept": 2169,
+   "clip": false,
+   "page_chars_delivered": 2143,
+   "page_chars_kept": 2098,
+   "page_clip": true,
+   "page_sha256_kept": "4e9361a68d83de45b82a8e0adb4fc26cd1e1c8368e58a2380f0de76e31bfec1f",
+   "post_step": "fetched",
+   "published": "2026-03-23",
+   "sha256": null,
+   "sha256_kept": "34c90e7a93fb25dbe6224724ff603c7c33fa18bbaec02f58bac205f8adcb83f8",
+   "title": "AI Agent Trends: Production Reliability Now Requires Continuous Evaluation",
+   "url": "https://insights.reinventing.ai/articles/ai-agents-evaluation-reliability-2026-03-23"
+  },
+  {
+   "chars_delivered": 1601,
+   "chars_kept": 1619,
+   "clip": false,
+   "page_chars_delivered": 1597,
+   "page_chars_kept": 1592,
+   "page_clip": true,
+   "page_sha256_kept": "74474b650203a12f0ed891e8bacfe430863a7cb86622a8487f11f18791254bf4",
+   "post_step": "fetched",
+   "published": "2026-08-16",
+   "sha256": null,
+   "sha256_kept": "90d97e6af745e309e9069d7c55f65627a370f91e6cec7a9755fd1b30afb3e657",
+   "title": "AI Agent Evaluation: How to Test an Agent Before You Ship It",
+   "url": "https://winder.ai/ai-agent-evaluation-testing-guide"
+  },
+  {
+   "chars_delivered": 1583,
+   "chars_kept": 1603,
+   "clip": false,
+   "page_chars_delivered": 2119,
+   "page_chars_kept": 2104,
+   "page_clip": true,
+   "page_sha256_kept": "ad580fb8532d0811251e24f3bb5cc4da12036e3017a2d92a77bbb7c505432332",
+   "post_step": "fetched",
+   "published": "2026-11-25",
+   "sha256": null,
+   "sha256_kept": "6901dd93e5c838236b3647fe0304d10d9e8d524367b021c1532b790f5735cc9a",
+   "title": "AI Agent Evaluation Frameworks: Metrics, Tools & Steps (2027)",
+   "url": "https://hatchworks.com/blog/ai-agents/ai-agent-evaluation-frameworks"
+  },
+  {
+   "chars_delivered": 2192,
+   "chars_kept": 2208,
+   "clip": false,
+   "page_chars_delivered": 2182,
+   "page_chars_kept": 2177,
+   "page_clip": true,
+   "page_sha256_kept": "67c911ef716048b5ae932ce964011b1d5bf553eacc8e890e781275c21c582df4",
+   "post_step": "fetched",
+   "published": "2026-08-13",
+   "sha256": null,
+   "sha256_kept": "0b483bd0845eee4a2062b9173342cf8d90196433d84748abefad0dda6711c42e",
+   "title": "Evaluation-driven development: How to move AI agents from pilot to production - Arize AI",
+   "url": "https://arize.com/blog/evaluation-driven-development-ai-agents-production"
+  },
+  {
+   "chars_delivered": 1945,
+   "chars_kept": 1962,
+   "clip": false,
+   "page_chars_delivered": 2325,
+   "page_chars_kept": 2306,
+   "page_clip": true,
+   "page_sha256_kept": "4bf15a1eed1a5a9f0d54b759790b80be3ac04002d6f791a5d166ce3dc7018eb4",
+   "post_step": "fetched",
+   "published": "2026-05-13",
+   "sha256": null,
+   "sha256_kept": "3d8fd2dbc6698b244171828e1ac937ac2b1da08d97287600a591be5b56d9a3da",
+   "title": "Exploring Effective Testing Frameworks for AI Agents in Real-World Scenarios",
+   "url": "https://www.getmaxim.ai/articles/exploring-effective-testing-frameworks-for-ai-agents-in-real-world-scenarios"
+  },
+  {
+   "chars_delivered": 826,
+   "chars_kept": 849,
+   "clip": false,
+   "page_chars_delivered": 2150,
+   "page_chars_kept": 2147,
+   "page_clip": true,
+   "page_sha256_kept": "720f8953a35ad12df266fe79d89fd2471b208244d3c2282df1c356a67500f19e",
+   "post_step": "fetched",
+   "published": "2026-05-05",
+   "sha256": null,
+   "sha256_kept": "ebf260b5956483d4481b457c89089ced2c6bb376f751839755c7cccfd55b9fc0",
+   "title": "What I Learned Running Evals for AI Agents",
+   "url": "https://www.linkedin.com/pulse/what-i-learned-running-evals-ai-agents-helena-tan-pkekc"
+  },
+  {
+   "chars_delivered": 930,
+   "chars_kept": 953,
+   "clip": false,
+   "page_chars_delivered": 2114,
+   "page_chars_kept": 2109,
+   "page_clip": true,
+   "page_sha256_kept": "f1e2d8b5dbdce9fc94bfd005d328fb56c4b2754530e06e5e4258cf65a4f9c528",
+   "post_step": "fetched",
+   "published": "2026-04-20",
+   "sha256": null,
+   "sha256_kept": "eb3f2ad9c6f7f81add413e5d381e351ea01cdd65cfec7b810f13a5f745daa4a3",
+   "title": "AI Agent Testing Strategies: Simulation, Regression, and Production Hardening | Zylos Research",
+   "url": "https://zylos.ai/research/2026-04-20-ai-agent-testing-strategies-simulation-regression"
+  },
+  {
+   "chars_delivered": 1931,
+   "chars_kept": 1949,
+   "clip": false,
+   "post_step": "fetch_failed",
+   "published": "2026-01-12",
+   "sha256": null,
+   "sha256_kept": "bf49e21a7cc7c147efb4c4a2d651f8cba498c5b603aae54bc4d6eb39b4da8c01",
+   "title": "Medium",
+   "url": "https://medium.com@medium.com/@online-inference/evaluating-ai-agents-tools-for-smarter-performance-analysis-065481be85c1"
+  },
+  {
+   "chars_delivered": 924,
+   "chars_kept": 945,
+   "clip": false,
+   "page_chars_delivered": 1982,
+   "page_chars_kept": 1978,
+   "page_clip": true,
+   "page_sha256_kept": "14c800bd83251b632b1e07c069836a13efb8ed836efe4e3fedd0702fb059bcd3",
+   "post_step": "fetched",
+   "published": "2026-11-18",
+   "sha256": null,
+   "sha256_kept": "80c755bacd8f507e3310a19aad9cfa99270b82af36b2c92da9bf08f83bd1f91c",
+   "title": "AI agent evaluation: Reliable, compliant & scalable AI agents",
+   "url": "https://www.kore.ai/blog/ai-agents-evaluation"
+  }
+ ],
+ "latency_ms": 7690.2,
+ "notices": null,
+ "profile_sha256": "710734f27f7dd41f21807dad61ec39058ca7063d713f233de82ff9f4fa0aa217",
+ "question_id": "Q21",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "How have teams turned real production cases into evaluation suites for AI agents?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search-Q21-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "3c466e1ae27a40b08f5a4832e5ba429e",
+ "response": {
+  "chars": 19809,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:02:24.765161Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "bafb7d8c6bee712e",
+ "resolved_url": "https://arxiv.org/html/2603.06976",
+ "url": "https://arxiv.org/html/2603.06976",
+ "verdicts": {
+  "Content-aware chunking significantly improves retrieval effectiveness over naive fixed-length splitting, across 36 methods, six domains and five embedding models.": 1,
+  "Dynamic Token Size Chunking was the next-best strategy after Paragraph Group Chunking, with mean nDCG@5 of 0.441.": 1,
+  "Fixed-size character chunking performed poorly as a baseline, with nDCG@5 below 0.244 and Precision@1 of about 2-3%.": 1,
+  "Paragraph Group Chunking was the top-performing strategy, with mean nDCG@5 of about 0.459, Precision@1 of about 24% and Hit@5 of about 59%.": 1,
+  "The strongest methods achieve 10.4 times higher Precision@1 than fixed-length character chunking.": 1,
+  "The study found no direct measurement of splitting by section heading; it describes structure-aware methods as leveraging headings, sections, and metadata to preserve logical boundaries.": 0
+ },
+ "version": "insight-verify-v4"
+}

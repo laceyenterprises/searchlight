@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "28cdcc40d6fec855",
+ "resolved_url": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/confidence-aware-rag-teaching-your-ai-pipeline-to-acknowledge-uncertainty/4515061",
+ "url": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/confidence-aware-rag-teaching-your-ai-pipeline-to-acknowledge-uncertainty/4515061",
+ "verdicts": {
+  "An LLM judge layer assigns a verdict (e.g. unsupported, partial) and a numeric confidence, with abstention below a 0.6 confidence threshold.": 1,
+  "Each retrieved knowledge-base entry in the Confidence-Aware RAG pipeline is returned with content, title, source and score fields, so the source and confidence score are tagged on each entry.": 1,
+  "For partially supported answers, the pipeline appends a note that the answer may be incomplete, signaling reduced confidence to the user.": 1,
+  "Microsoft's confidence-aware RAG keeps documents with a reranker score of at least 1.5 on a 0–4 scale, otherwise abstains.": 1,
+  "Microsoft's judge LLM returns a verdict of supported, partial, or unsupported with confidence 0.0–1.0, abstaining if unsupported or confidence below 0.6.": 1,
+  "The Confidence-Aware RAG pipeline attaches a judge-assigned confidence value and a verdict (such as 'partial' or 'unsupported') to answers, abstaining when the verdict is unsupported or confidence is below 0.6.": 1,
+  "The Microsoft Confidence-Aware RAG article's retrieval step attaches an Azure AI Search semantic reranker score (@search.rerankerScore) to each knowledge-base result as a confidence signal and keeps only results at or above a threshold (default 1.5).": 1,
+  "The Microsoft confidence-aware RAG article uses the Azure AI Search @search.rerankerScore (0-4 scale) as a per-document retrieval confidence value attached to each retrieved entry, with a suggested starting threshold of 1.5.": 1,
+  "The article says that traceability of each answer to a specific source with a confidence signal supports governance and review workflows where audit or traceability is required.": 1,
+  "The article's prompt requires the LLM to tag every factual claim with a citation in the format [Source: <title>] to show the source of the information.": 1,
+  "The article's retrieval code keeps each knowledge-base result with title, source and score fields, so entries passed to the LLM carry a source tag and a confidence score.": 1,
+  "The pipeline returns status tags such as abstained_citation and abstained_judge to indicate why a response was withheld.": 1,
+  "The pipeline validates [Source: ...] tags programmatically by extracting them with a regex and checking each matches the title of a retrieved document.": 1,
+  "The pipeline's final response includes a status tag (e.g., \"answered\", \"abstained_retrieval\", \"abstained_judge\"), a confidence value, and the top three source identifiers.": 1
+ },
+ "version": "insight-verify-v4"
+}

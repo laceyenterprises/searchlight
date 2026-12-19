@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "022f2af96e7cdbb0",
+ "resolved_url": "https://www.eurointegration.com.ua/eng/articles/ai-policy/",
+ "url": "https://www.eurointegration.com.ua/eng/articles/ai-policy/",
+ "verdicts": {
+  "European Pravda bans AI-written news, analysis or opinion, AI fact-checking, and uploading confidential material to public tools (red zone).": 1,
+  "European Pravda prohibits AI-generated news, analysis, and opinion, and AI fact-checking.": 1,
+  "European Pravda requires AI-drafted headlines and social posts to be edited by a person.": 1,
+  "European Pravda requires prior editor approval and disclosure for AI images and video, and labeling of AI visualizations.": 1
+ },
+ "version": "insight-verify-v4"
+}

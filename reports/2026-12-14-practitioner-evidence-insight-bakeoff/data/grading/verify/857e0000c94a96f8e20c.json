@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "d1168fec7832b94b",
+ "resolved_url": "https://www.dpa.com/en/about-dpa/ai-rules-editorial-team",
+ "url": "https://www.dpa.com/en/about-dpa/ai-rules-editorial-team",
+ "verdicts": {
+  "dpa does not distribute editorial content from completely AI-generated production; external AI-generated content that is itself the subject of reporting may be distributed with an appropriate disclaimer and legal compliance.": 1,
+  "dpa prohibits generating or manipulating photos and videos with AI for distribution via its services; supplier content is reviewed by journalistic criteria.": 1,
+  "dpa requires that every AI-assisted contribution begin with a dpa journalist who creates, checks and verifies an original contribution.": 1,
+  "dpa requires that every AI-assisted version derived from an original journalist-created contribution (e.g. audio script, FAQ piece, summary) be editorially reviewed and factually verified by a journalist before publication.": 1,
+  "dpa requires that its reporting never be generated solely by AI and always be subject to final human review.": 1,
+  "dpa states that AI tools are not currently suitable for final fact verification and that human judgment remains decisive.": 1
+ },
+ "version": "insight-verify-v4"
+}

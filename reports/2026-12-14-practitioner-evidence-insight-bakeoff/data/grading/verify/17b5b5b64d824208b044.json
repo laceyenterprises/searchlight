@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "bf93a1fc2aba4896",
+ "resolved_url": "https://arxiv.org/html/2411.03538",
+ "url": "https://arxiv.org/html/2411.03538",
+ "verdicts": {
+  "Gemini 1.5 Pro and Flash had much lower overall answer correctness than o1 and GPT-4o up to 128,000 tokens, but kept consistent performance at contexts up to 2,000,000 tokens.": 1,
+  "Longer retrieved context does not uniformly improve RAG accuracy; most models evaluated first improved and then declined as context length grew.": 1,
+  "Most open source models can handle effective RAG tasks only up to roughly 16k-32k tokens.": 1,
+  "Only a few of the most recent state-of-the-art LLMs maintained consistent RAG accuracy at contexts above 64k tokens.": 1,
+  "Qwen 2 70B maintained consistent RAG accuracy up to 64k tokens, while Llama 3.1 405B declined after 32k tokens and GPT-4-0125-preview declined after 64k tokens.": 1,
+  "o1-preview, o1-mini, GPT-4o, GPT-4o mini, Claude 3.5 Sonnet, Claude 3 Opus, and Gemini 1.5 Pro showed consistent RAG accuracy improvement up to 100k tokens, without significant decline after peaking.": 1
+ },
+ "version": "insight-verify-v4"
+}

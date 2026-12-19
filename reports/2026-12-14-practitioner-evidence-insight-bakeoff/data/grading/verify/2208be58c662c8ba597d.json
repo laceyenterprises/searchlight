@@ -1,0 +1,11 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "9aae80f5052ecde9",
+ "resolved_url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf",
+ "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=11",
+ "verdicts": {
+  "In 2026, 76% said thought leadership discussed in their buying group helped assess whether a vendor understood their needs, and 52% said it helped choose a vendor.": null,
+  "The Edelman–LinkedIn 2026 report says 59% of final decision-makers reported weak or absent thought leadership contributed to removing a vendor from consideration.": null
+ },
+ "version": "insight-verify-v4"
+}

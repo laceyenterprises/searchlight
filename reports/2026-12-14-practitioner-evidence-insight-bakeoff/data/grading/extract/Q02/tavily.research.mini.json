@@ -1,0 +1,315 @@
+{
+ "arm_id": "tavily.research.mini",
+ "cell_sha": "35b21526a13045b4",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "acceptance criteria\" as the eighth of eight required brief fields",
+   "quote_found": false,
+   "resolved_url": "https://nikoalho.fi/writing/ai-writer-brief-templates/",
+   "source_index": 10,
+   "text": "A practitioner AI-writer brief template lists acceptance criteria as the eighth of eight required brief fields.",
+   "url": "https://nikoalho.fi/writing/ai-writer-brief-templates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "acceptance: length: [1800, 2400]`, `banned_words_check: pass`, `entity_coverage: 6/6`, `passes_eval_rubric_v3: true`",
+   "quote_found": false,
+   "resolved_url": "https://nikoalho.fi/writing/ai-writer-brief-templates/",
+   "source_index": 10,
+   "text": "The nikoalho.fi brief template's acceptance criteria include a length range of 1,800 to 2,400 words, a passing banned-words scan, entity coverage of 6 of 6, and a pass on eval rubric v3.",
+   "url": "https://nikoalho.fi/writing/ai-writer-brief-templates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "at least three verifiable numbers per H2 section, at least one named case study (an anonymised client is acceptable), and at least two outbound citations to primary sources",
+   "quote_found": false,
+   "resolved_url": "https://nikoalho.fi/writing/ai-writer-brief-templates/",
+   "source_index": 10,
+   "text": "The same brief requires at least three verifiable numbers per H2 section, at least one named case study, and at least two outbound citations to primary sources.",
+   "url": "https://nikoalho.fi/writing/ai-writer-brief-templates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If acceptance criteria are not in the brief, you have a creative writing prompt, not a content pipeline",
+   "quote_found": false,
+   "resolved_url": "https://nikoalho.fi/writing/ai-writer-brief-templates/",
+   "source_index": 10,
+   "text": "The brief template's author argues that a brief without acceptance criteria is merely a creative writing prompt, not a content pipeline.",
+   "url": "https://nikoalho.fi/writing/ai-writer-brief-templates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "no unverified statistics\" and \"no medical claims without source links,\"",
+   "quote_found": false,
+   "resolved_url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy/",
+   "source_index": 2,
+   "text": "Single Grain frames acceptance criteria as risk controls modelled on software QA, such as 'no unverified statistics' and 'no medical claims without source links', with regression checks when the model, prompt or training data changes.",
+   "url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in a brief that lives with the content ticket",
+   "quote_found": false,
+   "resolved_url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy/",
+   "source_index": 2,
+   "text": "Single Grain's seven-step workflow puts acceptance criteria in step one, captured in a brief that lives with the content ticket.",
+   "url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: tls_error",
+   "quote": "a target lift threshold for an initial PoC",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "Personize's blog says every brief must carry exactly three acceptance criteria: factual accuracy, voice alignment, and a target lift threshold for an initial proof of concept; its numeric value is not disclosed.",
+   "url": "https://blog.personize.ai/from-briefs-to-outcomes-the-ai-content-brief-template-cmos-should-use",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the page type, the reader's job and the evidence bar",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "GrowthX describes the brief as the place where page type, the reader's job and the evidence bar are set, with reviewer rubric scores mapping to publish, revise or escalate decisions.",
+   "url": "https://growthx.ai/learn/editorial-quality-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accepted at a fact-check pass rate of at least 95%",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "Digital Applied's handoff contracts require a fact-check pass rate of at least 95% for QA-to-human-editor acceptance.",
+   "url": "https://www.digitalapplied.com/blog/agentic-content-operations-ai-editorial-team-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a thesis plus five or more sources and a rubric score of at least 4/5",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "Digital Applied's handoff contracts require a research packet with a thesis plus five or more sources and a rubric score of at least 4/5 for researcher-to-writer acceptance.",
+   "url": "https://www.digitalapplied.com/blog/agentic-content-operations-ai-editorial-team-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "four to six dimensions per role with concrete anchors at 1, 3 and 5, retuned quarterly",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "Digital Applied recommends four to six rubric dimensions per role with concrete anchors at scores 1, 3 and 5, retuned quarterly.",
+   "url": "https://www.digitalapplied.com/blog/agentic-content-operations-ai-editorial-team-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "publish threshold of 84 or higher — 70% of the total — and a \"hold band\" allowing one revision pass",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "A Digital Applied 12-criterion rubric scored 0–10 per criterion has a publish threshold of 84 or higher out of 120, with a hold band allowing one revision pass.",
+   "url": "https://www.digitalapplied.com/blog/ai-content-quality-rubric-12-point-scoring-system",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accuracy, originality, timeliness and news value, with all facts, claims and sources verified",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Learning News assesses news submissions on accuracy, originality, timeliness and news value, with all facts, claims and sources verified.",
+   "url": "https://learningnews.com/about-learning-news/terms/editorial-guidance-on-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a higher editorial threshold\" because they are \"more vulnerable to generic or formulaic AI output,\"",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Learning News applies a higher editorial threshold to articles, requiring substantial human editorial judgement because AI output is vulnerable to being generic or formulaic.",
+   "url": "https://learningnews.com/about-learning-news/terms/editorial-guidance-on-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "largely generic, descriptive or formulaic\" is \"unlikely to be accepted\"",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Learning News says content that is largely generic, descriptive or formulaic is unlikely to be accepted.",
+   "url": "https://learningnews.com/about-learning-news/terms/editorial-guidance-on-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "must not be used to write an article or article text for publication, nor to create other reader-facing content",
+   "quote_found": false,
+   "resolved_url": "https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes/",
+   "source_index": 13,
+   "text": "The Financial Times' code defaults to prohibiting generative AI from writing article text or other reader-facing content outside approved exceptional circumstances.",
+   "url": "https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "unless it is clearly labelled and presented for demonstration purposes",
+   "quote_found": false,
+   "resolved_url": "https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes/",
+   "source_index": 13,
+   "text": "Ars Technica does not permit publication of AI-generated material unless clearly labelled and presented for demonstration purposes.",
+   "url": "https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "will result in articles not being published,",
+   "quote_found": false,
+   "resolved_url": "https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes/",
+   "source_index": 13,
+   "text": "Policy Options stated that failure to disclose AI use will result in articles not being published.",
+   "url": "https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "when generative AI materially contributes to published content",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "AP's updated standards require human review of all AI-assisted content before publication and disclosure when generative AI materially contributes to published content.",
+   "url": "https://mediacopilot.ai/ap-ai-newsroom-standards-update.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "does not specify what qualifies as a 'material' role, leaving room for editorial judgment",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "AP does not specify what qualifies as a 'material' AI role, leaving it to editorial judgment.",
+   "url": "https://mediacopilot.ai/ap-ai-newsroom-standards-update.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "human review and verification required,",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Breitbart's policy requires human review and verification, allows AI writing only with disclosure if substantially AI-created, and prohibits realistic AI news photos.",
+   "url": "https://www.frac.tl/data/newsroom-ai-rules-2026-12-08.csv",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "exception for text which has undergone human review or editorial control which a natural or legal person holds editorial responsibility for",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "EU AI Act Article 50 requires disclosure of AI-generated public-interest text, with an exception for text that has undergone human review or editorial control under editorial responsibility.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/news/guidelines-architecture-how-newsrooms-are-rethinking-ai-governance",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "three studies of 1,372 participants",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "A 2026 Wharton working paper found in three studies of 1,372 participants that people adopted deliberately wrong AI outputs, challenging nominal human review as a gate.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/news/guidelines-architecture-how-newsrooms-are-rethinking-ai-governance",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "accuracy, bias, explainability and editorial alignment",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Reuters' newsroom AI evaluation criteria are accuracy, bias, explainability and editorial alignment, applied via an evaluation matrix from proof of concept to production.",
+   "url": "https://www.youtube.com/watch?v=OBC4824Tq2Q",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "disclosure if AI substantially generated body paragraphs",
+   "quote_found": false,
+   "source_index": 17,
+   "text": "A newsroom-assistant guide sets a disclosure ladder: no note for grammar checks, internal note for summarising, disclosure when AI substantially generates body paragraphs, and caption notes for AI images.",
+   "url": "https://www.bylinecloud.com/en/blog/ai-assisted-newsroom-safety",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI can prepare the story. A human decides whether the evidence is strong enough to publish it",
+   "quote_found": false,
+   "source_index": 16,
+   "text": "A 15-check breaking-news framework makes human editorial approval an explicit gate before publication.",
+   "url": "https://www.newsbolts.com/post/breaking-news-verification-checklist-15-checks-for-ai-newsrooms-before-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Did the AI summary remove an important qualification?",
+   "quote_found": false,
+   "source_index": 16,
+   "text": "The breaking-news checklist includes the AI-specific check of whether an AI summary removed an important qualification.",
+   "url": "https://www.newsbolts.com/post/breaking-news-verification-checklist-15-checks-for-ai-newsrooms-before-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "contradictory information, relevant historical context, unresolved questions and verification status",
+   "quote_found": false,
+   "source_index": 20,
+   "text": "A 'Fact Pack' evidence record includes core claim, source documents, quotations, attribution, contradictory information, unresolved questions and verification status.",
+   "url": "https://www.newsbolts.com/post/inside-an-ai-newsroom-from-news-discovery-to-verification-drafting-and-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "do-not-publish list unless verified twice",
+   "quote_found": false,
+   "source_index": 19,
+   "text": "A newsroom playbook requires double verification before publishing market-moving financial claims, legal accusations, security incident details, and medical or health claims.",
+   "url": "https://www.therankmasters.com/insights/ai-content/best-ai-tools-for-writing-news-articles",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Classify → Truth-scan → Source → Date → Numbers → Cite → Legal → SME → Publish",
+   "quote_found": false,
+   "source_index": 18,
+   "text": "Upscend recommends piloting the checklist on one channel for two weeks and making it mandatory for medium- and high-risk content.",
+   "url": "https://upscend.com/blogs/how-to-run-an-ai-verification-checklist-before-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "better fallback measures so that we can catch issues like this before the story is published",
+   "quote_found": false,
+   "resolved_url": "https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes/",
+   "source_index": 13,
+   "text": "Crikey removed four articles in March 2026 after a contributor used ChatGPT despite a no-AI guideline, and the editor admitted the contributor had not been sent the guidelines.",
+   "url": "https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "human editors\" responsible for reviewing and approving articles before publication",
+   "quote_found": false,
+   "resolved_url": "https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes/",
+   "source_index": 13,
+   "text": "Brown Brothers Media sites reportedly still published fully AI-generated articles under editorial-team bylines despite stated editorial standards requiring human approval.",
+   "url": "https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q02",
+ "render": {
+  "chars_in": 19984,
+  "chars_out": 19984,
+  "citations_from_list": 64,
+  "citations_mapped": 84,
+  "citations_unmapped": 0,
+  "renderer": "tavily-research"
+ },
+ "render_sha": "b27672bcf57f161a"
+}

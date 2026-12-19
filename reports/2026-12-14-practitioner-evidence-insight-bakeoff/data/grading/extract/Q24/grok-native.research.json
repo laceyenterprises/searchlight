@@ -1,0 +1,267 @@
+{
+ "arm_id": "grok-native.research",
+ "cell_sha": "cdda87371f1ed014",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Researchers randomly assigned 647 gig customer-service workers by employee ID: 302 treated workers (46.7%) supervised an agentic AI",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The Alibaba/Taobao field experiment randomly assigned 647 gig customer-service workers by employee ID: 302 treated workers supervised an agentic AI and 345 control workers handled all chats without it.",
+   "url": "https://arxiv.org/abs/2605.14830",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average chat duration fell 3.2% overall and 16.8% on eligible chats",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Alibaba RCT, average chat duration fell 3.2% overall and 16.8% on AI-eligible chats, while customer ratings on eligible chats fell 0.412 points versus control workers.",
+   "url": "https://arxiv.org/abs/2605.14830",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Only 39,432 chats (5.8%) were AI-eligible.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Alibaba RCT, only 39,432 of 680,676 chats (5.8%) were AI-eligible.",
+   "url": "https://arxiv.org/abs/2605.14830",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "one-to-one nearest-neighbor matching on twelve customer, worker, and chat covariates",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The Alibaba authors matched each treated AI-eligible chat to a comparable fully human control chat using one-to-one nearest-neighbor matching on twelve covariates.",
+   "url": "https://arxiv.org/pdf/2605.14830",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "no-escalation (fully autonomous) chats were 64.6% faster but ratings fell 0.858 points",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Relative to matched human chats, fully autonomous (no-escalation) chats were 64.6% faster but ratings fell 0.858 points.",
+   "url": "https://arxiv.org/pdf/2605.14830",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "compared 192 engineers who adopted coding agents with 74 engineers who did not during the study window",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Anthropic compared 192 engineers who adopted coding agents with 74 who did not, using person and calendar-month two-way fixed effects.",
+   "url": "https://www.anthropic.com/research/employment-at-anthropic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engineers who later adopted fully autonomous agents were already on a steeper output path than non-adopters.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Anthropic warns its adopter comparison is non-random: engineers who later adopted fully autonomous agents were already on a steeper output path than non-adopters.",
+   "url": "https://www.anthropic.com/research/employment-at-anthropic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They found no difference in lines later removed or reverted",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Anthropic compared commits by the same person in the same month and directory, agent-written versus human-written, and found no difference in lines later removed or reverted.",
+   "url": "https://www.anthropic.com/research/employment-at-anthropic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reporting 2–4 times as much revenue per employee at five years old",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Anthropic compared itself with Meta and Google at similar growth stages, reporting 2–4 times as much revenue per employee at five years old.",
+   "url": "https://www.anthropic.com/research/employment-at-anthropic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The 113 never-adopters were used only for the shared calendar trend.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "A study of a mid-sized software firm used staggered difference-in-differences on 802 developers and 196,212 PRs, with 113 never-adopters used only for the calendar trend.",
+   "url": "https://arxiv.org/html/2607.01904v4",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "PR throughput rose about 12% when a developer started using AI",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "At that firm, PR throughput rose about 12% when a developer started using AI, reaching about 1.5× under strict calendar-month controls, and review load per reviewer roughly doubled.",
+   "url": "https://arxiv.org/html/2607.01904v4",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "445 million work events for 720,542 workers at 655 firms",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Chen and Stratton used Jellyfish telemetry covering 720,542 workers at 655 firms and staggered DiD based on firm adoption timing of AI coding tools.",
+   "url": "https://fion.ac/jellyfish.pdf",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "+44.0% lines, +36.0% commits, +35.7% pull requests opened",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Twelve months after coding-agent adoption, lines of code were +44.0%, commits +36.0% and pull requests +35.7%, while Jira issues rose only 13.7% and epics 18.0%.",
+   "url": "https://fion.ac/jellyfish.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "time from review submission to merge rose 56.1%",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "After agent adoption, time from review submission to merge rose 56.1%, and employment effects were not statistically distinguishable from zero.",
+   "url": "https://fion.ac/jellyfish.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2,246 treated and 3,798 control repositories from January 2023 to May 2026",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Zhang et al. built a propensity-score-matched panel of 2,246 treated and 3,798 control GitHub repositories and used Sun–Abraham staggered DiD.",
+   "url": "https://arxiv.org/html/2606.26289v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human contributor density fell 0.019 to 0.048 after adoption",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "In the matched repository study, human contributor density fell 0.019 to 0.048 after agent adoption (about 4%–10% of pre-adoption level), while newcomer share did not change detectably.",
+   "url": "https://arxiv.org/html/2606.26289v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "+36.3% commits, +76.6% lines added",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "An MSR 2026 matched-control staggered DiD found large velocity gains (+36.3% commits, +76.6% lines added) only in repos where agents were the first observable AI tool.",
+   "url": "https://dl.acm.org/doi/10.1145/3793302.3793589",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The team ran the new workflow alongside the legacy process to validate results before expanding automation.",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Chatham Financial ran its Codex trade-validation workflow alongside the legacy process to validate results before expanding automation.",
+   "url": "https://openai.com/index/chatham-financial/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "HBR reports an 85–90% reduction in time spent checking, matching, and validating trade data",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "HBR reports an 85–90% reduction in time spent checking, matching and validating trade data from Chatham's parallel run.",
+   "url": "https://hbr.org/2026/12/research-how-companies-are-organizing-work-around-agents",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "How the 20.9% was measured, who was in the core cohort versus a control, and the Codex cost used in the ROI are not publicly disclosed.",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "1Password reported a 20.9% productivity improvement in a core user cohort and modeled $783,750 annual capacity value with 40% attribution and 75% realization, without disclosing how the cohort or control was constructed.",
+   "url": "https://openai.com/index/1password/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "No randomized holdout or matched control is described.",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "Cisco reported roughly 20% lower build times and over 1,500 engineering hours saved per month using historical/manual effort as the comparison, with no randomized holdout or matched control described.",
+   "url": "https://openai.com/index/cisco/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That is a self-estimated counterfactual, not a control group.",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "A Sierra engineer's estimate that role-based access control would have taken at least a quarter without Codex, completed in two days, is a self-estimated counterfactual rather than a control group.",
+   "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the time an experienced human would need for the same request",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "OpenAI's Codex study used an LLM-as-judge to estimate the time an experienced human would need for the same request as the counterfactual baseline.",
+   "url": "https://openai.com/index/how-agents-are-transforming-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "80.6% of sampled individual users had at least one request estimated at more than 30 minutes of human work",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "OpenAI's study found that by May 2026, 80.6% of sampled individual users had at least one request estimated at more than 30 minutes of human work.",
+   "url": "https://cdn.openai.com/pdf/5d1e1489-21c0-43e4-9d42-f87efdbf0082/the-shift-to-agentic-ai-evidence-from-codex.pdf",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with a default 50/50 split, for up to 375 conversations or a date window",
+   "quote_found": false,
+   "source_index": 16,
+   "text": "Zendesk's generative-procedure A/B tests split live traffic 50/50 between a live control procedure and a draft variant, for up to 375 conversations, using automated resolution rate as the metric.",
+   "url": "https://www.eesel.ai/blog/zendesk-ai-agent-testing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Zendesk’s own example of 75% versus 68% on 49 and 45 conversations was still inconclusive.",
+   "quote_found": false,
+   "source_index": 16,
+   "text": "Zendesk's example of 75% versus 68% automated resolution on 49 and 45 conversations was still inconclusive.",
+   "url": "https://www.eesel.ai/blog/zendesk-ai-agent-testing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "compare conversations where Fin was involved with conversations where it was not",
+   "quote_found": false,
+   "source_index": 17,
+   "text": "Intercom's Fin reports compare conversations where Fin was involved with those where it was not, as reporting denominators rather than randomized holdouts.",
+   "url": "https://www.intercom.com/help/en/articles/7837533-fin-ai-agent-reporting",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "let teams date-filter Fin against prior Resolution Bot performance",
+   "quote_found": false,
+   "source_index": 18,
+   "text": "Intercom lets teams date-filter Fin performance against prior Resolution Bot performance.",
+   "url": "https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q24",
+ "render": {
+  "chars_in": 14250,
+  "chars_out": 14250,
+  "citations_mapped": 68,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "530bc74c1aa6156e"
+}

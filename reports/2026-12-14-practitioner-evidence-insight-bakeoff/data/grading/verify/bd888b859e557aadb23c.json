@@ -1,0 +1,25 @@
+{
+ "capture": "captured",
+ "digest": "d2260f4ea6625f89",
+ "resolved_url": "https://www.splunk.com/en_us/blog/artificial-intelligence/agent-evaluation-framework.html",
+ "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/agent-evaluation-framework.html",
+ "verdicts": {
+  "A mature evaluation strategy converts every production incident into a permanent regression test so identified failure patterns (design, coordination, or verification gaps) cannot reach users again.": 1,
+  "A survey of 306 practitioners found 74% primarily depended on human review, and three-quarters skipped formal benchmark sets, using A/B testing and feedback instead.": 1,
+  "An example production failure that evals target is an e-commerce support agent reissuing refund checks after task completion, adding latency and API cost and risking duplicate downstream actions despite a correct answer.": 1,
+  "Custom evals should be built from a team's production failures, policies, tools, and workflows, alongside public benchmarks for broad comparison.": 1,
+  "Custom suites built from a team's own production context should verify things public benchmarks do not test, such as dependency policies, input validation, test coverage, and permitted file changes.": 1,
+  "Example of a production failure motivating trajectory evals: an e-commerce support agent reissuing refund checks after completion gives a right answer but adds latency, API cost, and possible duplicate downstream actions.": 1,
+  "Production failures are categorized into design, coordination, and verification gaps, and each category is mapped to an observable eval.": 1,
+  "Production failures are categorized into design, coordination, and verification gaps, with each mapped to an observable eval (e.g., design failures via repetition, termination awareness, and tool-call efficiency).": 1,
+  "Scheduled daily or weekly eval runs against stable datasets and recent production samples catch drift such as model updates, changed API formats, and traffic shifts.": 1,
+  "Scheduled triggers run daily or weekly against stable datasets and recent production samples to reveal model updates, changed API formats, and traffic shifts.": 1,
+  "Splunk advises building custom evals from a team's own production failures, policies, tools, and workflows, alongside public benchmarks for broad comparison.": 1,
+  "Splunk recommends including one custom regression suite built from production incidents as part of combining broad and domain-specific evals.": 1,
+  "Splunk suggests a custom suite should verify things public benchmarks don't test, such as dependency policies, input validation, test coverage, and permitted file changes.": 1,
+  "Splunk's guidance says a mature evaluation strategy converts every production incident into a permanent regression test, so identified failure patterns (design, coordination, or verification gaps) cannot reach users again.": 1,
+  "The Splunk article describes building one custom regression suite from production incidents as part of combining broad and domain-specific evals for agents.": 1,
+  "The Splunk guidance recommends including one custom regression suite built from production incidents as part of combining broad and domain-specific evals.": 1
+ },
+ "version": "insight-verify-v4"
+}

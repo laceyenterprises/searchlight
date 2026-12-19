@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "22ef807abb2fd316",
+ "resolved_url": "https://futurism.com/bankrate-ai-generated-article-errors",
+ "url": "https://futurism.com/bankrate-ai-generated-article-errors",
+ "verdicts": {
+  "In June, Bankrate removed an AI-assisted Colorado article after Futurism flagged five discrepancies in Boulder figures; Bankrate attributed the errors to an outdated internal dataset.": 1
+ },
+ "version": "insight-verify-v4"
+}

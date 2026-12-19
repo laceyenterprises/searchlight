@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "7a79ec22669801ec",
+ "resolved_url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf",
+ "url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf",
+ "verdicts": {
+  "A cross-border retailer randomized 44,614 consumers to an AI chatbot or the existing automated unavailable message; the chatbot raised consumer spending on orders by 16.3%.": 1,
+  "A retailer's 2023 presales experiment randomized 44,614 consumers to a generative-AI agent or a notice that service was unavailable; sales rose 16.3% and conversion 21.7%.": 1,
+  "In the retailer's chargeback experiment (over 30,000 consumers), the control was human handling, and the internal team reported a 15% increase in defense success.": 1,
+  "In the retailer's supplementary experiments, AI alone was not statistically distinguishable from human-only service on sales or conversion.": 1,
+  "The retailer's hybrid AI-with-human-escalation arm increased sales 25.0% versus no service and 11.5% versus humans, the latter only marginally significant.": 1
+ },
+ "version": "insight-verify-v4"
+}

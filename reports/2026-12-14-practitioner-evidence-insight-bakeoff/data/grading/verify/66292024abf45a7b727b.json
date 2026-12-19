@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "fb1b55b6f63b5587",
+ "resolved_url": "https://larridin.com/blog/coding-agent-rollout-after-ai-ide",
+ "url": "https://larridin.com/blog/coding-agent-rollout-after-ai-ide",
+ "verdicts": {
+  "A related study of Cursor adoption in open-source projects found a similar pattern: a large but transient velocity increase with persistently higher static-analysis warnings and code complexity.": 1,
+  "Carnegie Mellon researchers compared projects that adopted AI agents with matched control projects using a staggered difference-in-differences design in open-source repositories.": 1,
+  "For enterprise teams, Larridin suggests comparing teams that added agents on top of an AI IDE with teams that started with agents, matched on repository size and type of work.": 1,
+  "In the Carnegie Mellon study, large, front-loaded velocity gains appeared only in projects where agents were the first observable AI tool, so the comparison was split by prior AI IDE use.": 0,
+  "Larridin suggests teams compare those that added agents on top of an AI IDE with teams that started with agents, matched on repository size and type of work.": 1,
+  "Repositories that used an AI IDE before adopting agents showed minimal or short-lived throughput increases.": 1,
+  "Repositories with earlier AI IDE use saw minimal or short-lived throughput increases after agent adoption.": 1,
+  "The Carnegie Mellon study of open-source repositories used a staggered difference-in-differences design with matched controls to estimate the effect of agent adoption on velocity.": 1,
+  "The difference-in-differences design compares how adopters changed with how similar non-adopters changed over the same period.": 1,
+  "The study compared adopters of coding agents against similar non-adopters over the same period, which is how difference-in-differences works.": 1,
+  "The study defined a project's adoption of agents as its first agent-generated pull request.": 1,
+  "The study split comparison groups by tool history: projects where agents were the first observable AI tool versus projects with earlier AI IDE use. Large, front-loaded velocity gains appeared only in the former.": 1
+ },
+ "version": "insight-verify-v4"
+}

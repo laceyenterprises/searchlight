@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "b65728c54cf20bf2",
+ "resolved_url": "https://arxiv.org/pdf/2608.24306",
+ "url": "https://arxiv.org/pdf/2608.24306",
+ "verdicts": {
+  "Hirsch et al. evaluated Nvidia AI-Q, MS-Agent, and TrajectoryKit on 20 DeepResearch Bench examples with up to 10 sentences per agent.": 1,
+  "Hirsch et al. found 84.7% of final-report errors in AI-Q originated at the orchestrator.": 1,
+  "Hirsch et al. test each agent invocation for faithfulness and verifiability, then trace final-report citation-recall errors to the agent that introduced them.": 1,
+  "Hirsch et al.'s two interventions (avoid uncited information; raw source snippets instead of synthesized notes) raised citation recall by 5% and precision by 3 to 7 points without reducing quality.": 1
+ },
+ "version": "insight-verify-v4"
+}

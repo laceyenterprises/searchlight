@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "5e2ff71777ba6049",
+ "resolved_url": "https://wpnews.pro/news/ai-agent-evaluation-a-practical-guide-with-a-working-application",
+ "url": "https://wpnews.pro/news/ai-agent-evaluation-a-practical-guide-with-a-working-application",
+ "verdicts": {
+  "Judging whether cited evidence supports a claim requires semantic evaluation, which for broader responses needs a human reviewer or a calibrated LLM evaluator, while simple numeric requirements can be checked by extracting and comparing the value.": 1,
+  "Requiring a source and page number may increase citation frequency without improving support, since an agent may cite a real passage that does not support its claim.": 1,
+  "Structural checks have a limitation for citation support: an answer can cite a real, correct page yet state a wrong value (64 heads instead of eight), so existence of the passage does not show support.": 1,
+  "The evaluation harness applies deterministic checks to recorded tool calls and evidence to verify whether retrieval occurred, whether the Fact Checker followed retrieval, and whether a cited passage appeared in the evidence supplied to the agent.": 1,
+  "The guide keeps structural and semantic results separate: presence of a reference only shows one was supplied, while answer quality depends on whether the referenced evidence supports the claim.": 1,
+  "The research-assistant evaluation relies on the execution record rather than the answer text, because an answer's claim of verification does not prove verification happened.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "f5c5826505e2b74d",
+ "resolved_url": "https://mlflow.org/articles/human-in-the-loop-llm/",
+ "url": "https://mlflow.org/articles/human-in-the-loop-llm/",
+ "verdicts": {
+  "MLflow's article recommends combining confidence score, risk tier, and customer tier to auto-approve, queue, or escalate, and gating irreversible or expensive-to-undo actions.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "7ac33d6b44447549",
+ "resolved_url": "https://slite.com/learn/knowledge-base-statistics",
+ "url": "https://slite.com/learn/knowledge-base-statistics",
+ "verdicts": {
+  "Slite built an AI search evaluation on WixQA, a public benchmark, comparing how accurately AI search answers questions on a messy knowledge base versus a clean one.": 1,
+  "Slite measured AI citations in 50 paying teams and found about one in 65 (roughly 1.5%) cite a document whose verification has already expired.": 1,
+  "Slite tested two agents answering the questions: a simple single-pass AI search agent that answers from the closest retrieved pages, and a multi-step agent that can re-search, judge results and follow links.": 1,
+  "Slite's evaluation found smarter search did not compensate for a messy corpus: one cleanup pass improved accuracy by 26 points, versus 13 points from a better agent.": 1,
+  "Slite's telemetry study of 50 paying teams of 100+ people (about 14,300 people) measured writing, updating, verification and reading by people and agents, using medians across teams.": 1,
+  "Slite's usage data showed the median team has a current verification on only 1.3% of documents, about 67 pages in a 5,175-document knowledge base.": 1,
+  "The multi-step agent in Slite's test could search again, judge what it found and follow links before answering.": 1
+ },
+ "version": "insight-verify-v4"
+}

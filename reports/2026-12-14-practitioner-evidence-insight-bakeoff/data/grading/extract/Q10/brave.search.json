@@ -1,0 +1,547 @@
+{
+ "arm_id": "brave.search",
+ "cell_sha": "d08a421a8c73382b",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "**Time on Page**, **Conversion to Demo**, **AI Visibility**, **CTR on Technical Headlines**, and **Bounce Rate**.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The agcstudio.ai article lists five metrics developers/technical content teams should track: time on page, conversion to demo, AI visibility, CTR on technical headlines, and bounce rate.",
+   "url": "https://agcstudio.ai/blog/best-5-content-metrics-for-software-developers-to-monitor",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Share of sessions that reach a defined success event (for example, a 200 response from the model endpoint) after viewing the page",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The author used task completion rate as the primary documentation metric, defined as the share of sessions reaching a defined success event (e.g., a 200 response from the model endpoint) after viewing the page.",
+   "url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Code snippet copy rates serve as a primary engagement depth indicator.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Unbuilt Lab's blog says code snippet copy rates serve as a primary engagement depth indicator for developer audiences.",
+   "url": "https://unbuiltlab.com/blog/developer-audience-monetization-metrics-that-matter.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Focus on actions like copying code samples, cloning starter repositories, and scrolling through documentation. These behaviors signal active evaluation",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The daily.dev Ads article lists code sample copies, starter repo clones, and documentation scroll depth as engagement-stage metrics signaling that developers are actively evaluating a tool.",
+   "url": "https://business.daily.dev/resources/developer-lead-generation-awareness-to-pipeline-without-spamming-engineers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "DevRel teams get more from metrics when they track developer progress, not only audience size.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "DevRel teams track developer progress, such as activation, rather than only audience size, when measuring impact.",
+   "url": "https://datatalksclub.github.io/podwiki/wiki/developer-relations/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Impressions × Time on channel × Engagement Weight, tracked weekly per channel, replaces follower counts and raw views with a single weighted-attention unit.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Stateshift defines Influence Hours as impressions multiplied by time on channel, multiplied by an engagement weight, tracked weekly per channel, as a replacement for follower counts and raw views.",
+   "url": "https://blog.stateshift.com/how-to-measure-developer-awareness/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Code example copy events: How often do developers copy sample code (indicates intent to implement)?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Bekah Hunter Williams (OpenSauced) lists code example copy events as a developer content metric, indicating how often developers copy sample code as a sign of intent to implement.",
+   "url": "https://bekahhw.com/developer-content-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A practical review asks where the reader stopped.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The article proposes reviewing where the reader stopped, as a diagnostic step for technical content aimed at driving action.",
+   "url": "https://dev.to/germey/why-100-technical-readers-can-matter-more-than-10000-page-views-3h57",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time to first meaningful success - how long from signup to completing their first real task, not a toy example",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Tim Benniks lists time to first meaningful success (signup to completing a first real task, not a toy example) as a key DevRel signal of whether developers act on content.",
+   "url": "https://timbenniks.dev/writing/devrel-success-metrics-that-actually-matter",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_503",
+   "quote": "failed searches (queries that return no useful article, revealing content gaps)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "DocsKoala lists failed searches (queries that return no useful article) as a documentation metric that reveals content gaps.",
+   "url": "https://docskoala.com/answers/documentation-metrics-to-track",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Demo sign-ups after reading a tutorial",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article treats demo sign-ups after reading a tutorial as a signal that readers act on technical content.",
+   "url": "https://agcstudio.ai/blog/best-5-content-metrics-for-software-developers-to-monitor",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time from first page view to first successful API call by that developer",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Time to first successful request (TTFSR) measures the time from a developer's first page view to their first successful API call, and the goal is to reduce it.",
+   "url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "GitHub repository stars and forks from content links\n- Code snippet copy-to-clipboard interactions\n- Documentation page depth and technical reference usage",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Unbuilt Lab's blog lists GitHub repository stars and forks from content links, code snippet copy-to-clipboard interactions, documentation page depth, and API endpoint/sandbox testing as engagement depth metrics.",
+   "url": "https://unbuiltlab.com/blog/developer-audience-monetization-metrics-that-matter.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Metrics like docs_page_path_depth reveal how far they dive into understanding workflows",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The daily.dev Ads article names docs_page_path_depth as a metric revealing how far developers dive into documentation workflows.",
+   "url": "https://business.daily.dev/resources/developer-lead-generation-awareness-to-pipeline-without-spamming-engineers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Useful signals include successful first runs and activated users.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Useful DevRel signals include successful first runs and activated users.",
+   "url": "https://datatalksclub.github.io/podwiki/wiki/developer-relations/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Average time on page for a blog post.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "For a blog post, Stateshift uses average time on page as the time-on-channel input to Influence Hours.",
+   "url": "https://blog.stateshift.com/how-to-measure-developer-awareness/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Content completion rates: What percentage of developers complete multi-step tutorials?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The article lists content completion rates for multi-step tutorials as a metric of whether developers succeed with documentation.",
+   "url": "https://bekahhw.com/developer-content-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Did readers reach the example?",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The article suggests checking whether readers reached the example in the post, as a measure of engagement beyond page views.",
+   "url": "https://dev.to/germey/why-100-technical-readers-can-matter-more-than-10000-page-views-3h57",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Percentage of users who complete the quickstart without human help",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Benniks suggests tracking the percentage of users who complete the quickstart without human help as a DevRel metric.",
+   "url": "https://timbenniks.dev/writing/devrel-success-metrics-that-actually-matter",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_503",
+   "quote": "article helpfulness votes, deflection (help sessions that end without a support ticket), and time-to-update after a release",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "DocsKoala lists article helpfulness votes as a documentation metric showing whether a specific article resolves the reader's question.",
+   "url": "https://docskoala.com/answers/documentation-metrics-to-track",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CTR above 8% on technical tutorials",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article cites a benchmark of CTR above 8% on technical tutorials, versus a 3.17% industry average, as a high-performing signal.",
+   "url": "https://agcstudio.ai/blog/best-5-content-metrics-for-software-developers-to-monitor",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tickets tagged to the documented product, normalised per 1,000 active developers",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Support ticket volume, normalised per 1,000 active developers and tagged to the documented product, was used as a lagging guardrail metric.",
+   "url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "developers who engage with code examples convert to paid products at 340% higher rates than those who only read content",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Unbuilt Lab's blog reports that developers who engage with code examples convert to paid products at 340% higher rates than those who only read content.",
+   "url": "https://unbuiltlab.com/blog/developer-audience-monetization-metrics-that-matter.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Key metrics include API key creation, SDK installs, and quickstart completions.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The daily.dev Ads article names API key creation, SDK installs, and quickstart completions as activation-stage metrics.",
+   "url": "https://business.daily.dev/resources/developer-lead-generation-awareness-to-pipeline-without-spamming-engineers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "DevRel teams can also track repeated usage and docs issues. They can track unanswered support questions and contribution flow.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "DevRel teams can also track repeated usage, docs issues, unanswered support questions, and contribution flow.",
+   "url": "https://datatalksclub.github.io/podwiki/wiki/developer-relations/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "500 hits at 2.5 minutes average time on page, at a written-content weight of 0.2.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Stateshift's worked example scores a blog post of 500 hits at 2.5 minutes average time on page with a written-content weight of 0.2 at about 4 Influence Hours.",
+   "url": "https://blog.stateshift.com/how-to-measure-developer-awareness/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Documentation-to-implementation time: How quickly do developers move from reading docs to successful implementation?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The article suggests measuring documentation-to-implementation time, i.e. how quickly developers move from reading docs to successful implementation.",
+   "url": "https://bekahhw.com/developer-content-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Did they open the documentation?",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The article suggests checking whether readers opened the documentation after reading, as a measure of reader action.",
+   "url": "https://dev.to/germey/why-100-technical-readers-can-matter-more-than-10000-page-views-3h57",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Copy-paste success rate for getting started examples",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Benniks suggests copy-paste success rate for getting-started examples as a metric for whether developers can act on documentation.",
+   "url": "https://timbenniks.dev/writing/devrel-success-metrics-that-actually-matter",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_503",
+   "quote": "Deflection is the share of help-center sessions that resolve the reader's question without a support ticket.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Deflection is defined as the share of help-center sessions that resolve the reader's question without a support ticket, and is described as the closest proxy for whether the docs did their job.",
+   "url": "https://docskoala.com/answers/documentation-metrics-to-track",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time-on-page over 4 minutes",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article uses time-on-page over 4 minutes as a high-performing content signal, and treats it as a proxy for problem-solving depth.",
+   "url": "https://agcstudio.ai/blog/best-5-content-metrics-for-software-developers-to-monitor",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most documentation teams measure attention, not outcomes.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The author argues that common documentation metrics such as page views, time on page, feedback widgets and search volume measure attention rather than outcomes.",
+   "url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These implementation signals predict paid conversions with 85% accuracy compared to 23% accuracy for traditional content engagement metrics.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Unbuilt Lab's blog states that implementation-based tracking (implementing code examples, integrating APIs, deploying open-source tools) predicts paid conversions with 85% accuracy versus 23% for traditional content engagement metrics.",
+   "url": "https://unbuiltlab.com/blog/developer-audience-monetization-metrics-that-matter.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Time to First Success (TTFS)** becomes a critical measure.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Time to First Success (TTFS) is a critical activation measure, with benchmark ranges such as 5–15 minutes for auth and API libraries.",
+   "url": "https://business.daily.dev/resources/developer-lead-generation-awareness-to-pipeline-without-spamming-engineers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Event follow-up and product feedback also matter.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Event follow-up and product feedback are also DevRel metrics.",
+   "url": "https://datatalksclub.github.io/podwiki/wiki/developer-relations/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Once conversion data is attached in Phase 2, the conversion rate per Influence Hour on the talk is typically several multiples higher again",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Stateshift says that once conversion data is attached in Phase 2, conversion rate per Influence Hour can be compared across formats.",
+   "url": "https://blog.stateshift.com/how-to-measure-developer-awareness/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Documentation-influenced conversion: Conversion rates for users who engage with documentation vs. those who don't",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "The article proposes documentation-influenced conversion, comparing conversion rates of users who engage with documentation against those who don't.",
+   "url": "https://bekahhw.com/developer-content-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Did new registrations appear with the expected attribution?",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The article suggests checking whether new registrations appear with the expected referral attribution.",
+   "url": "https://dev.to/germey/why-100-technical-readers-can-matter-more-than-10000-page-views-3h57",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time to first API call or first deploy",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Benniks recommends measuring time to first API call or first deploy.",
+   "url": "https://timbenniks.dev/writing/devrel-success-metrics-that-actually-matter",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_503",
+   "quote": "A rising time-to-update predicts falling helpfulness and rising failed searches a few weeks later",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Time-to-update, the lag between a release shipping and the affected article updating, is described as a leading indicator that predicts falling helpfulness and rising failed searches a few weeks later.",
+   "url": "https://docskoala.com/answers/documentation-metrics-to-track",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Low bounce rate (<40%) on targeted queries",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article uses a bounce rate below 40% on targeted queries as a high-performing signal, and says bounce rates above 70% on tutorial pages indicate poor targeting or shallow depth.",
+   "url": "https://agcstudio.ai/blog/best-5-content-metrics-for-software-developers-to-monitor",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"Made an API call\" is too loose, because a failed call with a 401 error is still a call.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Success should be defined narrowly as the specific outcome the page promises, because a failed API call (e.g., a 401) would otherwise still count as a call.",
+   "url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Content that generates Stack Overflow citations typically sees 280% higher conversion rates to paid developer tools than content without peer citations.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Unbuilt Lab's blog says Stack Overflow mentions and technical forum citations are quantifiable credibility indicators, with cited content seeing 280% higher conversion to paid developer tools.",
+   "url": "https://unbuiltlab.com/blog/developer-audience-monetization-metrics-that-matter.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The **team invite rate** is the most telling metric here, as it reflects organizational buy-in and is a strong predictor of paid conversions",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Team invite rate is described as the most telling adoption metric and a strong predictor of paid conversions.",
+   "url": "https://business.daily.dev/resources/developer-lead-generation-awareness-to-pipeline-without-spamming-engineers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A tutorial view or conference talk matters more when it leads to a working project.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "A tutorial view or conference talk counts for more when it leads to a working project, so views alone do not prove adoption.",
+   "url": "https://datatalksclub.github.io/podwiki/wiki/developer-relations/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "impressions, follower counts, subscriber counts, raw page hits, and unqualified “views.” Each one measures delivery, not attention.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Stateshift recommends against leading with impressions, follower counts, subscriber counts, raw page hits and unqualified views, because they measure delivery rather than attention.",
+   "url": "https://blog.stateshift.com/how-to-measure-developer-awareness/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time-to-value: How quickly new developers reach their first success milestone",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The article proposes time-to-value, measuring how quickly new developers reach their first success milestone, as an adoption metric.",
+   "url": "https://bekahhw.com/developer-content-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Did any eligible completed orders show up later?",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The article suggests tracking whether eligible completed orders show up later as a downstream metric for a technical article.",
+   "url": "https://dev.to/germey/why-100-technical-readers-can-matter-more-than-10000-page-views-3h57",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Day one and day seven return rates",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Benniks proposes day-one and day-seven return rates, plus second session return rate, as behavioral signals of developer engagement and confidence.",
+   "url": "https://timbenniks.dev/writing/devrel-success-metrics-that-actually-matter",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_503",
+   "quote": "Page views alone cannot tell you whether a doc is working; a high-traffic page can be your best article or your worst point of friction.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Page views alone cannot show whether a document is working, because a high-traffic page may be the best article or the worst point of friction.",
+   "url": "https://docskoala.com/answers/documentation-metrics-to-track",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Citations in AI-generated answers",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article treats citations in AI-generated answers/overviews as a metric of whether technical content is authoritative and found.",
+   "url": "https://agcstudio.ai/blog/best-5-content-metrics-for-software-developers-to-monitor",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Median, not mean, for TTFSR. A handful of developers who wander off for three days will wreck an average.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The method used a 24-hour window to define what counts as success 'after reading the docs', and the median rather than the mean for TTFSR to avoid distortion from outliers.",
+   "url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The correction-to-appreciation ratio serves as a leading indicator of community trust",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Unbuilt Lab's blog proposes the correction-to-appreciation ratio as a leading indicator of community trust, with ratios below 0.15 outperforming higher ones.",
+   "url": "https://unbuiltlab.com/blog/developer-audience-monetization-metrics-that-matter.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Track GitHub repository views, Stack Overflow mentions, and documentation page visits.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Awareness-stage metrics for developer content include GitHub repo views, Stack Overflow mentions, and documentation page visits.",
+   "url": "https://business.daily.dev/resources/developer-lead-generation-awareness-to-pipeline-without-spamming-engineers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A social post matters more when it leads to a clearer issue, better docs page, or product fix.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "A social post is valued more when it leads to a clearer issue, better docs page, or product fix.",
+   "url": "https://datatalksclub.github.io/podwiki/wiki/developer-relations/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "readers absorb at most 28% of the words on a page, realistically closer to 20%.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Nielsen Norman Group research, cited by Stateshift, finds readers absorb at most 28% of the words on a page, which Stateshift uses to argue that impressions do not capture receipt of content.",
+   "url": "https://blog.stateshift.com/how-to-measure-developer-awareness/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "First-time contributor conversion: Percentage of documentation readers who make their first contribution",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "OpenSauced used 'contribution ladder' metrics, including the percentage of documentation readers who make a first contribution, to assess documentation effectiveness.",
+   "url": "https://bekahhw.com/developer-content-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Were rewards recorded correctly, and were refunds or other adjustments applied?",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The article suggests verifying that rewards were recorded correctly and that refunds or adjustments were applied.",
+   "url": "https://dev.to/germey/why-100-technical-readers-can-matter-more-than-10000-page-views-3h57",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Bounce rate on onboarding documentation",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Benniks names bounce rate on onboarding documentation and drop-off points in onboarding as metrics of where developers abandon the flow.",
+   "url": "https://timbenniks.dev/writing/devrel-success-metrics-that-actually-matter",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_503",
+   "quote": "Always pair a traffic number with an outcome metric like helpfulness or deflection before drawing any conclusion.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "DocsKoala recommends pairing a traffic number with an outcome metric such as helpfulness or deflection before drawing conclusions.",
+   "url": "https://docskoala.com/answers/documentation-metrics-to-track",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q10"
+}

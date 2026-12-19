@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "99eb16210057d486",
+ "resolved_url": "https://www.intellectyx.com/knowledge-base-drift-detection-ai-agent-calibration/",
+ "url": "https://www.intellectyx.com/knowledge-base-drift-detection-ai-agent-calibration/",
+ "verdicts": {
+  "Intellectyx identifies a growing proportion of outdated documents appearing in agent context (knowledge freshness, tracked via published, modified, ingested, indexed and last-validated dates) as a signal that the retrieval environment is becoming stale.": 1,
+  "Intellectyx identifies contradictory sources returned for the same question (multiple versions of policies, manuals, etc.) as a signal that the knowledge-management process needs attention.": 1,
+  "Intellectyx identifies declining groundedness and faithfulness of agent responses to retrieved enterprise evidence as a signal of degradation that infrastructure metrics would not detect.": 1,
+  "Intellectyx lists retrieval quality degradation as a trigger signal: expected sources no longer being retrieved for similar questions, relevant documents ranking too low, or archived/superseded documents becoming more prominent.": 1,
+  "Intellectyx notes that document age alone is not a sufficient refresh trigger, so freshness thresholds need to reflect business context (e.g., an old equipment manual may be valid while recent regulatory information may need updating).": 1,
+  "Intellectyx says that when significant knowledge base drift occurs, teams should identify the root cause and refresh the knowledge base when necessary, then recalibrate agent behavior, run regression evaluations, validate changes and monitor after redeployment.": 0
+ },
+ "version": "insight-verify-v4"
+}

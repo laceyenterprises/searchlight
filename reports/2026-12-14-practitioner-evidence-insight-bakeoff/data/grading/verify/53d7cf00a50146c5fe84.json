@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "922bee9d27a234d6",
+ "resolved_url": "https://aws.amazon.com/blogs/machine-learning/process-multi-page-documents-with-human-review-using-amazon-bedrock-data-automation-and-amazon-sagemaker-ai/",
+ "url": "https://aws.amazon.com/blogs/machine-learning/process-multi-page-documents-with-human-review-using-amazon-bedrock-data-automation-and-amazon-sagemaker-ai",
+ "verdicts": {
+  "AWS suggests confidence bands of 90–100% high, 70–89% medium and below 70% low, but recommends testing on the user's own dataset to set the trigger threshold.": 1,
+  "AWS's Bedrock Data Automation example compares field-level confidence scores against predefined thresholds and sends low-confidence fields to SageMaker AI for human review.": 1
+ },
+ "version": "insight-verify-v4"
+}

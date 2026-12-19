@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "9829ff7dbc506d77",
+ "resolved_url": "https://dev.to/jrpasolini/beyond-context-how-we-built-a-7-layer-memory-for-a-local-ai-agent-37bd",
+ "url": "https://dev.to/jrpasolini/beyond-context-how-we-built-a-7-layer-memory-for-a-local-ai-agent-37bd",
+ "verdicts": {
+  "Entity relations in the local-agent memory carry a `role` of uttered_by, mentioned or addressee.": 1,
+  "Facts in the local-agent memory also have `created_at` and `updated_at` timestamps and free-form `tags`.": 1,
+  "In the local-agent memory, a misheard credential was returned with complete confidence and was caught by a cross-check between sources, not by ranking.": 1,
+  "In the local-agent memory, the near-constant HRR retrieval term diluted the lexical signal and gave `trust_score` more relative weight.": 1,
+  "On a keyword benchmark (517 facts, 79 queries), the local-agent memory's Hit@1 rose from 84.9% to 90.4% and paraphrase Hit@1 from 33.3% to 66.7%.": 1,
+  "Provenance in the local-agent memory is described as still partial, especially for old records and derived summaries.": 1,
+  "The 7-layer local-agent memory's fact store has a `trust_score` REAL column, with no range or calibration method given.": 1,
+  "The local-agent memory records `author` and `author_kind`, where `author_kind` takes the values user, agent, third_party or unknown.": 1
+ },
+ "version": "insight-verify-v4"
+}

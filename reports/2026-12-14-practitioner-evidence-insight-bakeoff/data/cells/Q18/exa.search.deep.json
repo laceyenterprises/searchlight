@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search.deep",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "total": 0.012
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.012
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:48:23.270989Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 10549,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-21",
+   "sha256": null,
+   "sha256_kept": "43263d9cfd1764e3d56faa75a1fd9a480b01624c97b8afb9e4b7998be375896e",
+   "title": "The Knowledge Base Is Code: Keeping AI Support in Sync",
+   "url": "https://emergent.sh/blog/our-knowledge-base-is-code"
+  },
+  {
+   "chars_delivered": 7237,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-05",
+   "sha256": null,
+   "sha256_kept": "a262d2fa85c05f26e544bb2c1d1f994eb4bbac0eb8f0505da21e45781351de3c",
+   "title": "Code Knowledge Base Staleness | Chi Cong",
+   "url": "https://chicong115.com/blog/code-knowledge-base-staleness-20261005"
+  },
+  {
+   "chars_delivered": 10577,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-16",
+   "sha256": null,
+   "sha256_kept": "ed36113b5d1665c854368d4a1192b6ba3a0c7d7a3f7a51dca590531fd8604ac1",
+   "title": "Keep AI Agent Knowledge Bases Fresh After Doc Changes",
+   "url": "https://makeyouragent.ai/blog/keep-product-agent-answers-fresh-when-help-docs-change"
+  },
+  {
+   "chars_delivered": 14010,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-17",
+   "sha256": null,
+   "sha256_kept": "518aa623aac8d305e0239d3802976e48e015c762541cd4de9b8c24c0f5fcfcb3",
+   "title": "RAG Knowledge Base Freshness in Practice: Why Your AI Is Still Quoting Policies From Three Months Ago (2026 Edition) · AIGC Harness",
+   "url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness/"
+  },
+  {
+   "chars_delivered": 6720,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-04-20",
+   "sha256": null,
+   "sha256_kept": "047c15cf0b5ff404b6640de2e461f2b85f3d28ef109d878d5ab44dc3c3adc152",
+   "title": "RAG Knowledge Base Freshness: The Staleness Problem Teams Solve Last",
+   "url": "https://tianpan.co/blog/2026/04/20/rag-knowledge-base-freshness-index-rot"
+  },
+  {
+   "chars_delivered": 8004,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-30",
+   "sha256": null,
+   "sha256_kept": "b94727699c41ddc4d715999f36e4ce04300a501cf3e01b95a48bbe73bf3bf863",
+   "title": "Keeping a Knowledge Base Fresh Without Re-Embedding Everything — Barking Iguana",
+   "url": "https://barkingiguana.com/writing/keeping-a-knowledge-base-fresh/"
+  },
+  {
+   "chars_delivered": 6798,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-11",
+   "sha256": null,
+   "sha256_kept": "7913f0884e9989c1791ae2f98e9b1a0467a12c18ee0f3ff63d4b2160c84e4cf0",
+   "title": "RAG Freshness Monitoring: Automated Knowledge-Base Drift Detection | Dhruvil Patel",
+   "url": "https://dhruvil.work/automations/knowledge-base-freshness-monitor"
+  },
+  {
+   "chars_delivered": 9099,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-20",
+   "sha256": null,
+   "sha256_kept": "517dd8ea4a27515811d1aa1b67fe8c074dc5eca206ae7f60f9070764968e2be9",
+   "title": "Keeping Your RAG Knowledge Base Fresh: Automated Re-indexing Strategies | KnowledgeSDK Blog",
+   "url": "https://knowledgesdk.com/blog/knowledge-freshness-reindexing"
+  },
+  {
+   "chars_delivered": 6254,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-12-28",
+   "sha256": null,
+   "sha256_kept": "d815327f42c6d07634408f7f82e0e5afe90011064b08a363001c49838775837f",
+   "title": "The Knowledge Decay Problem: How to Build RAG Systems That Stay Fresh at Scale - News from generation RAG",
+   "url": "https://ragaboutit.com/the-knowledge-decay-problem-how-to-build-rag-systems-that-stay-fresh-at-scale/"
+  },
+  {
+   "chars_delivered": 6252,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-13",
+   "sha256": null,
+   "sha256_kept": "3a24b91fe6966146c450de9ab80b49eca58a5095e68c3e75f6e674572cc17781",
+   "title": "Knowledge decay | Chi Cong",
+   "url": "https://chicong115.com/blog/knowledge-decay-20261013"
+  }
+ ],
+ "latency_ms": 6497.1,
+ "notices": null,
+ "profile_sha256": "18b3a08c0d3ea8b8458af3dfaf52d4ddf05df3830027d11280525958d79f414d",
+ "question_id": "Q18",
+ "request": {
+  "body": {
+   "additionalQueries": [
+    "knowledge base refresh triggers AI agents",
+    "stale knowledge base content agents re-indexing",
+    "RAG knowledge base staleness detection refresh"
+   ],
+   "contents": {
+    "highlights": true,
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "objective": "Identify documented triggers that teams use to refresh stale knowledge-base content (RAG corpora, documentation, or retrieval sources) supplied to AI agents. Prioritize engineering blog posts, vendor documentation, case studies, conference talks, and credible reporting describing concrete refresh triggers such as source document changes, time-based TTL or schedules, freshness monitoring, user feedback or low-confidence answers, evaluation regressions, and event-driven webhooks or re-indexing pipelines. Pages should include specific implementation details, thresholds, tooling, and observed outcomes.",
+   "query": "What triggers have teams documented for refreshing stale knowledge-base content supplied to agents?",
+   "startPublishedDate": "2025-12-14T00:00:00.000Z",
+   "type": "deep"
+  },
+  "headers": {
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "30e20464f4384382ab455d9224d05baa",
+ "response": {
+  "chars": 92449,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:48:16.773827Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

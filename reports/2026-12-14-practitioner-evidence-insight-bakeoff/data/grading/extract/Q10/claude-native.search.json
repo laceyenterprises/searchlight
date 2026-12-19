@@ -1,0 +1,389 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "8fa9f34f2deb7e1e",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Completion rate for multi-step tutorials.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "BekahHW's article lists completion rate for multi-step tutorials, code-example copy events, and documentation-to-implementation time as reader-action signals.",
+   "url": "https://dev.to/bekahhw/measuring-the-impact-of-developer-content-metrics-that-matter-i9i",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Code-example copy events, treated as a sign of intent to implement.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "BekahHW's article treats code-example copy events as a sign of intent to implement.",
+   "url": "https://dev.to/bekahhw/measuring-the-impact-of-developer-content-metrics-that-matter-i9i",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Page views, time on page and bounce rate are called incomplete.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "BekahHW's article calls page views, time on page and bounce rate incomplete metrics.",
+   "url": "https://dev.to/bekahhw/measuring-the-impact-of-developer-content-metrics-that-matter-i9i",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Support tickets tagged with related docs, to find gaps.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "BekahHW's article suggests tagging support tickets with related docs to find documentation gaps.",
+   "url": "https://dev.to/bekahhw/measuring-the-impact-of-developer-content-metrics-that-matter-i9i",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Support volume on updated topics.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "BekahHW's article suggests proxy metrics including support volume on updated topics, time in docs versus successful API calls, and onboarding completion before and after doc changes.",
+   "url": "https://dev.to/bekahhw/measuring-the-impact-of-developer-content-metrics-that-matter-i9i",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Support-ticket reduction on documented topics, and a shift from basic \"how to\" questions to advanced ones.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "BekahHW's article names support-ticket reduction on documented topics and a shift from basic how-to questions to advanced ones as downstream outcomes.",
+   "url": "https://dev.to/bekahhw/measuring-the-impact-of-developer-content-metrics-that-matter-i9i",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Conversion, feature adoption and retention for users who engage with docs versus those who don't.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "BekahHW's article suggests comparing conversion, feature adoption and retention for users who engage with docs versus those who don't.",
+   "url": "https://dev.to/bekahhw/measuring-the-impact-of-developer-content-metrics-that-matter-i9i",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "first-time contributor conversion from doc readers",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "For open source projects, BekahHW's article suggests tracking first-time contributor conversion from doc readers.",
+   "url": "https://dev.to/bekahhw/measuring-the-impact-of-developer-content-metrics-that-matter-i9i",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "may indicate confusion or high value",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "BekahHW's article notes return visits may indicate confusion or high value, making them ambiguous.",
+   "url": "https://dev.to/bekahhw/measuring-the-impact-of-developer-content-metrics-that-matter-i9i",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Its author's team at OpenSauced had no KPIs, OKRs or dashboards for docs.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The BekahHW author's team at OpenSauced had no KPIs, OKRs or dashboards for docs.",
+   "url": "https://dev.to/bekahhw/measuring-the-impact-of-developer-content-metrics-that-matter-i9i",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`copy_code_sample`, `docs_page_path_depth`, `setup_started` and `setup_success`.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "daily.dev names event names copy_code_sample, docs_page_path_depth, setup_started and setup_success for tracking reader action.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time to First Success (TTFS) runs from setup start to first successful API call.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "daily.dev defines Time to First Success (TTFS) as time from setup start to first successful API call.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "5–15 min for auth/API libraries, 15–45 min for SDKs and 45–90 min for infrastructure.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "daily.dev's TTFS benchmarks are 5–15 min for auth/API libraries, 15–45 min for SDKs and 45–90 min for infrastructure.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Package downloads (npm, pip, Go, NuGet), endpoint-level API usage, branded search volume, GitHub repo views and Stack Overflow mentions.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "daily.dev lists package downloads, endpoint-level API usage, branded search volume, GitHub repo views and Stack Overflow mentions as signals.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "U-shaped attribution: 40% first touch, 40% lead creation and 20% middle touchpoints.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "daily.dev recommends U-shaped attribution weighting 40% first touch, 40% lead creation and 20% middle touchpoints.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A standardized, version-controlled UTM taxonomy.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "daily.dev recommends a standardized, version-controlled UTM taxonomy and server-side tracking.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A \"How did you hear about us?\" field on signup.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "daily.dev recommends a 'How did you hear about us?' field on signup as self-reported attribution.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Datadog's definition is 100+ monitoring events and 7+ days active, with a 22% PQL-to-paid rate.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "daily.dev gives Datadog's PQL definition as 100+ monitoring events and 7+ days active, with a 22% PQL-to-paid rate.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "up to 70% of developers may block analytics",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "daily.dev says up to 70% of developers may block analytics.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "UTM inconsistency, for example \"YouTube\", \"yt\" and \"youtube\" splitting into separate sources.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "daily.dev warns UTM inconsistency splits sources, e.g. 'YouTube', 'yt' and 'youtube'.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Dark social, which daily.dev says accounts for 52% of tool discovery.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "daily.dev says dark social accounts for 52% of tool discovery.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"Impressions are the worst vanity metric you can think of.\"",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "daily.dev calls impressions the worst vanity metric.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "time to first \"Hello World\", time to first API call, quickstart completions and integrations connected.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The sderosiaux guide lists journey metrics including time to first Hello World, time to first API call, quickstart completions and integrations connected.",
+   "url": "https://sderosiaux.github.io/developer-marketing-guides/guide-12-metrics-attribution.html",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "60% or more is \"considered good\"",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The sderosiaux guide says docs page satisfaction of 60% or more is considered good.",
+   "url": "https://sderosiaux.github.io/developer-marketing-guides/guide-12-metrics-attribution.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "top searches, zero-result searches and search-to-bounce sequences.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The sderosiaux guide recommends search analytics including top searches, zero-result searches and search-to-bounce sequences.",
+   "url": "https://sderosiaux.github.io/developer-marketing-guides/guide-12-metrics-attribution.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A fake \"billboards\"-type option on the signup question, to measure baseline noise and subtract it.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The sderosiaux guide suggests adding a fake 'billboards'-type option on the signup question to measure and subtract baseline noise.",
+   "url": "https://sderosiaux.github.io/developer-marketing-guides/guide-12-metrics-attribution.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A 1–2 week lift test on one channel.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The sderosiaux guide recommends a 1–2 week lift test on one channel.",
+   "url": "https://sderosiaux.github.io/developer-marketing-guides/guide-12-metrics-attribution.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The guide calls this a floor, not full ROI.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The sderosiaux guide describes a lower-bound ROI estimate from signups, demo requests and high-intent pageviews as a floor, not full ROI.",
+   "url": "https://sderosiaux.github.io/developer-marketing-guides/guide-12-metrics-attribution.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Software attribution misses podcasts, Slack recommendations, word of mouth and conferences.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The sderosiaux guide notes software attribution misses podcasts, Slack recommendations, word of mouth and conferences.",
+   "url": "https://sderosiaux.github.io/developer-marketing-guides/guide-12-metrics-attribution.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Percent of new signups reaching a \"first success event\" (API call, deployment or commit).",
+   "quote_found": false,
+   "resolved_url": "https://blog.stateshift.com/devrel-roi-metrics-how-to-measure-communitys-business-value/",
+   "source_index": 4,
+   "text": "Stateshift suggests measuring percent of new signups reaching a first success event such as an API call, deployment or commit.",
+   "url": "https://blog.stateshift.com/?p=205",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Cohort comparison of engaged versus non-engaged users.",
+   "quote_found": false,
+   "resolved_url": "https://blog.stateshift.com/devrel-roi-metrics-how-to-measure-communitys-business-value/",
+   "source_index": 4,
+   "text": "Stateshift suggests cohort comparison of engaged versus non-engaged users and content-to-product conversion by content type and channel.",
+   "url": "https://blog.stateshift.com/?p=205",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "custom milestone events in Amplitude, Segment or Mixpanel",
+   "quote_found": false,
+   "resolved_url": "https://blog.stateshift.com/devrel-roi-metrics-how-to-measure-communitys-business-value/",
+   "source_index": 4,
+   "text": "Stateshift suggests custom milestone events in Amplitude, Segment or Mixpanel.",
+   "url": "https://blog.stateshift.com/?p=205",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "The page itself says several figures have no cited source",
+   "quote_found": false,
+   "resolved_url": "https://blog.stateshift.com/devrel-roi-metrics-how-to-measure-communitys-business-value/",
+   "source_index": 4,
+   "text": "Stateshift's page admits several quoted figures (activation rate, trial conversion, ticket reduction, retention uplift) have no cited source.",
+   "url": "https://blog.stateshift.com/?p=205",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Tracking signups but not activation depth, which can hide ROI problems for months.",
+   "quote_found": false,
+   "resolved_url": "https://blog.stateshift.com/devrel-roi-metrics-how-to-measure-communitys-business-value/",
+   "source_index": 4,
+   "text": "Stateshift warns that tracking signups but not activation depth can hide ROI problems for months.",
+   "url": "https://blog.stateshift.com/?p=205",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A JavaScript snippet reads `utm_source`, `utm_medium`, `utm_campaign` and `document.referrer`.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The michaelaiglobal post uses a JavaScript snippet capturing utm_source, utm_medium, utm_campaign and document.referrer, sent with the signup request.",
+   "url": "https://dev.to/michaelaiglobal/stop-guessing-how-to-measure-b2b-content-roi-with-3-real-world-examples-code-4a5m",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "stored in a JSONB attribution column in Postgres and queried with SQL to see which posts drive paid conversions.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The michaelaiglobal post stores attribution payload in a JSONB column in Postgres to query which posts drive paid conversions.",
+   "url": "https://dev.to/michaelaiglobal/stop-guessing-how-to-measure-b2b-content-roi-with-3-real-world-examples-code-4a5m",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time-to-First-Call is measured per originating blog post.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The michaelaiglobal post measures Time-to-First-Call per originating blog post.",
+   "url": "https://dev.to/michaelaiglobal/stop-guessing-how-to-measure-b2b-content-roi-with-3-real-world-examples-code-4a5m",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Blog Post → Newsletter Subscriber → Paid Cloud Conversion.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The michaelaiglobal post maps Blog Post → Newsletter Subscriber → Paid Cloud Conversion using UTM-tagged newsletter links.",
+   "url": "https://dev.to/michaelaiglobal/stop-guessing-how-to-measure-b2b-content-roi-with-3-real-world-examples-code-4a5m",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Last-click bias credited paid search for work done by content.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The michaelaiglobal post notes last-click bias credited paid search for work done by content.",
+   "url": "https://dev.to/michaelaiglobal/stop-guessing-how-to-measure-b2b-content-roi-with-3-real-world-examples-code-4a5m",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The snippet logs success even when the server rejects the signup, because `fetch` doesn't throw on HTTP error statuses.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The michaelaiglobal post's snippet logs success even when the server rejects signup because fetch doesn't throw on HTTP error statuses.",
+   "url": "https://dev.to/michaelaiglobal/stop-guessing-how-to-measure-b2b-content-roi-with-3-real-world-examples-code-4a5m",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The page gives no sample sizes, time windows or methodology for these.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The michaelaiglobal post provides no sample sizes, time windows or methodology for its anonymized claims.",
+   "url": "https://dev.to/michaelaiglobal/stop-guessing-how-to-measure-b2b-content-roi-with-3-real-world-examples-code-4a5m",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q10",
+ "render": {
+  "chars_in": 8541,
+  "chars_out": 8541,
+  "citations_mapped": 20,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "056c752072820d30"
+}

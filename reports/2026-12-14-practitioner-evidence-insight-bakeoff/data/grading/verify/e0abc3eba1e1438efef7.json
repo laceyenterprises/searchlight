@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "c2aa29dfafe5ca3e",
+ "resolved_url": "https://arxiv.org/abs/2605.14999",
+ "url": "https://arxiv.org/abs/2605.14999",
+ "verdicts": {
+  "Interviews in the gaze study showed a strong preference for detailed or detail-on-demand disclosure designs, and the authors propose gaze-informed adaptive disclosure interfaces.": 1,
+  "The gaze study (arXiv 2605.14999) found one-line AI disclosures produced significantly longer fixation durations and more saccades, strongest for AI-edited content, while detailed disclosures added no attentional burden.": 1,
+  "The gaze study (arXiv 2605.14999) was a 3×2×2 mixed factorial study using NASA-TLX, eye-tracking, and interviews, varying disclosure detail, news type, and AI role (editing or partial content generation).": 1,
+  "The gaze study authors, using Information-Gap Theory, suggest a one-line label signals AI use without resolving curiosity, which may prompt closer scrutiny.": 1,
+  "The gaze study found NASA-TLX scores and pupil diameter did not differ significantly across disclosure conditions.": 1
+ },
+ "version": "insight-verify-v4"
+}

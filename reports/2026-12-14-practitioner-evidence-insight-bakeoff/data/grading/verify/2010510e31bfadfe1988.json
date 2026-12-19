@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "5de0b23b067f02ca",
+ "resolved_url": "https://byteiota.com/developer-experience-gap-240-learning-divide-revealed/",
+ "url": "https://byteiota.com/?p=10187",
+ "verdicts": {
+  "A senior developer asked that deprecated APIs always come with Javadoc pointing to the replacement.": 1,
+  "JetBrains 2025 data (via byteiota): 36% of newcomers look for introductory step-by-step guides, while 55% of veterans prioritize technical depth and API documentation.": 1,
+  "JetBrains data (via byteiota): 54% of veterans read platform source code very often versus 16% of newcomers.": 1,
+  "JetBrains data (via byteiota): juniors use YouTube tutorials 5.5 times more than seniors, and Stack Overflow about 4 times more; seniors use community Slack channels 5.6 times more.": 1
+ },
+ "version": "insight-verify-v4"
+}

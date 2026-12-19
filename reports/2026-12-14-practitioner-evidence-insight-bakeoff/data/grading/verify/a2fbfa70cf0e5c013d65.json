@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "27890897bad25d06",
+ "resolved_url": "https://contentengine.pro/resource-hub/ai-newsroom-human-editorial-review/",
+ "url": "https://contentengine.pro/resource-hub/ai-newsroom-human-editorial-review",
+ "verdicts": {
+  "Among listed safeguards, a visible corrections policy was chosen as the most important trust measure by 11% of survey respondents.": 1,
+  "In the survey of 100 U.S. respondents, about 43% would completely or mostly trust a journalist-reviewed AI draft, versus 26% for a fully AI-created article.": 1,
+  "Links to original sources were the top-ranked safeguard at 22%, followed by clear AI disclosure at 19% and independent editorial oversight at 15%.": 1,
+  "The Reuters Institute's Generative AI and News Report 2026 found 12% of respondents across nine countries comfortable with news made entirely by AI, rising to 19% with some human oversight.": 1,
+  "The source does not report what share of AI-assisted articles in public editorial audits required factual corrections; it describes a survey of reader trust, not correction rates in audits.": 1
+ },
+ "version": "insight-verify-v4"
+}

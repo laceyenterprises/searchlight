@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "bd74eb8579535f49",
+ "resolved_url": "https://docs.coreweave.com/products/wandb/weave/guides/tracking/annotation-queues",
+ "url": "https://docs.coreweave.com/products/wandb/weave/guides/tracking/annotation-queues",
+ "verdicts": {
+  "Completed annotations in Weave can be filtered by queue and added to datasets, so expert-labeled traces feed evaluation or training data.": 1,
+  "In Weave, teams select traces for human review by filtering the Traces table on criteria such as hallucination scores, failure modes, or specific ops, then selecting rows to add to an annotation queue.": 1,
+  "In Weave, teams select which traces go to annotation queues by filtering the Traces table, for example by hallucination scores, failure modes, or specific ops.": 1,
+  "Weave annotation queues are intended for routing a curated set of selected traces to domain experts instead of having them navigate the full Weights & Biases UI.": 1,
+  "Weave annotation queues are used for manual trace scoring, where subject matter experts rate model outputs on correctness, quality, or style.": 1,
+  "Weave annotation queues let teams define what feedback is collected and later export completed annotations for analysis or dataset creation.": 1,
+  "Weave documents domain expert review as a use case, in which medical, legal, or safety experts review content.": 1,
+  "Weave documents failure analysis as a use case for annotation queues, where reviewers annotate failure modes such as hallucinations, refusals, and loops.": 1,
+  "Weave documents manual trace scoring by subject-matter experts as a use case, rating model outputs on correctness, quality, or style.": 1,
+  "Weave users add the selected traces to an existing annotation queue using the \"Add to queue\" action in the Traces table action bar.": 1,
+  "Weave users manually select chosen rows in the Traces table and use the 'Add to queue' action to send them to an annotation queue for review.": 1,
+  "When adding traces to a Weave annotation queue, teams control which trace input fields and which output fields are shown to annotators, so reviewers see only needed context.": 1,
+  "When adding traces to a Weave annotation queue, the team chooses which trace input fields and which output fields are shown to reviewers, so annotators see only the context needed.": 1
+ },
+ "version": "insight-verify-v4"
+}

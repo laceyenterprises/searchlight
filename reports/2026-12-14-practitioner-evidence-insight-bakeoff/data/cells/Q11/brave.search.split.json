@@ -1,0 +1,316 @@
+{
+ "arm_id": "brave.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "estimate",
+  "credits": 0.0,
+  "usd": 0.015
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 7,
+ "ended_at": "2026-12-14T11:15:19.515132Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2945,
+   "chars_kept": 2963,
+   "clip": false,
+   "published": "2026-11-23",
+   "sha256": null,
+   "sha256_kept": "f1ff9af4bde3828c781aec6cccb511dc90b576adf3eff0d8750f0eedcd078e20",
+   "title": "How Often to Post on LinkedIn and When (2026 Data)",
+   "url": "https://klype.ai/how-often-to-post-on-linkedin/"
+  },
+  {
+   "chars_delivered": 7071,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-01-13",
+   "sha256": null,
+   "sha256_kept": "0f44e8c6ced8b7e3a7a946be81f4fa295053bfe51be8cb845160a33439f0aae7",
+   "title": "How Often Should You Post on LinkedIn in 2026? Data From 2 Million+ Posts",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/"
+  },
+  {
+   "chars_delivered": 6406,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-28",
+   "sha256": null,
+   "sha256_kept": "604eab0a1f155ab8e568344205c8ed2b8e35c0bbf26a552d8dce6b84f390fa79",
+   "title": "How often to post on LinkedIn: frequency and timing | Postin",
+   "url": "https://www.postinapp.com/en/blog/how-often-to-post-on-linkedin"
+  },
+  {
+   "chars_delivered": 7718,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-07",
+   "sha256": null,
+   "sha256_kept": "82f31103146cdb180dc3549647a7c783c7edfd00af7eccef8457b6b051d0abda",
+   "title": "LinkedIn® statistics 2026: reach, engagement and posting data | Reepl",
+   "url": "https://reepl.io/blog/linkedin-statistics-2026"
+  },
+  {
+   "chars_delivered": 5253,
+   "chars_kept": 5265,
+   "clip": false,
+   "published": "2026-10-24",
+   "sha256": null,
+   "sha256_kept": "3595bcbd55617601f3213732ceced6021b7c9b6070f7e81ff7e3843214160a02",
+   "title": "How Often to Post on LinkedIn as a Busy Founder (2026 Data) | Siela blog",
+   "url": "https://siela.in/blog-how-often-to-post-on-linkedin"
+  },
+  {
+   "chars_delivered": 6907,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-07",
+   "sha256": null,
+   "sha256_kept": "cecded91de676a4480129934f2daa4f6e4f45bff6ab86067061a3d05a7067d69",
+   "title": "How Often to Post on LinkedIn: 7 Sources Compared",
+   "url": "https://schedulenchill.com/blog/how-often-to-post-on-linkedin"
+  },
+  {
+   "chars_delivered": 5818,
+   "chars_kept": 5831,
+   "clip": false,
+   "published": "2026-08-26",
+   "sha256": null,
+   "sha256_kept": "331f01ee2f4ee01f74961e3b697fb140f7329ca60792be22a03a4518c8432681",
+   "title": "How Often Should You Post on LinkedIn in 2026? | MeetEdgar",
+   "url": "https://meetedgar.com/blog/how-often-should-you-post-on-linkedin"
+  },
+  {
+   "chars_delivered": 3447,
+   "chars_kept": 3461,
+   "clip": false,
+   "published": "2026-06-12",
+   "sha256": null,
+   "sha256_kept": "fecfa8e205862e9efe68558a3f864bfe67f00faa7cda6cd16750f29b8e2cd5dd",
+   "title": "Post on LinkedIn Without Burning Out - LinkedIQ",
+   "url": "https://linkediq.app/blog/linkedin-content-strategy-no-burnout"
+  },
+  {
+   "chars_delivered": 4998,
+   "chars_kept": 5014,
+   "clip": false,
+   "published": "2026-04-14",
+   "sha256": null,
+   "sha256_kept": "53cd743019c394988d51ecf141c9b1a010918cb3817e755ae0e862b71707981a",
+   "title": "LinkedIn Engagement Shifts Toward Clicks As Visible Metrics Decline, Study Finds",
+   "url": "https://www.netinfluencer.com/linkedin-engagement-shifts-toward-clicks-as-visible-metrics-decline-study-finds/"
+  },
+  {
+   "chars_delivered": 9965,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-24",
+   "sha256": null,
+   "sha256_kept": "6920afe7d3a6c5115654d5132c5eb61cf1028409c9dc9d63c9bfcb14c93a8d26",
+   "title": "How Often to Post on LinkedIn in 2026 (Data: 1.8M Posts)",
+   "url": "https://linkedgrow.ai/blog/linkedin-posting-frequency-guide"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 868.4,
+ "notices": null,
+ "post_step_calls": 0,
+ "profile_sha256": "07878d4d77e217b3e744306c73c6b0b9b21a35d917c12faf3af05acb84b76b2f",
+ "question_id": "Q11",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2024-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What do large-scale LinkedIn data studies find about posts per week and engagement per post?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "bc73a95b5e1b4e2d9b88284ae659e882",
+ "response": {
+  "chars": 208248,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "What do large-scale LinkedIn data studies find about posts per week and engagement per post?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2024-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "What do large-scale LinkedIn data studies find about posts per week and engagement per post?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://klype.ai/how-often-to-post-on-linkedin/",
+     "https://reepl.io/blog/linkedin-statistics-2026",
+     "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+     "https://siela.in/blog-how-often-to-post-on-linkedin",
+     "https://www.netinfluencer.com/linkedin-engagement-shifts-toward-clicks-as-visible-metrics-decline-study-finds/",
+     "https://megaphonestudio.com/blog/how-often-should-founders-post-on-linkedin",
+     "https://www.tryordinal.com/blog/linkedin-content-strategy",
+     "https://www.growtempo.com/blog/linkedin-engagement-rate-by-industry",
+     "https://shaflex.com/blog/how-often-to-post-on-social-media",
+     "https://authoredup.com/blog/best-performing-content-on-linkedin"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "Does LinkedIn posting frequency cause diminishing returns or lower reach per post, according to published analyses?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2024-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "Does LinkedIn posting frequency cause diminishing returns or lower reach per post, according to published analyses?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+     "https://siela.in/blog-how-often-to-post-on-linkedin",
+     "https://schedulenchill.com/blog/how-often-to-post-on-linkedin",
+     "https://linkediq.app/blog/linkedin-content-strategy-no-burnout",
+     "https://linkedgrow.ai/blog/linkedin-posting-frequency-guide",
+     "https://scout7.ai/content/linkedin-algorithm-2026",
+     "https://isarta.com/news/does-posting-too-much-on-linkedin-hurt-your-performance/",
+     "https://reepl.io/blog/linkedin-statistics-2026",
+     "https://www.moicdigital.com/blog/how-often-to-post-on-linkedin",
+     "https://www.postinapp.com/en/blog/how-often-to-post-on-linkedin"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "What does LinkedIn itself say about optimal posting frequency and its effect on post engagement?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2024-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "What does LinkedIn itself say about optimal posting frequency and its effect on post engagement?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://www.postinapp.com/en/blog/how-often-to-post-on-linkedin",
+     "https://siela.in/blog-how-often-to-post-on-linkedin",
+     "https://meetedgar.com/blog/how-often-should-you-post-on-linkedin",
+     "https://schedulenchill.com/blog/how-often-to-post-on-linkedin",
+     "https://www.supergrow.ai/blog/how-often-to-post-on-linkedin",
+     "https://groowth.io/guides/how-often-to-post-on-linkedin",
+     "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+     "https://www.podawaa.com/blog/how-often-to-post-on-linkedin",
+     "https://www.getcreator.io/data/linkedin-posting-cadence-vs-engagement",
+     "https://contentin.io/glossary/posting-frequency/"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:15:18.646698Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

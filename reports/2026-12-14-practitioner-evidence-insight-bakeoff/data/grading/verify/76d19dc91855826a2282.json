@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "d781b6af4fd24d17",
+ "resolved_url": "https://getsquid.ai/blog/agentic-ai-support-issue-diagnosis-case-study",
+ "url": "https://getsquid.ai/blog/agentic-ai-support-issue-diagnosis-case-study",
+ "verdicts": {
+  "A global connectivity SaaS provider (connected vehicles, IoT, POS) that deployed a Squid AI technical support agent in its ticketing environment reported an 80%+ faster mean time to resolution (MTTR).": 1,
+  "A global connectivity SaaS provider (connected vehicles, IoT, POS) that deployed a Squid AI technical support agent reported an 80%+ improvement in mean time to resolution (MTTR).": 1,
+  "Before the deployment, support investigations at the provider required manual correlation across multiple systems, with engineers spending hours understanding problems before remediation could begin.": 1,
+  "Teams also reported reduced time spent per investigation by frontline engineers and faster onboarding of new support engineers.": 1,
+  "Teams reported reduced time spent per investigation by frontline engineers, plus faster onboarding of new support engineers and more consistent investigation quality.": 1,
+  "The Squid AI agent runs inside the company's existing ticketing environment and correlates logs, databases, manuals and procedures to identify likely root causes, with source references so engineers can validate conclusions quickly.": 1,
+  "The Squid AI agent runs inside the provider's existing ticketing environment and correlates logs, databases, manuals and procedures to identify likely root causes, which was aimed at long investigation cycles.": 1,
+  "The Squid AI agent was reported to improve customer satisfaction (NPS) at the connectivity platform provider.": 1,
+  "The deployment also produced higher first-contact resolution rates.": 1,
+  "The deployment was associated with higher first-contact resolution rates, which relates to faster resolution of customer requests.": 0,
+  "The same deployment reduced escalations to senior engineering teams by 50%.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "b1608578e3ee319e",
+ "resolved_url": "https://laoutaris.org/blog/rag-explained-embeddings-chunking-vector-databases/",
+ "url": "https://laoutaris.org/blog/rag-explained-embeddings-chunking-vector-databases/",
+ "verdicts": {
+  "In Laoutaris's 24-question test, hit@5 for BM25 went from 20 (fixed) to 23 (headings) and 23 (headings with path), and MRR from 0.659 to 0.702 to 0.793.": 1,
+  "In Laoutaris's test, dense EmbeddingGemma MRR rose from 0.583 (fixed) to 0.788 (headings) to 0.885 (headings with path).": 1
+ },
+ "version": "insight-verify-v4"
+}

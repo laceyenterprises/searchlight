@@ -1,0 +1,13 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "ae33a27f956d5e63",
+ "resolved_url": "https://www.washingtontimes.com/ai-policy/",
+ "url": "https://www.washingtontimes.com/ai-policy/",
+ "verdicts": {
+  "The Washington Times prohibits fabricated sources, quotes or facts, deceptive media manipulation, autonomous publishing, bypassing editorial judgment, privacy violations, and plagiarism.": null,
+  "The Washington Times requires every AI-assisted article to be reviewed, fact-checked, edited, and approved by the editorial team, clearly labeled as AI-assisted, and held to the same standards as other journalism.": null,
+  "The Washington Times requires human verification of factual claims and prefers cross-referencing multiple AI systems with traditional verification.": null,
+  "The Washington Times' AI News Desk selects stories appropriate for AI assistance, performs quality control, and manually approves every article; nothing is published automatically.": null
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: http_402",
+ "digest": "8dc5afb04b74f5e2",
+ "resolved_url": "https://getsleek.io/blog/what-is-scroll-depth",
+ "url": "https://getsleek.io/blog/what-is-scroll-depth",
+ "verdicts": {
+  "Across content sites, average scroll depth for blog posts is around 50–60%, and only 20–30% of readers reach the end.": null,
+  "Aggregated Chartbeat, Hotjar, and Crazy Egg data through 2024 show that only 20–30% of readers reach the end of long-form blog posts (2,000+ words).": null,
+  "Aggregated data shows 40–55% of readers reach the end of standard blog posts of 800–1,500 words.": null,
+  "Average scroll depth on a typical blog post is about 50–60%.": null,
+  "Chartbeat's 2018–2024 data indicates 25–35% of readers finish news articles.": null,
+  "Documentation and reference pages see 50–70% scroll depth because readers search rather than read linearly.": null
+ },
+ "version": "insight-verify-v4"
+}

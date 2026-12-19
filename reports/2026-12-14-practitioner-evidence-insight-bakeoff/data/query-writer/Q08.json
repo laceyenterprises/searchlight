@@ -1,0 +1,24 @@
+{
+ "facets": [
+  "What page view and unique visitor numbers have teams reported for long-form engineering blog posts?",
+  "What average read time or scroll depth data have engineering blog teams shared for long-form posts?",
+  "Which traffic sources such as Hacker News, social media, or search drive readership of engineering blog long-form posts?",
+  "How do engineering blog teams compare readership of long-form posts with short posts, and what do they report?"
+ ],
+ "keyword_queries": [
+  "engineering blog long-form posts readership data",
+  "engineering blog post analytics page views read time",
+  "engineering blog traffic metrics long-form retrospective"
+ ],
+ "model": {
+  "harness": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "reported_models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "objective": "Find what readership data engineering teams have publicly shared for long-form posts on their engineering blogs, such as page views, unique visitors, read time, scroll depth, completion rates, referral sources, and Hacker News or social traffic. Top results should be primary sources like company engineering blog retrospectives, conference talks, and developer-relations postmortems, plus credible reporting or analyses of engineering blog metrics. Pages should contain concrete, verifiable figures (numbers, time periods, post lengths, named companies) and explain how the data was measured and what it implies about long-form content performance.",
+ "question_id": "Q08",
+ "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+ "writer_version": "writer-v3"
+}

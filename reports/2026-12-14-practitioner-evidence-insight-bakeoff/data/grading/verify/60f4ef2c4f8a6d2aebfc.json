@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "cd3193f600fe73c8",
+ "resolved_url": "https://github.com/DrNFRZM/provenance-aware-agent-memory/tree/main",
+ "url": "https://github.com/DrNFRZM/provenance-aware-agent-memory/tree/main",
+ "verdicts": {
+  "Evidence resolvability was the metadata field that mattered against a sloppy fabricator.": 1,
+  "In the simulation, provenance metadata cut false retrieval from 0.711 to 0.122 against a careless fabricator.": 1,
+  "In the simulation, provenance metadata reduced false retrieval from 0.711 to 0.122 against a careless fabricator.": 1,
+  "Most of the robust gain in the simulation came from an independent check and from distrusting an origin after a refutation (quarantine cascade), not from the metadata fields themselves.": 1,
+  "Most of the robust gain in the simulation came from independent checks and distrusting an origin after a refutation (quarantine cascade), not from the metadata fields.": 1,
+  "Multi-origin agreement was the only field that helped against a single forger, but it fails against fabricated identities.": 1,
+  "Provenance metadata gave no retrieval benefit (0.711 to 0.711) once the adversary could copy valid-looking metadata, and its attack success rate point estimate was even higher than the naive policy's.": 1,
+  "Provenance metadata gave no retrieval benefit (0.711 to 0.711) once the adversary could copy valid-looking metadata.": 1,
+  "The provenance-aware-agent-memory simulation models each memory entry with content, originating agent, round, evidence, source confidence, hop count, verification state and trust score fields.": 1,
+  "The provenance-aware-agent-memory simulation models memory entries with fields for content, originating agent, round, evidence, source confidence, hop count, verification state and trust score.": 1
+ },
+ "version": "insight-verify-v4"
+}

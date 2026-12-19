@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "31ce793f5e02c900",
+ "resolved_url": "https://clickhelp.com/clickhelp-technical-writing-blog/who-is-responsible-when-ai-gets-documentation-wrong-a-governance-model-for-ai-assisted-docs/",
+ "url": "https://clickhelp.com/clickhelp-technical-writing-blog/who-is-responsible-when-ai-gets-documentation-wrong-a-governance-model-for-ai-assisted-docs",
+ "verdicts": {
+  "ClickHelp defines the SME's task as judging whether content is technically, commercially, or legally true for the intended audience and product version; style-only approval does not count as SME review.": 1,
+  "ClickHelp's autonomy-level table assigns sign-off by level: at L1 (AI as copilot) the author and a reviewer sign off after normal documentation review.": 1,
+  "ClickHelp's governance model assigns subject-matter review of AI-assisted documentation to subject-matter experts, who verify the text's facts against authoritative sources.": 1,
+  "ClickHelp's model has the SME verify the facts in the text against the product itself, source code, specifications, support history, or another authoritative source.": 1,
+  "ClickHelp's model makes the content owner responsible for risk classification of pages and for recognizing when ordinary review is insufficient, which determines which content needs deeper review.": 1,
+  "In ClickHelp's model, the SME role is often filled by an engineer, product manager, support specialist, security engineer, or legal/compliance colleague.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "35bd0c42cecd66e5",
+ "resolved_url": "https://magicpost.in/blog/how-often-should-you-post-on-linkedin",
+ "url": "https://magicpost.in/blog/how-often-should-you-post-on-linkedin",
+ "verdicts": {
+  "In MagicPost's data, accounts with 50k+ followers went from 161 likes a week at under 2 posts a month to 1,156 a week at about daily.": 1,
+  "In MagicPost's data, median weekly likes for 1k–10k follower creators rose with frequency, from 11 a week at under 2 posts a month to 114 a week at more than daily.": 1,
+  "MagicPost found median likes per post for creators with 1,000–10,000 followers fell from 29 (less than twice monthly) to 8 (more than daily), while median likes per week rose from 11 to 114.": 1,
+  "MagicPost's analysis of 26,428 creators with 1k–10k followers found median likes per post fell from 29 (under 2 posts a month) to 13 (about daily) and 8 (more than daily).": 0,
+  "MagicPost's comparison covered 26,428 tracked creators over a 12-month window refreshed in June 2026.": 1
+ },
+ "version": "insight-verify-v4"
+}

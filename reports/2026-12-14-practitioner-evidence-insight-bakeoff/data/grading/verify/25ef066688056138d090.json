@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "93b9e1aebc197f8a",
+ "resolved_url": "https://www.viralbrain.ai/blog/linkedin-intelligence-report-q4-2026",
+ "url": "https://www.viralbrain.ai/blog/linkedin-intelligence-report-q4-2026",
+ "verdicts": {
+  "Active posters (3-6/week) had a 0.93% engagement rate in the ViralBrain LinkedIn analysis.": 1,
+  "In ViralBrain's Q4 2026 LinkedIn dataset, daily posters (7+/week) had the lowest engagement rate, 0.54%.": 1,
+  "Occasional posters (<1/week) had the highest engagement rate, 2.16%, in the ViralBrain LinkedIn analysis.": 1,
+  "Regular posters (1-2/week) had a 1.13% engagement rate in the ViralBrain LinkedIn analysis.": 1,
+  "The ViralBrain analysis covered 53,352 LinkedIn posts from 1,206 creators, so the frequency findings rest on this dataset.": 1,
+  "ViralBrain found occasional posters (<1/week) have 4.0x higher engagement rates than daily posters, summarized as quality over quantity (the comparison is truncated in the source).": 1
+ },
+ "version": "insight-verify-v4"
+}

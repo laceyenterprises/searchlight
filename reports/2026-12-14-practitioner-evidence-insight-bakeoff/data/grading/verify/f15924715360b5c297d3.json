@@ -1,0 +1,31 @@
+{
+ "capture": "captured",
+ "digest": "05f61c3c6ab1c52f",
+ "resolved_url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+ "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+ "verdicts": {
+  "For customer or account prep, MetaCTO's model has a human review agent output before any customer-facing action.": 1,
+  "For customer or account prep, a human reviews agent output before any customer-facing action.": 1,
+  "For drafting and communication, MetaCTO's model requires human editing and approval of external or sensitive output.": 1,
+  "For drafting and communication, a human edits and approves agent output that is external or sensitive.": 1,
+  "For monitoring and routing work, MetaCTO's model has the agent escalate to humans when confidence, policy, or business impact crosses a threshold.": 1,
+  "For monitoring and routing work, the agent escalates to humans when confidence, policy, or business impact crosses a threshold.": 1,
+  "For research and synthesis, MetaCTO's model requires human approval of findings that will be used in decisions.": 1,
+  "For research and synthesis, a human approves agent findings before they are used in decisions.": 1,
+  "For system updates and write-backs, MetaCTO's model auto-applies or queues low-risk updates, while high-risk updates require human approval.": 1,
+  "In MetaCTO's customer support example, human approval is required for refunds above policy, legal-sensitive language, and high-value account responses; escalation is triggered by angry sentiment, missing source data, policy conflict, or account risk.": 1,
+  "In MetaCTO's model, customer-facing actions in customer or account prep go to a human for review before the action is taken.": 1,
+  "In customer support, MetaCTO's model requires human approval for refunds above policy, legal-sensitive language, and high-value account responses.": 1,
+  "In customer support, MetaCTO's model triggers escalation on angry sentiment, missing source data, policy conflict, or account risk.": 1,
+  "In customer support, humans must approve refunds above policy, legal-sensitive language, and responses to high-value accounts, with escalation triggered by angry sentiment, missing source data, policy conflict, or account risk.": 1,
+  "In drafting and communication, MetaCTO's model routes external or sensitive agent output to a human for editing and approval.": 1,
+  "In finance operations, MetaCTO's model requires human approval for payment release, vendor disputes, and accounting policy exceptions, with escalation on amounts above threshold, missing approval, or vendor mismatch.": 1,
+  "In finance operations, humans must approve payment release, vendor disputes, and accounting policy exceptions, with escalation triggered by amounts above threshold, missing approval, or vendor mismatch.": 1,
+  "In research and synthesis, MetaCTO's model has a human approve findings that will be used in decisions.": 1,
+  "MetaCTO's operating model has agents escalate to humans when confidence, policy, or business impact crosses a threshold, in semi-autonomous monitoring and routing work.": 1,
+  "MetaCTO's operating model routes system updates and write-backs by risk: low-risk updates can be queued or auto-applied, while high-risk updates require human approval.": 1,
+  "Supervision of agents is done through monitoring, sampling, approval queues, and incident review, and reviewer edit rate and escalation accuracy are tracked to judge the review process.": 0,
+  "The MetaCTO operating model routes system updates and write-backs by risk: low-risk updates can be queued or auto-applied, while high-risk updates require human approval.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "df216f80aefc9366",
+ "resolved_url": "https://mdpi-res.com/d_attachment/behavsci/behavsci-16-02227/article_deploy/behavsci-16-02227-v2.pdf",
+ "url": "https://www.mdpi.com/2076-328X/16/12/2227/pdf",
+ "verdicts": {
+  "A longitudinal study by F. Li et al. (2026) found no significant change in perceived accuracy, information credibility, or sharing intention over an 18-day interval, and small negative emotional changes after exposure to true content labeled as AI.": 1,
+  "Gamage et al. (2025) found that label presence significantly affected belief that content was AI-generated but did not significantly change liking, commenting, or sharing.": 1,
+  "Lin and Zhang (2026) found a veracity crossover effect: the same AI label lowered credibility of true information while raising credibility of false information.": 1,
+  "Morosoli et al. (2025) found that AI labels significantly reduced users' sharing intention in political news contexts.": 1,
+  "Weikmann et al. (2026), in a preregistered online experiment in the Netherlands, found that AI labels, fact-check labels, and community notes had generally limited effects in reducing credibility of false visual images.": 1,
+  "Wittenberg et al. (2025), in two large-scale survey experiments, found that all tested AI labels significantly reduced participants' confidence in the claims presented.": 1
+ },
+ "version": "insight-verify-v4"
+}

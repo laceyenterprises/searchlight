@@ -1,0 +1,547 @@
+{
+ "arm_id": "perplexity.search.context",
+ "cell_sha": "9cb2351786566f4c",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Choose a **Refresh frequency**: **Daily**, **Weekly**, or **Monthly**.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "FG Funnels' Web crawler offers an Auto-refresh option that re-reads all website pages in a knowledge base on a schedule of Daily, Weekly, or Monthly, so the agent picks up site changes automatically.",
+   "url": "https://support.fgfunnels.com/article/2117-knowledge-base-overview-train-your-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "change detection (timestamp polling, transaction log mining with Debezium or Striim, webhook consumers, hash-based crawl-based refresh)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The TianPan.co source lists change-detection triggers for refreshing RAG knowledge bases: timestamp polling, transaction log mining with Debezium or Striim, webhook consumers, and hash-based crawl-based refresh.",
+   "url": "https://ericmjl.github.io/autolearn-knowledge-graph/Source-Notes/notes-on-rag-knowledge-base-freshness-the-staleness-problem-teams-solve-last-tianpan-co",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When a dbt model deprecates `net_revenue_old` in favor of `net_revenue_v2`, the agentic steward flags every knowledge base entry referencing the old field and queues a refresh.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the Atlan/Agentic Data Steward approach, deprecating a dbt model field (net_revenue_old in favor of net_revenue_v2) triggers the agentic steward to flag every knowledge base entry referencing the old field and queue a refresh.",
+   "url": "https://atlan.com/know/llm-knowledge-base-staleness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Schedules and executes crawl cycles on a configurable cadence, detects new or modified content, re-indexes automatically",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The ibl.ai Knowledge Management Agent schedules and executes crawl cycles on a configurable cadence, detecting new or modified content and re-indexing it automatically without a human trigger.",
+   "url": "https://ibl.ai/resources/agents/knowledge-management-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Event-driven ingestion** where sources offer change feeds or webhooks; scheduled re-reads where they do not.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The ctxflow.sh blog recommends event-driven ingestion, using change feeds or webhooks, as a trigger for refreshing RAG data where sources offer them.",
+   "url": "https://ctxflow.sh/blog/rag-data-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An auto-indexing agent monitors source systems (Confluence, Notion, Google Drive, Git repos) for changes and automatically re-chunks, re-embeds, and re-indexes updated documents.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The opennash.com article describes an auto-indexing agent that monitors source systems (Confluence, Notion, Google Drive, Git repos) for changes and automatically re-chunks, re-embeds, and re-indexes updated documents.",
+   "url": "https://opennash.com/blog/6-agentic-knowledge-base-patterns-how-ai-agents-are/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A rising 90th percentile age in one folder triggers a review of the most-cited old documents there.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Exabase says a rising 90th percentile content age in one folder should trigger a review of the most-cited old documents in that folder.",
+   "url": "https://exabase.io/blog/how-to-measure-knowledge-base-staleness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A feature launches, changes name, or is removed",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "DocsBot recommends adding a knowledge refresh task to the release process when a feature launches, changes name, or is removed.",
+   "url": "https://docsbot.ai/article/keep-ai-chatbot-knowledge-up-to-date-a-refresh-plan",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Source ID is not in the index|New|Version, then swap",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The RAG knowledge base maintenance guidance treats a source ID missing from the index as a trigger to classify content as New, which is then versioned and swapped in.",
+   "url": "https://smartmobilehouse.com/blog/rag-knowledge-base-maintenance-versions-duplicates-staleness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "User query → identify which sources are relevant → trigger refresh of those sources → wait for refresh → search",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The article describes a refresh-then-search pattern, where for queries on which staleness is unacceptable, the relevant sources are identified and refreshed, and the system waits for the refresh to finish before searching.",
+   "url": "https://mohithg.com/writing/freshness-in-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Turn on **Auto-refresh uploaded links within the given time**.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Auto-refresh is enabled per knowledge base by turning on the setting 'Auto-refresh uploaded links within the given time' on the Web crawler tab.",
+   "url": "https://support.fgfunnels.com/article/2117-knowledge-base-overview-train-your-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Full rebuilds are required for embedding model upgrades, chunking configuration changes, or widespread embedding drift, and should be treated like schema migrations",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Full index rebuilds are triggered by embedding model upgrades, chunking configuration changes, or widespread embedding drift, and should be treated as rare, planned schema migrations with a cutover strategy.",
+   "url": "https://ericmjl.github.io/autolearn-knowledge-graph/Source-Notes/notes-on-rag-knowledge-base-freshness-the-staleness-problem-teams-solve-last-tianpan-co",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI agents monitor the catalog’s live signal stream, identify knowledge base entries that reference changed or deprecated assets, and route remediation workflows to the current owner.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "AI agents monitoring the catalog's live signal stream trigger remediation when knowledge base entries reference changed or deprecated assets, routing the workflow to the current owner.",
+   "url": "https://atlan.com/know/llm-knowledge-base-staleness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "alerts knowledge owners when critical documents go stale — no human trigger required.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The ibl.ai Knowledge Management Agent alerts knowledge owners when critical documents go stale, with no human trigger required.",
+   "url": "https://ibl.ai/resources/agents/knowledge-management-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "scheduled re-reads where they do not.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Where sources lack change feeds or webhooks, the ctxflow.sh blog documents scheduled re-reads as the refresh trigger for RAG data.",
+   "url": "https://ctxflow.sh/blog/rag-data-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The agent monitors document modification timestamps, Git diffs, or API webhooks rather than re-indexing everything on a schedule",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Change detection for refreshing knowledge-base content is triggered by document modification timestamps, Git diffs, or API webhooks, rather than re-indexing everything on a schedule.",
+   "url": "https://opennash.com/blog/6-agentic-knowledge-base-patterns-how-ai-agents-are/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A high source change rate shortens that folder’s refresh cycle or adds a Worker to watch it.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Exabase says a high source change rate should trigger a shorter refresh cycle for that folder or the addition of a Worker to watch it.",
+   "url": "https://exabase.io/blog/how-to-measure-knowledge-base-staleness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pricing or entitlement changes",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "DocsBot lists pricing or entitlement changes as an event that should trigger a knowledge refresh for AI agents.",
+   "url": "https://docsbot.ai/article/keep-ai-chatbot-knowledge-up-to-date-a-refresh-plan",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hash differs, pipeline version equal|Changed|Version, swap, delete",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A differing content hash with an unchanged pipeline version is classified as Changed, which triggers versioning, swapping and deleting the old chunks.",
+   "url": "https://smartmobilehouse.com/blog/rag-knowledge-base-maintenance-versions-duplicates-staleness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Compute checksums; re-index any docs whose checksum changed.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In the article's checksum-based approach, the indexing pipeline subscribes to source changes, computes checksums, and re-indexes documents whose checksum has changed.",
+   "url": "https://mohithg.com/writing/freshness-in-rag",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "FG Funnels re-reads all the website pages in that knowledge base on your schedule, so your agent picks up changes without you doing anything.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "FG Funnels re-reads all website pages in the knowledge base on the chosen schedule, so the agent picks up changes without manual action.",
+   "url": "https://support.fgfunnels.com/article/2117-knowledge-base-overview-train-your-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Incremental re-indexing processes only changed documents (typically 5-20 chunks, completing in seconds).",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Incremental re-indexing, which processes only changed documents (typically 5-20 chunks, completing in seconds), is the default refresh approach when source documents change.",
+   "url": "https://ericmjl.github.io/autolearn-knowledge-graph/Source-Notes/notes-on-rag-knowledge-base-freshness-the-staleness-problem-teams-solve-last-tianpan-co",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "staleness flagged, routed to the asset owner in the catalog, owner confirms, updates, or deprecates the entry, knowledge base refreshed or removed.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The documented remediation path after a staleness flag runs through the asset owner: flagged, routed to owner, owner confirms/updates/deprecates, then the knowledge base entry is refreshed or removed.",
+   "url": "https://atlan.com/know/llm-knowledge-base-staleness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When an employee leaves, a project closes, or a process changes, this agent detects knowledge gaps and proactively flags at-risk content.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The ibl.ai agent treats an employee leaving, a project closing, or a process changing as events that trigger detection of knowledge gaps and flagging of at-risk content.",
+   "url": "https://ibl.ai/resources/agents/knowledge-management-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Incremental indexing** with change detection by hash, replacement by source id and explicit deletes.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The ctxflow.sh blog describes content-hash change detection as the trigger for re-indexing a RAG document, with chunks replaced by source id.",
+   "url": "https://ctxflow.sh/blog/rag-data-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When a document changes, the agent decides whether the edit affects one chunk or requires re-splitting the entire document",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "When a document changes, the agent decides whether the edit affects a single chunk or requires re-splitting the whole document (smart re-chunking).",
+   "url": "https://opennash.com/blog/6-agentic-knowledge-base-patterns-how-ai-agents-are/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "review the most-cited old documents, shorten a refresh cycle, archive superseded documents or fix the ingestion path.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Exabase maps staleness metrics to maintenance actions: reviewing the most-cited old documents, shortening a refresh cycle, archiving superseded documents, or fixing the ingestion path.",
+   "url": "https://exabase.io/blog/how-to-measure-knowledge-base-staleness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A support policy changes",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "DocsBot lists a change to support policy as a trigger for refreshing agent knowledge.",
+   "url": "https://docsbot.ai/article/keep-ai-chatbot-knowledge-up-to-date-a-refresh-plan",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hash differs, pipeline version differs|Undetermined: the parser may be the cause|Treat as a planned migration; re-hash the stored version with the new pipeline before deciding",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "When the hash and the pipeline version both differ, the guidance classifies the content as undetermined because the parser may be the cause. It is treated as a planned migration, and the stored version is re-hashed with the new pipeline before deciding.",
+   "url": "https://smartmobilehouse.com/blog/rag-knowledge-base-maintenance-versions-duplicates-staleness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A pattern for use cases where staleness is unacceptable on certain queries: refresh the relevant content before searching.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The article presents refresh-then-search as a pattern for use cases where staleness is unacceptable on certain queries, with the relevant content refreshed before searching.",
+   "url": "https://mohithg.com/writing/freshness-in-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If a refresh fails, the last good version stays in place until you fix the page or refresh it again.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "If an automatic refresh fails, the last good version of the page content stays in place until the page is fixed or refreshed again.",
+   "url": "https://support.fgfunnels.com/article/2117-knowledge-base-overview-train-your-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A rising stale retrieval rate is the earliest warning signal.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "A rising stale retrieval rate (the fraction of queries returning at least one document past its freshness threshold) is the earliest warning signal that content needs refreshing.",
+   "url": "https://ericmjl.github.io/autolearn-knowledge-graph/Source-Notes/notes-on-rag-knowledge-base-freshness-the-staleness-problem-teams-solve-last-tianpan-co",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "schema changes, lineage updates, ownership transfers, and quality score changes propagate in real time.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Catalog-native active metadata sync treats schema changes, lineage updates, ownership transfers and quality score changes as real-time signals that propagate to systems reading from the catalog, rather than requiring a separate refresh pipeline.",
+   "url": "https://atlan.com/know/llm-knowledge-base-staleness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It cross-references documentation against actual workflows, identifies outdated or conflicting information, and triggers remediation tasks automatically.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The ibl.ai agent cross-references documentation against actual workflows to identify outdated or conflicting information and automatically triggers remediation tasks.",
+   "url": "https://ibl.ai/resources/agents/knowledge-management-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Planned full rebuilds** when the embedding model or the chunker changes.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The ctxflow.sh blog says a change of embedding model or chunker should trigger a planned full rebuild of the RAG index.",
+   "url": "https://ctxflow.sh/blog/rag-data-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Documents get a freshness score based on last-modified date, link validity, and reference accuracy.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Documents receive a staleness (freshness) score based on last-modified date, link validity, and reference accuracy.",
+   "url": "https://opennash.com/blog/6-agentic-knowledge-base-patterns-how-ai-agents-are/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Track retrieved content age, source change rate, contradiction rate and answer drift on one dashboard",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Exabase recommends tracking retrieved content age, source change rate, contradiction rate and answer drift on one dashboard to catch a stale knowledge base before customers do.",
+   "url": "https://exabase.io/blog/how-to-measure-knowledge-base-staleness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A known issue is fixed or becomes widespread",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "DocsBot lists a known issue being fixed or becoming widespread as a trigger for refreshing agent knowledge.",
+   "url": "https://docsbot.ai/article/keep-ai-chatbot-knowledge-up-to-date-a-refresh-plan",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Indexed ID missing from the crawl list, redirected to a different page, or served a not-found template|Removed|Mark deleted, then delete",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "An indexed ID missing from the crawl list, redirected to a different page, or served a not-found template triggers a Removed classification, so the chunk is marked deleted and then deleted.",
+   "url": "https://smartmobilehouse.com/blog/rag-knowledge-base-maintenance-versions-duplicates-staleness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Your indexing pipeline subscribes.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A subscription-based trigger is described, in which the indexing pipeline subscribes to source updates.",
+   "url": "https://mohithg.com/writing/freshness-in-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "each one shows its status (like **Trained**), when it was last checked, and buttons to view its content, refresh it, or delete it.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Individual web pages can also be refreshed manually, via a refresh button shown next to each page in the Web crawler tab.",
+   "url": "https://support.fgfunnels.com/article/2117-knowledge-base-overview-train-your-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A corpus where coverage drift is increasing week-over-week means the ingestion pipeline is not keeping up with source change velocity.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Week-over-week increasing coverage drift signals that the ingestion pipeline is not keeping up with source change velocity, indicating refresh is needed.",
+   "url": "https://ericmjl.github.io/autolearn-knowledge-graph/Source-Notes/notes-on-rag-knowledge-base-freshness-the-staleness-problem-teams-solve-last-tianpan-co",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "document-level signals (last-verified timestamps, owner-confirmation dates, age thresholds by content type) with retrieval-level signals (embedding drift, declining similarity scores, user feedback pa",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Document-level staleness triggers include last-verified timestamps, owner-confirmation dates and age thresholds by content type, combined with retrieval-level signals such as embedding drift, declining similarity scores and user feedback.",
+   "url": "https://atlan.com/know/llm-knowledge-base-staleness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "detect stale or conflicting content, suggest updates based on newer authoritative sources, and automatically archive superseded documentation",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The ibl.ai agent's Confluence integration detects stale or conflicting content, suggests updates based on newer authoritative sources, and automatically archives superseded documentation.",
+   "url": "https://ibl.ai/resources/agents/knowledge-management-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "turn deletions into explicit delete events, and retry failed steps.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The ctxflow.sh blog says source deletions should be turned into explicit delete events so that the corresponding chunks are removed from the knowledge base.",
+   "url": "https://ctxflow.sh/blog/rag-data-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The agent surfaces a \"stale content report\" weekly",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The staleness-scoring agent surfaces a weekly stale content report.",
+   "url": "https://opennash.com/blog/6-agentic-knowledge-base-patterns-how-ai-agents-are/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a scheduled agent can watch the same signals continuously and flag problems as they appear.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Exabase suggests that a scheduled agent could continuously watch the same staleness signals and flag problems as they appear.",
+   "url": "https://exabase.io/blog/how-to-measure-knowledge-base-staleness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An integration changes authentication or required scopes",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "DocsBot lists an integration changing its authentication or required scopes as a trigger for refreshing agent knowledge.",
+   "url": "https://docsbot.ai/article/keep-ai-chatbot-knowledge-up-to-date-a-refresh-plan",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "robots.txt now disallows your crawler|Opted out|Stop fetching; remove according to policy",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "If robots.txt now disallows the crawler, the source is classified as opted out. Fetching stops and content is removed according to policy.",
+   "url": "https://smartmobilehouse.com/blog/rag-knowledge-base-maintenance-versions-duplicates-staleness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Selective refresh (only frequently-queried content): cheap and current for the important parts; uneven elsewhere",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The article describes selective refresh, which refreshes only frequently-queried content, as cheap and current for the important parts but uneven elsewhere.",
+   "url": "https://mohithg.com/writing/freshness-in-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Refreshing a page (by hand or with Auto-refresh) replaces your edits with the latest content from your website.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Refreshing a page, manually or via Auto-refresh, overwrites any manual edits made to the scraped content, so users should update their website to match or leave Auto-refresh off for that knowledge base.",
+   "url": "https://support.fgfunnels.com/article/2117-knowledge-base-overview-train-your-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "zero tolerance for compliance documents, 24 hours for policies, 30 days for reference material",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Staleness thresholds that trigger refresh differ by document type: zero tolerance for compliance documents, 24 hours for policies, and 30 days for reference material.",
+   "url": "https://ericmjl.github.io/autolearn-knowledge-graph/Source-Notes/notes-on-rag-knowledge-base-freshness-the-staleness-problem-teams-solve-last-tianpan-co",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Age thresholds configured per content type: financial data at 24 hours, product docs at 90 days, regulatory content at real-time",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Age-based refresh thresholds are configured per content type: financial data at 24 hours, product docs at 90 days, regulatory content in real time.",
+   "url": "https://atlan.com/know/llm-knowledge-base-staleness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It also accepts direct task assignments from managers or automated triggers.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The ibl.ai agent can also accept direct task assignments from managers or automated triggers.",
+   "url": "https://ibl.ai/resources/agents/knowledge-management-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**A verdict per retrieved chunk** at the moment of the retrieval.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The ctxflow.sh blog documents per-answer detection, with a staleness verdict for each retrieved chunk at retrieval time, as a way to find stale content that prevention missed.",
+   "url": "https://ctxflow.sh/blog/rag-data-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use webhooks or scheduled syncs to keep your vector store fresh.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article recommends webhooks or scheduled syncs to keep the vector store fresh.",
+   "url": "https://opennash.com/blog/6-agentic-knowledge-base-patterns-how-ai-agents-are/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Metrics only help if they trigger action.\nConnect each one to a response.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Exabase states that each staleness metric should be connected to a response, so that measurement triggers action.",
+   "url": "https://exabase.io/blog/how-to-measure-knowledge-base-staleness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A regulation or contract term changes customer guidance",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "DocsBot lists a regulation or contract term change that affects customer guidance as a trigger for refreshing agent knowledge.",
+   "url": "https://docsbot.ai/article/keep-ai-chatbot-knowledge-up-to-date-a-refresh-plan",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hash equal, pipeline version equal|Unchanged|Update fetched_at only; no embedding call",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "When hash and pipeline version are both unchanged, the content is Unchanged. Only fetched_at is updated and no embedding call is made.",
+   "url": "https://smartmobilehouse.com/blog/rag-knowledge-base-maintenance-versions-duplicates-staleness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "*Daily:* most enterprise documentation, FAQs, knowledge bases",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The article lists a daily refresh cadence as suitable for most enterprise documentation, FAQs, and knowledge bases.",
+   "url": "https://mohithg.com/writing/freshness-in-rag",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q18"
+}

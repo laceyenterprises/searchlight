@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "8cddb451aba640a7",
+ "resolved_url": "https://armalo.ai/blog/temporal-knowledge-drift-rag-systems",
+ "url": "https://armalo.ai/learn/temporal-knowledge-drift-rag-systems",
+ "verdicts": {
+  "Armalo defines domain freshness thresholds for 'stale', e.g., 4 hours for financial data, 7 days for regulatory, 14 days for product/API docs, 30 days for clinical guidelines, 90 days for legal, 180 days for scientific literature.": 1,
+  "Armalo documents event-based re-index sources including document-management webhooks, regulatory-portal RSS, OpenAPI-spec change webhooks, and CMS publication events.": 1,
+  "Armalo documents metric triggers for re-indexing: staleness rate >25%, P95 document age >3× threshold, RAGAS faithfulness down >0.05, context recall down >0.08, and re-embedding audit mean cosine similarity <0.93.": 1,
+  "Armalo documents time-based re-index cadences: financial market data every 4 hours, regulatory compliance every 24 hours, product documentation every 48–72 hours, technical knowledge bases every 7 days.": 1,
+  "Armalo notes faithfulness scoring can remain high while answers are wrong against current reality because responses are grounded in a stale corpus.": 1,
+  "Armalo says a full re-index is required on embedding-model upgrade if pairwise-similarity R² < 0.85.": 1
+ },
+ "version": "insight-verify-v4"
+}

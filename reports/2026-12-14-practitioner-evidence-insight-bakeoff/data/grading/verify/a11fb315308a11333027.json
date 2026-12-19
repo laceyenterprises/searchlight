@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "d7cba1fe6f4818cc",
+ "resolved_url": "https://arxiv.org/html/2510.12049v6",
+ "url": "https://arxiv.org/html/2510.12049v6#S2.SS2",
+ "verdicts": {
+  "A cross-border retail platform ran seven GenAI field experiments, six randomized at the consumer level and one at the product level, with control continuing standard non-GenAI practice.": 1,
+  "For chargeback defense, the platform compared its normal seller-first process with GenAI-supported seller claims, using an unverifiable internal estimate of a 15% increase in defense success.": 1,
+  "The retail experiments used different baselines per workflow, including no pre-sale service, human-written product descriptions, standardized human push messages, and seller-written ad titles.": 0
+ },
+ "version": "insight-verify-v4"
+}

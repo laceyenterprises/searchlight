@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "9523a24431051ed8",
+ "resolved_url": "https://zenn.dev/suwash/articles/okf-v02-trust-signals_20260726",
+ "url": "https://zenn.dev/suwash/articles/okf-v02-trust-signals_20260726?locale=en",
+ "verdicts": {
+  "OKF v0.2 adds YAML front matter signals for provenance, verification, freshness, lifecycle, and computational proof to knowledge files.": 1,
+  "OKF v0.2 records observable facts rather than a central trust score, leaving the adoption decision to the consumer based on usage risk.": 1,
+  "The `generated` field records the actor and time that generated or semantically updated the current content.": 1,
+  "The `sources` field in OKF records provenance such as external documents, bundle paths, and creators.": 1,
+  "The `status` field takes the values draft, stable, or deprecated, and `stale_after` gives an absolute date when re-verification is required.": 1,
+  "The `verified` field records the actor and time that compared the knowledge against its information source or underlying resource.": 1
+ },
+ "version": "insight-verify-v4"
+}

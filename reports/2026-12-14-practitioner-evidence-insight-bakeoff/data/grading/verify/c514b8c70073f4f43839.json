@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "9b079bf60d84f9ef",
+ "resolved_url": "https://coursiv.io/blog/will-ai-replace-writers",
+ "url": "https://coursiv.io/blog/will-ai-replace-writers",
+ "verdicts": {
+  "The Coursiv article advises separating time saved in drafting from time spent correcting, checking, and aligning tone when assessing what an AI tool actually saves.": 1,
+  "The Coursiv article cites International Labour Organization research as emphasizing that generative AI's occupational effects include task transformation, not just replacement.": 1,
+  "The Coursiv article cites International Labour Organization research to argue that AI shifts writing work toward briefing, editing, fact-checking, and subject-matter collaboration.": 0,
+  "The Coursiv article recommends that AI-assisted work be checked against client policies, including the contract, publication policy, permissions, and tool-specific terms, before rights assumptions are made.": 1,
+  "The Coursiv article says organizations may adopt AI because early-stage drafting and variation can take less time, though it reports no measured publication throughput figures.": 1,
+  "The Coursiv article says that during research the writer, not the AI tool, checks original sources and decides what is credible.": 1,
+  "The Coursiv article says that editorial judgment on ambiguous material, such as whether evidence is strong enough to include, belongs to the writer rather than the AI tool.": 1,
+  "The Coursiv article says the writer remains responsible for fact verification, rights, risk, and final approval in the review stage of an AI-assisted workflow, while AI may only flag repetition or missing transitions.": 0,
+  "The Coursiv article says writers should check the original source behind each important statement in an AI-assisted draft and should not use an AI summary as the final citation.": 1,
+  "The Coursiv article states that AI adoption does not eliminate costs from weak information, generic positioning, compliance mistakes, revisions, or lost reader trust.": 1,
+  "The Coursiv article suggests writing work may be reorganized, with routine drafting shrinking while briefing, editing, fact-checking, content operations, and subject-matter collaboration become more important.": 1
+ },
+ "version": "insight-verify-v4"
+}

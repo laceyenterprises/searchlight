@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "529570c8e0f39362",
+ "resolved_url": "https://ones.com/blog/how-teams-can-review-and-approve-ai-generated-text-before-publication/",
+ "url": "https://ones.com/blog/how-teams-can-review-and-approve-ai-generated-text-before-publication/",
+ "verdicts": {
+  "In the ONES workflow, factual disagreements pause approval until the responsible subject-matter reviewer resolves them.": 1,
+  "In the ONES workflow, the subject-matter reviewer must correct or remove any claim they cannot confirm against current approved references.": 1,
+  "ONES assigns three named roles before review begins: an editor, a factual reviewer, and a final approver; one person may hold multiple roles but the final decision needs a named owner.": 1,
+  "ONES has the editor ask relevant reviewers to confirm changes that affect their checks after comments are resolved.": 1,
+  "ONES sends text to the final approver only after factual and editorial reviews are complete, and the approver confirms any required specialist review has happened.": 1,
+  "ONES separates fact-checking by the subject-matter reviewer from editorial quality review by an editor, treating them as distinct passes.": 1,
+  "The ONES workflow has a subject-matter reviewer check every testable claim in an AI-generated draft (names, dates, figures, product capabilities, policy statements, promises) against current approved references.": 1
+ },
+ "version": "insight-verify-v4"
+}

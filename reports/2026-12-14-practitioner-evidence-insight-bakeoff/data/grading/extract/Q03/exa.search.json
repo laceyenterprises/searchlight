@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search",
+ "cell_sha": "d503ca8cb7a01a76",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "A named subject-matter expert checks assigned high-risk claims. The editor records a pass, revision request or block.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The ConsultEvo workflow assigns a named subject-matter expert to check assigned high-risk claims, while the editor records a pass, revision request or block.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ask a subject-matter reviewer to examine each claim that could be tested: names, dates, figures, product capabilities, policy statements, and promises.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The ONES workflow has a subject-matter reviewer check every testable claim in an AI-generated draft (names, dates, figures, product capabilities, policy statements, promises) against current approved references.",
+   "url": "https://ones.com/blog/how-teams-can-review-and-approve-ai-generated-text-before-publication/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "people with relevant expertise, not AI, have evaluated and stand by the insights and practices communicated by that content.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "NN/G states that humans with relevant expertise, not AI, evaluate and stand behind the insights and practices in its content, so editorial judgment remains with people.",
+   "url": "https://www.nngroup.com/articles/ai-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Product and pricing claims belong to whoever owns the product or price list; legal and policy claims belong to whoever owns that policy.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "DiscoveredBy's guidance says product and pricing claims in AI-drafted content should be reviewed by whoever owns the product or price list, and legal and policy claims by whoever owns that policy.",
+   "url": "https://discoveredby.ai/blog/human-review-ai-written-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ask a subject-matter reviewer to check claims against approved references, then ask an editor to assess clarity, structure, tone, and audience fit.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The ONES.com article recommends that a subject-matter reviewer check AI-assisted content claims against approved references, with a separate editor then assessing clarity, structure, tone, and audience fit.",
+   "url": "https://ones.com/blog/how-content-teams-can-use-ai-in-content-operations-without-losing-editorial-review-ownership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Who: Senior editor or external subject-matter reviewer acting as red team; occasionally rotated to maintain rigor.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The correct.space checklist assigns the red team/misinformation stress test to a senior editor or external subject-matter reviewer, occasionally rotated to maintain rigor.",
+   "url": "https://correct.space/6-editorial-checkpoints-to-stop-cleaning-up-after-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Dike | Independently review claims and brand risk | Findings tied to the exact candidate",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Digital Sanctum assigns independent claims and brand-risk review of its AI-assisted article drafts to a named assistant, Dike, separate from the drafting assistant, Calliope.",
+   "url": "https://digitalsanctum.com.au/blog/how-we-use-ai-assistants-in-our-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "before it is published, goes through three reviewers on the team: Regla Rosales, Arleny Valle and Melania Miranda.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "At TETRA, every La Bitácora piece written in Google Docs goes through three named reviewers (Regla Rosales, Arleny Valle and Melania Miranda) before publication.",
+   "url": "https://tetraimpacts.com/tetra-media/workshop-grok-bot-flujo-editorial",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Very High Risk | Sensitive allegation | Senior editorial review |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "NewsBolts maps risk tiers to review levels, assigning senior editorial review to sensitive allegations.",
+   "url": "https://www.newsbolts.com/post/how-we-built-newsbolts-designing-a-human-governed-ai-newsroom",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "has a named human on the Merakoi team who has read it, stands behind it, and can answer the question where did this come from and who approved it?",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Merakoi requires every published piece of content (blogs, newsletters, white papers, LinkedIn posts, videos, client deliverables, proposals) to have a named human team member who has read it, stands behind it, and can say where it came from and who approved it.",
+   "url": "https://merakoi.com/ai-editorial-charter/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Named subject-matter approval, with legal, compliance or safety review when required.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "For finance, health, legal, safety or crisis content, the ConsultEvo workflow requires named subject-matter approval, plus legal, compliance or safety review when required.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The reviewer should compare each claim with current approved references and correct or remove anything they cannot confirm.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the ONES workflow, the subject-matter reviewer must correct or remove any claim they cannot confirm against current approved references.",
+   "url": "https://ones.com/blog/how-teams-can-review-and-approve-ai-generated-text-before-publication/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Usually, two editors review for things like logical coherence, UX accuracy, and copy.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "At NN/G, two editors usually review drafts for logical coherence, UX accuracy, and copy, and revisions repeat until the author and reviewers agree the version is publishable.",
+   "url": "https://www.nngroup.com/articles/ai-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The verifier does not guess at these. They ask the owner and record the answer.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "DiscoveredBy's guidance says the claim verifier should not guess at subject-matter claims but ask the owner and record the answer.",
+   "url": "https://discoveredby.ai/blog/human-review-ai-written-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For a product page, the subject-matter reviewer might verify a feature description.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the ONES.com article's product page example, the subject-matter reviewer verifies a feature description, and the editor then judges whether the explanation is understandable and consistent with the page's purpose.",
+   "url": "https://ones.com/blog/how-content-teams-can-use-ai-in-content-operations-without-losing-editorial-review-ownership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For health/finance, require clinician or licensed expert sign-off for recommendations or “how-to” material.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The checklist requires a clinician or licensed expert to sign off on health and finance recommendations or how-to material.",
+   "url": "https://correct.space/6-editorial-checkpoints-to-stop-cleaning-up-after-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Thalia | Review as Managing Editor and give senior editorial approval | A recorded decision on that same candidate",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Digital Sanctum assigns senior editorial approval as Managing Editor to a separate assistant, Thalia, whose recorded decision on the same candidate evidences completion.",
+   "url": "https://digitalsanctum.com.au/blog/how-we-use-ai-assistants-in-our-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each one leaves her requests as comments in the margin, the way an editor would with a red pencil",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "TETRA's reviewers leave their requests as margin comments in the Google Doc, in the manner of an editor with a red pencil.",
+   "url": "https://tetraimpacts.com/tetra-media/workshop-grok-bot-flujo-editorial",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Critical | Public safety or other highly consequential claims | Enhanced verification and approval |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "NewsBolts assigns enhanced verification and approval to critical content involving public safety or other highly consequential claims.",
+   "url": "https://www.newsbolts.com/post/how-we-built-newsbolts-designing-a-human-governed-ai-newsroom",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI drafts; humans review, correct, publish, and take responsibility for the result.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Merakoi's workflow assigns AI the drafting role and humans the roles of reviewing, correcting, publishing, and taking responsibility for the result.",
+   "url": "https://merakoi.com/ai-editorial-charter/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Keep publication blocked until required reviewers approve. Route unresolved claims to the relevant expert.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the ConsultEvo workflow, publication of high-risk content stays blocked until required reviewers approve, and unresolved claims are routed to the relevant expert.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Choose an editor, a factual reviewer, and a final approver. One person may hold more than one role, but the final decision must have a named owner.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "ONES assigns three named roles before review begins: an editor, a factual reviewer, and a final approver; one person may hold multiple roles but the final decision needs a named owner.",
+   "url": "https://ones.com/blog/how-teams-can-review-and-approve-ai-generated-text-before-publication/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI never certifies that the claim is correct. When it flags an issue, it’s the editor’s or the author’s job to go back to the source, double-check the claim",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "NN/G's editor says AI never certifies a claim as correct; when AI flags an issue, the editor or author must return to the source, double-check the claim, and correct any error.",
+   "url": "https://www.nngroup.com/articles/ai-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the subject-matter owner decides, and the answer is recorded with the date. If they cannot be reached, the claim is removed, not kept.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "DiscoveredBy's workflow says that for factual claims about product, pricing or policies, the subject-matter owner decides, the answer is recorded with the date, and the claim is removed if the owner cannot be reached.",
+   "url": "https://discoveredby.ai/blog/human-review-ai-written-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The factual reviewer checks product claims, the editor resolves style and structure, and the final approver records the release decision.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The ONES.com article's example workflow for a product article uses the states Draft, In review, Changes needed, and Approved, with the factual reviewer checking product claims, the editor resolving style and structure, and a final approver recording the release decision.",
+   "url": "https://ones.com/blog/how-content-teams-can-use-ai-in-content-operations-without-losing-editorial-review-ownership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Prior to publish for high-impact stories and periodically for evergreen content.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The red team stage is applied before publishing high-impact stories and periodically for evergreen content.",
+   "url": "https://correct.space/6-editorial-checkpoints-to-stop-cleaning-up-after-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Our approach at Digital Sanctum separates the brief, research, draft, claims review, editorial decision and publishing action.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Digital Sanctum separates the brief, research, draft, claims review, editorial decision and publishing action into distinct stages, each needing evidence appropriate to the claim.",
+   "url": "https://digitalsanctum.com.au/blog/how-we-use-ai-assistants-in-our-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Noel Rodríguez, who brings the material for La Bitácora and gives the final go-ahead before anything is published",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Noel Rodríguez, who brings the material for La Bitácora, gives the final go-ahead before anything is published at TETRA.",
+   "url": "https://tetraimpacts.com/tetra-media/workshop-grok-bot-flujo-editorial",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-generated output is reviewed and edited by AP journalists before publication.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Associated Press states that its journalists review and edit AI-generated output before publication.",
+   "url": "https://www.newsbolts.com/post/how-we-built-newsbolts-designing-a-human-governed-ai-newsroom",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it traces to a real person who consented to their voice being used that way.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Merakoi requires that any patient appearing in its content (quote, paraphrase, or attributed insight) traces to a real, consenting person, and prohibits AI-generated patient quotes.",
+   "url": "https://merakoi.com/ai-editorial-charter/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Save the audience, purpose, approved sources, voice guide, risk level and named reviewers in the team’s content system.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The ConsultEvo workflow has the editor define the brief up front, including risk level and named reviewers, saved in the team's content system.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Keep this pass distinct from fact-checking. A sentence can be accurate but confusing, or clear but inaccurate; each problem needs its own correction.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "ONES separates fact-checking by the subject-matter reviewer from editorial quality review by an editor, treating them as distinct passes.",
+   "url": "https://ones.com/blog/how-teams-can-review-and-approve-ai-generated-text-before-publication/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "everybody goes through the same process — guest authors and people high up in the organization, whether they’ve been with NN/G one day or twenty years.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "NN/G applies the same review process to all authors, including guest authors and senior people in the organization, regardless of tenure.",
+   "url": "https://www.nngroup.com/articles/ai-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The rule that matters is the last one: the approver is never the drafter.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "DiscoveredBy's workflow splits AI-draft review into separate roles (drafter, claim verifier, evidence checker, editor, approver), with the rule that the approver is never the drafter.",
+   "url": "https://discoveredby.ai/blog/human-review-ai-written-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A subject-matter expert can verify claims, an editor can improve structure and voice, and a final approver can decide whether the reviewed version is ready to publish.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The ONES.com article says a subject-matter expert can verify claims while an editor handles structure and voice, and a final approver decides whether the reviewed version is ready to publish, so no one person need perform every check.",
+   "url": "https://ones.com/blog/how-content-teams-can-use-ai-in-content-operations-without-losing-editorial-review-ownership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Who: Fact-checker or research editor (human).\n- When: After AI draft + before copyedit.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A dedicated human fact-checker or research editor reviews the AI draft after it is generated and before copyediting.",
+   "url": "https://correct.space/6-editorial-checkpoints-to-stop-cleaning-up-after-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Independence here means separation from authoring the candidate. It does not mean independent human judgement, accredited review or a guarantee of accuracy.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Digital Sanctum defines reviewer independence as separation from authoring the candidate, not as independent human judgement, accredited review or a guarantee of accuracy.",
+   "url": "https://digitalsanctum.com.au/blog/how-we-use-ai-assistants-in-our-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "people comment, Grok Bot proposes and a person decides.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "TETRA's workflow principle is that reviewers comment, the Grok Bot AI agent proposes changes, and a person makes the final decision.",
+   "url": "https://tetraimpacts.com/tetra-media/workshop-grok-bot-flujo-editorial",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-Assisted Draft → Human Review → SEO/GEO/AEO → Publishing",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "NewsBolts places human review after the AI-assisted draft and before SEO/GEO/AEO and publishing in its workflow.",
+   "url": "https://www.newsbolts.com/post/how-we-built-newsbolts-designing-a-human-governed-ai-newsroom",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The test is simple: did a human decide the substance, and is AI helping them express it?",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Merakoi applies a test that a human decides the substance of the work and AI only helps express it, and it does not delegate a patient expert's interpretation, strategic recommendations, or team members' judgment to AI.",
+   "url": "https://merakoi.com/ai-editorial-charter/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A weak or outdated source creates a revision or escalation, not a cosmetic rewrite.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The ConsultEvo workflow has the editor record claim-to-source checks, and weak or outdated sources trigger revision or escalation rather than cosmetic rewriting.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If reviewers disagree about a factual claim, pause approval until the responsible subject-matter reviewer resolves it.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the ONES workflow, factual disagreements pause approval until the responsible subject-matter reviewer resolves them.",
+   "url": "https://ones.com/blog/how-teams-can-review-and-approve-ai-generated-text-before-publication/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While a human editor will always do this work at NN/G, AI can help us.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "NN/G keeps a human editor responsible for spotting logical issues in arguments, using AI (e.g., ChatGPT critique) only as an assistant.",
+   "url": "https://www.nngroup.com/articles/ai-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A viewer can read but not change anything, so the viewer role is one option for a subject-matter owner who only needs to see the draft.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "DiscoveredBy suggests that a subject-matter owner who only needs to see the draft could be given its read-only viewer role in the tool.",
+   "url": "https://discoveredby.ai/blog/human-review-ai-written-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The review record shows which claims were checked and whether editorial changes remain unresolved.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The ONES.com article states that the review record should show which claims were checked and whether editorial changes remain unresolved.",
+   "url": "https://ones.com/blog/how-content-teams-can-use-ai-in-content-operations-without-losing-editorial-review-ownership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Who: Legal reviewer or rights manager (triage by senior editor).",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Legal or rights review is assigned to a legal reviewer or rights manager, with triage by a senior editor, and is triggered for high-risk content via CMS risk tags.",
+   "url": "https://correct.space/6-editorial-checkpoints-to-stop-cleaning-up-after-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If a reviewer accepts one draft and the writer then changes a material claim, that earlier verdict cannot silently cover the changed text.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Digital Sanctum requires review to be tied to an exact draft version, so an earlier verdict does not cover materially changed text.",
+   "url": "https://digitalsanctum.com.au/blog/how-we-use-ai-assistants-in-our-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A person decides. They review the proposal, accept or discard it and close the comment.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In TETRA's workflow, a person reviews Grok Bot's proposal, accepts or discards it, and closes the comment.",
+   "url": "https://tetraimpacts.com/tetra-media/workshop-grok-bot-flujo-editorial",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Final publication requires explicit editorial authority.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "NewsBolts requires explicit editorial authority for final publication, rather than subject-matter-specific reviewers.",
+   "url": "https://www.newsbolts.com/post/how-we-built-newsbolts-designing-a-human-governed-ai-newsroom",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When AI has done more than assist a human author or editor we say so.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Merakoi requires disclosure when AI did more than assist a human author or editor: noted in the document internally and by a clear attribution line externally.",
+   "url": "https://merakoi.com/ai-editorial-charter/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "approved sources, voice guidance, prohibited claims and required reviewer.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The ConsultEvo workflow's brief names a required reviewer and prohibited claims, and limits the AI's role so it does not decide a claim is verified.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Then ask relevant reviewers to confirm changes affecting their checks.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "ONES has the editor ask relevant reviewers to confirm changes that affect their checks after comments are resolved.",
+   "url": "https://ones.com/blog/how-teams-can-review-and-approve-ai-generated-text-before-publication/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A human will always have the final pass and review, but much of the tedium of adapting that content can be handled by AI.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "When NN/G repurposes content from reports, courses, videos, or podcasts into articles, AI can help adapt it, but a human always performs the final pass and review.",
+   "url": "https://www.nngroup.com/articles/ai-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a person supplies the fact, from the source of truth, before the draft is rewritten.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In DiscoveredBy's tool, a draft on a brand-new page can stop with 'Needs your input' when it needs proof such as pricing or customer proof, and a person supplies the fact from the source of truth before the draft is rewritten.",
+   "url": "https://discoveredby.ai/blog/human-review-ai-written-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "One person may perform both checks when qualified, but should record each responsibility distinctly.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The ONES.com article acknowledges that separate factual and editorial passes can take longer in small teams, and allows one qualified person to do both checks as long as each responsibility is recorded distinctly.",
+   "url": "https://ones.com/blog/how-content-teams-can-use-ai-in-content-operations-without-losing-editorial-review-ownership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Some pieces—policy, health, finance—require adversarial review to find hallucinations and plausible misinterpretations before they go live.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Red team review is used for policy, health and finance pieces, where reviewers use adversarial prompts to find hallucinations and misinterpretations.",
+   "url": "https://correct.space/6-editorial-checkpoints-to-stop-cleaning-up-after-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Thalia’s recorded senior approval of the exact reviewed draft is the publication decision.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Digital Sanctum treats Thalia's recorded senior approval of the exact reviewed draft as the publication decision.",
+   "url": "https://digitalsanctum.com.au/blog/how-we-use-ai-assistants-in-our-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "One reviewer calling it is enough for Grok Bot to handle everyone's open comments.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A reviewer triggers Grok Bot by writing the keyword \"ishikawa\" and the document link in the Slack review channel; one reviewer calling it is enough to handle everyone's open comments.",
+   "url": "https://tetraimpacts.com/tetra-media/workshop-grok-bot-flujo-editorial",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"support_status\": \"needs_human_review\",\n    \"reviewer_id\": \"editor-17\"",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The ConsultEvo workflow's example record design tracks a reviewer_id per content version and per claim-to-source evidence entry, with statuses such as needs_human_review.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Send the revised text to the named approver after factual and editorial reviews are complete.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "ONES sends text to the final approver only after factual and editorial reviews are complete, and the approver confirms any required specialist review has happened.",
+   "url": "https://ones.com/blog/how-teams-can-review-and-approve-ai-generated-text-before-publication/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q03"
+}

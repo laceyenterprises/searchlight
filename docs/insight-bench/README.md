@@ -33,7 +33,7 @@ affected scores, what each vendor could improve, and why the proposed Google arm
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../readme/study-tall-dark.svg">
   <source media="(max-width: 600px)" srcset="../readme/study-tall-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../readme/study-dark.svg">
-  <img src="../readme/study-light.svg" alt="Useful findings per question (Leading software factories and agent-platform architectures · 13 services · 24 questions · 2026-11-11): exa.research 26.9 (95% range 10.3–43.7, 9 questions); exa.search 26.2 (95% range 18.0–34.5, 24 questions); perplexity.research 24.7 (95% range 15.1–32.6, 9 questions); firecrawl.research 23.8 (95% range 9.0–38.1, 9 questions); parallel.search 22.9 (95% range 16.3–29.0, 24 questions). No clear winner: exa.research found the most useful findings per question (26.9), but its range overlaps 10 of the other 12 services&#x27;.">
+  <img src="../readme/study-light.svg" alt="Useful findings per question (Practitioner evidence for content, knowledge bases and AI agents · 26 services · 24 questions · 2026-12-14): exa.search.deep 80.7 (95% range 69.8–90.0, 24 questions); parallel.search.fast 77.7 (95% range 70.0–85.9, 24 questions); exa.search 74.9 (95% range 68.9–80.9, 24 questions); brave.search.split 72.4 (95% range 66.6–78.0, 24 questions); parallel.search 72.3 (95% range 65.2–78.8, 24 questions). No clear winner: exa.search.deep found the most useful findings per question (80.7), but its range overlaps 5 of the other 25 services&#x27;.">
 </picture>
 
 ## Run it

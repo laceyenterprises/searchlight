@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "548c14949fca45af",
+ "resolved_url": "https://www.sciencesocieties.org/publications/journals/author-resources/editorial-policies",
+ "url": "https://www.sciencesocieties.org/publications/journals/author-resources/editorial-policies",
+ "verdicts": {
+  "The Science Societies editorial policy limits generative AI use in the writing process to improving the readability and language of the manuscript.": 1,
+  "The Science Societies editorial policy requires authors to declare use of generative AI in scientific writing upon submission of the paper.": 1,
+  "The Science Societies policy prohibits listing or citing generative AI as an author or co-author.": 1,
+  "The Science Societies policy requires authors to name each AI tool and version used and to describe how they personally reviewed and verified the AI-generated content.": 1,
+  "The Science Societies policy requires human oversight and control, with authors carefully reviewing and editing AI output and remaining responsible for the work.": 1,
+  "The Science Societies policy requires the AI declaration to be a statement at the end of the manuscript, in a new section before the references list, and it will appear in the published work.": 1
+ },
+ "version": "insight-verify-v4"
+}

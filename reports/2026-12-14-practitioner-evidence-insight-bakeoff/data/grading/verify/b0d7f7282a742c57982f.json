@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "6af069bba709c21a",
+ "resolved_url": "https://www.cognee.ai/changelog",
+ "url": "https://www.cognee.ai/changelog",
+ "verdicts": {
+  "Cognee enabled conflict review by default and added a durable conflict-resolution API in v1.6.6 on October 29, 2026.": 1
+ },
+ "version": "insight-verify-v4"
+}

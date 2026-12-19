@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "41c8716ec07f59f6",
+ "resolved_url": "https://www.newsbolts.com/post/inside-an-ai-newsroom-from-news-discovery-to-verification-drafting-and-publishing",
+ "url": "https://www.newsbolts.com/post/inside-an-ai-newsroom-from-news-discovery-to-verification-drafting-and-publishing",
+ "verdicts": {
+  "A 'Fact Pack' evidence record includes core claim, source documents, quotations, attribution, contradictory information, unresolved questions and verification status.": 1,
+  "NewsBolts states that it could eventually conduct a first-party study of AI newsroom workflows using actual publisher data, indicating no such measured throughput data is presented in the article.": 1,
+  "The NewsBolts article says publishers should measure both efficiency and editorial quality when adopting AI, including production time, editing time, verification failures, corrections, unsupported claims, audience performance and business outcomes, but it reports no measured throughput changes.": 1,
+  "The article cautions that an AI newsroom should not be judged by a simple count of articles published and should not be defined by how much content a publisher can generate.": 1
+ },
+ "version": "insight-verify-v4"
+}

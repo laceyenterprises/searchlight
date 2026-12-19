@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "4afe81f5e16b96e9",
+ "resolved_url": "https://arxiv.org/abs/2611.35492",
+ "url": "https://arxiv.org/abs/2611.35492",
+ "verdicts": {
+  "A November 2026 preprint tracked 44,936 authors and found those who increased AI writing use also posted more frequently, wrote longer posts, and gained engagement per post.": 1,
+  "The preprint scored 995,629 public posts from 420,288 authors and gave no numerical cadence effect isolating frequency.": 0
+ },
+ "version": "insight-verify-v4"
+}

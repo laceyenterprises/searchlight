@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "51c55ae69e5cf9ec",
+ "resolved_url": "https://www.liferay.com/resource-hub/blogs/companies-are-adopting-ai-agents-faster-than-they-can-govern-them",
+ "url": "https://www.liferay.com/resource-hub/blogs/companies-are-adopting-ai-agents-faster-than-they-can-govern-them",
+ "verdicts": {
+  "54% of companies run AI agents in production (28%) or in active pilots/testing (26%), per the Liferay 2026 Agentic AI Adoption and Governance Report.": 1,
+  "A Liferay blog reports that only 24% of companies have a company-wide AI usage policy.": 1,
+  "A Liferay blog reports that only 25% of companies measure AI's impact.": 1,
+  "Clearer ROI measurement was named as a requirement for making AI agents more useful by 18% of companies.": 1,
+  "Financial services leads industries in formal AI governance, with 38% reporting a company-wide AI usage policy versus 24% overall.": 1,
+  "Just 24% of companies have a company-wide AI usage policy and only 25% measure AI's impact with clear KPIs, even though more than half are running or piloting AI agents.": 1,
+  "The Liferay 2026 survey found only 25% of companies measure AI's impact with clear KPIs, so most do not have a formal basis for comparing impact.": 0,
+  "The Liferay survey reports only 25% of companies measure AI's impact with clear KPIs, while 23% plan to, 22% measure inconsistently and 16% are unsure; it identifies no comparison groups (e.g., control or baseline groups) used to estimate impact.": 0
+ },
+ "version": "insight-verify-v4"
+}

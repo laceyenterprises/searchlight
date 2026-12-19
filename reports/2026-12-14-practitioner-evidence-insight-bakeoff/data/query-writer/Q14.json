@@ -1,0 +1,24 @@
+{
+ "facets": [
+  "What average organic engagement rates do LinkedIn benchmark reports give by follower size tier?",
+  "How do LinkedIn benchmark studies define and calculate engagement rate, by followers or impressions?",
+  "How do LinkedIn organic engagement rates differ by post format and account size in recent benchmark studies?",
+  "What sample sizes and time periods do LinkedIn engagement benchmark reports from Socialinsider, Sprout Social, and Rival IQ cover?"
+ ],
+ "keyword_queries": [
+  "LinkedIn organic engagement rate benchmarks by follower count",
+  "LinkedIn engagement rate benchmark report company page size",
+  "LinkedIn average engagement rate by account size 2026"
+ ],
+ "model": {
+  "harness": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "reported_models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "objective": "Find published benchmark reports on average engagement rates for organic (non-paid) posts on professional social networks, especially LinkedIn, broken down by account or follower size (for example under 1,000, 1,000-5,000, 5,000-10,000, 10,000+ followers). Top results should be annual social media benchmark studies from vendors such as Socialinsider, Sprout Social, Hootsuite, Rival IQ, Buffer, Emplifi, and Metricool, or credible reporting on them. Pages should state the methodology, sample size, the engagement rate formula (by followers or impressions), the year or period covered, and the numeric rates per follower tier and post format.",
+ "question_id": "Q14",
+ "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+ "writer_version": "writer-v3"
+}

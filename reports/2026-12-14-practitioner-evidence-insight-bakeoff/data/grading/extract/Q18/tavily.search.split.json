@@ -1,0 +1,575 @@
+{
+ "arm_id": "tavily.search.split",
+ "cell_sha": "3121cf9fecc39aa5",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "When a team member updates a technical doc in Fastio, the realtime activity feed or WebSocket events feed can tell the agent to re-index that specific file.",
+   "quote_found": true,
+   "resolved_url": "https://fast.io/resources/ai-agent-webhook-integration/",
+   "source_index": 1,
+   "text": "Fastio's documentation describes a team member updating a technical doc as a trigger for refreshing a support bot's knowledge base, with the realtime activity feed or WebSocket events feed telling the agent to re-index that specific file.",
+   "url": "https://fast.io/resources/ai-agent-webhook-integration",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The schedule applies to the whole knowledge base. Weekly is the default; monthly and off are the other options.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sanity knowledge bases refresh on a schedule that applies to the whole knowledge base, with weekly as the default and monthly and off as the other options.",
+   "url": "https://robotostudio.com/blog/sanity-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A commit on the product repository triggers a GitHub Actions workflow, which walks the diff and emits a structured event listing changed files, functions, endpoints, or UI selectors.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the embedded freshness pipeline, a commit on the product repository triggers a GitHub Actions workflow that walks the diff and emits a structured event listing changed files, functions, endpoints, or UI selectors.",
+   "url": "https://www.happysupport.ai/en/blog/llm-knowledge-base-freshness-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Periodic Re-indexing: A cron job that runs daily or weekly to completely rebuild the index from the source data.",
+   "quote_found": true,
+   "resolved_url": "https://www.scaler.com/topics/agentic-ai/knowledge-base-for-ai-agents/",
+   "source_index": 4,
+   "text": "The scaler.com knowledge-base guide documents a scheduled trigger for refreshing agent knowledge bases: a daily or weekly cron job that completely rebuilds the index from the source data.",
+   "url": "https://www.scaler.com/topics/agentic-ai/knowledge-base-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Regulatory content may change when laws update.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Wisq says regulatory content in an agent knowledge base may need refreshing when laws change.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: capture_worker_failed",
+   "quote": "trace IDs across router and specialist paths, evidence freshness checks, task completion fields, confidence scores, and explicit user feedback on whether the answer solved the task.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Imversion Technologies article recommends evidence freshness checks as part of agent observability, which is a mechanism for detecting stale evidence supplied to agents, but it does not document specific triggers for refreshing knowledge-base content.",
+   "url": "https://yo+challenge@dev.to/imversion_tech/ai-agent-failures-identifying-silent-risks-in-production-27fo",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The fix leans on change data capture and incremental, near-real-time updates rather than periodic rebuilds, keeping entities fresh as the data changes.",
+   "quote_found": true,
+   "resolved_url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents/",
+   "source_index": 7,
+   "text": "Redis recommends change data capture and incremental, near-real-time updates, rather than periodic rebuilds, as the fix for keeping knowledge graph entities fresh as source data changes.",
+   "url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Usage-signal triggers fire when search queries return no results, when users flag content as outdated, or when a topic's hit rate drops below a threshold.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Question Base describes usage-signal triggers that fire when search queries return no results, when users flag content as outdated, or when a topic's hit rate drops below a threshold.",
+   "url": "https://www.questionbase.com/resources/blog/how-to-design-a-continuous-update-trigger-mechanism-for-your-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Empty retrieved context can indicate that the Knowledge Box is missing the information.",
+   "quote_found": true,
+   "resolved_url": "https://www.progress.com/blogs/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps",
+   "source_index": 9,
+   "text": "In Progress Agentic RAG, empty retrieved context for a question can indicate the Knowledge Box is missing the information, which triggers a content-gap remediation.",
+   "url": "https://www.progress.com/amp/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps/dWU5d09jQTFGZndVVnJod2xERzk5TENYb204PQ2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Manual edit workflows. Someone updates the document, triggers re-indexing, new embeddings become available.",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-knowledge-base/",
+   "source_index": 10,
+   "text": "In the Atlan comparison, a traditional knowledge base is refreshed through a manual workflow: someone edits the document, triggers re-indexing, and new embeddings then become available.",
+   "url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This ensures your bot never gives outdated advice.",
+   "quote_found": true,
+   "resolved_url": "https://fast.io/resources/ai-agent-webhook-integration/",
+   "source_index": 1,
+   "text": "The Fastio guide says re-indexing on document updates is meant to keep a customer support bot from giving outdated advice.",
+   "url": "https://fast.io/resources/ai-agent-webhook-integration",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Dataset | A complete GROQ query, such as `*[_type == \"article\"]`; published documents only | Checked on the knowledge base’s refresh schedule",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Dataset sources (GROQ query, published documents only) are checked for changes on the knowledge base's refresh schedule.",
+   "url": "https://robotostudio.com/blog/sanity-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A mapping service queries an index of document-to-source references and produces the list of affected documents. Each gets a stale flag and a score update in document store metadata.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "After a change event, a mapping service finds the affected documents, and each gets a stale flag and a score update in document store metadata.",
+   "url": "https://www.happysupport.ai/en/blog/llm-knowledge-base-freshness-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Event-driven Updates: Using webhooks or message queues to trigger updates to the KB in real-time as the source data changes.",
+   "quote_found": true,
+   "resolved_url": "https://www.scaler.com/topics/agentic-ai/knowledge-base-for-ai-agents/",
+   "source_index": 4,
+   "text": "The guide documents event-driven updates as a trigger, in which webhooks or message queues cause the knowledge base to be updated in real time when the source data changes.",
+   "url": "https://www.scaler.com/topics/agentic-ai/knowledge-base-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Benefits information typically changes at annual renewal.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Wisq says benefits information in an agent knowledge base typically changes at annual renewal, which is a refresh trigger.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: capture_worker_failed",
+   "quote": "warning panels for wrong tool choice, stale evidence, and duplicate work",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article lists stale evidence as one of the silent failure modes that can occur even when agent execution is reported as successful.",
+   "url": "https://yo+challenge@dev.to/imversion_tech/ai-agent-failures-identifying-silent-risks-in-production-27fo",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Redis Data Integration uses change data capture to sync data from relational databases, warehouses, and document stores into Redis in near real time",
+   "quote_found": true,
+   "resolved_url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents/",
+   "source_index": 7,
+   "text": "Redis Data Integration uses change data capture to sync data from relational databases, warehouses, and document stores into Redis in near real time, in place of periodic rebuilds that leave batch-indexed graphs stale.",
+   "url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "External event triggers fire on business events: a product release tag in your deployment pipeline, a compliance deadline in your legal calendar, a headcount change in your HRIS.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Question Base describes external event triggers that fire on business events such as a product release tag in the deployment pipeline, a compliance deadline in a legal calendar, or a headcount change in an HRIS.",
+   "url": "https://www.questionbase.com/resources/blog/how-to-design-a-continuous-update-trigger-mechanism-for-your-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Repeated thumbs-down feedback marks a user-facing failure that deserves priority even if the pipeline technically returned something.",
+   "quote_found": true,
+   "resolved_url": "https://www.progress.com/blogs/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps",
+   "source_index": 9,
+   "text": "In Progress Agentic RAG, repeated thumbs-down feedback marks a user-facing failure that deserves priority for remediation even if the pipeline returned an answer.",
+   "url": "https://www.progress.com/amp/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps/dWU5d09jQTFGZndVVnJod2xERzk5TENYb204PQ2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every schema change, every business logic update, every new data source requires a document update and re-indexing.",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-knowledge-base/",
+   "source_index": 10,
+   "text": "Atlan lists a schema change, a business logic update, or a new data source as events that each require a document update and re-indexing of the knowledge base.",
+   "url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In contrast, webhooks only trigger when something has actually changed.",
+   "quote_found": true,
+   "resolved_url": "https://fast.io/resources/ai-agent-webhook-integration/",
+   "source_index": 1,
+   "text": "The Fastio guide contrasts webhooks with polling for detecting changes: polling checks on a schedule and introduces delay, while webhooks fire only when something has actually changed.",
+   "url": "https://fast.io/resources/ai-agent-webhook-integration",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Website | A starting URL; the crawl respects `robots.txt` | Checked on the refresh schedule",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Website sources (starting URL, crawl respects robots.txt) are checked for changes on the refresh schedule.",
+   "url": "https://robotostudio.com/blog/sanity-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A human or an LLM agent reviews flagged documents and ships the update through the same pull-request flow that ships product code, closing the loop.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Flagged documents are reviewed by a human or an LLM agent and the update ships through the same pull-request flow as product code, closing the loop.",
+   "url": "https://www.happysupport.ai/en/blog/llm-knowledge-base-freshness-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Simple but can be inefficient.",
+   "quote_found": true,
+   "resolved_url": "https://www.scaler.com/topics/agentic-ai/knowledge-base-for-ai-agents/",
+   "source_index": 4,
+   "text": "The guide notes that periodic full re-indexing is simple but can be inefficient.",
+   "url": "https://www.scaler.com/topics/agentic-ai/knowledge-base-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Policies shift with organizational decisions.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Wisq says policy content in an agent knowledge base shifts with organizational decisions, which trigger updates.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: capture_worker_failed",
+   "quote": "Ratings, correction events, retries, and human escalations expose silent AI agent failures that logs miss.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article suggests that user feedback signals such as ratings, correction events, retries, and human escalations expose silent agent failures that logs miss, which could signal a need to review underlying content.",
+   "url": "https://yo+challenge@dev.to/imversion_tech/ai-agent-failures-identifying-silent-risks-in-production-27fo",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "adding new content can alter community structure enough that much of the index gets recomputed anyway, and those approaches tend to be lossy and still require periodic full re-indexing.",
+   "quote_found": true,
+   "resolved_url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents/",
+   "source_index": 7,
+   "text": "Incremental updates to standard GraphRAG exist, but adding new content can change community structure enough that much of the index is recomputed, and these approaches are lossy and still need periodic full re-indexing.",
+   "url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TTL logic forces your system to flag content that has not been touched within its expected lifespan — even if no source-change or usage trigger has fired.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Question Base recommends TTL (time-to-live) expiry rules per content category, which flag content not touched within its expected lifespan even if no source-change or usage trigger has fired.",
+   "url": "https://www.questionbase.com/resources/blog/how-to-design-a-continuous-update-trigger-mechanism-for-your-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Weak context needs a sequence: first check whether the Knowledge Box contains the information, then tune search or RAG strategy if it does.",
+   "quote_found": true,
+   "resolved_url": "https://www.progress.com/blogs/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps",
+   "source_index": 9,
+   "text": "Progress recommends that when weak context is retrieved, teams first check whether the Knowledge Box contains the information, then tune search or RAG strategy if it does.",
+   "url": "https://www.progress.com/amp/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps/dWU5d09jQTFGZndVVnJod2xERzk5TENYb204PQ2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When a table is deprecated in Snowflake, the context layer updates.",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-knowledge-base/",
+   "source_index": 10,
+   "text": "Atlan says its context layer syncs actively from source systems, so deprecating a table in Snowflake updates the context layer without a manual re-index.",
+   "url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Files | Uploaded documents; archives are expanded | Delete the old upload and upload the replacement",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Uploaded files never re-sync; refreshing them is a manual trigger: delete the old upload and upload the replacement.",
+   "url": "https://robotostudio.com/blog/sanity-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a change-event producer on the system being documented: a GitHub Actions hook on the application repo, a dbt event, a schema registry webhook.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The minimum viable embedded pipeline uses change-event producers on the documented system, such as a GitHub Actions hook on the application repo, a dbt event, or a schema registry webhook.",
+   "url": "https://www.happysupport.ai/en/blog/llm-knowledge-base-freshness-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Data Staleness: Ensuring the knowledge base is kept in sync with its source systems in a timely and efficient manner.",
+   "quote_found": true,
+   "resolved_url": "https://www.scaler.com/topics/agentic-ai/knowledge-base-for-ai-agents/",
+   "source_index": 4,
+   "text": "The guide names data staleness as a primary challenge: keeping the knowledge base in sync with its source systems in a timely and efficient manner.",
+   "url": "https://www.scaler.com/topics/agentic-ai/knowledge-base-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "tag content with effective dates, assign ownership, and build review workflows so updates happen as a matter of process rather than as a reactive scramble",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Wisq recommends building governance into the agent knowledge base, using effective-date tags, assigned owners, and review workflows so updates happen by process rather than reactively when outdated content is discovered.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: capture_worker_failed",
+   "quote": "internal knowledge base vs web search selection, repeated searches under one trace ID, and low-confidence answers that still returned as “successful.”",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article recommends monitoring low-confidence answers that were still returned as successful, as well as internal knowledge base versus web search selection, to detect silent failure patterns.",
+   "url": "https://yo+challenge@dev.to/imversion_tech/ai-agent-failures-identifying-silent-risks-in-production-27fo",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Staleness windows scale with your indexing architecture, so a nightly batch can leave your graph hours behind, and that window widens as document volume and churn grow.",
+   "quote_found": true,
+   "resolved_url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents/",
+   "source_index": 7,
+   "text": "Staleness windows in knowledge graph RAG scale with the indexing architecture; a nightly batch can leave the graph hours behind, and the window widens as document volume and churn grow.",
+   "url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Scheduled sweeps act as a safety net for content that has not been touched by an event-driven trigger within its TTL window",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Question Base proposes a hybrid design in which scheduled sweeps act as a safety net for content not touched by an event trigger within its TTL window.",
+   "url": "https://www.questionbase.com/resources/blog/how-to-design-a-continuous-update-trigger-mechanism-for-your-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pull a week of low-confidence and thumbs-down interactions. Then classify the first ten failures and assign owners",
+   "quote_found": true,
+   "resolved_url": "https://www.progress.com/blogs/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps",
+   "source_index": 9,
+   "text": "Progress recommends pulling a week of low-confidence and thumbs-down interactions, classifying the first ten failures and assigning owners as a trigger for knowledge-base remediation.",
+   "url": "https://www.progress.com/amp/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps/dWU5d09jQTFGZndVVnJod2xERzk5TENYb204PQ2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When a glossary term is recertified, agents receive the new definition on next query. No manual re-index cycle.",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-knowledge-base/",
+   "source_index": 10,
+   "text": "Atlan says its context layer propagates a recertified glossary term to agents on their next query, with no manual re-index cycle.",
+   "url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Refresh compares sources with the previous build and files issues. As the maintenance docs explain, someone applies those issues before entries change.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Each refresh compares sources with the previous build and files issues, which someone must apply before entries change, giving the content team a review step instead of silent rewrites.",
+   "url": "https://robotostudio.com/blog/sanity-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every document write triggers a check before the document lands in the retriever.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The push pattern triggers a quality check on every document write before the document reaches the retriever, but it misses documents that go stale because the source changed without any edit to the document.",
+   "url": "https://www.happysupport.ai/en/blog/llm-knowledge-base-freshness-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the agent identifying conflicting information, validating new facts from user interactions, and proposing updates for human review or even autonomous application.",
+   "quote_found": true,
+   "resolved_url": "https://www.scaler.com/topics/agentic-ai/knowledge-base-for-ai-agents/",
+   "source_index": 4,
+   "text": "The guide proposes self-improving knowledge bases, in which an agent identifies conflicting information and validates new facts from user interactions, then proposes updates for human review or autonomous application.",
+   "url": "https://www.scaler.com/topics/agentic-ai/knowledge-base-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Company reorgs shift reporting structures and approval chains.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Wisq lists company reorganizations that change reporting structures and approval chains as a cause of agent knowledge becoming outdated.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Batch indexing leaves graphs stale, the failures don't surface in error logs, and agents reason over outdated facts.",
+   "quote_found": true,
+   "resolved_url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents/",
+   "source_index": 7,
+   "text": "Stale graph failures in knowledge graph RAG deployments do not appear in error logs, so agents reason over outdated facts without any signal that a refresh is needed.",
+   "url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Daily event triggers: Slack resolutions, Confluence major saves, failed search signals",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Question Base lists example cadences: daily event triggers (Slack resolutions, Confluence major saves, failed search signals), weekly low-priority sweeps, and monthly full audits against TTL rules.",
+   "url": "https://www.questionbase.com/resources/blog/how-to-design-a-continuous-update-trigger-mechanism-for-your-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the trail of failed or low-confidence interactions, from the question asked to the material retrieved, answer shown and feedback left behind.",
+   "quote_found": true,
+   "resolved_url": "https://www.progress.com/blogs/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps",
+   "source_index": 9,
+   "text": "Progress Agentic RAG Activity Logs record failed or low-confidence interactions (question, retrieved material, answer shown, feedback), serving as the evidence that triggers knowledge-base fixes.",
+   "url": "https://www.progress.com/amp/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps/dWU5d09jQTFGZndVVnJod2xERzk5TENYb204PQ2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When a table is deprecated, when a glossary term is updated, when an asset fails a quality check, the context layer propagates changes before the next agent query.",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-knowledge-base/",
+   "source_index": 10,
+   "text": "Atlan lists table deprecation, glossary term updates, and failed quality checks as change events that its context layer propagates before the next agent query.",
+   "url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When changed sources stop supporting an instruction, the build archives it with a reason for review.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "When changed sources no longer support an instruction, the build archives it with a reason for review.",
+   "url": "https://robotostudio.com/blog/sanity-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Last-modified age, dead-link count, query-success rate against the chunk, embedding distance from recent user queries.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Content-side signals that can flag drift include last-modified age, dead-link count, query-success rate against the chunk, and embedding distance from recent user queries; they detect drift only after it has manifested downstream.",
+   "url": "https://www.happysupport.ai/en/blog/llm-knowledge-base-freshness-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Look for platforms that support metadata tagging, content ownership assignment, expiration tracking, and review workflows",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Wisq advises choosing governance tooling that supports metadata tagging, content ownership, expiration tracking, and review workflows, so that keeping the knowledge base current is not purely manual.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a vector embedding of a deprecated API reference can score as highly as a current one.",
+   "quote_found": true,
+   "resolved_url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents/",
+   "source_index": 7,
+   "text": "Semantic similarity does not prioritize time, so a deprecated API reference's embedding can score as highly as a current one, which is why freshness problems fail silently.",
+   "url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "combines three trigger types (source-change, usage-signal, and external event) with confidence thresholds that determine whether updates auto-publish or route to a human reviewer",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Question Base proposes combining three trigger types (source-change, usage-signal, external event) with confidence thresholds that decide whether updates auto-publish or go to a human reviewer.",
+   "url": "https://www.questionbase.com/resources/blog/how-to-design-a-continuous-update-trigger-mechanism-for-your-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Outdated content needs governance with teeth, not another folder of PDFs nobody will maintain.",
+   "quote_found": true,
+   "resolved_url": "https://www.progress.com/blogs/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps",
+   "source_index": 9,
+   "text": "Progress describes a case where the retriever surfaced an outdated policy version, producing a grounded but obsolete answer and a thumbs-down; outdated content needs governance rather than more documents.",
+   "url": "https://www.progress.com/amp/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps/dWU5d09jQTFGZndVVnJod2xERzk5TENYb204PQ2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When an agent produces an output and a human corrects it, that correction can propagate back.",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-knowledge-base/",
+   "source_index": 10,
+   "text": "Atlan says a human correction of an agent output can propagate back into its context layer, which it describes as a feedback loop.",
+   "url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Frequently changing documents are better candidates for a dataset or website that can be checked automatically.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Frequently changing documents are better supplied as a dataset or website source, which can be checked automatically, rather than as uploaded files.",
+   "url": "https://robotostudio.com/blog/sanity-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "low model confidence, repeated user re-queries, negative feedback, escalation to a human.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Retrieval-side signals that can indicate stale content include low model confidence, repeated user re-queries, negative feedback, and escalation to a human, but they fire after a wrong answer has been given.",
+   "url": "https://www.happysupport.ai/en/blog/llm-knowledge-base-freshness-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "There is no fixed schedule because different content ages at different rates.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Wisq says there is no fixed refresh schedule for an agent knowledge base because different content types age at different rates.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In fraud detection or content moderation, delayed updates can let malicious activity slip through before the system catches up.",
+   "quote_found": true,
+   "resolved_url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents/",
+   "source_index": 7,
+   "text": "In live agent use cases such as fraud detection or content moderation, delayed updates can let malicious activity through before the system catches up, which makes timely refreshes important.",
+   "url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A product launch should automatically flag all articles that reference the previous version.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Question Base says a product launch should automatically flag all articles referencing the previous version, and a regulatory deadline should trigger review of compliance-adjacent content.",
+   "url": "https://www.questionbase.com/resources/blog/how-to-design-a-continuous-update-trigger-mechanism-for-your-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The owner should be whoever can change the source of truth.",
+   "quote_found": true,
+   "resolved_url": "https://www.progress.com/blogs/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps",
+   "source_index": 9,
+   "text": "Progress states remediation of stale content should be owned by whoever can change the source of truth, such as the person controlling the policy page or support article.",
+   "url": "https://www.progress.com/amp/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps/dWU5d09jQTFGZndVVnJod2xERzk5TENYb204PQ2",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q18"
+}

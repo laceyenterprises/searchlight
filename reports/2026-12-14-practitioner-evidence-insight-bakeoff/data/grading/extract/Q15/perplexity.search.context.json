@@ -1,0 +1,475 @@
+{
+ "arm_id": "perplexity.search.context",
+ "cell_sha": "bf4e6a4a7526ae65",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Directly attributable LinkedIn SQLs rose by +102%",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Atlas Digital reported that directly attributable LinkedIn SQLs for client Qwilr rose by 102% in the seven months after implementing a thought leadership strategy, compared with the prior seven months.",
+   "url": "https://www.atlasdigital.co/case-studies/turning-thought-leadership-into-measurable-pipeline-growth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "How we helped PX go from 0 to 40 marketing-attributed meetings per month",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "PX, via Sprints & Sneakers' integrated ABM, thought leadership, event and outbound program, went from zero to 40 marketing-attributed meetings per month in 15 months.",
+   "url": "https://www.sprintsandsneakers.com/cases/px",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "127 marketing qualified leads directly attributed to LinkedIn engagement, 43 closed deals with $2.8M total contract value",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "A $45M industrial equipment manufacturer reported 127 marketing qualified leads directly attributed to LinkedIn engagement (executive thought leadership, technical education, customer success stories) after 18 months.",
+   "url": "https://keomarketing.com/b2b-social-media-roi-revealed/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "47% increase in LinkedIn-influenced pipeline",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Nexus Solutions, an enterprise software company, reported a 47% increase in LinkedIn-influenced pipeline after using LinkedIn's enhanced analytics.",
+   "url": "https://www.linkedin.com/pulse/leveraging-linkedin-analytics-drive-b2b-success-abiola-olowoyo-nylie",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Personal brand-generated leads convert 7x more frequently than leads from other channels.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The vrid.ai blog reports that leads generated through personal brand convert 7x more frequently than leads from other channels.",
+   "url": "https://vrid.ai/blog/saas-thought-leadership-seo",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For thought leadership, organic search is the compounding engine.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Etavrian article describes organic search as the compounding engine for B2B thought leadership, but it reports no qualified-lead figures attributable to organic thought-leadership posts.",
+   "url": "https://www.etavrian.com/blog/b2b-thought-leadership-pipeline-engine",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the number that mattered was 14.\nThat's how many demos the team booked from DM conversations that started in the comment section.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A B2B SaaS founder selling to VP Sales personas booked 14 demos from DM conversations that began in the comment section of a single LinkedIn post that challenged a sales methodology.",
+   "url": "https://getfuzzy.ai/blog/linkedin-thought-leadership-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Expect 6-12 months before measurable pipeline impact and 12-24 months before significant authority establishment.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The leadgen-economy article says lead generation vendors can expect 6-12 months before thought leadership produces measurable pipeline impact.",
+   "url": "https://www.leadgen-economy.com/blog/b2b-thought-leadership-content-lead-generation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "B2B companies with active executive thought leadership programs generate 45% more qualified leads through LinkedIn than those relying solely on company page activity.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "According to the 2025 Sprout Social Index (as cited by Team Maia), B2B companies with active executive thought leadership programs generate 45% more qualified leads through LinkedIn than those relying solely on company page activity.",
+   "url": "https://team-maia.com/blog/linkedin-b2b-content-ideas-that-drive-engagement-and-leads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn was directly attributed to 32% of new opportunities.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A B2B team reported that LinkedIn was directly attributed to 32% of its new opportunities.",
+   "url": "https://www.linkedin.com/top-content/business-strategy/business-strategy-metrics/measuring-roi-of-linkedin-marketing-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn-influenced pipeline activity increased by +237%",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Qwilr saw LinkedIn-influenced pipeline activity increase by 237% after shifting from engagement-first to influence-led thought leadership.",
+   "url": "https://www.atlasdigital.co/case-studies/turning-thought-leadership-into-measurable-pipeline-growth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "6,000+\nleads generated in one year.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The PX program generated more than 6,000 leads in one year, though this came from a multi-channel program and not from organic thought-leadership posts alone.",
+   "url": "https://www.sprintsandsneakers.com/cases/px",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "43 closed deals with $2.8M total contract value, and average deal size 23% higher than other lead sources",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The manufacturer's LinkedIn-attributed leads produced 43 closed deals worth $2.8M total contract value, with average deal size 23% higher than other lead sources.",
+   "url": "https://keomarketing.com/b2b-social-media-roi-revealed/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "31% reduction in sales cycle length for LinkedIn-engaged accounts",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Nexus Solutions reported a 31% reduction in sales cycle length for LinkedIn-engaged accounts.",
+   "url": "https://www.linkedin.com/pulse/leveraging-linkedin-analytics-drive-b2b-success-abiola-olowoyo-nylie",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Your thought leadership content attracts organic traffic.\nThat traffic builds brand awareness.\nBrand awareness generates qualified leads.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The vrid.ai blog describes a flywheel in which thought leadership content attracts organic traffic, which builds brand awareness, which generates qualified leads.",
+   "url": "https://vrid.ai/blog/saas-thought-leadership-seo",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "you gain a steady stream of high-intent traffic, attract buyers who arrive already educated on your take",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Per the Etavrian article, anchoring content in topics people already search for brings a steady stream of high-intent traffic, which is a qualitative benefit rather than a measured count of qualified leads.",
+   "url": "https://www.etavrian.com/blog/b2b-thought-leadership-pipeline-engine",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Three of those converted to paying customers within 60 days.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Three of the 14 demos booked from the B2B SaaS founder's LinkedIn post converted to paying customers within 60 days.",
+   "url": "https://getfuzzy.ai/blog/linkedin-thought-leadership-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Early results appear in awareness metrics (traffic, engagement, subscriber growth) before business impact metrics (pipeline, deals, revenue).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The article says early thought leadership results show up in awareness metrics such as traffic, engagement and subscriber growth before pipeline, deals or revenue metrics.",
+   "url": "https://www.leadgen-economy.com/blog/b2b-thought-leadership-content-lead-generation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "80% of B2B leads generated from social media come directly from LinkedIn.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Team Maia reports that 80% of B2B leads generated from social media come directly from LinkedIn.",
+   "url": "https://team-maia.com/blog/linkedin-b2b-content-ideas-that-drive-engagement-and-leads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "when we compared the groups in our CRM, we saw a 3x lift in pipeline from those who were exposed to the campaign.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In a 3-month LinkedIn brand campaign test using brand campaigns and thought-leadership content (with customer quotes and case studies), a B2B team saw a 3x lift in pipeline in its CRM from the exposed group versus the control group.",
+   "url": "https://www.linkedin.com/top-content/business-strategy/business-strategy-metrics/measuring-roi-of-linkedin-marketing-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "10-15% of demos could be attributed to LinkedIn across organic and paid content, compared to 2-3% 12 months earlier",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Qwilr found that 10-15% of demos could be attributed to LinkedIn across organic and paid content, up from 2-3% twelve months earlier.",
+   "url": "https://www.atlasdigital.co/case-studies/turning-thought-leadership-into-measurable-pipeline-growth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Annual State of the Industry Report and FCC Rulings webinar series. Campaigns executed across all channels: cold mailing, nurture mailing, LinkedIn outreach, and paid ads",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "PX's thought leadership consisted of an annual State of the Industry Report and an FCC Rulings webinar series, executed across cold mail, nurture mail, LinkedIn outreach, and paid ads (LinkedIn and Google), not organic posts.",
+   "url": "https://www.sprintsandsneakers.com/cases/px",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The program generated 342 qualified opportunities totaling $4.1M in pipeline value",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "A SaaS company that invested $47,000 over 12 months in social media (including executive positioning and educational content) generated 342 qualified opportunities totaling $4.1M in pipeline.",
+   "url": "https://keomarketing.com/b2b-social-media-roi-revealed/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "28% improvement in content engagement rates",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Nexus Solutions reported a 28% improvement in content engagement rates from its LinkedIn analytics-driven approach.",
+   "url": "https://www.linkedin.com/pulse/leveraging-linkedin-analytics-drive-b2b-success-abiola-olowoyo-nylie",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Those leads convert at higher rates because they already trust you.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The vrid.ai blog states that thought-leadership-derived leads convert at higher rates because they already trust the brand.",
+   "url": "https://vrid.ai/blog/saas-thought-leadership-seo",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "collect data on what questions keep showing up.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Etavrian says organic thought-leadership content lets teams collect data on which questions keep appearing from searchers.",
+   "url": "https://www.etavrian.com/blog/b2b-thought-leadership-pipeline-engine",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The sales team attributed $380K in pipeline to outbound sequences that referenced the original research.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The sales team of the B2B SaaS founder attributed $380K in pipeline to outbound sequences that referenced the original research from the LinkedIn post.",
+   "url": "https://getfuzzy.ai/blog/linkedin-thought-leadership-examples",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "these findings suggest that thought leadership investment generates measurable pipeline and revenue returns.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The article says that thought leadership investment by lead generation vendors generates measurable pipeline and revenue returns, but it gives no figures for qualified leads.",
+   "url": "https://www.leadgen-economy.com/blog/b2b-thought-leadership-content-lead-generation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posts from individual employees now typically receive 2-3x more reach than identical content posted from company pages.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Team Maia reports that posts from individual employees typically receive 2-3x more reach than identical content posted from company pages.",
+   "url": "https://team-maia.com/blog/linkedin-b2b-content-ideas-that-drive-engagement-and-leads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Attribution said “organic” and “direct” were driving pipeline",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In the same test, attribution tools credited \"organic\" and \"direct\" as driving pipeline, even though the CRM comparison showed the lift came from campaign exposure, suggesting thought-leadership impact can be misattributed.",
+   "url": "https://www.linkedin.com/top-content/business-strategy/business-strategy-metrics/measuring-roi-of-linkedin-marketing-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fibbler to track incremental pipeline influence and revenue contribution, and Hubspot to report on directly attributable LinkedIn SQLs.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Qwilr's directly attributable LinkedIn SQLs were reported through HubSpot, while pipeline influence and revenue contribution were tracked with Fibbler.",
+   "url": "https://www.atlasdigital.co/case-studies/turning-thought-leadership-into-measurable-pipeline-growth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "49%\nLinkedIn connection rate with a 28% reply rate. Outbound that performs because ABM and content already warmed the audience before the first message.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "PX's LinkedIn outbound achieved a 49% connection rate and 28% reply rate, which the agency attributes to ABM and content having warmed the audience beforehand.",
+   "url": "https://www.sprintsandsneakers.com/cases/px",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "78 closed deals contributing $1.2M in new annual recurring revenue during the measurement period",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The SaaS company's program yielded 78 closed deals contributing $1.2M in new annual recurring revenue during the measurement period.",
+   "url": "https://keomarketing.com/b2b-social-media-roi-revealed/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "52% increase in earned media mentions from LinkedIn thought leadership",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Nexus Solutions reported a 52% increase in earned media mentions from its LinkedIn thought leadership.",
+   "url": "https://www.linkedin.com/pulse/leveraging-linkedin-analytics-drive-b2b-success-abiola-olowoyo-nylie",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A keyword with 100 monthly searches from qualified buyers is worth more than 10,000 searches from tire-kickers.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The vrid.ai blog asserts that 100 monthly searches from qualified buyers are worth more than 10,000 searches from low-intent visitors.",
+   "url": "https://vrid.ai/blog/saas-thought-leadership-seo",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "you might publish original research that ranks for \"[industry] trends 2025\"",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Etavrian gives examples of content formats suited to search, including original research ranking for \"[industry] trends 2025\", as illustrations and not as reported results.",
+   "url": "https://www.etavrian.com/blog/b2b-thought-leadership-pipeline-engine",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The post reached roughly 45,000 impressions.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The B2B SaaS founder's polarising LinkedIn post reached roughly 45,000 impressions.",
+   "url": "https://getfuzzy.ai/blog/linkedin-thought-leadership-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Search Visibility:** Organic search rankings for target topics indicate market authority.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The article treats organic search rankings for target topics as an indicator of market authority for lead gen vendors.",
+   "url": "https://www.leadgen-economy.com/blog/b2b-thought-leadership-content-lead-generation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "96% of B2B marketers use LinkedIn for organic content distribution—higher than any other platform.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Team Maia reports that 96% of B2B marketers use LinkedIn for organic content distribution, higher than any other platform.",
+   "url": "https://team-maia.com/blog/linkedin-b2b-content-ideas-that-drive-engagement-and-leads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Total LinkedIn spend increased by just 7%, demonstrating strong efficiency gains.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Qwilr's total LinkedIn spend rose only 7% over the period in which SQLs and pipeline influence increased.",
+   "url": "https://www.atlasdigital.co/case-studies/turning-thought-leadership-into-measurable-pipeline-growth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Aligned marketing and sales in HubSpot with shared targeting, lead scoring, and attribution so every touchpoint was tracked from first impression to booked meeting.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "PX and its agency tracked every marketing touchpoint from first impression to booked meeting using shared HubSpot lead scoring and attribution.",
+   "url": "https://www.sprintsandsneakers.com/cases/px",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "social media-sourced leads represented 34% of new client acquisition with customer acquisition cost of $3,200 compared to $28,600 for cold outreach",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "A $12M consulting firm reported that social media-sourced leads made up 34% of new client acquisition within 24 months, at a CAC of $3,200 versus $28,600 for cold outreach and $15,400 for event marketing.",
+   "url": "https://keomarketing.com/b2b-social-media-roi-revealed/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Utilized Pipeline Contribution Metrics to justify increased investment in premium LinkedIn tools",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Nexus Solutions used Pipeline Contribution Metrics to justify increased investment in premium LinkedIn tools.",
+   "url": "https://www.linkedin.com/pulse/leveraging-linkedin-analytics-drive-b2b-success-abiola-olowoyo-nylie",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Case studies convert interested prospects into qualified leads.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The vrid.ai blog says case studies convert interested prospects into qualified leads, while guides capture search traffic and original research builds top-of-funnel credibility.",
+   "url": "https://vrid.ai/blog/saas-thought-leadership-seo",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Prospects self-identified by engaging with lines like \"we tried this exact thing and saw the same results.\"",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Prospects self-identified as qualified by engaging with comments such as \"we tried this exact thing and saw the same results\" on the founder's post.",
+   "url": "https://getfuzzy.ai/blog/linkedin-thought-leadership-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "consistently contributing meaningful pipeline, while giving us visibility into its impact",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Qwilr's Head of Growth Marketing said LinkedIn has become a core growth channel consistently contributing meaningful pipeline with visible impact.",
+   "url": "https://www.atlasdigital.co/case-studies/turning-thought-leadership-into-measurable-pipeline-growth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "67% of closed deals included social media touchpoints during buyer journeys",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the SaaS company's attribution analysis, 67% of closed deals included social media touchpoints in the buyer journey.",
+   "url": "https://keomarketing.com/b2b-social-media-roi-revealed/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Follower-to-Lead Conversion Rate: Tracking how effectively you convert followers into marketing-qualified leads",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The article describes a Follower-to-Lead Conversion Rate metric for tracking how effectively followers are converted into marketing-qualified leads.",
+   "url": "https://www.linkedin.com/pulse/leveraging-linkedin-analytics-drive-b2b-success-abiola-olowoyo-nylie",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By year two, your thought leadership program should be generating consistent organic traffic, qualified leads, and brand awareness.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The vrid.ai blog expects a thought leadership program to generate consistent organic traffic, qualified leads, and brand awareness by year two.",
+   "url": "https://vrid.ai/blog/saas-thought-leadership-seo",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the team was struggling to see a correlation between the surface level content performance and acquisition/revenue outcomes.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Before the engagement, Qwilr's LinkedIn content generated high engagement but the team struggled to correlate it with acquisition or revenue outcomes.",
+   "url": "https://www.atlasdigital.co/case-studies/turning-thought-leadership-into-measurable-pipeline-growth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "only 23% of B2B companies have adequate attribution infrastructure to measure social media ROI accurately",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Content Marketing Institute research cited in the article says only 23% of B2B companies have adequate attribution infrastructure to measure social media ROI accurately.",
+   "url": "https://keomarketing.com/b2b-social-media-roi-revealed/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The most important metric is how many opportunities and closed deals you can attribute to thought leadership content.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The vrid.ai blog recommends measuring thought leadership by the number of opportunities and closed deals attributable to the content.",
+   "url": "https://vrid.ai/blog/saas-thought-leadership-seo",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q15"
+}

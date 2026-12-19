@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "e58cf667c971ce5f",
+ "resolved_url": "https://supermemory.ai/changelog/",
+ "url": "https://supermemory.ai/changelog/",
+ "verdicts": {
+  "A July 10 self-hosted Supermemory update ranked directly saved memories ahead of inferred memories while keeping both available.": 1,
+  "Supermemory uses `isInference: true` to mark a memory the engine inferred.": 0,
+  "Supermemory's review workflow, shipped July 4, 2026, lets a reviewer approve, decline, skip, or undo a decision; approval clears the flag and keeps the memory searchable, while declining removes it from search.": 0
+ },
+ "version": "insight-verify-v4"
+}

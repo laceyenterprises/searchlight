@@ -1,0 +1,11 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "77d41312c93f3c0b",
+ "resolved_url": "https://help.getguru.com/articles/1994471304-what-is-verification",
+ "url": "https://help.getguru.com/docs/what-is-verifcation",
+ "verdicts": {
+  "Guru defines three verification states for content: Verified (green checkmark), Unverified (grey indicator), and None (no badge, not yet reviewed).": null,
+  "Guru describes verification as a trust signal showing whether content has been reviewed and confirmed accurate, framed as helping AI tools ground answers in accurate knowledge.": null
+ },
+ "version": "insight-verify-v4"
+}

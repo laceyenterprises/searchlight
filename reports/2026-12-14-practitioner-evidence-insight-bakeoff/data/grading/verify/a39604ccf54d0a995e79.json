@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "1b7b149189263c26",
+ "resolved_url": "https://dev.to/austinwdigital/what-is-devrel-developer-relations-and-why-it-matters-1d42",
+ "url": "https://dev.to/austinwdigital/what-is-devrel-developer-relations-and-why-it-matters-1d42",
+ "verdicts": {
+  "DevRel teams commonly measure community engagement, such as Discord activity, as a KPI.": 1,
+  "DevRel teams commonly measure documentation views or tutorial completions as a KPI of developer engagement.": 0,
+  "DevRel teams commonly track GitHub stars, forks, or contributions as a KPI.": 1,
+  "DevRel teams commonly track SDK downloads or NPM installs as a KPI, indicating developers acting on the product.": 0,
+  "DevRel teams commonly track SDK downloads or NPM installs as a KPI.": 1,
+  "DevRel teams commonly track community engagement, such as Discord activity, as a KPI.": 1,
+  "DevRel teams commonly track event attendance and feedback as a KPI.": 1,
+  "DevRel teams commonly use documentation views or tutorial completions as a KPI to measure developer engagement with content.": 0,
+  "DevRel teams commonly use event attendance and feedback as KPIs.": 1,
+  "The article notes that DevRel impact is not always easy to measure.": 1,
+  "The article states that DevRel impact is not always easy to measure.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "7be0fc9b58f5b285",
+ "resolved_url": "https://blog.stateshift.com/how-to-measure-developer-awareness/",
+ "url": "https://blog.stateshift.com/how-to-measure-developer-awareness/",
+ "verdicts": {
+  "For a blog post, Stateshift uses average time on page as the time-on-channel input to Influence Hours.": null,
+  "Nielsen Norman Group research, cited by Stateshift, finds readers absorb at most 28% of the words on a page, which Stateshift uses to argue that impressions do not capture receipt of content.": null,
+  "Stateshift defines Influence Hours as impressions multiplied by time on channel, multiplied by an engagement weight, tracked weekly per channel, as a replacement for follower counts and raw views.": null,
+  "Stateshift recommends against leading with impressions, follower counts, subscriber counts, raw page hits and unqualified views, because they measure delivery rather than attention.": null,
+  "Stateshift says that once conversion data is attached in Phase 2, conversion rate per Influence Hour can be compared across formats.": null,
+  "Stateshift's worked example scores a blog post of 500 hits at 2.5 minutes average time on page with a written-content weight of 0.2 at about 4 Influence Hours.": null
+ },
+ "version": "insight-verify-v4"
+}

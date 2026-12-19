@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "adae2d9f8fcc2eae",
+ "resolved_url": "https://servyly.com/blog/avoid-costly-ai-mistakes-in-support-phased-knowledge-engineering",
+ "url": "https://servyly.com/blog/avoid-costly-ai-mistakes-in-support-phased-knowledge-engineering",
+ "verdicts": {
+  "Servyly advises against re-embedding the whole corpus on a fixed schedule, since that wastes cycles and hides which docs actually changed.": 1,
+  "Servyly recommends a freshness check that flags Tier 1 documents whose last-verified date is older than their refresh window.": 1,
+  "Servyly says Tier 2 document edits should trigger re-embedding in a nightly batch, and Tier 3 content refreshes on its rolling window.": 1,
+  "Servyly says any edit to a Tier 1 (authoritative) document should trigger immediate re-embedding.": 1,
+  "Servyly says that when a policy has not been verified within the required window, retrieval should down-rank or exclude it rather than serve it.": 1,
+  "Servyly's corpus tier table sets Tier 1 (policies, pricing, security answers) to be re-verified monthly, and Tier 2 (how-to, troubleshooting, feature docs) to refresh on product change.": 1
+ },
+ "version": "insight-verify-v4"
+}

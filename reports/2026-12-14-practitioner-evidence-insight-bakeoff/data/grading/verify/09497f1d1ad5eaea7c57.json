@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "60698416082c3fd9",
+ "resolved_url": "https://www.comm100.com/blog/ai-reduce-customer-service-agent-workload/",
+ "url": "https://www.comm100.com/blog/ai-reduce-customer-service-agent-workload/",
+ "verdicts": {
+  "Comm100's cross-industry data shows average customer wait time fell to 22.8 seconds, down 3.4% year over year.": 1,
+  "Comm100's cross-industry data shows average response time in live chat fell to 44.6 seconds, down 0.5% year over year.": 1,
+  "Comm100's report found average customer wait time dropped to 22.8 seconds, down 3.4% year over year.": 1,
+  "Comm100's report found average response time fell to 44.6 seconds, down 0.5% year over year.": 1,
+  "Fewer conversations sitting in queue means customers connect with agents sooner.": 1,
+  "The cross-industry average AI chatbot handling rate is 75.3% and resolution rate is 44.8%.": 1,
+  "The cross-industry average AI chatbot handling rate is 75.3% and the average resolution rate is 44.8%.": 1
+ },
+ "version": "insight-verify-v4"
+}

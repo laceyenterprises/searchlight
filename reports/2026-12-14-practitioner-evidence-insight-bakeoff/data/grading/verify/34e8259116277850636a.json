@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "d9090596191b9cf7",
+ "resolved_url": "https://arxiv.org/html/2502.09977v2",
+ "url": "https://arxiv.org/html/2502.09977v2",
+ "verdicts": {
+  "At 128k context, RAG outperformed LC for nearly all open-source models in LaRA, e.g., Llama-3.1-8B-Instruct improved by 0.15% and Qwen-2.5-7B-Instruct by 7.39%.": 1,
+  "For strong long-context models such as GPT-4o and Claude-3.5-sonnet, LaRA found LC generally outperforms RAG.": 1,
+  "In the LaRA benchmark, RAG's advantage over long-context (LC) prompting grows with context length: at 32k LC was 2.4% more accurate on average than RAG across all models, while at 128k RAG outperformed LC by 3.68%.": 1,
+  "LaRA found RAG helps weaker models more: at 128k, RAG beat LC by 6.48% accuracy on Llama-3.2-3B-Instruct and 38.12% on Mistral-Nemo-12B.": 1,
+  "On reasoning tasks at 128k context, GPT-4o and Claude-3.5-Sonnet with LC outperformed RAG by 9.09% and 8.98% accuracy respectively.": 1,
+  "On the location task, the average RAG-vs-LC gap was 0.08% at 32k and -5.25% at 128k; open-source models benefit from RAG at 128k while proprietary models do better with LC.": 1
+ },
+ "version": "insight-verify-v4"
+}

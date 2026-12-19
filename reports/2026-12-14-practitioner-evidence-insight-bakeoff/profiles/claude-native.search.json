@@ -1,0 +1,59 @@
+{
+ "arm": "claude-native",
+ "async": {
+  "timeout_s": 1200
+ },
+ "cost_model": "Use total_cost_usd and usage from the Claude Code JSON result.",
+ "docs": [
+  {
+   "read_on": "2026-12-11",
+   "supports": "Print mode, JSON result and cost",
+   "url": "https://code.claude.com/docs/en/headless"
+  },
+  {
+   "read_on": "2026-12-11",
+   "supports": "Bare mode, tool allowlist, maximum turns and budget",
+   "url": "https://code.claude.com/docs/en/cli-reference"
+  },
+  {
+   "read_on": "2026-12-11",
+   "supports": "Per-turn WebSearch cap for non-interactive runs",
+   "url": "https://code.claude.com/docs/en/env-vars"
+  }
+ ],
+ "endpoint": "claude -p (Claude Code headless) with built-in WebSearch + WebFetch",
+ "est_cost_usd_per_question": 0.8,
+ "freshness_overlay": {
+  "brief_suffix": "Only use sources published on or after {{AFTER_DATE}}."
+ },
+ "harness": "claude-code",
+ "kind": "answer",
+ "operation": "search",
+ "pace_seconds": 0,
+ "params": {
+  "brief": "{{EXTRACTOR_BRIEF}}",
+  "max_budget_usd": 2.0,
+  "max_searches": 20,
+  "max_turns": 40,
+  "model": "claude-sonnet-5-5"
+ },
+ "post_steps": [],
+ "query_transform": "harness-model-writes-queries",
+ "query_transform_notes": "The harness model writes its own queries; the brief is the shared extractor brief. WebSearch returns titles+URLs only (up to 8 backend searches per call); WebFetch runs a small-model extraction over the page (lossy by design).",
+ "rationale": {
+  "model": "Use Sonnet as the harness model. WebFetch can use a separate reader.",
+  "tools": "Limit the built-in tool set to WebSearch and WebFetch."
+ },
+ "top_k": 10,
+ "unverified": true,
+ "unverified_fields": {
+  "WebFetch reader": {
+   "note": "The background reader may be a separate small model. Its actual model is unverified.",
+   "unverified": true
+  },
+  "top_k": {
+   "note": "The shared extractor brief asks for at most 10 pages. There is no CLI top-k control.",
+   "unverified": true
+  }
+ }
+}

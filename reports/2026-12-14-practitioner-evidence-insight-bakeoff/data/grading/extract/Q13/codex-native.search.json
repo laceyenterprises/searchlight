@@ -1,0 +1,267 @@
+{
+ "arm_id": "codex-native.search",
+ "cell_sha": "8bcdb3a0cf617e29",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "original research **70%**, expert opinions **64%**, peer insights or opinions **62%**, customer testimonials **55%**, and case studies **54%**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Redpoint Insights respondents ranked original research as the top element for trusting B2B content, selected by 70%.",
+   "url": "https://redpointinsights.com/insights/content-that-converts-2025-b2b-buyer-insights/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "expert opinions **64%**, peer insights or opinions **62%**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Redpoint's survey, 64% selected expert opinions and 62% selected peer insights or opinions as mattering most for trusting B2B content.",
+   "url": "https://redpointinsights.com/insights/content-that-converts-2025-b2b-buyer-insights/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Third-party endorsements drew **42%** and an author name or byline **22%**.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Redpoint's survey, third-party endorsements drew 42% and an author name or byline drew 22% as trust elements.",
+   "url": "https://redpointinsights.com/insights/content-that-converts-2025-b2b-buyer-insights/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Three in four** business and technology leaders said they were more likely to trust thought leadership when it combined objective data with third-party authorship.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Three in four business and technology leaders said they were more likely to trust thought leadership combining objective data with third-party authorship (Forrester Q3 2025 Content Preferences Survey).",
+   "url": "https://tei.forrester.com/go/Forrester/CustomThoughtLeadership/?lang=en-us",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**54%** of global decision-makers described vendor content they received as biased or unbalanced.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "54% of global decision-makers described vendor content they received as biased or unbalanced, per Forrester.",
+   "url": "https://tei.forrester.com/go/Forrester/CustomThoughtLeadership/?lang=en-us",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**78%** said a customer or client with firsthand experience would increase credibility substantially",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "78% of respondents said a customer or client with firsthand experience involved in developing thought leadership would increase credibility substantially.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=25",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**74%** said the same of an independent B2B creator with relevant expertise whose content they consume, and **72%** said so of an independent subject-matter expert",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "74% said an independent B2B creator with relevant expertise would substantially increase credibility, and 72% said the same of an independent subject-matter expert, academic, or researcher.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=25",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**79%** when a customer or client did it, **78%** for a relevant independent B2B creator, and **75%** for an independent expert, academic, or researcher.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Sharing or building on a piece increased its credibility substantially for 79% when a customer or client did it, 78% for an independent B2B creator, and 75% for an independent expert.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=26",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**81%** said amplification by a trusted outside voice substantially increased its credibility and **66%** said it substantially increased their willingness to consider it as a vendor.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "81% said amplification of a company by a trusted outside voice substantially increased its credibility, and 66% said it substantially increased willingness to consider it as a vendor.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=26",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**56%** chose a clear understanding of their challenges, priorities, and constraints.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "56% of Edelman–LinkedIn respondents said a clear understanding of their challenges, priorities, and constraints would do the most to increase trust in a company.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=10",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**14%** chose evidence of product or service strength relative to alternatives, and **11%** chose recognized market leadership.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Only 14% chose evidence of product strength relative to alternatives and 11% chose recognized market leadership as the top trust builder.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=10",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**57%** selected original research, data, or perspectives unavailable elsewhere as an important role for thought leadership, and **51%** selected context, nuance, and human judgment.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "57% selected original research, data, or perspectives unavailable elsewhere as an important role for thought leadership, and 51% selected context, nuance, and human judgment.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=16",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**82%** said thought leadership was becoming more valuable as AI became a common source of business answers.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "82% said thought leadership was becoming more valuable as AI became a common source of business answers.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=16",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "would increase trust for **26%**, leave it unchanged for **47%**, and decrease it for **27%**.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Redpoint found AI compiling information in place of original analysis would increase trust for 26%, leave it unchanged for 47%, and decrease it for 27%.",
+   "url": "https://redpointinsights.com/insights/content-that-converts-2025-b2b-buyer-insights/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**44%** trusted brand-created and third-party-sponsored research, insights, or trend pieces equally, **34%** favored brand-created content, and **18%** favored third-party-sponsored content.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Redpoint reported 44% trusted brand-created and third-party-sponsored research equally, 34% favored brand-created content, and 18% favored third-party-sponsored content.",
+   "url": "https://redpointinsights.com/insights/content-that-converts-2025-b2b-buyer-insights/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**65%** highly trusted peer reviews, **58%** highly trusted independent analysts, and **42%** highly trusted vendor-site content.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Redpoint's survey, 65% highly trusted peer reviews, 58% independent analysts, and 42% vendor-site content.",
+   "url": "https://redpointinsights.com/insights/content-that-converts-2025-b2b-buyer-insights/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**60%** prioritized reliable expertise, **57%** objectivity, **55%** relevance to their problem, and **53%** source credibility.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Informa TechTarget's survey of 499 technology buyers found 60% prioritized reliable expertise, 57% objectivity, 55% relevance, and 53% source credibility when choosing information sources.",
+   "url": "https://www.informatechtarget.com/blog/new-research-what-499-b2b-buyers-want-you-to-know-as-you-plan-2027/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**61%** said high-quality vendor content was hard to find and **72%** believed at least half the content they encountered was AI-generated.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "72% of Informa TechTarget respondents believed at least half the content they encountered was AI-generated, and 61% said high-quality vendor content was hard to find.",
+   "url": "https://www.informatechtarget.com/blog/new-research-what-499-b2b-buyers-want-you-to-know-as-you-plan-2027/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**58%** often or very often clicked through when AI cited a vendor, while **42%** said an AI citation built trust in that vendor.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "42% of Informa TechTarget respondents said an AI citation built trust in that vendor, while 58% often or very often clicked through when AI cited a vendor.",
+   "url": "https://www.informatechtarget.com/blog/new-research-what-499-b2b-buyers-want-you-to-know-as-you-plan-2027/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**73%** cited useful data, research, or evidence, **61%** cited practical guidance, and **57%** cited relevance to an active decision or discussion.",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Among 1,051 respondents who shared thought leadership, 73% cited useful data, research, or evidence, 61% practical guidance, and 57% relevance to an active decision.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=22",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**91%** of hidden decision-makers and **81%** of target decision-makers rated content that clarified a challenge or surfaced a missed need or opportunity",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "In 2025, 91% of hidden decision-makers and 81% of target decision-makers rated content clarifying a challenge or surfacing a missed need as above-average or top-quality thought leadership.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2025-07/2025%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_FINAL.pdf#page=17",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**86%** of hidden decision-makers preferred ideas that challenged their assumptions, and **73%** said thought leadership was one of the best ways to assess the caliber of thinking",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "86% of hidden decision-makers preferred ideas that challenged their assumptions, and 73% said thought leadership is one of the best ways to assess a vendor's caliber of thinking.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2025-07/2025%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_FINAL.pdf#page=17",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**76%** said thought leadership discussed in their buying group helped assess whether a vendor understood their needs and priorities, and **52%** said it helped the group choose a vendor.",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "In 2026, 76% said thought leadership discussed in their buying group helped assess whether a vendor understood their needs, and 52% said it helped choose a vendor.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=11",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**59% of final decision-makers** reported that weak or absent thought leadership contributed to removing a vendor from consideration.",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "The Edelman–LinkedIn 2026 report says 59% of final decision-makers reported weak or absent thought leadership contributed to removing a vendor from consideration.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=11",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Edelman’s accompanying article gives **44% for B2B decision-makers**.",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "Edelman's accompanying article gives 44% for B2B decision-makers on removing vendors due to weak thought leadership.",
+   "url": "https://www.edelman.com/node/30236",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "surveyed **250 U.S. professionals** who influence, authorize, or oversee software and services purchases in **July 2025**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Redpoint surveyed 250 U.S. professionals who influence or oversee software and services purchases in July 2025, with a ±5-point margin of error.",
+   "url": "https://redpointinsights.com/insights/content-that-converts-2025-b2b-buyer-insights/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "surveyed **1,135 executives** on **September 4–21, 2026**",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "Edelman–LinkedIn 2026 surveyed 1,135 executives on September 4–21, 2026 across seven countries.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=6",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "reports **1,934 executives** surveyed online through LinkedIn on **March 17–April 3, 2025**",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "Edelman–LinkedIn 2025 surveyed 1,934 executives online through LinkedIn on March 17–April 3, 2025, with a ±2-point margin of error.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2025-07/2025%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_FINAL.pdf#page=5",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q13",
+ "render": {
+  "chars_in": 8725,
+  "chars_out": 8725,
+  "citations_mapped": 21,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "f5b70482a54140e9"
+}

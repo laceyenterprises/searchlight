@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "389108346ec4a677",
+ "resolved_url": "https://www.sanity.io/docs/workflows/cookbook",
+ "url": "https://www.sanity.io/docs/workflows/cookbook",
+ "verdicts": {
+  "In Sanity's AI content pipeline example, an agent drafts, automated checks run, and a person is involved only when a check flags the piece.": 1,
+  "In Sanity's editorial review example, a desk editor reviews each article and either approves it or sends it back with a reason, and rejection loops back to the drafting stage.": 1,
+  "In Sanity's editorial review workflow, the assigned writer drafts and then submits the article for review.": 1,
+  "In Sanity's editorial review workflow, the assignment stage has a writer take the open commission.": 1,
+  "In the AI content pipeline example, the drafting stage uses an AI effect to generate the draft.": 1,
+  "In the coordinated release example, each document in a release gets its own review subworkflow, and a guard holds publishing for each document until a reviewer approves it.": 1,
+  "In the editorial review example, a writer claims the open commission and the assigned writer drafts and then submits for review.": 1,
+  "Sanity's workflow cookbook describes an 'Editorial review' example in which a single article moves from assignment to publish, gated by a single editor.": 1,
+  "Sanity's workflow guards hold a document while its review is open, but they are enforced by the workflow engine and Workflows surfaces rather than by the Content Lake.": 1,
+  "Sanity's workflows feature, in early access, includes subworkflows that give each document in a release its own review.": 1
+ },
+ "version": "insight-verify-v4"
+}

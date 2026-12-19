@@ -1,0 +1,28 @@
+{
+ "capture": "captured",
+ "digest": "8423a8e5f4188b41",
+ "resolved_url": "https://www.channel.tel/blog/tiered-eval-sampling-production-agents",
+ "url": "https://www.channel.tel/blog/tiered-eval-sampling-production-agents",
+ "verdicts": {
+  "Chanl describes tiered sampling: 100% cheap heuristic checks, a 5–10% random sample to LLM-as-judge, and about 1% plus all Tier 1 or Tier 2 failures to humans.": 1,
+  "Chanl specifies targeted non-sampled human pulls for the first week after a new tool, customer complaints, unusual spending, and any human handoff.": 1,
+  "Chanl suggests starting the judge-to-human threshold at 2.5/5.0 overall or any categorical failure, and adjusting if humans overturn more than 30% of judge verdicts.": 1,
+  "Chanl treats thresholds as off if humans find quality issues in 20% of calibration pulls, and as miscalibrated if humans overturn the judge on more than 30% of escalations.": 1,
+  "Chanl's 100/10/1 playbook applies heuristic checks to 100% of conversations, sends a 5-10% random sample plus heuristic failures to an LLM judge, and sends about 1% plus Tier 1/Tier 2 failures to humans.": 1,
+  "Chanl's human-review queue has three intake paths: systematic escalations from low judge scores, targeted pulls (new tool, complaints, unusual spending, handoffs), and random calibration pulls.": 1,
+  "Conversations that fail Tier 1 heuristic checks are always escalated to the LLM judge (Tier 2) and are never excluded by the sampler.": 1,
+  "Teams also deliberately choose targeted pulls for human review regardless of automated scores, such as new capability launches (first week after enabling a new tool), follow-up customer complaints, unusual spending patterns, and human handoffs.": 1,
+  "Teams calibrate the escalation threshold by watching how often human reviewers overturn the LLM judge verdict; overturning more than 30% signals the threshold needs adjusting.": 1,
+  "Teams monitor how often human reviewers overturn LLM judge verdicts; overturning more than 30% suggests the threshold needs adjusting.": 1,
+  "Teams pull a small random set of conversations that passed both Tier 1 and Tier 2 for human calibration, to detect systematically wrong automated scoring; issues in about 20% of these pulls signal off thresholds.": 1,
+  "The 100/10/1 playbook sends to Tier 3 human review any conversation where the LLM judge scored below the threshold or flagged a categorical failure, so a human can confirm or overturn the automated score.": 1,
+  "The Chanl tiered sampling playbook sends about 1% of conversations to human review, plus all conversations that fail Tier 1 or Tier 2.": 1,
+  "The recommended starting threshold for escalating a conversation from the LLM judge to human review is an overall score of 2.5/5.0 or any categorical failure (a zero on any dimension).": 1,
+  "The suggested starting Tier 3 escalation threshold is an overall judge score of 2.5/5.0, or a zero on any dimension (categorical failure); teams tune it.": 1,
+  "Tier 1 failures (deterministic heuristic checks) go to the Tier 2 LLM judge for a more detailed verdict before deciding whether to route them to human review.": 1,
+  "Tier 1 heuristics that flag conversations include response length anomalies outside per-intent P5/P95 bounds, blocked phrases, low confidence without escalation, unacknowledged tool call errors, consecutive null responses, latency spikes, and policy violations.": 1,
+  "Tier 2 LLM judge covers a random sample of conversations that passed Tier 1 plus all Tier 1 failures, and the Tier 1 failures get a more detailed verdict before being routed to human review.": 1,
+  "Tier 2 sampling of passing traffic typically starts at 5% for two weeks and most teams land between 5% and 15%, oversampling areas like new tools after deployment, edge-case topics, high-value customers, and spending events.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,163 @@
+{
+ "arm_id": "brave.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/res/v1/llm/context"
+    },
+    "response": {}
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:19:02.585890Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 11002,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-16",
+   "sha256": null,
+   "sha256_kept": "58403f067e1ff134dd6e24e949a18981f5bb34d14eae80e29221e065f6e84e45",
+   "title": "What Content Performs Best on Social Media (1.2M Posts) | Vista Social",
+   "url": "https://vistasocial.com/insights/what-content-performs-best-on-social-media"
+  },
+  {
+   "chars_delivered": 7193,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-12-02",
+   "sha256": null,
+   "sha256_kept": "9274e455a1f1237ad68405f8b2265c2eacd265aa129fdfce8b787f769e40dfd6",
+   "title": "LinkedIn engagement rate benchmarks 2026: pages vs. profiles",
+   "url": "https://www.thegrowthsyndicate.com/benchmark/linkedin-organic-benchmarks"
+  },
+  {
+   "chars_delivered": 4378,
+   "chars_kept": 4386,
+   "clip": false,
+   "published": "2026-10-17",
+   "sha256": null,
+   "sha256_kept": "e63c9a9415e851bda16385a5a73efe040b4d7016c3e1b03527a5bc5e561ab51d",
+   "title": "LinkedIn Engagement Benchmarks 2026 | Postbrander",
+   "url": "https://postbrander.com/benchmarks"
+  },
+  {
+   "chars_delivered": 6349,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-10",
+   "sha256": null,
+   "sha256_kept": "bc8eb01e1dbf86915f23d5d18ade8596f93bc3d83af3b2c99367bc3cdc0dc89e",
+   "title": "60+ LinkedIn Content Statistics for 2026 (Updated November 2026)",
+   "url": "https://contentin.io/blog/linkedin-content-statistics/"
+  },
+  {
+   "chars_delivered": 2163,
+   "chars_kept": 2183,
+   "clip": false,
+   "published": "2026-10-12",
+   "sha256": null,
+   "sha256_kept": "e8e2b93c0282e1001eaa5e8e190a3c831828464da436112f30f3e8bb1d7a7030",
+   "title": "Which post formats perform best organically in 2026? | Teasr research",
+   "url": "https://tryteasr.com/research/organic-reach-by-format-2026"
+  },
+  {
+   "chars_delivered": 2806,
+   "chars_kept": 2818,
+   "clip": false,
+   "published": "2026-09-25",
+   "sha256": null,
+   "sha256_kept": "3033648fb77943929e4a29c7fe9dc3f6739693730f4a0148d4585603dc3c81bf",
+   "title": "LinkedIn Post Formats Compared: Carousel vs Video vs Text",
+   "url": "https://ligosocial.com/research/linkedin-post-formats"
+  },
+  {
+   "chars_delivered": 6185,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-10",
+   "sha256": null,
+   "sha256_kept": "77374f6ca82ada485bf55b541e2bd58b0e0484100fd5654314db8b37464a422a",
+   "title": "Replying To Comments Boosts Social Media Engagement Across All Major Platforms, Data Shows",
+   "url": "https://www.netinfluencer.com/replying-to-comments-boosts-social-media-engagement-across-all-major-platforms-data-shows/"
+  },
+  {
+   "chars_delivered": 4568,
+   "chars_kept": 4580,
+   "clip": false,
+   "published": "2026-11-27",
+   "sha256": null,
+   "sha256_kept": "6401aab86e809427dd836f0cf28051437f28a4f6bbab5ec8eb8051e72b8d62b4",
+   "title": "Best LinkedIn Post Format: Carousel vs Video vs Text (2026) | exeedin",
+   "url": "https://www.exeedin.com/post/linkedin-post-formats-compared"
+  },
+  {
+   "chars_delivered": 5705,
+   "chars_kept": 5719,
+   "clip": false,
+   "published": "2026-10-04",
+   "sha256": null,
+   "sha256_kept": "31fab17b00d3a1040bd2c9bd5000004a19fb0d93441f051f8786ba7e1eb18721",
+   "title": "LinkedIn Posts With Images vs Without: What the Engagement Data Actually Shows | CareerAI Genius",
+   "url": "https://www.careeraigenius.com/blog/linkedin-posts-with-images-vs-without-engagement"
+  },
+  {
+   "chars_delivered": 6696,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-03-14",
+   "sha256": null,
+   "sha256_kept": "eaaf10332b97b4b3309dfe164775f48451cd6140d87091ee50e447dd01040a3b",
+   "title": "LinkedIn Engagement Rate in 2026: What the Data Actually Shows",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin"
+  }
+ ],
+ "latency_ms": 846.6,
+ "notices": null,
+ "profile_sha256": "ec96428e1d07afdd1af1c46105fd5b6220b081abf2b8ea77a130c0c95d019f7a",
+ "question_id": "Q12",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2024-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What do datasets of organic posts on professional social networks show about engagement by post format?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "15c222a2e7f54b02bb8ffb1ed4ccb2e8",
+ "response": {
+  "chars": 65754,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:19:01.739021Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

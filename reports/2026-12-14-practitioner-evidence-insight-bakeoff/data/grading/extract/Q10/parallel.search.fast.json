@@ -1,0 +1,589 @@
+{
+ "arm_id": "parallel.search.fast",
+ "cell_sha": "d9d263d48da8fa67",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "This post got 10,000 views from the right developer audience, drove 600 docs visits, produced 90 new package installs",
+   "quote_found": true,
+   "resolved_url": "https://employabledatascientist.com/blog/how-to-measure-devrel-without-vanity-metrics/",
+   "source_index": 1,
+   "text": "The article's example of a better blog post report ties 10,000 views from the right developer audience to 600 docs visits and 90 new package installs, rather than reporting views alone.",
+   "url": "https://employabledatascientist.com/blog/how-to-measure-devrel-without-vanity-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Scroll depth on technical sections\n* Code snippet or command copy events\n* Clicks from blog → docs, GitHub, API reference, pricing, or integrations",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Studio1 lists scroll depth on technical sections, code snippet or command copy events, and clicks from blog to docs, GitHub, API reference, pricing, or integrations as engagement signals of technical progress for developer content.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Activated accounts with a tracked tutorial touchpoint ÷ unique tutorial readers × 100.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "source_index": 3,
+   "text": "Hackmamba's DevRel metrics guide defines tutorial-to-activation conversion as activated accounts with a tracked tutorial touchpoint divided by unique tutorial readers, times 100, to identify content that drives product usage.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "your tutorial content (tactical metric: completion rate) serves the Learn stage (intermediate metric: time-to-first-success)",
+   "quote_found": true,
+   "resolved_url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy/",
+   "source_index": 4,
+   "text": "The article lists tutorial completion rate as a tactical DevRel metric that serves the Learn stage in a chain toward strategic outcomes.",
+   "url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Signups with a DevRel first touch, quickstart completion, first successful API call within 7 days",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The DevRel metric tree lists activation metrics including signups with a DevRel first touch, quickstart completion, and a first successful API call within 7 days.",
+   "url": "https://www.studio1hq.com/blog/how-to-measure-devrel-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "first API call or first working product action from a content-sourced session",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/content-distribution-analytics-for-small-teams/",
+   "source_index": 6,
+   "text": "The article lists first API call or first working product action from a content-sourced session as an activation metric for developer content.",
+   "url": "https://hackmamba.io/developer-marketing/content-distribution-analytics-for-small-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Measurement has to separate three things.",
+   "quote_found": true,
+   "resolved_url": "https://devrelhandbook.com/docs/measurement/intro/",
+   "source_index": 7,
+   "text": "The DevRel Handbook separates measurement into three metric families: People Metrics (who showed up), Action Metrics (what they did next), and Quality Signals (whether the action was useful).",
+   "url": "https://devrelhandbook.com/docs/measurement/intro",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We put a QR code in our keynote to see whether people would actually click on it or scan it, and 35% of the people in the audience did",
+   "quote_found": true,
+   "resolved_url": "https://developerrelations.com/talks/devrel-as-growth-engine/",
+   "source_index": 8,
+   "text": "At Snowflake Summit, Anna Filippove's team put a QR code in a developer keynote to see whether attendees would scan it, and 35% of the audience did, which she used as an engagement metric for content.",
+   "url": "https://developerrelations.com/talks/devrel-as-growth-engine",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The most useful is usually the number of developers who reach a first working build and are still active a month later, because it shows adoption rather than attention.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "KNOTiC says the most useful DevRel metric is usually the number of developers who reach a first working build and are still active a month later, because it shows adoption rather than attention.",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "content engagement (time on page, scroll depth, repeat visits)",
+   "quote_found": true,
+   "resolved_url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/",
+   "source_index": 10,
+   "text": "Moesif lists content engagement metrics for DevRel community and content work: time on page, scroll depth, and repeat visits.",
+   "url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "docs clicks\n* repo clones\n* package installs\n* example downloads\n* office-hours questions\n* community replies\n* tutorial completion indicators",
+   "quote_found": true,
+   "resolved_url": "https://employabledatascientist.com/blog/how-to-measure-devrel-without-vanity-metrics/",
+   "source_index": 1,
+   "text": "The article lists docs clicks, repo clones, package installs, example downloads, and tutorial completion indicators as engagement metrics showing developers interacted meaningfully with material.",
+   "url": "https://employabledatascientist.com/blog/how-to-measure-devrel-without-vanity-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Repeat visits from the same company or region",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Studio1 lists repeat visits from the same company or region as an engagement-quality signal for developer content.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if a tutorial aims to generate product trials, track how many readers start a trial through its call to action.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "source_index": 3,
+   "text": "The guide suggests that for a tutorial aimed at generating product trials, teams track how many readers start a trial through the tutorial's call to action.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "serves the Learn stage (intermediate metric: time-to-first-success), which feeds into the Build stage (strategic metric: active builders",
+   "quote_found": true,
+   "resolved_url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy/",
+   "source_index": 4,
+   "text": "Time-to-first-success is proposed as an intermediate metric for the Learn stage, which feeds a Build-stage strategic metric such as active builders.",
+   "url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Visitors to tutorials and docs entry pages, talk and video views, community post impressions",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The DevRel metric tree lists reach metrics for content including visitors to tutorials and docs entry pages, talk and video views, and community post impressions.",
+   "url": "https://www.studio1hq.com/blog/how-to-measure-devrel-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "trial signups attributed to content",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/content-distribution-analytics-for-small-teams/",
+   "source_index": 6,
+   "text": "The article treats trial signups attributed to content as an activation metric showing readers took a meaningful next step.",
+   "url": "https://hackmamba.io/developer-marketing/content-distribution-analytics-for-small-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Action Metric |What they did next. |Clicks, forks, installs, deploys, registrations, feedback, contributions. |",
+   "quote_found": true,
+   "resolved_url": "https://devrelhandbook.com/docs/measurement/intro/",
+   "source_index": 7,
+   "text": "The DevRel Handbook lists clicks, forks, installs, deploys, registrations, feedback, and contributions as examples of Action Metrics that show what readers did after engaging with content.",
+   "url": "https://devrelhandbook.com/docs/measurement/intro",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "How many people did something with that information? Of those 20 talks, how many people showed up? How many people were engaged?",
+   "quote_found": true,
+   "resolved_url": "https://developerrelations.com/talks/devrel-as-growth-engine/",
+   "source_index": 8,
+   "text": "Filippove advises measuring what people actually do with content (e.g., how many attended and engaged) rather than just counting outputs like the number of talks given.",
+   "url": "https://developerrelations.com/talks/devrel-as-growth-engine",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Content |Visits that lead to the getting-started page, and sign-ups that follow |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "For content, KNOTiC recommends measuring visits that lead to the getting-started page and the sign-ups that follow.",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reach metrics (talks delivered, audience size, content views)",
+   "quote_found": true,
+   "resolved_url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/",
+   "source_index": 10,
+   "text": "Moesif lists reach metrics for DevRel content: talks delivered, audience size, and content views.",
+   "url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "first API call\n* successful install\n* completed quickstart\n* example app deployed",
+   "quote_found": true,
+   "resolved_url": "https://employabledatascientist.com/blog/how-to-measure-devrel-without-vanity-metrics/",
+   "source_index": 1,
+   "text": "The article lists first API call, successful install, completed quickstart, and example app deployed as activation metrics showing developers reached a first useful outcome.",
+   "url": "https://employabledatascientist.com/blog/how-to-measure-devrel-without-vanity-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A reader who copies an install command is often more valuable than ten skimmers.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Studio1 says a reader who copies an install command is often more valuable than ten skimmers, treating snippet copy events as a stronger signal than passive reading.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Add UTM parameters to links shared through workshops, tutorials, and campaigns to track referred traffic and conversions where attribution data is available.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "source_index": 3,
+   "text": "The guide recommends adding UTM parameters to links shared in workshops, tutorials, and campaigns to track referred traffic and conversions.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "increase the number of active developers building in production with their platform (a Build-stage metric)",
+   "quote_found": true,
+   "resolved_url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy/",
+   "source_index": 4,
+   "text": "Active developers building in production with the platform is described as a Build-stage strategic metric that DevRel work can be traced back from.",
+   "url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "DevRel-sourced developers active in week 4, returning community members, contributors with a second merged PR",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The DevRel metric tree lists retention metrics including DevRel-sourced developers active in week 4 and contributors with a second merged PR.",
+   "url": "https://www.studio1hq.com/blog/how-to-measure-devrel-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "documentation visits from content referrals",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/content-distribution-analytics-for-small-teams/",
+   "source_index": 6,
+   "text": "The article treats documentation visits from content referrals as an activation signal for developer content.",
+   "url": "https://hackmamba.io/developer-marketing/content-distribution-analytics-for-small-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|People Metric |Who showed up. |Views, readers, attendees, participants, subscribers. |",
+   "quote_found": true,
+   "resolved_url": "https://devrelhandbook.com/docs/measurement/intro/",
+   "source_index": 7,
+   "text": "The DevRel Handbook lists views, readers, attendees, participants, and subscribers as People Metrics, which measure reach (who showed up) rather than action.",
+   "url": "https://devrelhandbook.com/docs/measurement/intro",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "think about measuring humans, not hits, not pieces of content.",
+   "quote_found": true,
+   "resolved_url": "https://developerrelations.com/talks/devrel-as-growth-engine/",
+   "source_index": 8,
+   "text": "Filippove recommends measuring humans rather than hits or pieces of content, tracking how many people interact with DevRel work quarterly and annually.",
+   "url": "https://developerrelations.com/talks/devrel-as-growth-engine",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "First success: sign-ups who make a first API call or deploy, and how long it takes them.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "KNOTiC lists time to a first working API call as a first-success metric, covering sign-ups who make a first API call or deploy and how long it takes them.",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "unique visitors to developer content, organic search traffic on target queries",
+   "quote_found": true,
+   "resolved_url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/",
+   "source_index": 10,
+   "text": "Moesif recommends tracking unique visitors to developer content and organic search traffic on target queries as awareness signals.",
+   "url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "3,200 tutorial visits\n* 780 docs clicks\n* 210 repo clones\n* 96 completed quickstart events",
+   "quote_found": true,
+   "resolved_url": "https://employabledatascientist.com/blog/how-to-measure-devrel-without-vanity-metrics/",
+   "source_index": 1,
+   "text": "The article's sample DevRel report for a tutorial and quickstart reports 3,200 tutorial visits, 780 docs clicks, 210 repo clones, and 96 completed quickstart events as developer response.",
+   "url": "https://employabledatascientist.com/blog/how-to-measure-devrel-without-vanity-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "product movement includes signup, workspace or project creation, API key generation, SDK install, first successful API call, integrations, webhooks, dashboard usage, team invites, ongoing usage, and f",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Studio1 defines product movement for developer tools as including signup, workspace or project creation, API key generation, SDK install, first successful API call, integrations, webhooks, dashboard usage, team invites, ongoing usage, and free-to-paid conversion.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "tag every tutorial, talk, and newsletter link with UTM parameters, read the tag at signup in your product analytics, and store it on the CRM record",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "source_index": 3,
+   "text": "The guide describes tagging tutorial, talk, and newsletter links with UTM parameters, reading the tag at signup in product analytics, and storing it on the CRM record so pipeline traces back to the originating content.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "metrics like video views, blog traffic, event attendance, stars on GitHub repositories, community growth and Net Promoter Scores",
+   "quote_found": true,
+   "resolved_url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy/",
+   "source_index": 4,
+   "text": "DevRel teams commonly report blog traffic, video views, event attendance, GitHub stars, community growth and Net Promoter Scores.",
+   "url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Clicks from DevRel content to docs or signup |DevRel-sourced signups",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Clicks from DevRel content to docs or signup are a leading indicator that predicts DevRel-sourced signups.",
+   "url": "https://www.studio1hq.com/blog/how-to-measure-devrel-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "create a custom report that shows trial signups, documentation visits, or first product actions broken down by UTM source.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/content-distribution-analytics-for-small-teams/",
+   "source_index": 6,
+   "text": "The article recommends tracking activation by channel in GA4, using UTM source, to see which channels produce developers who try the product.",
+   "url": "https://hackmamba.io/developer-marketing/content-distribution-analytics-for-small-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engagement Ratio = actions driven / audience reached",
+   "quote_found": true,
+   "resolved_url": "https://devrelhandbook.com/docs/measurement/intro/",
+   "source_index": 7,
+   "text": "The DevRel Handbook defines Engagement Ratio as actions driven divided by audience reached (Action Metric / People Metric), bridging reach and action.",
+   "url": "https://devrelhandbook.com/docs/measurement/intro",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Also, can you compare channels with similar metrics? Can you design things in a way that allows you to cross-reference?",
+   "quote_found": true,
+   "resolved_url": "https://developerrelations.com/talks/devrel-as-growth-engine/",
+   "source_index": 8,
+   "text": "Filippove suggests comparing channels using similar metrics so results can be cross-referenced, even if not perfectly accurate; for websites, sessions are a better measure than page views.",
+   "url": "https://developerrelations.com/talks/devrel-as-growth-engine",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Workshop or tutorial |Attendees who finish, and how many reach a first working call afterwards |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "For workshops or tutorials, KNOTiC suggests measuring attendees who finish and how many reach a first working call afterwards.",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "activation rate (signups that hit first-call within seven days)",
+   "quote_found": true,
+   "resolved_url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/",
+   "source_index": 10,
+   "text": "Moesif defines activation rate as signups that hit their first API call within seven days.",
+   "url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "400 docs clicks and 70 repo clones",
+   "quote_found": true,
+   "resolved_url": "https://employabledatascientist.com/blog/how-to-measure-devrel-without-vanity-metrics/",
+   "source_index": 1,
+   "text": "The article's example table uses 400 docs clicks and 70 repo clones as engagement evidence that readers took a technical next step after an integration guide, and 28 completed example runs as activation.",
+   "url": "https://employabledatascientist.com/blog/how-to-measure-devrel-without-vanity-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Snippet copy events, docs clicks, API key generation, first successful request, completion path, support questions, drop-off after setup steps",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "For tutorials, Studio1 recommends measuring snippet copy events, docs clicks, API key generation, first successful request, completion path, support questions, and drop-off after setup steps.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tutorial engagement, demo completions, evaluation-to-signup conversion rate",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "source_index": 3,
+   "text": "The guide lists tutorial engagement, demo completions, and evaluation-to-signup conversion rate as metrics for the Evaluate stage.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Blog traffic, video views, community engagement rates, tutorial completion and similar.",
+   "quote_found": true,
+   "resolved_url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy/",
+   "source_index": 4,
+   "text": "Blog traffic, video views, community engagement rates and tutorial completion are described as tactical metrics that are necessary but not sufficient to show impact.",
+   "url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Questions, non-staff replies in Discord or Slack, clicks from content to docs",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The engagement level includes clicks from content to docs, along with questions and non-staff replies in Discord or Slack.",
+   "url": "https://www.studio1hq.com/blog/how-to-measure-devrel-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time on page matters more than page views for technical content.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/content-distribution-analytics-for-small-teams/",
+   "source_index": 6,
+   "text": "The article says time on page matters more than page views for technical content, and that scroll depth shows how far developers read.",
+   "url": "https://hackmamba.io/developer-marketing/content-distribution-analytics-for-small-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If 500 developers watch a video and 50 click through to the sample, the ratio is 0.1.",
+   "quote_found": true,
+   "resolved_url": "https://devrelhandbook.com/docs/measurement/intro/",
+   "source_index": 7,
+   "text": "In the DevRel Handbook's example, 500 developers watching a video and 50 clicking through to the sample gives an Engagement Ratio of 0.1.",
+   "url": "https://devrelhandbook.com/docs/measurement/intro",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It's the easiest to measure, but it's also the easiest to measure poorly.",
+   "quote_found": true,
+   "resolved_url": "https://developerrelations.com/talks/devrel-as-growth-engine/",
+   "source_index": 8,
+   "text": "Filippove describes content and channel performance as the first and easiest funnel bucket for DevRel measurement, but also easy to measure poorly (e.g., counting talks given).",
+   "url": "https://developerrelations.com/talks/devrel-as-growth-engine",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "add a source to every campaign link, ask new sign-ups how they heard of you, and mark which API keys came from a program.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "KNOTiC recommends making DevRel activity trackable by adding a source to every campaign link, asking new sign-ups how they heard of the company, and marking which API keys came from a program.",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "time-to-first-call (median minutes from signup to first successful API request)",
+   "quote_found": true,
+   "resolved_url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/",
+   "source_index": 10,
+   "text": "Moesif recommends tracking time-to-first-call, the median minutes from signup to first successful API request, to see whether docs and onboarding work.",
+   "url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "contributed to 140 new activated developer accounts, based on tracked tutorial referrals and quickstart completions.",
+   "quote_found": true,
+   "resolved_url": "https://employabledatascientist.com/blog/how-to-measure-devrel-without-vanity-metrics/",
+   "source_index": 1,
+   "text": "The article suggests contribution can be claimed using tracked tutorial referrals and quickstart completions, e.g., 140 new activated developer accounts.",
+   "url": "https://employabledatascientist.com/blog/how-to-measure-devrel-without-vanity-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Docs clicks, pricing clicks, demo clicks, trial signups, return visits",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "For evaluation-stage content such as comparison articles, Studio1 suggests measuring docs clicks, pricing clicks, demo clicks, trial signups, and return visits.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if 500 developers watch a video and 50 click through to a code sample, the engagement ratio is **0.1**",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "source_index": 3,
+   "text": "Seth Juarez's DevRel Handbook Engagement Ratio measures actions relative to audience reach for individual content assets, e.g. 50 click-throughs to a code sample from 500 video viewers gives 0.1.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Did any of them go on to try the product, and did any of them come back?",
+   "quote_found": true,
+   "resolved_url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy/",
+   "source_index": 4,
+   "text": "To judge whether readers act on content, the author suggests asking whether viewers tried the product, came back, or progressed between journey stages such as Evaluate to Learn or Learn to Build.",
+   "url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "always use utm\\_source, utm\\_medium and utm\\_campaign , and values are case-sensitive, so `Reddit` and `reddit` become two sources.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "UTM links (utm_source, utm_medium, utm_campaign) are recommended for attributing developer signups to DevRel content, with naming fixed once because values are case-sensitive.",
+   "url": "https://www.studio1hq.com/blog/how-to-measure-devrel-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "GitHub referral traffic tells you whether your content is being linked from repositories and READMEs",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/content-distribution-analytics-for-small-teams/",
+   "source_index": 6,
+   "text": "The article treats GitHub referral traffic as a discovery signal that developers found the content credible enough to reference in their own work.",
+   "url": "https://hackmamba.io/developer-marketing/content-distribution-analytics-for-small-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Quality Signal |Whether the action was useful. |Completion, satisfaction, actionable feedback, retention, successful deployment. |",
+   "quote_found": true,
+   "resolved_url": "https://devrelhandbook.com/docs/measurement/intro/",
+   "source_index": 7,
+   "text": "The DevRel Handbook lists completion, satisfaction, actionable feedback, retention, and successful deployment as Quality Signals indicating whether an action was useful.",
+   "url": "https://devrelhandbook.com/docs/measurement/intro",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You're thinking about in cohorts, you're thinking about in terms of activation, adoption, you're thinking about time to value.",
+   "quote_found": true,
+   "resolved_url": "https://developerrelations.com/talks/devrel-as-growth-engine/",
+   "source_index": 8,
+   "text": "Filippove says product-led growth metrics DevRel can connect to include cohorts, activation, adoption, and time to value, and that DevRel can help refine the developer 'aha moment'.",
+   "url": "https://developerrelations.com/talks/devrel-as-growth-engine",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reach: people reached by content, events and creators; visits to docs and the getting-started page.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "KNOTiC lists reach metrics such as people reached by content, events and creators, and visits to docs and the getting-started page.",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "funnel reports from first docs visit through activation",
+   "quote_found": true,
+   "resolved_url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/",
+   "source_index": 10,
+   "text": "Moesif suggests funnel reports from first docs visit through activation to measure whether developers act after reading content.",
+   "url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q10"
+}

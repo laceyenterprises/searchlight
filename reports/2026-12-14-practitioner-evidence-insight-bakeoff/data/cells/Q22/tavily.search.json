@@ -1,0 +1,235 @@
+{
+ "arm_id": "tavily.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 2,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 4.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   },
+   {
+    "request": {
+     "path": "/extract"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.032
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:06:57.690838Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1926,
+   "chars_kept": 1945,
+   "clip": false,
+   "page_chars_delivered": 2271,
+   "page_chars_kept": 2267,
+   "page_clip": true,
+   "page_sha256_kept": "0f98ccacd85bcba46a80184f90416b2f639f9906779a44cf0b113c94f1f1bb8f",
+   "post_step": "fetched",
+   "published": "2026-10-22",
+   "sha256": null,
+   "sha256_kept": "a02a21010a92076533d096db1278f19f63c1b74ba55302cbf977d8a4c44dc6f3",
+   "title": "Developing Reliable AI Agents with a Continuous Evaluation Loop | Fiddler AI Blog",
+   "url": "https://www.fiddler.ai/blog/reliable-ai-agents-continuous-evaluation-loop"
+  },
+  {
+   "chars_delivered": 1712,
+   "chars_kept": 1731,
+   "clip": false,
+   "page_chars_delivered": 1741,
+   "page_chars_kept": 1737,
+   "page_clip": true,
+   "page_sha256_kept": "e2c6ff6c58e36a846aeb22e1245443d92d232264870d6e0cd2cfe038508ee94e",
+   "post_step": "fetched",
+   "published": "2026-05-15",
+   "sha256": null,
+   "sha256_kept": "3fc550e27a79b048a9f1b45d5949db475a229955bec148ff49406269f09ee471",
+   "title": "Scaling Agentic AI to Production: A Complete Guide 2026",
+   "url": "https://atlan.com/know/ai-agent/ai-agent-scaling-in-production"
+  },
+  {
+   "chars_delivered": 1565,
+   "chars_kept": 1586,
+   "clip": false,
+   "page_chars_delivered": 1559,
+   "page_chars_kept": 1555,
+   "page_clip": true,
+   "page_sha256_kept": "d4b156e7bb4de34a656fcd36c7e11d50eb34b3cbf81a4c35ac4def7d4e497862",
+   "post_step": "fetched",
+   "published": "2026-03-25",
+   "sha256": null,
+   "sha256_kept": "d0317f0409e596dea613fc07387269aac497d655229b2ea7efd31e916659ed23",
+   "title": "How to evaluate AI agents in production | Label Studio",
+   "url": "https://labelstud.io/blog/how-to-evaluate-ai-agents-in-production"
+  },
+  {
+   "chars_delivered": 676,
+   "chars_kept": 698,
+   "clip": false,
+   "page_chars_delivered": 1976,
+   "page_chars_kept": 1967,
+   "page_clip": true,
+   "page_sha256_kept": "754b1b3f255d402094be08dc7a613f198b928b301438cb5c049fe68fe496c994",
+   "post_step": "fetched",
+   "published": "2026-09-21",
+   "sha256": null,
+   "sha256_kept": "9ce385a025d62c0f671efc5cd5b690fe9b37112d83c3181a4b7daf5ce9084a9d",
+   "title": "The AI Production Readiness Checklist: Infrastructure Requirements for Enterprise AI | Splunk",
+   "url": "https://www.splunk.com/en_us/blog/learn/ai-production-ready-infrastructure.html"
+  },
+  {
+   "chars_delivered": 2212,
+   "chars_kept": 2229,
+   "clip": false,
+   "page_chars_delivered": 1984,
+   "page_chars_kept": 1978,
+   "page_clip": true,
+   "page_sha256_kept": "2124e813e60dd5373f083d36300b8feded486c19d874354a88fb1a15a0095dfc",
+   "post_step": "fetched",
+   "published": "2026-06-22",
+   "sha256": null,
+   "sha256_kept": "90b8e03b8021d33cee94f3549b022d3e27530507345f78432b6ac4f68c276afd",
+   "title": "AI Agent Evaluation: Build Production-Grade Agents",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation"
+  },
+  {
+   "chars_delivered": 1520,
+   "chars_kept": 1538,
+   "clip": false,
+   "page_chars_delivered": 1784,
+   "page_chars_kept": 1774,
+   "page_clip": true,
+   "page_sha256_kept": "75d9ab3b12720915580993c54523fa43c1807f7e3cc0333aa7f45875b796f4f1",
+   "post_step": "fetched",
+   "published": "2026-09-29",
+   "sha256": null,
+   "sha256_kept": "049dec2e72a8d777995df9580e69b3c1c4624be3d55105795409008a5f7ea56e",
+   "title": "AI Agent Best Practices That Actually Drive Results",
+   "url": "https://www.domo.com/learn/article/ai-agent-best-practices"
+  },
+  {
+   "chars_delivered": 552,
+   "chars_kept": 575,
+   "clip": false,
+   "page_chars_delivered": 1655,
+   "page_chars_kept": 1653,
+   "page_clip": true,
+   "page_sha256_kept": "6cbf440277fdd2a254ba9c9fa10893423c31e14ac005dff52841db8ee0280075",
+   "post_step": "fetched",
+   "published": "2026-06-25",
+   "sha256": null,
+   "sha256_kept": "6511e862eed9ff60f6ede73e8a44cb3bca0f0eef02214c04b3b30b7daa61372b",
+   "title": "Top AI Agents in Construction: Enhancing Efficiency and Collaboration",
+   "url": "https://www.ovabc.org/ai-agents-in-construction-treating-digital-crews-like-real-team-members"
+  },
+  {
+   "chars_delivered": 2089,
+   "chars_kept": 2109,
+   "clip": false,
+   "page_chars_delivered": 2193,
+   "page_chars_kept": 2189,
+   "page_clip": true,
+   "page_sha256_kept": "438ee70d687373cb841aa691847b9a66c7f231777baa4e28a2a665a99315a52d",
+   "post_step": "fetched",
+   "published": "2026-06-04",
+   "sha256": null,
+   "sha256_kept": "55c0f9f44ac9b37d56803712f2b109715217ed6d2bee7d1ac52df6005a9276b9",
+   "title": "Evaluating AI Agents in Production: Best Practices | Arthur",
+   "url": "https://www.arthur.ai/column/evaluating-ai-agents-in-production"
+  },
+  {
+   "chars_delivered": 2219,
+   "chars_kept": 2234,
+   "clip": false,
+   "page_chars_delivered": 2169,
+   "page_chars_kept": 2161,
+   "page_clip": true,
+   "page_sha256_kept": "c578f8ee8191fa9a951562981a88d4758f4d53260e840c6e868b2334256e6b75",
+   "post_step": "fetched",
+   "published": "2026-11-18",
+   "sha256": null,
+   "sha256_kept": "1ca34bc2c1f4cd6f4ae6621568e117712728d1a8b36ad5a23c1d1b54836df3b0",
+   "title": "Turn Human Feedback into a Reusable Quality Bar for AI Agents | Microsoft Community Hub",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-human-feedback-into-a-reusable-quality-bar-for-ai-agents/4574554"
+  },
+  {
+   "chars_delivered": 2297,
+   "chars_kept": 2318,
+   "clip": false,
+   "page_chars_delivered": 2404,
+   "page_chars_kept": 2404,
+   "page_clip": false,
+   "page_sha256_kept": "43ec7c5dd4bb1a0dddf8d811a4f2d69c53c835648a0a66effd13167be0f7394d",
+   "post_step": "fetched",
+   "published": "2026-12-06",
+   "sha256": null,
+   "sha256_kept": "d9a7ece86a1d9931db62a582d31fdb6b74371b7267267eb3b5227ae87ab925b9",
+   "title": "Do AI Agent Teams Earn Their Keep?What Recursive Collective IntelligenceCan Take Over from Human Oversight",
+   "url": "https://arxiv.org/html/2612.09314v1"
+  }
+ ],
+ "latency_ms": 3335.9,
+ "notices": null,
+ "profile_sha256": "710734f27f7dd41f21807dad61ec39058ca7063d713f233de82ff9f4fa0aa217",
+ "question_id": "Q22",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "How have teams chosen which production agent outputs to send to human reviewers?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search-Q22-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "bbb8f80f93a1477298f39187bf32f696",
+ "response": {
+  "chars": 20227,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:06:54.354938Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "df4ee31281fabf17",
+ "resolved_url": "https://survey.stackoverflow.co/2026/community/data/learn-code-how",
+ "url": "https://survey.stackoverflow.co/2026/community/data/learn-code-how",
+ "verdicts": {
+  "Blogs or podcasts were used for learning by 27.6% (4,010) of respondents in the 2026 Stack Overflow Developer Survey.": 1,
+  "Blogs or podcasts were used for learning to code by 27.6% of respondents (4,010) in the Stack Overflow 2026 survey.": 1,
+  "Books and other physical media were used for learning by 26.5% (3,846) of respondents in the 2026 Stack Overflow Developer Survey.": 1,
+  "Books and physical media were used for learning to code by 26.5% of respondents (3,846) in the Stack Overflow 2026 survey, a mid-tier traditional method.": 1,
+  "In the Stack Overflow Developer Survey 2026, technical documentation was the most common learning method, selected by 58.9% (8,555) of 14,530 respondents.": 1,
+  "In the Stack Overflow Developer Survey 2026, technical documentation was the most common way developers learned to code in the past year, selected by 58.9% of 14,530 respondents (8,555).": 1,
+  "Other online resources such as standard search, forums and online communities were used for learning by 51.7% (7,518) of respondents in the 2026 Stack Overflow Developer Survey.": 1,
+  "Other online resources such as standard search, forums and online communities were used for learning by 51.7% of respondents (7,518) in the Stack Overflow 2026 survey.": 1,
+  "Stack Overflow or Stack Exchange was used for learning by 33.8% (4,909) of respondents in the 2026 Stack Overflow Developer Survey.": 1,
+  "Stack Overflow or Stack Exchange was used for learning to code by 33.8% of respondents (4,909) in the 2026 survey.": 1,
+  "Technical documentation (59%) edged out AI codegen tools (53%) and general online resources (52%) as the top learning method in the 2026 Stack Overflow Developer Survey.": 1,
+  "Technical documentation (59%) ranked ahead of AI codegen tools (53%) and general online resources (52%) as a learning method in the Stack Overflow 2026 survey.": 1,
+  "The Stack Overflow 2026 survey analysis concludes developers are self-directed learners who combine docs, AI, and community resources rather than following a curriculum.": 1,
+  "The Stack Overflow 2026 survey analysis describes developers as self-directed learners who combine docs, AI, and community resources rather than following a curriculum.": 1
+ },
+ "version": "insight-verify-v4"
+}

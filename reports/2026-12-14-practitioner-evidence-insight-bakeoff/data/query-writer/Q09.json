@@ -1,0 +1,24 @@
+{
+ "facets": [
+  "What percentage of developer blog traffic comes from organic search versus direct, social, and referral channels according to published analytics?",
+  "How much traffic do developer blog posts receive from Hacker News and Reddit compared with steady sources?",
+  "Which analytics tools do developer blog authors use to publish traffic source breakdowns, and what do their reports show?",
+  "How much do newsletters and RSS feeds contribute to developer blog readership in publicly shared traffic stats?"
+ ],
+ "keyword_queries": [
+  "developer blog traffic sources breakdown",
+  "developer blog analytics referrals Hacker News search",
+  "developer blog traffic report year review"
+ ],
+ "model": {
+  "harness": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "reported_models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "objective": "Find which traffic channels (search engines, social media, Hacker News, Reddit, newsletters, direct, referrals) send readers to developer blog articles, based on publicly shared traffic breakdowns. Top results should be primary sources such as developer blog posts or retrospectives that publish their own analytics (Google Analytics, Plausible, Fathom, Simple Analytics, Cloudflare) and credible reporting or analyses of those. Pages should contain verifiable details: percentage or visitor counts per channel, the time period covered, the analytics tool used, the blog's size and topic, and any notes on traffic spikes from Hacker News or Reddit versus steady search or direct traffic.",
+ "question_id": "Q09",
+ "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+ "writer_version": "writer-v3"
+}

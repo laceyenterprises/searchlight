@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "f117d507749adee2",
+ "resolved_url": "https://praveenax.medium.com/i-built-a-tech-blog-from-scratch-7e0675abfccf",
+ "url": "https://praveenax.medium.com/i-built-a-tech-blog-from-scratch-7e0675abfccf",
+ "verdicts": {
+  "About 60% of Xavier's GA4 traffic came from Singapore, which he flags together with high Direct as possible VPN/datacenter/bot distortion.": 1,
+  "In Praveen Xavier's GA4 data (5,631 sessions), Direct accounted for 5,054 sessions (~89.8%), with Organic Social 223, Referral 86 and Other 88.": 1,
+  "Xavier cautions that high Direct reflects missing attribution (apps, messaging, stripped referrers), not necessarily people typing the URL.": 1,
+  "Xavier's Search Console showed 34,400 impressions and 142 clicks (0.4% CTR, average position 23.7).": 1
+ },
+ "version": "insight-verify-v4"
+}

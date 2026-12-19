@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "2af883f1c0b6c09c",
+ "resolved_url": "https://1827marketing.com/smart-thinking/b2b-dark-social-attribution/",
+ "url": "https://1827marketing.com/smart-thinking/b2b-dark-social-attribution",
+ "verdicts": {
+  "A campaign that appeared to be underperforming was actually driving awareness, but marketers had no mechanism to see it because the sharing happened privately.": 1,
+  "In a B2B dark social scenario, a LinkedIn share of content that initiated awareness is credited by analytics to \"organic search\" after a committee member googles the company and lands on the pricing page, so the LinkedIn touchpoint goes unseen.": 1,
+  "In an example journey, a LinkedIn ad reached an IT director who downloaded a whitepaper and shared it via Slack; the eventual demo request from procurement was attributed to direct or organic search with zero credit to LinkedIn.": 1,
+  "Some organizations ask how many other people at the company the prospect discussed the solution with, to gauge buying committee size and activity.": 1,
+  "The source recommends lead forms include self-reported attribution options matching dark social channels, such as colleague recommendation, Slack/Teams message, and LinkedIn direct message.": 1,
+  "When several prospects from one company cite colleague recommendation, the system flags that company as having internal advocacy activity worth investigating.": 1
+ },
+ "version": "insight-verify-v4"
+}

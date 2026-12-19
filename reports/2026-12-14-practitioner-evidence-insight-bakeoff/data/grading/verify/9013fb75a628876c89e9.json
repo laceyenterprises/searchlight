@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "bc4fd413e5731935",
+ "resolved_url": "https://itsaplan.dev/blog/ai-knowledge-base",
+ "url": "https://itsaplan.dev/blog/ai-knowledge-base",
+ "verdicts": {
+  "Liu, Zhang and Liang audited four AI search engines in 2023 and found only 51.5% of generated sentences were fully supported by their citations.": 1,
+  "Stanford researchers describe an answer as misgrounded when the tool describes the law correctly but cites a source that does not support its claims.": 1,
+  "The Stanford RegLab and HAI study of more than 200 pre-registered queries found Lexis+ AI and Ask Practical Law AI produced incorrect information more than 17% of the time.": 1,
+  "The recommended manual check for each test-set answer is to open the cited passage, confirm it says what the answer says, and confirm the page is current (official status, review date not passed).": 1,
+  "The recommended test method builds a dataset of 20 to 30 real team questions with expected answers and the supporting page, plus questions that should be handed to a person, and reruns it before launch and after large content changes.": 1,
+  "The same audit found that 74.5% of citations supported the sentence they were attached to.": 1
+ },
+ "version": "insight-verify-v4"
+}

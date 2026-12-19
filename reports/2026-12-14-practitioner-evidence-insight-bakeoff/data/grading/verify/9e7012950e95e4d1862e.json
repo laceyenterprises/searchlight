@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "ddd90fb91326108b",
+ "resolved_url": "https://columncontent.com/developer-relations-metrics-measurement/",
+ "url": "https://columncontent.com/developer-relations-metrics-measurement",
+ "verdicts": {
+  "The Column article names active developers as an anchor metric and retention as showing whether the experience holds after the novelty wears off.": 0,
+  "The Column article recommends measuring documentation by whether readers moved forward, were unblocked, and succeeded afterward, using lightweight feedback combined with activation data rather than pageviews.": 0,
+  "The Column article says activation, documentation feedback, and community responsiveness are early-moving signals, while active developers, retention, and revenue follow later.": 0,
+  "The Column article says developers who sign up after watching YouTube videos, reading docs, or landing on blog posts is a good sign DevRel content works, and these interactions can be tracked with tools like Clarity and MixPanel.": 0,
+  "The Column article says pageviews show interest but do not show whether readers succeeded or were frustrated.": 0,
+  "The Column article treats activation (developers getting something working) as a metric that shows where friction lives.": 0
+ },
+ "version": "insight-verify-v4"
+}

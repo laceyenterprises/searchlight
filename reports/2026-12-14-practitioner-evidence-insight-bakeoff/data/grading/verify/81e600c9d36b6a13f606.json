@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "e4d630f38db38899",
+ "resolved_url": "https://www.mdpi.com/2227-9709/13/10/160",
+ "url": "https://doi.org/10.3390/informatics13100160",
+ "verdicts": {
+  "Data extraction used Claude via MCP querying each paper's dedicated NotebookLM notebook with a pre-agreed query plan.": 1,
+  "Extracted fields from each paper were reviewed and approved by humans, and any discrepancy flagged by the agent was resolved by directly inspecting the source paper.": 1,
+  "Google NotebookLM served as a constrained RAG environment, with the 122 included papers partitioned across six thematic notebooks queried using APA 7 citation-preamble prompts.": 1,
+  "The review team applied a two-stage citation audit to every in-text claim in their agentic literature review pipeline, with human author oversight and sign-off at each stage.": 1,
+  "The review's synthesis was grounded exclusively in an uploaded paper corpus via retrieval-augmented generation, which constrains answers to the cited source papers.": 0
+ },
+ "version": "insight-verify-v4"
+}

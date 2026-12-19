@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "0c520df9a3c4ede5",
+ "resolved_url": "https://clickport.io/blog/content-engagement-metrics",
+ "url": "https://clickport.io/blog/content-engagement-metrics",
+ "verdicts": {
+  "A 2020 academic study of a software documentation site found that 22% of unique visitors copied text at least once.": 1,
+  "Clickport's author describes a copied code snippet as a sign the tutorial worked and the visitor is implementing it, calling it the highest-quality engagement signal for developer content.": 1,
+  "Engaged time counts only the seconds a visitor is actually present, unlike time on page, which counts every second the tab is open.": 1,
+  "Scroll depth shows how far readers got in a piece of content, and can reveal where in an article readers drop off.": 1,
+  "Stack Overflow's 2021 internal study found that 25% of visitors to a question page copy something within five minutes, making copy rate a measure of whether readers act on technical content.": 0,
+  "Tynt/33Across, a clipboard analytics service watching about 500,000 websites, found that 2 to 6 in every 100 pageviews ended in a copy.": 1
+ },
+ "version": "insight-verify-v4"
+}

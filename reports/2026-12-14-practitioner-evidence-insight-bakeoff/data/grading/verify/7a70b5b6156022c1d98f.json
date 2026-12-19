@@ -1,0 +1,27 @@
+{
+ "capture": "captured",
+ "digest": "da0c99540b37d633",
+ "resolved_url": "https://pressgazette.co.uk/media-audience-and-business-data/media_metrics/most-popular-websites-news-us-monthly-3/",
+ "url": "https://pressgazette.co.uk/media-audience-and-business-data/media_metrics/most-popular-websites-news-us-monthly-3/",
+ "verdicts": {
+  "Business Insider's CEO said traffic from Google, Facebook and other platforms is now much more challenging to maintain for media businesses.": 1,
+  "Chartbeat reported that Google Discover referral traffic to publishers in its network declined 34.3% year-on-year between July 2025 and July 2026.": 1,
+  "Chartbeat reported that publishers in its network saw Google Search referral traffic fall 40.2% year-on-year between July 2025 and July 2026.": 1,
+  "Chartbeat reported that publishers in its network saw a 34.3% year-on-year decline in Google Discover referral traffic over the same period.": 1,
+  "Chartbeat reported that publishers in its network saw a 40.2% year-on-year decline in Google Search referral traffic between July 2025 and July 2026.": 1,
+  "Chartbeat's annual publisher playbook found referral declines from Google and Facebook accelerated in 2025-26 compared with the previous year.": 0,
+  "Chartbeat's playbook found referral declines from Google and Facebook accelerated in 2025-26 compared with the previous year.": 0,
+  "In July 2024, ABC News grew traffic 81% between June and July to 83.5 million visits.": 1,
+  "In May 2026, Al Jazeera had the biggest year-on-year traffic increase, up 76% to 22.1 million visits.": 1,
+  "In the September 2026 ranking, CNN had 179.9 million visits and its traffic fell by 48%.": 1,
+  "In the September 2026 ranking, NBC News traffic fell 16% to 51.8 million visits.": 1,
+  "Publishers complain that Google's AI-written summaries in search results have deeply reduced click-through to articles, while some say Facebook referral traffic has returned.": 1,
+  "Some publishers say Google's AI-written summaries in search results have deeply reduced click-through rates to articles, while some say Facebook referral traffic has returned.": 1,
+  "The Daily Beast said Reddit and Facebook were making up for falling referral traffic from Google.": 1,
+  "The Daily Beast told Press Gazette that Reddit and Facebook were making up for its falling referral traffic from Google.": 1,
+  "The US Sun's traffic fell 63.8% year-over-year, which Press Gazette attributes to Google algorithm changes.": 1,
+  "The US Sun's traffic fell 63.8% year-over-year, which was attributed to Google algorithm changes.": 1,
+  "The source is a Press Gazette ranking of US news websites by monthly traffic, not a breakdown of developer blogs' referral channels, so it does not show which channels send readers to developer-blog articles.": 0
+ },
+ "version": "insight-verify-v4"
+}

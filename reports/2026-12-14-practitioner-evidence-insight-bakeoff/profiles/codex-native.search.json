@@ -1,0 +1,62 @@
+{
+ "arm": "codex-native",
+ "async": {
+  "timeout_s": 1200
+ },
+ "cost_model": {
+  "basis": "computed_list",
+  "note": "Apply the published API web search fee of $0.01 per observed search plus pinned-model tokens. The fee is a proxy for Codex CLI spend.",
+  "source": "https://developers.openai.com/api/docs/pricing"
+ },
+ "docs": [
+  {
+   "read_on": "2026-12-11",
+   "supports": "web_search mode, tools.web_search.context_size and model_reasoning_effort",
+   "url": "https://learn.chatgpt.com/docs/config-file/config-reference"
+  },
+  {
+   "read_on": "2026-12-11",
+   "supports": "Ephemeral non-interactive mode, search events and token usage",
+   "url": "https://learn.chatgpt.com/docs/non-interactive-mode"
+  },
+  {
+   "read_on": "2026-12-11",
+   "supports": "API web search costs $10 per 1,000 calls plus search content tokens",
+   "url": "https://developers.openai.com/api/docs/pricing"
+  }
+ ],
+ "endpoint": "codex exec (Codex CLI headless) with hosted web_search",
+ "est_cost_usd_per_question": 0.5,
+ "freshness_overlay": {
+  "brief_suffix": "Only use sources published on or after {{AFTER_DATE}}."
+ },
+ "harness": "codex",
+ "kind": "answer",
+ "operation": "search",
+ "pace_seconds": 0,
+ "params": {
+  "brief": "{{EXTRACTOR_BRIEF}}",
+  "context_size": "high",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "medium"
+ },
+ "post_steps": [],
+ "query_transform": "harness-model-writes-queries",
+ "query_transform_notes": "Codex writes its own queries. 'cached' (default) reads an OpenAI-maintained index without external access; 'live' is for tasks that depend on current information.",
+ "rationale": {
+  "context_size": "High gives the model the most documented search context.",
+  "web_search": "Live search aligns with the freshness window."
+ },
+ "top_k": 10,
+ "unverified": true,
+ "unverified_fields": {
+  "cost": {
+   "note": "Codex does not report a dollar receipt for hosted search; observed search events proxy billed API calls.",
+   "unverified": true
+  },
+  "spend_limit": {
+   "note": "INS bounds the cell by the 1200-second wall clock. There is no per-cell search, token or dollar cap; actual spend can exceed the $0.50 reservation before the ledger settles.",
+   "unverified": true
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "47080305636c49e4",
+ "resolved_url": "https://arize.com/customers/pagerduty-ai-agent-quality-monitoring/",
+ "url": "https://arize.com/customers/pagerduty-ai-agent-quality-monitoring",
+ "verdicts": {
+  "For tasks with a knowable answer, PagerDuty queries its own data to determine the correct answer and evaluates the Insights Agent against it, regenerating ground truth during each evaluation.": 1,
+  "For tasks without a single correct answer, PagerDuty uses LLM-as-a-judge evaluations on individual parts of the agent journey: tool selection, parameters, tool performance, and response relevance.": 1,
+  "PagerDuty connects Slack thumbs up/down feedback on its Insights and Shift Agents to the span ID of the response and uploads it into Arize, so the team can return to the exact trace behind a user's feedback.": 1,
+  "PagerDuty treats its evals as a living set rather than a fixed golden dataset, because ground truth such as 'yesterday' changes daily.": 1,
+  "PagerDuty uses Arize AX to trace each agent step, which lets it assess parts of a trace individually to build confidence in a complex agentic system.": 1,
+  "PagerDuty uses individual human feedback responses on production traces to identify where its agents perform badly or well and to build out its datasets from that.": 1
+ },
+ "version": "insight-verify-v4"
+}

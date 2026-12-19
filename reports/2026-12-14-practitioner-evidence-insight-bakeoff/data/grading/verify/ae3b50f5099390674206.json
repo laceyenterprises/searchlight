@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "0f45da7df8e3404d",
+ "resolved_url": "https://www.intercom.com/help/en/articles/16295106-using-monitors-to-find-and-fix-fin-answer-issues",
+ "url": "https://www.intercom.com/help/en/articles/16295106-using-monitors-to-find-and-fix-fin-answer-issues",
+ "verdicts": {
+  "Intercom Monitors can evaluate conversations using a random sample or targeted conversations based on low customer-experience scores, repeated escalations, or answer-quality signals.": 1
+ },
+ "version": "insight-verify-v4"
+}

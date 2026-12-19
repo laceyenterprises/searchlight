@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "f338c3b36f1a2e00",
+ "resolved_url": "https://thebiotechtimes.com/editorial/ai-policy",
+ "url": "https://thebiotechtimes.com/editorial/ai-policy",
+ "verdicts": {
+  "AI must only be pointed at specific trusted sources chosen by an editor; it may not run open-ended searches, scrape unverified material or pick its own sources.": 1,
+  "At Level 3, The Biotech Times has a named editor fact-check the AI draft and sign off with little or no editing.": 1,
+  "At Levels 1 to 4, the policy prohibits inventing facts, statistics, named people or quotes.": 1,
+  "Contributed opinion pieces must carry the contributor's own words and argument, be Level 1 with AI used only for editing, and name the contributor; AI-drafted opinion arguments are not accepted.": 1,
+  "For AI-drafted news (Level 2), The Biotech Times has a named editor fact-check, edit and sign off on the AI draft, which the policy describes as its standard.": 1,
+  "For Level 2 AI-drafted news (the Biotech Times standard), the AI draft must come from source material an editor chose, and a named editor must fact-check it, edit as needed and sign off.": 1,
+  "For Level 3 articles, a named editor must fact-check the AI draft and sign off, with little or no editing.": 1,
+  "The Biotech Times assigns editorial responsibility for each piece to the named editor, and overall responsibility to Disrupts Media Limited.": 1,
+  "The Biotech Times assigns responsibility for what AI is asked to look at to the editor, who selects the trusted source material the AI drafts from.": 1,
+  "The Biotech Times discloses the reviewing editor's name in the on-article AI-level statement, e.g. 'fact-checked, edited and signed off by [Editor Name]'.": 1,
+  "The Biotech Times makes the editor responsible for the sources given to AI, and does not let AI choose its own sources.": 1,
+  "The Biotech Times requires a named human editor to review and approve every piece before publication, at every AI level from 0 to 4.": 1,
+  "The Biotech Times requires that no content be published without review and explicit sign-off by a named editor, at every AI level from 0 to 4.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,432 @@
+{
+ "arm_id": "tavily.search.raw",
+ "cell_sha": "9e49695f5cc0a70e",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Through LinkedIn organic content, we drove 500+ website signups, positioning TidyHire as a go-to platform for job seekers.",
+   "quote_found": true,
+   "resolved_url": "https://inboxpiratesconsulting.com/case-studies/500-marketing-qualified-leads-in-5-months-with-organic-linkedin-thought-leadership-webinars-hr-tech-saas-apac/",
+   "source_index": 1,
+   "text": "Inboxpirates Consulting reported that its organic LinkedIn content for TidyHire drove 500+ website signups.",
+   "url": "https://inboxpiratesconsulting.com/case-studies/500-marketing-qualified-leads-in-5-months-with-organic-linkedin-thought-leadership-webinars-hr-tech-saas-apac",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A single X long-form post from a CMO at a mid-market SaaS company generated more qualified leads last quarter than three months of that company’s LinkedIn output.",
+   "quote_found": true,
+   "resolved_url": "https://www.influencers-time.com/x-long-form-posts-the-b2b-thought-leadership-playbook/",
+   "source_index": 2,
+   "text": "A single X long-form post from a mid-market SaaS CMO reportedly generated more qualified leads in a quarter than three months of the company's LinkedIn output, without paid promotion.",
+   "url": "https://www.influencers-time.com/x-long-form-posts-the-b2b-thought-leadership-playbook",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Thought-leadership posts see up to 2–3x higher engagement than standard brand posts (LinkedIn’s internal 2024–2025 benchmarks).",
+   "quote_found": true,
+   "resolved_url": "https://growthwayadvertising.com/leveraging-linkedin-thought-leadership-ads-for-b2b-lead-generation/",
+   "source_index": 3,
+   "text": "The source says thought-leadership posts see up to 2–3x higher engagement than standard brand posts, citing LinkedIn's internal 2024–2025 benchmarks (engagement, not qualified leads).",
+   "url": "https://growthwayadvertising.com/leveraging-linkedin-thought-leadership-ads-for-b2b-lead-generation",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "businesses that maintain an active blog generate ***13× more leads*** on average and achieve higher ROI than those that don’t (HubSpot)",
+   "quote_found": true,
+   "resolved_url": "https://martal.ca/lead-generation-statistics-lb/",
+   "source_index": 5,
+   "text": "Per HubSpot data cited by Martal, businesses that maintain an active blog generate 13× more leads on average and achieve higher ROI than those that don't.",
+   "url": "https://martal.ca/lead-generation-statistics-lb",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "By establishing thought leadership, businesses build credibility and attract more qualified leads, ultimately increasing their chances of successful conversions.",
+   "quote_found": true,
+   "resolved_url": "https://s2wmedia.com/blog/b2b-lead-conversion",
+   "source_index": 7,
+   "text": "S2W Media states that thought leadership signals to potential customers that an organization is knowledgeable and trustworthy, building credibility and attracting more qualified leads.",
+   "url": "https://www.s2wmedia.com/blogs/b2b-lead-conversion",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "95% of hidden decision-makers say strong thought leadership makes them more receptive to sales and marketing outreach",
+   "quote_found": true,
+   "resolved_url": "https://c4solutionsllc.com/linkedin-thought-leadership-program/",
+   "source_index": 8,
+   "text": "The 2025 Edelman-LinkedIn B2B Thought Leadership Impact Report found that 95% of hidden decision-makers say strong thought leadership makes them more receptive to sales and marketing outreach.",
+   "url": "https://c4solutionsllc.com/linkedin-thought-leadership-program",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "about 20% will book a call or take the next step in the journey if you architect this right.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "TK Kader claims that about 20% of inbound leads generated from organic social posts with a link to an un-branded landing page will book a call or take the next step, if the funnel is architected correctly.",
+   "url": "https://www.linkedin.com/posts/tkkader_the-greatest-opportunity-for-b2b-marketers-activity-7509652570949185536-Dy4s",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Yes – indirectly and strategically. Thought leadership builds trust and credibility early in the buyer journey",
+   "quote_found": true,
+   "resolved_url": "https://www.cmoalliance.com/the-power-of-b2b-thought-leadership/",
+   "source_index": 10,
+   "text": "The CMO Alliance article says thought leadership generates leads indirectly and strategically, influencing pipeline rather than acting as a direct response channel.",
+   "url": "https://www.cmoalliance.com/the-power-of-b2b-thought-leadership",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "500+ Marketing Qualified Leads in 5 months with Organic Linkedin Thought Leadership & Webinars | HR Tech SaaS | APAC",
+   "quote_found": true,
+   "resolved_url": "https://inboxpiratesconsulting.com/case-studies/500-marketing-qualified-leads-in-5-months-with-organic-linkedin-thought-leadership-webinars-hr-tech-saas-apac/",
+   "source_index": 1,
+   "text": "The Inboxpirates case study for TidyHire (an HR tech SaaS in APAC) is titled as producing 500+ marketing qualified leads in 5 months through organic LinkedIn thought leadership and webinars.",
+   "url": "https://inboxpiratesconsulting.com/case-studies/500-marketing-qualified-leads-in-5-months-with-organic-linkedin-thought-leadership-webinars-hr-tech-saas-apac",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Just 2,800 words on pricing strategy, posted natively and left to compound.",
+   "quote_found": true,
+   "resolved_url": "https://www.influencers-time.com/x-long-form-posts-the-b2b-thought-leadership-playbook/",
+   "source_index": 2,
+   "text": "The CMO's high-performing X post was a roughly 2,800-word native post on pricing strategy.",
+   "url": "https://www.influencers-time.com/x-long-form-posts-the-b2b-thought-leadership-playbook",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Leads tend to be higher intent, especially for niche or high-ticket markets like SaaS, consulting, HR tech, and financial services.",
+   "quote_found": true,
+   "resolved_url": "https://growthwayadvertising.com/leveraging-linkedin-thought-leadership-ads-for-b2b-lead-generation/",
+   "source_index": 3,
+   "text": "The source claims leads from thought leadership ads tend to be higher intent, especially in niche or high-ticket markets such as SaaS, consulting, HR tech, and financial services (this concerns paid ads, not organic posts).",
+   "url": "https://growthwayadvertising.com/leveraging-linkedin-thought-leadership-ads-for-b2b-lead-generation",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "B2B companies with blogs get **67% more leads than those without** (BloggingWizard). That figure (from a Marketo study)",
+   "quote_found": true,
+   "resolved_url": "https://martal.ca/lead-generation-statistics-lb/",
+   "source_index": 5,
+   "text": "A Marketo study cited via BloggingWizard found B2B companies with blogs get 67% more leads than those without.",
+   "url": "https://martal.ca/lead-generation-statistics-lb",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "3. Number of leads: Evaluate thought leadership impact on lead conversion by tracking generated leads.",
+   "quote_found": true,
+   "resolved_url": "https://s2wmedia.com/blog/b2b-lead-conversion",
+   "source_index": 7,
+   "text": "S2W Media recommends tracking the number of generated leads to evaluate the impact of thought leadership on lead conversion, but reports no specific figures.",
+   "url": "https://www.s2wmedia.com/blogs/b2b-lead-conversion",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "55% use thought leadership content to evaluate vendors",
+   "quote_found": true,
+   "resolved_url": "https://c4solutionsllc.com/linkedin-thought-leadership-program/",
+   "source_index": 8,
+   "text": "The 2025 Edelman-LinkedIn report found that 55% of hidden decision-makers use thought leadership content to evaluate vendors.",
+   "url": "https://c4solutionsllc.com/linkedin-thought-leadership-program",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "now you've got a steady flow of inbound leads that is attracting your ICP well before they've got a vendor of choice.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "TK Kader says the playbook of mobilizing executives and salespeople to post organic thought-leadership content produces a steady flow of inbound leads that attract the ICP before they have chosen a vendor.",
+   "url": "https://www.linkedin.com/posts/tkkader_the-greatest-opportunity-for-b2b-marketers-activity-7509652570949185536-Dy4s",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It often influences pipeline rather than acting as a direct response channel.",
+   "quote_found": true,
+   "resolved_url": "https://www.cmoalliance.com/the-power-of-b2b-thought-leadership/",
+   "source_index": 10,
+   "text": "The CMO Alliance article says thought leadership often influences pipeline rather than acting as a direct response channel, so direct attribution of qualified leads is limited.",
+   "url": "https://www.cmoalliance.com/the-power-of-b2b-thought-leadership",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we executed targeted outreach for three high-impact webinars over eight months, each attracting 200 to 500 live attendees",
+   "quote_found": true,
+   "resolved_url": "https://inboxpiratesconsulting.com/case-studies/500-marketing-qualified-leads-in-5-months-with-organic-linkedin-thought-leadership-webinars-hr-tech-saas-apac/",
+   "source_index": 1,
+   "text": "Inboxpirates reported that targeted outreach for three TidyHire webinars over eight months drew 200 to 500 live attendees each.",
+   "url": "https://inboxpiratesconsulting.com/case-studies/500-marketing-qualified-leads-in-5-months-with-organic-linkedin-thought-leadership-webinars-hr-tech-saas-apac",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Nobody clicks a link inside a 3,000-word post and converts on a demo form five minutes later.",
+   "quote_found": true,
+   "resolved_url": "https://www.influencers-time.com/x-long-form-posts-the-b2b-thought-leadership-playbook/",
+   "source_index": 2,
+   "text": "The article says the primary value of long-form thought leadership rarely appears in attribution models, because readers do not click a link in a long post and convert on a demo form minutes later.",
+   "url": "https://www.influencers-time.com/x-long-form-posts-the-b2b-thought-leadership-playbook",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CTRs often outperform Sponsored Content because the tone feels human.",
+   "quote_found": true,
+   "resolved_url": "https://growthwayadvertising.com/leveraging-linkedin-thought-leadership-ads-for-b2b-lead-generation/",
+   "source_index": 3,
+   "text": "The source claims click-through rates for LinkedIn Thought Leadership Ads often outperform Sponsored Content because the tone feels more human.",
+   "url": "https://growthwayadvertising.com/leveraging-linkedin-thought-leadership-ads-for-b2b-lead-generation",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posting as frequently as *15 blog posts per month* can yield around **1,200 new leads per month** according to one analysis (Warmly.ai)",
+   "quote_found": true,
+   "resolved_url": "https://martal.ca/lead-generation-statistics-lb/",
+   "source_index": 5,
+   "text": "One analysis (Warmly.ai) reported that publishing about 15 blog posts per month can yield around 1,200 new leads per month.",
+   "url": "https://martal.ca/lead-generation-statistics-lb",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Track customer feedback, content downloads, and social media shares to understand thought leadership reach and impact on lead conversion.",
+   "quote_found": true,
+   "resolved_url": "https://s2wmedia.com/blog/b2b-lead-conversion",
+   "source_index": 7,
+   "text": "S2W Media suggests measuring thought leadership reach and conversion impact through customer feedback, content downloads, and social media shares.",
+   "url": "https://www.s2wmedia.com/blogs/b2b-lead-conversion",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "surveyed 3,484 business executives and found that 73% of decision-makers say thought leadership is a more trustworthy basis for judging a company’s capabilities than its marketing materials",
+   "quote_found": true,
+   "resolved_url": "https://c4solutionsllc.com/linkedin-thought-leadership-program/",
+   "source_index": 8,
+   "text": "The 2024 Edelman-LinkedIn B2B Thought Leadership Impact Report, surveying 3,484 business executives, found that 73% of decision-makers say thought leadership is a more trustworthy basis for judging a company's capabilities than its marketing materials.",
+   "url": "https://c4solutionsllc.com/linkedin-thought-leadership-program",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "are quietly scaling inbound leads, building trust, and delivering pipeline to the sales team.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "TK Kader reports that Demand Acquisition marketers running this organic and paid social playbook are quietly scaling inbound leads and delivering pipeline to sales.",
+   "url": "https://www.linkedin.com/posts/tkkader_the-greatest-opportunity-for-b2b-marketers-activity-7509652570949185536-Dy4s",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In 2026, the return on thought leadership is no longer traffic alone. It's **Pipeline Velocity**.",
+   "quote_found": true,
+   "resolved_url": "https://www.cmoalliance.com/the-power-of-b2b-thought-leadership/",
+   "source_index": 10,
+   "text": "The CMO Alliance article says the return on thought leadership in 2026 is measured in Pipeline Velocity rather than traffic alone.",
+   "url": "https://www.cmoalliance.com/the-power-of-b2b-thought-leadership",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "How We Generated $83,450 in pipeline and $23,850 in CLOSED Revenue from JUST 1 Linkedin Post (Adspend: $81.26).",
+   "quote_found": true,
+   "resolved_url": "https://inboxpiratesconsulting.com/case-studies/500-marketing-qualified-leads-in-5-months-with-organic-linkedin-thought-leadership-webinars-hr-tech-saas-apac/",
+   "source_index": 1,
+   "text": "Inboxpirates claims a single LinkedIn post generated $83,450 in pipeline and $23,850 in closed revenue on $81.26 of ad spend.",
+   "url": "https://inboxpiratesconsulting.com/case-studies/500-marketing-qualified-leads-in-5-months-with-organic-linkedin-thought-leadership-webinars-hr-tech-saas-apac",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Measure credibility signals instead of last-click conversions, and set that expectation with finance before you launch the program.",
+   "quote_found": true,
+   "resolved_url": "https://www.influencers-time.com/x-long-form-posts-the-b2b-thought-leadership-playbook/",
+   "source_index": 2,
+   "text": "The article characterizes the value of long-form X posts as reputational and relational, compounding slowly, so teams should measure credibility signals rather than last-click conversions.",
+   "url": "https://www.influencers-time.com/x-long-form-posts-the-b2b-thought-leadership-playbook",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sponsored Thought Leadership lets you boost posts written by executives, founders, subject-matter experts, or your company page.",
+   "quote_found": true,
+   "resolved_url": "https://growthwayadvertising.com/leveraging-linkedin-thought-leadership-ads-for-b2b-lead-generation/",
+   "source_index": 3,
+   "text": "The source states that Thought Leadership Ads let brands boost posts written by executives, founders, subject-matter experts, or the company page, linking authority to B2B lead generation.",
+   "url": "https://growthwayadvertising.com/leveraging-linkedin-thought-leadership-ads-for-b2b-lead-generation",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**70% of B2B marketers affirm that content marketing generates leads effectively** (DemandSage), and 58% believe it directly increases the quantity and quality of leads",
+   "quote_found": true,
+   "resolved_url": "https://martal.ca/lead-generation-statistics-lb/",
+   "source_index": 5,
+   "text": "70% of B2B marketers affirm that content marketing generates leads effectively, and 58% believe it directly increases the quantity and quality of leads (DemandSage).",
+   "url": "https://martal.ca/lead-generation-statistics-lb",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "by creating content relevant to the target audience, companies can increase visibility and drive more organic traffic to their website, resulting in more lead conversion.",
+   "quote_found": true,
+   "resolved_url": "https://s2wmedia.com/blog/b2b-lead-conversion",
+   "source_index": 7,
+   "text": "S2W Media says creating content relevant to the target audience increases visibility and organic traffic, which results in more lead conversion.",
+   "url": "https://www.s2wmedia.com/blogs/b2b-lead-conversion",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "To see whether the program is working, count branded search by the quarter.",
+   "quote_found": true,
+   "resolved_url": "https://c4solutionsllc.com/linkedin-thought-leadership-program/",
+   "source_index": 8,
+   "text": "C4 Solutions suggests tracking branded search by the quarter as a way to see whether its LinkedIn thought leadership program is working, rather than reporting qualified-lead figures.",
+   "url": "https://c4solutionsllc.com/linkedin-thought-leadership-program",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Showing the real breakdown pulled in more founders than any cold list.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A commenter reported that posting the specific operational bugs that broke their team's week pulled in more founders than any cold outbound list.",
+   "url": "https://www.linkedin.com/posts/tkkader_the-greatest-opportunity-for-b2b-marketers-activity-7509652570949185536-Dy4s",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "commercial indicators (pipeline influence, deal velocity, win rates)",
+   "quote_found": true,
+   "resolved_url": "https://www.cmoalliance.com/the-power-of-b2b-thought-leadership/",
+   "source_index": 10,
+   "text": "The CMO Alliance article lists commercial indicators for measuring thought leadership: pipeline influence, deal velocity, and win rates.",
+   "url": "https://www.cmoalliance.com/the-power-of-b2b-thought-leadership",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Instead of solely featuring Tidyhire tool videos, we began posting insightful content aligning with recruiters’ interests under each executive’s personal brand.",
+   "quote_found": true,
+   "resolved_url": "https://inboxpiratesconsulting.com/case-studies/500-marketing-qualified-leads-in-5-months-with-organic-linkedin-thought-leadership-webinars-hr-tech-saas-apac/",
+   "source_index": 1,
+   "text": "TidyHire's approach posted content aligned with recruiters' interests under each executive's personal brand rather than only product tool videos, using a 'Hook Hook Jab' framework.",
+   "url": "https://inboxpiratesconsulting.com/case-studies/500-marketing-qualified-leads-in-5-months-with-organic-linkedin-thought-leadership-webinars-hr-tech-saas-apac",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "this is a brand-equity play, closer to what Sprout Social’s industry benchmarking classifies as awareness-stage content, not a direct-response channel.",
+   "quote_found": true,
+   "resolved_url": "https://www.influencers-time.com/x-long-form-posts-the-b2b-thought-leadership-playbook/",
+   "source_index": 2,
+   "text": "The article classifies long-form X posts as a brand-equity, awareness-stage play rather than a direct-response channel, so CFOs should not expect a hard cost-per-lead figure.",
+   "url": "https://www.influencers-time.com/x-long-form-posts-the-b2b-thought-leadership-playbook",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A vast **91% of B2B marketers use content marketing** in some form, and **74% say it’s effective for generating leads** (Power Digital).",
+   "quote_found": true,
+   "resolved_url": "https://martal.ca/lead-generation-statistics-lb/",
+   "source_index": 5,
+   "text": "74% of B2B marketers say content marketing is effective for generating leads, and 91% use it in some form (Power Digital).",
+   "url": "https://martal.ca/lead-generation-statistics-lb",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "KPIs such as email opens, click-throughs, and social media engagements evaluate thought leadership impact on lead conversion.",
+   "quote_found": true,
+   "resolved_url": "https://s2wmedia.com/blog/b2b-lead-conversion",
+   "source_index": 7,
+   "text": "S2W Media lists email opens, click-throughs, and social media engagements as KPIs for evaluating thought leadership's impact on lead conversion.",
+   "url": "https://www.s2wmedia.com/blogs/b2b-lead-conversion",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Don't optimize for Likes. Optimize for Inbound Leads.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "TK Kader advises optimizing organic posts for inbound leads rather than likes, using a subtle link to an un-branded landing page instead of 'comment guide' calls to action, which attract freebie seekers.",
+   "url": "https://www.linkedin.com/posts/tkkader_the-greatest-opportunity-for-b2b-marketers-activity-7509652570949185536-Dy4s",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By the time they speak to sales, they are often already 60-70% through the decision process.",
+   "quote_found": true,
+   "resolved_url": "https://www.cmoalliance.com/the-power-of-b2b-thought-leadership/",
+   "source_index": 10,
+   "text": "The CMO Alliance article says B2B buyers are often 60-70% through the decision process before speaking to sales.",
+   "url": "https://www.cmoalliance.com/the-power-of-b2b-thought-leadership",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Executive-voice posts get more organic reach and trust, per most social teams’ internal data",
+   "quote_found": true,
+   "resolved_url": "https://www.influencers-time.com/x-long-form-posts-the-b2b-thought-leadership-playbook/",
+   "source_index": 2,
+   "text": "Most social teams' internal data reportedly show executive-voice posts get more organic reach and trust.",
+   "url": "https://www.influencers-time.com/x-long-form-posts-the-b2b-thought-leadership-playbook",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It costs **62% less than traditional marketing** on a per-lead basis (DemandSage).",
+   "quote_found": true,
+   "resolved_url": "https://martal.ca/lead-generation-statistics-lb/",
+   "source_index": 5,
+   "text": "Content marketing is reported to cost 62% less than traditional marketing on a per-lead basis (DemandSage).",
+   "url": "https://martal.ca/lead-generation-statistics-lb",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they move from awareness to decision significantly faster – often eliminating weeks of repetitive vendor education.",
+   "quote_found": true,
+   "resolved_url": "https://www.cmoalliance.com/the-power-of-b2b-thought-leadership/",
+   "source_index": 10,
+   "text": "The CMO Alliance article says that when prospects already recognise a vendor's perspective, they move from awareness to decision faster, often eliminating weeks of vendor education.",
+   "url": "https://www.cmoalliance.com/the-power-of-b2b-thought-leadership",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The **Content Marketing Institute found 80% of B2B businesses use content marketing to generate leads** (BloggingWizard)",
+   "quote_found": true,
+   "resolved_url": "https://martal.ca/lead-generation-statistics-lb/",
+   "source_index": 5,
+   "text": "The Content Marketing Institute found 80% of B2B businesses use content marketing to generate leads, making it the second-most used lead gen channel after email.",
+   "url": "https://martal.ca/lead-generation-statistics-lb",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "detailed content (research reports, how-to guides, case studies) weeds out casual visitors and draws in serious prospects looking to solve a problem.",
+   "quote_found": true,
+   "resolved_url": "https://martal.ca/lead-generation-statistics-lb/",
+   "source_index": 5,
+   "text": "Martal states that detailed content such as research reports, how-to guides and case studies weeds out casual visitors and draws in serious prospects for complex or high-ticket solutions.",
+   "url": "https://martal.ca/lead-generation-statistics-lb",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q15"
+}

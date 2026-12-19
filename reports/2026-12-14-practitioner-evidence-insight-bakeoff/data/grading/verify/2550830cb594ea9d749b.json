@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "d02173daa53fc166",
+ "resolved_url": "https://www.cjr.org/analysis/can-ai-tools-meet-journalistic-standards.php",
+ "url": "http://cjr.org/analysis/can-ai-tools-meet-journalistic-standards.php",
+ "verdicts": {
+  "A fake Sports Illustrated byline, Drew Ortiz, had a headshot that was an AI-generated image available for purchase on the site Generated Photos.": 1,
+  "Sports Illustrated published stories in late 2023 that were bylined to people who did not exist, as noticed by the tech site Futurism.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,123 @@
+{
+ "arm_id": "brave.answers",
+ "cell_sha": "98617def79fa73e4",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Weekly output rose from 4 to 7 articles (+75%) with no added headcount",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "GenWrite's content team increased weekly output from 4 to 7 articles (+75%) with no added headcount.",
+   "url": "https://genwrite.co/blog/what-actually-happens-to-your-editorial-team-after-a-month-with-an-automated-content-creation-tool",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "average drafting time fell from 6.5 to 1.8 hours",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "GenWrite's team cut average drafting time from 6.5 to 1.8 hours per article.",
+   "url": "https://genwrite.co/blog/what-actually-happens-to-your-editorial-team-after-a-month-with-an-automated-content-creation-tool",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "cost per article from $240 to $178",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "GenWrite's team reduced cost per article from $240 to $178.",
+   "url": "https://genwrite.co/blog/what-actually-happens-to-your-editorial-team-after-a-month-with-an-automated-content-creation-tool",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "end-to-end improvement was only ~40% because human fact-checking and tone review still applied",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The GenWrite team found end-to-end improvement was only about 40% because human fact-checking and tone review still applied.",
+   "url": "https://genwrite.co/blog/what-actually-happens-to-your-editorial-team-after-a-month-with-an-automated-content-creation-tool",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Shifted from 12 to 30 blog posts per client per month while adding quarterly audits and monthly SEO reviews",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "A mid-market agency increased output from 12 to 30 blog posts per client per month while adding quarterly audits and monthly SEO reviews.",
+   "url": "https://marketrithm.com/insights/ai-editorial-workflows-that-protect-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Per-article time dropped from ~5 hours to ~2 hours.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The mid-market agency's per-article time dropped from about 5 hours to about 2 hours.",
+   "url": "https://marketrithm.com/insights/ai-editorial-workflows-that-protect-quality",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Teams producing long-form pillar content with AI publish 42% more pieces per month (Firewire Digital 2026)",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Teams producing long-form pillar content with AI publish 42% more pieces per month (Firewire Digital 2026).",
+   "url": "https://www.aiplusinfo.com/blog/how-ai-is-changing-content-writing-and-production/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "writers following prompt-first workflows report doubling of throughput (Deloitte 2026)",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Writers following prompt-first workflows report doubling of throughput (Deloitte 2026).",
+   "url": "https://www.aiplusinfo.com/blog/how-ai-is-changing-content-writing-and-production/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "only 34% of organizations have redesigned workflows around AI",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Only 34% of organizations have redesigned workflows around AI.",
+   "url": "https://www.aiplusinfo.com/blog/how-ai-is-changing-content-writing-and-production/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Editors save ~11 hours per week per writer (Arvow 2026)",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Editors save about 11 hours per week per writer (Arvow 2026).",
+   "url": "https://www.aiplusinfo.com/blog/how-ai-is-changing-content-writing-and-production/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "43% of AI draft review time is devoted to accuracy checking",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "43% of AI draft review time is devoted to accuracy checking, the largest single editorial demand.",
+   "url": "https://writebros.ai/resources/ai-draft-review-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Teams that scaled drafting without scaling verification saw quadrupled verification loads at flat capacity.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Teams that scaled drafting without scaling verification saw verification loads quadruple at flat capacity.",
+   "url": "https://truestandard.ai/blog/why-ai-made-writing-faster-but-publishing-slower",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q01",
+ "render": {
+  "chars_in": 1813,
+  "chars_out": 1813,
+  "citations_mapped": 8,
+  "citations_unmapped": 0,
+  "renderer": "brave-answers"
+ },
+ "render_sha": "0931c55b3e3b6478"
+}

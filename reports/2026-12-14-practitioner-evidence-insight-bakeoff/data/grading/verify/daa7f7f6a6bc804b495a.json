@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: http_503",
+ "digest": "b2b56237bdfce8c3",
+ "resolved_url": "https://docskoala.com/answers/documentation-metrics-to-track",
+ "url": "https://docskoala.com/answers/documentation-metrics-to-track",
+ "verdicts": {
+  "Deflection is defined as the share of help-center sessions that resolve the reader's question without a support ticket, and is described as the closest proxy for whether the docs did their job.": null,
+  "DocsKoala lists article helpfulness votes as a documentation metric showing whether a specific article resolves the reader's question.": null,
+  "DocsKoala lists failed searches (queries that return no useful article) as a documentation metric that reveals content gaps.": null,
+  "DocsKoala recommends pairing a traffic number with an outcome metric such as helpfulness or deflection before drawing conclusions.": null,
+  "Page views alone cannot show whether a document is working, because a high-traffic page may be the best article or the worst point of friction.": null,
+  "Time-to-update, the lag between a release shipping and the affected article updating, is described as a leading indicator that predicts falling helpfulness and rising failed searches a few weeks later.": null
+ },
+ "version": "insight-verify-v4"
+}

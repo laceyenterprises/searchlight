@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "af1eb55d43a9549a",
+ "resolved_url": "https://www.clickminded.com/social-media-benchmarks/",
+ "url": "https://www.clickminded.com/social-media-benchmarks/",
+ "verdicts": {
+  "Buffer found that replying to comments raised engagement by about 30% on LinkedIn, 21% on Instagram, 9% on Facebook and 8% on X.": 1,
+  "Buffer's 2026 engagement study reports a median engagement rate by reach of about 6.2% for LinkedIn in 2025 data.": 1,
+  "Engagement rate calculated by followers penalizes large accounts and ignores who saw the post.": 1,
+  "Rival IQ / Quid report median engagement per post by followers of 0.30% for Instagram and 2.01% for TikTok in 2026, across all brand accounts rather than by size tier.": 1,
+  "Smaller accounts usually have higher engagement rates and faster percentage growth than larger ones.": 1,
+  "The benchmark table lists LinkedIn as not covered in Rival IQ / Quid's 2026 report and not in Socialinsider's main report for engagement by followers, so no follower-based LinkedIn rate is given.": 1,
+  "The page says smaller accounts usually have higher engagement rates, and illustrates that a founder with 4,000 relevant LinkedIn followers can beat a brand page with 80,000 passive followers on rate; no numeric rates by account size are given.": 1
+ },
+ "version": "insight-verify-v4"
+}

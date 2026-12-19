@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "34a2e70acdcefe34",
+ "resolved_url": "https://arxiv.org/html/2612.09314",
+ "url": "https://arxiv.org/html/2612.09314",
+ "verdicts": {
+  "A naive same-developer comparison would make teams appear to cut failure reports by 33% of their mean rate.": 1,
+  "In a field test of 45,471 episodes by 463 developers, delegated episodes had 1.8 percentage points fewer failure reports (20% of the 8.8% sample mean) than comparable solo episodes.": 1,
+  "Tasks begun alone and scored through two attempts are resolved 3.9 pp more often than starts with one delegated attempt; delegation buys about one fewer failure report per 54 tasks.": 1,
+  "The delegated-vs-solo gap holds in matched comparisons within sessions and at equal bins of time, agent steps or tokens, and against a lone agent the developer asks again.": 0
+ },
+ "version": "insight-verify-v4"
+}

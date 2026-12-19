@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "2fd1de868d36ee30",
+ "resolved_url": "https://notes.kodekloud.com/docs/Fundamentals-of-RAG/Document-Processing-and-Chunking/Chunking-Strategies-Explained/page",
+ "url": "https://notes.kodekloud.com/docs/Fundamentals-of-RAG/Document-Processing-and-Chunking/Chunking-Strategies-Explained/page",
+ "verdicts": {
+  "Header/Markdown splitting uses document structure such as Markdown H1/H2/H3 headings to keep headings and their content together.": 1,
+  "The KodeKloud article recommends that Markdown knowledge bases be split by header first, then split recursively or by sentence inside large sections.": 1,
+  "The KodeKloud article says header/Markdown splitting is excellent for technical docs, API references, and knowledge bases because it preserves hierarchy and section context, but it reports no measured retrieval accuracy effect.": 1,
+  "The KodeKloud chunking guide describes Header/Markdown splitting as using document structure (Markdown H1/H2/H3 or other structured headings) to keep headings and their content together, but it reports no measured retrieval-accuracy effect.": 1,
+  "The KodeKloud chunking guide qualitatively states that header-based splitting is excellent for technical docs, API references, and knowledge bases because it preserves hierarchy and section context; no numeric accuracy figure is given.": 1,
+  "The KodeKloud chunking guide recommends that for Markdown knowledge bases, header-based splitting be applied first, followed by recursive or sentence-level splitting inside large sections.": 1,
+  "The KodeKloud chunking guide suggests a hybrid approach in which header splitting isolates sections, then recursive or semantic splitting is applied within each section.": 1,
+  "The article suggests a hybrid approach: header splitting isolates sections, then recursive or semantic splitting is applied within each section.": 1
+ },
+ "version": "insight-verify-v4"
+}

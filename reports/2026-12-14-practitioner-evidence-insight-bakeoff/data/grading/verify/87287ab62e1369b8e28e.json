@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "8f5da92f6f0ded77",
+ "resolved_url": "https://www.getguru.com/features/verification",
+ "url": "https://www.getguru.com/features/verification",
+ "verdicts": {
+  "Every Guru Card carries a verification status plus a timestamp and an assigned verifier.": 1,
+  "Guru Cards have a review schedule of weekly, monthly, quarterly, yearly, or a specific date.": 1,
+  "Guru has an auto-archive queue where unverified, unused Cards can be reviewed, verified or archived in bulk by Admins and Workspace Owners.": 1,
+  "Guru's verifier is an individual or group responsible for accuracy, and Guru uses AI to suggest the best verifier based on who created or last updated the content.": 1
+ },
+ "version": "insight-verify-v4"
+}

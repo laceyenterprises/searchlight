@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "2d3723c3df5c0b13",
+ "resolved_url": "https://ai.rud.is/posts/observatory/",
+ "url": "https://ai.rud.is/posts/observatory/",
+ "verdicts": {
+  "ai.rud.is counted 314,201 Fediverse requests, largely from link-preview fetching.": 0,
+  "ai.rud.is's RSS generated 66,294 requests from 1,736 reader IPs.": 0,
+  "ai.rud.is's all-time external referrers were led by Google at 3,518, Kagi 1,436, Reddit 623, Twitter 406 and Hacker News 395.": 0
+ },
+ "version": "insight-verify-v4"
+}

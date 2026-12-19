@@ -1,0 +1,165 @@
+{
+ "arm_id": "perplexity.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 12
+    }
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:40:55.477011Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1786,
+   "chars_kept": 1785,
+   "clip": true,
+   "published": "2026-11-03",
+   "sha256": null,
+   "sha256_kept": "536ba910004f24e8f43e5a17352360b6cf33fe38919e204f7778f5d9b8262808",
+   "title": "Chunking for RAG: Tutorial with Examples | DevTutorials",
+   "url": "https://www.devtutorials.ai/learn/rag/document-processing/chunking"
+  },
+  {
+   "chars_delivered": 1968,
+   "chars_kept": 1987,
+   "clip": false,
+   "published": "2026-02-07",
+   "sha256": null,
+   "sha256_kept": "c270c322524a76e883f027c7d75494658c72faf2c103a7c389cf67ff3390f8c1",
+   "title": "Chunk Documents - Azure AI Search",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents"
+  },
+  {
+   "chars_delivered": 882,
+   "chars_kept": 889,
+   "clip": false,
+   "published": "2026-07-23",
+   "sha256": null,
+   "sha256_kept": "6a2dab6893f9264ea5c0b97d59f43a7c9d4fd67c7a5e64c4ffe6180863456a08",
+   "title": "How to Chunk Documents for RAG (Sizes, Overlap, and What Actually Works)",
+   "url": "https://opusjake.ai/blog/how-to-chunk-documents-for-rag"
+  },
+  {
+   "chars_delivered": 909,
+   "chars_kept": 916,
+   "clip": false,
+   "published": "2026-06-09",
+   "sha256": null,
+   "sha256_kept": "c167fd93f5d86e3067d724485eed8d71fed828f1c081d96152a01c17d30ce5fd",
+   "title": "Chunking Strategies Explained - KodeKloud",
+   "url": "https://notes.kodekloud.com/docs/Fundamentals-of-RAG/Document-Processing-and-Chunking/Chunking-Strategies-Explained/page"
+  },
+  {
+   "chars_delivered": 485,
+   "chars_kept": 504,
+   "clip": false,
+   "published": "2026-04-23",
+   "sha256": null,
+   "sha256_kept": "5d52b4f580fb7e5c8a15c788befbe480deae14d0b08c0f6906561a5b772bc964",
+   "title": "Chunking Best Practices for DigitalOcean Knowledge Base Indexing",
+   "url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies/"
+  },
+  {
+   "chars_delivered": 908,
+   "chars_kept": 927,
+   "clip": false,
+   "published": "2026-11-04",
+   "sha256": null,
+   "sha256_kept": "6d05f83abea2e878390b7dd00a2d5cfc14b71d2eaf0fac9b139dc9db440f8a86",
+   "title": "What is Document Chunking? Web Data Glossary",
+   "url": "https://brightdata.es/glossary/document-chunking"
+  },
+  {
+   "chars_delivered": 549,
+   "chars_kept": 572,
+   "clip": false,
+   "published": "2026-01-27",
+   "sha256": null,
+   "sha256_kept": "96edddd5d522b21f4cf69c92b5d9241267d188ba27ffd5849c4d33bdbf49037b",
+   "title": "Chunking in RAG: A Guide to IBM's Architecture",
+   "url": "https://www.ibm.com/think/architectures/rag-cookbook/chunking"
+  },
+  {
+   "chars_delivered": 545,
+   "chars_kept": 568,
+   "clip": false,
+   "published": "2026-05-14",
+   "sha256": null,
+   "sha256_kept": "9d528621167caf1bad9612d9fa756bea7c89ce20aebe17340c4e2c68857c10a4",
+   "title": "PDF chunking strategies for RAG: page, heading, and semantic compared",
+   "url": "https://pdfmux.com/blog/pdf-chunking-strategies-rag/"
+  },
+  {
+   "chars_delivered": 639,
+   "chars_kept": 658,
+   "clip": false,
+   "published": "2026-02-14",
+   "sha256": null,
+   "sha256_kept": "a6db6f31f31892cffb481f2310b782cfe28f82995272a0f60469ad82b2c3b78d",
+   "title": "We Benchmarked 7 Chunking Strategies. Most 'Best Practice' Advice Was Wrong.",
+   "url": "https://www.reddit.com/r/Rag/comments/1r47duk/we_benchmarked_7_chunking_strategies_most_best/"
+  },
+  {
+   "chars_delivered": 437,
+   "chars_kept": 460,
+   "clip": false,
+   "published": "2026-10-31",
+   "sha256": null,
+   "sha256_kept": "d6509640eb0f0db62cb5586e0ef509d8a86ed8fa0434d3d5e9d3c83ec975f478",
+   "title": "Chunking Strategies for RAG, with Examples",
+   "url": "https://datadank.com/rag/chunking-strategies/"
+  }
+ ],
+ "latency_ms": 419.2,
+ "notices": null,
+ "profile_sha256": "7e817e31630bb738f2ace1e04eb7025aa9fa6728ca4bb1b285cc7f1c94a240cd",
+ "question_id": "Q16",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "section heading chunking retrieval accuracy knowledge base",
+    "structure-aware chunking headings RAG recall benchmark",
+    "heading-based document splitting versus fixed-size chunking"
+   ],
+   "search_after_date_filter": "12/14/2025",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "dcec11be70ec432a98d03081e0bf14bf",
+ "response": {
+  "chars": 13072,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:40:55.057765Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

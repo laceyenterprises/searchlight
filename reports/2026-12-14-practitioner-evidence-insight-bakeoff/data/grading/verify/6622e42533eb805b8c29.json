@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "5f473f3586edbc7c",
+ "resolved_url": "https://getdx.com/blog/developer-productivity-metrics/",
+ "url": "https://getdx.com/blog/developer-productivity-metrics",
+ "verdicts": {
+  "Booking.com combined merge rate data with developer satisfaction surveys to validate its measured 16% AI productivity lift.": 1,
+  "The DX article describes a pairing of system metrics with developer-reported experience data as the approach most effective teams use to measure developer productivity.": 1,
+  "The DX article warns that lines of code, hours logged, and tickets closed do not show whether engineering creates strategic value, so metrics must tie to business impact.": 1
+ },
+ "version": "insight-verify-v4"
+}

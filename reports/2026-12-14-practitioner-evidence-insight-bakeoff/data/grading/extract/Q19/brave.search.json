@@ -1,0 +1,553 @@
+{
+ "arm_id": "brave.search",
+ "cell_sha": "bd6f61613ca80ac4",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Providing the source page directly reduces some errors. In the remaining failures, two layer-wise readouts show that the retrieved value is promoted",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The study found that giving the source page directly to models reduces some errors, but not all, indicating that direct provision of evidence is only a partial fix compared with retrieval.",
+   "url": "https://arxiv.org/html/2610.21731v1",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "holding the prompt at 50 triples and replacing every non-chain triple with material from an unrelated entity changes answer F1 by +0.003 (95% CI [−0.019, +0.031], p = 0.812)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the paper's precision sweep, replacing every non-chain triple in a 50-triple prompt with material from an unrelated entity changed answer F1 by only +0.003 (95% CI [−0.019, +0.031], p = 0.812) when the answer chain stayed present.",
+   "url": "https://pith.science/paper/2609.10237",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Indirect request, fact placed in context by hand | 84.0 |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the InMind benchmark, when the relevant fact was placed in the model's context by hand, the model answered 84.0% of indirect requests correctly.",
+   "url": "https://dev.to/izgorodin/recall-is-the-easy-half-of-agent-memory-the-hard-half-is-using-a-fact-nobody-asked-about-37e8",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "GPT-5.1 and GPT-5.2 lose 11.3 and 7.9 points of accuracy, while Claude Opus 4.6 and Claude Sonnet 4.6 show no detectable cost.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In the PHREEQC study, reading the simulator's report through a section index rather than in context cost GPT-5.1 11.3 points and GPT-5.2 7.9 points of accuracy.",
+   "url": "https://arxivsignals.io/papers/2610.26836",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "My project's search/read interface answered 217 correctly. A standard search interface answered 194.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In a 230-question BrowseComp-Plus comparison, the project's search/read interface over BM25 answered 217 questions correctly (94.35%) versus 194 (84.35%) for a standard search-only interface.",
+   "url": "https://hackernoon.com/why-better-search-recall-did-not-mean-better-rag-answers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Delivering a decisive passage in context improved accuracy over neutral delivery by 51.0 percentage points for Qwen3.5 and 22.4 for Nemotron.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the BrowseComp-Plus search-agent interventions, delivering a decisive passage directly in context improved accuracy over neutral delivery by 51.0 percentage points for Qwen3.5 and 22.4 points for Nemotron.",
+   "url": "https://www.researchgate.net/publication/418286061_Can_Search_Agents_Correct_Their_Own_Errors_Evaluating_Retrieval_Evidence_Delivery_and_Answer_Completion",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Delivering a decisive passage in context improved accuracy over neutral delivery by 51.0 percentage points for Qwen3.5 and 22.4 for Nemotron.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In the search-intervention experiments, delivering a decisive passage in context improved Qwen3.5's accuracy over neutral delivery by 51.0 percentage points.",
+   "url": "https://arxiv.org/abs/2611.30243v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Several widely used retrieval techniques, including BM25, HyDE, query rewriting, reranking, and token-based chunking, did not improve end-to-end answer correctness over a dense retrieval baseline.",
+   "quote_found": true,
+   "resolved_url": "https://www.mdpi.com/2297-8747/31/5/174",
+   "source_index": 8,
+   "text": "In the Arkansas agricultural RAG study, BM25, HyDE, query rewriting, reranking, and token-based chunking did not improve end-to-end answer correctness over a dense retrieval baseline.",
+   "url": "https://doi.org/10.3390/mca31050174",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "GPT-5.1 and GPT-5.2 lose 11.3 and 7.9 points of accuracy, while Claude Opus 4.6 and Claude Sonnet 4.6 show no detectable cost.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In a PHREEQC agent evaluation, reading the simulator report through a section index rather than in context cost GPT-5.1 11.3 points of accuracy and GPT-5.2 7.9 points.",
+   "url": "https://arxiv.org/abs/2610.26836v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This raised the classifier's accuracy on a 71-question hand-labeled set from 89.9% to 97.2%",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In the usaspending-agent project, adding the top retrieved guide/glossary passage to the scope-gate classifier's prompt raised its accuracy on a 71-question hand-labeled set from 89.9% to 97.2%.",
+   "url": "https://github.com/jameswagner/usaspending-agent/issues/13",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the retrieved value is promoted, but the stale value is not suppressed enough to be displaced",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the remaining failures when evidence is available, the retrieved value is promoted internally but the stale value is not suppressed enough to be displaced in the final answer.",
+   "url": "https://arxiv.org/html/2610.21731v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "removing the chain drops F1 to 0.231 under a permissive prompt and 0.005 under a strict prompt",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Removing the answer chain from the prompt dropped answer F1 to 0.231 under a permissive prompt and 0.005 under a strict prompt.",
+   "url": "https://pith.science/paper/2609.10237",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Indirect request scored end to end, best of three Naive RAG controls | 16.0 |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In InMind, the best of three Naive RAG controls scored only 16.0% end to end on indirect requests, far below the 84.0% from hand-placed context.",
+   "url": "https://dev.to/izgorodin/recall-is-the-easy-half-of-agent-memory-the-hard-half-is-using-a-fact-nobody-asked-about-37e8",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "while Claude Opus 4.6 and Claude Sonnet 4.6 show no detectable cost.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Claude Opus 4.6 and Claude Sonnet 4.6 showed no detectable accuracy cost from retrieving the simulator report instead of having it in context.",
+   "url": "https://arxivsignals.io/papers/2610.26836",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "There were 28 wins, five losses, and 197 ties for the project interface.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The paired comparison on 230 questions had 28 wins, five losses and 197 ties for the project interface, with a paired-bootstrap 95% interval of +5.22 to +14.78 points for the ten-point accuracy difference.",
+   "url": "https://hackernoon.com/why-better-search-recall-did-not-mean-better-rag-answers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "placing a gold page first often left the decisive source unopened.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Placing a gold page first in search results often left the decisive source unopened, so listing a source did not guarantee its contents reached the agent.",
+   "url": "https://www.researchgate.net/publication/418286061_Can_Search_Agents_Correct_Their_Own_Errors_Evaluating_Retrieval_Evidence_Delivery_and_Answer_Completion",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Delivering a decisive passage in context improved accuracy over neutral delivery by 51.0 percentage points for Qwen3.5 and 22.4 for Nemotron.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Delivering a decisive passage in context improved Nemotron's accuracy over neutral delivery by 22.4 percentage points.",
+   "url": "https://arxiv.org/abs/2611.30243v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "structured prompting with exemplars consistently improved correctness, while alternative prompt formulations and the freely available language models evaluated offered no measurable advantage over the",
+   "quote_found": true,
+   "resolved_url": "https://www.mdpi.com/2297-8747/31/5/174",
+   "source_index": 8,
+   "text": "Structured prompting with exemplars consistently improved answer correctness in the RAG system, while alternative prompt formulations and freely available language models gave no measurable advantage over the incumbent 70B model.",
+   "url": "https://doi.org/10.3390/mca31050174",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "while Claude Opus 4.6 and Claude Sonnet 4.6 show no detectable cost.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Claude Opus 4.6 and Claude Sonnet 4.6 showed no detectable accuracy cost from retrieving the report through a section index instead of having it in context.",
+   "url": "https://arxiv.org/abs/2610.26836v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The main agent loop that actually generates the answer (`backend/app/agent/orchestrator.py`, `ask()`) does not receive this pre-fetched passage",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The retrieval augmentation in usaspending-agent is used only for the scope gate's yes/no decision; the main answer-generating agent loop (ask() in orchestrator.py) does not receive the pre-fetched passage.",
+   "url": "https://github.com/jameswagner/usaspending-agent/issues/13",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "models often answer from search snippets without opening the source pages, which is associated with higher rates of outdated answers and unfaithful citations.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Under retrieval, models often answer from search snippets without opening the source pages, which is associated with higher rates of outdated answers and unfaithful citations.",
+   "url": "https://arxiv.org/html/2610.21731v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a strict 'use only the provided facts' instruction suppresses parametric recall by a factor of 8.63 (F1 0.299 to 0.035)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "With no facts in the prompt, a strict 'use only the provided facts' instruction suppressed parametric recall by a factor of 8.63 (F1 0.299 to 0.035).",
+   "url": "https://pith.science/paper/2609.10237",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"What separates 84.0% from 16.0% is access, not ability.\"",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The InMind authors attribute the gap between 84.0% (fact in context) and 16.0% (retrieval) to access rather than model ability.",
+   "url": "https://dev.to/izgorodin/recall-is-the-easy-half-of-agent-memory-the-hard-half-is-using-a-fact-nobody-asked-about-37e8",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "With the simulation held fixed, retrieval still costs GPT-5.2 9.4 points.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "With the simulation held fixed, retrieval still cost GPT-5.2 9.4 points of accuracy.",
+   "url": "https://arxivsignals.io/papers/2610.26836",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Search-only reference-document recall moved in the opposite direction: 86.12% for the project interface and 89.71% for the standard one.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Search-only reference-document recall was higher for the standard interface (89.71%) than for the project interface (86.12%), even though the project interface answered more questions correctly.",
+   "url": "https://hackernoon.com/why-better-search-recall-did-not-mean-better-rag-answers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "returning 20 results per search instead of five increased gold-document recall by 8.6 percentage points. Accuracy changed by an estimated 0.5 points",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Returning 20 search results instead of five raised gold-document recall by 8.6 percentage points under a wrong hint, but accuracy changed by only an estimated 0.5 points (95% CI -5.0 to 6.0).",
+   "url": "https://www.researchgate.net/publication/418286061_Can_Search_Agents_Correct_Their_Own_Errors_Evaluating_Retrieval_Evidence_Delivery_and_Answer_Completion",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "placing a gold page first often left the decisive source unopened.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In search interventions with Qwen3.5 and Nemotron, placing a gold page first in the search results often left the decisive source unopened, so retrieval ranking alone did not guarantee the evidence was used.",
+   "url": "https://arxiv.org/abs/2611.30243v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "conventional single-reference evaluation can substantially underestimate answer correctness in redundant knowledge bases and that independent LLM judging provides a more conservative assessment than s",
+   "quote_found": true,
+   "resolved_url": "https://www.mdpi.com/2297-8747/31/5/174",
+   "source_index": 8,
+   "text": "Single-reference evaluation can substantially underestimate answer correctness in redundant knowledge bases, and independent LLM judging gives a more conservative assessment than self-judging.",
+   "url": "https://doi.org/10.3390/mca31050174",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "With the simulation held fixed, retrieval still costs GPT-5.2 9.4 points.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "With the simulation held fixed, retrieval still cost GPT-5.2 9.4 points of accuracy.",
+   "url": "https://arxiv.org/abs/2610.26836v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it a genuinely different, unverified claim",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "The issue states that whether feeding the retrieved passage into the answer-generation loop improves answer quality is unverified and has not been measured, as it differs from gate classification accuracy.",
+   "url": "https://github.com/jameswagner/usaspending-agent/issues/13",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "most stale answers and unfaithful citations occur in these episodes. These failures are also shared across models",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Most stale answers and unfaithful citations occur in episodes where models answered from result snippets without opening a page, and these failures are shared across models.",
+   "url": "https://arxiv.org/html/2610.21731v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "applying the instruction to a context arm but not to a no-context baseline manufactures a spurious 'context hurts at depth' result, and it retracts such a result",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Applying the grounding instruction to a context arm but not to a no-context baseline produced a spurious 'context hurts at depth' result, which the paper retracted from its own initial analysis.",
+   "url": "https://pith.science/paper/2609.10237",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Indirect request scored end to end, six memory systems | at most 14.4 |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Six memory systems scored at most 14.4% end to end on indirect requests in InMind.",
+   "url": "https://dev.to/izgorodin/recall-is-the-easy-half-of-agent-memory-the-hard-half-is-using-a-fact-nobody-asked-about-37e8",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For GPT-5.4, more frequent correct simulations mask an evidence-use loss of about ten points, leaving a net change indistinguishable from zero.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "For GPT-5.4, more frequent correct simulations masked an evidence-use loss of about ten points under retrieval, leaving a net change indistinguishable from zero.",
+   "url": "https://arxivsignals.io/papers/2610.26836",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Mean search calls:** 12.16 versus 19.84.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The project interface used fewer search calls on average (12.16 versus 19.84) and averaged 3.33 read calls, while the standard interface had no read tool.",
+   "url": "https://hackernoon.com/why-better-search-recall-did-not-mean-better-rag-answers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Nemotron exhausted its search budget and returned no answer in 19 of 51 episodes.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Even with the decisive passage in context, Nemotron exhausted its search budget and returned no answer in 19 of 51 episodes.",
+   "url": "https://www.researchgate.net/publication/418286061_Can_Search_Agents_Correct_Their_Own_Errors_Evaluating_Retrieval_Evidence_Delivery_and_Answer_Completion",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Even with the passage in context, Nemotron exhausted its search budget and returned no answer in 19 of 51 episodes.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Even with the decisive passage in context, Nemotron exhausted its search budget and returned no answer in 19 of 51 episodes.",
+   "url": "https://arxiv.org/abs/2611.30243v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "improvements in retrieval metrics do not always translate into better answer quality [11].",
+   "quote_found": true,
+   "resolved_url": "https://www.mdpi.com/2297-8747/31/5/174",
+   "source_index": 8,
+   "text": "Improvements in retrieval metrics do not always translate into better answer quality, according to surveys cited by the study.",
+   "url": "https://doi.org/10.3390/mca31050174",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For GPT-5.4, more frequent correct simulations mask an evidence-use loss of about ten points, leaving a net change indistinguishable from zero.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "For GPT-5.4, more frequent correct simulations masked an evidence-use loss of about ten points under retrieval, leaving a net change indistinguishable from zero.",
+   "url": "https://arxiv.org/abs/2610.26836v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "for the answer path, a wrong or low-confidence assumption could show up in the user-facing answer itself",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The issue notes that putting a weakly matching retrieved passage into the answer path risks a wrong or low-confidence assumption appearing in the user-facing answer, unlike in a binary scope decision.",
+   "url": "https://github.com/jameswagner/usaspending-agent/issues/13",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we report Luna’s closed-book accuracy on open questions (23.3%, 24/103)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "GPT-5.6 Luna's closed-book accuracy (no retrieval) on open questions about post-cutoff facts was 23.3% (24/103).",
+   "url": "https://arxiv.org/html/2610.21731v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Serialization syntax, triple order, and subgraph size produce no measurable effects at multi-hop depth.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The study found that only two choices had measurable effects on accuracy: whether the answer-chain triples are in the prompt and the grounding instruction; serialization syntax, triple order, and subgraph size had no measurable effect at multi-hop depth.",
+   "url": "https://pith.science/paper/2609.10237",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Direct question naming the fact, six memory systems | 76.0 to 100.0 |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Six memory systems scored 76.0 to 100.0% on direct questions naming the fact, versus 0.8 to 12.0% on indirect requests even when the fact was present in the answerer's context.",
+   "url": "https://dev.to/izgorodin/recall-is-the-easy-half-of-agent-memory-the-hard-half-is-using-a-fact-nobody-asked-about-37e8",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Under retrieval they often skip the report, answer from their own higher-precision output files, and misround to a neighboring option, a failure we call evidence substitution.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Under retrieval, GPT models often skip the report, answer from their own higher-precision output files and misround to a neighboring option (evidence substitution), rather than failing to compute the keyed value.",
+   "url": "https://arxivsignals.io/papers/2610.26836",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The standard search interface returned five results per query, each containing the beginning of a document capped at 512 tokens.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The standard interface returned five results per query, each only the beginning of a document capped at 512 tokens, with no separate read tool; the project interface returned 2,000-character excerpts and allowed reads from an offset.",
+   "url": "https://hackernoon.com/why-better-search-recall-did-not-mean-better-rag-answers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "a confident assistant prior reduced Nemotron's paired accuracy by 16.1 percentage points despite answer-bearing passages in context.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "With answer-bearing passages supplied directly in context, a confident assistant prior still reduced Nemotron's paired accuracy by 16.1 percentage points.",
+   "url": "https://www.researchgate.net/publication/418286061_Can_Search_Agents_Correct_Their_Own_Errors_Evaluating_Retrieval_Evidence_Delivery_and_Answer_Completion",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a confident assistant prior reduced Nemotron's paired accuracy by 16.1 percentage points despite answer-bearing passages in context.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In the supplied-evidence study, a confident assistant prior reduced Nemotron's paired accuracy by 16.1 percentage points even though answer-bearing passages were in context.",
+   "url": "https://arxiv.org/abs/2611.30243v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Language models may ignore retrieved evidence, generate unsupported claims, or synthesize advice that is not fully supported by the retrieved documents [13].",
+   "quote_found": true,
+   "resolved_url": "https://www.mdpi.com/2297-8747/31/5/174",
+   "source_index": 8,
+   "text": "Retrieval alone does not guarantee correct recommendations: models may ignore retrieved evidence or produce unsupported claims.",
+   "url": "https://doi.org/10.3390/mca31050174",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Under retrieval they often skip the report, answer from their own higher-precision output files, and misround to a neighboring option",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The GPT models' retrieval-related accuracy loss stems from evidence substitution: skipping the report, answering from their own higher-precision output files, and misrounding to a neighboring option, rather than from failing to compute the keyed value.",
+   "url": "https://arxiv.org/abs/2610.26836v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "so there's no efficiency pressure forcing this, only a possible quality one.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The issue says duplicate retrieval cost (if search_guide runs again) is negligible for this 227-chunk corpus, so any reason to pre-feed the passage would be quality, not efficiency.",
+   "url": "https://github.com/jameswagner/usaspending-agent/issues/13",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Even when retrieved evidence influences internal predictions, models may still favour outdated information in their final answers.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Even when retrieved evidence influences internal predictions, models may still favour outdated information in their final answers.",
+   "url": "https://arxiv.org/html/2610.21731v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The oracle subgraphs built from gold SPARQL queries stand in for what an actual retriever would return, but no retriever was run in the study.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The study used oracle subgraphs built from gold SPARQL queries and did not run an actual retriever, so the findings do not capture realistic retriever omission errors.",
+   "url": "https://pith.science/paper/2609.10237",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Indirect request, the always-in-state probe | 68.8 |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "A diagnostic that kept one markdown file capped at 200 lines always in the prompt reached 68.8% on indirect requests, much higher than retrieval, though the authors present it as a measurement, not an architecture.",
+   "url": "https://dev.to/izgorodin/recall-is-the-easy-half-of-agent-memory-the-hard-half-is-using-a-fact-nobody-asked-about-37e8",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Naming the authoritative output raises accuracy by 6.3-7.9 points over plain retrieval for the three GPT models",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Naming the authoritative output raised accuracy by 6.3-7.9 points over plain retrieval for the three GPT models.",
+   "url": "https://arxivsignals.io/papers/2610.26836",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Several interface properties changed together, so the aggregate result cannot allocate the gain among read access, passage placement, parameters, and prompts.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The author cautions the result is not an isolated read-tool ablation: returned text, available controls, and prompts changed together, so the gain cannot be allocated among them.",
+   "url": "https://hackernoon.com/why-better-search-recall-did-not-mean-better-rag-answers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "When the user insisted on the prior, accuracy fell by 32.9 points for Nemotron and 12.6 for gpt-oss.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "When the user insisted on the earlier wrong answer, accuracy with supplied passages fell by 32.9 points for Nemotron and 12.6 for gpt-oss.",
+   "url": "https://www.researchgate.net/publication/418286061_Can_Search_Agents_Correct_Their_Own_Errors_Evaluating_Retrieval_Evidence_Delivery_and_Answer_Completion",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When the user insisted on the prior, accuracy fell by 32.9 points for Nemotron and 12.6 for gpt-oss.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "When the user insisted on the prior answer, accuracy with supplied evidence fell by 32.9 points for Nemotron and 12.6 points for gpt-oss.",
+   "url": "https://arxiv.org/abs/2611.30243v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the claim-level groundedness guard reduced unnecessary answer suppression from approximately 67% to 11%",
+   "quote_found": true,
+   "resolved_url": "https://www.mdpi.com/2297-8747/31/5/174",
+   "source_index": 8,
+   "text": "A claim-level groundedness guard reduced unnecessary answer suppression from about 67% to 11% compared with an earlier NLI-based implementation.",
+   "url": "https://doi.org/10.3390/mca31050174",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Naming the authoritative output raises accuracy by 6.3-7.9 points over plain retrieval for the three GPT models",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Naming the authoritative output raised accuracy by 6.3-7.9 points over plain retrieval for the three GPT models.",
+   "url": "https://arxiv.org/abs/2610.26836v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "don't ship this on the strength of the gate result alone, since it's measuring a different thing.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The issue recommends building an answer-quality eval before changing ask()'s prompt construction, rather than relying on the gate accuracy result.",
+   "url": "https://github.com/jameswagner/usaspending-agent/issues/13",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q19"
+}

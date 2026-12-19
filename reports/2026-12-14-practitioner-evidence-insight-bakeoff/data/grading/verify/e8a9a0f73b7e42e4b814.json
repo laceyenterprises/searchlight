@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "3a14e0934f19d107",
+ "resolved_url": "https://dev.to/veduis/rag-chunking-strategies-that-actually-move-quality-22j8",
+ "url": "https://dev.to/veduis/rag-chunking-strategies-that-actually-move-quality-22j8",
+ "verdicts": {
+  "Heading-based splitting breaks down on documents with fake structure, such as PDFs converted to markdown where every line became a heading, OCR output, and div-heavy web pages.": 1,
+  "Heading-path prefixes improve retrieval because the embedding encodes what the text is about, not just what it says.": 1,
+  "Prepending the heading path to chunk text before embedding fixed a client system where 40 percent of failed lookups were orphan chunks.": 1,
+  "Structure-based (heading) splitting keeps each markdown section intact, recursively splits oversized sections, and records the heading path.": 1,
+  "The article reports no measured retrieval accuracy figure for splitting knowledge-base articles by section heading; it only recommends structure-based splitting as the best default for knowledge bases, documentation, and wikis.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "2308459b8e5f1a3e",
+ "resolved_url": "https://arxiv.org/html/2512.04123v4",
+ "url": "https://arxiv.org/html/2512.04123v4#S7.SS2",
+ "verdicts": {
+  "MAP notes real-world agents often lack fast automated correctness signals (e.g., insurance feedback via delayed financial losses), which is linked to heavy human evaluation.": 1
+ },
+ "version": "insight-verify-v4"
+}

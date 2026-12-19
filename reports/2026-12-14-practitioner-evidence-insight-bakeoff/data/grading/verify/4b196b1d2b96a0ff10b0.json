@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "365e8750dd942e3a",
+ "resolved_url": "https://docs.honeyhive.ai/v2/evaluation/annotation-queues",
+ "url": "https://docs.honeyhive.ai/v2/evaluation/annotation-queues",
+ "verdicts": {
+  "HoneyHive annotation queues can be built from filters on evaluator scores, such as accuracy below 0.7 or toxicity above 0.5, to pick outputs for human review.": 1,
+  "HoneyHive automated queues add matching events in real time as they arrive, and automation can be paused without deleting the queue.": 1,
+  "HoneyHive lists compliance review as a use case: flagging sensitive or regulated content for manual verification.": 1,
+  "HoneyHive lists performance monitoring, sampling production traffic for ongoing quality assessment, as a use case for annotation queues.": 1,
+  "HoneyHive queue filters can use user feedback signals, such as a low rating or a 'not helpful' flag, to select events for human review.": 1,
+  "HoneyHive queues can filter on metadata fields such as production environment or enterprise user tier.": 1,
+  "HoneyHive queues can filter on performance criteria such as long duration or high cost.": 1,
+  "HoneyHive queues can route low-confidence predictions or edge cases to human review for quality assurance.": 1,
+  "HoneyHive suggests manual selection for one-time review of specific edge cases or issues already identified, and automated rules for continuous monitoring that samples production traffic.": 1,
+  "HoneyHive supports a manual selection method for building review queues, used for one-time review of specific edge cases or issues the team has already identified.": 1,
+  "HoneyHive supports automated rules that continuously sample production traffic into annotation queues for ongoing quality monitoring.": 1,
+  "HoneyHive's Traces page offers three views for finding events to review: Sessions (complete traces), Completions (individual LLM calls), and All Events (every span).": 1,
+  "In HoneyHive, filters applied when creating a queue can be saved as automation rules by toggling the Queue automation checkbox.": 1,
+  "In HoneyHive, teams using manual selection can filter on the Traces page, then select events (or all matching events) and add them to a queue via the Add to dropdown.": 1
+ },
+ "version": "insight-verify-v4"
+}

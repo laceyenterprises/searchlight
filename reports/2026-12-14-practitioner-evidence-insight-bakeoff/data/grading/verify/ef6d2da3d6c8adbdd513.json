@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "c99e22eb378834a2",
+ "resolved_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-eval-llm-results.html",
+ "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-eval-llm-results.html",
+ "verdicts": {
+  "Amazon Bedrock RAG evaluation jobs that use LLMs compute metrics to assess how well a knowledge base or external RAG source retrieves information and generates responses.": 1,
+  "Amazon Bedrock RAG evaluation scores are averaged across all queries in the prompt dataset and fall between 0 and 1, with values closer to 1 indicating more of the metric's characteristic.": 1,
+  "Amazon Bedrock recommends using citation precision and citation coverage together to get a complete view of citation quality.": 1,
+  "Amazon Bedrock's citation coverage metric, approximately citation recall, measures how well a response is supported by the passages it cites.": 1,
+  "Amazon Bedrock's citation precision metric measures how many of the cited passages are cited correctly.": 1,
+  "Amazon Bedrock's faithfulness metric measures whether generated responses avoid hallucination relative to the retrieved text chunks, which tests whether answers are grounded in retrieved content.": 1
+ },
+ "version": "insight-verify-v4"
+}

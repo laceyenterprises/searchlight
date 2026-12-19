@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "210e0b9e09bc76d1",
+ "resolved_url": "https://www.revvgrowth.com/blog/how-to-generate-qualified-leads",
+ "url": "https://www.revvgrowth.com/saas-demand-generation/how-to-generate-qualified-leads",
+ "verdicts": {
+  "Revv reports that 94% of B2B buyers use LLMs during their purchase journey.": 1,
+  "Revv reports that SEO leads close at 14.6% versus 1.7% for outbound leads for B2B SaaS.": 1,
+  "Revv reports that first qualified leads from organic content typically arrive in 60 to 90 days, with compounding effects over 6 to 12 months.": 0,
+  "Revv reports that organic search drives 76% of all trackable B2B website traffic.": 1,
+  "Revv reports that thought leadership content published under the founder's name is one tactic for building brand awareness to appear in LLM recommendations (GEO), which it says creates pre-qualified inbound.": 1,
+  "Revv says AI-generated avatars for thought leadership video content do not work because AI engines weigh authenticity signals.": 1,
+  "Revv states that being listed in ChatGPT's vendor recommendations creates pre-qualified inbound leads, as buyers trust such lists like a peer recommendation.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,16 @@
+{
+ "capture": "capture_failed: source_too_large",
+ "digest": "25cb6faffe5b626d",
+ "resolved_url": null,
+ "url": "https://www.wix.com/blog/blogging-statistics-and-facts",
+ "verdicts": {
+  "Master Blogging found that 35% of readers frequently skim blog articles and a further 38% mix skimming and thorough reading.": null,
+  "Master Blogging found that 83% of internet users read blog articles.": null,
+  "Master Blogging research found that 75% of people prefer blog articles under 1,000 words.": null,
+  "Master Blogging survey data shows 29% of people read blogs at least once per month, while 18% read blogs daily.": null,
+  "NP Digital found that people stayed about 40% longer on pages with long-form content than on pages with short-form content.": null,
+  "Orbit Media found that 39% of bloggers publishing articles of 2,000 words or more report strong results, against an overall benchmark of 21%.": null,
+  "Survey-based figures report the average blog article is 1,416 words, 35% of readers frequently skim, and only about 13% finish entire articles more often than they skim.": null
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "e1e87a6c957c89e2",
+ "resolved_url": "https://posthog.com/blog/comparison-content-guide",
+ "url": "https://posthog.com/blog/comparison-content-guide",
+ "verdicts": {
+  "Of PostHog's signups after reading a comparison, almost 50% occurred within 24 hours and about 75% within 30 days.": 1,
+  "PostHog found that alternatives and 'best tools' roundups had 100,000+ visitors, 4,000+ signups, and about 4% conversion in FY2025.": 1,
+  "PostHog found that in FY2025 head-to-head comparison articles had 30,000+ visitors, 3,000+ signups, and about 10% conversion.": 1,
+  "PostHog's October 2021 open-source analytics roundup had 150,000+ pageviews.": 1,
+  "PostHog's other blog posts had 250,000+ visitors, 6,000+ signups, and about 2.5% conversion in FY2025.": 1,
+  "Since 2021, over 25,000 people signed up at PostHog after reading a comparison article.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,235 @@
+{
+ "arm_id": "tavily.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 2,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 4.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   },
+   {
+    "request": {
+     "path": "/extract"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.032
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T06:54:14.078611Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 730,
+   "chars_kept": 753,
+   "clip": false,
+   "page_chars_delivered": 1979,
+   "page_chars_kept": 1970,
+   "page_clip": true,
+   "page_sha256_kept": "9d094a5b7815675a27b2dadfc7933f1bf7af4197570dfd5cae5ca77d0acd66d5",
+   "post_step": "fetched",
+   "published": "2026-08-30",
+   "sha256": null,
+   "sha256_kept": "d66c67d92f557a677172cf1cc4a5801ea294dbb76b9de302068fbd4aaaa85614",
+   "title": "Using AI for Content Without Losing Your Brand Voice",
+   "url": "https://www.maisondigital.co/blog-posts/using-ai-in-content-production-without-losing-brand-voice"
+  },
+  {
+   "chars_delivered": 1952,
+   "chars_kept": 1970,
+   "clip": false,
+   "page_chars_delivered": 1828,
+   "page_chars_kept": 1822,
+   "page_clip": true,
+   "page_sha256_kept": "897804484eb000a52adc172f7e0b094777cb539a3a247486e00a87523b453048",
+   "post_step": "fetched",
+   "published": "2026-06-01",
+   "sha256": null,
+   "sha256_kept": "a17dc5f77621fed3fafa24765a0a7677d3c3d3b79a61476108d36696e5c4ed2e",
+   "title": "How to implement an AI content review workflow",
+   "url": "https://www.glean.com/perspectives/how-to-implement-an-ai-content-review-workflow"
+  },
+  {
+   "chars_delivered": 2025,
+   "chars_kept": 2041,
+   "clip": false,
+   "page_chars_delivered": 2135,
+   "page_chars_kept": 2131,
+   "page_clip": true,
+   "page_sha256_kept": "99cdb3eae39f3391da84ea60c1bb2a4ca4c561958052d22e3ae91398e7f477cb",
+   "post_step": "fetched",
+   "published": "2026-11-11",
+   "sha256": null,
+   "sha256_kept": "5967a682ea92adcbdaa23aa59c688fbc4b77151e838c57d0c8357bee9a70c934",
+   "title": "Who Is Responsible When AI Gets Documentation Wrong? A Governance Model for AI-Assisted Docs",
+   "url": "https://clickhelp.com/clickhelp-technical-writing-blog/who-is-responsible-when-ai-gets-documentation-wrong-a-governance-model-for-ai-assisted-docs"
+  },
+  {
+   "chars_delivered": 2059,
+   "chars_kept": 2075,
+   "clip": false,
+   "page_chars_delivered": 1944,
+   "page_chars_kept": 1937,
+   "page_clip": true,
+   "page_sha256_kept": "c8cd3dd7ea6f08b436be2f754bd2189497cccc338142ab739459536d86148813",
+   "post_step": "fetched",
+   "published": "2026-03-31",
+   "sha256": null,
+   "sha256_kept": "ffa8f09b964d773d50aee2ed2ca02712b54cb1f7735606b3891a3976dcc13abe",
+   "title": "AI Content Review and Validation Services - ProEdit",
+   "url": "https://proedit.com/ai-content-review-and-validation"
+  },
+  {
+   "chars_delivered": 748,
+   "chars_kept": 748,
+   "clip": false,
+   "page_chars_delivered": 2172,
+   "page_chars_kept": 2172,
+   "page_clip": false,
+   "page_sha256_kept": "6a95c78f79104dad05593c38e90612aa959984b31398798581b1e83c67542f8a",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": "68cc79c6b00893f57c865fface85ef8777a22fdbbc6572991290b2193984c368",
+   "sha256_kept": "68cc79c6b00893f57c865fface85ef8777a22fdbbc6572991290b2193984c368",
+   "title": "The Judgment Layer: Why Editorial Experience Still Matters as Automation Expands",
+   "url": "https://editorscafe.org/details.php?id=209"
+  },
+  {
+   "chars_delivered": 2272,
+   "chars_kept": 2280,
+   "clip": false,
+   "page_chars_delivered": 2228,
+   "page_chars_kept": 2216,
+   "page_clip": true,
+   "page_sha256_kept": "d4c321bf160aa1356e406a70c32c85a1dda0f30b46425e832c24960537504d49",
+   "post_step": "fetched",
+   "published": "2026-03-17",
+   "sha256": null,
+   "sha256_kept": "3dd66cea9ead5615498ad6f3e2167c31633089e837567513a026789a085f1bfa",
+   "title": "AI Disclosure in Peer Review: What Reviewers and Editors Should Report | AI Usage Cards",
+   "url": "https://ai-cards.org/ai-disclosure-in-peer-review-what-reviewers-and-editors-should-report"
+  },
+  {
+   "chars_delivered": 2080,
+   "chars_kept": 2097,
+   "clip": false,
+   "page_chars_delivered": 2140,
+   "page_chars_kept": 2131,
+   "page_clip": true,
+   "page_sha256_kept": "f2032858dc859eb85b8b469e3d0f023001e368b3a2dcf8f48ae056ecb6a9ee0a",
+   "post_step": "fetched",
+   "published": "2026-09-30",
+   "sha256": null,
+   "sha256_kept": "0a60d48edd134cf4dcc99a805e3aa3cc80ae5e0e79fc6524c50e4592ba1d8eba",
+   "title": "The definitive playbook for centralized, intelligent content workflow automation | Box Blog",
+   "url": "https://blog.box.com/content-workflow-automation"
+  },
+  {
+   "chars_delivered": 2220,
+   "chars_kept": 2235,
+   "clip": false,
+   "page_chars_delivered": 2197,
+   "page_chars_kept": 2189,
+   "page_clip": true,
+   "page_sha256_kept": "42b848a0c0cc358fd5e41d8465805c61f5d4ab09e99a9d39f5174ea91b2e38b7",
+   "post_step": "fetched",
+   "published": "2026-10-14",
+   "sha256": null,
+   "sha256_kept": "b3f27353f7339fe600ff5be3247e2a91b6157c40ea4a11f419a8cc581f819ec9",
+   "title": "Choosing a CMS for editorial workflows? Start with ownership - Brightspot",
+   "url": "https://www.brightspot.com/cms-resources/cms-selection-guide/best-cms-for-editorial-workflow-automation"
+  },
+  {
+   "chars_delivered": 1985,
+   "chars_kept": 2006,
+   "clip": false,
+   "page_chars_delivered": 2088,
+   "page_chars_kept": 2079,
+   "page_clip": true,
+   "page_sha256_kept": "2b6b848c28ad3851d2bff8c22e0b62ea63ea7fb6ecb3efb1dc8310c250d49fe7",
+   "post_step": "fetched",
+   "published": "2026-06-25",
+   "sha256": null,
+   "sha256_kept": "cf1e9215c959eadb9ba9abc3aaaf097668b005ca8cfd3585f8f4e4283b454454",
+   "title": "AI Content Approval Workflow + Free Review Template - FlyingToast",
+   "url": "https://flyingtoast.ai/blog/ai-content-approval-workflow"
+  },
+  {
+   "chars_delivered": 2284,
+   "chars_kept": 2289,
+   "clip": false,
+   "page_chars_delivered": 2170,
+   "page_chars_kept": 2132,
+   "page_clip": true,
+   "page_sha256_kept": "6fbdbf526aa4aa4ea0575f171dd3bb93a0bacdef3297d9c015204af9f453e5c9",
+   "post_step": "fetched",
+   "published": "2026-11-19",
+   "sha256": null,
+   "sha256_kept": "f72093080e2d067e81b86fc564c2ba2dd8f55ba7e223a35e065b4d112c95e22a",
+   "title": "How to Review AI Content at Scale for Brand Consistency",
+   "url": "https://business.adobe.com/blog/ai-content-review-workflow"
+  }
+ ],
+ "latency_ms": 3511.5,
+ "notices": null,
+ "profile_sha256": "710734f27f7dd41f21807dad61ec39058ca7063d713f233de82ff9f4fa0aa217",
+ "question_id": "Q03",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "How have editorial teams assigned subject-matter review of AI-assisted drafts in publicly documented workflows?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search-Q03-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "314cdfbcc6e640fb99f2115b1feba92c",
+ "response": {
+  "chars": 21982,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T06:54:10.567066Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

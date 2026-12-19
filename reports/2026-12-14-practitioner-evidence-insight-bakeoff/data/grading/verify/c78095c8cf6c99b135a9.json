@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "b2648d8e38ef0a7b",
+ "resolved_url": "https://stora.sh/products/knowledge",
+ "url": "https://stora.sh/products/knowledge",
+ "verdicts": {
+  "Stora lets entries be marked private, which keeps them project-scoped and encrypted at rest; this is an access designation, not a confidence or source tag.": 1,
+  "Stora logs which knowledge entries each agent run retrieved and how they influenced output, which provides a trail of provenance for entries rather than tags for confidence.": 1,
+  "Stora's Knowledge system lets teams add tags to knowledge entries, with examples like \"brand-voice\", \"compliance-history\", and \"category-policy\", which agents use to filter retrieval; these tags describe content type, not source or confidence level.": 1
+ },
+ "version": "insight-verify-v4"
+}

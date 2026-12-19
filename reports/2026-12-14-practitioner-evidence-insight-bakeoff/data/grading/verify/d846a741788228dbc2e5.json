@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "64b8a61303bd1400",
+ "resolved_url": "https://www.getzep.com/blog/how-zep-tracks-provenance-in-agent-memory/",
+ "url": "https://www.getzep.com/blog/how-zep-tracks-provenance-in-agent-memory/",
+ "verdicts": {
+  "In Zep, a fact derived from two verified episodes and one unverified episode can carry effective verification metadata of `[true, false]`, and the application chooses whether to require any or all supporting episodes to be verified.": 1,
+  "In Zep, facts derived from several episodes carry the set of their parents' values, e.g. [true, false] for two verified parents and one unverified.": 1,
+  "In Zep, teams can tag a raw source episode at ingestion with its source system and verification status, such as `verified=true`.": 1,
+  "Zep facts retain links to episodes that introduced, reaffirmed, or invalidated them, with `valid_at` and `invalid_at` timestamps.": 1,
+  "Zep projects episode metadata onto derived facts and entities for search filters and access control.": 1,
+  "Zep reports that requiring any parent to be verified can hide an unverified allergy report, while requiring all parents can treat consent as on file when one parent is unverified.": 0,
+  "Zep tags each raw source (episode) at ingestion with metadata including a boolean `verified` field.": 0
+ },
+ "version": "insight-verify-v4"
+}

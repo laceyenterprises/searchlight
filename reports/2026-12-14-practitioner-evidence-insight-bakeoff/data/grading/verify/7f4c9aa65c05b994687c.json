@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "201389ded50b517d",
+ "resolved_url": "https://arxiv.org/html/2603.08190v2",
+ "url": "https://arxiv.org/html/2603.08190v2",
+ "verdicts": {
+  "An external client questioned the representativeness of the Hacon test set and the completeness of test descriptions, challenging the generalizability of the findings.": 1,
+  "For about 20 representative cases, two expert test engineers compared AI-generated scripts against final human-corrected versions in version control, assessing semantic equivalence, maintainability, and recurring issues.": 1,
+  "Hacon's engineers evaluated AI-generated test scripts with a standardized survey, rating block-level correctness, overall quality, readability, usability, and test smells on a 1–5 Likert scale, plus open-text recommendations.": 1,
+  "The Hacon case study found human review indispensable for ensuring semantic correctness, maintainability, and trust in the AI-generated regression suite.": 1,
+  "The Hacon study also surveyed engineers on the clarity, completeness, accuracy, and actionability of the markdown reports the AI generated.": 1,
+  "The Hacon study found the AI's literal reading of specifications can yield technically correct but contextually inappropriate solutions, requiring domain-informed review.": 1
+ },
+ "version": "insight-verify-v4"
+}

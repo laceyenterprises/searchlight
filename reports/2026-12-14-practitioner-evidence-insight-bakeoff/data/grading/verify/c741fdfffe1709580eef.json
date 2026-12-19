@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "4a08b60a54d75962",
+ "resolved_url": "https://arxiv.org/html/2510.24011",
+ "url": "https://arxiv.org/html/2510.24011",
+ "verdicts": {
+  "A controlled study of 261 participants (990 evaluations) examined how disclosing varying levels of AI involvement shifts readers' perceptions of an author across six communicative acts.": 1,
+  "Disclosure of AI involvement generally lowered perceived trustworthiness, caring, competence, and likability of the author, with the steepest declines in social and interpersonal writing.": 1,
+  "Participants attributed the negative shifts to a perceived loss of human sincerity, reduced authorial effort, and the contextual inappropriateness of AI.": 1,
+  "Prior research cited by the authors reports that disclosing AI authorship can degrade perceptions of authenticity and trust.": 1,
+  "Readers with higher AI literacy had less negative perceptions of disclosed AI assistance, showing greater tolerance or even appreciation.": 1,
+  "The study found consistent negative shifts in perception after AI disclosure, especially in emotional and interpersonal writing.": 1
+ },
+ "version": "insight-verify-v4"
+}

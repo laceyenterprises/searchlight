@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "9071427eb5b79b4c",
+ "resolved_url": "https://stripe.com/blog/give-your-agents-controlled-access-to-analyze-your-data-and-move-funds",
+ "url": "https://stripe.com/blog/give-your-agents-controlled-access-to-analyze-your-data-and-move-funds",
+ "verdicts": {
+  "In Stripe's design, agent-initiated refunds, payouts, and outbound transfers require a human by default.": 1,
+  "Stripe's design allows narrower rules, such as automatically processing an ACH transfer below a chosen amount while routing larger transfers for approval.": 1,
+  "Stripe's design for agent access to Treasury lets businesses choose the data an agent can access, the actions it can take, and when approval is required.": 1
+ },
+ "version": "insight-verify-v4"
+}

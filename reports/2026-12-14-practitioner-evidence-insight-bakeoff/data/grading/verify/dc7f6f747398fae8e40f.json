@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "360549f6ba001e0f",
+ "resolved_url": "https://arxiv.org/html/2610.25461",
+ "url": "https://arxiv.org/html/2610.25461",
+ "verdicts": {
+  "Against GPT-5.2, Javo raised engaged conversion 21.6% and revenue per assigned visitor 16.9%.": 1,
+  "Against unchanged traffic, Javo increased net revenue per assigned visitor by 10.0% across 85 transactional sites (95% CI 5.1%–14.9%).": 1,
+  "Cost per engaged conversation was $0.06 for Javo, $0.14 for GPT-5.2, and $3.40 for humans.": 1,
+  "In the Javo experiment, 14.8 million visitors across 100 live sites were randomized, and against a no-agent control Javo increased revenue per visitor by 10.0% across 85 transactional sites (95% CI 5.1% to 14.9%).": 1,
+  "Javo was compared with a frontier-model agent using the same widget, prompt template, catalog tools and guardrails, raising conversion among engaged visitors by 21.6% and revenue per assigned visitor by 16.9%.": 1,
+  "Javo was compared with the sites' own human associates during staffed hours across 20 sites: engaged conversion was 11.26% with Javo versus 11.20% with humans.": 1,
+  "Javo's engaged conversion was 11.26% versus 11.20% for human associates, with no statistically significant superiority.": 1,
+  "Javo's field study covered 14.8 million visitors across 100 live websites in 14 industries, May 1–September 30, 2026.": 1,
+  "On the 20 staffed Javo sites, traffic was split 10% unchanged, 30% human, 30% Javo, 30% GPT-5.2.": 1,
+  "On the 80 standard Javo sites, traffic was split 20% unchanged, 40% Javo, 40% GPT-5.2.": 1,
+  "Reported cost per engaged conversation was $0.06 for Javo, $0.14 for the frontier agent and $3.40 for humans.": 1,
+  "The Javo study's author is affiliated with Javo.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "858e4b84a6724e85",
+ "resolved_url": "https://jetpack.com/resources/blog-analytics/",
+ "url": "https://jetpack.com/resources/blog-analytics/",
+ "verdicts": {
+  "Jetpack defines time on page as how long a visitor stays on a single page, and session duration as the total time a person spends on the site during one visit.": 1,
+  "Jetpack defines time on page as how long a visitor stays on a single page, and session duration as the total time someone spends on the site during one visit.": 1,
+  "Jetpack's blog analytics guide says average time on page should ideally be around one to two minutes.": 1,
+  "Jetpack's blog analytics guide suggests average time on page for a blog post should ideally be around one to two minutes.": 1,
+  "Jetpack's guide recommends that average session duration be longer than time on page, at least three minutes.": 1,
+  "Jetpack's guide says long-form content should have a higher time on page than the general one-to-two-minute benchmark, since readers take longer to read a post.": 1,
+  "Jetpack's guide says that for long-form content, the time-on-page metric should be higher than the typical one-to-two-minute benchmark because readers take longer to read a post.": 1
+ },
+ "version": "insight-verify-v4"
+}

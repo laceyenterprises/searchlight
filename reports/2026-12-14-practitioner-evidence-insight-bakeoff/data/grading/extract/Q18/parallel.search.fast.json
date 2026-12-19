@@ -1,0 +1,553 @@
+{
+ "arm_id": "parallel.search.fast",
+ "cell_sha": "da9488a57d3e2c17",
+ "claims": [
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Track source timestamps, chunk hashes, embedding model versions, current-version flags, and delete state. Re-embed only changed chunks.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Oracle's real-time RAG guidance says a change to a source document (tracked via source modified timestamps, chunk hashes, and current-version flags) should trigger re-embedding of only the affected chunks rather than the whole index.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and-freshness-tests",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "New and updated content can usually be queried cheaply, so it is picked up every few minutes.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Kapa picks up new and updated content from most sources every few minutes, because such changes can usually be queried cheaply.",
+   "url": "https://docs.kapa.ai/knowledge-sources/data-ingestion",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Event-driven ingestion** where sources offer change feeds or webhooks; scheduled re-reads where they do not.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The ctxflow blog recommends event-driven ingestion (change feeds or webhooks) as a trigger for refreshing RAG content where sources offer them, and scheduled re-reads where they do not.",
+   "url": "https://ctxflow.sh/blog/rag-data-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Many CMSs, wikis, drive services and ticketing tools can call your endpoint when content changes.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Webhook/push events from CMSs, wikis, drive services and ticketing tools that call the ingestion endpoint when content changes are a documented trigger for refreshing, but they should be treated as hints and paired with periodic reconciliation.",
+   "url": "https://www.abhishekpatoliya.com/blog/rag-knowledge-base-freshness-staleness-incremental-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each time you add, modify, or remove files from your data source, you must sync the data source so that it is re-indexed to the knowledge base.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Amazon Bedrock knowledge bases require a manual sync whenever files are added, modified, or removed in a data source so that content is re-indexed.",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-sync.html",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pull changes from each source using change feeds, webhooks or modified timestamps where the source supports them",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article says a RAG knowledge base can be refreshed by incremental syncing that pulls changes from each source using change feeds, webhooks or modified timestamps where the source supports them.",
+   "url": "https://spiderhunts.com/blog/rag-knowledge-base-freshness-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The refresh schedule should reflect source volatility and business risk.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Nstdata article documents a scheduled recrawl trigger, with the refresh interval set by source volatility and business risk (e.g., pricing or API pages recrawled more often than archived history pages).",
+   "url": "https://www.nstdata.io/blog/update-rag-knowledge-base-automatically",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "To keep your data sources up to date automatically without manual re-ingest, we recommend also setting up scheduled indexing.",
+   "quote_found": true,
+   "resolved_url": "https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases/",
+   "source_index": 8,
+   "text": "DigitalOcean Knowledge Bases can be set to auto-index on a schedule (chosen days of the week and a trigger time in UTC) so data sources stay current without manual re-ingest.",
+   "url": "https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If your data sources or processing steps change, the data needs to be re-indexed.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "LangChain's blog says that a change in data sources or processing steps is the trigger that makes re-indexing of vector store data necessary.",
+   "url": "https://www.langchain.com/blog/syncing-data-sources-to-vector-stores",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tie reviews to your release process. When a release changes behaviour, the release checklist should name the knowledge documents it affects.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LayBuild recommends tying knowledge document reviews to the release process, so that a release that changes behaviour triggers review of the documents it affects.",
+   "url": "https://laybuild.com/blog/realtime-knowledge-sync-pipelines",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Cache invalidation should be tied to source change events.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Oracle's guidance says cache invalidation should be triggered by source change events, since caching does not make stale data fresh.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and-freshness-tests",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "most APIs cannot be asked what was removed, so detecting them means comparing what exists upstream against what is in the knowledge base",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Kapa detects deletions in a separate, less frequent pass that compares what exists upstream against what is in the knowledge base, because most APIs cannot report removals.",
+   "url": "https://docs.kapa.ai/knowledge-sources/data-ingestion",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Planned full rebuilds** when the embedding model or the chunker changes.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The ctxflow blog lists planned full rebuilds as a refresh trigger when the embedding model or the chunker changes.",
+   "url": "https://ctxflow.sh/blog/rag-data-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they can be lost, delayed, duplicated or out of order, so pair them with a periodic reconciliation.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Webhooks can be lost, delayed, duplicated or out of order, so a periodic reconciliation is paired with them as a backstop trigger.",
+   "url": "https://www.abhishekpatoliya.com/blog/rag-knowledge-base-freshness-staleness-incremental-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Syncing is incremental, so Amazon Bedrock only processes added, modified, or deleted documents since the last sync.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Amazon Bedrock syncs incrementally, processing only documents added, modified, or deleted since the last sync.",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-sync.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For changed documents, delete all existing chunks with that source ID, then re-chunk and re-embed",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article says that when a document's content hash shows a real change, its existing chunks are deleted and it is re-chunked and re-embedded; documents with unchanged content are skipped.",
+   "url": "https://spiderhunts.com/blog/rag-knowledge-base-freshness-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start with a schedule, observe the percent of pages that change, and adjust.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Nstdata recommends starting with a schedule, observing the percent of pages that change, and adjusting the interval, rather than recrawling everything every minute.",
+   "url": "https://www.nstdata.io/blog/update-rag-knowledge-base-automatically",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "days are numbered `1` (Monday) through `7` (Sunday). Use the `/v2/gen-ai/scheduled-indexing` endpoint.",
+   "quote_found": true,
+   "resolved_url": "https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases/",
+   "source_index": 8,
+   "text": "DigitalOcean's scheduled indexing API (/v2/gen-ai/scheduled-indexing) takes the knowledge base ID, a UTC 24-hour time of day, and days of the week numbered 1 (Monday) through 7 (Sunday).",
+   "url": "https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If this happens regularly, and the changes are incremental, it becomes valuable to de-duplicate the content being indexed with the content already in the vector store.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "LangChain documents that when re-indexing happens regularly with incremental changes, de-duplicating new content against content already in the vector store becomes valuable to avoid redundant time and cost.",
+   "url": "https://www.langchain.com/blog/syncing-data-sources-to-vector-stores",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Search your knowledge base for the terms a release touches (the plan name, the setting, the old menu path) and update every hit, including Q&A pairs.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LayBuild recommends searching the knowledge base for terms a release touches (plan name, setting, old menu path) before shipping, and updating every hit including Q&A pairs.",
+   "url": "https://laybuild.com/blog/realtime-knowledge-sync-pipelines",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Use caching for stable, permission-safe results. Invalidate it when source data changes.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Oracle's guidance says cached results should be invalidated whenever the underlying source data changes.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and-freshness-tests",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sites are re-crawled daily. Each crawled page's current content is compared against what is already indexed, ignoring purely cosmetic changes in the HTML.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Kapa re-crawls websites daily and classifies each page as new, modified, unchanged, or deleted by comparing current content to what is indexed, ignoring cosmetic HTML changes.",
+   "url": "https://docs.kapa.ai/knowledge-sources/data-ingestion",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The source changed and nobody re-ingested |The old version, with no trace of the change |Event-driven ingestion, or a scheduled re-read",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The ctxflow blog says a source changing with no re-ingestion leaves the old version in the index, so the fix is event-driven ingestion or a scheduled re-read.",
+   "url": "https://ctxflow.sh/blog/rag-data-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ask the source for items modified since a high-water mark. Use an overlap window (re-read a little before the mark) and deduplicate by ID",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Change feeds and modified-since queries trigger refresh by asking the source for items modified since a high-water mark, using an overlap window and ID deduplication to tolerate clock skew and late updates.",
+   "url": "https://www.abhishekpatoliya.com/blog/rag-knowledge-base-freshness-staleness-incremental-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "you can set a sync schedule so that Amazon Bedrock automatically syncs a data source at a recurring frequency.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Amazon Bedrock supports scheduled syncs that automatically refresh a data source at a recurring frequency, keeping the knowledge base current without manual action.",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-sync.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For deleted documents, remove every chunk and any cached answers built from them",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article says that when a source document is deleted, every chunk of it and any cached answers built from it are removed from the index.",
+   "url": "https://spiderhunts.com/blog/rag-knowledge-base-freshness-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the hash matches the last successful record, skip embedding. If it differs, build a replacement chunk set and verify it before retiring old IDs.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A content hash difference is the documented trigger for re-embedding in Nstdata's pipeline: if the normalized-content hash matches the last successful record embedding is skipped, and if it differs a replacement chunk set is built.",
+   "url": "https://www.nstdata.io/blog/update-rag-knowledge-base-automatically",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "on the right of the most recent indexing job, click **Re-run** to open the **Confirm sources update** window.",
+   "quote_found": true,
+   "resolved_url": "https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases/",
+   "source_index": 8,
+   "text": "A DigitalOcean knowledge base can be manually re-indexed from the control panel by clicking Re-run on the most recent indexing job in the Activity tab.",
+   "url": "https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the document hash (hash of both page content and metadata)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The LangChain Indexing API uses a record manager that stores a document hash of page content and metadata, plus write time and source id, to detect which documents have changed and need re-writing.",
+   "url": "https://www.langchain.com/blog/syncing-data-sources-to-vector-stores",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review auto-learned Q&A pairs (category \"Learned\", tag \"auto-learned\") after any change to policies or pricing, since they may hold the old answer.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Changes to policies or pricing are a trigger to review auto-learned Q&A pairs, since they may hold the old answer.",
+   "url": "https://laybuild.com/blog/realtime-knowledge-sync-pipelines",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Deletion and supersession must propagate to retrieval.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Oracle's guidance says deletion and supersession of documents must propagate to retrieval, making delete or superseded state a refresh trigger for indexed content.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and-freshness-tests",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Kapa re-scans the last seven days of threads on a rolling basis instead",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "For Slack, which cannot report what changed and has tight rate limits, Kapa re-scans the last seven days of threads on a rolling basis.",
+   "url": "https://docs.kapa.ai/knowledge-sources/data-ingestion",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Incremental indexing** with change detection by hash, replacement by source id and explicit deletes.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The ctxflow blog recommends incremental indexing that uses content-hash change detection, replacement by source id, and explicit deletes to refresh only changed documents.",
+   "url": "https://ctxflow.sh/blog/rag-data-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Note that \"modified since\" often misses deletions",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Modified-since queries often miss deletions, so they need separate handling as a refresh trigger.",
+   "url": "https://www.abhishekpatoliya.com/blog/rag-knowledge-base-freshness-staleness-incremental-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Content syncs only when you manually start a sync. No automatic scheduling occurs. This is the default frequency.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "On-demand is the default sync frequency; content syncs only when a sync is manually started.",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-sync.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Run a periodic full reconciliation, weekly perhaps, comparing index contents with the source to catch anything the incremental sync missed",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article recommends a periodic full reconciliation, weekly for example, that compares index contents with the source to catch changes the incremental sync missed.",
+   "url": "https://spiderhunts.com/blog/rag-knowledge-base-freshness-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use that event to enqueue a URL only if the source system can reliably identify the page and the event is authorized.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Nstdata documents CMS, Git, or documentation-platform change events as a trigger to enqueue a URL for refresh, provided the source can reliably identify the page and the event is authorized.",
+   "url": "https://www.nstdata.io/blog/update-rag-knowledge-base-automatically",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "create an indexing job with the knowledge base ID and data source ID. Use the `/v2/gen-ai/indexing_jobs` endpoint to start the indexing job.",
+   "quote_found": true,
+   "resolved_url": "https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases/",
+   "source_index": 8,
+   "text": "A DigitalOcean knowledge base re-index can be triggered through the API by creating an indexing job with the knowledge base ID and data source ID at /v2/gen-ai/indexing_jobs.",
+   "url": "https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If you’ve made changes to how documents are processed before insertion or source documents have changed, you’ll want to remove any existing documents that come from the same source",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In LangChain's indexing cleanup modes, changes to document processing or to source documents trigger removal of existing documents from the same source as the newly indexed documents.",
+   "url": "https://www.langchain.com/blog/syncing-data-sources-to-vector-stores",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Handoffs to humans and low ratings often mark answers that were wrong.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Conversation signals can indicate stale content: the fixed 'I do not have specific information' reply marks questions the docs don't answer, and handoffs and low ratings often mark wrong answers.",
+   "url": "https://laybuild.com/blog/realtime-knowledge-sync-pipelines",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "deletion or superseded state",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Oracle's guidance recommends that production document pipelines record deletion or superseded state, source modified timestamp, and ACL metadata to detect when indexed content is no longer valid.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and-freshness-tests",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If a large share of a site's pages changed or disappeared in a single crawl, nothing is applied and the crawl is routed to human review.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Kapa withholds a web crawl and routes it to human review when a large share of a site's pages changed or disappeared in one crawl.",
+   "url": "https://docs.kapa.ai/knowledge-sources/data-ingestion",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A deleted source kept its chunks |Chunks of a document that no longer exists |Explicit delete events",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The ctxflow blog says a source deletion should trigger an explicit delete event so the deleted document's chunks are removed from the index.",
+   "url": "https://ctxflow.sh/blog/rag-data-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "fetch (or list) documents periodically and compare a **content hash** (of the normalised text) with the stored hash. Only changed items proceed.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "When a source offers no change signal, scheduled polling with content-hash comparison triggers refresh: only documents whose hash differs from the stored hash proceed to re-ingestion.",
+   "url": "https://www.abhishekpatoliya.com/blog/rag-knowledge-base-freshness-staleness-incremental-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Content syncs once daily at an automatically scheduled time, which might vary.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The daily sync schedule runs once per day at an automatically scheduled time that might vary.",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-sync.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Alert when a sync fails or the lag between source changes and indexing exceeds a threshold",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article recommends alerting when a sync fails or when the lag between source changes and indexing exceeds a threshold.",
+   "url": "https://spiderhunts.com/blog/rag-knowledge-base-freshness-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A periodic reconciliation job is still useful for missed events and deletions.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Nstdata recommends a periodic reconciliation job alongside event triggers to catch missed events and deletions.",
+   "url": "https://www.nstdata.io/blog/update-rag-knowledge-base-automatically",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Buckets, folders, and URLs are updated. Uploaded files aren’t updated. To update uploaded files, remove the files, and re-add it.",
+   "quote_found": true,
+   "resolved_url": "https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases/",
+   "source_index": 8,
+   "text": "When re-indexing a DigitalOcean knowledge base, buckets, folders, and URLs are updated but uploaded files are not; uploaded files must be removed and re-added to refresh them.",
+   "url": "https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If some source documents have been deleted, you’ll want to delete all existing documents in the vector store and replace them with the re-indexed documents.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In LangChain's indexing cleanup modes, deletion of source documents triggers deleting all existing documents in the vector store and replacing them with the re-indexed documents.",
+   "url": "https://www.langchain.com/blog/syncing-data-sources-to-vector-stores",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LayBuild's outbound webhooks fire on conversation created, message received, handoff and conversation closed, so you can send handoffs to wherever your team tracks doc fixes.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LayBuild's outbound webhooks (e.g., on handoff) can route events to where a team tracks doc fixes, serving as a trigger for refresh work.",
+   "url": "https://laybuild.com/blog/realtime-knowledge-sync-pipelines",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "If a risk register changes every five minutes, embedding every row creates a stale copy.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Oracle's guidance says that for rapidly changing structured data, such as a risk register that changes every five minutes, teams should query live tables rather than re-embedding rows, avoiding a stale copy.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and-freshness-tests",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A large spike in new pages relative to existing ones trips the same gate",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "A large spike in new pages relative to existing ones also triggers the human-review gate, since it usually indicates a restructure or crawl configuration problem.",
+   "url": "https://docs.kapa.ai/knowledge-sources/data-ingestion",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Retries with recorded attempts** , and an alert when inputs do not get through.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The ctxflow blog recommends retries with recorded attempts and an alert when inputs do not get through, so failed pipeline steps trigger a re-run.",
+   "url": "https://ctxflow.sh/blog/rag-data-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It costs a fetch per document per cycle, so tune the frequency to the target.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Polling frequency should be tuned to each source's freshness target, which ranges from minutes to hours for pricing, policies and legal terms to rarely for archives.",
+   "url": "https://www.abhishekpatoliya.com/blog/rag-knowledge-base-freshness-staleness-incremental-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Content syncs once weekly, on a day of the week that you specify, at an automatically scheduled time.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The weekly sync schedule runs once a week on a user-specified day of the week.",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-sync.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Keep a handful of test questions about recently changed content and run them after each major update",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article suggests running test questions about recently changed content after each major update to check freshness.",
+   "url": "https://spiderhunts.com/blog/rag-knowledge-base-freshness-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If a URL disappears from a sitemap, flag it as a deletion candidate; sitemap omission alone is not enough to remove a document.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A URL disappearing from a sitemap flags the page as a deletion candidate in Nstdata's approach, but it is not sufficient on its own to remove the document.",
+   "url": "https://www.nstdata.io/blog/update-rag-knowledge-base-automatically",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If no changes are detected, the job completes with no changes and you are not billed.",
+   "quote_found": true,
+   "resolved_url": "https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases/",
+   "source_index": 8,
+   "text": "A scheduled DigitalOcean indexing run that detects no changes completes with no changes and is not billed.",
+   "url": "https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "set up a daily indexing job using the new API to make sure the chatbot is up to date with the latest LangChain developments.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The ChatLangChain chatbot is refreshed on a schedule: a daily indexing job keeps it up to date with the latest LangChain developments.",
+   "url": "https://www.langchain.com/blog/syncing-data-sources-to-vector-stores",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Some content changes with almost every release. Check these first:",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Content with frequent change, such as prices, plan limits, UI paths, feature availability, numeric policies, bug workarounds and integration instructions, should be checked first for staleness.",
+   "url": "https://laybuild.com/blog/realtime-knowledge-sync-pipelines",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q18"
+}

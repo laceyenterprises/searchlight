@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "a392b6190f560bd5",
+ "resolved_url": "https://www.world-today-news.com/stuff-implements-ai-to-automate-routine-news-drafting/",
+ "url": "https://www.world-today-news.com/stuff-implements-ai-to-automate-routine-news-drafting/",
+ "verdicts": {
+  "Stuff does not publish AI drafts unreviewed; a named person reviews and publishes under its AI policy.": 1,
+  "Stuff in-depth editor Blair Ensor said the other four reporters now send more than half of stories, where one reporter once supplied four in five.": 1,
+  "Stuff's pilot sent 414 drafts to the CMS from 1 September to 28 October 2026, peaking at 21 drafts in a day.": 1,
+  "Stuff's pipeline has no memory, so updates are treated as new events, and fixing one error often failed to fix the class of problem.": 1,
+  "Stuff's police-release drafting time fell from 20 minutes to 13 minutes.": 1,
+  "Stuff's tool takes nearly four minutes per run, so a reporter remains faster for live breaking news.": 1
+ },
+ "version": "insight-verify-v4"
+}

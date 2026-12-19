@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "982ce34e2fe34010",
+ "resolved_url": "https://www.alphaxiv.org/abs/2608.29606",
+ "url": "https://www.alphaxiv.org/abs/2608.29606",
+ "verdicts": {
+  "Agent Zero Memory stores origin, timestamp and an evidence pointer per item, with confidence reported only per answer.": 1
+ },
+ "version": "insight-verify-v4"
+}

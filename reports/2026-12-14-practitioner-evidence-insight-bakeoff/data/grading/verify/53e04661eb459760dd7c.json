@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "a3aa8e2e5afc0b73",
+ "resolved_url": "https://limy.ai/legal/editorial-policy",
+ "url": "https://limy.ai/legal/editorial-policy",
+ "verdicts": {
+  "For sensitive topics such as attribution, agent behavior, and conversion data, Limy requires the right internal reviewer to approve the piece before publication.": 1,
+  "Limy assigns subject matter review as the second of two review layers, alongside editorial review, for most public-facing content.": 1,
+  "Limy does not treat AI output as publish-ready by default.": 1,
+  "Limy keeps final responsibility for accuracy, positioning, and tone of AI-assisted content with the company itself.": 1,
+  "Limy permits AI tools to support research, summarization, outlining, editing, and repurposing.": 1,
+  "Limy requires that anything published under its name that is AI-assisted still be reviewed by a human editor and, where needed, by an internal subject matter expert.": 1,
+  "Limy says AI-assisted content published under its name should be reviewed by a human editor and, where needed, by an internal subject matter expert, so subject-matter review is assigned to internal experts as needed.": 1,
+  "Limy states that final responsibility for accuracy, positioning, and tone remains with the company, not the AI tool.": 1,
+  "Limy states that most of its public-facing content goes through two review layers before publication: editorial review and subject matter review.": 1,
+  "Limy's editorial policy says AI tools may support research, summarization, outlining, editing, and repurposing, but AI output is not treated as publish-ready by default.": 1,
+  "Limy's editorial review is distinct from subject matter review and covers clarity, structure, tone, readability, brand alignment, and audience usefulness.": 1,
+  "Limy's subject matter review checks product claims, technical explanations, workflow descriptions, attribution language, market claims, and platform references for currency, accuracy, and alignment with approved messaging.": 1
+ },
+ "version": "insight-verify-v4"
+}

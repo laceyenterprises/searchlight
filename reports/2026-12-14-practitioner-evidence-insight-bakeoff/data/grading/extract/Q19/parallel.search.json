@@ -1,0 +1,553 @@
+{
+ "arm_id": "parallel.search",
+ "cell_sha": "7b59bf8605e7b263",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "LC consistently outperforms RAG for all the three models, with a significant margin.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Across nine datasets, long-context (LC) prompting outperformed RAG on average for all three tested LLMs (Gemini-1.5-Pro, GPT-4O, GPT-3.5-Turbo) when resourced sufficiently.",
+   "url": "https://arxiv.org/html/2407.16833",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We introduce LaRA, a novel benchmark with 2326 test cases across four QA tasks and three long context types, for rigorous evaluation.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The LaRA benchmark (ICML 2025) was introduced to compare RAG and long-context LLMs, containing 2326 test cases across four QA tasks and three long context types.",
+   "url": "https://proceedings.mlr.press/v267/li25dv.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "for free-form or knowledge-based tasks (i.e., paper-based and wiki-based Q&A), RAG and long-context solutions demonstrate comparable capability.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the UDA benchmark, RAG and long-context LLMs performed comparably on free-form or knowledge-based tasks (paper-based and wiki-based Q&A).",
+   "url": "https://arxiv.org/html/2406.15187",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAG strongly outperformed recent-note inputs and exceeded long-context performance (by 0.17-9.83 F1 across all models) using fewer than 8K tokens.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "On the imaging procedures extraction task, RAG outperformed long-context input across all three evaluated models by 0.17-9.83 F1 while using fewer than 8K tokens.",
+   "url": "https://arxiv.org/html/2508.14817",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Verbatim RAG (47.2%) matches full-context prompting (49.8%), a 2.6pp gap that is not statistically significant ( $p\\!=\\!0.34$ ).",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "On GPT-4o-mini, verbatim RAG with MiniLM embeddings (47.2%) scored 2.6pp below full-context prompting (49.8%), a difference that was not statistically significant (p=0.34).",
+   "url": "https://arxiv.org/html/2606.29914v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The RAG system produced accurate responses across all iterations, while the full-context approach led to inaccuracies.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In Elasticsearch Labs' test with gemini-2.0-flash, the RAG system produced accurate responses across all iterations, while the full-context approach led to inaccuracies.",
+   "url": "https://www.elastic.co/search-labs/blog/rag-vs-long-context-model-llm",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "With a 32k context length, LC achieved an average accuracy 2.4% higher than RAG across all models. However, with a 128k context length, this trend reversed, with RAG outperforming LC by 3.68%.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In the LaRA benchmark, RAG's advantage over long-context (LC) prompting grows with context length: at 32k LC was 2.4% more accurate on average than RAG across all models, while at 128k RAG outperformed LC by 3.68%.",
+   "url": "https://arxiv.org/html/2502.09977v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Overall |13,628 |7676 |6,683 |2,287 |1,294 |3,433 |1,843 |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Across the 12 datasets evaluated in the long-context vs. RAG study, long context (LC) answered more questions correctly than RAG overall: 7,676 versus 6,683 of 13,628 questions.",
+   "url": "https://arxiv.org/html/2501.01880",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "RAG strongly outperformed recent-note inputs and exceeded long-context performance (by 0.17–9.83 F1 across all models) using fewer than 8K tokens.",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687758/",
+   "source_index": 9,
+   "text": "For the imaging procedures extraction task, RAG outperformed long-context input across all evaluated models by 0.17–9.83 F1 while using fewer than 8K tokens.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687758",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "using Llama3.1-70B model, the approach without RAG only achieves a $34.26$ F1 score on EN.QA with an average of 117K tokens as input. In contrast, our OP-RAG with 48K tokens as input attains a $47.25$",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "With Llama3.1-70B on EN.QA, the long-context approach without RAG (about 117K tokens) scored only 34.26 F1, while order-preserve RAG (OP-RAG) with 48K tokens scored 47.25 F1.",
+   "url": "https://arxiv.org/html/2409.01666",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LC surpasses RAG by 7.6% for Gemini-1.5-Pro, 13.1% for GPT-4O, and 3.6% for GPT-3.5-Turbo.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The average LC advantage over RAG was 7.6% for Gemini-1.5-Pro, 13.1% for GPT-4O, and 3.6% for GPT-3.5-Turbo.",
+   "url": "https://arxiv.org/html/2407.16833",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Existing RAG vs. long-context (LC) LLM comparisons are often inconclusive due to benchmark limitations.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The LaRA authors state that earlier comparisons of RAG versus long-context LLMs were often inconclusive because of limitations in the benchmarks used.",
+   "url": "https://proceedings.mlr.press/v267/li25dv.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in tasks with more numerical reasoning (i.e., financial Q&A), long-context LLMs fail to match the performance of RAG.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In UDA, long-context LLMs failed to match RAG performance on financial Q&A tasks that involve more numerical reasoning.",
+   "url": "https://arxiv.org/html/2406.15187",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "<8K of retrieved tokens matched long-context recent-notes performance (between -3.26 to +3.24 Jaccard)",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "On antibiotic timeline reconstruction, under 8K retrieved tokens matched long-context recent-notes performance, with differences between -3.26 and +3.24 Jaccard.",
+   "url": "https://arxiv.org/html/2508.14817",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "With cloud embeddings (S4b), verbatim RAG reaches 53.4%, significantly outperforming S4 ( $p\\!=\\!0.004$ ) and numerically exceeding full context ( $p\\!=\\!0.18$ ).",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "On GPT-4o-mini, verbatim RAG with cloud embeddings reached 53.4%, significantly outperforming MiniLM-based RAG (p=0.004) and numerically exceeding full context, though not significantly (p=0.18).",
+   "url": "https://arxiv.org/html/2606.29914v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The title of the article is \"Testing your Java code with mocks and real Elasticsearch\"",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "On the textual query, the full-context LLM (about 1M tokens) gave a different article title than the RAG answer, \"Testing your Java code with mocks and real Elasticsearch\", whereas RAG returned \"Elasticsearch in JavaScript the proper way, part II\".",
+   "url": "https://www.elastic.co/search-labs/blog/rag-vs-long-context-model-llm",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with a 128k context length, RAG outperformed LC by 6.48% and 38.12% in accuracy on Llama-3.2-3B-Instruct and Mistral-Nemo-12B, respectively.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "LaRA found RAG helps weaker models more: at 128k, RAG beat LC by 6.48% accuracy on Llama-3.2-3B-Instruct and 38.12% on Mistral-Nemo-12B.",
+   "url": "https://arxiv.org/html/2502.09977v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Overall |13,628 |7676 |6,683 |2,287 |1,294 |3,433 |1,843 |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Overall, 2,287 questions were answered correctly only by long context, versus 1,294 answered correctly only by RAG.",
+   "url": "https://arxiv.org/html/2501.01880",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "<8K of retrieved tokens matched long-context recent-notes performance (between −3.26 to +3.24 Jaccard)",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687758/",
+   "source_index": 9,
+   "text": "For antibiotic timeline reconstruction, RAG with under 8K retrieved tokens matched long-context recent-notes performance, with Jaccard differences between -3.26 and +3.24.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687758",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "using only $16$ K retrieved tokens, we achieve $44.43$ F1 score with Llama3.1-70B. In contrast, without RAG, Llama3.1-70B making full use of $128$ K context only achieves $34.32$ F1 score",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "On the ∞Bench EN.QA dataset, OP-RAG with Llama3.1-70B reached 44.43 F1 using only 16K retrieved tokens, versus 34.32 F1 for Llama3.1-70B using the full 128K context.",
+   "url": "https://arxiv.org/html/2409.01666",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| | 1-1 | LC | 49.70 |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "With Gemini-1.5-Pro, the average score was 49.70 for LC versus 37.33 for RAG using the Contriever retriever.",
+   "url": "https://arxiv.org/html/2407.16833",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the optimal choice between RAG and LC depends on a complex interplay of model capabilities, context length, task type, and retrieval characteristics",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "LaRA's evaluation of eleven LLMs found that whether RAG or long-context prompting is better depends on several interacting factors (model capability, context length, task type, retrieval characteristics) rather than one approach being consistently more accurate.",
+   "url": "https://proceedings.mlr.press/v267/li25dv.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|GPT-4-Turbo |OpenAI Retrieval @5 |43\\.4 |46\\.3 |43\\.5 |47\\.1 |61\\.8 |35\\.8 | |Long Context |37\\.4 |36\\.9 |43\\.3 |47\\.4 |63\\.3 |35\\.4 |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "On FinHybrid, GPT-4-Turbo scored 43.4 with RAG (OpenAI retrieval @5) versus 37.4 with long context; on TatHybrid it scored 46.3 versus 36.9.",
+   "url": "https://arxiv.org/html/2406.15187",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "performance on the Diagnosis Generation task remains largely static across methods and models.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "On diagnosis generation, performance stayed largely unchanged regardless of method (RAG vs. recent notes) or model.",
+   "url": "https://arxiv.org/html/2508.14817",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Claude Sonnet |300 |44\\.7 |14\\.0 |$-30.7$ pp |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "On Claude Sonnet (n=300), RAG scored 44.7% versus 14.0% for full context, so retrieval beat full context by about 31 percentage points.",
+   "url": "https://arxiv.org/html/2606.29914v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"Elasticsearch in JavaScript the proper way, part II\" and \"A tutorial on building local agent using LangGraph, LLaMA3 and Elasticsearch vector store from scratch - Elasticsearch Labs\"",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "On the semantic query, the full-context LLM returned a list of four articles, while the RAG approach returned a single article, \"Elasticsearch in JavaScript the proper way, part II\".",
+   "url": "https://www.elastic.co/search-labs/blog/rag-vs-long-context-model-llm",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For models with strong long-text capabilities, such as GPT-4o and Claude-3.5-sonnet, LC generally outperforms RAG",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "For strong long-context models such as GPT-4o and Claude-3.5-sonnet, LaRA found LC generally outperforms RAG.",
+   "url": "https://arxiv.org/html/2502.09977v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|QuALITY |2,725 |2,290 |2,050 |402 |162 |402 |162 |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "On QuALITY, long context answered 2,290 questions correctly versus 2,050 for RAG, with 402 LC-only and 162 RAG-only correct answers.",
+   "url": "https://arxiv.org/html/2501.01880",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "performance on the _Diagnosis Generation_ task remains largely static across methods and models.",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687758/",
+   "source_index": 9,
+   "text": "On the diagnosis generation task, performance stayed largely static across methods and models, so neither RAG nor long context showed a clear accuracy advantage.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687758",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "GPT-4O achieves only $32.36$ F1 score and Gemini-1.5-Pro obtains only $43.08$ F1 score as evaluated by Li et al. (2024)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "GPT-4O given the full long context without RAG scored 32.36 F1 on EN.QA, below OP-RAG's 44.43 F1 at 16K tokens.",
+   "url": "https://arxiv.org/html/2409.01666",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAG achieves higher performance than LC for GPT-3.5-Turbo. This result deviates from the overall trend, likely due to the significantly longer context",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "RAG beat LC for GPT-3.5-Turbo on the two longest datasets (En.QA and En.MC), likely because their contexts far exceed that model's 16k window.",
+   "url": "https://arxiv.org/html/2407.16833",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "No Silver Bullet for LC or RAG Routing",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The LaRA paper's title concludes there is no single best option for routing between long-context and RAG approaches.",
+   "url": "https://proceedings.mlr.press/v267/li25dv.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Qwen-1.5-7B |OpenAI Retrieval @5 |21\\.0 |26\\.6 |31\\.4 |39\\.1 |58\\.1 |32\\.4 |\n|Long Context |3\\.0 |20\\.9",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Qwen-1.5-7B scored 21.0 on FinHybrid with RAG but only 3.0 with long context, a large gap in favor of RAG.",
+   "url": "https://arxiv.org/html/2406.15187",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "demonstrated the clearest benefit from RAG, and the performance gains from retrieval were both substantial and consistent across models.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Imaging extraction, a relatively shallow extraction task, showed the clearest and most consistent RAG gains across models.",
+   "url": "https://arxiv.org/html/2508.14817",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Gemini 2.5 Flash |100 |56\\.0 |70\\.0 |$+14.0$ pp |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "On Gemini 2.5 Flash (n=100), full context (70%) beat RAG (56%) by 14 percentage points, the opposite direction from Sonnet.",
+   "url": "https://arxiv.org/html/2606.29914v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "using massive context models to send data without filtering in the context window is inferior to a RAG system in price, latency, and precision.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Elasticsearch Labs authors concluded that sending unfiltered data to massive-context models is inferior to RAG in price, latency, and precision, noting models often lose attention with large context.",
+   "url": "https://www.elastic.co/search-labs/blog/rag-vs-long-context-model-llm",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "At a 128k context length, GPT-4o and Claude-3.5-Sonnet outperform RAG by 9.09% and 8.98% in accuracy, respectively.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "On reasoning tasks at 128k context, GPT-4o and Claude-3.5-Sonnet with LC outperformed RAG by 9.09% and 8.98% accuracy respectively.",
+   "url": "https://arxiv.org/html/2502.09977v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|MultiDoc2Dial |158 |14 |38 |5 |29 |65 |58 |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "On MultiDoc2Dial, RAG outperformed long context in correct answers (38 vs. 14), a reversal of the general trend.",
+   "url": "https://arxiv.org/html/2501.01880",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "across all three tasks, we found that RAG achieved near-parity with the full context window using a fraction of the tokens",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687758/",
+   "source_index": 9,
+   "text": "Across all three tasks, RAG achieved near-parity with the full 120K-token context window using a fraction of the tokens, though the advantage over recent notes of comparable size is task-dependent.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687758",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Llama3.1-70B |$34.26$ |117K |$71.62$ |117K |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "On EN.MC, Llama3.1-70B with OP-RAG at 24K tokens reached 88.65 accuracy, versus 71.62 for the same model with the full 117K-token context without RAG.",
+   "url": "https://arxiv.org/html/2409.01666",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "for 63% queries, the model predictions are exactly identical; and for 70% queries, the score difference is less than 10",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "RAG and LC predictions were exactly identical for 63% of queries, and within 10 score points for 70%, with similar errors as well as similar correct answers.",
+   "url": "https://arxiv.org/html/2407.16833",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAG is likely to surpass the long-context mechanism more in the smaller LLM, given its constrained capacity to handle large volumes of data.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The UDA authors suggest RAG is likely to surpass long-context more with smaller LLMs because of their limited capacity to handle large volumes of data.",
+   "url": "https://arxiv.org/html/2406.15187",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a very basic retrieval-augmented generation approach was able to closely match the performance of long-context inputs with far fewer tokens.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Across tasks and models, a very basic RAG approach closely matched long-context performance with far fewer tokens.",
+   "url": "https://arxiv.org/html/2508.14817",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The same S1-vs-S4 comparison yields three qualitatively different conclusions.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The same RAG-versus-full-context comparison gave three different conclusions depending on the answer model: indistinguishable on GPT-4o-mini, full context ahead on Gemini Flash, and retrieval ahead on Sonnet.",
+   "url": "https://arxiv.org/html/2606.29914v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "sending excessive tokens can lower the quality of responses.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Sending excessive tokens to an LLM can lower response quality, so filtering data before sending it is recommended.",
+   "url": "https://www.elastic.co/search-labs/blog/rag-vs-long-context-model-llm",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Llama-3.1-8B-Instruct and Qwen-2.5-7B-Instruct demonstrate improvements of 0.15% and 7.39%, respectively, when using RAG instead of LC.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "At 128k context, RAG outperformed LC for nearly all open-source models in LaRA, e.g., Llama-3.1-8B-Instruct improved by 0.15% and Qwen-2.5-7B-Instruct by 7.39%.",
+   "url": "https://arxiv.org/html/2502.09977v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|QASPER |2,674 |884 |863 |517 |496 |1,011 |762 |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "On QASPER, long context and RAG were nearly equal in correct answers (884 vs. 863).",
+   "url": "https://arxiv.org/html/2501.01880",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "while a simple RAG can provide substantial efficiency improvements over comparable amounts of recent clinical note tokens, this effect may be task-dependent.",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687758/",
+   "source_index": 9,
+   "text": "The efficiency gain of simple RAG over an equal number of recent-note tokens may depend on the task.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687758",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|GPT-4O |$34.95$ |85K |$77.29$ |62K |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The SELF-ROUTE mechanism (routing queries to RAG or long-context LLM) scored lower than OP-RAG on EN.QA, e.g., GPT-4O at 34.95 F1 with 85K tokens, versus OP-RAG at 44.43–47.25 F1 with 16K–48K tokens.",
+   "url": "https://arxiv.org/html/2409.01666",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAG achieves 80.34% accuracy, outperforming LC, which gets 65.25% using Gemini-1.5-Pro.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "On a synthetic PassKey needle-in-a-haystack test, RAG (80.34%) outperformed LC (65.25%) with Gemini-1.5-Pro.",
+   "url": "https://arxiv.org/html/2407.16833",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the excess of verbose content might hinder long-context LLMs in pinpointing facts and performing numerical reasoning effectively",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The authors attribute long-context weakness on numerical tasks to excess verbose content hindering the LLM from pinpointing facts and doing numerical reasoning.",
+   "url": "https://arxiv.org/html/2406.15187",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a simple targeted retrieval approach can reach near parity with using up to 120K tokens of recent clinical notes on these three tasks",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Targeted retrieval reached near parity with up to 120K tokens of recent clinical notes on the three tasks while requiring significantly fewer input tokens.",
+   "url": "https://arxiv.org/html/2508.14817",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "63% (188/300) of Sonnet\\u2019s full-context errors are explicit refusals",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Sonnet's weak full-context result was largely due to explicit refusals: 63% (188/300) of its full-context errors said the information wasn't in the conversation, even though the answer was in the 115K-token context.",
+   "url": "https://arxiv.org/html/2606.29914v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "large context LLMs remain valuable when pre-filtering isn't feasible or when answers require drawing from extensive datasets.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Large-context LLMs remain useful when pre-filtering isn't feasible or when answers require drawing from extensive datasets.",
+   "url": "https://www.elastic.co/search-labs/blog/rag-vs-long-context-model-llm",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The average performance gap between RAG and LC is 0.08% at a 32k context length and -5.25% at 128k",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "On the location task, the average RAG-vs-LC gap was 0.08% at 32k and -5.25% at 128k; open-source models benefit from RAG at 128k while proprietary models do better with LC.",
+   "url": "https://arxiv.org/html/2502.09977v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|2WikiMHQA |1,036 |594 |431 |242 |79 |265 |107 |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "On Wikipedia-based multi-hop QA, long context beat RAG, e.g., 2WikiMHQA at 594 vs. 431 correct and HotpotQA at 876 vs. 723.",
+   "url": "https://arxiv.org/html/2501.01880",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "|M odality \\+D ate \\+L ocation |296\\.80% |338\\.40% |298\\.03% |327\\.02% |364\\.86% |387\\.16% |",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687758/",
+   "source_index": 9,
+   "text": "For imaging procedures, the area between the RAG and recent-notes performance curves was large for every model and embedding combination, e.g. 296.80% to 387.16% for modality+date+location.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687758",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Gemini-1.5-Pro |$43.08$ |196K |$85.57$ |188K |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Not all long-context models lost to RAG: Gemini-1.5-Pro without RAG scored 85.57 accuracy on EN.MC, above OP-RAG at 16K tokens (84.72) and 48K tokens (85.59 is roughly equal), but below OP-RAG at 24K (88.65).",
+   "url": "https://arxiv.org/html/2409.01666",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAG accuracy sharply drops to only 4.58%, while LC keeps roughly the same (69.32%).",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Rewording the PassKey query as 'special token' dropped RAG accuracy to 4.58% while LC stayed about the same (69.32%), showing synthetic comparisons are sensitive to dataset artifacts.",
+   "url": "https://arxiv.org/html/2407.16833",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Qwen-1.5-7B |OpenAI Retrieval @5 |21\\.0 |26\\.6 |31\\.4 |39\\.1 |58\\.1 |32\\.4 |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "On knowledge-based datasets, Qwen-1.5-7B scored similarly under RAG and long context (e.g., FetaTab 58.1 vs 58.7), and GPT-4-Turbo likewise (FetaTab 61.8 vs 63.3).",
+   "url": "https://arxiv.org/html/2406.15187",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q19"
+}

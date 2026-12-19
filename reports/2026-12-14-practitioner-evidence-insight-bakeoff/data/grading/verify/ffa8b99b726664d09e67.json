@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "00b65edc51ac2771",
+ "resolved_url": "https://www.stackmatix.com/blog/how-to-calculate-engagement-rate",
+ "url": "https://www.stackmatix.com/blog/how-to-calculate-engagement-rate",
+ "verdicts": {
+  "The Stackmatix article says typical organic reach-based engagement rates fall roughly between 1% and 5% on most platforms.": 1,
+  "The article advises judging engagement against an account's own trailing median rather than published averages, and gives examples of a 3.8% post being a winner against a 2.4% median.": 1,
+  "The article describes a reach-based engagement rate between 1% and 5% as typical for most organic social accounts, so 3% falls in a healthy band.": 1,
+  "The article says niche B2B LinkedIn engagement rates are often lower than the typical 1%-5% range, while tight-community Instagram rates are often higher.": 1,
+  "The article states that audience size and niche shift engagement rate ranges dramatically, but it gives no breakdown of benchmark rates by account size.": 1,
+  "The source does not break engagement benchmarks down by account size; it says industry average tables blend accounts of different sizes, niches and cadences, and audience size and niche shift ranges dramatically.": 1,
+  "The source notes that engagement rate by followers flatters small accounts and that accounts with different audience sizes are not comparable on that measure.": 1,
+  "The source recommends benchmarking against an account's own trailing median over the last 30 to 90 posts rather than external averages.": 1,
+  "The source says a 3% reach-based rate sits in a healthy band for most organic social accounts, but whether it is good depends on the account's own median.": 1,
+  "The source says typical organic reach-based engagement rates fall roughly between 1% and 5% on most platforms, with niche B2B LinkedIn often lower and tight-community Instagram often higher.": 1,
+  "The source states that LinkedIn's native analytics report engagement on an impressions basis and that its professional audience is quieter, so identical content reads lower on LinkedIn than on Instagram.": 1
+ },
+ "version": "insight-verify-v4"
+}

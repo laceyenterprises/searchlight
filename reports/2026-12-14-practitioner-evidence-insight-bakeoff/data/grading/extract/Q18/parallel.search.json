@@ -1,0 +1,553 @@
+{
+ "arm_id": "parallel.search",
+ "cell_sha": "df049cb46faa4fbb",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Do not pick one mechanism. Use a push trigger (CDC, webhook or bucket event) for the median case, and a scheduled scan with content hashing as a reconciler",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article recommends pairing a push trigger (CDC, webhook or bucket event) with a scheduled content-hash scan as a reconciler for dropped events, deletes, permission changes and renames, rather than relying on a single mechanism.",
+   "url": "https://particula.tech/blog/update-rag-knowledge-without-rebuilding",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Document systems (Confluence, Notion, etc.) |Webhook / change API |First choice; near-instant",
+   "quote_found": true,
+   "resolved_url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness/",
+   "source_index": 2,
+   "text": "For document systems such as Confluence or Notion, the article names a webhook or change API as the first-choice refresh trigger, which fires near-instantly.",
+   "url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "It can happen after a failed ingestion job, a partial batch update, a source-system delete, an embedding-model migration, a parser change, or a re-ingestion run that does not enforce idempotency.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Oracle blog lists source-system events as triggers for RAG index drift requiring refresh: a failed ingestion job, a partial batch update, a source-system delete, an embedding-model migration, a parser change, or a re-ingestion run lacking idempotency.",
+   "url": "https://blogs.oracle.com/developers/how-to-detect-rag-index-drift-deleted-docs-stale-chunks-and-duplicate-embeddings",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each time you add, modify, or remove files from your data source, you must sync the data source so that it is re-indexed to the knowledge base.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Amazon Bedrock knowledge bases require a sync whenever files in a data source are added, modified, or removed, so the changes are re-indexed.",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-sync.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "SaaS systems like Salesforce, Confluence, or Zendesk typically expose either webhooks (push-based, near-real-time) or delta/changelog APIs",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Teams use webhooks (push-based, near-real-time) from SaaS systems such as Salesforce, Confluence, or Zendesk as a trigger to propagate changes into the knowledge base.",
+   "url": "https://blog.paulserban.eu/post/building-a-self-maintaining-ai-knowledge-base-for-the-enterprise",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Treat webhooks as hints, not the source of truth: they can be lost, delayed, duplicated or out of order, so pair them with a periodic reconciliation.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Webhooks (push events) from CMSs, wikis, drive services and ticketing tools can trigger ingestion when content changes, giving the lowest latency, but they should be treated as hints and paired with periodic reconciliation because they can be lost, delayed, duplicated or out of order.",
+   "url": "https://www.abhishekpatoliya.com/blog/rag-knowledge-base-freshness-staleness-incremental-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Re-embed only changed chunks.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Oracle's guidance says changed source documents should trigger re-embedding of only the changed chunks, tracked via chunk hashes, rather than re-embedding unchanged content.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and-freshness-tests",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Webhook or feed-based updates rely on the publisher sending a notification, whether that's RSS, Atom, or a proprietary webhook; latency is low, but it only works when the source cooperates.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Webhook or feed-based updates (RSS, Atom, or proprietary webhooks) are a documented refresh trigger, where the publisher notifies the system of changes; latency is low but it only works when the source cooperates.",
+   "url": "https://thedataconduit.com/posts/index-freshness-strategies-for-live-web-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Source data changes over time, and you want the indexer to automatically process the difference.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Azure AI Search indexers can be refreshed on a recurring schedule set through the indexer's schedule property, which is used when source data changes over time and the indexer should automatically process the difference.",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-howto-schedule-indexers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Cache invalidation should be tied to source change events.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Oracle's guidance says cache invalidation should be tied to source change events, so a change in source data triggers refresh of cached content.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CDC is the fastest but only exists for databases you run, and an abandoned replication slot keeps WAL on disk until it fills the volume.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Change data capture (WAL/logical replication) is documented as the fastest trigger, but it only applies to databases the team operates, and an abandoned replication slot keeps WAL on disk until it fills the volume.",
+   "url": "https://particula.tech/blog/update-rag-knowledge-without-rebuilding",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Approval workflows |Approval-granted event |For policy — “approved” is the point of effect, not “edited”",
+   "quote_found": true,
+   "resolved_url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness/",
+   "source_index": 2,
+   "text": "For policy content managed through approval workflows, the article treats the approval-granted event as the refresh trigger, because approval, not editing, is when the policy takes effect.",
+   "url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Same source, new chunk hash |Source changed |Supersede old chunk and embed new chunk",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Oracle blog says a source change where the chunk hash differs (same source, new chunk hash) should trigger superseding the old chunk and embedding the new one.",
+   "url": "https://blogs.oracle.com/developers/how-to-detect-rag-index-drift-deleted-docs-stale-chunks-and-duplicate-embeddings",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Syncing is incremental, so Amazon Bedrock only processes added, modified, or deleted documents since the last sync.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Amazon Bedrock knowledge base syncing is incremental, processing only documents added, modified, or deleted since the last sync.",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-sync.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Debezium, which reads the write-ahead log or binlog and emits a stream of insert/update/delete events with minimal load on the source.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Log-based change data capture (e.g., Debezium reading the Postgres write-ahead log or MySQL binlog) triggers refreshes by emitting insert/update/delete events from database sources.",
+   "url": "https://blog.paulserban.eu/post/building-a-self-maintaining-ai-knowledge-base-for-the-enterprise",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "use `ETag` / `If-None-Match` and `Last-Modified` / `If-Modified-Since` so unchanged pages return 304 responses cheaply.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "For web sources, conditional HTTP requests (ETag/If-None-Match and Last-Modified/If-Modified-Since) detect change cheaply via 304 responses, though Last-Modified alone should not be trusted.",
+   "url": "https://www.abhishekpatoliya.com/blog/rag-knowledge-base-freshness-staleness-incremental-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Track source timestamps, chunk hashes, embedding model versions, current-version flags, and delete state.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Oracle's guidance lists source modified timestamps, chunk hashes, embedding model versions, current-version flags, and delete state as the metadata to track for keeping document knowledge fresh.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and-freshness-tests",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a CDC connector fires re-embedding the instant a row changes",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Change Data Capture (CDC) on internal content stores is a trigger in which a CDC connector fires re-embedding the instant a database row changes, and it is described as the cleanest option when a team controls the database.",
+   "url": "https://thedataconduit.com/posts/index-freshness-strategies-for-live-web-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The smallest interval allowed is 5 minutes, and the longest is 1,440 minutes (24 hours).",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The indexer schedule interval is the time between the start of two consecutive executions, with a minimum of 5 minutes and a maximum of 1,440 minutes (24 hours).",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-howto-schedule-indexers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Re-embed only changed chunks.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "For changing documents, Oracle recommends re-embedding only the chunks whose content changed (detected via chunk hashes) rather than the whole corpus.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Webhooks give seconds of latency and guarantee nothing: events dropped during your downtime are gone, and most sources never send one for a delete.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Webhook triggers give seconds of latency but are best-effort: events dropped during downtime are lost, and most sources never send a delete event.",
+   "url": "https://particula.tech/blog/update-rag-knowledge-without-rebuilding",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human-maintained documents |Scheduled polling (daily) + version comparison |Fallback when no API exists",
+   "quote_found": true,
+   "resolved_url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness/",
+   "source_index": 2,
+   "text": "For human-maintained documents with no API, the fallback trigger is daily scheduled polling combined with version comparison.",
+   "url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Compare the retrieval tables with the source of truth on a schedule. Check source IDs, source modified timestamps, chunk hashes, current-version flags, deletion markers, embedding model IDs, and index",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Oracle blog recommends a scheduled reconciliation comparing the retrieval tables with the source of truth, checking source IDs, modified timestamps, chunk hashes, current-version flags, deletion markers, and embedding model IDs.",
+   "url": "https://blogs.oracle.com/developers/how-to-detect-rag-index-drift-deleted-docs-stale-chunks-and-duplicate-embeddings",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In the **Data source** section, select **Sync** to begin data ingestion or syncing your latest data.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A manual sync can be started from the Bedrock console by selecting Sync in the Data source section of the knowledge base.",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-sync.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "delta/changelog APIs (pull-based, often using a cursor or timestamp parameter) that you poll on an interval appropriate to that source's rate of change.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Pull-based delta/changelog APIs using a cursor or timestamp are polled on an interval matched to the source's rate of change to trigger refreshes.",
+   "url": "https://blog.paulserban.eu/post/building-a-self-maintaining-ai-knowledge-base-for-the-enterprise",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "periodically rebuild or reconcile everything from the source (weekly or monthly), catching anything the faster paths missed.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A periodic full re-crawl or rebuild (weekly or monthly) is documented as a safety net trigger to catch changes missed by faster paths.",
+   "url": "https://www.abhishekpatoliya.com/blog/rag-knowledge-base-freshness-staleness-incremental-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Deletion and supersession must propagate to retrieval.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Deletion and supersession of documents must propagate to retrieval, making them refresh triggers for the index.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and-freshness-tests",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "fetch a watched URL on a short interval, hash the content, trigger re-embedding only when the hash actually changes.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Diff-based polling is a fallback trigger: a watched URL is fetched on a short interval and re-embedding is triggered only when the content hash changes.",
+   "url": "https://thedataconduit.com/posts/index-freshness-strategies-for-live-web-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Examples: `PT15M` for every 15 minutes, `PT2H` for every two hours.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Indexer schedule intervals use an XSD dayTimeDuration format, for example PT15M for every 15 minutes and PT2H for every two hours.",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-howto-schedule-indexers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Track source timestamps, chunk hashes, embedding model versions, current-version flags, and delete state.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Oracle recommends tracking source modified timestamps, chunk hashes, embedding model versions, current-version flags, and delete state to detect when indexed document content is stale.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Delta-token polling is slower, but for most SaaS document platforms it is the only option, and the only one that reports deletions reliably.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "For SaaS document platforms such as Microsoft 365 and Google Workspace, delta-token polling every 1 to 5 minutes is the recommended trigger, and it reports deletions reliably.",
+   "url": "https://particula.tech/blog/update-rag-knowledge-without-rebuilding",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The point of effect should be the approval or publish event; edit time is only a fallback for change detection.",
+   "quote_found": true,
+   "resolved_url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness/",
+   "source_index": 2,
+   "text": "The article warns against using last-edited time as the point of effect, since a document can sit in review for two weeks after its last edit. Edit time should serve only as a fallback for detecting changes.",
+   "url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Source updated after chunk hash |Stale chunk |Policy changed but old text remains searchable",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Oracle blog states that a source update after the chunk hash was recorded indicates a stale chunk, e.g., a policy changed but old text remains searchable.",
+   "url": "https://blogs.oracle.com/developers/how-to-detect-rag-index-drift-deleted-docs-stale-chunks-and-duplicate-embeddings",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "send a StartIngestionJob request with a Agents for Amazon Bedrock build-time endpoint. Specify the `knowledgeBaseId` and `dataSourceId`.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A manual sync can be triggered programmatically by sending a StartIngestionJob request specifying the knowledgeBaseId and dataSourceId.",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-sync.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "high-volatility (Slack, support tickets, ticketing systems) that might need near-real-time sync via webhooks; medium-volatility (wikis, product docs) that tolerate hourly or daily polling",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Refresh triggers are tiered by volatility: high-volatility sources need near-real-time webhook sync, while medium-volatility sources like wikis and product docs tolerate hourly or daily polling.",
+   "url": "https://blog.paulserban.eu/post/building-a-self-maintaining-ai-knowledge-base-for-the-enterprise",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "events or modified-since for speed, periodic reconciliation for correctness.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The recommended robust design combines events or modified-since polling for speed with periodic reconciliation for correctness.",
+   "url": "https://www.abhishekpatoliya.com/blog/rag-knowledge-base-freshness-staleness-incremental-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Query live structured data instead of re-embedding it on every update.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Oracle recommends querying live SQL rather than re-embedding structured data on each update, so row changes need no re-embedding trigger.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and-freshness-tests",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "most external web pages don't send webhooks, so diff polling remains the realistic option for third-party content",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Diff polling remains the realistic trigger for third-party external web pages because most do not send webhooks, while CDC is limited to sources a team controls.",
+   "url": "https://thedataconduit.com/posts/index-freshness-strategies-for-live-web-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use a recurring schedule to discover new or changed source content.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A recurring indexer schedule is used to discover new or changed source content.",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-howto-schedule-indexers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Deletion and supersession must propagate to retrieval.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Deletion and supersession of source documents should propagate to retrieval, so those events trigger removal or deprecation of stale content.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "S3 event notifications fire whenever a compliance document is uploaded, Lambda triggers the ingestion pipeline automatically, and per-document ingestion lands in the 3-4 minute range.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "S3 bucket event notifications can trigger ingestion automatically (e.g., via Lambda) when a compliance document is uploaded, with per-document ingestion in about 3-4 minutes; a rename arrives as a delete plus a create, which can lose metadata unless documents have a stable ID.",
+   "url": "https://particula.tech/blog/update-rag-knowledge-without-rebuilding",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the approval workflow for policy documents now auto-creates a “knowledge base update ticket” (approval granted → ingest triggered automatically)",
+   "quote_found": true,
+   "resolved_url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness/",
+   "source_index": 2,
+   "text": "In the HR knowledge-base project, the approval workflow for policy documents was changed to auto-create a knowledge base update ticket, and approval granted triggers ingestion automatically.",
+   "url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "A delete event must either remove derived retrieval records or mark them inactive before they can appear in top-k results.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Oracle blog states that a delete event must remove derived retrieval records or mark them inactive, and that caches must be invalidated on source update and delete.",
+   "url": "https://blogs.oracle.com/developers/how-to-detect-rag-index-drift-deleted-docs-stale-chunks-and-duplicate-embeddings",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "you can set a sync schedule so that Amazon Bedrock automatically syncs a data source at a recurring frequency.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Bedrock supports scheduled syncs that automatically refresh a data source at a recurring frequency, avoiding manual action.",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-sync.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a separate reconciliation job runs on a slower cadence to catch anything the event-driven path missed (deletes without explicit signals, webhooks that silently failed, permission changes",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "A scheduled reconciliation job runs on a slower cadence to catch changes the event-driven path missed, such as deletes without explicit signals, silently failed webhooks, and uncaptured permission changes.",
+   "url": "https://blog.paulserban.eu/post/building-a-self-maintaining-ai-knowledge-base-for-the-enterprise",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Document hash:** decides whether to re-process the document at all.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A document content-hash comparison (on normalised content) decides whether a document needs re-processing, and chunk hashes decide which chunks need re-embedding.",
+   "url": "https://www.abhishekpatoliya.com/blog/rag-knowledge-base-freshness-staleness-incremental-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Change a source record, ask a question that depends on it, and verify the evidence version used in the answer. Repeat after deletion and after a permission change.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Oracle's freshness acceptance test uses a source record change, a deletion, and a permission change as events that must be reflected in answers, measuring the delay to the correct result.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and-freshness-tests",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "pages that changed in the last several cycles get crawled more often going forward, while pages that haven't moved in months get pushed to a longer interval.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Selective re-crawling assigns crawl priority per page, using change history as the most important signal: recently changed pages are crawled more often and pages unchanged for months are crawled less often.",
+   "url": "https://thedataconduit.com/posts/index-freshness-strategies-for-live-web-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Search can automatically continue unfinished ingestion after a content-processing execution-time stop.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Azure AI Search can automatically continue unfinished ingestion after an execution-time stop, resuming from saved progress when the data source supports change detection.",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-howto-schedule-indexers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "If a risk register changes every five minutes, embedding every row creates a stale copy.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Oracle advises that for rapidly changing structured data, such as a risk register that changes every five minutes, rows should be queried live instead of embedded, avoiding stale copies.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TTL refresh-on-read is cheap and quietly wrong, because a document nobody queries is never refreshed and a deleted one is never removed.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "TTL refresh-on-read is documented as a cheap but flawed trigger, since unqueried documents are never refreshed and deleted documents are never removed.",
+   "url": "https://particula.tech/blog/update-rag-knowledge-without-rebuilding",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a probe set of 20 high-frequency HR questions, run weekly, alerting on any missed fact point.",
+   "quote_found": true,
+   "resolved_url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness/",
+   "source_index": 2,
+   "text": "A weekly probe set run, which alerts on any missed fact point, serves as a detection trigger for stale content. The HR project used 20 high-frequency questions.",
+   "url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Caches invalidate on source update and delete.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Oracle blog lists cache invalidation on source update and delete, and recording of parser, chunking, and embedding model versions, as production freshness checklist items.",
+   "url": "https://blogs.oracle.com/developers/how-to-detect-rag-index-drift-deleted-docs-stale-chunks-and-duplicate-embeddings",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Content syncs only when you manually start a sync. No automatic scheduling occurs. This is the default frequency.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "On-demand is the default sync frequency, where content syncs only when manually started.",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-sync.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "attach a time-to-live or a \"review by\" date to freshness-sensitive content classes, and either down-weight or exclude chunks past that threshold at query time",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Time-to-live or 'review by' dates on freshness-sensitive content classes act as expiration triggers, causing chunks past the threshold to be down-weighted or excluded at query time, with an audit trail for human confirmation of removal or refresh.",
+   "url": "https://blog.paulserban.eu/post/building-a-self-maintaining-ai-knowledge-base-for-the-enterprise",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The CMS webhook triggers ingestion for policies and help articles (signature-verified, idempotent). A modified-since poll every ten minutes catches missed webhooks.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the retailer worked example, a signature-verified, idempotent CMS webhook triggers ingestion for policies and help articles, backed by a ten-minute modified-since poll for missed webhooks and a weekly full listing reconciling IDs and hashes.",
+   "url": "https://www.abhishekpatoliya.com/blog/rag-knowledge-base-freshness-staleness-incremental-updates",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "None of them makes stale data fresh.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Cached answers need invalidation when the underlying source changes; caching does not make stale data fresh.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and-freshness-tests",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "discover the source, pull it live, clean it up, inject it straight into the prompt.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Query-time live retrieval is a documented approach in which the current page is fetched at the moment of the question, cleaned, and injected directly into the prompt.",
+   "url": "https://thedataconduit.com/posts/index-freshness-strategies-for-live-web-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "you want to stagger the jobs to reduce conflicts.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Schedules can be staggered across multiple indexers that populate one index from multiple sources, to reduce conflicts.",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-howto-schedule-indexers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "recently updated row\n* stale document version\n* deleted document\n* superseded policy\n* cached answer invalidation",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Oracle recommends testing freshness with challenge questions covering updated rows, stale or deleted document versions, superseded policies, and cached answer invalidation.",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q18"
+}

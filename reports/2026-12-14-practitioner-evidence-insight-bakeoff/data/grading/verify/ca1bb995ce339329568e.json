@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "b9b9f3ac00fefa15",
+ "resolved_url": "https://ceur-ws.org/Vol-4313/glow-paper12.pdf",
+ "url": "https://ceur-ws.org/Vol-4313/glow-paper12.pdf",
+ "verdicts": {
+  "GLOW represents corroborating sources as a sum and joined facts as a product in provenance polynomials, with a trust registry mapping tokens to High or Medium trust.": 1,
+  "In the GLOW experiment, the provenance token reduced fake-fact acceptance from 40.9% to 16.1%, a 61% relative reduction, with gold-fact recall falling only 2.8 percentage points under 50% pollution.": 1,
+  "PERAG/GLOW assigns a provenance variable per contributing source and uses an `unverifiable` sentinel (rendered `unknown`) when no admissible source exists.": 1
+ },
+ "version": "insight-verify-v4"
+}

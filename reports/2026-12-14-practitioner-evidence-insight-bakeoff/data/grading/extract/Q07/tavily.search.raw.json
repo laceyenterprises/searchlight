@@ -1,0 +1,551 @@
+{
+ "arm_id": "tavily.search.raw",
+ "cell_sha": "d330850bffba6ce6",
+ "claims": [
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "In the 2024 Stack Overflow Developer Survey of nearly 49,000 developers, technical documentation came in at 83.9% and written tutorials at 68.4%.",
+   "quote_found": true,
+   "resolved_url": "https://blog.stateshift.com/developer-video-strategy/",
+   "source_index": 1,
+   "text": "In the 2024 Stack Overflow Developer Survey, technical documentation was named by 83.9% of nearly 49,000 developers as a resource they use to learn to code, the highest-ranked format cited.",
+   "url": "https://blog.stateshift.com/developer-video-strategy",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I limited the audience to people writing docs for developers/engineers only.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source survey does not report which written formats developers use to learn a new tool; it surveyed technical writers who write developer docs, not developers as readers.",
+   "url": "https://idratherbewriting.com/learnapidoc/docapis_trends.html",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Among the most recognized approaches are OpenAPI, RAML, and GraphQL.",
+   "quote_found": true,
+   "resolved_url": "https://blog.moldstud.com/articles/p-a-complete-overview-of-key-api-specification-formats-every-developer-needs-to-understand",
+   "source_index": 3,
+   "text": "The MoldStud article names OpenAPI, RAML, and GraphQL as the most recognized API specification approaches.",
+   "url": "https://moldstud.com/articles/p-a-complete-overview-of-key-api-specification-formats-every-developer-needs-to-understand",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Among 14,530 respondents to Stack Overflow’s learning question, **58.9% used documentation, 52.6% used AI tools for developers, and 51.7% used search or other online resources**.",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics/",
+   "source_index": 4,
+   "text": "In the Stack Overflow Developer Survey 2026, 58.9% of the 14,530 respondents to the learning question used documentation to learn to code, the most common channel reported.",
+   "url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While all age groups want lists and articles, younger developers show a significantly higher interest in more social and interactive formats.",
+   "quote_found": true,
+   "resolved_url": "https://survey.stackoverflow.co/2025/",
+   "source_index": 5,
+   "text": "In the 2025 Stack Overflow Developer Survey, all age groups want lists and articles as developer content formats, while younger developers show significantly higher interest in social and interactive formats.",
+   "url": "https://survey.stackoverflow.co/2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "- Markdown - 34.8%",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the Stack Overflow 2025 Developer Survey's collaboration/documentation tools list, Markdown was the most-used at 34.8%.",
+   "url": "https://dev.to/davidshq/thoughts-on-stackoverflow-2025-developer-survey-part-1-3d5o",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Reading technical docs (59%) and using AI tools (53%) took this year's top spots",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In Stack Overflow's 2026 Developer Survey, reading technical documentation was the most popular way developers learn to code, chosen by 59% of respondents.",
+   "url": "https://www.facebook.com/officialstackoverflow/posts/over-14000-developers-shared-how-theyre-learning-to-code-in-this-years-developer/1532454385596738",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Work habits, technology rankings, learning strategies, and AI usage",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/developer-surveys-worth-reading-every-year/",
+   "source_index": 8,
+   "text": "The Stack Overflow Developer Survey 2026 covers work habits, technology rankings, learning strategies, and AI usage, but the source does not break out which written formats developers use to learn a new tool.",
+   "url": "https://daily.dev/blog/developer-surveys-worth-reading-every-year",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "use terms like \"official documentation\" instead of vague phrases like \"first-party knowledge base\"",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-surveys-generate-insights-pipeline/",
+   "source_index": 9,
+   "text": "The daily.dev guide recommends developer surveys use the term \"official documentation\" rather than vague phrases like \"first-party knowledge base\" when referring to written learning resources.",
+   "url": "https://business.daily.dev/resources/developer-surveys-generate-insights-pipeline",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "In Stack Overflow's 2025 developer survey announced July 29, 2025, over 49,000 people responded from 177 countries.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The source does not report which written formats (e.g., docs, tutorials, blogs) developers use to learn new tools; it only covers adoption, trust, and skills. The closest relevant fact: Stack Overflow's 2025 developer survey had over 49,000 respondents from 177 countries.",
+   "url": "https://www.youtube.com/watch?v=TDq594AokOE",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "technical documentation came in at 83.9% and written tutorials at 68.4%",
+   "quote_found": true,
+   "resolved_url": "https://blog.stateshift.com/developer-video-strategy/",
+   "source_index": 1,
+   "text": "In the 2024 Stack Overflow Developer Survey, written tutorials were named by 68.4% of developers as a learning resource, second to technical documentation among written formats.",
+   "url": "https://blog.stateshift.com/developer-video-strategy",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I created a list of 50 questions, mostly multiple choice.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Tom Johnson's developer documentation survey ran from January to March 2020 and contained 50 questions, mostly multiple choice.",
+   "url": "https://idratherbewriting.com/learnapidoc/docapis_trends.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "OpenAPI is perhaps the most widely adopted choice, thanks to its versatility and robust tooling support.",
+   "quote_found": true,
+   "resolved_url": "https://blog.moldstud.com/articles/p-a-complete-overview-of-key-api-specification-formats-every-developer-needs-to-understand",
+   "source_index": 3,
+   "text": "The MoldStud article describes OpenAPI as perhaps the most widely adopted API specification format, citing its versatility and tooling support.",
+   "url": "https://moldstud.com/articles/p-a-complete-overview-of-key-api-specification-formats-every-developer-needs-to-understand",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "58.9% used documentation, 52.6% used AI tools for developers, and 51.7% used search or other online resources",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics/",
+   "source_index": 4,
+   "text": "In the Stack Overflow Developer Survey 2026, 52.6% of respondents used AI tools for developers and 51.7% used search or other online resources to learn.",
+   "url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "37% of 18-24 year olds want \"Chat (people)\", compared to only 20% of 55-64 year olds.",
+   "quote_found": true,
+   "resolved_url": "https://survey.stackoverflow.co/2025/",
+   "source_index": 5,
+   "text": "37% of 18-24 year olds want \"Chat (people)\" content, compared with only 20% of 55-64 year olds.",
+   "url": "https://survey.stackoverflow.co/2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "- Confluence - 32.8%",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Confluence was used by 32.8% of respondents in the Stack Overflow 2025 Developer Survey's collaboration/documentation tools list.",
+   "url": "https://dev.to/davidshq/thoughts-on-stackoverflow-2025-developer-survey-part-1-3d5o",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Reading technical docs (59%) and using AI tools (53%) took this year's top spots",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In Stack Overflow's 2026 Developer Survey, AI tools were the second most popular learning method, used by 53% of respondents, just behind technical docs.",
+   "url": "https://www.facebook.com/officialstackoverflow/posts/over-14000-developers-shared-how-theyre-learning-to-code-in-this-years-developer/1532454385596738",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In 2026, it reached people in 169 countries. But that reach doesn’t make the sample representative of developers worldwide.",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/developer-surveys-worth-reading-every-year/",
+   "source_index": 8,
+   "text": "The Stack Overflow Developer Survey 2026 was published October 6, 2026, and reached respondents in 169 countries, though that reach does not make the sample representative of developers worldwide.",
+   "url": "https://daily.dev/blog/developer-surveys-worth-reading-every-year",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Even seasoned Go developers might revisit commands like `go build` or `go mod`",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-surveys-generate-insights-pipeline/",
+   "source_index": 9,
+   "text": "The daily.dev guide notes that even experienced Go developers may revisit documentation for commands like `go build` or `go mod`, indicating documentation use is not limited to novices.",
+   "url": "https://business.daily.dev/resources/developer-surveys-generate-insights-pipeline",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "84% of respondents said they use or plan to use AI tools in their development process, up from 76% in 2024.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Stack Overflow's 2025 developer survey found 84% of respondents use or plan to use AI tools in their development process, up from 76% in 2024 (adoption, not learning formats).",
+   "url": "https://www.youtube.com/watch?v=TDq594AokOE",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Developers still learn from docs first.",
+   "quote_found": true,
+   "resolved_url": "https://blog.stateshift.com/developer-video-strategy/",
+   "source_index": 1,
+   "text": "Developers still learn from documentation first, ahead of video formats, according to the Stack Overflow survey data cited by Stateshift.",
+   "url": "https://blog.stateshift.com/developer-video-strategy",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they usually write in Markdown formats with some YAML frontmatter.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Writers of developer docs commonly author in Markdown with YAML frontmatter in text editors such as Visual Studio Code or Atom.",
+   "url": "https://idratherbewriting.com/learnapidoc/docapis_trends.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAML offers a more readable format that emphasizes human-friendly documentation.",
+   "quote_found": true,
+   "resolved_url": "https://blog.moldstud.com/articles/p-a-complete-overview-of-key-api-specification-formats-every-developer-needs-to-understand",
+   "source_index": 3,
+   "text": "The MoldStud article describes RAML as a more readable format that emphasizes human-friendly documentation.",
+   "url": "https://moldstud.com/articles/p-a-complete-overview-of-key-api-specification-formats-every-developer-needs-to-understand",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**27.6% of respondents used blogs or podcasts to learn to code in the past year**. This combined category doesn't distinguish blog reading from podcast listening, or tutorials from news.",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics/",
+   "source_index": 4,
+   "text": "The Stack Overflow Developer Survey 2026 found that 27.6% of respondents used blogs or podcasts to learn to code in the past year, a combined category that does not separate blogs from podcasts or tutorials from news.",
+   "url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "39% of the youngest cohort want \"Coding challenges,\" also aligning with a motivation to skill up.",
+   "quote_found": true,
+   "resolved_url": "https://survey.stackoverflow.co/2025/",
+   "source_index": 5,
+   "text": "39% of the youngest cohort (18-24) want \"Coding challenges\" as a content format, aligning with a motivation to skill up.",
+   "url": "https://survey.stackoverflow.co/2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "- Wikis - 10.4%",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Wikis were used by 10.4% of respondents in the Stack Overflow 2025 Developer Survey's documentation tools list.",
+   "url": "https://dev.to/davidshq/thoughts-on-stackoverflow-2025-developer-survey-part-1-3d5o",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "traditional schooling (14%) and coding bootcamps (6%) were some of the least popular ways to learn",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In Stack Overflow's 2026 Developer Survey, traditional schooling (14%) and coding bootcamps (6%) were among the least popular ways developers learn to code.",
+   "url": "https://www.facebook.com/officialstackoverflow/posts/over-14000-developers-shared-how-theyre-learning-to-code-in-this-years-developer/1532454385596738",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The 2026 edition was published on November 10, using responses collected from May through July.",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/developer-surveys-worth-reading-every-year/",
+   "source_index": 8,
+   "text": "The JetBrains State of Developer Ecosystem 2026 was published November 10 using responses collected from May through July, and relies on self-reported data with weighting and response screening.",
+   "url": "https://daily.dev/blog/developer-surveys-worth-reading-every-year",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "surveyed 24,534 developers across 194 countries running from April to June 2025",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "JetBrains' State of Developer Ecosystem 2025 surveyed 24,534 developers across 194 countries from April to June 2025.",
+   "url": "https://www.youtube.com/watch?v=TDq594AokOE",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "54.2% named how-to videos and 49.9% named video-based courses as resources they use to learn to code.",
+   "quote_found": true,
+   "resolved_url": "https://blog.stateshift.com/developer-video-strategy/",
+   "source_index": 1,
+   "text": "Video formats rank behind written ones in the 2024 Stack Overflow survey: 54.2% named how-to videos and 49.9% named video-based courses as learning resources.",
+   "url": "https://blog.stateshift.com/developer-video-strategy",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Many systems can import or export Markdown, making it a somewhat standard source format in this space",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Markdown is a somewhat standard source format in the developer docs space because many systems can import or export it, despite flavor variants.",
+   "url": "https://idratherbewriting.com/learnapidoc/docapis_trends.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "organizations employing well-documented interfaces report a 50% reduction in integration errors",
+   "quote_found": true,
+   "resolved_url": "https://blog.moldstud.com/articles/p-a-complete-overview-of-key-api-specification-formats-every-developer-needs-to-understand",
+   "source_index": 3,
+   "text": "The article cites a survey claiming organizations with well-documented interfaces report a 50% reduction in integration errors.",
+   "url": "https://moldstud.com/articles/p-a-complete-overview-of-key-api-specification-formats-every-developer-needs-to-understand",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**41.1%** used videos not tied to a specific course",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics/",
+   "source_index": 4,
+   "text": "The Stack Overflow Developer Survey 2026 reports that 41.1% of respondents used videos not tied to a specific course to learn, without identifying video formats or topics.",
+   "url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Respondents learning to code use Youtube for community more than professional developers (70% vs. 60%).",
+   "quote_found": true,
+   "resolved_url": "https://survey.stackoverflow.co/2025/",
+   "source_index": 5,
+   "text": "Respondents learning to code use YouTube for community more than professional developers do (70% vs. 60%).",
+   "url": "https://survey.stackoverflow.co/2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "- Notion - 16.5%",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Notion was used by 16.5% and Obsidian by 16.1% of respondents in the survey's documentation tools list.",
+   "url": "https://dev.to/davidshq/thoughts-on-stackoverflow-2025-developer-survey-part-1-3d5o",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Over 14,000 developers shared how they're learning to code in this year's Developer Survey.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Stack Overflow's 2026 Developer Survey on learning to code drew responses from over 14,000 developers.",
+   "url": "https://www.facebook.com/officialstackoverflow/posts/over-14000-developers-shared-how-theyre-learning-to-code-in-this-years-developer/1532454385596738",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "What do respondents use and want to learn? | Volunteers do not represent all developers.",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/developer-surveys-worth-reading-every-year/",
+   "source_index": 8,
+   "text": "Stack Overflow's survey is best used to ask what respondents use and want to learn, with the caution that volunteers do not represent all developers.",
+   "url": "https://daily.dev/blog/developer-surveys-worth-reading-every-year",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "85% of developers regularly use AI tools for coding and development and 62% rely on at least one AI coding assistant, agent, or code editor.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "JetBrains' 2025 survey found 85% of developers regularly use AI tools for coding and 62% rely on at least one AI coding assistant, agent, or code editor.",
+   "url": "https://www.youtube.com/watch?v=TDq594AokOE",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Scott’s survey also found that 21% of technical communicators use Markdown to create docs.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Scott Abel's benchmarking survey found that 21% of technical communicators use Markdown to create docs.",
+   "url": "https://idratherbewriting.com/learnapidoc/docapis_trends.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "engineers spend nearly 20% of their time searching for information.",
+   "quote_found": true,
+   "resolved_url": "https://blog.moldstud.com/articles/p-a-complete-overview-of-key-api-specification-formats-every-developer-needs-to-understand",
+   "source_index": 3,
+   "text": "The article states that engineers spend nearly 20% of their time searching for information.",
+   "url": "https://moldstud.com/articles/p-a-complete-overview-of-key-api-specification-formats-every-developer-needs-to-understand",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**29.3%** used online courses or certifications",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics/",
+   "source_index": 4,
+   "text": "In the Stack Overflow Developer Survey 2026, 29.3% of respondents used online courses or certifications to learn.",
+   "url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Over 36% of respondents learned how to use AI-enabled tools for their job or to advance their career in the last year.",
+   "quote_found": true,
+   "resolved_url": "https://survey.stackoverflow.co/2025/",
+   "source_index": 5,
+   "text": "Over 36% of respondents learned how to use AI-enabled tools for their job or career advancement in the last year.",
+   "url": "https://survey.stackoverflow.co/2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "- Doxygen - 4.3%",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Doxygen, a code documentation generator, was used by 4.3% of respondents in the survey's documentation tools list.",
+   "url": "https://dev.to/davidshq/thoughts-on-stackoverflow-2025-developer-survey-part-1-3d5o",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Work habits, tools, learning, and AI tools use.",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/developer-surveys-worth-reading-every-year/",
+   "source_index": 8,
+   "text": "The Stack Overflow and JetBrains surveys are described as covering work habits, tools, learning, and AI tool use; the source gives no data on written learning formats such as documentation, blogs, or tutorials.",
+   "url": "https://daily.dev/blog/developer-surveys-worth-reading-every-year",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "in Dora's 2025 report, 90% of respondents reported using AI at work.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Google Cloud's DORA 2025 report reported 90% of respondents using AI at work, drawing on nearly 5,000 technology professionals.",
+   "url": "https://www.youtube.com/watch?v=TDq594AokOE",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the survey found that most writers aren’t opposed to creating video content.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Most surveyed writers are not opposed to creating video content; reasons for not doing so were bandwidth, changing technology, or lack of requests.",
+   "url": "https://idratherbewriting.com/learnapidoc/docapis_trends.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "teams with clear documentation faced 25% fewer bugs compared to those without it.",
+   "quote_found": true,
+   "resolved_url": "https://blog.moldstud.com/articles/p-a-complete-overview-of-key-api-specification-formats-every-developer-needs-to-understand",
+   "source_index": 3,
+   "text": "The article cites a study claiming teams with clear documentation faced 25% fewer bugs.",
+   "url": "https://moldstud.com/articles/p-a-complete-overview-of-key-api-specification-formats-every-developer-needs-to-understand",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**48.0% of respondents trust AI tools only when they can easily verify the output**",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics/",
+   "source_index": 4,
+   "text": "The Stack Overflow Developer Survey 2026 reports that 48.0% of respondents trust AI tools only when they can easily verify the output.",
+   "url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Jira steps down as the most desired tool for code documentation and collaboration and the new top desired tool is GitHub.",
+   "quote_found": true,
+   "resolved_url": "https://survey.stackoverflow.co/2025/",
+   "source_index": 5,
+   "text": "Markdown was the most admired sync tool for the third year, and GitHub replaced Jira as the most desired code documentation and collaboration tool.",
+   "url": "https://survey.stackoverflow.co/2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Best of both worlds is if you can use markdown in repos and have it fed into your wiki which covers more than individual repos.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The blog author suggests combining markdown in repos with a wiki that covers more than individual repos.",
+   "url": "https://dev.to/davidshq/thoughts-on-stackoverflow-2025-developer-survey-part-1-3d5o",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "80% of new developers on GitHub use Copilot, its AI coding assistant in their first week.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "GitHub's Octoverse 2025 says 80% of new developers on GitHub use Copilot in their first week.",
+   "url": "https://www.youtube.com/watch?v=TDq594AokOE",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This workflow is known as a “docs-as-code” approach because it treats documentation similar to how software developers treat code",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Developer docs sites are commonly built with static site generators and managed in Git using a docs-as-code approach.",
+   "url": "https://idratherbewriting.com/learnapidoc/docapis_trends.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "asks which channels respondents used to learn to code in the past year - not which worked best.",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics/",
+   "source_index": 4,
+   "text": "Stack Overflow's 2026 survey measured the channels respondents used to learn to code, not which worked best, so it does not show which written format is most effective.",
+   "url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "only 31% of developers said they were using AI agents currently.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In Stack Overflow's 2025 survey, only 31% of developers said they currently use AI agents.",
+   "url": "https://www.youtube.com/watch?v=TDq594AokOE",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Some writers, usually engineers who are also writing docs, work only in code annotations and OpenAPI specifications.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Some writers, usually engineers, document only through code annotations and OpenAPI specifications, with Markdown as their tool.",
+   "url": "https://idratherbewriting.com/learnapidoc/docapis_trends.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "tech-related activity on **Hacker News at 24.0%** and **Substack at 8.0%**.",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics/",
+   "source_index": 4,
+   "text": "The Stack Overflow Developer Survey 2026 reports Hacker News at 24.0% and Substack at 8.0% for tech-related activity, which do not separate news reading from other activities.",
+   "url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "68% of developers expect employers to require proficiency in AI tools in the near future.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "JetBrains' 2025 survey found 68% of developers expect employers to require AI tool proficiency in the near future.",
+   "url": "https://www.youtube.com/watch?v=TDq594AokOE",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q07"
+}

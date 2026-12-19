@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "4f2a27efef845ee2",
+ "resolved_url": "https://postsyntax.substack.com/p/the-agent-improvement-loop-turning",
+ "url": "https://postsyntax.substack.com/p/the-agent-improvement-loop-turning",
+ "verdicts": {
+  "The Substack post says a regression case should contain the failed prompt, retrieved documents, tool sequence, workflow state, expected behavior and observed failure.": 1,
+  "The Substack post uses a PR-review agent that approved vulnerable code because retrieval missed secure-coding guidelines as its single illustrative example and reports no quantitative results.": 1
+ },
+ "version": "insight-verify-v4"
+}

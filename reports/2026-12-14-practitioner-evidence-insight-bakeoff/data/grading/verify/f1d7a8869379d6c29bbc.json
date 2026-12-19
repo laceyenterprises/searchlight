@@ -1,0 +1,26 @@
+{
+ "capture": "captured",
+ "digest": "9101a1920f06703c",
+ "resolved_url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency",
+ "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency",
+ "verdicts": {
+  "A Buffer-based analysis of about 2 million LinkedIn posts from the last year examined how posting frequency affects per-post reach, engagements, and engagement rate.": 1,
+  "Accounts posting 6-10 and 11+ times per week on LinkedIn had progressively higher engagement rates per post but significant declines in reach per post.": 1,
+  "Accounts posting once per week underperformed their own baseline on engagement metrics; moving to 2-5 posts per week substantially raised engagement rates with minimal decreases in reach per post.": 1,
+  "Buffer's LinkedIn analysis found that accounts posting 2-5 times per week achieve engagement rates per post 0.23 percentage points higher than in their single-post weeks.": 1,
+  "Buffer's analysis of roughly 2 million LinkedIn posts found estimated engagement rate per post was 0.23 percentage points higher at 2–5 posts/week, 0.76 higher at 6–10, and 1.40 higher at 11+, versus one-post weeks.": 1,
+  "Buffer's analysis retains only posts with more than five engagements, so frequency groups describe qualifying posts rather than all published posts.": 1,
+  "Buffer's linked technical analysis estimated reach per post was 42, 184, and 650 lower at the three higher frequency groups versus one-post weeks, with the first decline not significant at 5%.": 1,
+  "Buffer's regression reports 2,020,612 account-week observations rather than posts.": 1,
+  "Higher posting frequencies (6-10 and 11+ per week) produce progressively higher engagement rates per post but significantly lower reach per post.": 1,
+  "In the Buffer analysis, LinkedIn accounts posting 2-5 times per week had engagement rates per post 0.23 percentage points higher than in their single-post weeks.": 1,
+  "Moving from 1 post to 2-5 posts per week on LinkedIn was associated with substantial increases in engagement rate and only minimal decreases in reach per post.": 1,
+  "The Buffer analysis concluded that higher posting frequency yields higher engagement rates but lower reach per post.": 1,
+  "The Buffer analysis covered approximately 2 million posts shared over the past year by LinkedIn accounts connected to Buffer, measuring reach per post, engagements per post, and engagement rate per post.": 1,
+  "The Buffer analysis found that accounts posting only once per week consistently underperformed their own baseline on the engagement metrics examined.": 1,
+  "The Buffer analysis identifies 2-5 posts per week as probably the sweet spot for most LinkedIn users.": 1,
+  "The analysis concludes that posting more frequently tends to improve engagement rates on LinkedIn.": 1,
+  "The analysis identifies 2-5 posts per week as probably the sweet spot for most LinkedIn users.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "f84bbb7c75aa19a9",
+ "resolved_url": "https://hatchworks.com/blog/ai-agents/ai-agent-evaluation-frameworks/",
+ "url": "https://hatchworks.com/blog/ai-agents/ai-agent-evaluation-frameworks",
+ "verdicts": {
+  "HatchWorks advises starting with about 20 well-chosen scenarios and then growing the evaluation suite from real inputs once the team has production traffic.": 1,
+  "HatchWorks notes that human judgments on ambiguous failures can be fed back into rubrics or a calibration set, so automated graders improve over time.": 1,
+  "HatchWorks recommends every production failure be turned into a new test case, and every borderline human review be used to sharpen a rubric, as the way to feed production learnings back into the agent test suite.": 1,
+  "HatchWorks reports that production teams typically combine an offline framework running test suites in CI with a tracing layer that scores real production traffic.": 1,
+  "HatchWorks says production monitoring should instrument traces so any run can be replayed, and teams should watch for drift and new failure patterns, which are the source of new test cases.": 1,
+  "HatchWorks suggests giving the production-to-test-suite feedback loop an owner and a regular cadence, such as a weekly review of new failure clusters, to keep the suite from drifting away from real user behavior.": 1
+ },
+ "version": "insight-verify-v4"
+}

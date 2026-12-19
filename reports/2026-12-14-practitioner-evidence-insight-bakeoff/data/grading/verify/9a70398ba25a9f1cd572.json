@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "784d51843647f3f7",
+ "resolved_url": "https://web.inma.org/blogs/conference/post.cfm/briefly-news-empowers-journalists-with-ai-tool-suite-nova",
+ "url": "https://web.inma.org/blogs/conference/post.cfm/briefly-news-empowers-journalists-with-ai-tool-suite-nova",
+ "verdicts": {
+  "A Briefly News writer (Tim) saw weekly performance rise by more than 150% after starting to use Nova, attributed to stronger headlines, cleaner copy, and better social media packaging.": 1,
+  "After Legit's Briefly News deployed its first custom GPT for grammar and five Ws/H checks, editors doubled the number of stories they could review.": 1,
+  "Briefly News built an ROI calculator using Claude comparing each writer's earnings to cost, finding some writers had positive ROI and others negative.": 1,
+  "Briefly News writers produce up to six stories per day, with 25 to 40 writers per property but only one or two copy editors, creating the review bottleneck the AI tools addressed.": 1,
+  "The streamlined Nova workflow gave Briefly News writers time to pursue follow-ups and angles, and gave editors more time to verify facts.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search.deep",
+ "cell_sha": "13b4f00e2685fa4c",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "record traces in a standard format, sample them, have a person review the failures, write each confirmed failure as a permanent case with its expected outcome, remove personal data before the case is ",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Reveneau's method for turning production traces into eval cases has six steps: record traces in a standard format, sample them, have a person review failures, write each confirmed failure as a permanent case with its expected outcome, remove personal data before storage, and re-run the whole set on every change.",
+   "url": "https://reveneau.com/guides/ai-agent-evals/turning-production-traces-into-eval-cases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Replays the user's message with our real agent and compares the outcome with the production trace in Braintrust to ensure the bug is faithfully reproduced.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Rox turns production traces stored in Braintrust into offline evals by having Devin pull the trace, write synthetic data emulating what the request touched, replay the user's message with the real agent, and compare the outcome to the production trace.",
+   "url": "https://www.rox.com/articles/living-evals-an-eval-suite-that-grows-from-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If judge's pass rate drops on production conversations, something changed. Maybe a model upgrade degraded quality, maybe user prompts shifted in a way the agent handles poorly.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Databricks runs the same judges used for testing on live production traffic, so problems on actual user traffic are caught and drift in the judge pass rate gives early warning of changes such as model upgrades or shifted user prompts.",
+   "url": "https://www.databricks.com/blog/costar-how-we-ship-ai-agents-databricks-fast-without-breaking-things",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The foundation of our testing approach is deceptively simple: capture real production traces and use them as test cases.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Arize's approach to testing its Alyx agent is to capture real production traces and use them as test cases.",
+   "url": "https://arize.com/blog/why-testing-ai-agents-is-non-negotiable/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Over 90% of our offline scenarios are mined directly from user-reported production failures.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Toqan builds its offline eval set mostly from production failures: over 90% of offline scenarios are mined directly from user-reported production failures, with the rest from sampled traces and tests for new features.",
+   "url": "https://medium.com/prosus-ai-tech-blog/how-we-evaluate-toqan-087fb709395e",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each task for our offline agent starts as a real incident that on-call engineers closed with a written root-cause analysis (RCA) and post-mortem.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Mercor builds each offline evaluation task for its SRE agents from a real production incident that on-call engineers closed with a written root-cause analysis (RCA) and post-mortem.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Failure detected: Product observability flags a failed agent session.\n2. Log ingestion: The logs for this session are passed into the Veris platform through an automated observability pipeline.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Veris AI's loop starts when product observability flags a failed agent session in production, and that session's logs are passed into the Veris platform through an automated observability pipeline.",
+   "url": "https://veris.ai/blog/never-waste-a-good-failure-how-veris-ai-turns-production-incidents-into-self-improving-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "We instrument each agent session with OpenTelemetry. Each session becomes a trace, which we store in an internal ClickHouse instance.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "DoorDash instruments each Ask DoorDash agent session with OpenTelemetry, making each session a trace stored in an internal ClickHouse instance that records user input, model output, tool calls and responses, and widgets shown.",
+   "url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "picking the agent runs that failed or surprised you, having a person write down what the agent should have done, and saving those cases as datapoints you replay on every change.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Laminar's approach to building an eval dataset from production traces is to pick failed or surprising agent runs, have a person write the expected behavior, and save them as datapoints replayed on every change.",
+   "url": "https://laminar.sh/article/production-traces-to-eval-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Instead of chasing failures after they happen, you let production conversations continuously feed the dataset.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Chanl blog describes a trace-to-dataset loop in which production conversations continuously feed the eval dataset, instead of teams adding cases by hand after failures.",
+   "url": "https://www.channel.tel/blog/trace-to-dataset-loop-cx-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Anthropic's January 2026 eval guide says 20 to 50 simple tasks drawn from real failures is a great start for an agent eval suite.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Anthropic's January 2026 eval guide says a first agent eval suite can be small: 20 to 50 simple tasks drawn from real failures is a great start.",
+   "url": "https://reveneau.com/guides/ai-agent-evals/turning-production-traces-into-eval-cases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Adjusts the synthetic data and replays if the two don't match.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Rox's Devin agent adjusts the synthetic data and replays until the replay matches the production trace, then freezes the data and commits the eval.",
+   "url": "https://www.rox.com/articles/living-evals-an-eval-suite-that-grows-from-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Production monitoring | Same judges run on live traffic |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Databricks' coSTAR methodology maps agent development onto traditional software testing: scenario definitions act as test fixtures, LLM judges act as the test suite, and the same judges run on live traffic as production monitoring.",
+   "url": "https://www.databricks.com/blog/costar-how-we-ship-ai-agents-databricks-fast-without-breaking-things",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Synthetic data misses edge cases. You can generate test cases with LLMs, but they tend to be “happy path” examples.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Arize argues that synthetic LLM-generated test cases tend to be happy-path examples that miss edge cases real users trigger, which is why it uses real traces.",
+   "url": "https://arize.com/blog/why-testing-ai-agents-is-non-negotiable/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "To convert these traces into reusable regression tests, we run a five-step pipeline:",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Toqan converts production traces into regression tests through a five-step pipeline beginning with sampling and anonymizing, then reconstructing the failure, reconstructing the environment, consolidating multi-turn specs, and writing and validating checks.",
+   "url": "https://medium.com/prosus-ai-tech-blog/how-we-evaluate-toqan-087fb709395e",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we freeze the evidence at the responder’s last action and exclude anything learned afterward.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Mercor freezes the evidence at the responder's last action and excludes anything learned afterward, to prevent answer leakage and hindsight bias.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An LLM-based evaluator identifies the exact behavior that went wrong and creates a custom evaluation rubric to specifically target this failure mode in the future.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Veris uses an LLM-based evaluator to identify the exact failing behavior in a production log and create a custom evaluation rubric targeting that failure mode, which complements the existing eval rubric set.",
+   "url": "https://veris.ai/blog/never-waste-a-good-failure-how-veris-ai-turns-production-incidents-into-self-improving-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "It reassembles scattered spans, removes tokens that carry no quality signal, and trims oversized payloads.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "DoorDash's transcript builder, a set of Python scripts, reassembles scattered spans, strips tokens with no quality signal, and trims oversized payloads from stored traces to produce a compact view for evaluation.",
+   "url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "5. Run evals and compare. Replay each datapoint against the current agent, score the trajectory against the labels, and compare the run to the previous one.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Laminar workflow has five steps: find candidates, shape the datapoint, label with human review, save as a dataset, and run evals and compare against the previous run.",
+   "url": "https://laminar.sh/article/production-traces-to-eval-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Six months later, the eval suite has grown to 80 cases, mostly written after things went wrong. It covers yesterday's failures.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A typical hand-built approach is writing test cases before launch for the happy path and a few edge cases, which tends to produce suites that mostly cover past failures.",
+   "url": "https://www.channel.tel/blog/trace-to-dataset-loop-cx-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A trace becomes useful for testing when a person confirms that it shows a failure and writes down the outcome that should have happened.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A trace becomes useful for testing when a person confirms that it shows a failure and writes down the outcome that should have happened.",
+   "url": "https://reveneau.com/guides/ai-agent-evals/turning-production-traces-into-eval-cases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Preview environments replace our earlier approach, which replayed frozen snapshots through a mocked data layer.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Rox runs each eval on a preview environment, a full isolated copy of Rox with its own backend and an empty organization, replacing an earlier approach of frozen snapshots replayed through a mocked data layer.",
+   "url": "https://www.rox.com/articles/living-evals-an-eval-suite-that-grows-from-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The same tests run in production to catch problems on actual user traffic, and as part of our CI/CD pipelines, helping us flag regressions caused by changes in dependent infrastructure.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The same coSTAR tests run in production on actual user traffic and in CI/CD pipelines, which helps flag regressions caused by changes in dependent infrastructure.",
+   "url": "https://www.databricks.com/blog/costar-how-we-ship-ai-agents-databricks-fast-without-breaking-things",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When something breaks in production, that trace becomes a test case. You’re testing against the exact conditions that caused the problem.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "When something breaks in production at Arize, the failing trace becomes a test case, so tests reproduce the exact conditions that caused the problem.",
+   "url": "https://arize.com/blog/why-testing-ai-agents-is-non-negotiable/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "replace personal information with fictional equivalents while preserving language, context and consistency.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "During anonymization, Toqan captures user turns, subagent calls, tool payloads and workspace artifacts, and replaces personal information with fictional equivalents while preserving language, context and consistency.",
+   "url": "https://medium.com/prosus-ai-tech-blog/how-we-evaluate-toqan-087fb709395e",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the grader assigns a zero if required outputs are missing or if the agent cites numbers not found in the evidence.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Mercor's grader assigns a zero if required outputs are missing or if the agent cites numbers not found in the evidence, and the agent has no access to the answer key, grader, or live systems.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Veris’ scenario engine uses the log to generate a set of similar scenarios (n = 30), adding variety and branching to explore the edges of this failure mode.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Veris' scenario engine expands a single production log into a set of 30 similar scenarios, adding variety and branching to explore the edges of the failure mode.",
+   "url": "https://veris.ai/blog/never-waste-a-good-failure-how-veris-ai-turns-production-incidents-into-self-improving-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Each criterion declares the evidence it depends on, and the builder gives the judge only that slice.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In DoorDash's harness, each rubric criterion declares the evidence it depends on, and the transcript builder gives the judge only that slice of the trace.",
+   "url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Signals are LLM-based detectors: you describe in a prompt what to look for and give a schema for what to record, and a trace analysis agent checks new traces against them.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Laminar uses Signals, LLM-based detectors defined by a prompt and a recording schema, to flag bad agent runs that never throw errors, such as loops, stale-data answers, or wrong tool arguments.",
+   "url": "https://laminar.sh/article/production-traces-to-eval-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If you run a quality metric on your production conversations -- task completion rate, intent resolution, an LLM-judge score -- the bottom decile is where failures concentrate.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Low-scoring production traces, found by running a quality metric such as task completion, intent resolution or an LLM-judge score, are one curation source, with failures concentrated in the bottom decile.",
+   "url": "https://www.channel.tel/blog/trace-to-dataset-loop-cx-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A transcript (also called a trace or trajectory) is the complete record of a trial, including outputs, tool calls, reasoning, intermediate results, and any other interactions",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Anthropic's eval guide defines a transcript (also called a trace or trajectory) as the complete record of a trial, including outputs, tool calls, reasoning and intermediate results.",
+   "url": "https://reveneau.com/guides/ai-agent-evals/turning-production-traces-into-eval-cases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When a request changes data, like sending an email or updating a record, code checks the result. Otherwise, an LLM judge grades the reply against a written criterion.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Rox grades evals with code when a request changes data (e.g., sending an email or updating a record), and otherwise uses an LLM judge to grade the reply against a written criterion.",
+   "url": "https://www.rox.com/articles/living-evals-an-eval-suite-that-grows-from-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Our equivalent is a scenario definition: a structured description of the initial state, the user prompt, and the expected outcomes.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Databricks defines a scenario as a structured description of the initial state, the user prompt, and the expected outcomes, which is the equivalent of a test fixture for agents.",
+   "url": "https://www.databricks.com/blog/costar-how-we-ship-ai-agents-databricks-fast-without-breaking-things",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When someone finds a bug, they can add the trace to the shared dataset. No more “it works on my machine” debates",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Arize's shared dataset lets team members add traces for bugs they find, so everyone tests against the same data.",
+   "url": "https://arize.com/blog/why-testing-ai-agents-is-non-negotiable/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "An internal LLM agent reads the conversation log, identifies the likely failure and prepares the case for human review.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Toqan uses an internal LLM agent to read the conversation log, identify the likely failure, and prepare the case for human review.",
+   "url": "https://medium.com/prosus-ai-tech-blog/how-we-evaluate-toqan-087fb709395e",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we evaluate the agent’s final outputs using deterministic checks wherever possible, with an LLM judge reserved for root-cause analysis.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Mercor grades with deterministic checks wherever possible, reserving an LLM judge for root-cause analysis, and validates the grader against known correct and incorrect answers before adding a task to the suite.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we also created a separate test scenario set based on the initial log (n = 20) as well as a diverse set of scenarios to catch any potential regressions (n = 20).",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Veris validated the fix using a separate test scenario set of 20 scenarios derived from the initial log plus 20 diverse scenarios to catch regressions.",
+   "url": "https://veris.ai/blog/never-waste-a-good-failure-how-veris-ai-turns-production-incidents-into-self-improving-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "we use it where it has the most leverage: defining rubrics, labeling calibration sets, and auditing judge behavior.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "DoorDash uses human review for defining rubrics, labeling calibration sets, and auditing judge behavior, while an LLM judge does the bulk of grading.",
+   "url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The Failure Detector template spots errors, loops, and wrong tool usage, and the Friction Detector template spots user frustration, such as repeated attempts or confusion.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Laminar provides Failure Detector and Friction Detector templates, which spot errors, loops, wrong tool usage, and user frustration, as starting points for finding failed tasks.",
+   "url": "https://laminar.sh/article/production-traces-to-eval-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Any conversation that resulted in transfer to a human agent is a conversation the AI agent didn't resolve.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Conversations escalated to a human agent are curated into the eval dataset because they exceeded the agent's current capability.",
+   "url": "https://www.channel.tel/blog/trace-to-dataset-loop-cx-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Remove personal data before a trace becomes a case, and replace each real value with an invented one of the same shape, because an eval set is a long-lived copy.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Reveneau advises removing personal data before a trace becomes a case, replacing each real value with an invented one of the same shape, because an eval set is a long-lived copy.",
+   "url": "https://reveneau.com/guides/ai-agent-evals/turning-production-traces-into-eval-cases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each week, Devin samples about 350 conversations from Braintrust and labels each one. Conversations with the same four labels form one behavior.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Rox groups production conversations into behaviors defined by four labels (goal, output, mutation, target), sampling about 350 conversations from Braintrust each week; every behavior gets at least one eval.",
+   "url": "https://www.rox.com/articles/living-evals-an-eval-suite-that-grows-from-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "one that aligns judges with human expert judgment so they can be trusted, and one that uses those trusted judges to automatically refine the agent until it passes all test scenarios.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "coSTAR uses two coupled loops: one aligns judges with human expert judgment so they can be trusted, and the other uses the trusted judges to automatically refine the agent until it passes all test scenarios.",
+   "url": "https://www.databricks.com/blog/costar-how-we-ship-ai-agents-databricks-fast-without-breaking-things",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The input trace: The exact user query and context that triggered the behavior\n- Expected result: A natural language description of what should happen",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Each Arize test case contains the input trace (exact user query and context) plus an expected result written as a natural language description.",
+   "url": "https://arize.com/blog/why-testing-ai-agents-is-non-negotiable/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Over 70% of production failures require external tools, memory files or connected services to reproduce. We recreate them with fixtures and MCP simulators.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Over 70% of Toqan's production failures need external tools, memory files or connected services to reproduce, so the team recreates these environments with fixtures and MCP simulators.",
+   "url": "https://medium.com/prosus-ai-tech-blog/how-we-evaluate-toqan-087fb709395e",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Our evaluation suite started with five recent incidents, each closed by on-call engineers with a written review.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Mercor's initial evaluation suite had five recent incidents, spanning a Sev 1 full outage (shared storage full) to a Sev 4 false alarm, and the team treats results from this small sample as directional.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The optimization engine uses the evaluation results, the original prompt, and the evaluation rubric to produce a new version of the system prompt designed to fix the specific failure, without regressi",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In Veris' pipeline, simulation traces are scored under the initial system prompt, and those scores drive an optimization engine that produces a new system prompt intended to fix the failure without regressing on other scenarios.",
+   "url": "https://veris.ai/blog/never-waste-a-good-failure-how-veris-ai-turns-production-incidents-into-self-improving-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The algorithm iteratively proposes revisions to the judge prompt and keeps the ones that improve agreement with the human labels on a held-out set.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "DoorDash calibrated its LLM judge against human labels using GEPA prompt optimization, keeping prompt revisions that improve agreement with human labels on a held-out set, and recalibrating as rubrics evolve.",
+   "url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In Laminar, a trace's status is error if any span inside it errored.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In Laminar, a trace's status is error if any span within it errored, making errored traces the cheapest signal for candidate eval cases (tool timeouts, malformed arguments, rate limits).",
+   "url": "https://laminar.sh/article/production-traces-to-eval-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tool failures are often intermittent in testing but systematic in production because production data is messier than test data.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Conversations with tool call errors or inconsistent tool outputs are curated because tool failures can be systematic in production due to messier data.",
+   "url": "https://www.channel.tel/blog/trace-to-dataset-loop-cx-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A case is a starting state, an input and an expected outcome that two people who know the subject area would agree on.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A test case consists of a starting state, an input and an expected outcome that two subject-area experts would agree on, stated as a fact about the world after the run, such as a refund record that exists.",
+   "url": "https://reveneau.com/guides/ai-agent-evals/turning-production-traces-into-eval-cases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Built from the first sweep | 67 | 72% |",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "A suite built from Rox's first sweep covered 72% of conversations in each of the next two weeks, versus 43–57% for 142 hand-written evals, and covered 67 behaviors versus 34.",
+   "url": "https://www.rox.com/articles/living-evals-an-eval-suite-that-grows-from-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The judge loop (orange) uses human experts to score traces and refines the judges to align with their assessments. Both loops share the same scenarios and traces.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the coSTAR judge loop, human experts score traces and the judges are refined to align with their assessments, while both loops share the same scenarios and traces.",
+   "url": "https://www.databricks.com/blog/costar-how-we-ship-ai-agents-databricks-fast-without-breaking-things",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Exact matching creates brittle tests that fail on semantically correct responses. Instead, we use LLM-based evaluators that understand intent.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Arize uses LLM-based evaluators rather than exact output matching, because AI outputs vary in phrasing and exact matching creates brittle tests.",
+   "url": "https://arize.com/blog/why-testing-ai-agents-is-non-negotiable/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "with later corrections overriding earlier instructions.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Toqan turns multi-turn user requests into end-to-end eval tasks, with later corrections overriding earlier instructions, and mainly uses scripted multi-turn scenarios because user simulators add variability.",
+   "url": "https://medium.com/prosus-ai-tech-blog/how-we-evaluate-toqan-087fb709395e",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Because the tasks are frozen, we can make a change and rerun the same incidents, so we know the change caused the difference and not a quieter week of alerts.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Because the evaluation tasks are frozen, Mercor can change an agent and rerun the same incidents, attributing differences to the change rather than to variation in alert volume.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the agent became substantially more robust against data-leak attempts and far more consistent in clarifying ambiguous intent, all without sacrificing performance on the original evaluator set.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Veris reports the optimized prompt improved on both the training and held-out test scenario sets, with better robustness against data-leak attempts and more consistent clarification of ambiguous intent, without hurting performance on the original evaluators.",
+   "url": "https://veris.ai/blog/never-waste-a-good-failure-how-veris-ai-turns-production-incidents-into-self-improving-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The judge scores each criterion independently. It receives the criterion and the evidence that criterion depends on, then returns a verdict with a short rationale.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Ask DoorDash judge scores each criterion independently, receiving the criterion and its evidence and returning a verdict with a short rationale.",
+   "url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "So the datapoint needs two things: the task, and the ordered tool calls with their arguments and results.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "For agents, datapoints should store the task plus the ordered tool calls with arguments and results, because storing only the user message and final reply cannot catch bugs in intermediate steps like a wrong order ID in a refund call.",
+   "url": "https://laminar.sh/article/production-traces-to-eval-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Flag any conversation that followed a path you've seen fewer than five times.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Rare-path conversations are flagged for the dataset, with a suggested threshold of paths seen fewer than five times.",
+   "url": "https://www.channel.tel/blog/trace-to-dataset-loop-cx-agents",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q21"
+}

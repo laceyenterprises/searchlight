@@ -1,0 +1,204 @@
+{
+ "arm_id": "codex-native.search",
+ "cell_sha": "a57104936d09aa7d",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "The editorial team confirms that each listed source was opened",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "United Farmers Market's editorial team confirms that each source listed in an article's brief was opened.",
+   "url": "https://unitedfarmersmarket.com/ai-and-editorial-technology",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "checks numbers, statutory citations, agency names, and dates character by character",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "United Farmers Market checks numbers, statutory citations, agency names, and dates character by character.",
+   "url": "https://unitedfarmersmarket.com/sourcing-and-fact-checking",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pending or flagged fact-checks block publication",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "United Farmers Market treats pending or flagged fact-checks as blocking publication.",
+   "url": "https://unitedfarmersmarket.com/sourcing-and-fact-checking",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fabricated quotes, interviews, testimonials, customer stories, statistics, laws, deadlines, and dates are barred.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "United Farmers Market bars fabricated quotes, interviews, testimonials, customer stories, statistics, laws, deadlines, and dates.",
+   "url": "https://unitedfarmersmarket.com/ai-and-editorial-technology",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Photos must be real and carry a verified CC0, public-domain, CC BY, or CC BY-SA license.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "United Farmers Market requires photos to be real and carry a verified CC0, public-domain, CC BY, or CC BY-SA license.",
+   "url": "https://unitedfarmersmarket.com/ai-and-editorial-technology",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The byline is *United Farmers Market Editorial Team*, with no invented authors or credentials.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "United Farmers Market uses the byline United Farmers Market Editorial Team with no invented authors or credentials.",
+   "url": "https://unitedfarmersmarket.com/ai-and-editorial-technology",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "review the draft for accuracy, usefulness, and alignment with the approved thesis before publication",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Crownded's workflow has a human review the draft for accuracy, usefulness, and alignment with the approved thesis before publication.",
+   "url": "https://crownded.com/blog/content-brief-ai-ranking",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "First-hand examples must retain their names, results, time frames, context, and caveats.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Crownded requires first-hand examples to retain their names, results, time frames, context, and caveats.",
+   "url": "https://crownded.com/blog/content-brief-ai-ranking",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The draft must answer the reader’s decision question, substantiate central claims",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Crownded's brief requires the draft to answer the reader's decision question and substantiate central claims.",
+   "url": "https://crownded.com/blog/content-brief-ai-ranking",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every material fact points to an opened source, limitations appear alongside the evidence",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "AI Worth Trying requires every material fact to point to an opened source and limitations to appear alongside the evidence.",
+   "url": "https://aiworthtrying.com/blog/source-backed-editorial-brief",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Drafting pauses for an ambiguous decision, weak evidence, overlap with existing coverage, missing permission, or an unverifiable volatile claim.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "AI Worth Trying pauses drafting for an ambiguous decision, weak evidence, overlap with existing coverage, missing permission, or an unverifiable volatile claim.",
+   "url": "https://aiworthtrying.com/blog/source-backed-editorial-brief",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Publication is blocked by unsubstantiated performance claims, quotations without records",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "AI Worth Trying blocks publication for unsubstantiated performance claims, quotations without records, or recommendations depending on hands-on work nobody did.",
+   "url": "https://aiworthtrying.com/blog/source-backed-editorial-brief",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "trace every material factual claim to an approved source",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "GPTHuman's template requires every material factual claim to trace to an approved source and the named human owner to approve the draft.",
+   "url": "https://www.gpthuman.org/blog/ai-content-brief-template",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The evidence pack records the file or link, owner, publication or retrieval date, supported claim",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "GPTHuman's evidence pack records the file or link, owner, date, supported claim, limits or expiry, and permitted use of quotation, paraphrase, or background.",
+   "url": "https://www.gpthuman.org/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Its **14-field template** gives each field an observable test.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "OpenMax's template gives each of its 14 fields an observable test.",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "exactly **one H1**, descriptive and logically nested headings",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "OpenMax requires exactly one H1 and descriptive, logically nested headings.",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An accountable person can approve or stop publication, owns review triggers",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "OpenMax requires an accountable person who can approve or stop publication and ensures corrections reach related assets and translations.",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The brief’s six QA checks ask whether the article satisfies reader intent",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Maya Ellis's brief uses six QA checks, including reader intent, sourced claims, natural internal links, usable examples, avoiding prohibited claims, and a clear next step.",
+   "url": "https://www.aicontent.marketing/the-ai-editorial-brief-how-to-give-writers-and-models-better-direction",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Prohibited examples include unsupported ROI promises, legal advice, exaggerated AI capabilities",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Ellis's brief lists prohibited examples such as unsupported ROI promises, legal advice, and exaggerated AI capabilities.",
+   "url": "https://www.aicontent.marketing/the-ai-editorial-brief-how-to-give-writers-and-models-better-direction",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Her brief marks information as verified, provisional, or excluded.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Sinem Keser's brief marks information as verified, provisional, or excluded and bars unsupported achievements, personal experiences, and client outcomes.",
+   "url": "https://sinemkeser.com.tr/en/insights/ai-brief-hazirlama/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human review checks source accuracy, repetition, relevance to the reader’s question, and natural phrasing.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Keser's human review checks source accuracy, repetition, relevance to the reader's question, and natural phrasing.",
+   "url": "https://sinemkeser.com.tr/en/insights/ai-brief-hazirlama/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q02",
+ "render": {
+  "chars_in": 9342,
+  "chars_out": 9342,
+  "citations_mapped": 11,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "07973879229a34a5"
+}

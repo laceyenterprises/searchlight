@@ -1,0 +1,163 @@
+{
+ "arm_id": "brave.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/res/v1/llm/context"
+    },
+    "response": {}
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:05:37.991737Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 5983,
+   "chars_kept": 5995,
+   "clip": false,
+   "published": "2026-11-06",
+   "sha256": null,
+   "sha256_kept": "27fcef4c2b9ae1ff0970af6baa57b41b3a71ef626769c00e1aa7cb3bf183a1de",
+   "title": "How developers learn and consume news, statistics from 2026 surveys | daily.dev",
+   "url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics/"
+  },
+  {
+   "chars_delivered": 5797,
+   "chars_kept": 5806,
+   "clip": false,
+   "published": "2026-10-19",
+   "sha256": null,
+   "sha256_kept": "f4e4b72009f443092652a9ffe3a0240c125cbdff606d72c982bd6d054b585b27",
+   "title": "Developer Marketing Statistics 2026 - DevMarkLab",
+   "url": "https://devmarklab.com/blog/developer-marketing-statistics-2026/"
+  },
+  {
+   "chars_delivered": 3732,
+   "chars_kept": 3747,
+   "clip": false,
+   "published": "2026-12-08",
+   "sha256": null,
+   "sha256_kept": "4f9f00b250626ae35448242c187002ed794471dba6e851720b4dfea1221bef08",
+   "title": "Developers want more, more, more: the 2024 results from Stack Overflow’s Annual Developer Survey - Stack Overflow",
+   "url": "https://stackoverflow.blog/2025/01/01/developers-want-more-more-more-the-2024-results-from-stack-overflow-s-annual-developer-survey/"
+  },
+  {
+   "chars_delivered": 14658,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-07",
+   "sha256": null,
+   "sha256_kept": "da706acfbfdc8224033f1c2ef415bdbc40b413880981e325150d02f0cb733b91",
+   "title": "Developer documentation trends — survey results | I'd Rather Be Writing - Tom Johnson",
+   "url": "https://idratherbewriting.com/learnapidoc/docapis_trends.html"
+  },
+  {
+   "chars_delivered": 9831,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-04",
+   "sha256": null,
+   "sha256_kept": "21d87ca37b691f7d4871a2686f32b770ab736b07cb0960e4bb925434ad09d41d",
+   "title": "The experience gap: How developers’ priorities shift as they grow - The JetBrains Blog",
+   "url": "https://blog.jetbrains.com/platform/2026/03/the-experience-gap-how-developers-priorities-shift-as-they-grow/"
+  },
+  {
+   "chars_delivered": 4934,
+   "chars_kept": 4941,
+   "clip": false,
+   "published": "2026-07-15",
+   "sha256": null,
+   "sha256_kept": "db5e287a76d5d186c4f5f7c00b424810ebda84854cf7e2f6c300abe459e4be8e",
+   "title": "Stack Overflow Programming Language Survey Insights Guide",
+   "url": "https://www.linkinfotech.com/blog/stack-overflow-programming-language/"
+  },
+  {
+   "chars_delivered": 3403,
+   "chars_kept": 3421,
+   "clip": false,
+   "published": "2026-10-06",
+   "sha256": null,
+   "sha256_kept": "f8ce86396bc4fdf9c73d829ddb7db775bf30590fc224335d2619af7b87904d90",
+   "title": "Stack Overflow survey finds developers wary of AI tools",
+   "url": "https://itbrief.com.au/story/stack-overflow-survey-finds-developers-wary-of-ai-tools"
+  },
+  {
+   "chars_delivered": 10603,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-08",
+   "sha256": null,
+   "sha256_kept": "a431882f0e7199ec8f65578728d8bce31d6693efdf3c9f889c4fae14ea9c928a",
+   "title": "Tales from the 2026 Developer Survey results - Stack Overflow",
+   "url": "https://stackoverflow.blog/2026/10/06/tales-from-the-2026-developer-survey-results/"
+  },
+  {
+   "chars_delivered": 4695,
+   "chars_kept": 4711,
+   "clip": false,
+   "published": "2026-10-06",
+   "sha256": null,
+   "sha256_kept": "8b561787f8013643ded03e2b3c8d1d2e900a0918053995da834fc197328946af",
+   "title": "Stack Overflow’s 2026 Developer Survey Reveals Positive Sentiment Towards AI — but Trust Remains Conditional - Press release - Stack Overflow",
+   "url": "https://stackoverflow.co/company/press/archive/stack-overflow-annual-developer-survey-ai-trust-conditional/"
+  },
+  {
+   "chars_delivered": 3573,
+   "chars_kept": 3589,
+   "clip": false,
+   "published": "2026-10-06",
+   "sha256": null,
+   "sha256_kept": "7c664a2fabd2895fa15dce55e29eb26d673193371cb9c1a284dc95913d87de76",
+   "title": "Stack Overflow survey shows developers trust AI with caveats",
+   "url": "https://itbrief.asia/story/stack-overflow-survey-shows-developers-trust-ai-with-caveats"
+  }
+ ],
+ "latency_ms": 844.3,
+ "notices": null,
+ "profile_sha256": "ec96428e1d07afdd1af1c46105fd5b6220b081abf2b8ea77a130c0c95d019f7a",
+ "question_id": "Q07",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2024-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What do developer surveys show about which written formats developers use to learn a new tool?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "3357b61fe5f6478a84d65a7e3ab5b9f7",
+ "response": {
+  "chars": 75963,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:05:37.147147Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "8cb28069b84dc5cb",
+ "resolved_url": "https://amplitude.com/blog/measuring-campaign-impact",
+ "url": "https://amplitude.com/de-de/blog/measuring-campaign-impact",
+ "verdicts": {
+  "The callmissed voice-agent guide lists randomized holdout, phased rollout, matched locations, and seasonality-adjusted historical data as acceptable counterfactual baselines.": 0,
+  "callmissed illustrates incrementality: conversions that human agents would have achieved anyway are not attributable to the AI voice agent.": 0,
+  "callmissed says a credible uplift claim requires a pre-deployment baseline, holdout group, phased rollout, or matched cohort.": 0
+ },
+ "version": "insight-verify-v4"
+}

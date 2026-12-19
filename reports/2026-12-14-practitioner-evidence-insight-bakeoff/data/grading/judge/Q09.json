@@ -1,0 +1,2863 @@
+{
+ "digest": "4f0a3ccf5f8a9f6a",
+ "text_digests": {
+  "Q09-k1": "bf5e6558c577030d",
+  "Q09-k10": "012a897ca608d48e",
+  "Q09-k100": "404e25c7a36a0ed4",
+  "Q09-k101": "e734fc68c5c9a85a",
+  "Q09-k102": "caf0ed9a8de66526",
+  "Q09-k103": "f70168ed3282c7e1",
+  "Q09-k104": "adee182ae55da2ba",
+  "Q09-k105": "972107da5cae62f2",
+  "Q09-k106": "545e66fa13738346",
+  "Q09-k107": "96d31d05ee420dc6",
+  "Q09-k108": "749fe6e6acfb9175",
+  "Q09-k109": "22c7f78b5b9741c1",
+  "Q09-k11": "09c07b0b6a842b2d",
+  "Q09-k110": "5f517f446999d3d6",
+  "Q09-k111": "3ac849d3e0bbc927",
+  "Q09-k112": "d578f56d4e36803a",
+  "Q09-k113": "955a27871ae0d327",
+  "Q09-k114": "d1d6ccbb6c3eb753",
+  "Q09-k117": "6e8edf6274d41b0d",
+  "Q09-k119": "77fc502134d05c34",
+  "Q09-k12": "5489775b93644ce1",
+  "Q09-k120": "d5afea4ee8b5908a",
+  "Q09-k121": "eedbee3298fef31d",
+  "Q09-k122": "aeb166e50491d867",
+  "Q09-k123": "62d19836f0ccfbde",
+  "Q09-k124": "f04462f77252f6d0",
+  "Q09-k125": "80b4b75d99060450",
+  "Q09-k126": "6a63f8c62c07814f",
+  "Q09-k127": "e2586735ed69b449",
+  "Q09-k128": "a303a24a72205844",
+  "Q09-k13": "3b590e57afa979bb",
+  "Q09-k131": "b82c51bb8cace3de",
+  "Q09-k132": "3cb0b89f53369620",
+  "Q09-k133": "e4f310bba59f39c3",
+  "Q09-k134": "8cd57999b8b49a6a",
+  "Q09-k135": "a281d15be3a30872",
+  "Q09-k136": "ad6ef26a303632eb",
+  "Q09-k137": "622db938c016c996",
+  "Q09-k138": "b1dd3c6a3f0e0a4a",
+  "Q09-k139": "002bf97220c075fb",
+  "Q09-k14": "f09dec65c3b2a52d",
+  "Q09-k140": "c373e8b06de837f1",
+  "Q09-k141": "edd1a0da32586a4c",
+  "Q09-k142": "0620378226b878c4",
+  "Q09-k143": "5598d6b72ffcaa53",
+  "Q09-k144": "07b7d0a6d7cd3b7d",
+  "Q09-k148": "92ba1ff4606fe4bd",
+  "Q09-k149": "542ab7e986bd1b4b",
+  "Q09-k15": "46b3c639cce9b515",
+  "Q09-k150": "89e1a006d0badedf",
+  "Q09-k151": "02c299efe1d7ace5",
+  "Q09-k152": "abe30a59095a29b5",
+  "Q09-k153": "6352e73e10ef8961",
+  "Q09-k154": "90d23853af7b8238",
+  "Q09-k155": "4e1fae21955716f1",
+  "Q09-k156": "ae7e5c448af5a383",
+  "Q09-k157": "4b62283a88fbb70a",
+  "Q09-k158": "95e679dcb9962d90",
+  "Q09-k159": "7c194d7406ec806b",
+  "Q09-k16": "27ae6cb6c0790b11",
+  "Q09-k160": "61f28d7974807d48",
+  "Q09-k161": "6ce87c31591c2fd7",
+  "Q09-k162": "5ebf2e6d2b7c6c23",
+  "Q09-k163": "4629f484dd6bab1c",
+  "Q09-k164": "8c65d3414c3fa6ec",
+  "Q09-k166": "5bb8bafbec9d5fea",
+  "Q09-k167": "b138a81440b0b80f",
+  "Q09-k168": "2248ca811bc3f118",
+  "Q09-k169": "7b2084be2b424186",
+  "Q09-k170": "c858ddf716308c22",
+  "Q09-k171": "832b0c98ad74fcd9",
+  "Q09-k172": "483b45ed50e76b4c",
+  "Q09-k173": "e6e6527471f475fe",
+  "Q09-k174": "a0a52852f1ca2593",
+  "Q09-k175": "feca07d0ed8eec77",
+  "Q09-k176": "886bbb89a6ee34b3",
+  "Q09-k177": "c37523e2019e8460",
+  "Q09-k178": "d2d1080a729489cd",
+  "Q09-k179": "d5d302a3ea8c2c61",
+  "Q09-k18": "43099d82901b1ace",
+  "Q09-k180": "952af3c4b8fcbfdc",
+  "Q09-k181": "b8d2cd376557c98d",
+  "Q09-k182": "0de961be9914bdfc",
+  "Q09-k183": "e47f9471e77039eb",
+  "Q09-k184": "7a2f63c3d0590d99",
+  "Q09-k185": "cbe9940e41e5ffb4",
+  "Q09-k186": "7ae6f4fff14f3bf4",
+  "Q09-k187": "31c22f30a37c0277",
+  "Q09-k188": "2b78998caa827e54",
+  "Q09-k189": "d3ba210bb663ee70",
+  "Q09-k19": "82799a02255a0c60",
+  "Q09-k190": "affd95173a4d33ae",
+  "Q09-k191": "1c795b9cab3aea22",
+  "Q09-k192": "b867ac5b86944883",
+  "Q09-k193": "800c0c74e21782a6",
+  "Q09-k194": "d455916c273900e5",
+  "Q09-k195": "32cf1b0e8c54dbc5",
+  "Q09-k197": "766a32a13398d5cf",
+  "Q09-k198": "fb6fac54fd68a4c7",
+  "Q09-k2": "680cca6471402801",
+  "Q09-k20": "6994ae88e7209f88",
+  "Q09-k200": "baab5d651aee3ac2",
+  "Q09-k201": "8954aa8bf8b60ac3",
+  "Q09-k202": "adff710622e336eb",
+  "Q09-k203": "4852cc54becbbf0c",
+  "Q09-k205": "141f2c7ecaa097c3",
+  "Q09-k206": "86d41230549d0bc3",
+  "Q09-k207": "f11bfbe99591c9b9",
+  "Q09-k208": "7d11b603bfe174cb",
+  "Q09-k209": "a72168b2bdcee79d",
+  "Q09-k210": "bff8a5b88c29e729",
+  "Q09-k211": "42cf27b2550d94b6",
+  "Q09-k212": "8b48731e11907529",
+  "Q09-k213": "2d03fd27f9aaec06",
+  "Q09-k214": "bd8d3b7a736e1ae8",
+  "Q09-k215": "01e1c5e4472bbf15",
+  "Q09-k216": "0c36cffacd996281",
+  "Q09-k217": "6edb39ac95a47127",
+  "Q09-k218": "d93f5639a5b9456f",
+  "Q09-k219": "8e1d4c727ff66093",
+  "Q09-k22": "9a4206a308b1cf3a",
+  "Q09-k220": "c06348167d08690e",
+  "Q09-k221": "b25d8eac5d3925f3",
+  "Q09-k222": "d4c780af4bcb5f76",
+  "Q09-k223": "6f8ba4f9a5bf3234",
+  "Q09-k224": "c3cdc9035f5e5452",
+  "Q09-k225": "f3168dcf966b005c",
+  "Q09-k226": "4f2a76ae80e0b354",
+  "Q09-k227": "b324d1b6610bbd06",
+  "Q09-k228": "1cd65fe62a9068e9",
+  "Q09-k229": "5ca23fa715d74541",
+  "Q09-k23": "e6110856a1b9b506",
+  "Q09-k230": "77dd2de027c62b48",
+  "Q09-k231": "0dd0853f1ad7d2af",
+  "Q09-k232": "f784d4e7880734b6",
+  "Q09-k233": "7b040c030d52e77d",
+  "Q09-k234": "6922f281959a204f",
+  "Q09-k235": "bfe7d4a5e3740a74",
+  "Q09-k236": "6b6d7a5e0c906739",
+  "Q09-k237": "fd26fbf9686d4fc3",
+  "Q09-k239": "24393e4481bbb1e4",
+  "Q09-k24": "5b7fb7a9e3937f8a",
+  "Q09-k240": "0de5dc210820d07e",
+  "Q09-k241": "cadab4c0513c990e",
+  "Q09-k242": "b8af72a02920de43",
+  "Q09-k243": "6e1212b1c556fbcf",
+  "Q09-k244": "5155d1a8a7fae46b",
+  "Q09-k245": "0d73461423b42466",
+  "Q09-k246": "f05a898a65490a5e",
+  "Q09-k248": "6df344b630015346",
+  "Q09-k25": "744c21089a28cd2c",
+  "Q09-k250": "534ec729bd581595",
+  "Q09-k251": "b2f674ca76ce9b26",
+  "Q09-k252": "1c72d18e2ed4962d",
+  "Q09-k253": "ed59c2241e53b546",
+  "Q09-k254": "4f766ed102b1c942",
+  "Q09-k256": "e585c3eb3ab567ee",
+  "Q09-k257": "6e6ad6168c1940c2",
+  "Q09-k258": "663a9392f87da1d2",
+  "Q09-k259": "f6552e12b20222e4",
+  "Q09-k26": "e456318fe1c186c0",
+  "Q09-k260": "361aff45b0b37387",
+  "Q09-k261": "e83efdbbd994fc09",
+  "Q09-k262": "e60fda537dcdb0db",
+  "Q09-k263": "1dc2fde659affddd",
+  "Q09-k264": "853f940bc69dc7ee",
+  "Q09-k265": "c5f39d724a4fb4d4",
+  "Q09-k266": "42b6df1da482bcf7",
+  "Q09-k267": "d1a556f866ce93b4",
+  "Q09-k268": "b140fbd63a3f6158",
+  "Q09-k269": "70ed7a19764dcbce",
+  "Q09-k27": "8dd4f3e0b9252e40",
+  "Q09-k270": "e7b3cb7ff9528c0d",
+  "Q09-k271": "d3b2a010bf4441fc",
+  "Q09-k272": "c6902548948980e6",
+  "Q09-k273": "b849e0ddf278a159",
+  "Q09-k274": "b30818c8a6e9a77e",
+  "Q09-k275": "fd4f5aecd0653977",
+  "Q09-k276": "eb547f36ad38e06e",
+  "Q09-k278": "b8cbdf685cc83422",
+  "Q09-k279": "56c79160868bd41f",
+  "Q09-k281": "99e9687786dcbe37",
+  "Q09-k282": "923ca504595d7c61",
+  "Q09-k284": "2eb680d63e893b73",
+  "Q09-k285": "90c9bb5a3f2d2362",
+  "Q09-k287": "070615a12f435a53",
+  "Q09-k288": "77011464bbf88815",
+  "Q09-k289": "e53c3cdb7f7243d6",
+  "Q09-k29": "5ac978150de33f38",
+  "Q09-k291": "83670265f38fe4b3",
+  "Q09-k292": "bfc57d84a0884ba6",
+  "Q09-k293": "f29851fe73d13d55",
+  "Q09-k295": "f319dd1797fe8e3b",
+  "Q09-k296": "0fbebdbd52a86210",
+  "Q09-k297": "a3016252663f2cba",
+  "Q09-k298": "f1485c94f8633762",
+  "Q09-k299": "83cda75473226f45",
+  "Q09-k3": "42ecd6b5646044bf",
+  "Q09-k30": "9d6e8a91352f388a",
+  "Q09-k300": "19329d7efe5c5f4c",
+  "Q09-k301": "0e4c87959ddd1616",
+  "Q09-k302": "5efcc89488e2c233",
+  "Q09-k303": "d142ca8ee2147124",
+  "Q09-k304": "2a019dff55b54a63",
+  "Q09-k305": "f71464e3b8aa6e7d",
+  "Q09-k306": "742375a207b6543d",
+  "Q09-k307": "41ec1e971e738372",
+  "Q09-k308": "a527e93259197396",
+  "Q09-k309": "ceb2044244981bee",
+  "Q09-k31": "97e6ee9ae3c8b5d9",
+  "Q09-k310": "9e36273832cf2de2",
+  "Q09-k311": "1a609dd1ce6bef6a",
+  "Q09-k312": "a00496fd0549a2aa",
+  "Q09-k313": "808deff811cbe8e3",
+  "Q09-k314": "ae53600b701449f0",
+  "Q09-k315": "fa3c1dd299ac487e",
+  "Q09-k316": "20405c2fdab4be3e",
+  "Q09-k317": "52c2751284e47116",
+  "Q09-k318": "d52f4a9e9d2d2396",
+  "Q09-k319": "f8e3ca1830fa5bee",
+  "Q09-k320": "ba3ccbbf8f37d39f",
+  "Q09-k321": "19685a314bd8cc22",
+  "Q09-k322": "807d0c0385686dd3",
+  "Q09-k323": "a862d1ae1f777c6e",
+  "Q09-k324": "cd2f4b5f6931e60a",
+  "Q09-k325": "6489d3989715ac6e",
+  "Q09-k327": "5c2303f65d0288ee",
+  "Q09-k328": "bcd55ee22c01a6c0",
+  "Q09-k329": "331984b31b719869",
+  "Q09-k33": "065edd3819ddb37e",
+  "Q09-k330": "17cad815932b3112",
+  "Q09-k331": "06decfe67951db91",
+  "Q09-k332": "adba1ee47c9c1dac",
+  "Q09-k333": "0e3639a34c74f630",
+  "Q09-k334": "fb1f92eaed82b352",
+  "Q09-k335": "558d2d2a23b97a9d",
+  "Q09-k336": "926220ae77c3c773",
+  "Q09-k337": "a7293f72ff5bec5e",
+  "Q09-k338": "12dc2d8f20148b7b",
+  "Q09-k339": "517c74b634b719f1",
+  "Q09-k340": "0b03d6d1abd65bd2",
+  "Q09-k341": "8d2474769191b060",
+  "Q09-k342": "f5938e522e2818b7",
+  "Q09-k343": "54bc598532485e86",
+  "Q09-k344": "39ae494b43a5ba63",
+  "Q09-k345": "6ed38db1b0c577c3",
+  "Q09-k346": "c4e6e4a35556e0f7",
+  "Q09-k347": "b258e6fd47d697ab",
+  "Q09-k348": "9143e4344add8fb6",
+  "Q09-k349": "ec5751c7eea91f16",
+  "Q09-k35": "09c73d167898e59b",
+  "Q09-k350": "b91524d73d2c9ac8",
+  "Q09-k351": "ccd0c5aa9fae83e3",
+  "Q09-k352": "0eff800e9893f7c6",
+  "Q09-k353": "2976a4e951e911a0",
+  "Q09-k354": "1926d0ca7b6881e7",
+  "Q09-k355": "c32868bb200391b8",
+  "Q09-k356": "62f4381fb2673493",
+  "Q09-k357": "c0fd09283164a1e2",
+  "Q09-k358": "85204a1e096727d5",
+  "Q09-k359": "5001372a25edf03a",
+  "Q09-k36": "9e8285fb5c23477b",
+  "Q09-k360": "eae87b0e1784b197",
+  "Q09-k362": "0c5400d0318c0c35",
+  "Q09-k363": "b2cfd338fc586b88",
+  "Q09-k364": "030832afef642a26",
+  "Q09-k365": "af2e868f4197ca55",
+  "Q09-k367": "1044c2e32e9db932",
+  "Q09-k368": "159ec99a777c5d1e",
+  "Q09-k369": "ad2edbac870f7d3b",
+  "Q09-k37": "c65e5e41aa35b68e",
+  "Q09-k371": "4d45af4d70df8180",
+  "Q09-k374": "1fc4f0a35fbdec74",
+  "Q09-k375": "1732ed5117051b29",
+  "Q09-k376": "61623ce1c1d4e95a",
+  "Q09-k377": "35fcdc746899fc48",
+  "Q09-k378": "eb56de8db0ac77f7",
+  "Q09-k38": "cc2e22686487db3b",
+  "Q09-k381": "15c8e9419950903b",
+  "Q09-k386": "a4274a2b7c93ae08",
+  "Q09-k387": "33fe2d294cef87da",
+  "Q09-k388": "74caef2f234c285d",
+  "Q09-k392": "f83d4b19143a68bd",
+  "Q09-k393": "b54a3610d03f0a3f",
+  "Q09-k395": "a948757b34ae1d2e",
+  "Q09-k396": "3a869489a2f7879e",
+  "Q09-k397": "acb063820d04e016",
+  "Q09-k4": "a556fcead09b24cd",
+  "Q09-k40": "2b8cf68d2a1c3173",
+  "Q09-k401": "1f0b214c029827e8",
+  "Q09-k402": "f4a3d52163f9aedb",
+  "Q09-k404": "0910e0e1882b5931",
+  "Q09-k405": "38abe6f0b2e8c8fd",
+  "Q09-k406": "651eb76dca36afa2",
+  "Q09-k407": "f613f821b098c3a4",
+  "Q09-k41": "b3d989f68f7faa80",
+  "Q09-k410": "4fe58e6c1f7b915d",
+  "Q09-k411": "0c1e7d5e47ff213b",
+  "Q09-k413": "f8f1c82737abc62b",
+  "Q09-k415": "4b5db7d808913e2b",
+  "Q09-k418": "8fa03fac51752bdf",
+  "Q09-k419": "50d70eccd1d4396d",
+  "Q09-k42": "3d2abe735477aee6",
+  "Q09-k425": "b555207a6642cdf0",
+  "Q09-k427": "af277d1acfc40904",
+  "Q09-k428": "0c348128d2db04ee",
+  "Q09-k429": "65b92e89aa431feb",
+  "Q09-k43": "caf3afa75ff1c6d0",
+  "Q09-k430": "1457038600b86c25",
+  "Q09-k431": "39b860fd7a71f90a",
+  "Q09-k432": "3927bc30af79ba31",
+  "Q09-k433": "be4d1c43df9ea0c8",
+  "Q09-k434": "61ca890e24522c33",
+  "Q09-k435": "01cd07c3d16a9937",
+  "Q09-k436": "9658f542cbe5f16d",
+  "Q09-k438": "9c31b32c08f1cc07",
+  "Q09-k439": "db4846008e1e6f08",
+  "Q09-k44": "4f7eb2c66116ef64",
+  "Q09-k440": "32208169aac60aa4",
+  "Q09-k441": "e9ca0c055fb92499",
+  "Q09-k442": "8318b3b990268503",
+  "Q09-k443": "a92d3f08a967345f",
+  "Q09-k444": "b6571f4f7d1703de",
+  "Q09-k445": "f116c4369d49e036",
+  "Q09-k447": "9b0badc3b80164e1",
+  "Q09-k448": "845b24efe38d348c",
+  "Q09-k45": "bcdc46e759a06dcd",
+  "Q09-k450": "eb245addb2232e74",
+  "Q09-k451": "743e4691a38dbc5f",
+  "Q09-k453": "5c7b085f872f4666",
+  "Q09-k454": "1987230c12508a2a",
+  "Q09-k456": "faff20b855d3f55a",
+  "Q09-k457": "76c17406806dfe60",
+  "Q09-k458": "617a34eda2d2bcba",
+  "Q09-k46": "8544584264b20baf",
+  "Q09-k460": "c8fc9bac6c5d6cfd",
+  "Q09-k461": "c391c19684a3ef9f",
+  "Q09-k463": "734f6e177420ea86",
+  "Q09-k464": "19843ddf90088946",
+  "Q09-k466": "0f59d111f0338d7e",
+  "Q09-k467": "d8c9885d30ac511c",
+  "Q09-k468": "34cdf57098dd1451",
+  "Q09-k469": "8d2ac00eaa15b312",
+  "Q09-k47": "170bef044769c1e7",
+  "Q09-k470": "a81ca00604e78e59",
+  "Q09-k471": "2cbc62db2314c932",
+  "Q09-k472": "83d04122ceb83a3c",
+  "Q09-k474": "b4daaee9d8516e68",
+  "Q09-k475": "46b832d8c79de978",
+  "Q09-k476": "fca2259b4f97c658",
+  "Q09-k477": "73b16b088787a013",
+  "Q09-k478": "be2f689e6da55aad",
+  "Q09-k48": "80eef5bccb533964",
+  "Q09-k480": "613f6b2345a9afc1",
+  "Q09-k481": "91d431afca8b2920",
+  "Q09-k482": "9b2485b266ceb516",
+  "Q09-k484": "a3375b7989c02cc0",
+  "Q09-k485": "bdd731fdf0bf6700",
+  "Q09-k487": "def90aebba3bb373",
+  "Q09-k489": "1f7aaab71a208e3e",
+  "Q09-k49": "708c637fafd10487",
+  "Q09-k490": "770dd1614c8ca48d",
+  "Q09-k491": "fc7366eae09cebb7",
+  "Q09-k492": "2a442a39e43ce571",
+  "Q09-k494": "64332f90bad6773b",
+  "Q09-k495": "110d7adb07f63e2b",
+  "Q09-k497": "0407b12a0fc6f3f9",
+  "Q09-k498": "12884bfc11bc8cc4",
+  "Q09-k499": "07a553adb0c505b0",
+  "Q09-k5": "e9a7c7d67ea85500",
+  "Q09-k500": "0065c65f70029601",
+  "Q09-k501": "eb570493dd13c151",
+  "Q09-k503": "24e8fb9212d64076",
+  "Q09-k505": "4c27ba3f38a03abc",
+  "Q09-k506": "0d3c3f8220a553bd",
+  "Q09-k507": "085fb26b6a35fadb",
+  "Q09-k508": "771adf77340c5fd1",
+  "Q09-k51": "6b69461f3cd746ea",
+  "Q09-k510": "e9a65aa476bf8602",
+  "Q09-k512": "21f1c7c169d2d329",
+  "Q09-k513": "a9607be7d3b55a52",
+  "Q09-k515": "44e7b254e3d3aba3",
+  "Q09-k517": "ed9efe14a83d11fe",
+  "Q09-k518": "dc1cf43e4db7d924",
+  "Q09-k519": "a1ab6067c69ddce4",
+  "Q09-k52": "f1eb415aaf364b26",
+  "Q09-k520": "1b38316b045df6e9",
+  "Q09-k521": "3474ce7d36ddb071",
+  "Q09-k522": "bac86ab519e3a4f7",
+  "Q09-k523": "4d029f5ff3a64faa",
+  "Q09-k524": "5b688da98584a1f6",
+  "Q09-k525": "3976ac2a0a894efb",
+  "Q09-k526": "f2e897d22c7e7700",
+  "Q09-k528": "64e45c2ac617329d",
+  "Q09-k529": "290acc8619b53735",
+  "Q09-k53": "b9c735ad51cd29ef",
+  "Q09-k530": "f466ba0cc345ec6f",
+  "Q09-k531": "0462ea83d22e8173",
+  "Q09-k532": "61798aa130ea04a6",
+  "Q09-k533": "7f047a1c28ca7a0a",
+  "Q09-k535": "aab98dd3be95f905",
+  "Q09-k536": "b36ba2ad79f4f3a9",
+  "Q09-k537": "9aaf2f07849b6d2c",
+  "Q09-k538": "93947a51a5020275",
+  "Q09-k539": "67860662b78422d0",
+  "Q09-k54": "295fffa3f7802fce",
+  "Q09-k540": "195d0819e106df15",
+  "Q09-k541": "53161a4d2fc8ae40",
+  "Q09-k543": "7757b7a607c1cd88",
+  "Q09-k544": "8963690cc351631f",
+  "Q09-k545": "592bf9ac7abbc192",
+  "Q09-k546": "1deb940d11e1084a",
+  "Q09-k547": "6ee8d6a41f316b92",
+  "Q09-k549": "4d6b3782de2d1ae3",
+  "Q09-k55": "b8e4c99cf8289bb6",
+  "Q09-k550": "d51a20fe2caab8dc",
+  "Q09-k551": "700c0c76b60af443",
+  "Q09-k552": "3dd8cb59ce7c99bc",
+  "Q09-k553": "8bffca329c506b8d",
+  "Q09-k554": "7a93b787e37c1bbd",
+  "Q09-k555": "d25c64696b78c092",
+  "Q09-k556": "d59e5924d9906807",
+  "Q09-k557": "efe989b13a98f420",
+  "Q09-k558": "f92055002eaba5e3",
+  "Q09-k559": "2d42c71ff178fd71",
+  "Q09-k56": "1950c1891fa86ceb",
+  "Q09-k560": "d242e8ca1bdf5ad4",
+  "Q09-k562": "68332fb05c34acdc",
+  "Q09-k563": "9c7a756ddeb1a055",
+  "Q09-k564": "cc63a77317067d85",
+  "Q09-k57": "52c6411f7e95bddf",
+  "Q09-k58": "9084407588cf2a37",
+  "Q09-k59": "2637fbdc1120d245",
+  "Q09-k60": "434ad4f73131f1c1",
+  "Q09-k61": "11d811d9d1916b35",
+  "Q09-k62": "25a0a3b185a938ca",
+  "Q09-k63": "c4195ae4c5e9e53a",
+  "Q09-k64": "2402454aa0a0121b",
+  "Q09-k65": "6408b389845cbae5",
+  "Q09-k66": "19f1883dd738ba3a",
+  "Q09-k67": "4f88e3743a451c09",
+  "Q09-k68": "dc1c8f313b7cbc02",
+  "Q09-k69": "444ed452fec9f9e8",
+  "Q09-k7": "c77f46e80c07eb2f",
+  "Q09-k70": "db1fe4ff17b3ece6",
+  "Q09-k71": "6a7187b393959358",
+  "Q09-k72": "1fa63cdb392efd28",
+  "Q09-k73": "c771d2e33b4d046b",
+  "Q09-k74": "a2856a2c0b3e0913",
+  "Q09-k75": "908364b8eafcc986",
+  "Q09-k76": "5a1476450ca0120c",
+  "Q09-k77": "e7be376b172e0d14",
+  "Q09-k78": "a6a2efb85271d530",
+  "Q09-k79": "c2442650b5170674",
+  "Q09-k8": "b345b630b558f071",
+  "Q09-k80": "f24b133dbe231e3d",
+  "Q09-k81": "6a89422bfc7d88b4",
+  "Q09-k82": "f2de655ab50af645",
+  "Q09-k83": "edeb4d9efd1abb82",
+  "Q09-k84": "0bebfcfbbf83bb89",
+  "Q09-k85": "53324e90531c792b",
+  "Q09-k86": "2eb54392bf57d96b",
+  "Q09-k87": "746b27ca25a39004",
+  "Q09-k88": "d1f45a5fec28817e",
+  "Q09-k89": "5979c490f079597d",
+  "Q09-k9": "a17aa0c4c03333ef",
+  "Q09-k90": "a0933bdda9fc62be",
+  "Q09-k91": "073991460a2abcc3",
+  "Q09-k92": "f82b8ba750f91f16",
+  "Q09-k93": "80ab064b9be37828",
+  "Q09-k94": "9c829b8516ac95dc",
+  "Q09-k95": "54b8f0fb65fbae4e",
+  "Q09-k96": "c4677337366cc5de",
+  "Q09-k97": "08feb150d74d0454",
+  "Q09-k98": "63b1a7ea67d0245f",
+  "Q09-k99": "9d2c1e239476dc89"
+ },
+ "values": {
+  "Q09-k1": {
+   "position": 39,
+   "reason": "Specific practitioner comparison showing Reddit outperforming X by 8x in click-through for a developer blog.",
+   "score": 2
+  },
+  "Q09-k10": {
+   "position": 89,
+   "reason": "A plausible SERP shift relevant to search competition, but unquantified.",
+   "score": 1
+  },
+  "Q09-k100": {
+   "position": 88,
+   "reason": "Reddit audience metrics that are tangential to blog referral breakdowns.",
+   "score": 0
+  },
+  "Q09-k101": {
+   "position": 452,
+   "reason": "It gives a cross-launch comparison over 30+ launches separating traffic volume (Reddit) from conversion (HN), though it is the author's own report.",
+   "score": 2
+  },
+  "Q09-k102": {
+   "position": 243,
+   "reason": "This is a specific HN versus Reddit comparison of traffic quality, showing that fewer visits produced more enterprise trials.",
+   "score": 2
+  },
+  "Q09-k103": {
+   "position": 376,
+   "reason": "Independent large-sample research (about 35,000 sites) showing Reddit brings only 0.12-0.13% of traffic, a useful baseline for weighing Reddit distribution.",
+   "score": 2
+  },
+  "Q09-k104": {
+   "position": 380,
+   "reason": "A useful caveat that one source's figures are editorial estimates rather than measurements, which flags lower reliability.",
+   "score": 1
+  },
+  "Q09-k105": {
+   "position": 92,
+   "reason": "Outdated tooling trivia.",
+   "score": 0
+  },
+  "Q09-k106": {
+   "position": 56,
+   "reason": "A measured ratio of organic to ChatGPT referral traffic that corroborates AI referrals being small, though the sample is unspecified.",
+   "score": 2
+  },
+  "Q09-k107": {
+   "position": 398,
+   "reason": "Vendor data on AI referral share trends, relevant context showing AI remains well under 1%.",
+   "score": 1
+  },
+  "Q09-k108": {
+   "position": 61,
+   "reason": "Citation share in AI engines is relevant to AI-era discovery but is not a blog referral breakdown.",
+   "score": 1
+  },
+  "Q09-k109": {
+   "position": 432,
+   "reason": "Specific anecdote on HN versus Reddit reception for one post, but it is a single reported case.",
+   "score": 2
+  },
+  "Q09-k11": {
+   "position": 391,
+   "reason": "A platform average for DZone with unclear basis, so it is only minor.",
+   "score": 1
+  },
+  "Q09-k110": {
+   "position": 29,
+   "reason": "Large-sample industry organic shares, though not specific to developer blogs.",
+   "score": 1
+  },
+  "Q09-k111": {
+   "position": 42,
+   "reason": "A measured channel breakdown, but explicitly for non-developer company sites.",
+   "score": 1
+  },
+  "Q09-k112": {
+   "position": 234,
+   "reason": "This is a wide-range editorial claim about Show HN traffic from an analysis firm, which is weakly supported.",
+   "score": 1
+  },
+  "Q09-k113": {
+   "position": 244,
+   "reason": "This is a generic description of Google Analytics capabilities.",
+   "score": 0
+  },
+  "Q09-k114": {
+   "position": 120,
+   "reason": "A measured six-month search share of 60.5% for a developer blog is a direct answer to the question.",
+   "score": 2
+  },
+  "Q09-k117": {
+   "position": 411,
+   "reason": "Measured year-on-year growth from a real project showing ChatGPT referrals outpacing search, though the absolute base is not given.",
+   "score": 2
+  },
+  "Q09-k119": {
+   "position": 284,
+   "reason": "Notable practitioner stat that 33 of 141 posts reached HN or a similar front page in a year, which informs aggregator-driven strategy.",
+   "score": 2
+  },
+  "Q09-k12": {
+   "position": 190,
+   "reason": "A measured finding that 92.8% of shortener visits were bots is a significant data-quality caveat for interpreting traffic attribution.",
+   "score": 2
+  },
+  "Q09-k120": {
+   "position": 465,
+   "reason": "It gives the blog's total view counts without any channel breakdown.",
+   "score": 1
+  },
+  "Q09-k121": {
+   "position": 100,
+   "reason": "This is only a note that no source breakdown was available, so it says nothing about which channels send readers.",
+   "score": 0
+  },
+  "Q09-k122": {
+   "position": 184,
+   "reason": "Shows post-level concentration but gives no referral breakdown, so its value is minor.",
+   "score": 1
+  },
+  "Q09-k123": {
+   "position": 218,
+   "reason": "This is a measured breakdown showing AI assistants (ChatGPT) out-referring social on a personal tech blog, which is a notable signal for AI-era channels.",
+   "score": 3
+  },
+  "Q09-k124": {
+   "position": 323,
+   "reason": "Anecdote that ChatGPT referrals persist despite blocking crawlers, a minor but relevant observation for AI-channel practices.",
+   "score": 1
+  },
+  "Q09-k125": {
+   "position": 334,
+   "reason": "Specific social-referral breakdown showing Bluesky dominance on a tech blog, a new and concrete channel finding.",
+   "score": 2
+  },
+  "Q09-k126": {
+   "position": 447,
+   "reason": "Specific 2025 direct count, with year-over-year comparability to k42, showing Direct rivaling search on a dev blog.",
+   "score": 2
+  },
+  "Q09-k127": {
+   "position": 85,
+   "reason": "A measured yearly social visit count and rank for a developer blog.",
+   "score": 1
+  },
+  "Q09-k128": {
+   "position": 394,
+   "reason": "Measured counts showing RSS (1,641) and AI assistants (34) are tiny channels, which matters for judging how much AI referral is hype.",
+   "score": 2
+  },
+  "Q09-k13": {
+   "position": 296,
+   "reason": "Vendor definition of referral traffic, which is generic.",
+   "score": 0
+  },
+  "Q09-k131": {
+   "position": 168,
+   "reason": "A measured result showing HN sent only 14 hits over 90 days counters the assumption that HN is a major channel and is specific and decision-relevant.",
+   "score": 2
+  },
+  "Q09-k132": {
+   "position": 318,
+   "reason": "Measurement caveat that bots can pass JS counting, relevant to interpreting traffic breakdowns but not a channel finding.",
+   "score": 1
+  },
+  "Q09-k133": {
+   "position": 299,
+   "reason": "Measured first-spike case showing HN almost exclusively drove about 1.7K readers in 24h, a concrete aggregator data point.",
+   "score": 2
+  },
+  "Q09-k134": {
+   "position": 431,
+   "reason": "Concrete practitioner data showing a newsletter and Reddit outsending Google for a dev blog, which challenges search-first assumptions.",
+   "score": 3
+  },
+  "Q09-k135": {
+   "position": 94,
+   "reason": "Measured quarterly data confirming Hacker News dominance and a large unknown share relative to Google.",
+   "score": 2
+  },
+  "Q09-k136": {
+   "position": 116,
+   "reason": "This anecdotal referral count from one YouTube video is minor.",
+   "score": 1
+  },
+  "Q09-k137": {
+   "position": 364,
+   "reason": "A first-hand finding that every content blocker tested blocked the analytics setup, which means blog traffic counts are systematically undercounted.",
+   "score": 2
+  },
+  "Q09-k138": {
+   "position": 104,
+   "reason": "Lifetime pageviews of one evergreen tutorial versus the whole site show long-tail entry points, but the finding does not attribute traffic to a channel.",
+   "score": 1
+  },
+  "Q09-k139": {
+   "position": 96,
+   "reason": "A first-hand observation of evergreen search traffic persisting without new posts, which is qualitative.",
+   "score": 1
+  },
+  "Q09-k14": {
+   "position": 80,
+   "reason": "Measured impressions and CTR for X threads showing it is a weak traffic channel, with practitioner context.",
+   "score": 2
+  },
+  "Q09-k140": {
+   "position": 425,
+   "reason": "Specific annual search-referral count with an engine split from a real technical blog.",
+   "score": 2
+  },
+  "Q09-k141": {
+   "position": 336,
+   "reason": "Concrete referral counts including ChatGPT citations and a niche wiki, showing AI and community channels for a technical site.",
+   "score": 2
+  },
+  "Q09-k142": {
+   "position": 12,
+   "reason": "Specific measured spike profile for one essay shows concentration of visits on a single day, useful context but narrow.",
+   "score": 2
+  },
+  "Q09-k143": {
+   "position": 373,
+   "reason": "ChatGPT newly appearing among top referrers is a minor signal of AI channels emerging, with no volume given.",
+   "score": 1
+  },
+  "Q09-k144": {
+   "position": 453,
+   "reason": "It is a useful data-quality caveat that bot traffic can inflate totals without referrers, but it says little about channel mix.",
+   "score": 1
+  },
+  "Q09-k148": {
+   "position": 101,
+   "reason": "A practitioner measured that the hckrnews.com mirror sent about 40% as much traffic as HN itself, a concrete and non-obvious detail about secondary referrers.",
+   "score": 2
+  },
+  "Q09-k149": {
+   "position": 385,
+   "reason": "A first-hand practice of using server-side analytics to identify referrers such as Hacker News, newsletters, blogs and podcasts, a moderately useful method detail.",
+   "score": 2
+  },
+  "Q09-k15": {
+   "position": 320,
+   "reason": "Specific measurement showing LinkedIn's low return relative to promotional effort, useful for effort allocation despite a small sample.",
+   "score": 2
+  },
+  "Q09-k150": {
+   "position": 219,
+   "reason": "This is a concrete first-hand newsletter subscriber count for a developer blog, though it is not a channel share.",
+   "score": 2
+  },
+  "Q09-k151": {
+   "position": 311,
+   "reason": "Specific measurement that a developer newsletter was the largest referrer for a post, showing newsletters as a major channel.",
+   "score": 2
+  },
+  "Q09-k152": {
+   "position": 110,
+   "reason": "The large no-referrer bucket and its likely causes is a concrete measured caveat on attribution.",
+   "score": 2
+  },
+  "Q09-k153": {
+   "position": 32,
+   "reason": "Practitioner observation that search and internal linking drove growth of related posts supports interlinking practice.",
+   "score": 2
+  },
+  "Q09-k154": {
+   "position": 304,
+   "reason": "Specific per-post measurement showing early referral spike versus search, a modest but concrete developer-blog data point.",
+   "score": 2
+  },
+  "Q09-k155": {
+   "position": 117,
+   "reason": "A practitioner attributes their top posts to HN, which corroborates spike behavior without numbers.",
+   "score": 1
+  },
+  "Q09-k156": {
+   "position": 28,
+   "reason": "First-hand referrer measurements showing evergreen technical posts dominated by search engines, including DuckDuckGo at 90%, which could change channel priorities.",
+   "score": 3
+  },
+  "Q09-k157": {
+   "position": 292,
+   "reason": "A niche single-post attribution of little general value.",
+   "score": 1
+  },
+  "Q09-k158": {
+   "position": 295,
+   "reason": "Measured annual figure showing Google at about 54% of page views on a dev blog, a clear search-dominance data point.",
+   "score": 2
+  },
+  "Q09-k159": {
+   "position": 423,
+   "reason": "First-hand account identifying Google search on specific topics as the entry point, without numbers.",
+   "score": 1
+  },
+  "Q09-k16": {
+   "position": 342,
+   "reason": "Vendor generic interpretation without data.",
+   "score": 0
+  },
+  "Q09-k160": {
+   "position": 211,
+   "reason": "This is a specific measurement of direct traffic share and volume on a developer blog in 2025.",
+   "score": 2
+  },
+  "Q09-k161": {
+   "position": 196,
+   "reason": "Measured search engine referrer counts showing Google dominance by about 10x are a specific minor detail.",
+   "score": 1
+  },
+  "Q09-k162": {
+   "position": 433,
+   "reason": "Measured annual share showing HN as the top identified referrer for a dev blog, a key channel datum.",
+   "score": 3
+  },
+  "Q09-k163": {
+   "position": 407,
+   "reason": "Specific referral count, but lacks the total or the comparison context needed to interpret it.",
+   "score": 1
+  },
+  "Q09-k164": {
+   "position": 340,
+   "reason": "Concrete measurement that Reddit is 69% of a developer blog's referral traffic.",
+   "score": 2
+  },
+  "Q09-k166": {
+   "position": 468,
+   "reason": "This is a qualitative restatement of the spike-versus-steady pattern already shown in k1.",
+   "score": 1
+  },
+  "Q09-k167": {
+   "position": 239,
+   "reason": "This is a first-hand description of the reader path from search to on-site exploration to newsletter, with no numbers.",
+   "score": 1
+  },
+  "Q09-k168": {
+   "position": 251,
+   "reason": "Practitioner measurement over 90 days showing direct and Google nearly tied as top referrers, a concrete blog channel breakdown.",
+   "score": 2
+  },
+  "Q09-k169": {
+   "position": 229,
+   "reason": "This is a first-hand account showing search-driven discovery leading to subscription, with no numbers.",
+   "score": 1
+  },
+  "Q09-k170": {
+   "position": 389,
+   "reason": "Measured view counts for alternative search engines are minor corroboration that Google dominates search.",
+   "score": 1
+  },
+  "Q09-k171": {
+   "position": 283,
+   "reason": "Specific evidence that internal navigation pages draw 30+ clicks, showing readers explore after landing, which is a minor but concrete design point.",
+   "score": 1
+  },
+  "Q09-k172": {
+   "position": 359,
+   "reason": "A measured counterexample where Google sent only about 4% of visits versus Hacker News, showing that channel mix varies sharply between developer blogs.",
+   "score": 3
+  },
+  "Q09-k173": {
+   "position": 65,
+   "reason": "A quarterly measured referrer breakdown showing Hacker News far exceeding Google for a developer blog.",
+   "score": 2
+  },
+  "Q09-k174": {
+   "position": 381,
+   "reason": "A measured concentration showing a newsletter (TLDR) and Hacker News drove about two-thirds of one article's visits, illustrating spike-driven distribution.",
+   "score": 2
+  },
+  "Q09-k175": {
+   "position": 125,
+   "reason": "A practitioner measured HN at about 20% of total blog traffic, a concrete share from a real developer blog.",
+   "score": 2
+  },
+  "Q09-k176": {
+   "position": 409,
+   "reason": "Niche community claim with no measured traffic.",
+   "score": 1
+  },
+  "Q09-k177": {
+   "position": 113,
+   "reason": "This first-hand case shows unoptimized problem-solution posts drawing search traffic, but it gives no numbers.",
+   "score": 1
+  },
+  "Q09-k178": {
+   "position": 401,
+   "reason": "Practitioner measurement showing the largest referrer category is unattributed, which is relevant to interpreting dev-blog breakdowns, though the cause given is the author's own attribution.",
+   "score": 2
+  },
+  "Q09-k179": {
+   "position": 437,
+   "reason": "First-hand practice of repurposing posts into YouTube videos with reported traffic growth, but no numbers.",
+   "score": 2
+  },
+  "Q09-k18": {
+   "position": 430,
+   "reason": "Generic guidance to judge channels by engagement.",
+   "score": 1
+  },
+  "Q09-k180": {
+   "position": 52,
+   "reason": "A practitioner's measured yearly referral figures showing social and GitHub as minor channels for a developer blog.",
+   "score": 2
+  },
+  "Q09-k181": {
+   "position": 438,
+   "reason": "Minor shares from small referrers that corroborate newsletter contributions.",
+   "score": 1
+  },
+  "Q09-k182": {
+   "position": 451,
+   "reason": "This is a measured breakdown showing search sends under 5% for one developer blog, a useful counterpoint to search-dominant cases.",
+   "score": 3
+  },
+  "Q09-k183": {
+   "position": 126,
+   "reason": "This first-hand case shows platform choice (Zenn versus own domain) driving readership for Japanese audiences, a specific outcome that could change where content is published.",
+   "score": 3
+  },
+  "Q09-k184": {
+   "position": 236,
+   "reason": "This is a specific measurement of extreme concentration of developer-blog traffic in a single evergreen tutorial, which is highly decision-relevant for content strategy.",
+   "score": 3
+  },
+  "Q09-k185": {
+   "position": 169,
+   "reason": "A first-hand case of one article plus a companion video driving a traffic and revenue jump, but it lacks a channel split.",
+   "score": 1
+  },
+  "Q09-k186": {
+   "position": 387,
+   "reason": "A measured result that Hacker News was the top referrer at 27,623 hits, nearly matched by Unknown, which shows both community dominance and attribution gaps.",
+   "score": 2
+  },
+  "Q09-k187": {
+   "position": 363,
+   "reason": "A first-hand account of YouTube driving newsletter growth after about three years flat is a specific cross-channel outcome, though it concerns subscriptions rather than article traffic.",
+   "score": 1
+  },
+  "Q09-k188": {
+   "position": 165,
+   "reason": "A first-hand qualitative account that search dominates and social contributes little corroborates the pattern without numbers.",
+   "score": 1
+  },
+  "Q09-k189": {
+   "position": 11,
+   "reason": "Practitioner conclusion from their own analytics that long-term traffic comes from search and internal links rather than social, which could shape channel strategy.",
+   "score": 3
+  },
+  "Q09-k19": {
+   "position": 97,
+   "reason": "Generic UTM advice.",
+   "score": 0
+  },
+  "Q09-k190": {
+   "position": 418,
+   "reason": "Practitioner observation of a spiky front-page traffic pattern, corroborating other accounts qualitatively.",
+   "score": 1
+  },
+  "Q09-k191": {
+   "position": 377,
+   "reason": "A first-hand observation that pages without a community posting platform got almost no views, showing how dependent articles are on community channels.",
+   "score": 2
+  },
+  "Q09-k192": {
+   "position": 462,
+   "reason": "It is a specific measured share of long-tail search with an example, which supports the value of search.",
+   "score": 2
+  },
+  "Q09-k193": {
+   "position": 255,
+   "reason": "First-hand outcome showing a Substack Note grew subscribers but not site traffic, a specific contrast between channels.",
+   "score": 2
+  },
+  "Q09-k194": {
+   "position": 221,
+   "reason": "This is a measured result showing Twitter/X sent little traffic to a developer blog, concentrated in a single amplified post.",
+   "score": 2
+  },
+  "Q09-k195": {
+   "position": 277,
+   "reason": "Small baseline that traffic is mostly from search, which corroborates without detail.",
+   "score": 1
+  },
+  "Q09-k197": {
+   "position": 193,
+   "reason": "A measured contrast showing essays get little search traffic while technical posts are found via search, which could inform content-type channel strategy.",
+   "score": 3
+  },
+  "Q09-k198": {
+   "position": 155,
+   "reason": "Shows that reads concentrate in a few spike days, but it gives no channel attribution, so it is only minor context.",
+   "score": 1
+  },
+  "Q09-k2": {
+   "position": 192,
+   "reason": "A generic definition of organic search.",
+   "score": 0
+  },
+  "Q09-k20": {
+   "position": 328,
+   "reason": "Explains direct traffic inflation from dark social, an important caveat for interpreting breakdowns but generic.",
+   "score": 1
+  },
+  "Q09-k200": {
+   "position": 6,
+   "reason": "First-hand observation that cadence did not drive traffic is relevant to content team practice but only tangential to channels.",
+   "score": 1
+  },
+  "Q09-k201": {
+   "position": 449,
+   "reason": "Qualitative topic comparison with no numbers, minor.",
+   "score": 1
+  },
+  "Q09-k202": {
+   "position": 282,
+   "reason": "Measured finding that Reddit and HN together send nearly 90% of readers to a dev blog, showing extreme aggregator dependence.",
+   "score": 2
+  },
+  "Q09-k203": {
+   "position": 253,
+   "reason": "First-hand lesson linking consistent posting to Google traffic, but stated as a causal belief without figures.",
+   "score": 1
+  },
+  "Q09-k205": {
+   "position": 450,
+   "reason": "This is a practitioner's lifetime measurement showing social sent a tiny, short-lived share of traffic, which bears directly on how to prioritize channels.",
+   "score": 3
+  },
+  "Q09-k206": {
+   "position": 230,
+   "reason": "This is a first-hand observation that tracker blocking inflates direct traffic on developer blogs, which is a useful measurement caveat.",
+   "score": 2
+  },
+  "Q09-k207": {
+   "position": 270,
+   "reason": "Specific measured case where Android Discover produced 5% of visits and a week's traffic in hours, revealing an unexpected burst channel.",
+   "score": 2
+  },
+  "Q09-k208": {
+   "position": 459,
+   "reason": "It is an anecdotal indexing claim with a speculative cause and no channel breakdown.",
+   "score": 1
+  },
+  "Q09-k209": {
+   "position": 240,
+   "reason": "This is a measured quarterly referrer breakdown showing Hacker News dominating referrals for a developer blog.",
+   "score": 3
+  },
+  "Q09-k210": {
+   "position": 203,
+   "reason": "This is a measured share from a developer blog showing Google search at 68% of visitors in 2025.",
+   "score": 3
+  },
+  "Q09-k211": {
+   "position": 158,
+   "reason": "A first-hand breakdown placing HN second after direct, driven by third-party submissions, is a specific channel finding.",
+   "score": 2
+  },
+  "Q09-k212": {
+   "position": 259,
+   "reason": "Measured referrer ranking from a real dev blog, with DuckDuckGo second and author-driven Reddit posts third, a specific channel mix.",
+   "score": 2
+  },
+  "Q09-k213": {
+   "position": 319,
+   "reason": "First-hand account that niche subreddits launched a developer blog's readership, qualitative without numbers.",
+   "score": 1
+  },
+  "Q09-k214": {
+   "position": 195,
+   "reason": "A specific measured share showing traditional social at only 8% on a developer blog is useful quantitative evidence.",
+   "score": 2
+  },
+  "Q09-k215": {
+   "position": 261,
+   "reason": "Concrete measurement caveat that Fediverse referrers are fragmented or missing, which affects how teams attribute that channel.",
+   "score": 2
+  },
+  "Q09-k216": {
+   "position": 354,
+   "reason": "Practitioner data showing search engines plus direct links dominate and AI sources sit around 1%, a useful but loosely quantified corroboration.",
+   "score": 2
+  },
+  "Q09-k217": {
+   "position": 249,
+   "reason": "This is an unmeasured belief that Reddit drove most traffic, which offers weak corroboration.",
+   "score": 1
+  },
+  "Q09-k218": {
+   "position": 374,
+   "reason": "A measured result that search sent 90,684 visits as the largest source in 2025, a concrete practitioner data point.",
+   "score": 2
+  },
+  "Q09-k219": {
+   "position": 410,
+   "reason": "Practitioner breakdown showing search as roughly half of the non-top traffic and a stable baseline, though the source's phrasing is somewhat vague.",
+   "score": 2
+  },
+  "Q09-k22": {
+   "position": 49,
+   "reason": "Vendor claims about reach expansion without visible measurement basis.",
+   "score": 0
+  },
+  "Q09-k220": {
+   "position": 302,
+   "reason": "First-hand account that a developer blogger's discussion happens mainly on the Fediverse, a minor qualitative channel signal without traffic counts.",
+   "score": 1
+  },
+  "Q09-k221": {
+   "position": 227,
+   "reason": "This is a small first-hand measurement of referral share, offering minor corroboration.",
+   "score": 1
+  },
+  "Q09-k222": {
+   "position": 405,
+   "reason": "Concrete practitioner data showing extreme concentration on a single post and a single day, which informs expectations for distribution.",
+   "score": 2
+  },
+  "Q09-k223": {
+   "position": 278,
+   "reason": "Detailed quarterly referrer breakdown without an HN spike, showing unknown referrers dominate and GitHub, Bluesky and The Index rival Google, a strong practitioner dataset.",
+   "score": 3
+  },
+  "Q09-k224": {
+   "position": 471,
+   "reason": "It is a striking measured split showing DuckDuckGo beating Google for a developer audience, relevant to SEO assumptions.",
+   "score": 2
+  },
+  "Q09-k225": {
+   "position": 170,
+   "reason": "A minor qualitative note that blog links and LLM crawlers appear among referrers.",
+   "score": 1
+  },
+  "Q09-k226": {
+   "position": 45,
+   "reason": "First-hand account that HN, Reddit, and Go newsletters drove spikes for a developer post, highlighting niche newsletters as a channel.",
+   "score": 2
+  },
+  "Q09-k227": {
+   "position": 216,
+   "reason": "Zero paid traffic is the trivial result of buying no ads.",
+   "score": 0
+  },
+  "Q09-k228": {
+   "position": 333,
+   "reason": "Author's interpretation of unknown referrers and tracking blockers, a minor corroborating caveat.",
+   "score": 1
+  },
+  "Q09-k229": {
+   "position": 382,
+   "reason": "A first-hand but unquantified report that organic search dominated, so it only corroborates.",
+   "score": 1
+  },
+  "Q09-k23": {
+   "position": 368,
+   "reason": "Generic vendor statement about the value of referrer reports.",
+   "score": 0
+  },
+  "Q09-k230": {
+   "position": 66,
+   "reason": "A specific but idiosyncratic single-blog measurement of search-engine mix.",
+   "score": 1
+  },
+  "Q09-k231": {
+   "position": 84,
+   "reason": "Mentions a study exists without giving any results.",
+   "score": 0
+  },
+  "Q09-k232": {
+   "position": 178,
+   "reason": "A generic marketing claim about SMS with no data.",
+   "score": 0
+  },
+  "Q09-k233": {
+   "position": 341,
+   "reason": "Non-developer blogger's strategy shift to Facebook and email, qualitative and off-scope.",
+   "score": 1
+  },
+  "Q09-k234": {
+   "position": 400,
+   "reason": "Independent multi-site measurement (415 sites, median, defined period) showing search clicks lagging impressions due to AI Overviews, which matters for weighting search as a channel.",
+   "score": 3
+  },
+  "Q09-k235": {
+   "position": 62,
+   "reason": "A controlled experiment showing messaging-app traffic is all logged as direct, a key attribution caveat for interpreting breakdowns.",
+   "score": 2
+  },
+  "Q09-k236": {
+   "position": 59,
+   "reason": "Generic measurement advice with no figures.",
+   "score": 0
+  },
+  "Q09-k237": {
+   "position": 16,
+   "reason": "Tool feature description unrelated to developer blog channel shares.",
+   "score": 0
+  },
+  "Q09-k239": {
+   "position": 457,
+   "reason": "This is a general marketer survey statistic, not a developer-blog traffic breakdown.",
+   "score": 1
+  },
+  "Q09-k24": {
+   "position": 185,
+   "reason": "A generic channel definition.",
+   "score": 0
+  },
+  "Q09-k240": {
+   "position": 99,
+   "reason": "Large-network independent data showing a 34.3% YoY Discover decline, which is relevant to search-dependent distribution.",
+   "score": 2
+  },
+  "Q09-k241": {
+   "position": 33,
+   "reason": "Anonymous comment with no data.",
+   "score": 0
+  },
+  "Q09-k242": {
+   "position": 307,
+   "reason": "Non-developer blogger's general statement that Google search drove growth, without figures.",
+   "score": 1
+  },
+  "Q09-k243": {
+   "position": 247,
+   "reason": "This is a first-hand Facebook traffic outcome from a non-developer blogger, so it is of limited relevance.",
+   "score": 1
+  },
+  "Q09-k244": {
+   "position": 403,
+   "reason": "Old industry dark-social statistic not specific to developer blogs; it corroborates unattributed traffic only loosely.",
+   "score": 1
+  },
+  "Q09-k245": {
+   "position": 213,
+   "reason": "This is a generic definition with no figures.",
+   "score": 0
+  },
+  "Q09-k246": {
+   "position": 30,
+   "reason": "Tool feature description with no data.",
+   "score": 0
+  },
+  "Q09-k248": {
+   "position": 265,
+   "reason": "Global social referral statistic, not specific to developer blogs.",
+   "score": 0
+  },
+  "Q09-k25": {
+   "position": 246,
+   "reason": "This is a first-hand observation that LinkedIn cross-posting produced little engagement for technical content, though without numbers.",
+   "score": 1
+  },
+  "Q09-k250": {
+   "position": 466,
+   "reason": "This is a qualitative opinion about Facebook with no data and weak relevance to developer blogs.",
+   "score": 1
+  },
+  "Q09-k251": {
+   "position": 223,
+   "reason": "This is a generic description of GA4 channel taxonomy.",
+   "score": 1
+  },
+  "Q09-k252": {
+   "position": 202,
+   "reason": "This is a general claim about referral conversion rates with no developer-blog sample or baseline.",
+   "score": 1
+  },
+  "Q09-k253": {
+   "position": 238,
+   "reason": "This is a product integration feature with no traffic data.",
+   "score": 0
+  },
+  "Q09-k254": {
+   "position": 404,
+   "reason": "Product feature description with no traffic data.",
+   "score": 0
+  },
+  "Q09-k256": {
+   "position": 79,
+   "reason": "Device mix trivia unrelated to referral channels.",
+   "score": 0
+  },
+  "Q09-k257": {
+   "position": 321,
+   "reason": "Publisher-level anecdotes about Google AI summaries and Facebook, general and not developer-blog specific.",
+   "score": 1
+  },
+  "Q09-k258": {
+   "position": 186,
+   "reason": "An anecdotal commenter opinion.",
+   "score": 0
+  },
+  "Q09-k259": {
+   "position": 268,
+   "reason": "Pinterest-as-search claim with caveats, aimed at visual niches and largely irrelevant to developer blogs.",
+   "score": 0
+  },
+  "Q09-k26": {
+   "position": 279,
+   "reason": "Measured 30-day share showing X and Substack each send about 22% of human visits, a specific channel split.",
+   "score": 2
+  },
+  "Q09-k260": {
+   "position": 413,
+   "reason": "Specific attribution mechanic (email apps arrive as Direct, webmail as Referral) that affects link tagging practice for newsletters.",
+   "score": 2
+  },
+  "Q09-k261": {
+   "position": 361,
+   "reason": "A generic explanation of how Google Analytics labels dark-social clicks as Direct, already broadly known.",
+   "score": 1
+  },
+  "Q09-k262": {
+   "position": 68,
+   "reason": "Unsourced generic conversion ranges from an article's comparison table.",
+   "score": 0
+  },
+  "Q09-k263": {
+   "position": 298,
+   "reason": "A report feature description that is trivia.",
+   "score": 0
+  },
+  "Q09-k264": {
+   "position": 160,
+   "reason": "A general search market share statistic, unrelated to blog channel breakdowns, is trivia.",
+   "score": 0
+  },
+  "Q09-k265": {
+   "position": 348,
+   "reason": "News publisher anecdote about Reddit and Facebook offsetting Google decline, not developer-blog specific.",
+   "score": 1
+  },
+  "Q09-k266": {
+   "position": 163,
+   "reason": "A generic opinion about SEO difficulty with no measured data.",
+   "score": 0
+  },
+  "Q09-k267": {
+   "position": 123,
+   "reason": "This is a generic analytics statement.",
+   "score": 0
+  },
+  "Q09-k268": {
+   "position": 228,
+   "reason": "This is a quantified AI Overview CTR impact relevant to search dependence, but it is general research rather than developer-blog data.",
+   "score": 2
+  },
+  "Q09-k269": {
+   "position": 386,
+   "reason": "A tool limitation note with little bearing on channel findings.",
+   "score": 0
+  },
+  "Q09-k27": {
+   "position": 197,
+   "reason": "A generic vendor heuristic.",
+   "score": 0
+  },
+  "Q09-k270": {
+   "position": 474,
+   "reason": "This is a general consumer brand-discovery statistic, not about developer blogs.",
+   "score": 0
+  },
+  "Q09-k271": {
+   "position": 19,
+   "reason": "Media executive's general statement, not relevant to developer blogs.",
+   "score": 0
+  },
+  "Q09-k272": {
+   "position": 111,
+   "reason": "The source explicitly gives no channel breakdown for this blog, so the finding has no value.",
+   "score": 0
+  },
+  "Q09-k273": {
+   "position": 206,
+   "reason": "This is a first-hand account of email as an evergreen channel, but from a non-developer blogger and without numbers.",
+   "score": 1
+  },
+  "Q09-k274": {
+   "position": 95,
+   "reason": "An attribution caveat that AI traffic may be hidden as Direct, which is useful for interpreting data but not measured.",
+   "score": 1
+  },
+  "Q09-k275": {
+   "position": 426,
+   "reason": "Marketer survey sentiment, not measured traffic to developer blogs.",
+   "score": 1
+  },
+  "Q09-k276": {
+   "position": 3,
+   "reason": "News publisher traffic decline is off-topic for developer blog channel breakdowns.",
+   "score": 0
+  },
+  "Q09-k278": {
+   "position": 140,
+   "reason": "This is a vague marketing statistic.",
+   "score": 0
+  },
+  "Q09-k279": {
+   "position": 472,
+   "reason": "This is a product feature announcement, not a traffic finding.",
+   "score": 0
+  },
+  "Q09-k281": {
+   "position": 428,
+   "reason": "Duplicates the HubSpot survey sentiment in k27 and has little relevance to dev-blog breakdowns.",
+   "score": 0
+  },
+  "Q09-k282": {
+   "position": 70,
+   "reason": "Large-network independent data showing a 40.2% YoY Google Search referral decline, which could reshape a search-dependent strategy.",
+   "score": 3
+  },
+  "Q09-k284": {
+   "position": 222,
+   "reason": "This is news-site traffic trivia that is irrelevant to developer blogs.",
+   "score": 0
+  },
+  "Q09-k285": {
+   "position": 264,
+   "reason": "Traffic figure for a news outlet that is unrelated to developer blogs.",
+   "score": 0
+  },
+  "Q09-k287": {
+   "position": 347,
+   "reason": "Restates the dark-social direct-traffic caveat already covered elsewhere.",
+   "score": 1
+  },
+  "Q09-k288": {
+   "position": 15,
+   "reason": "Tool feature description, not a traffic breakdown.",
+   "score": 0
+  },
+  "Q09-k289": {
+   "position": 419,
+   "reason": "Marketing survey about video formats, irrelevant to dev-blog referral channels.",
+   "score": 0
+  },
+  "Q09-k29": {
+   "position": 267,
+   "reason": "Generic claim about reader value with no data.",
+   "score": 0
+  },
+  "Q09-k291": {
+   "position": 379,
+   "reason": "Marketing survey stat about video, irrelevant to developer blog channels.",
+   "score": 0
+  },
+  "Q09-k292": {
+   "position": 118,
+   "reason": "News-site traffic rankings are unrelated to developer blogs.",
+   "score": 0
+  },
+  "Q09-k293": {
+   "position": 137,
+   "reason": "News-site traffic is irrelevant to developer blogs.",
+   "score": 0
+  },
+  "Q09-k295": {
+   "position": 237,
+   "reason": "This is a generic evergreen-content claim.",
+   "score": 0
+  },
+  "Q09-k296": {
+   "position": 44,
+   "reason": "A blogger's general advice against relying on Google alone, without data.",
+   "score": 1
+  },
+  "Q09-k297": {
+   "position": 378,
+   "reason": "Generic statement about email attribution.",
+   "score": 0
+  },
+  "Q09-k298": {
+   "position": 175,
+   "reason": "A marketing survey statistic irrelevant to developer blog traffic breakdowns.",
+   "score": 0
+  },
+  "Q09-k299": {
+   "position": 64,
+   "reason": "A longitudinal first-hand measurement of organic search share collapsing from 90% to 39.3%, which could change channel strategy.",
+   "score": 3
+  },
+  "Q09-k3": {
+   "position": 67,
+   "reason": "A first-hand claim about subreddits driving the most qualified traffic, but without numbers.",
+   "score": 1
+  },
+  "Q09-k30": {
+   "position": 397,
+   "reason": "A generic repurposing recommendation.",
+   "score": 0
+  },
+  "Q09-k300": {
+   "position": 105,
+   "reason": "A site-wide visitor count with no channel breakdown is trivia for this question.",
+   "score": 0
+  },
+  "Q09-k301": {
+   "position": 315,
+   "reason": "Measured engagement decline on DEV.to over a long period is a concrete platform-channel signal relevant to where to publish.",
+   "score": 2
+  },
+  "Q09-k302": {
+   "position": 332,
+   "reason": "GA4 breakdown showing about 90% direct traffic on a developer blog, concrete data highlighting attribution issues.",
+   "score": 2
+  },
+  "Q09-k303": {
+   "position": 408,
+   "reason": "Useful interpretive caveat that high Direct reflects missing attribution, though it is a widely known point.",
+   "score": 1
+  },
+  "Q09-k304": {
+   "position": 106,
+   "reason": "These are concrete Search Console figures showing low search CTR for a small blog, a measured data point on how weak search can be early on.",
+   "score": 2
+  },
+  "Q09-k305": {
+   "position": 355,
+   "reason": "A first-hand note that high Singapore and Direct shares may reflect bot or VPN distortion, a useful data-quality caveat for reading breakdowns.",
+   "score": 2
+  },
+  "Q09-k306": {
+   "position": 108,
+   "reason": "A measured finding that 34 of 50 sessions were bots matters for anyone trusting raw referral counts, though the one-day sample is small.",
+   "score": 2
+  },
+  "Q09-k307": {
+   "position": 351,
+   "reason": "A single anecdote about one customer from organic search on one day is a minor data point that tells little about channel mix.",
+   "score": 1
+  },
+  "Q09-k308": {
+   "position": 151,
+   "reason": "A practitioner measurement showing that aggregator referrals can be fake or bot traffic is a useful caveat for interpreting referral channels.",
+   "score": 2
+  },
+  "Q09-k309": {
+   "position": 35,
+   "reason": "A first-hand measurement that nofollow syndication links did not move search rankings, which could change syndication strategy.",
+   "score": 3
+  },
+  "Q09-k31": {
+   "position": 393,
+   "reason": "A known vendor note that email without UTM parameters shows up as direct.",
+   "score": 1
+  },
+  "Q09-k310": {
+   "position": 392,
+   "reason": "A measured 88% organic-search decline from 2021 to 2025 on a developer documentation blog, a strong result that could change channel strategy.",
+   "score": 3
+  },
+  "Q09-k311": {
+   "position": 233,
+   "reason": "This is a measurement-quality finding on bot undercounting that matters for interpreting traffic data, though it is not about channels.",
+   "score": 2
+  },
+  "Q09-k312": {
+   "position": 153,
+   "reason": "A site migration SEO result for a non-blog organization is off-topic for which channels send readers to developer blog articles.",
+   "score": 0
+  },
+  "Q09-k313": {
+   "position": 38,
+   "reason": "Measured AI-assistant share with a tracking caveat, but for a non-blog site.",
+   "score": 1
+  },
+  "Q09-k314": {
+   "position": 344,
+   "reason": "Claim that AI crawlers do not render JS pages is a specific technical detail relevant to AI-referral visibility.",
+   "score": 2
+  },
+  "Q09-k315": {
+   "position": 395,
+   "reason": "Independent research finding that AI traffic declined 26% in software and development, specifically relevant to developer content.",
+   "score": 2
+  },
+  "Q09-k316": {
+   "position": 300,
+   "reason": "Shows AI Mode's rapid growth but still negligible traffic share, a measured result relevant to channel planning though not developer-blog specific.",
+   "score": 1
+  },
+  "Q09-k317": {
+   "position": 119,
+   "reason": "A multi-year measured growth of 63% in non-search sessions on a large technical blog shows channel mix shifting away from search, which could inform strategy.",
+   "score": 3
+  },
+  "Q09-k318": {
+   "position": 75,
+   "reason": "A first-hand multi-year measurement of a 79% social referral collapse with a stated cause, decision-relevant for channel investment.",
+   "score": 3
+  },
+  "Q09-k319": {
+   "position": 273,
+   "reason": "First-hand finding that a blog's entire traffic decline came from search, a significant measured signal about search dependence.",
+   "score": 2
+  },
+  "Q09-k320": {
+   "position": 367,
+   "reason": "A measured page-type decline (lookups -64%, how-tos -54%) that points to search and AI erosion of reference content, which is directly useful for content strategy.",
+   "score": 3
+  },
+  "Q09-k321": {
+   "position": 162,
+   "reason": "Notes the absence of data, which offers little value.",
+   "score": 0
+  },
+  "Q09-k322": {
+   "position": 271,
+   "reason": "Per-article breakdown on DEV.to showing Google dominates and the platform's own feed sends only 6.25%, which bears on syndication decisions, though the sample is a single article.",
+   "score": 2
+  },
+  "Q09-k323": {
+   "position": 142,
+   "reason": "A measured case of Twitter sending 721k visitors to a single viral post is a striking practitioner data point on social spikes.",
+   "score": 2
+  },
+  "Q09-k324": {
+   "position": 456,
+   "reason": "It is a specific measured surprise that an HN mirror out-referred HN itself, which matters for attribution and tracking design.",
+   "score": 2
+  },
+  "Q09-k325": {
+   "position": 441,
+   "reason": "Specific annual direct-traffic count from a dev blog, though its share of the total is unclear.",
+   "score": 2
+  },
+  "Q09-k327": {
+   "position": 210,
+   "reason": "This is a measured share showing LinkedIn as the top external referrer for a developer blog over 2025.",
+   "score": 2
+  },
+  "Q09-k328": {
+   "position": 330,
+   "reason": "Shows a large direct/none bucket including Mastodon for a viral post, a concrete measurement of attribution gaps.",
+   "score": 2
+  },
+  "Q09-k329": {
+   "position": 372,
+   "reason": "Shows Google domains outranking news.ycombinator.com as named referrers on a specific blog, a concrete practitioner measurement.",
+   "score": 2
+  },
+  "Q09-k33": {
+   "position": 412,
+   "reason": "Generic assertion without data.",
+   "score": 1
+  },
+  "Q09-k330": {
+   "position": 357,
+   "reason": "A measured 2024 count of 23,566 social visits ranked as third after search and direct, a concrete channel ranking from a developer blog.",
+   "score": 2
+  },
+  "Q09-k331": {
+   "position": 312,
+   "reason": "First-hand developer-blog account that baseline traffic comes almost entirely from search, distinguishing baseline from viral traffic.",
+   "score": 2
+  },
+  "Q09-k332": {
+   "position": 149,
+   "reason": "This first-hand outcome shows LinkedIn traffic collapsing to one click after promotion stopped while search took over, a concrete lesson on channel dependency.",
+   "score": 2
+  },
+  "Q09-k333": {
+   "position": 276,
+   "reason": "Measured spike showing a Hacker News front-page week shows up mostly as direct/no-referrer traffic, an important attribution insight.",
+   "score": 3
+  },
+  "Q09-k334": {
+   "position": 289,
+   "reason": "Measured count showing HN sent 49.5k visitors but ranked only third, a specific viral-post breakdown.",
+   "score": 2
+  },
+  "Q09-k335": {
+   "position": 288,
+   "reason": "Measured annual figures showing small referral and RSS traffic for a dev blog, useful context on the minor role of RSS.",
+   "score": 2
+  },
+  "Q09-k336": {
+   "position": 141,
+   "reason": "This first-hand observation that HN traffic shows up as direct is a specific attribution pitfall supported by the author's experience.",
+   "score": 2
+  },
+  "Q09-k337": {
+   "position": 179,
+   "reason": "Specific yearly counts for referring sites and RSS add a measured detail on minor channels from a practitioner blog.",
+   "score": 2
+  },
+  "Q09-k338": {
+   "position": 22,
+   "reason": "Specific detail that HN and Reddit traffic arrives via aggregators and feed readers, affecting how referrers are attributed.",
+   "score": 2
+  },
+  "Q09-k339": {
+   "position": 171,
+   "reason": "A specific first-hand workflow (weekly LinkedIn snippet posts) with a measured outcome of about 848 views is a concrete, replicable distribution practice.",
+   "score": 2
+  },
+  "Q09-k340": {
+   "position": 93,
+   "reason": "Specific per-post referral counts showing the long tail of channels, which corroborates other data.",
+   "score": 1
+  },
+  "Q09-k341": {
+   "position": 353,
+   "reason": "A first-hand measurement caveat that Hacker News clicks often show up as direct because the Referer header is missing, which matters for how channel attribution is read.",
+   "score": 2
+  },
+  "Q09-k342": {
+   "position": 159,
+   "reason": "An anecdotal account of HN referral paths with no counts is corroborating but minor.",
+   "score": 1
+  },
+  "Q09-k343": {
+   "position": 207,
+   "reason": "This is a year-over-year measurement from a developer blog showing a search-driven traffic drop, which is directly relevant to how much to rely on search.",
+   "score": 3
+  },
+  "Q09-k344": {
+   "position": 294,
+   "reason": "First-hand account of a secondary wave from newsletters, podcasts and aggregators after a viral post, identified via referrers, which is a useful pattern.",
+   "score": 1
+  },
+  "Q09-k345": {
+   "position": 442,
+   "reason": "Practitioner breakdown showing 77% direct over 90 days, which indicates a large unattributed share.",
+   "score": 2
+  },
+  "Q09-k346": {
+   "position": 322,
+   "reason": "Concrete quarterly referrer counts for a developer blog showing HN, TLDR, Reddit and unknown sources, directly answering the question.",
+   "score": 3
+  },
+  "Q09-k347": {
+   "position": 188,
+   "reason": "A measured viral outcome attributed to a single tweet illustrates extreme social spike concentration, a specific notable data point.",
+   "score": 2
+  },
+  "Q09-k348": {
+   "position": 51,
+   "reason": "Specific small referral counts for one post, but they are minor and lack totals for context.",
+   "score": 1
+  },
+  "Q09-k349": {
+   "position": 349,
+   "reason": "Precise measurement of an HN front-page spike against a stated daily baseline, quantifying viral referral impact.",
+   "score": 3
+  },
+  "Q09-k35": {
+   "position": 343,
+   "reason": "HubSpot's attribution definition is a generic tool detail.",
+   "score": 0
+  },
+  "Q09-k350": {
+   "position": 48,
+   "reason": "Minor anecdote of a small guest-post spike with no numbers.",
+   "score": 1
+  },
+  "Q09-k351": {
+   "position": 74,
+   "reason": "A first-hand attribution of search decline to AI tools plus observed ChatGPT and Copilot referrals, which is useful but qualitative.",
+   "score": 2
+  },
+  "Q09-k352": {
+   "position": 286,
+   "reason": "First-hand observation of long-tail traffic to old popular posts, corroborating but not quantified.",
+   "score": 1
+  },
+  "Q09-k353": {
+   "position": 427,
+   "reason": "Weak inference of search interest from a single page, with no numbers.",
+   "score": 1
+  },
+  "Q09-k354": {
+   "position": 461,
+   "reason": "This is a concrete annual measurement showing search as about two-thirds of visits on a developer blog.",
+   "score": 3
+  },
+  "Q09-k355": {
+   "position": 260,
+   "reason": "Rough click-through estimate from a single celebrity tweet, resting on an assumption and of limited generality.",
+   "score": 1
+  },
+  "Q09-k356": {
+   "position": 152,
+   "reason": "A first-hand account showing that traffic spikes come from HN, reddit and newsletters corroborates the role of aggregators, but it has no numbers.",
+   "score": 1
+  },
+  "Q09-k357": {
+   "position": 57,
+   "reason": "A specific developer-blog measurement showing direct traffic dominating, which affects attribution decisions.",
+   "score": 2
+  },
+  "Q09-k358": {
+   "position": 383,
+   "reason": "A measured 2023 direct-entry figure that corroborates the channel ranking for the same blog.",
+   "score": 1
+  },
+  "Q09-k359": {
+   "position": 23,
+   "reason": "Measured organic share for a tech blog in a specific month, a useful but single-site data point.",
+   "score": 2
+  },
+  "Q09-k36": {
+   "position": 191,
+   "reason": "A first-hand observation that internal linking alone enabled Google ranking is a specific practice detail.",
+   "score": 2
+  },
+  "Q09-k360": {
+   "position": 272,
+   "reason": "Annual measured direct-visit count for a dev blog, which corroborates direct traffic's large share.",
+   "score": 1
+  },
+  "Q09-k362": {
+   "position": 189,
+   "reason": "A precise yearly measurement showing search at about 84% of visits on a developer blog is a strong, specific result that could shape channel strategy.",
+   "score": 3
+  },
+  "Q09-k363": {
+   "position": 329,
+   "reason": "Annual measured social visits versus search on a developer blog, quantifying search dominance.",
+   "score": 2
+  },
+  "Q09-k364": {
+   "position": 231,
+   "reason": "This is a measured direct share for a tech blog, but the interpretation is speculative.",
+   "score": 1
+  },
+  "Q09-k365": {
+   "position": 157,
+   "reason": "A specific yearly channel count from a practitioner blog places social third, which helps quantify channel mix.",
+   "score": 2
+  },
+  "Q09-k367": {
+   "position": 114,
+   "reason": "A full-year breakdown placing referring sites as the smallest channel at 5,588 visits is a concrete practitioner measurement.",
+   "score": 2
+  },
+  "Q09-k368": {
+   "position": 263,
+   "reason": "Estimate attributing direct traffic to an event effect and AEO, which is speculative but relevant to interpreting the direct share.",
+   "score": 1
+  },
+  "Q09-k369": {
+   "position": 98,
+   "reason": "A measured but minor single-year channel figure.",
+   "score": 1
+  },
+  "Q09-k37": {
+   "position": 82,
+   "reason": "A first-hand observation that unknown referrers are the largest source, which corroborates attribution loss.",
+   "score": 1
+  },
+  "Q09-k371": {
+   "position": 326,
+   "reason": "Specific timeline observation that SEO traffic kicks in around week 4, a useful detail for evaluating posts.",
+   "score": 2
+  },
+  "Q09-k374": {
+   "position": 86,
+   "reason": "A corporate tech blog's channel ordering, which corroborates the typical organic-first pattern.",
+   "score": 1
+  },
+  "Q09-k375": {
+   "position": 145,
+   "reason": "This qualitative support for search dominance through problem-solution posts is useful corroboration.",
+   "score": 1
+  },
+  "Q09-k376": {
+   "position": 132,
+   "reason": "Cross-validating an analytics decline against Search Console is a useful methodological detail from a practitioner.",
+   "score": 2
+  },
+  "Q09-k377": {
+   "position": 417,
+   "reason": "First-hand account of the SEO practices used, but it has no outcome data.",
+   "score": 1
+  },
+  "Q09-k378": {
+   "position": 467,
+   "reason": "It corroborates that HN drives bursty spikes on a blog that is otherwise search-dominated.",
+   "score": 2
+  },
+  "Q09-k38": {
+   "position": 350,
+   "reason": "Generic vendor claim that popular posts spread via sharing or links, with no data behind it.",
+   "score": 0
+  },
+  "Q09-k381": {
+   "position": 201,
+   "reason": "This is a specific practitioner measurement from a developer blog showing search as the largest channel, with an absolute visit count for 2022.",
+   "score": 3
+  },
+  "Q09-k386": {
+   "position": 248,
+   "reason": "This is a generic category listing.",
+   "score": 0
+  },
+  "Q09-k387": {
+   "position": 176,
+   "reason": "Starlink traffic growth is off-topic trivia.",
+   "score": 0
+  },
+  "Q09-k388": {
+   "position": 366,
+   "reason": "Google Play marketing metrics, irrelevant to blog traffic.",
+   "score": 0
+  },
+  "Q09-k392": {
+   "position": 371,
+   "reason": "A measured result that Bing grew 33% but stayed at about 2% of traffic, a minor corroborating channel detail.",
+   "score": 1
+  },
+  "Q09-k393": {
+   "position": 274,
+   "reason": "Describes an analytics tool feature rather than a traffic result.",
+   "score": 0
+  },
+  "Q09-k395": {
+   "position": 78,
+   "reason": "A category listing with no data.",
+   "score": 0
+  },
+  "Q09-k396": {
+   "position": 215,
+   "reason": "This describes the scope of a report, which is trivia for this question.",
+   "score": 0
+  },
+  "Q09-k397": {
+   "position": 399,
+   "reason": "Google Play feature announcement, irrelevant.",
+   "score": 0
+  },
+  "Q09-k4": {
+   "position": 134,
+   "reason": "This is a small, bot-filtered practitioner measurement showing Mastodon as the top human source, but the sample of 24 visits is tiny.",
+   "score": 1
+  },
+  "Q09-k40": {
+   "position": 335,
+   "reason": "Meta statement that a source is not developer-specific, with no usable finding.",
+   "score": 0
+  },
+  "Q09-k401": {
+   "position": 356,
+   "reason": "The 28% year-over-year visitor decline is a measured result, but it does not attribute the drop to any channel.",
+   "score": 1
+  },
+  "Q09-k402": {
+   "position": 309,
+   "reason": "Overall internet traffic growth is unrelated to which channels refer readers to blogs.",
+   "score": 0
+  },
+  "Q09-k404": {
+   "position": 72,
+   "reason": "A category listing with no data.",
+   "score": 0
+  },
+  "Q09-k405": {
+   "position": 365,
+   "reason": "Cloudflare methodology detail unrelated to developer blog channels.",
+   "score": 0
+  },
+  "Q09-k406": {
+   "position": 172,
+   "reason": "A first-hand account of an evergreen post sustained by search ranking corroborates search's long-tail role.",
+   "score": 1
+  },
+  "Q09-k407": {
+   "position": 469,
+   "reason": "A Google Play app metric is irrelevant to blog traffic channels.",
+   "score": 0
+  },
+  "Q09-k41": {
+   "position": 69,
+   "reason": "A qualitative content-fit heuristic without measurement.",
+   "score": 1
+  },
+  "Q09-k410": {
+   "position": 71,
+   "reason": "A measured decline in total pageviews, but it is not broken down by channel.",
+   "score": 1
+  },
+  "Q09-k411": {
+   "position": 13,
+   "reason": "Defines direct traffic as a category without data.",
+   "score": 0
+  },
+  "Q09-k413": {
+   "position": 198,
+   "reason": "A first-hand report of declines in Google and social traffic in 2024 offers a useful trend signal but no figures.",
+   "score": 1
+  },
+  "Q09-k415": {
+   "position": 269,
+   "reason": "Category listing with no figures.",
+   "score": 0
+  },
+  "Q09-k418": {
+   "position": 0,
+   "reason": "Merely names a traffic category without any measured share, so it is generic.",
+   "score": 0
+  },
+  "Q09-k419": {
+   "position": 388,
+   "reason": "A description of one author's channels without any traffic data.",
+   "score": 0
+  },
+  "Q09-k42": {
+   "position": 235,
+   "reason": "This is a general vendor claim about search compounding versus social spikes, with no data.",
+   "score": 1
+  },
+  "Q09-k425": {
+   "position": 308,
+   "reason": "Concrete developer-blog measurement that Google drove 49% of pageviews in 2024, directly answering the question.",
+   "score": 3
+  },
+  "Q09-k427": {
+   "position": 290,
+   "reason": "Measured share with Google organic at 24.3% for dev.to articles, a concrete platform channel figure.",
+   "score": 2
+  },
+  "Q09-k428": {
+   "position": 81,
+   "reason": "Specific minor search-engine shares that add little to channel decisions.",
+   "score": 1
+  },
+  "Q09-k429": {
+   "position": 138,
+   "reason": "A measured 41.6% direct share on a dev.to article shows how much traffic is unattributable, a concrete practitioner data point.",
+   "score": 2
+  },
+  "Q09-k43": {
+   "position": 358,
+   "reason": "View count for a Stack Overflow question is trivia, not a blog channel breakdown.",
+   "score": 0
+  },
+  "Q09-k430": {
+   "position": 58,
+   "reason": "A precise per-author share for Twitter and LinkedIn that corroborates social being a minor channel.",
+   "score": 1
+  },
+  "Q09-k431": {
+   "position": 375,
+   "reason": "Cloudflare methodology detail, not a blog channel finding.",
+   "score": 0
+  },
+  "Q09-k432": {
+   "position": 316,
+   "reason": "Large-sample independent data showing Google sends nearly 90% of search referrals across Cloudflare sites, a strong baseline for channel planning.",
+   "score": 2
+  },
+  "Q09-k433": {
+   "position": 115,
+   "reason": "The concentration of traffic in the top 10 referrers for one post is measured but only modestly informative.",
+   "score": 1
+  },
+  "Q09-k434": {
+   "position": 250,
+   "reason": "Industry-level crawl-to-refer ratio about AI crawlers, not a developer blog traffic breakdown, though it hints AI channels send few readers back.",
+   "score": 1
+  },
+  "Q09-k435": {
+   "position": 473,
+   "reason": "It is a specific measurement showing platform-internal discovery contributes little on dev.to.",
+   "score": 2
+  },
+  "Q09-k436": {
+   "position": 310,
+   "reason": "Crawl-to-refer ratio informs AI-crawler cost versus referral value, tangentially relevant to agent and content practices.",
+   "score": 1
+  },
+  "Q09-k438": {
+   "position": 109,
+   "reason": "Minor channel shares from a single article's analytics are corroborating detail.",
+   "score": 1
+  },
+  "Q09-k439": {
+   "position": 2,
+   "reason": "Crawl-to-refer ratio is tangential to which channels send readers to developer blogs.",
+   "score": 1
+  },
+  "Q09-k44": {
+   "position": 161,
+   "reason": "A generic statement about short-lived HN visibility with no measurement.",
+   "score": 1
+  },
+  "Q09-k440": {
+   "position": 331,
+   "reason": "Per-article channel percentages showing 71% direct for a viral developer post, a concrete breakdown.",
+   "score": 2
+  },
+  "Q09-k441": {
+   "position": 241,
+   "reason": "This is a quantified crawl-to-refer ratio showing that AI crawlers send few referrals, which is relevant to AI-channel expectations.",
+   "score": 2
+  },
+  "Q09-k442": {
+   "position": 313,
+   "reason": "Regional search market share is tangential to developer-blog channel breakdowns.",
+   "score": 0
+  },
+  "Q09-k443": {
+   "position": 266,
+   "reason": "Large-sample research showing Reddit is the top domain cited by AI engines, relevant to how AI channels might route readers, but it measures citations rather than blog traffic.",
+   "score": 1
+  },
+  "Q09-k444": {
+   "position": 362,
+   "reason": "Generic guide estimates without measured data.",
+   "score": 0
+  },
+  "Q09-k445": {
+   "position": 9,
+   "reason": "A vendor's list of channels it uses, with no outcome data.",
+   "score": 1
+  },
+  "Q09-k447": {
+   "position": 443,
+   "reason": "First-hand workflow of a subreddit AMA linking to posts, with engagement numbers but no referral counts.",
+   "score": 2
+  },
+  "Q09-k448": {
+   "position": 470,
+   "reason": "This is a generic statement about distribution routes.",
+   "score": 0
+  },
+  "Q09-k45": {
+   "position": 73,
+   "reason": "A vendor guide generalization without figures.",
+   "score": 0
+  },
+  "Q09-k450": {
+   "position": 406,
+   "reason": "Generic observation that self-hosting requires bringing your own traffic.",
+   "score": 0
+  },
+  "Q09-k451": {
+   "position": 187,
+   "reason": "Survey data on business distribution practices, not a developer blog breakdown.",
+   "score": 0
+  },
+  "Q09-k453": {
+   "position": 146,
+   "reason": "This is an unmeasured vendor guide characterization.",
+   "score": 1
+  },
+  "Q09-k454": {
+   "position": 245,
+   "reason": "This is a qualitative characterization of HN with no data.",
+   "score": 1
+  },
+  "Q09-k456": {
+   "position": 107,
+   "reason": "This first-hand distribution practice of linking blog posts in Reddit answers is specific, but it reports no measured outcome.",
+   "score": 1
+  },
+  "Q09-k457": {
+   "position": 136,
+   "reason": "This is a generic claim about HN launches with no data.",
+   "score": 0
+  },
+  "Q09-k458": {
+   "position": 181,
+   "reason": "A generic recommendation for using Reddit, with no measurement.",
+   "score": 0
+  },
+  "Q09-k46": {
+   "position": 46,
+   "reason": "A definition of a paid search category, trivial.",
+   "score": 0
+  },
+  "Q09-k460": {
+   "position": 224,
+   "reason": "This is a generic platform claim with no data.",
+   "score": 0
+  },
+  "Q09-k461": {
+   "position": 154,
+   "reason": "Survey data on business blog distribution practices is not a developer blog traffic breakdown.",
+   "score": 0
+  },
+  "Q09-k463": {
+   "position": 17,
+   "reason": "Vague guide claim about community promotion without measured data.",
+   "score": 1
+  },
+  "Q09-k464": {
+   "position": 280,
+   "reason": "Generic guide recommendation for tracking AI referrals with no data.",
+   "score": 1
+  },
+  "Q09-k466": {
+   "position": 301,
+   "reason": "Generic statement that GitHub referrals are a KPI, with no measured breakdown.",
+   "score": 0
+  },
+  "Q09-k467": {
+   "position": 144,
+   "reason": "This is a generic KPI suggestion.",
+   "score": 0
+  },
+  "Q09-k468": {
+   "position": 76,
+   "reason": "A generic channel list without data.",
+   "score": 0
+  },
+  "Q09-k469": {
+   "position": 47,
+   "reason": "Business blog survey statistic, weakly relevant to developer blogs.",
+   "score": 1
+  },
+  "Q09-k47": {
+   "position": 135,
+   "reason": "This is an SEO implementation detail unrelated to channel breakdown.",
+   "score": 0
+  },
+  "Q09-k470": {
+   "position": 130,
+   "reason": "Vendor guide claims about early-stage traffic are not measured.",
+   "score": 1
+  },
+  "Q09-k471": {
+   "position": 414,
+   "reason": "Platform claim about domain authority without measurement, bordering on self-promotion.",
+   "score": 1
+  },
+  "Q09-k472": {
+   "position": 63,
+   "reason": "A generic measurement recommendation without data.",
+   "score": 0
+  },
+  "Q09-k474": {
+   "position": 327,
+   "reason": "Newsletter reach figure is marketing-style, without referral measurement.",
+   "score": 1
+  },
+  "Q09-k475": {
+   "position": 77,
+   "reason": "A generic platform description and KPI suggestion.",
+   "score": 0
+  },
+  "Q09-k476": {
+   "position": 102,
+   "reason": "This is a generic description of channel reach with no measurement from a blog.",
+   "score": 0
+  },
+  "Q09-k477": {
+   "position": 254,
+   "reason": "Generic vendor-guide timeline for long-tail search with no measured data behind it.",
+   "score": 1
+  },
+  "Q09-k478": {
+   "position": 475,
+   "reason": "This is a generic description of cross-posting with canonical tags and contains no traffic data.",
+   "score": 1
+  },
+  "Q09-k48": {
+   "position": 435,
+   "reason": "First-hand tracking showing Substack Notes produced zero visits, a useful negative result, though the cause is uncertain.",
+   "score": 2
+  },
+  "Q09-k480": {
+   "position": 287,
+   "reason": "Generic channel-prioritization advice without data.",
+   "score": 1
+  },
+  "Q09-k481": {
+   "position": 128,
+   "reason": "This generic list of metrics carries no data.",
+   "score": 0
+  },
+  "Q09-k482": {
+   "position": 40,
+   "reason": "Guide ratings with no measured basis.",
+   "score": 0
+  },
+  "Q09-k484": {
+   "position": 21,
+   "reason": "Lists paid channels without performance data.",
+   "score": 1
+  },
+  "Q09-k485": {
+   "position": 293,
+   "reason": "Vendor-guide timeline claim without measured data.",
+   "score": 1
+  },
+  "Q09-k487": {
+   "position": 173,
+   "reason": "Generic guide claims about guest posting with no measured blog data.",
+   "score": 0
+  },
+  "Q09-k489": {
+   "position": 54,
+   "reason": "A generic platform claim with no measurement.",
+   "score": 0
+  },
+  "Q09-k49": {
+   "position": 167,
+   "reason": "A generic vendor heuristic with no data.",
+   "score": 0
+  },
+  "Q09-k490": {
+   "position": 440,
+   "reason": "Generic survey of distribution practice with no outcome data.",
+   "score": 0
+  },
+  "Q09-k491": {
+   "position": 346,
+   "reason": "Lists a metric without providing any data.",
+   "score": 0
+  },
+  "Q09-k492": {
+   "position": 337,
+   "reason": "Generic claim that Google still sends traffic, without data.",
+   "score": 0
+  },
+  "Q09-k494": {
+   "position": 285,
+   "reason": "Platform partnership detail giving a referral path, but without traffic figures.",
+   "score": 1
+  },
+  "Q09-k495": {
+   "position": 297,
+   "reason": "Generic Pinterest advice not relevant to developer blogs.",
+   "score": 0
+  },
+  "Q09-k497": {
+   "position": 402,
+   "reason": "Generic claim about developer search behavior with no measurement behind it.",
+   "score": 1
+  },
+  "Q09-k498": {
+   "position": 133,
+   "reason": "This is a generic description of r/programming.",
+   "score": 0
+  },
+  "Q09-k499": {
+   "position": 27,
+   "reason": "Anecdotal first-hand account that a backlink collaboration caused a spike, with little quantification.",
+   "score": 1
+  },
+  "Q09-k5": {
+   "position": 226,
+   "reason": "This is a qualitative vendor interpretation with no measurement.",
+   "score": 1
+  },
+  "Q09-k500": {
+   "position": 50,
+   "reason": "An untested author opinion about social platforms, with no measured breakdown.",
+   "score": 0
+  },
+  "Q09-k501": {
+   "position": 60,
+   "reason": "Publication size only, with no traffic-source split.",
+   "score": 0
+  },
+  "Q09-k503": {
+   "position": 14,
+   "reason": "Generic recommendation to engage in subreddits without measurements.",
+   "score": 0
+  },
+  "Q09-k505": {
+   "position": 112,
+   "reason": "This is a generic aggregator description with no traffic data.",
+   "score": 0
+  },
+  "Q09-k506": {
+   "position": 204,
+   "reason": "This is a vague, hedged opinion about YouTube with no data.",
+   "score": 0
+  },
+  "Q09-k507": {
+   "position": 252,
+   "reason": "Platform feature description with no quantified traffic share, so it says little about which channels actually send readers.",
+   "score": 0
+  },
+  "Q09-k508": {
+   "position": 147,
+   "reason": "This is a generic recommendation.",
+   "score": 0
+  },
+  "Q09-k51": {
+   "position": 225,
+   "reason": "This finding only notes that the source has no data.",
+   "score": 0
+  },
+  "Q09-k510": {
+   "position": 37,
+   "reason": "Generic content-length advice without measurement.",
+   "score": 1
+  },
+  "Q09-k512": {
+   "position": 314,
+   "reason": "Stack Overflow usage as a resource is not a traffic-channel breakdown for blogs.",
+   "score": 0
+  },
+  "Q09-k513": {
+   "position": 258,
+   "reason": "Generic syndication advice without traffic data.",
+   "score": 1
+  },
+  "Q09-k515": {
+   "position": 214,
+   "reason": "This finding only notes that the source has no data.",
+   "score": 0
+  },
+  "Q09-k517": {
+   "position": 200,
+   "reason": "This is a generic claim about Pinterest from a non-developer blogger, with no measurement behind it.",
+   "score": 0
+  },
+  "Q09-k518": {
+   "position": 424,
+   "reason": "Generic SEO advice.",
+   "score": 0
+  },
+  "Q09-k519": {
+   "position": 444,
+   "reason": "Platform description claim without data.",
+   "score": 0
+  },
+  "Q09-k52": {
+   "position": 103,
+   "reason": "This vendor heuristic about misattributed direct traffic is useful context but is not a blog measurement.",
+   "score": 1
+  },
+  "Q09-k520": {
+   "position": 90,
+   "reason": "A generic paid-traffic opinion.",
+   "score": 0
+  },
+  "Q09-k521": {
+   "position": 448,
+   "reason": "Hearsay without testing.",
+   "score": 0
+  },
+  "Q09-k522": {
+   "position": 150,
+   "reason": "Vendor-employee claim about discovery channels, not a measured traffic breakdown, so it is generic and potentially self-promotional.",
+   "score": 0
+  },
+  "Q09-k523": {
+   "position": 303,
+   "reason": "Travel blog anecdote about Pinterest recovery is outside the developer-blog scope, though it notes an 80% Google loss.",
+   "score": 1
+  },
+  "Q09-k524": {
+   "position": 87,
+   "reason": "Generic metric advice without data.",
+   "score": 0
+  },
+  "Q09-k525": {
+   "position": 455,
+   "reason": "This is an unverified vendor-style claim about misattribution with no clear sample behind it.",
+   "score": 1
+  },
+  "Q09-k526": {
+   "position": 194,
+   "reason": "A generic tool description.",
+   "score": 0
+  },
+  "Q09-k528": {
+   "position": 370,
+   "reason": "Industry-wide vendor figures, not developer blog measurements.",
+   "score": 1
+  },
+  "Q09-k529": {
+   "position": 345,
+   "reason": "Practitioner comparison showing search traffic converts at 20-25% versus near zero for HN/Reddit, a decision-relevant contrast.",
+   "score": 2
+  },
+  "Q09-k53": {
+   "position": 143,
+   "reason": "This is a vendor case of GitHub as a distribution channel, but it uses stars rather than referral data.",
+   "score": 1
+  },
+  "Q09-k530": {
+   "position": 148,
+   "reason": "This is a vendor product feature list.",
+   "score": 0
+  },
+  "Q09-k531": {
+   "position": 180,
+   "reason": "A secondhand aggregate B2B statistic, not drawn from developer blog breakdowns.",
+   "score": 1
+  },
+  "Q09-k532": {
+   "position": 434,
+   "reason": "Generic SEO CTR statistic from a vendor article.",
+   "score": 0
+  },
+  "Q09-k533": {
+   "position": 10,
+   "reason": "An important measurement caveat that Direct traffic can mask other channels, relevant to interpreting breakdowns.",
+   "score": 2
+  },
+  "Q09-k535": {
+   "position": 139,
+   "reason": "This is a generic, unsourced claim about organic share.",
+   "score": 1
+  },
+  "Q09-k536": {
+   "position": 129,
+   "reason": "This is an anecdotal comment on HN/Reddit traffic quality with no data.",
+   "score": 1
+  },
+  "Q09-k537": {
+   "position": 232,
+   "reason": "This is a tool-metric detail that is not about channels.",
+   "score": 0
+  },
+  "Q09-k538": {
+   "position": 281,
+   "reason": "Generic list of channels from a vendor blog.",
+   "score": 0
+  },
+  "Q09-k539": {
+   "position": 306,
+   "reason": "Featured snippet CTR figure is generic SEO trivia, not about developer-blog channel breakdowns.",
+   "score": 0
+  },
+  "Q09-k54": {
+   "position": 31,
+   "reason": "A qualitative claim about Medium limiting click-through, a minor design consideration without data.",
+   "score": 1
+  },
+  "Q09-k540": {
+   "position": 91,
+   "reason": "Reported Reddit front-page traffic ranges, but they are vague and sourced to tool marketing.",
+   "score": 1
+  },
+  "Q09-k541": {
+   "position": 369,
+   "reason": "A generic recommendation to use consistent UTM parameters.",
+   "score": 0
+  },
+  "Q09-k543": {
+   "position": 446,
+   "reason": "Generic industry benchmark range without a cited sample.",
+   "score": 1
+  },
+  "Q09-k544": {
+   "position": 460,
+   "reason": "This is generic tool documentation on how unique visitors are counted.",
+   "score": 0
+  },
+  "Q09-k545": {
+   "position": 127,
+   "reason": "This is a generic attribution caveat.",
+   "score": 1
+  },
+  "Q09-k546": {
+   "position": 26,
+   "reason": "Specific visit and conversion ranges for Show HN versus Reddit, though reported without clear sourcing.",
+   "score": 2
+  },
+  "Q09-k547": {
+   "position": 352,
+   "reason": "Generic SEO analysis practice, not a traffic breakdown from a developer blog.",
+   "score": 0
+  },
+  "Q09-k549": {
+   "position": 43,
+   "reason": "Generic statement about publishers' variable organic share.",
+   "score": 0
+  },
+  "Q09-k55": {
+   "position": 164,
+   "reason": "A generic definition of direct traffic.",
+   "score": 0
+  },
+  "Q09-k550": {
+   "position": 174,
+   "reason": "A generic analytics taxonomy.",
+   "score": 0
+  },
+  "Q09-k551": {
+   "position": 122,
+   "reason": "This is a generic, well-known explanation of dark social.",
+   "score": 1
+  },
+  "Q09-k552": {
+   "position": 209,
+   "reason": "This is a tooling remark with no traffic-breakdown data.",
+   "score": 1
+  },
+  "Q09-k553": {
+   "position": 420,
+   "reason": "Aggregate monthly ChatGPT referral growth figure that lacks a dev-blog context or a share-of-traffic baseline.",
+   "score": 1
+  },
+  "Q09-k554": {
+   "position": 338,
+   "reason": "Large-sample analysis of HN submissions quantifying front-page odds and expected yield, highly decision-relevant for distribution strategy.",
+   "score": 3
+  },
+  "Q09-k555": {
+   "position": 41,
+   "reason": "Generic point about paid traffic diluting organic share.",
+   "score": 1
+  },
+  "Q09-k556": {
+   "position": 124,
+   "reason": "This is a generic recommendation without data.",
+   "score": 0
+  },
+  "Q09-k557": {
+   "position": 24,
+   "reason": "Generic analytics advice about comparing like pages.",
+   "score": 0
+  },
+  "Q09-k558": {
+   "position": 5,
+   "reason": "Generic bounce-rate range unrelated to channel attribution.",
+   "score": 0
+  },
+  "Q09-k559": {
+   "position": 422,
+   "reason": "Engagement metrics for the platforms themselves, not for referrals to blogs.",
+   "score": 1
+  },
+  "Q09-k56": {
+   "position": 262,
+   "reason": "Generic marketing statistic on close rates, not about developer blog readership.",
+   "score": 0
+  },
+  "Q09-k560": {
+   "position": 384,
+   "reason": "A generic industry claim, not a developer blog measurement.",
+   "score": 0
+  },
+  "Q09-k562": {
+   "position": 439,
+   "reason": "A useful practical constraint that karma gates reject new accounts, though the user count is platform trivia.",
+   "score": 1
+  },
+  "Q09-k563": {
+   "position": 324,
+   "reason": "Practitioner report that HN/Reddit traffic converts poorly, an important quality-versus-volume insight though anecdotal.",
+   "score": 2
+  },
+  "Q09-k564": {
+   "position": 242,
+   "reason": "This is an attribution-model detail for one tool, which is minor.",
+   "score": 1
+  },
+  "Q09-k57": {
+   "position": 256,
+   "reason": "Practitioner observation that subreddit choice and title specificity matter more than publication day, a useful and actionable distribution detail.",
+   "score": 2
+  },
+  "Q09-k58": {
+   "position": 291,
+   "reason": "Generic category list from an analytics vendor.",
+   "score": 0
+  },
+  "Q09-k59": {
+   "position": 166,
+   "reason": "A secondhand AI Overviews citation statistic, not a blog traffic breakdown.",
+   "score": 0
+  },
+  "Q09-k60": {
+   "position": 4,
+   "reason": "Gives a typical view range for Dev.to tutorials, a specific but loosely sourced benchmark for syndication.",
+   "score": 2
+  },
+  "Q09-k61": {
+   "position": 1,
+   "reason": "Large independent sample with a defined period quantifies search versus AI referral share, a useful baseline though not developer-blog specific.",
+   "score": 2
+  },
+  "Q09-k62": {
+   "position": 20,
+   "reason": "Cross-industry organic share figure from a marketing blog, generic and weakly sourced.",
+   "score": 1
+  },
+  "Q09-k63": {
+   "position": 55,
+   "reason": "Independent sample-based research quantifying AI referrals as tiny relative to organic search, which matters for channel prioritization.",
+   "score": 2
+  },
+  "Q09-k64": {
+   "position": 199,
+   "reason": "Third-party estimates for a community site, not a developer blog article breakdown.",
+   "score": 0
+  },
+  "Q09-k65": {
+   "position": 212,
+   "reason": "This is an aggregate channel split from a vendor article rather than developer blogs, so it is only useful as a general baseline.",
+   "score": 1
+  },
+  "Q09-k66": {
+   "position": 36,
+   "reason": "Same-tool comparison with visits, conversions, and signups shows HN converting better than Reddit despite fewer visits, which is decision-relevant.",
+   "score": 3
+  },
+  "Q09-k67": {
+   "position": 220,
+   "reason": "This is a product feature description with no data.",
+   "score": 0
+  },
+  "Q09-k68": {
+   "position": 34,
+   "reason": "Referral share for Italian company sites, not developer blogs.",
+   "score": 1
+  },
+  "Q09-k69": {
+   "position": 156,
+   "reason": "An unverified vendor claim about audience seniority, not a traffic breakdown.",
+   "score": 0
+  },
+  "Q09-k7": {
+   "position": 53,
+   "reason": "A generic GA4 feature description that explicitly gives no developer blog data.",
+   "score": 0
+  },
+  "Q09-k70": {
+   "position": 325,
+   "reason": "Describes Blogger's stats UI, generic product information.",
+   "score": 0
+  },
+  "Q09-k71": {
+   "position": 25,
+   "reason": "Describes Hacker News's own traffic sources, not traffic sent to developer blogs.",
+   "score": 0
+  },
+  "Q09-k72": {
+   "position": 182,
+   "reason": "Large-sample independent measurement showing AI referrals at about 1% with ChatGPT dominant, which is decision-relevant for AI-era channel planning, though not specific to developer blogs.",
+   "score": 2
+  },
+  "Q09-k73": {
+   "position": 436,
+   "reason": "Platform statistic about Reddit's own traffic, only tangentially relevant.",
+   "score": 1
+  },
+  "Q09-k74": {
+   "position": 18,
+   "reason": "Industry-wide channel growth rates from Semrush give trend context but are not developer-blog specific.",
+   "score": 1
+  },
+  "Q09-k75": {
+   "position": 458,
+   "reason": "These are rough comparison-table ranges with unclear provenance.",
+   "score": 1
+  },
+  "Q09-k76": {
+   "position": 257,
+   "reason": "Generic tooling recommendation with no figures.",
+   "score": 0
+  },
+  "Q09-k77": {
+   "position": 421,
+   "reason": "Measured organic-social share across three sites showing social sends almost no clicks, which is useful for channel allocation, though the sites are not developer blogs.",
+   "score": 2
+  },
+  "Q09-k78": {
+   "position": 317,
+   "reason": "Vendor claim about launch signups based on vague community reports, without verifiable data.",
+   "score": 1
+  },
+  "Q09-k79": {
+   "position": 416,
+   "reason": "Feature description of an analytics tool with no findings.",
+   "score": 0
+  },
+  "Q09-k8": {
+   "position": 8,
+   "reason": "Widely recycled generic statistic used as argument, not a developer-blog measurement.",
+   "score": 0
+  },
+  "Q09-k80": {
+   "position": 208,
+   "reason": "This is a quantified external factor that compresses organic search reach and is relevant context for channel strategy, though it is not developer-blog data.",
+   "score": 2
+  },
+  "Q09-k81": {
+   "position": 360,
+   "reason": "A market-wide vendor panel across all sites, not developer blogs, so it is only loosely relevant context.",
+   "score": 1
+  },
+  "Q09-k82": {
+   "position": 415,
+   "reason": "Third-party site-size estimate for the platforms themselves, not referral data to blogs.",
+   "score": 1
+  },
+  "Q09-k83": {
+   "position": 429,
+   "reason": "Methodological caveat that is too vague without naming the studies.",
+   "score": 0
+  },
+  "Q09-k84": {
+   "position": 7,
+   "reason": "Concrete same-day comparison of Reddit vs Hacker News visits for a developer launch, though reported secondhand.",
+   "score": 2
+  },
+  "Q09-k85": {
+   "position": 177,
+   "reason": "States that the source contains no data, so it offers no value.",
+   "score": 0
+  },
+  "Q09-k86": {
+   "position": 205,
+   "reason": "This is a measured direct-traffic share range, but the Italian sites are not clearly developer blogs, so it only offers minor corroboration.",
+   "score": 1
+  },
+  "Q09-k87": {
+   "position": 463,
+   "reason": "This is a specific engagement practice with a measured conversion effect, though it comes from a consultancy and concerns conversion rather than channels.",
+   "score": 2
+  },
+  "Q09-k88": {
+   "position": 339,
+   "reason": "Vague observation about landing pages, not a channel breakdown.",
+   "score": 0
+  },
+  "Q09-k89": {
+   "position": 396,
+   "reason": "A general social referral share across all sites, not developer blogs.",
+   "score": 1
+  },
+  "Q09-k9": {
+   "position": 183,
+   "reason": "A useful but generic caveat that direct traffic is inflated by unknown sources.",
+   "score": 1
+  },
+  "Q09-k90": {
+   "position": 121,
+   "reason": "This large independent study of 50,000+ domains gives a cross-industry baseline for direct versus organic shares, useful context though not developer-blog specific.",
+   "score": 2
+  },
+  "Q09-k91": {
+   "position": 131,
+   "reason": "This clarifies that the widely cited 53.3% organic figure excluded direct traffic, an important correction for interpreting baselines.",
+   "score": 2
+  },
+  "Q09-k92": {
+   "position": 464,
+   "reason": "This is a well-specified measurement of HN front-page traffic magnitude and its decay over four days.",
+   "score": 3
+  },
+  "Q09-k93": {
+   "position": 390,
+   "reason": "AI referral growth from an aggregate vendor breakdown, not developer blogs, so it is minor.",
+   "score": 1
+  },
+  "Q09-k94": {
+   "position": 217,
+   "reason": "This is a specific comparison of Reddit versus Show HN launch traffic and conversions, though it is reported secondhand.",
+   "score": 2
+  },
+  "Q09-k95": {
+   "position": 454,
+   "reason": "The paid dominance comes from the publisher running the ads, so it says little about organic developer-blog channels.",
+   "score": 1
+  },
+  "Q09-k96": {
+   "position": 83,
+   "reason": "A generic cross-posting recommendation.",
+   "score": 0
+  },
+  "Q09-k97": {
+   "position": 275,
+   "reason": "Generic advice to track analytics.",
+   "score": 0
+  },
+  "Q09-k98": {
+   "position": 445,
+   "reason": "A striking conversion claim, but it is vendor-sourced, lacks context, and is not about dev-blog readership.",
+   "score": 1
+  },
+  "Q09-k99": {
+   "position": 305,
+   "reason": "Cross-industry organic share benchmark with clear sample and period, useful as a baseline but not developer-blog specific.",
+   "score": 1
+  }
+ }
+}

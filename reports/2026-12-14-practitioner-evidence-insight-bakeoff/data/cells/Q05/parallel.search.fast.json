@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search.fast",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "fast",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.004
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:01:02.153441Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6382,
+   "chars_kept": 6000,
+   "clip": true,
+   "page_chars_delivered": 132632,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "bc830b01cfbbdd703e58e1b6871315c5d775b6f5dc982d562f877e8382f00799",
+   "post_step": "fetched",
+   "published": "2026-07-24",
+   "sha256": null,
+   "sha256_kept": "96a4a64d12862459e5b2e5f33e41bc6df4225fde7226a70d778d0489cf50a521",
+   "title": "Full article: Feeling Iffy About Generative AI: Investigating Audiences’ Trustworthiness Perceptions of Task-Specific AI Disclosures",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599"
+  },
+  {
+   "chars_delivered": 6358,
+   "chars_kept": 6000,
+   "clip": true,
+   "page_chars_delivered": 103012,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "299cebc1739209b727352202082a07d5cdc4d62c870f4190ced53d5e0a03f02e",
+   "post_step": "fetched",
+   "published": "2026-11-09",
+   "sha256": null,
+   "sha256_kept": "5a2d802c2c3c73f6a8cd7b2a579cb469e7b8e7b2fc09d1f5f2d1bc9d822952f9",
+   "title": "Frontiers | Label or not: AI-generated news labels and perceived credibility among Chinese readers",
+   "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2026.1992187/full"
+  },
+  {
+   "chars_delivered": 1704,
+   "chars_kept": 1726,
+   "clip": false,
+   "page_chars_delivered": 22163,
+   "page_chars_kept": 14748,
+   "page_clip": true,
+   "page_sha256_kept": "95584202742e8900761a711395d82ffe6ab09fa4aa2b7ca7688bb016e584addc",
+   "post_step": "fetched",
+   "published": "2026-06-25",
+   "sha256": null,
+   "sha256_kept": "e9ca01aa97dd4a75cc1a71dd4004a5707bd052fc2ff376f62bc8225508840137",
+   "title": "Full Disclosure, Less Trust? How the Level of Detail about AI Use in News Writing Affects Readers' Trust | Proceedings of the 2026 ACM Conference on Fairness, Accountability, and Transparency",
+   "url": "https://dl.acm.org/doi/10.1145/3805689.3812386"
+  },
+  {
+   "chars_delivered": 1912,
+   "chars_kept": 1891,
+   "clip": true,
+   "published": "2026-11-09",
+   "sha256": null,
+   "sha256_kept": "15b3e2b6e0db78166b0083879c28dba5e6ec8e2f9e27185138e4943308e2980a",
+   "title": "Frontiers | Label or not: AI-generated news labels and perceived credibility among Chinese readers",
+   "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1992187/full"
+  },
+  {
+   "chars_delivered": 953,
+   "chars_kept": 972,
+   "clip": false,
+   "published": "2026-04-20",
+   "sha256": null,
+   "sha256_kept": "859176962288f1e08f3fc7dfeabf3e6619e097e98306bd18d10990de78297d94",
+   "title": "To Disclose or Not to Disclose: How AI Use Transparency Increases Trust in Fact-Checking: Journal of Broadcasting & Electronic Media: Vol 70 , No 4  - Get Access",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/08838151.2026.2656696"
+  },
+  {
+   "chars_delivered": 6764,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-05",
+   "sha256": null,
+   "sha256_kept": "5b5d50a2adcc566ad1aaaf8465a79b72d6d251e479e4f0449306f622c33caae3",
+   "title": "Frontiers | When news is “written by artificial intelligence”: a systematic review of provenance and disclosure cues in journalism and their effects on credibility and trust",
+   "url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1815243/full"
+  },
+  {
+   "chars_delivered": 6913,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-09",
+   "sha256": null,
+   "sha256_kept": "2fcee3ee4a99a51bdea0121017ff4c7d779803b996e3a74f68b4c82590f9464f",
+   "title": "Frontiers | Production cues and conditional reliance in AI-mediated news: a three-study investigation of audience judgment under information asymmetry",
+   "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1899451/full"
+  },
+  {
+   "chars_delivered": 6929,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-01",
+   "sha256": null,
+   "sha256_kept": "c95694c008315225906f6927697a3579920f39c5c75b663c331eb025b6a60a43",
+   "title": "How Americans evaluate fully AI-generated news presented by AI news anchors: The interplay of AI attitudes, political ideology, and prior issue attitudes - ScienceDirect",
+   "url": "https://www.sciencedirect.com/science/article/pii/S2949882126001416"
+  },
+  {
+   "chars_delivered": 6911,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-09",
+   "sha256": null,
+   "sha256_kept": "5a6a832247beca68d438612e60c5e7333b4f0df9347828abe3a7ea7e441551fd",
+   "title": "\n  Visible sources and invisible risks: exploring the impact of AI disclosure on perceived credibility of AI-generated content - Journal of Science Communication\n",
+   "url": "https://jcom.sissa.it/article/pubid/JCOM_2501_2026_A09"
+  },
+  {
+   "chars_delivered": 758,
+   "chars_kept": 780,
+   "clip": false,
+   "published": "2026-07-09",
+   "sha256": null,
+   "sha256_kept": "eb304310b35fe4b9b0acc4af07e81cd9fd0dd21a22d3d69cc903136112bba722",
+   "title": "Perceived Legitimacy Matters: Building Public Trust and Acceptance of AI-Generated News Images Through Strategic AI Disclosure - Yuhan Li, Hang Lu, 2026 ",
+   "url": "https://journals.sagepub.com/doi/10.1177/10776990261462536"
+  }
+ ],
+ "latency_ms": 2866.8,
+ "notices": null,
+ "profile_sha256": "7ce93e8b5ea9ffeb4b4ea3b014f78b28e6d42aabd9361eed6578d14d6fbdd70c",
+ "question_id": "Q05",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2025-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "fast",
+   "objective": "Find what publishers and researchers have measured about reader trust when articles are disclosed as AI-assisted or AI-generated. Prioritize primary sources such as peer-reviewed studies, survey reports from the Reuters Institute, Pew Research, Poynter, and university labs, plus credible reporting on newsroom experiments. Pages should include sample sizes, study design, the magnitude of change in trust or credibility ratings, differences by disclosure wording or level of AI involvement, and publisher case examples with outcomes.",
+   "search_queries": [
+    "AI-assisted article disclosure reader trust study",
+    "AI disclosure news credibility experiment results",
+    "AI-generated content labels audience trust survey"
+   ],
+   "session_id": "sl-parallel.search.fast-Q05-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "cccbd31c229e4f3293cb2d393835ec83",
+ "response": {
+  "chars": 51181,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:00:59.286559Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

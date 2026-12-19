@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "244be8264ad76a41",
+ "resolved_url": "https://journals.sagepub.com/doi/10.1177/00222437251373042",
+ "url": "https://journals.sagepub.com/doi/10.1177/00222437251373042",
+ "verdicts": {
+  "A Journal of Marketing Research study analyzed 34,610 organic brand posts from Facebook and Instagram to test how text versus picture balance affects engagement.": null,
+  "Marketing research has long held that pictorially-oriented ads win consumer attention better than text-oriented ads.": null,
+  "On both Facebook and Instagram, posts with more text relative to pictorial content (by relative surface area) tend to receive fewer likes and comments.": null,
+  "Text-oriented brand posts perform better when the text is more centered, informative, emotionally positive, and matches the pictorial content.": null,
+  "The study also examined heterogeneous treatment effects to show how changes in post features and content contexts moderate the effect of text-picture balance on engagement.": null,
+  "The study used computer vision and natural language processing to extract visual and content features, and applied a Confounding-and-Cluster-Robust Causal Forests (CCR-CF) model to estimate effects on engagement.": null
+ },
+ "version": "insight-verify-v4"
+}

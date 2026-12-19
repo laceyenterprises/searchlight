@@ -1,0 +1,241 @@
+{
+ "arm_id": "claude-native.research.cli",
+ "cell_sha": "79ee14e8a871fb10",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Journalists must review and edit all AI output before publication. Reporting, sourcing, editorial judgment and verification stay with people.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "AP requires journalists to review and edit all AI output before publication, with reporting, sourcing, editorial judgment and verification remaining with people.",
+   "url": "https://www.editorandpublisher.com/stories/ap-updates-newsroom-standards-for-artificial-intelligence,262741",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Disclosure is required when generative AI plays a \"material\" role in published work. AP does not define \"material.\"",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "AP requires disclosure when generative AI plays a \"material\" role in published work, and does not define \"material.\"",
+   "url": "https://mediacopilot.ai/ap-ai-newsroom-standards-update/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Generative AI may not create, alter or enhance news photos.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "AP prohibits generative AI from creating, altering or enhancing news photos, and AI-generated material in AP coverage must be clearly identified.",
+   "url": "https://www.editorandpublisher.com/stories/ap-updates-newsroom-standards-for-artificial-intelligence,262741",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"Under no circumstances\" may generative AI content be published without human review.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Chicago Public Media/Sun-Times prohibits publishing generative AI content without human review under any circumstances.",
+   "url": "https://chicago.suntimes.com/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A direct supervisor approves permitted uses, and newsroom leadership approves anything beyond minor use.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "At Chicago Public Media/Sun-Times, a direct supervisor approves permitted AI uses and newsroom leadership approves anything beyond minor use.",
+   "url": "https://chicago.suntimes.com/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Transcribed quotes must be verified by a person. Data analysis is allowed only if it can be checked by non-AI means.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Chicago Public Media/Sun-Times requires a person to verify transcribed quotes and allows AI data analysis only if checkable by non-AI means.",
+   "url": "https://chicago.suntimes.com/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Disclosure is required for significant AI use, for any content not reviewed by a person, or when a human voice is represented.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Chicago Public Media/Sun-Times requires disclosure for significant AI use, content not reviewed by a person, or when a human voice is represented.",
+   "url": "https://chicago.suntimes.com/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-written news, analysis or opinion, including from freelancers; AI fact-checking; synthetic media presented as fact; uploading confidential material to public tools.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "European Pravda bans AI-written news, analysis or opinion, AI fact-checking, and uploading confidential material to public tools (red zone).",
+   "url": "https://www.eurointegration.com.ua/eng/articles/ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "images and video need prior editor approval and disclosure. AI visualizations must be labeled.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "European Pravda requires prior editor approval and disclosure for AI images and video, and labeling of AI visualizations.",
+   "url": "https://www.eurointegration.com.ua/eng/articles/ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-drafted headlines and social posts must be edited by a person.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "European Pravda requires AI-drafted headlines and social posts to be edited by a person.",
+   "url": "https://www.eurointegration.com.ua/eng/articles/ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each needs human oversight and explicit permission from a senior editor.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "The Guardian's March 2026 update allows limited AI uses, each needing human oversight and explicit permission from a senior editor.",
+   "url": "https://uploads.guim.co.uk/2026/03/03/Editorial_Code_of_Practice_Guidelines_March2026.pdf",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Significant AI use is flagged to readers in a footnote.",
+   "quote_found": false,
+   "resolved_url": "https://www.niemanlab.org/2026/07/how-three-newsrooms-are-charting-different-paths-for-ai-use/",
+   "source_index": 5,
+   "text": "The Guardian flags significant AI use to readers in a footnote.",
+   "url": "https://niemanlab.org/2026/07/how-three-newsrooms-are-charting-different-paths-for-ai-use",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "no AI-assisted story is published until a journalist reviews and approves it. Content carries a \"How we used AI\" label.",
+   "quote_found": false,
+   "resolved_url": "https://www.niemanlab.org/2026/07/how-three-newsrooms-are-charting-different-paths-for-ai-use/",
+   "source_index": 5,
+   "text": "The BBC does not publish AI-assisted stories until a journalist reviews and approves them, and labels content with \"How we used AI\".",
+   "url": "https://niemanlab.org/2026/07/how-three-newsrooms-are-charting-different-paths-for-ai-use",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "journalists must verify AI-generated claims, and editors check AI alerts before they go live.",
+   "quote_found": false,
+   "resolved_url": "https://www.niemanlab.org/2026/07/how-three-newsrooms-are-charting-different-paths-for-ai-use/",
+   "source_index": 5,
+   "text": "Reuters requires journalists to verify AI-generated claims and editors to check AI alerts before they go live.",
+   "url": "https://niemanlab.org/2026/07/how-three-newsrooms-are-charting-different-paths-for-ai-use",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Both the specialist and the reporter verify accuracy. Quotes are named as the most likely error.",
+   "quote_found": false,
+   "resolved_url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "source_index": 7,
+   "text": "At Cleveland.com/Plain Dealer, both the AI rewrite specialist and the reporter verify accuracy, with quotes named as the most likely error.",
+   "url": "https://cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When the reporter did minimal work, the byline is shared with \"Advance Local Express Desk.\"",
+   "quote_found": false,
+   "resolved_url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "source_index": 7,
+   "text": "Cleveland.com shares the byline with \"Advance Local Express Desk\" when the reporter did minimal work.",
+   "url": "https://cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "published stories under a \"Business Insider AI News Desk\" byline, overseen by human editors.",
+   "quote_found": false,
+   "resolved_url": "https://www.thewrap.com/media-platforms/journalism/ai-in-newsrooms-2026/",
+   "source_index": 11,
+   "text": "Business Insider's pilot published stories under an \"AI News Desk\" byline overseen by human editors, limited to topics where more reporting wouldn't add much value.",
+   "url": "https://www.thewrap.com/media-platforms/journalism/ai-in-newsrooms-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Few \"operationalize these priorities\" or set clear oversight mechanisms",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "CNTI found policies share transparency, human supervision of tools, and human verification of outputs as priorities, but few operationalize them.",
+   "url": "https://cnti.org/reports/newsroom-policies-for-ai-in-journalism-2/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Scroll caps how much AI output staff must review; the cap itself isn't disclosed.",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "Reuters Institute found human review is the main safeguard but reviewer fatigue is an issue; Scroll caps how much AI output staff must review.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/news/guidelines-architecture-how-newsrooms-are-rethinking-ai-governance",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A secondary summary recommends a named accountable editor and records of what each review involved.",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "A secondary summary recommends a named accountable editor and records of what each review involved.",
+   "url": "https://mediahelpingmedia.org/advanced/how-newsrooms-are-applying-ai-rules/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An article must score at least 8 out of 10 on accuracy.",
+   "quote_found": false,
+   "resolved_url": "https://rankai.ai/blog/editorial-qa-checklist-for-ai-assisted-articles",
+   "source_index": 16,
+   "text": "RankAI's example rubric requires articles to score at least 8 out of 10 on accuracy.",
+   "url": "https://rankai.ai/articles/editorial-qa-checklist-for-ai-assisted-articles",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every statistic, quote and claim must be checked against a credible source, with no AI-generated sources.",
+   "quote_found": false,
+   "resolved_url": "https://rankai.ai/blog/editorial-qa-checklist-for-ai-assisted-articles",
+   "source_index": 16,
+   "text": "RankAI's example rubric requires every statistic, quote and claim to be checked against a credible source, with no AI-generated sources, and every link clicked.",
+   "url": "https://rankai.ai/articles/editorial-qa-checklist-for-ai-assisted-articles",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Alt text and WCAG color contrast are required.",
+   "quote_found": false,
+   "resolved_url": "https://rankai.ai/blog/editorial-qa-checklist-for-ai-assisted-articles",
+   "source_index": 16,
+   "text": "RankAI's example rubric requires alt text and WCAG color contrast, and the CMS blocks publishing if a plagiarism threshold is exceeded.",
+   "url": "https://rankai.ai/articles/editorial-qa-checklist-for-ai-assisted-articles",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each stage has a named owner, and finance or health content needs expert or legal sign-off.",
+   "quote_found": false,
+   "resolved_url": "https://rankai.ai/blog/editorial-qa-checklist-for-ai-assisted-articles",
+   "source_index": 16,
+   "text": "RankAI's example rubric assigns a named owner to each stage and requires expert or legal sign-off for finance or health content.",
+   "url": "https://rankai.ai/articles/editorial-qa-checklist-for-ai-assisted-articles",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q02",
+ "render": {
+  "chars_in": 7631,
+  "chars_out": 7631,
+  "citations_mapped": 17,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "8826aa9c4990b4ba"
+}

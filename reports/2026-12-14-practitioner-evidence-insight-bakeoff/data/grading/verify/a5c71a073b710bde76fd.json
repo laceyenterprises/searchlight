@@ -1,0 +1,10 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "c0f72bf378c2d5e6",
+ "resolved_url": "https://www.inovo.co.za/blog/ai-live-collections-book-test",
+ "url": "https://www.inovo.co.za/blog/ai-live-collections-book-test",
+ "verdicts": {
+  "iNOVO's pilot compared a voice agent with human collectors working the same live arrears book: kept-promise rate was 25.82% versus 30.25% for humans.": null
+ },
+ "version": "insight-verify-v4"
+}

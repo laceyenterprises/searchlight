@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "af22fbde48cd41e3",
+ "resolved_url": "https://www.agentcenter.cloud/blogs/how-to-set-up-approval-workflows-for-agent-outputs",
+ "url": "https://agentcenter.cloud/blogs/how-to-set-up-approval-workflows-for-agent-outputs",
+ "verdicts": {
+  "In AgentCenter, an agent's final API call can flag an output as requiring review, which holds the task in a pending review state instead of advancing automatically.": 1,
+  "The AgentCenter guide advises applying review gates only where failures have real downstream cost.": 1,
+  "The AgentCenter guide recommends deciding which agent outputs need human review by asking what the cost is if the output is wrong and ships without review.": 1,
+  "The AgentCenter guide says high-cost outputs should require approval, while low-cost outputs should be allowed to run without review.": 1,
+  "The AgentCenter guide suggests assigning reviewers by domain in a functional team, such as legal output going to legal and product copy going to product.": 1,
+  "The AgentCenter guide warns against requiring approval for every agent output, because it slows velocity and leads reviewers to rubber-stamp items to clear the queue.": 1
+ },
+ "version": "insight-verify-v4"
+}

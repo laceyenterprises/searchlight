@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: http_404",
+ "digest": "1194ce7935cdf48b",
+ "resolved_url": "https://uatgpt.com/llm-as-judge-vs-human-review",
+ "url": "https://uatgpt.com/llm-as-judge-vs-human-review",
+ "verdicts": {
+  "For code evaluation, a three-layer approach of tests, an LLM judge, and human review is described as the most reliable pattern because each layer catches failures the others miss.": null,
+  "For safety-critical applications, LLM judges serve as first-pass safety classifiers while humans adjudicate edge cases and appeals.": null,
+  "In a healthcare implementation, an LLM judge acts as a first-pass screen that flags outputs mentioning medications, contraindications, or treatment protocols, and every flagged output is routed to qualified human reviewers.": null,
+  "In content moderation, human moderators handle appeals and borderline cases where the LLM judge's confidence is low.": null,
+  "In customer support, human reviewers handle escalations: disputed customer responses, outputs the judge scores below threshold, and queries touching sensitive account actions.": null,
+  "One pattern runs an LLM judge at scale and flags low-confidence outputs, which are routed to human review; the new human labels are then used to recalibrate the judge.": null
+ },
+ "version": "insight-verify-v4"
+}

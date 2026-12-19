@@ -1,0 +1,182 @@
+{
+ "arm_id": "firecrawl.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 12.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 12
+    }
+   }
+  ],
+  "usd": 0.00996
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.6,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:11:31.484165Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 13281,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "e584798dc386f1e483ed9d6cb559189cc8654d48e5208f48ffc3795aa49f1a65",
+   "title": "What Is Long-Form Content (and When Is It Worth It)?",
+   "url": "https://www.siteimprove.com/blog/an-idiot-proof-guide-to-long-form-content/"
+  },
+  {
+   "chars_delivered": 12964,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "37f2eb9d5f2601f04eb4a86a826dec176cd2b7c31d46b4ebad5cd98839ca1e52",
+   "title": "She Built the AI System Every Marketing Team Will Soon Need",
+   "url": "https://www.tryprofound.com/podcasts/lucy-hoyle-carta-shared-marketing-brain"
+  },
+  {
+   "chars_delivered": 55318,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-01",
+   "sha256": null,
+   "sha256_kept": "832cdde0d14f66803d14f9b8235684ef8d3fe73cb0f93562c01f779c42f00ab6",
+   "title": "Blogging Statistics 2026: Length, Traffic, AI and ROI",
+   "url": "https://www.blazehive.io/statistics/blogging-statistics/"
+  },
+  {
+   "chars_delivered": 42510,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "366e48155151fbca468123aaaad3ab5809678d811e1febd83899287a71fc6b87",
+   "title": "Why write engineering blog posts? - by Cynthia Dunlop",
+   "url": "https://writethatblog.substack.com/p/why-write-engineering-blog-posts"
+  },
+  {
+   "chars_delivered": 75455,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "eb22417a4193d669e69fca999299ead76e1626e4280255acf126b62e3a9c47e9",
+   "title": "2026 Marketing Statistics, Trends, & Data",
+   "url": "https://www.hubspot.com/marketing-statistics"
+  },
+  {
+   "chars_delivered": 36288,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-01-05",
+   "sha256": null,
+   "sha256_kept": "83340de6756d505f395eca73066b5f9c90769a28169875181415e00fb3bd966e",
+   "title": "What is long form content? Pro and cons, FAQs, tips for SMBs",
+   "url": "https://www.web.com/blog/long-form-content/"
+  },
+  {
+   "chars_delivered": 27909,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-02",
+   "sha256": null,
+   "sha256_kept": "5f29f5d64653912d3e452629dab08625102ebf74664c82e2762ed0bcba49ce12",
+   "title": "Blogging Statistics 2026: What the Numbers Say About ...",
+   "url": "https://seosherpa.com/blogging-statistics/"
+  },
+  {
+   "chars_delivered": 28627,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-19",
+   "sha256": null,
+   "sha256_kept": "29908f5f9382fd203a57dd3eb0599a0cea8621f10fd7b7e8d3fc63922727ebf6",
+   "title": "The best engineering blogs to follow in 2026",
+   "url": "https://daily.dev/blog/best-engineering-blogs-to-follow/"
+  },
+  {
+   "chars_delivered": 16586,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-01-01",
+   "sha256": null,
+   "sha256_kept": "16bfcab054f54ff34673535bb0f5cf3d2ef8751beb68633ba37a9c11865bba71",
+   "title": "23 Business Blogging Statistics of 2026 (Latest Data)",
+   "url": "https://www.demandsage.com/business-blogging-statistics/"
+  },
+  {
+   "chars_delivered": 24669,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-06",
+   "sha256": null,
+   "sha256_kept": "2e7af141c771e22bd112677acf8e0ad3c036b0db3f461638f4b6d9f09bc0c4d1",
+   "title": "Blogging Statistics 2026: Evidence and Planning Limits",
+   "url": "https://www.digitalapplied.com/blog/blogging-statistics-2026-data-points"
+  }
+ ],
+ "latency_ms": 6861.3,
+ "notices": null,
+ "profile_sha256": "8e8ae6d695e515c2cf41f05cdda58e07139cfa99c6eb42df515b89046c87bd4f",
+ "question_id": "Q08",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What readership data have teams shared for long-form posts on engineering blogs?",
+   "scrapeOptions": {
+    "formats": [
+     {
+      "type": "markdown"
+     }
+    ],
+    "onlyMainContent": true,
+    "parsers": [
+     {
+      "maxPages": 10,
+      "type": "pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "7c6c993fb7994def96a499abecadf749",
+ "response": {
+  "chars": 372589,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:11:24.622795Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

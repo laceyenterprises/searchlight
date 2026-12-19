@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "56a32bbca9bf0221",
+ "resolved_url": "https://sociavault.com/blog/good-engagement-rate-threads-2026",
+ "url": "https://sociavault.com/blog/good-engagement-rate-threads-2026",
+ "verdicts": {
+  "SociaVault Labs reports a median Threads engagement rate of 1.24% for Mega accounts (1M+ followers), with a 25th–75th percentile range of 0.71%–1.87%.": 1,
+  "SociaVault Labs reports a median Threads engagement rate of 2.14% for Macro accounts (200K–1M followers), with a 25th–75th percentile range of 1.43%–3.16%.": 1,
+  "SociaVault Labs reports a median Threads engagement rate of 3.42% for Mid accounts (50K–200K followers), with a 25th–75th percentile range of 2.34%–4.91%.": 1,
+  "SociaVault Labs reports a median Threads engagement rate of 4.89% for Micro accounts (10K–50K followers), with a 25th–75th percentile range of 3.21%–6.77%.": 1,
+  "SociaVault Labs reports a median Threads engagement rate of 6.71% for Nano accounts (under 10K followers), with a 25th–75th percentile range of 4.12%–9.34%.": 1,
+  "The Threads benchmarks derive from an analysis of 18,000 Threads accounts tracked over a 90-day window in early 2026, with engagement rate calculated using impressions as the denominator.": 1
+ },
+ "version": "insight-verify-v4"
+}

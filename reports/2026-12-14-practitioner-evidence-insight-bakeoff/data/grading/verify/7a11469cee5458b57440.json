@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "8c7f0018380062cc",
+ "resolved_url": "https://www.getcreator.io/data/linkedin-post-format-performance",
+ "url": "https://www.getcreator.io/data/linkedin-post-format-performance",
+ "verdicts": {
+  "Carousel posts averaged 2,117 engagements, the second-highest average among formats in the LinkedIn dataset, based on only 22 posts.": 1,
+  "Common LinkedIn formats such as 'story' and 'problem-solution' had substantially lower average engagement than niche formats.": 1,
+  "Problem-solution posts were the most common format (11,100 posts, 18.6% of the corpus) and averaged 397 engagements.": 1,
+  "Story posts were the second most common format (10,296 posts, 17.2% of the corpus) but averaged only 427 engagements.": 1,
+  "The 'single word question' format had the highest average engagement of all formats in the LinkedIn dataset, at 5,261 engagements, despite being a tiny share of posts (20 posts).": 1,
+  "The Creator dataset analyzed 59,835 LinkedIn organic posts to compare engagement by post format.": 1
+ },
+ "version": "insight-verify-v4"
+}

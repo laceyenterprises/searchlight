@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "6659ba4633013490",
+ "resolved_url": "https://www.langchain.com/blog/customers-monday",
+ "url": "https://www.langchain.com/blog/customers-monday?trk=ad_library_ad_preview_headline_content",
+ "verdicts": {
+  "After the baseline, monday Service added smaller use-case-specific datasets to probe behaviors like session memory, KB retrieval, grounding and conflict resolution, and guardrails.": 1,
+  "The first monday Service suite also included deterministic smoke checks: runtime health, output schema, state and persistence, and tool invocation sanity.": 1,
+  "The monday Service resolved-ticket dataset covered common request categories such as access and identity, VPN and connectivity, and device/OS support.": 1,
+  "monday Service added trajectory checks, such as KB usage timing and guardrail ordering, as behaviors became more nuanced than a single correctness score.": 1,
+  "monday Service built its initial offline evaluation dataset from about 30 real, sanitized resolved IT tickets taken from its internal IT help desk.": 1,
+  "monday Service's first evaluation suite used an off-the-shelf OpenEvals Correctness LLM-as-judge that compares the agent response to the reference output from the resolved-ticket dataset.": 1
+ },
+ "version": "insight-verify-v4"
+}

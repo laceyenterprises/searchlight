@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "4f97b3bfad116ac8",
+ "resolved_url": "https://support.talkdesk.com/hc/en-us/articles/59547665885851-Structuring-knowledge-articles-for-Talkdesk-AI-retrieval",
+ "url": "https://support.talkdesk.com/hc/en-us/articles/59547665885851-Structuring-knowledge-articles-for-Talkdesk-AI-retrieval",
+ "verdicts": {
+  "A Talkdesk section with barely a line beneath its heading is folded into its neighbor and is not separately findable.": null,
+  "Talkdesk says a section covering more than one question is retrieved confidently for none of them, which is why such sections should be split.": null,
+  "Talkdesk says facts buried under background may fall outside the passage when the article is split, so answers should come first in each section.": null,
+  "Talkdesk says that putting the subject into every section heading of the twenty most-searched articles resolves most 'the answer is right there' reports, but gives no measured figure.": null,
+  "Talkdesk states that article size does not matter to the splitter, only structure does, so packaging as one consolidated article or many focused ones is not the factor.": null,
+  "The Talkdesk ingestion splitter uses article headings to cut an article into passages, and each passage is matched only on its own heading and text, not the page title.": null
+ },
+ "version": "insight-verify-v4"
+}

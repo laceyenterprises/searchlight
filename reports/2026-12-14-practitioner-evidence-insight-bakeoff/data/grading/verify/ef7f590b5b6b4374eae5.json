@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "fc91945e57498493",
+ "resolved_url": "https://scholarbro.com/p/258833-does-document-structure-help-dense-retrieval-a-placebo-controlled-abl",
+ "url": "https://mail.scholarbro.com/p/258833-does-document-structure-help-dense-retrieval-a-placebo-controlled-abl",
+ "verdicts": {
+  "Gold structure beat LLM-induced structure on Wikipedia but not on QASPER.": 1,
+  "In the ablation study, structure-aligned chunks with real heading paths outperformed contextualized fixed windows by +0.022 cov-nDCG@10 on Wikipedia and +0.012 on QASPER.": 1,
+  "Naive two-stage hierarchical retrieval reduced retrieval accuracy (-0.033 on Wikipedia, -0.015 on QASPER), attributed to first-stage section recall.": 1,
+  "Structure-aligned chunks with real heading paths also beat a semantically null placebo (shuffled heading paths) by +0.010 on Wikipedia and +0.016 on QASPER, indicating the gain comes from content rather than added tokens.": 1,
+  "The measured effects of structure are small (dz 0.06-0.11) but Holm-significant and consistent across the two corpora.": 1,
+  "The study concludes that document organization helps retrieval and that the cause is content, not merely prepended tokens.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "76274c328e892a41",
+ "resolved_url": "https://research.flowx.ai/papers/mneme.pdf",
+ "url": "https://research.flowx.ai/papers/mneme.pdf#page=35",
+ "verdicts": {
+  "FlowX.AI DOME triggers `needs_review` for label clashes, category mismatches, and contradictory relations.": 1,
+  "FlowX.AI stages agent writes at 0.6 or below on a 0–1 confidence scale and excludes them from canonical retrieval.": 1,
+  "FlowX.AI's DOME ontology layer labels each concept and relation `pdm_import`, `agent_write`, or `manual`.": 1,
+  "In FlowX.AI DOME, agents cannot edit `pdm_import` entries.": 1,
+  "In FlowX.AI DOME, promotion sets confidence to 1.0 and preserves `agent_write` provenance; score-based automatic promotion is off by default.": 1
+ },
+ "version": "insight-verify-v4"
+}

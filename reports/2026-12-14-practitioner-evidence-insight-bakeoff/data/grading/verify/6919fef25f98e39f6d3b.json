@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "a9cac4049230e0cf",
+ "resolved_url": "https://nhimg.org/faq/what-is-the-difference-between-in-context-learning-and-retrieval-augmented-gener",
+ "url": "https://nhimg.org/faq/what-is-the-difference-between-in-context-learning-and-retrieval-augmented-gener",
+ "verdicts": {
+  "The source recommends retrieval when an agent needs current, auditable, or domain-specific facts that should not live in the prompt.": null,
+  "The source says a model can use prompt examples well yet be poor at selecting or interpreting retrieved evidence.": null,
+  "The source says a retrieval layer can surface excellent documents, yet the agent may still misapply them if the prompt does not constrain the task clearly.": null,
+  "The source says in-context learning is about conditioning while retrieval is about sourcing, so the two are not equivalent forms of knowledge injection.": null,
+  "The source says retrieval augmented generation makes the agent's final action quality depend on both the retrieval result and the model's ability to use it correctly.": null,
+  "The source says that with RAG, stale, incomplete, or poorly ranked retrieved material can lead an agent to operate on the wrong basis while still sounding confident.": null
+ },
+ "version": "insight-verify-v4"
+}

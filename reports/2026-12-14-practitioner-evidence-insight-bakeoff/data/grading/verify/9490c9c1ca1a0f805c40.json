@@ -1,0 +1,18 @@
+{
+ "capture": "captured",
+ "digest": "c72cf88f7ea38856",
+ "resolved_url": "https://brightdata.es/glossary/document-chunking",
+ "url": "https://brightdata.es/glossary/document-chunking",
+ "verdicts": {
+  "A heading is described as a deliberately placed topic boundary, so the text beneath it is already a coherent unit.": 1,
+  "A heading marks a deliberately placed topic boundary, so the text beneath it is already a coherent unit.": 1,
+  "Document chunking guidance states that splitting on headings usually outperforms size-based methods when documents have headings, but gives no measured retrieval accuracy figure.": 1,
+  "Fixed-length chunking is simple and predictable in size but cuts mid-sentence and mid-idea.": 1,
+  "Fixed-length chunking is simple with predictable sizes but cuts mid sentence and mid idea.": 1,
+  "Smaller chunks improve retrieval precision because less unrelated text dilutes the embedding.": 1,
+  "Structural chunking (splitting on headings and sections) is described as producing semantically coherent units, with the weakness that it requires structured input.": 1,
+  "Structural chunking (splitting on headings and sections) yields semantically coherent units, but requires structured input.": 1,
+  "The Bright Data glossary states that splitting documents on headings usually outperforms size-based chunking methods, but gives no measured retrieval accuracy figure.": 1
+ },
+ "version": "insight-verify-v4"
+}

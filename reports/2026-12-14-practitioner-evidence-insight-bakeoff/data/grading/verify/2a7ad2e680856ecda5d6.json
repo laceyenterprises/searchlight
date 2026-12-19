@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "ec692d95d34cf1fb",
+ "resolved_url": "https://www.jvt.me/site-in-review/2022/",
+ "url": "https://www.jvt.me/site-in-review/2022",
+ "verdicts": {
+  "Direct entry was the second-largest source of visits to Jamie Tanna's blog in 2022, at 46,843 visits.": 1,
+  "Jamie Tanna's blog had 363,136 total visits in 2022, up from 146,772 the previous year, so search engines accounted for roughly 74% of traffic.": 0,
+  "Referring websites were the smallest of the four channels for Jamie Tanna's blog in 2022, at 6,612 visits.": 1,
+  "Search engines were the largest traffic channel for Jamie Tanna's blog in 2022, sending 267,354 visits.": 1,
+  "Social networks sent 33,306 visits to Jamie Tanna's blog in 2022, the third-largest channel.": 1,
+  "Three of Jamie Tanna's 2022 posts drove key traffic spikes after being popular on Hacker News, showing that community aggregators contributed bursts of readership.": 1
+ },
+ "version": "insight-verify-v4"
+}

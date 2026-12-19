@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "3c03d6433694e6c6",
+ "resolved_url": "https://teammates.ai/guides/state-of-ai-customer-service-2026",
+ "url": "https://teammates.ai/guides/state-of-ai-customer-service-2026",
+ "verdicts": {
+  "Before AI, the average e-commerce refund request in the Teammates.ai dataset took 14.5 hours to resolve; after deployment the autonomous agent resolved it in 84 seconds.": 1,
+  "Teammates.ai measured an average end-to-end chat resolution time of 1.4 minutes for its autonomous agents.": 1,
+  "Teammates.ai measured an average first response time of 3.2 seconds on chat and WhatsApp.": 1,
+  "Teammates.ai reported that replacing legacy chatbots with Autonomous AI Agents connected to backend systems cut average resolution time by 89% across omnichannel support teams.": 1,
+  "The benchmark analyzed 12.4 million support interactions between August 1, 2025 and March 1, 2026, and counted a ticket as resolved only if the user did not re-initiate a session within 48 hours.": 1,
+  "Voice end-pointing latency for Teammates.ai agents was under 500 milliseconds.": 1,
+  "When AI agents escalate to a human with a pre-summarized context brief, the human agent's read-in time falls by 42 seconds per ticket.": 1
+ },
+ "version": "insight-verify-v4"
+}

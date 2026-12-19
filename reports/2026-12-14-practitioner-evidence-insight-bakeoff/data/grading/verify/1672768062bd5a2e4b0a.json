@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "6f583b66aa271efd",
+ "resolved_url": "https://medium.com/@NimrodKramer/best-developer-communities-in-2026-where-engineers-actually-talk-dc8143ee2fc3",
+ "url": "https://medium.com/@NimrodKramer/best-developer-communities-in-2026-where-engineers-actually-talk-dc8143ee2fc3",
+ "verdicts": {
+  "Hashnode lets developers publish on a custom domain while remaining visible in the Hashnode community network, and its articles surface in daily.dev feeds through a partnership, giving a referral path to blog articles.": 1,
+  "Stack Overflow's 2024 developer survey found it remained the most used resource for resolving specific coding problems.": 1,
+  "The source article (by a daily.dev employee) says most developers combine Hacker News, r/programming and personalized feeds like daily.dev to find developer content, which is about discovery channels, not traffic breakdowns of developer blogs.": 1,
+  "The source provides no actual traffic-share or referral data for developer blogs; it only qualitatively describes communities.": 1,
+  "daily.dev aggregates from over 2,000 sources, so it can send readers to developer blog articles.": 1,
+  "r/programming is described as the largest single developer community on Reddit, surfacing blog posts through upvoting, making it a potential referral source for blog articles.": 1
+ },
+ "version": "insight-verify-v4"
+}

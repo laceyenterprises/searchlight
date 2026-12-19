@@ -1,0 +1,163 @@
+{
+ "arm_id": "brave.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/res/v1/llm/context"
+    },
+    "response": {}
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:41:12.386321Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 12171,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-29",
+   "sha256": null,
+   "sha256_kept": "fabb46239a23fb6d3fa0f95c887829f6dd008f5f821925f480980607f23ed9d8",
+   "title": "Knowledge Base Metadata for AI Search: Tags, Synonyms, Entities, and Content Chunking - Knowledge Base Software",
+   "url": "https://knowledge-base.software/guides/knowledge-base-metadata-ai-search/"
+  },
+  {
+   "chars_delivered": 7206,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-20",
+   "sha256": null,
+   "sha256_kept": "36706f4444a48d6f8fe3819da5f249516fb61c36827d092a73b9860e5c9993ed",
+   "title": "Can I train or tag my content so AI models know it’s the official source? | AI Agent Context Platforms | Cited.md | Citeables",
+   "url": "https://cited.md/article/can-i-train-or-tag-my-content-so-ai-models-know-it-s-the-official"
+  },
+  {
+   "chars_delivered": 3265,
+   "chars_kept": 3283,
+   "clip": false,
+   "published": "2026-04-08",
+   "sha256": null,
+   "sha256_kept": "9bd13a57e1d6b5e90045b9499c728d5cb617a5beab045fc1f2f337223feb1d23",
+   "title": "How AI Organizes Research Into Searchable Knowledge Bases",
+   "url": "https://www.aiappsapi.com/articles/airesearch/organizesknowledge"
+  },
+  {
+   "chars_delivered": 3822,
+   "chars_kept": 3838,
+   "clip": false,
+   "published": "2026-04-07",
+   "sha256": null,
+   "sha256_kept": "f027fe960a00f6b227008d950e2f1de4657685025a20403d431ddb0117bbd0c6",
+   "title": "How AI Agents Share a Common Knowledge Base",
+   "url": "https://www.aiappsapi.com/articles/multiagentai/sharedknowledge.php"
+  },
+  {
+   "chars_delivered": 1590,
+   "chars_kept": 1612,
+   "clip": false,
+   "published": "2026-08-27",
+   "sha256": null,
+   "sha256_kept": "097f61b296f859ad1081830e59998ae2144be632ebe034e7a16d653c4f588af2",
+   "title": "Overview | Ada | Documentation",
+   "url": "https://developers.ada.cx/reference/knowledge/overview"
+  },
+  {
+   "chars_delivered": 11980,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-17",
+   "sha256": null,
+   "sha256_kept": "0eb366dd65f069d983018226cfacab7cb95cbef653fb12c57da93f09505a1570",
+   "title": "Internal Knowledge Base Best Practices for AI Agents 2026",
+   "url": "https://www.prismocode.io/internal-knowledge-base/"
+  },
+  {
+   "chars_delivered": 7485,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-02",
+   "sha256": null,
+   "sha256_kept": "bb1f264febd43dc922c269c502e85917c2ac059b7908e3296a71e51b0e01ea58",
+   "title": "Open Knowledge Format v0.2 — A Specification for Bringing 'Trust' to Agent-Managed Knowledge｜伊藤正章｜サバイバルDXクリエイター：荒野のPip-Boy設計局",
+   "url": "https://note.com/masa_cloud/n/n9ab01e885523?hl=en"
+  },
+  {
+   "chars_delivered": 12064,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-10",
+   "sha256": null,
+   "sha256_kept": "d7b9d76ef3e4078b1c9e9540639d10c83e253a643262cdf6ea71201e60c0043b",
+   "title": "AI Agents for Knowledge Management: Secure, Cited Answers",
+   "url": "https://www.vertexcybertech.com/blog/ai-agents-for-knowledge-management"
+  },
+  {
+   "chars_delivered": 5379,
+   "chars_kept": 5370,
+   "clip": true,
+   "published": "2026-07-29",
+   "sha256": null,
+   "sha256_kept": "cc7f11f71f972e357a84946b34da6c4d4aa9ab87605efd2be9147f3e4ca1d797",
+   "title": "Google's Open Knowledge Format Adds Five Trust Signals",
+   "url": "https://www.searchenginejournal.com/googles-open-knowledge-format-adds-five-trust-signals/584120/"
+  },
+  {
+   "chars_delivered": 4278,
+   "chars_kept": 4297,
+   "clip": false,
+   "published": "2026-09-18",
+   "sha256": null,
+   "sha256_kept": "e652ef28992a657ef3ddd21be969dfd3e772cef91c360807bc74dce56299c8c3",
+   "title": "Knowledge Source - Cognigy Documentation",
+   "url": "https://docs.cognigy.com/ai/agents/develop/knowledge-ai/knowledge-source/overview"
+  }
+ ],
+ "latency_ms": 871.0,
+ "notices": null,
+ "profile_sha256": "ec96428e1d07afdd1af1c46105fd5b6220b081abf2b8ea77a130c0c95d019f7a",
+ "question_id": "Q17",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2025-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What tags have teams used to show the source or confidence level of knowledge-base entries supplied to AI agents?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "ef676ae7646f4beaaafc812293aa8029",
+ "response": {
+  "chars": 78495,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:41:11.515086Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

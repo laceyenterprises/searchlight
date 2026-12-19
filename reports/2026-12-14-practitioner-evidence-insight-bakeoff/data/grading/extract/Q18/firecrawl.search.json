@@ -1,0 +1,547 @@
+{
+ "arm_id": "firecrawl.search",
+ "cell_sha": "659f8da7c660f7f3",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "There is currently **no way to force immediate re-indexing or purge the cache per session**.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Copilot Studio agents cache SharePoint knowledge sources, and there is currently no way to force immediate re-indexing or purge the cache per session.",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5789868/why-my-copilot-agent-in-teams-is-not-using-my-new",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Newly uploaded SharePoint and OneDrive content might display a **Preparing** status.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Newly uploaded SharePoint and OneDrive content in Agent Builder may show a Preparing status, and the agent does not use that source in its responses until it is ready.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Instead of manually clicking **Refresh** for each URL, HighLevel periodically re-crawls the pages, updates the table data, and re-indexes the fresh content your bot relies on.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "HighLevel's Auto Refresh feature schedules automatic re-training of web URLs added to a Knowledge Base, replacing manual clicking of Refresh for each URL.",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000006539-auto-refresh-of-knowledge-base-trained-links",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Processes change, tools get replaced and approvers leave, and nothing in an old article signals it.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Rezolve.ai says content going stale is triggered by process changes, tool replacements and approver departures, and an old article gives no signal of this, so such content should be flagged.",
+   "url": "https://www.rezolve.ai/blog/ai-knowledge-base-what-actually-breaks-ai-answers-and-how-to-fix-it",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review articles whenever the product changes, rather than waiting for a quarterly calendar reminder.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Ferndesk's article advises tying documentation maintenance to the software release workflow, reviewing articles whenever the product changes rather than on a quarterly calendar.",
+   "url": "https://ferndesk.com/blog/how-to-keep-knowledge-base-up-to-date-automatically",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Its review reminders mark an article \"Stale\" when its review date passes",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Document360's review reminders mark an article \"Stale\" when its review date passes, making the passing of a scheduled review date a documented trigger for flagging content for refresh.",
+   "url": "https://pluno.ai/blog/knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Building an agent knowledge base isn't a one-time project; it's an ongoing project that requires maintenance to stay accurate over time.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Wisq article says an agent knowledge base requires ongoing maintenance to stay accurate, treating it as living infrastructure rather than a one-time implementation project.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Document changes trigger events that flow through a processing pipeline: event capture, preprocessing, re-embedding, index update, and cache invalidation.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Fast.io guide describes an event-driven trigger in which a document change sets off a processing pipeline of event capture, preprocessing, re-embedding, index update, and cache invalidation.",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If your knowledge base imports from Notion, Google Docs, or Confluence, the upstream document changing is a direct staleness event.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Dewstack documents that a change in a synced source document (Notion, Google Docs, Confluence) is a direct staleness event that triggers a re-sync and diff review.",
+   "url": "https://www.dewstack.com/blog/self-updating-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Policy changes, product releases, regulatory updates, repeated user feedback and \"consistent conflicting agent responses\" all warrant a review",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Sengupta says policy changes, product releases, regulatory updates, repeated user feedback and consistent conflicting agent responses all warrant a content review.",
+   "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A documented workaround for configuration refresh issues is to disable and then re-enable the agent app in the Microsoft Teams admin center.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A documented workaround for Teams not picking up a new agent configuration is to disable and then re-enable the agent app in the Microsoft Teams admin center.",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5789868/why-my-copilot-agent-in-teams-is-not-using-my-new",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You can test the agent while a source is preparing, but the agent doesn't use that source in its responses until the source is ready.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "While a knowledge source is Preparing, the agent can be tested but does not use that source in its responses until it is ready.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Choose Daily, Weekly, or Monthly cadences to match your content update rhythm.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "HighLevel Auto Refresh can be scheduled on a Daily, Weekly, or Monthly cadence, chosen to match the content's update rhythm.",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000006539-auto-refresh-of-knowledge-base-trained-links",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Two sources disagree and the assistant has no way to know which one is current.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Rezolve.ai documents contradictions between sources (e.g., a handbook versus a later memo, or an old versus new VPN client article) as a trigger for review, because the assistant cannot tell which source is current.",
+   "url": "https://www.rezolve.ai/blog/ai-knowledge-base-what-actually-breaks-ai-answers-and-how-to-fix-it",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Add a checkbox to your pull request template so engineers flag user-facing changes. Even a renamed settings page needs a doc check.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The article suggests adding a checkbox to the pull request template so engineers flag user-facing changes as a trigger for a doc check, even for a renamed settings page.",
+   "url": "https://ferndesk.com/blog/how-to-keep-knowledge-base-up-to-date-automatically",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a \"Knowledge builder\" generates articles from ticket history, with a content health view to track them",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Zendesk's \"Knowledge builder\" generates articles from ticket history, with a content health view to track them, so ticket history serves as a trigger/source for creating or refreshing help center content.",
+   "url": "https://pluno.ai/blog/knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "you can identify which documents are due for review, which apply to which populations, and which are approaching expiration",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Tagging documents with metadata such as effective dates, content owner and category creates scaffolding for governance, letting teams identify which documents are due for review or approaching expiration, which can serve as refresh triggers.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Event-driven approaches work better than scheduled crawls here.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Fast.io guide recommends automated change detection on source systems, so that updates to a wiki spec, policy store, or new release flag the knowledge base for update, and it says event-driven approaches work better than scheduled crawls.",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In Dewstack this signal is exposed to agents as `list_stale_pages`, which returns published pages untouched past a threshold you choose.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Dewstack exposes a time-since-last-edit trigger to agents as `list_stale_pages`, which returns published pages untouched past a chosen threshold.",
+   "url": "https://www.dewstack.com/blog/self-updating-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with an annual backstop for lower-risk content and more frequent review for policy, regulatory or product information, Sengupta said.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Sengupta recommends an annual review as a backstop for lower-risk content, with more frequent review for policy, regulatory or product information.",
+   "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "After Removing the channel, Again **select TEAMS & M365 Copilot --** See agent in TEAMS --> Add to the TEAMS again when pop-up comes.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "One suggested refresh procedure for Teams is to re-publish the agent, remove the Teams & M365 Copilot channel, then re-add the channel and add the agent to Teams again.",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5789868/why-my-copilot-agent-in-teams-is-not-using-my-new",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Your organization's administrator must enable the connectors.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Microsoft 365 Copilot connectors used as agent knowledge in Agent Builder must be enabled by the organization's administrator.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Daily:** Refreshes approximately every 24 hours.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In HighLevel, the Daily refresh runs approximately every 24 hours, Weekly on a selected weekday, and Monthly on the same calendar day each month.",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000006539-auto-refresh-of-knowledge-base-trained-links",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Knowledge Discrepancy highlights conflicting or incomplete knowledge across sources, helping teams identify what needs review before it becomes a wrong answer.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Rezolve.ai's Knowledge Discrepancy feature highlights conflicting or incomplete knowledge across sources so teams can review it before it becomes a wrong answer.",
+   "url": "https://www.rezolve.ai/blog/ai-knowledge-base-what-actually-breaks-ai-answers-and-how-to-fix-it",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It spots which articles a release broke, drafts the fix, and refreshes affected screenshots while you approve what publishes.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Fern (Ferndesk) connects to GitHub and the changelog to detect which articles a release broke, draft the fix, and refresh affected screenshots, with a person approving what publishes.",
+   "url": "https://ferndesk.com/blog/how-to-keep-knowledge-base-up-to-date-automatically",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every knowledge base goes stale because the product changes faster than articles do",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Product changes outpacing article updates is the documented cause of knowledge base staleness, which creates gaps between what docs say and what is true.",
+   "url": "https://pluno.ai/blog/knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tag documents with metadata: effective dates, applicable regions or business entities, document type, topic, category, content owner, etc.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Wisq recommends tagging knowledge-base documents with metadata including effective dates, applicable regions or entities, document type, topic, category and content owner.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Critical operational documents should update immediately when the source changes (event-driven).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Fast.io guide says critical operational documents should be updated immediately when the source changes (event-driven), while less critical content follows review cadences.",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Unanswered AI questions | Conversation logs | Days | Draft new article or section |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Unanswered AI assistant questions in conversation logs are a documented trigger, leading to drafting a new article or section.",
+   "url": "https://www.dewstack.com/blog/self-updating-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Policy changes, product releases or declining retrieval accuracy should automatically trigger a content review,\" he said.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Nair uses the same event triggers as Sengupta but with a tighter quarterly backstop, and says policy changes, product releases or declining retrieval accuracy should automatically trigger a content review.",
+   "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Re-Publish the agent if any modifications done like.. a) Adding new prompt b) changes to any existing prompt or instructions",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Republishing the agent is a step recommended after modifying prompts or instructions.",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5789868/why-my-copilot-agent-in-teams-is-not-using-my-new",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Your organization's administrator must enable **Business Applications in Work IQ**.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Dynamics 365 and Power Apps data as agent knowledge requires the organization's administrator to enable Business Applications in Work IQ.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Prioritize critical pages:** Set **Daily** for pages that change often and directly affect customers.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "HighLevel recommends Daily refresh for frequently changing pages that directly affect customers.",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000006539-auto-refresh-of-knowledge-base-trained-links",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "log every question the assistant could not answer well, mark who each answer applies to, turn resolved tickets into articles, and review what failed every month.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Rezolve.ai recommends logging every question the assistant could not answer well as a trigger for content fixes, and reviewing failures monthly.",
+   "url": "https://www.rezolve.ai/blog/ai-knowledge-base-what-actually-breaks-ai-answers-and-how-to-fix-it",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Connect GitHub. Fern watches for changes, cross-references your articles, flags what needs attention.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Fern's codebase monitoring watches GitHub for changes and cross-references articles, so when a feature ships it flags which docs are now outdated.",
+   "url": "https://ferndesk.com/blog/how-to-keep-knowledge-base-up-to-date-automatically",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fin treats past tickets as feedback for improving the knowledge base",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Fin treats past tickets as feedback for improving the knowledge base, so past tickets act as a trigger for article improvement.",
+   "url": "https://pluno.ai/blog/knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "will produce garbage outputs if the knowledge underneath it is outdated, incomplete, poorly organized, or scoped so broadly",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Wisq identifies outdated, incomplete or poorly organized knowledge as a cause of poor agent output, which implies stale content is a reason to refresh.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Set review cadences by document type: monthly for product docs, quarterly for policies, annually for reference material.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Fast.io guide documents time-based review triggers by document type: monthly for product docs, quarterly for policies, annually for reference material.",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Zero-result searches | Search analytics | Days | Add content or synonyms |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Zero-result searches in search analytics trigger adding content or synonyms.",
+   "url": "https://www.dewstack.com/blog/self-updating-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Repeated failed retrievals, low-confidence answers, user corrections or questions that consistently produce poor results can identify gaps in the knowledge base,\" Burnam said.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Burnam suggests monitoring the agent itself as a governance signal: repeated failed retrievals, low-confidence answers, user corrections or consistently poor results can reveal knowledge base gaps that warrant refresh.",
+   "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "old content can remain visible for hours (sometimes up to 24–48 hours), especially in existing chats.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Starting a new chat session, or waiting for background index cleanup to complete, typically resolves stale content, which can persist for hours (up to 24-48 hours).",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5789868/why-my-copilot-agent-in-teams-is-not-using-my-new",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Stagger heavy sites:** For large libraries, prefer **Weekly** or **Monthly** to spread load over time.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "For large URL libraries, HighLevel recommends Weekly or Monthly refresh to spread crawl load over time.",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000006539-auto-refresh-of-knowledge-base-trained-links",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "turn resolved tickets into articles",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Rezolve.ai recommends turning resolved tickets into articles as a way to capture new knowledge and keep content current.",
+   "url": "https://www.rezolve.ai/blog/ai-knowledge-base-what-actually-breaks-ai-answers-and-how-to-fix-it",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Set expiry dates on fast-changing pages so your team checks them after major releases without auditing the whole library.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Expiry dates on fast-changing pages are a documented trigger: the help center platform flags expired articles for audit after major releases, without auditing the whole library.",
+   "url": "https://ferndesk.com/blog/how-to-keep-knowledge-base-up-to-date-automatically",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pluno uses resolved tickets directly when it answers, favoring the latest successful resolutions, so nothing has to be written up first.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Pluno avoids the need to refresh or write articles by using resolved tickets directly when answering, favoring the latest successful resolutions.",
+   "url": "https://pluno.ai/blog/knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "when AI agents hallucinate, one potential reason is that they don't have the right information to draw from",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Wisq notes that agent hallucinations can occur when agents lack the right information, so a good knowledge base is the best defense, which motivates keeping content current.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Run a weekly freshness audit to catch documents that slipped through automated pipelines.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Fast.io guide recommends a weekly freshness audit as a backstop to catch documents that slipped through the automated pipelines.",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Release shipped | Release checklist | At release | Update listed articles |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A shipped release triggers updating the articles listed in a release checklist.",
+   "url": "https://www.dewstack.com/blog/self-updating-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Rerun the same 50 to 100 benchmark questions on a regular schedule.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Nair's approach to detecting drift is rerunning the same 50 to 100 benchmark questions on a regular schedule; declining accuracy without code changes indicates content has drifted.",
+   "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "“Force newest version” does not immediately update the agent for existing Teams users or chats.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "'Force newest version' does not immediately update the agent for existing Teams users or chats and does not reindex knowledge or clear grounding caches.",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5789868/why-my-copilot-agent-in-teams-is-not-using-my-new",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The **Status** changes to **Failed** and the previously trained content remains active. Fix the URL or retry manually.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "HighLevel allows manual retry of failed refreshes; on failure the previously trained content stays active.",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000006539-auto-refresh-of-knowledge-base-trained-links",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Connect your sources, let real questions arrive, and look at what fails: the gaps, the contradictions, the answers that turned out to be wrong.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Rezolve.ai says gaps, contradictions and wrong answers surfaced by real employee questions should drive ongoing daily closure of problems, rather than a upfront rewrite.",
+   "url": "https://www.rezolve.ai/blog/ai-knowledge-base-what-actually-breaks-ai-answers-and-how-to-fix-it",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The agent clusters questions by topic, identifies patterns, and drafts articles for gaps.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Repeat support tickets are a trigger: an agent connected to Intercom, Zendesk or Help Scout clusters questions by topic, identifies patterns, and drafts articles for gaps.",
+   "url": "https://ferndesk.com/blog/how-to-keep-knowledge-base-up-to-date-automatically",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Docs report, failed searches",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Tool-based upkeep features listed for knowledge bases include Help Scout's Docs report and failed searches, and HubSpot's article reporting and ratings, which can signal content needing refresh.",
+   "url": "https://pluno.ai/blog/knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You need automated monitoring that flags documents past their freshness threshold.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Fast.io guide uses automated monitoring that flags documents past a freshness threshold, defined per document type, as a staleness trigger.",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Rating drop on rising traffic | Article analytics | Weeks | Audit article accuracy |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A rating drop on rising article traffic triggers an accuracy audit of the article.",
+   "url": "https://www.dewstack.com/blog/self-updating-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That’s a reason to re-test after any content migration or restructuring, not just on a fixed calendar.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Re-testing is recommended after any content migration or restructuring, not just on a fixed calendar.",
+   "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the manual reload button only refresh the state view; they do not guarantee immediate purge of previously indexed content already cached for responses.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Knowledge section's manual reload button only refreshes the status view and does not guarantee an immediate purge of previously indexed content.",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5789868/why-my-copilot-agent-in-teams-is-not-using-my-new",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Audit failures weekly:** Investigate rows stuck in **Failed**; fix broken links and retry.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "HighLevel advises teams to audit failed refreshes weekly, fixing broken links and retrying.",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000006539-auto-refresh-of-knowledge-base-trained-links",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "you can see whether the problem was missing content, the wrong article being retrieved, or a request that should have gone somewhere else entirely.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Rezolve.ai says its explainable AI lets teams open the reasoning behind a gap to determine whether the cause was missing content, wrong article retrieved, or misrouted request.",
+   "url": "https://www.rezolve.ai/blog/ai-knowledge-base-what-actually-breaks-ai-answers-and-how-to-fix-it",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q18"
+}

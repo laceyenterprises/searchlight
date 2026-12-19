@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "2839ccdaf1be6356",
+ "resolved_url": "https://www.bookstackapp.com/blog/bookstack-in-2025/",
+ "url": "https://www.bookstackapp.com/blog/bookstack-in-2025/",
+ "verdicts": {
+  "BookStack's Google visits had a 62% bounce rate and averaged 3m 02s, while direct visits had a 68% bounce rate and averaged 2m 35s.": 0,
+  "BookStack's Reddit referrals were 23k, down about 24%, with Bing 22.2k, GitHub 18.8k, chatgpt.com 15.3k and DuckDuckGo 15k.": 0,
+  "BookStack's traditional search-engine traffic rose about 20% year on year while ChatGPT referrals rose 450%.": 1,
+  "On the BookStack site in 2025, Google sent 287k visitors and direct/none 246k.": 0
+ },
+ "version": "insight-verify-v4"
+}

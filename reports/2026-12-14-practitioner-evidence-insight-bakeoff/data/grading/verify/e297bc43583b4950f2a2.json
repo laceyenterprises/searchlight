@@ -1,0 +1,24 @@
+{
+ "capture": "captured",
+ "digest": "a2a04ab46d0b1d9c",
+ "resolved_url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html",
+ "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html",
+ "verdicts": {
+  "A Buffer analysis of about 2 million LinkedIn posts from accounts connected to Buffer found that higher posting frequency is associated with higher engagement rates per post.": 1,
+  "Accounts posting 2-5 times per week had engagement rates per post 0.23 percentage points higher than in their single-post weeks.": 1,
+  "Accounts posting 6-10 times per week had engagement rates per post 0.76 percentage points higher than in their single-post weeks.": 1,
+  "Buffer data scientist Winternheimer's analysis examined approximately 2 million posts from 94,485 Buffer-connected LinkedIn accounts, comparing each account's higher- and lower-frequency weeks using account fixed effects.": 0,
+  "Buffer's analysis of about 2 million LinkedIn posts from Buffer-connected accounts used Z-scores and fixed effects regression to compare each account's performance against its own baseline.": 1,
+  "In Winternheimer's analysis, engagement rate per post was higher than at one post per week by 0.23 percentage points at 2–5 posts, 0.76 at 6–10, and 1.40 at 11 or more.": 0,
+  "In the Buffer fixed effects model, posting 11+ times per week raised engagement rate per post by about 1.40 points relative to posting once per week, the largest effect among the frequency bins.": 1,
+  "In the Buffer fixed effects model, posting 2-5 times per week raised engagement rate per post by about 0.23 points relative to posting once per week.": 1,
+  "In the Buffer fixed effects model, posting 6-10 times per week raised engagement rate per post by about 0.76 points relative to posting once per week.": 1,
+  "In the fixed effects model, LinkedIn accounts posting 11+ times per week had engagement rates per post 1.40 percentage points higher than in their 1-post weeks, the largest effect among the frequency bins.": 1,
+  "In the same Winternheimer model, reach per post was lower by approximately 42, 184 and 650 at the respective frequency bands, with the first difference statistically marginal.": 0,
+  "Reach per post declined as LinkedIn posting frequency rose; the fixed effects model estimated about 650 fewer reach per post at 11+ posts per week than at 1 post per week.": 1,
+  "The Buffer analysis found that LinkedIn accounts posting once per week performed below their own baseline on engagements per post and engagement rate.": 1,
+  "The Buffer analysis found that reach per post declines as posting frequency rises, even though engagement rate and total reach rise.": 1,
+  "The analysis found accounts posting once per week underperformed their own baseline on engagement metrics, while they performed slightly above baseline on reach per post.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,276 @@
+{
+ "arm_id": "codex-native.search",
+ "cell_sha": "047787c1d2f1d123",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Google sent 382 hits and Hacker News sent 14 over 90 days.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Jake Goldsborough's May 2026 site-wide report, Google sent 382 hits and Hacker News sent 14 over 90 days.",
+   "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "recorded **4,818 visits** in self-hosted GoatCounter by October 24, including **3,229 on September 28**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Goldsborough's essay 'Goodbye to the Hard Parts That Never Mattered' recorded 4,818 visits in GoatCounter by October 24, including 3,229 on September 28.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TLDR Newsletter **2,277**, Hacker News **978**, Labnotes **67**, Brutalist Report **52**, LinkedIn **43**, Google **31**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "For Goldsborough's September essay, TLDR Newsletter sent 2,277 visits and Hacker News sent 978, while Google sent 31.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Another **1,155** had no recorded referrer.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Another 1,155 visits to Goldsborough's September essay had no recorded referrer.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "He attributed the rise in two Claude Code/NixOS posts to search and observed readers following links between them.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Goldsborough attributed the rise in two Claude Code/NixOS posts to search and observed readers following links between them.",
+   "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The Rust rewrite post drew **47 of its first 88 hits** in its first week.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Goldsborough's Rust rewrite post drew 47 of its first 88 hits in its first week, and he suspected a referral spike without being able to identify the source.",
+   "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "He attributed his two highest-ranked posts, on Emacs and LLMs and on Ursula K. Le Guin’s Earthsea books, to Hacker News.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Lars Ingebrigtsen attributed his two highest-ranked 2025 posts to Hacker News.",
+   "url": "https://lars.ingebrigtsen.no/2025/12/27/my-ten-most-popular-blog-posts-in-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "He reported that **90% of referrers** to his Wayland keymap guide were DuckDuckGo and **80%** to his Lenovo Carbon X1/Debian post were `google.com`.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ingebrigtsen reported 90% of referrers to his Wayland keymap guide were DuckDuckGo and 80% to his Lenovo Carbon X1/Debian post were google.com.",
+   "url": "https://lars.ingebrigtsen.no/2025/12/27/my-ten-most-popular-blog-posts-in-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "He attributed all traffic to his Gmane address-change post to `gmane.io`",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ingebrigtsen attributed all traffic to his Gmane address-change post to gmane.io.",
+   "url": "https://lars.ingebrigtsen.no/2025/12/27/my-ten-most-popular-blog-posts-in-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "automated browsers can use ordinary user-agent strings and survive JavaScript-based counting and bot filters",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ingebrigtsen cautioned that automated browsers can use ordinary user-agent strings and survive JavaScript-based counting and bot filters.",
+   "url": "https://lars.ingebrigtsen.no/2025/12/27/my-ten-most-popular-blog-posts-in-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "about **1,700 readers in 24 hours** for *JPEG XL and Google’s War Against It* in 2024, almost entirely from Hacker News",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Vale.Rocks' author recalled about 1,700 readers in 24 hours for a 2024 JPEG XL post, almost entirely from Hacker News.",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 2025 | 88,144 | Hacker News 27,623, unknown 25,985, TLDR 4,315, Reddit 4,077, Google 1,560 |",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Vale.Rocks recorded 88,144 hits in 2025, led by Hacker News with 27,623, unknown with 25,985, TLDR 4,315, Reddit 4,077 and Google 1,560.",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Q3 2026 | 53,928 | Unknown 18,943, Hacker News 15,102, Bluesky 1,861, Google 1,455, Reddit 1,055 |",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Vale.Rocks' Q3 2026 total was 53,928 hits, with Hacker News sending 15,102 and unknown 18,943.",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In Q2 2026, YouTube sent **402** hits, mostly from Kevin Powell’s video *Google might have just killed websites*.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "In Q2 2026 YouTube sent Vale.Rocks 402 hits, mostly from Kevin Powell's video.",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Its anonymous GoatCounter setup was blocked by every content blocker the author tested",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Vale.Rocks' anonymous GoatCounter setup was blocked by every content blocker the author tested.",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with **86,975 lifetime pageviews** out of **463,362** site-wide",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Sahan Serasinghe's January 2020 in-memory caching tutorial had 86,975 lifetime pageviews out of 463,362 site-wide and remained the largest entry point.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Older posts continued bringing in search readers while he published nothing in 2024.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Serasinghe's older posts kept bringing search readers even though he published nothing in 2024.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Search engines sent **18,498 referrals**, about **90% from Google**, with Bing supplying most of the rest.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "OpenSees Digital received 18,498 search-engine referrals in 2025, about 90% from Google, with Bing supplying most of the rest.",
+   "url": "https://openseesdigital.com/2025/12/31/2025-in-review/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Facebook sent **1,281**, mainly through the OpenSees Facebook group.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "OpenSees Digital got 1,281 referrals from Facebook, 322 from ChatGPT citation links, and 313 from the Berkeley OpenSees wiki and message-board site.",
+   "url": "https://openseesdigital.com/2025/12/31/2025-in-review/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ChatGPT was new to the top-referrer list",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "ChatGPT was new to OpenSees Digital's top-referrer list in 2025.",
+   "url": "https://openseesdigital.com/2025/12/31/2025-in-review/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The author suspected automated traffic inflated those totals during a November 6–December 27 surge with almost no referrer data.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "OpenSees Digital's author suspected automated traffic inflated totals during a November 6–December 27 surge with almost no referrer data.",
+   "url": "https://openseesdigital.com/2025/12/31/2025-in-review/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google **3,518**, Kagi **1,436**, Reddit **623**, Twitter **406**, and Hacker News **395**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "ai.rud.is's all-time external referrers were led by Google at 3,518, Kagi 1,436, Reddit 623, Twitter 406 and Hacker News 395.",
+   "url": "https://ai.rud.is/posts/observatory/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The report counted **314,201 Fediverse requests**, largely from link-preview fetching.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "ai.rud.is counted 314,201 Fediverse requests, largely from link-preview fetching.",
+   "url": "https://ai.rud.is/posts/observatory/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RSS generated **66,294 requests from 1,736 reader IPs**.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "ai.rud.is's RSS generated 66,294 requests from 1,736 reader IPs.",
+   "url": "https://ai.rud.is/posts/observatory/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the alternate Hacker News front end `hckrnews.com` sent about **40% as much referral traffic** as `news.ycombinator.com`",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "The Digital Seams author reported that hckrnews.com sent about 40% as much referral traffic as news.ycombinator.com.",
+   "url": "https://news.ycombinator.com/item?id=44075754",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Nielsen used Netlify’s undocumented analytics API to spot traffic from Hacker News, newsletters, personal blogs, and podcast show notes.",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Jim Nielsen used Netlify's undocumented analytics API to spot traffic from Hacker News, newsletters, personal blogs and podcast show notes.",
+   "url": "https://blog.jim-nielsen.com/2026/netlitics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**33 of 141 posts** made the front page of Hacker News or similar aggregators.",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Sean Goedecke reported 33 of 141 posts made the front page of Hacker News or similar aggregators in 2025.",
+   "url": "https://www.seangoedecke.com/2025-wrapup/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "His Netlify setup retained **30 days**, listed only the top **10 referrers**, and could not break traffic down by source.",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Goedecke's Netlify setup retained 30 days and listed only the top 10 referrers, so it could not break traffic down by source.",
+   "url": "https://www.seangoedecke.com/2025-wrapup/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "He launched email subscriptions via Buttondown in May and reported just over **2,500 subscribers**.",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Goedecke reported just over 2,500 email subscribers via Buttondown, launched in May.",
+   "url": "https://www.seangoedecke.com/2025-wrapup/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q09",
+ "render": {
+  "chars_in": 9383,
+  "chars_out": 9383,
+  "citations_mapped": 15,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "66efb7295fa30236"
+}

@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "0e4caee50399834c",
+ "resolved_url": "https://lovable.dev/guides/how-long-should-blog-post-be-data-backed-guide",
+ "url": "https://lovable.dev/guides/how-long-should-blog-post-be-data-backed-guide",
+ "verdicts": {
+  "A Backlinko-BuzzSumo analysis of 912 million blog posts found content over 3,000 words receives 77.2% more backlinks on average than content under 1,000 words.": 1,
+  "Backlinko's analysis of 11.8 million Google search results found the average first-page result is approximately 1,447 words.": 1,
+  "Orbit Media's Annual Blogger Survey reported an average blog post length of around 1,427 words.": 1,
+  "Orbit Media's research suggests the average blog post takes about 3 hours and 48 minutes to write.": 1,
+  "Semrush research found top-performing content averages 1,152 words, versus 668 words for low-performing posts.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "d1d137db397335db",
+ "resolved_url": "https://dev.to/izgorodin/recall-is-the-easy-half-of-agent-memory-the-hard-half-is-using-a-fact-nobody-asked-about-37e8",
+ "url": "https://dev.to/izgorodin/recall-is-the-easy-half-of-agent-memory-the-hard-half-is-using-a-fact-nobody-asked-about-37e8",
+ "verdicts": {
+  "A diagnostic that kept one markdown file capped at 200 lines always in the prompt reached 68.8% on indirect requests, much higher than retrieval, though the authors present it as a measurement, not an architecture.": 1,
+  "In InMind, the best of three Naive RAG controls scored only 16.0% end to end on indirect requests, far below the 84.0% from hand-placed context.": 1,
+  "In the InMind benchmark, when the relevant fact was placed in the model's context by hand, the model answered 84.0% of indirect requests correctly.": 1,
+  "Six memory systems scored 76.0 to 100.0% on direct questions naming the fact, versus 0.8 to 12.0% on indirect requests even when the fact was present in the answerer's context.": 1,
+  "Six memory systems scored at most 14.4% end to end on indirect requests in InMind.": 1,
+  "The InMind authors attribute the gap between 84.0% (fact in context) and 16.0% (retrieval) to access rather than model ability.": 1
+ },
+ "version": "insight-verify-v4"
+}

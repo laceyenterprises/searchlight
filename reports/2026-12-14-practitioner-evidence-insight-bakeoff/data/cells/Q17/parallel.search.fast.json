@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search.fast",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "fast",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.004
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.3,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:45:28.521933Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 4223,
+   "chars_kept": 4229,
+   "clip": false,
+   "page_chars_delivered": 17096,
+   "page_chars_kept": 14480,
+   "page_clip": true,
+   "page_sha256_kept": "efc97ff073c98d764b1f2dcbf0ea0f23a6d4d0913345cb3f865e985faa86a84a",
+   "post_step": "fetched",
+   "published": "2026-07-24",
+   "sha256": null,
+   "sha256_kept": "5ff70c7f8146723b9099521b9636f125e6e996daa177ead190df4bb2976c3d8a",
+   "title": "OKF v0.2 adds trust signals | Google Cloud Blog",
+   "url": "https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals?e=0&hl=en"
+  },
+  {
+   "chars_delivered": 4688,
+   "chars_kept": 4332,
+   "clip": true,
+   "page_chars_delivered": 118623,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "af0f33124318aeb94c61ee4a9e456c3adbbe383b9ab88cbaf47668fac9bd9ac1",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "5d3b3d7b409ec915ea01c904643ea2390cc9b8a6bce8144cda8ed841eb2aaa40",
+   "title": "Agentic memory",
+   "url": "https://loom.clickhouse.com/docs/concepts/memory"
+  },
+  {
+   "chars_delivered": 3602,
+   "chars_kept": 3322,
+   "clip": true,
+   "page_chars_delivered": 4725,
+   "page_chars_kept": 4069,
+   "page_clip": true,
+   "page_sha256_kept": "601a5c88902e7e736ed312b8e6c377dd373dfbed76b73ed95f85dd1ea5321422",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "1f15ca08cf6589c9d0b4b441ab219f65c40af34b4f240ce56323202279233178",
+   "title": "Provenance and traceability | Agent Memory",
+   "url": "https://surrealdb.com/docs/agent-memory/learn/mental-model/provenance-and-traceability"
+  },
+  {
+   "chars_delivered": 3078,
+   "chars_kept": 2988,
+   "clip": true,
+   "published": "2026-07-24",
+   "sha256": null,
+   "sha256_kept": "0ce255675601f26fb16d86b56bd730445ee22bddf3eb7df8d5c14f0c6a80c352",
+   "title": "OKF v0.2 adds trust signals | Google Cloud Blog",
+   "url": "https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals"
+  },
+  {
+   "chars_delivered": 6096,
+   "chars_kept": 5911,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "aa956c2a3f2946e0354043a572bbba182311c8e229e9adda7d72d696c77603fd",
+   "title": "History and provenance",
+   "url": "https://loom.clickhouse.com/docs/features/memory/history-and-provenance"
+  },
+  {
+   "chars_delivered": 6101,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "b3a6c63adefdd52ce56edecef630efc9e256f23b524632838309e2b940ece0a5",
+   "title": "knowledge-catalog/okf/SPEC.md at main · GoogleCloudPlatform ...",
+   "url": "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md"
+  },
+  {
+   "chars_delivered": 6763,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-30",
+   "sha256": null,
+   "sha256_kept": "2c2bd19bd37b0ef66df18e00550f1404cc6b5c37a012fcf9bac5284cfd882c7d",
+   "title": "Use Metadata and Metadata Filtering",
+   "url": "https://docs.oracle.com/en/database/oracle/agent-memory/26.8/guide/int-use-metadata-filtering.html"
+  },
+  {
+   "chars_delivered": 6111,
+   "chars_kept": 5809,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "53d2c1423aaeb863984afb807b67783ff8a1d142835123d94dfef30f9bdf07af",
+   "title": "From Agent Traces to Trust: A Survey of Evidence Tracing and Execution Provenance in LLM Agents",
+   "url": "https://arxiv.org/html/2606.04990v4"
+  },
+  {
+   "chars_delivered": 5419,
+   "chars_kept": 5268,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "b280b55bd3745d16e88aae3c4493c4de043b8d5465acc3c1f2fbf1dd03f48c26",
+   "title": "Spectron · Agent memory you can trust",
+   "url": "https://surrealdb.com/docs/spectron/memory-knowledge"
+  },
+  {
+   "chars_delivered": 1884,
+   "chars_kept": 1811,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "395dbb95fd5ffc3fe5346081a59d69b7120aca9c2ccd9c68f712ba91c132ecec",
+   "title": "Memory schemas",
+   "url": "https://docs.meetcuria.com/references/memory-schemas"
+  }
+ ],
+ "latency_ms": 1647.0,
+ "notices": null,
+ "profile_sha256": "7ce93e8b5ea9ffeb4b4ea3b014f78b28e6d42aabd9361eed6578d14d6fbdd70c",
+ "question_id": "Q17",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2025-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "fast",
+   "objective": "Identify what metadata tags, labels, or fields teams have used to indicate the source or confidence level of knowledge-base entries (documents, chunks, memories) supplied to AI agents, such as in RAG pipelines, agent memory stores, and enterprise knowledge bases. Prioritize primary sources and credible reporting: engineering blogs, official documentation (vector databases, agent frameworks, knowledge management tools), technical write-ups, and open-source repositories. Pages should contain concrete tag or field names (e.g., source, provenance, confidence score, verified, trust level, last_reviewed), example schemas or prompts, and how agents use these tags to weigh or cite information.",
+   "search_queries": [
+    "AI agent knowledge base provenance confidence tags",
+    "RAG metadata source confidence level labels",
+    "agent memory entries source trust score metadata"
+   ],
+   "session_id": "sl-parallel.search.fast-Q17-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "0ac4065823c04c738d624f0684bb14ed",
+ "response": {
+  "chars": 51369,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:45:26.874883Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

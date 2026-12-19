@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "902f394d577a8a1e",
+ "resolved_url": "https://techblog.spiderplus.co.jp/entry/2025/12/26/083000",
+ "url": "https://techblog.spiderplus.co.jp/entry/2025/12/26/083000",
+ "verdicts": {
+  "SpiderPlus recorded over 30,000 GA4 views from January 1 to December 14, 2025, about 23,000 more than the prior year.": 1,
+  "SpiderPlus reported more than 30,000 GA4 views across its tech blog from January 1 to December 14, 2025, about 23,000 more than the prior year.": 1,
+  "SpiderPlus used rotating editors, a shared topic backlog, and separate writing, design, and PR roles to keep posts moving.": 1,
+  "SpiderPlus's engineering blog reported more than 30,000 GA4 views from January 1 through December 14, 2025, up 23,000 from the prior year.": 1,
+  "SpiderPlus's year-end article was its 90th overall, and it defines GA4 views as displays including reloads rather than people.": 1,
+  "Spiderplus TechBlog attributes its results to a multi-role operating system that allowed continued publishing, not just individual effort.": 1,
+  "Spiderplus TechBlog raised its article count target of 50 posts and reached 90 posts in 2025, with this article being the 90th.": 0,
+  "Spiderplus TechBlog separates writing from finishing (editing, design, PR), which makes quality less likely to degrade even as posting frequency rises.": 1,
+  "Spiderplus TechBlog's strongest-performing 2025 articles were on 'AI×development' and 'modern development environments'.": 1,
+  "Spiderplus TechBlog's total GA4 Views for 2025 (2025/01/01-2025/12/14) exceeded 30,000.": 1,
+  "Spiderplus TechBlog's year-start target was +15,000 Views over the previous year, and the actual result was +23,000 Views, exceeding the target.": 1
+ },
+ "version": "insight-verify-v4"
+}

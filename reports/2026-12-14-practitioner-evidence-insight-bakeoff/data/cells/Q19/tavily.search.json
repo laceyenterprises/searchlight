@@ -1,0 +1,197 @@
+{
+ "arm_id": "tavily.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 2,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 3.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   },
+   {
+    "request": {
+     "path": "/extract"
+    },
+    "response": {
+     "result_count": 6,
+     "usage": {
+      "credits": 1
+     }
+    }
+   }
+  ],
+  "usd": 0.024
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.625,
+ "duplicates_merged": 2,
+ "ended_at": "2026-12-14T11:53:59.357903Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1964,
+   "chars_kept": 1980,
+   "clip": false,
+   "page_chars_delivered": 1835,
+   "page_chars_kept": 1831,
+   "page_clip": true,
+   "page_sha256_kept": "3d664eff8547c0eec86ec41103b218a90619ba315c691413439169e01fed4cc3",
+   "post_step": "fetched",
+   "published": "2026-07-08",
+   "sha256": null,
+   "sha256_kept": "6e9b4f980ec632df8c520ed2da77d2effa23b7f9b8486e7acfece0e285cf7961",
+   "title": "RAG Evaluation Methods: Separate Retrieval from Generation",
+   "url": "https://kili-technology.com/blog/rag-evaluation-guide-measuring-retrieval-and-generation-as-separate-problems"
+  },
+  {
+   "chars_delivered": 2422,
+   "chars_kept": 2421,
+   "clip": true,
+   "page_chars_delivered": 1808,
+   "page_chars_kept": 1798,
+   "page_clip": true,
+   "page_sha256_kept": "7d80b7107aab2e49175ee81f25d1fc54e536b8f2a693bb0f8abe408d0e9258f9",
+   "post_step": "fetched",
+   "published": "2026-11-01",
+   "sha256": null,
+   "sha256_kept": "7df6634af1a72314b042f144d8ae952f0497fce929f52002958005314dec5c69",
+   "title": "Medium",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f"
+  },
+  {
+   "chars_delivered": 144,
+   "chars_kept": 144,
+   "clip": false,
+   "post_step": "fetch_failed",
+   "published": null,
+   "sha256": "685d4dff19a37eb172ee82f69166994d13b4b8112a9a6a1d12710daa9a0ae2de",
+   "sha256_kept": "685d4dff19a37eb172ee82f69166994d13b4b8112a9a6a1d12710daa9a0ae2de",
+   "title": "Medical QA dialogue datasets in RAG systems performance ... - PMC",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145"
+  },
+  {
+   "chars_delivered": 2350,
+   "chars_kept": 2294,
+   "clip": true,
+   "page_chars_delivered": 2083,
+   "page_chars_kept": 2077,
+   "page_clip": true,
+   "page_sha256_kept": "2dfd135e48c2bd593dac0a151e05539db64141d54c0f27bcc921365e6db8f789",
+   "post_step": "fetched",
+   "published": "2026-03-04",
+   "sha256": null,
+   "sha256_kept": "c1e2afc5c969d411a48d36821efffd1ebbec1873e3fd5f777bfa44082434ab30",
+   "title": "Continuous Evaluations for AI Agents | Best Practices Pt. 3 | Arthur",
+   "url": "https://www.arthur.ai/blog/best-practices-for-building-agents-part-3-continuous-evaluations"
+  },
+  {
+   "chars_delivered": 52,
+   "chars_kept": 52,
+   "clip": false,
+   "page_chars_delivered": 1977,
+   "page_chars_kept": 1924,
+   "page_clip": true,
+   "page_sha256_kept": "4764420d6ff41dbdda1127e0b1980c8fb1617cfd6f2d0a76b92d606b9bc7d575",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": "430a3eb35812f5c738cbac4de0a40bc629d66321e4dc8b2216434fbd70a73d1d",
+   "sha256_kept": "430a3eb35812f5c738cbac4de0a40bc629d66321e4dc8b2216434fbd70a73d1d",
+   "title": "Differences Between RAG and CAG – TestingDocs",
+   "url": "https://www.testingdocs.com/questions/differences-between-rag-and-cag"
+  },
+  {
+   "chars_delivered": 2385,
+   "chars_kept": 2385,
+   "clip": false,
+   "post_step": "fetch_failed",
+   "published": null,
+   "sha256": "37d05fc025cae0a75dff5fce0c8780f193b18323fa75348a0c8018ddc0675cca",
+   "sha256_kept": "37d05fc025cae0a75dff5fce0c8780f193b18323fa75348a0c8018ddc0675cca",
+   "title": "Evaluators reference for Agent Evaluations CLI",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/m365copilot-docs/main/docs/evaluations-cli-evaluators.md"
+  },
+  {
+   "chars_delivered": 2116,
+   "chars_kept": 2136,
+   "clip": false,
+   "page_chars_delivered": 2019,
+   "page_chars_kept": 2017,
+   "page_clip": true,
+   "page_sha256_kept": "9a13e472ca735f106f67137b845b0e02bf6a16a4b1819325fe85055e98e04429",
+   "post_step": "fetched",
+   "published": "2026-06-16",
+   "sha256": null,
+   "sha256_kept": "550ecfdb28a3b4e24a074224fdca65af0df9fc41fc5d617a26f55d133be7d596",
+   "title": "Evaluating Retrieval Augmented Generation: A Comprehensive Review of Evaluation Dimensions, Question Types, and Application | SN Computer Science | Springer Nature Link",
+   "url": "https://link.springer.com/article/10.1007/s42979-026-05134-x"
+  },
+  {
+   "chars_delivered": 2044,
+   "chars_kept": 2060,
+   "clip": false,
+   "page_chars_delivered": 2001,
+   "page_chars_kept": 1995,
+   "page_clip": true,
+   "page_sha256_kept": "13653ae6653997f2c830ea9389bf9606f273e8e41097d190a6bb8367586d573f",
+   "post_step": "fetched",
+   "published": "2026-07-30",
+   "sha256": null,
+   "sha256_kept": "299d87781ec2a5f0c54471ea142953884d4bd7c34de8cc0bacbd681316c1923f",
+   "title": "The Complete Guide to LLM Evaluation Metrics | Modern Data Blog",
+   "url": "https://www.moderndata101.com/blogs/guide-to-llm-evaluation-metrics"
+  }
+ ],
+ "latency_ms": 9824.9,
+ "notices": null,
+ "profile_sha256": "710734f27f7dd41f21807dad61ec39058ca7063d713f233de82ff9f4fa0aa217",
+ "question_id": "Q19",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What differences in answer accuracy have evaluations found between retrieving reference material and putting it directly in an agent's prompt?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search-Q19-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "be61ec5d22bb4e36920e443578cac335",
+ "response": {
+  "chars": 16955,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:53:49.532920Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

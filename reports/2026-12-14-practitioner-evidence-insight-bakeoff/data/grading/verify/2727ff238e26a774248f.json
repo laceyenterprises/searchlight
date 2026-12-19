@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "85b7037879325c20",
+ "resolved_url": "https://www.microsoft.com/en-us/research/publication/an-experimental-comparison-of-cognitive-forcing-functions-for-execution-plans-in-ai-assisted-writing-effects-on-trust-overreliance-and-perceived-critical-thinking/",
+ "url": "https://www.microsoft.com/en-us/research/publication/an-experimental-comparison-of-cognitive-forcing-functions-for-execution-plans-in-ai-assisted-writing-effects-on-trust-overreliance-and-perceived-critical-thinking/",
+ "verdicts": {
+  "A controlled experiment compared four conditions for reviewing AI-generated plans in AI-assisted writing: Assumption (argument analysis), WhatIf (hypothesis testing), Both, and a no-CFF control.": 1,
+  "Generative AI tools improve productivity in knowledge workflows such as writing, but risk overreliance and reduced critical thinking; the source does not report editorial publication throughput measurements.": 1,
+  "Participants in the Microsoft Research experiment perceived the WhatIf cognitive forcing function as the most helpful.": 0,
+  "Participants perceived the WhatIf cognitive forcing function as the most helpful.": 1,
+  "The Assumption cognitive forcing function most effectively reduced overreliance in AI-assisted writing without increasing cognitive load.": 1,
+  "The Assumption cognitive forcing function most effectively reduced overreliance on AI in the Microsoft Research writing experiment without increasing cognitive load.": 0,
+  "The Microsoft Research controlled experiment compared four conditions for reviewing AI-generated plans in AI-assisted writing: Assumption, WhatIf, Both, and a no-CFF control.": 0,
+  "The Microsoft Research study states that generative AI tools improve productivity in knowledge workflows such as writing, but also risk overreliance and reduced critical thinking; it does not report publication throughput measures for editorial teams.": 0
+ },
+ "version": "insight-verify-v4"
+}

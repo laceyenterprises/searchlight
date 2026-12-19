@@ -1,0 +1,24 @@
+{
+ "capture": "captured",
+ "digest": "9e4d503b12f2ed1d",
+ "resolved_url": "https://www.langchain.com/resources/agent-evals",
+ "url": "https://www.langchain.com/resources/agent-evals",
+ "verdicts": {
+  "For production online evaluation, LangChain recommends a 10% sampling rate on traces to control LLM-judge costs, triggering LLM-based checks only when deterministic checks show quality drops.": 1,
+  "In LangChain's LangSmith, an online evaluator can promote a flagged production trace to a dataset in one action, where it becomes the regression baseline.": 0,
+  "In LangSmith, when an online evaluator flags a problematic trace, it can be added to a dataset with a single click, and once the bug is fixed the failing scenario stays permanently in the test suite.": 1,
+  "In the second stage, teams convert production failures into dataset examples via the trace-to-dataset workflow and gate releases on regression tests, comparing outputs before and after every prompt change or model swap.": 1,
+  "LangChain describes a feedback loop in which a problematic trace caught in production can seed a dataset, which then serves as ground truth for regression testing, turning production failures into future test coverage.": 1,
+  "LangChain recommends building a first dataset from 20-50 manually reviewed production traces and running a first offline eval as part of establishing the foundation.": 1,
+  "LangChain recommends starting with 20–50 manually reviewed production traces.": 1,
+  "LangChain says a subject-matter expert's correction in an Annotation Queue can be added to a dataset.": 1,
+  "LangChain's guidance is that a problematic production trace caught online can seed a dataset, which becomes ground truth for regression testing, turning production failures into future test coverage.": 1,
+  "LangSmith Automations can run the production-to-dataset workflow without manual intervention, by auto-triggering dataset updates, routing traces to Annotation Queues, and running online evaluations on incoming traces.": 1,
+  "N-1 testing takes real production conversation prefixes (the first N-1 turns) and lets the agent generate only the final turn, avoiding hardcoded conversation scripts.": 1,
+  "Offline evaluations use curated datasets with reference outputs and are where regression testing happens, by running the agent against known scenarios to verify changes don't break existing behavior.": 1,
+  "Online evaluation of production traffic catches issues test suites cannot anticipate, such as unexpected user inputs, untested edge cases, and gradual performance degradation as usage patterns shift.": 1,
+  "When subject matter experts correct an agent's output in an Annotation Queue, the corrected trace can be added to a dataset as ground truth for future regression tests.": 1,
+  "monday.com built a code-first evaluation strategy on LangSmith, using offline evals as a safety net covering groundedness, retrieval accuracy, tool-calling, and edge cases like knowledge base conflicts.": 1
+ },
+ "version": "insight-verify-v4"
+}

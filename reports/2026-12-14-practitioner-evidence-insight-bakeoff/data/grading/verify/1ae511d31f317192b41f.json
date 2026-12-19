@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "ef3909978f994dd8",
+ "resolved_url": "https://hacklido.com/news/editorial-policy",
+ "url": "https://hacklido.com/news/editorial-policy",
+ "verdicts": {
+  "HackNews applies a two-source rule to material factual claims not in a primary source, and never accepts AI-generated summaries as a sole source.": 1,
+  "HackNews by Hacklido permits AI for grammar, transcription, summarizing public documents for editors, and verified translation, but not for generating article text or producing quotes, statistics, or sources.": 1,
+  "HackNews requires a named human editor to read every article end to end and take responsibility for every claim before publication.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "1b7ec2635f4e918b",
+ "resolved_url": "https://qaskills.sh/blog/rag-testing-citation-accuracy-scoring",
+ "url": "https://qaskills.sh/blog/rag-testing-citation-accuracy-scoring",
+ "verdicts": {
+  "In the four-way scheme, a contradiction label (e.g., source says 30 days, answer says 90) earns a negative penalty and triggers review.": 1,
+  "The QASkills guide recommends labeling each claim-citation pair with at least four evidence-support classes (full, partial, none, contradiction) instead of a binary supported/unsupported label.": 1,
+  "The guide recommends separate measurements for citation entailment, citation completeness, source quality, and overall answer accuracy, because citation correctness differs from answer correctness.": 1,
+  "The guide says answers should be split into atomic, independently verifiable claims, because an answer-level 'good' label hides mixed evidence such as supported, uncited and contradicted claims.": 1,
+  "The guide says each claim should be evaluated against the exact source span cited for it, with penalties for missing, invalid, and misleading citations; a link count is not an accuracy metric.": 1,
+  "The guide says to calibrate model-assisted evidence judgments against human-adjudicated claim pairs, including lexical traps where claim and source share words but differ in negation or dates.": 1
+ },
+ "version": "insight-verify-v4"
+}

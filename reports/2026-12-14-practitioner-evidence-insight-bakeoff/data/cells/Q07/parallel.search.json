@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "advanced",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.5,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:08:29.601324Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6012,
+   "chars_kept": 5448,
+   "clip": true,
+   "page_chars_delivered": 10073,
+   "page_chars_kept": 6025,
+   "page_clip": true,
+   "page_sha256_kept": "4ebace894ea1facf9c2837f91c1413dfd5f56decdd3a6a9633203c3030750287",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "1694409b5f29d0f858368813bb1328e742e531ab7bf4b69b2247f5cd084e7a12",
+   "title": "How developers learned to code — Community data 2026 | Stack Overflow Developer Survey",
+   "url": "https://survey.stackoverflow.co/2026/community/data/learn-code-how"
+  },
+  {
+   "chars_delivered": 5569,
+   "chars_kept": 4626,
+   "clip": true,
+   "page_chars_delivered": 10799,
+   "page_chars_kept": 7689,
+   "page_clip": true,
+   "page_sha256_kept": "caeb06f5d0785fba48c04cdb536db8a45ab89373d8ea1c3268560fb8edcfd735",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "2570f7bb8cb013b4c3f3e425754de90eb99e7d7ded73063d5da808d3f3f86579",
+   "title": "Community 2026 | Stack Overflow Developer Survey",
+   "url": "https://survey.stackoverflow.co/2026/community"
+  },
+  {
+   "chars_delivered": 6113,
+   "chars_kept": 5182,
+   "clip": true,
+   "page_chars_delivered": 168706,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "9987fce976e99bb45faccb55f6200f66043a8e1c0776af7e4a27fe5334849267",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "dd3fca08fe45b80d864c886596ff828b6d47d5400da09ef3fe8b4d8d1afae3d1",
+   "title": "Community data 2026 | Stack Overflow Developer Survey",
+   "url": "https://survey.stackoverflow.co/2026/community/data"
+  },
+  {
+   "chars_delivered": 4680,
+   "chars_kept": 3879,
+   "clip": true,
+   "published": "2025-05-28",
+   "sha256": null,
+   "sha256_kept": "c17e0acd8be7a79b4bef1be18c98564bed6b75cd87c6d10a98b15973efeaf68f",
+   "title": "Python Developers Survey 2024 Results - lp.jetbrains.com",
+   "url": "https://lp.jetbrains.com/python-developers-survey-2024"
+  },
+  {
+   "chars_delivered": 3898,
+   "chars_kept": 3488,
+   "clip": true,
+   "published": "2025-05-28",
+   "sha256": null,
+   "sha256_kept": "a33d8e0656473dde26bfee3248e39137bb32f8cccbf749257b3cab5351129a4e",
+   "title": "Python Developers Survey 2024 Results",
+   "url": "https://lp.jetbrains.com/python-developers-survey-2024?%5C_gl=1*1ohj2d6*%5C_gcl%5C_aw*R0NMLjE3NTQ5MjYxNTkuQ2owS0NRandxZWJFQmhEOUFSSXNBRlpNYmZ6NUlZZmZudjB4elh0YXZqVk5WUTYyY3JRM09GR3czUXhYUW5ENnZaazdwSUItUE44ZXVlNGFBa1luRUFMd193Y0I.*%5C_gcl%5C_au*MTczMjQ5NTYyNC4xNzUyNzU5NjY0*FPAU*MTczMjQ5NTYyNC4xNzUyNzU5NjY0*%5C_ga*MjA0NjM4MTA1Ny4xNzUyNzU5OTI1*%5C_ga%5C_9J976DJZ68*czE3NTYwOTgxNDkkbzUxJGcxJHQxNzU2MDk5MTg4JGo2MCRsMCRoMA.."
+  },
+  {
+   "chars_delivered": 1846,
+   "chars_kept": 1704,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "8c1c4224265a584cee0d26398212de16e7a9558000dec353c34d8364e444edf9",
+   "title": "A Survey on Online Learning Preferences for Computer Science and Programming",
+   "url": "https://www.computer.org/csdl/proceedings-article/icse-seet/2019/100000a170/1cJ1yuyewY8"
+  },
+  {
+   "chars_delivered": 4561,
+   "chars_kept": 4199,
+   "clip": true,
+   "published": "2024-12-16",
+   "sha256": null,
+   "sha256_kept": "44bebcfc36c6cd7a9153f1a3e083733e339138a45a0712d1b413dd0a8a135e94",
+   "title": "Computer Science Learning Curve Survey 2024 Report",
+   "url": "https://lp.jetbrains.com/cs-learning-curve-report-2024"
+  },
+  {
+   "chars_delivered": 4021,
+   "chars_kept": 3990,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "de9b820207ebe1ae08ae18a050993b460742594e2687adce6516d728e58bedd2",
+   "title": "SlashData's Developer Nation Survey",
+   "url": "https://www.developernation.net/developer-reports/dn29"
+  },
+  {
+   "chars_delivered": 6912,
+   "chars_kept": 5988,
+   "clip": true,
+   "published": "2026-03-04",
+   "sha256": null,
+   "sha256_kept": "0db922f6df42d708271841257cca74374fa2c658cb94e9efddea9b648ac69b55",
+   "title": "The experience gap: How developers’ priorities shift as they grow - The JetBrains Blog",
+   "url": "https://blog.jetbrains.com/platform/2026/03/the-experience-gap-how-developers-priorities-shift-as-they-grow"
+  },
+  {
+   "chars_delivered": 5176,
+   "chars_kept": 5062,
+   "clip": true,
+   "published": "2026-05-11",
+   "sha256": null,
+   "sha256_kept": "11dc5ce2cff74ca2e4be8500e7b1ecc9f4ab08c5e68772b95814422cf993513d",
+   "title": "\n\tThe 2026 Developer Insights Survey: The Report - SAP Community\n",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/the-2026-developer-insights-survey-the-report/ba-p/14391535"
+  }
+ ],
+ "latency_ms": 2533.2,
+ "notices": null,
+ "profile_sha256": "88308d01ed23b49ec569daa2ee71d3c899468937cb93d84db6f9d9f9cebfd885",
+ "question_id": "Q07",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2024-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "advanced",
+   "objective": "Find what developer surveys show about which written formats developers use to learn a new tool, such as official documentation, tutorials, blog posts, Stack Overflow, README files, and written guides compared with video. Top-ranking pages should be primary survey reports (for example Stack Overflow Developer Survey, JetBrains Developer Ecosystem, SlashData, GitHub Octoverse) or credible reporting on them. They should contain verifiable details: survey year, sample size, exact question wording, and percentages of developers using each written learning resource, with any breakdown by experience level or age.",
+   "search_queries": [
+    "developer survey learning new tool documentation tutorials",
+    "Stack Overflow survey developers learn new technology resources",
+    "developer survey written documentation versus video learning tool"
+   ],
+   "session_id": "sl-parallel.search-Q07-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "c9be7b53b96d44ccbc52af9308b02905",
+ "response": {
+  "chars": 53228,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:08:27.068078Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,235 @@
+{
+ "arm_id": "tavily.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 2,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 4.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   },
+   {
+    "request": {
+     "path": "/extract"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.032
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:15:08.189993Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2018,
+   "chars_kept": 2029,
+   "clip": false,
+   "page_chars_delivered": 1921,
+   "page_chars_kept": 1910,
+   "page_clip": true,
+   "page_sha256_kept": "cd1612cb4723ff1592efa42898c52d73355049402fffcb6484c45d7239939f76",
+   "post_step": "fetched",
+   "published": "2026-06-22",
+   "sha256": null,
+   "sha256_kept": "c81a4c228f1fd7390c4c3b1169e1f5e9e359a4303650d0a0a9d5ff8b9b7c7e25",
+   "title": "How Devtool Companies Measure Content ROI Beyond Pageviews",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews"
+  },
+  {
+   "chars_delivered": 1988,
+   "chars_kept": 1995,
+   "clip": false,
+   "page_chars_delivered": 1966,
+   "page_chars_kept": 1945,
+   "page_clip": true,
+   "page_sha256_kept": "98995788dea1a66698e46aceb5b0a53d5764d1931ab700c6f9674ad94d17329b",
+   "post_step": "fetched",
+   "published": "2026-01-09",
+   "sha256": null,
+   "sha256_kept": "e1e85a24f51200e1f9de08a31674dea1261f6960ab2c44cc56abcd6009ef60a6",
+   "title": "Metrics for DevRel: How to Measure the Success of Developer Relations Teams",
+   "url": "https://blog.stateshift.com/metrics-for-devrel"
+  },
+  {
+   "chars_delivered": 2196,
+   "chars_kept": 2215,
+   "clip": false,
+   "page_chars_delivered": 1841,
+   "page_chars_kept": 1835,
+   "page_clip": true,
+   "page_sha256_kept": "4938c6c276f33d925f1040b9b468a325b376e4c6cbb26b984839eeab642d3913",
+   "post_step": "fetched",
+   "published": "2026-11-11",
+   "sha256": null,
+   "sha256_kept": "57504eabf44f3ec3b84c5e8373dba3d54b5501eb6488c74680820b09f260106d",
+   "title": "DevRel metrics: how to measure developer relations ROI",
+   "url": "https://hackmamba.io/devrel/devrel-metrics"
+  },
+  {
+   "chars_delivered": 2422,
+   "chars_kept": 2439,
+   "clip": false,
+   "page_chars_delivered": 2027,
+   "page_chars_kept": 2023,
+   "page_clip": true,
+   "page_sha256_kept": "e14a0aac186d3ce8fe2d67f84cd5a194284de3037f87d56b4a1cef93e70c6c66",
+   "post_step": "fetched",
+   "published": "2026-03-22",
+   "sha256": null,
+   "sha256_kept": "d2fb33b3b0e4bd40782ebb555aec4e2068f3eed590ec0ac5994bd40f90a42499",
+   "title": "From tactics to strategy: the DevRel measurement gap",
+   "url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy"
+  },
+  {
+   "chars_delivered": 2130,
+   "chars_kept": 2146,
+   "clip": false,
+   "page_chars_delivered": 2075,
+   "page_chars_kept": 2070,
+   "page_clip": true,
+   "page_sha256_kept": "f6c477549ecf71d50fe6af2dd699457e204fb88210243f62140fec24f6d8360f",
+   "post_step": "fetched",
+   "published": "2026-10-19",
+   "sha256": null,
+   "sha256_kept": "18e59061049499c35d92a679f34121e74a32cf384a1715e7b0d326aac6c783b8",
+   "title": "B2B Developer Community and DevRel Research Guide | CleverX Blog",
+   "url": "https://cleverx.com/blog/b2b-developer-community-and-devrel-research-understanding-developer-audiences"
+  },
+  {
+   "chars_delivered": 1788,
+   "chars_kept": 1733,
+   "clip": true,
+   "page_chars_delivered": 2205,
+   "page_chars_kept": 2056,
+   "page_clip": true,
+   "page_sha256_kept": "04e9c6c0d9bde08615cf963028befc0d3d4cc6393782a1378d032aa69bc19f4d",
+   "post_step": "fetched",
+   "published": "2026-09-26",
+   "sha256": null,
+   "sha256_kept": "039f06fca0184521036e7c9916ebe2401bce3a3a1ca237522a3f7d1186c84ba3",
+   "title": "Developer Relations Strategy and Metrics Course | openskills.info",
+   "url": "https://openskills.info/it/developer-relations-strategy-and-metrics"
+  },
+  {
+   "chars_delivered": 721,
+   "chars_kept": 739,
+   "clip": false,
+   "page_chars_delivered": 2161,
+   "page_chars_kept": 2144,
+   "page_clip": true,
+   "page_sha256_kept": "471cf70d83c4589acebe4e886e9e372566999a564b7dcdd30ac59b3a56ba6efe",
+   "post_step": "fetched",
+   "published": "2026-01-17",
+   "sha256": null,
+   "sha256_kept": "edf58bfbb07e670a29a2b5e279a9c708b6fe65da02ffd9bf4301a66d73e1a09e",
+   "title": "Developer relations — Grokipedia",
+   "url": "https://grokipedia.com/page/Developer_relations"
+  },
+  {
+   "chars_delivered": 2274,
+   "chars_kept": 2273,
+   "clip": true,
+   "page_chars_delivered": 2227,
+   "page_chars_kept": 2215,
+   "page_clip": true,
+   "page_sha256_kept": "f712e26e999cc5080a02ccae8eb1dd2e44e9474c72b36e388cb28e88f341d45e",
+   "post_step": "fetched",
+   "published": "2026-01-06",
+   "sha256": null,
+   "sha256_kept": "967f2955b218abb45a16ccaa4a219e23bfa8ceac38c69e622d7f0090b7d78f31",
+   "title": "How do you measure Developer Advocacy? | Strategic Nerds",
+   "url": "https://www.strategicnerds.com/how-do-you-measure-developer-advocacy"
+  },
+  {
+   "chars_delivered": 1857,
+   "chars_kept": 1873,
+   "clip": false,
+   "page_chars_delivered": 2045,
+   "page_chars_kept": 2038,
+   "page_clip": true,
+   "page_sha256_kept": "c9d7d7bf52cb255d939f1dc6d3bcc18ea71a9ef522fd2ad4ff167001e56e5c1d",
+   "post_step": "fetched",
+   "published": "2025-02-08",
+   "sha256": null,
+   "sha256_kept": "45abc5dfa15032545996f2460d676c68f5b6f9dbcd9c8839c5a5095490ad7c24",
+   "title": "What is developer relations?",
+   "url": "https://developerrelations.com/guides/what-is-developer-relations"
+  },
+  {
+   "chars_delivered": 1814,
+   "chars_kept": 1829,
+   "clip": false,
+   "page_chars_delivered": 2212,
+   "page_chars_kept": 2197,
+   "page_clip": true,
+   "page_sha256_kept": "233e444d8c72bb4e94268ba43d7c8d2fc5291481cf41b88a6af27f4a3c3d0285",
+   "post_step": "fetched",
+   "published": "2026-01-07",
+   "sha256": null,
+   "sha256_kept": "d86f63b76cf72ea21c6051ff003b6aa42c9d748a98875a3d7d7d943d0b3a6643",
+   "title": "How to Think About Developer Relations Metrics And Measurement - Column",
+   "url": "https://columncontent.com/developer-relations-metrics-measurement"
+  }
+ ],
+ "latency_ms": 6231.6,
+ "notices": null,
+ "profile_sha256": "710734f27f7dd41f21807dad61ec39058ca7063d713f233de82ff9f4fa0aa217",
+ "question_id": "Q10",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What metrics have developer relations teams used to measure whether readers act on a technical article?",
+   "search_depth": "advanced",
+   "start_date": "2024-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search-Q10-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "f749ab82f46a4ef5afdeea260747e9ac",
+ "response": {
+  "chars": 22709,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:15:01.958375Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

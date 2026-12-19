@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: fetch_timeout",
+ "digest": "17289598399573a3",
+ "resolved_url": null,
+ "url": "https://business.adobe.com/blog/ai-content-review-workflow",
+ "verdicts": {
+  "Adobe describes connecting automated checks and human oversight through shared context (briefs, approved brand guidance, source assets, prior review decisions), with workflow management coordinating routing and handoffs, so reviewers focus judgment where it adds most value.": null,
+  "Adobe recommends documenting corrections, exceptions, and the reasoning behind key decisions to build institutional knowledge.": null,
+  "Adobe recommends traceability in review workflows, keeping a record of how AI-generated content was reviewed, approved, and published.": null,
+  "Adobe's first workflow step is to translate brand, compliance, and quality expectations into clear review standards; criteria can include factual accuracy, regulatory compliance, and brand alignment.": null,
+  "Adobe's guidance says traditional review wastes subject-matter expertise, since reviewers spend time on routine issues instead of decisions requiring judgment, context, and subject-matter expertise.": null,
+  "Adobe's workflow includes a step to classify content by risk, a basis for deciding which content gets deeper review.": null
+ },
+ "version": "insight-verify-v4"
+}

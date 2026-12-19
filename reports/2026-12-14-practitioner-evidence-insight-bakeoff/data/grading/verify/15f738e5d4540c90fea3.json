@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "95afd4cfe4f2ba5e",
+ "resolved_url": "https://www.theverge.com/2023/6/6/23750761/cnet-ai-generated-stories-policy-update",
+ "url": "https://www.theverge.com/2023/6/6/23750761/cnet-ai-generated-stories-policy-update",
+ "verdicts": {
+  "CNET added an editor's note to updated stories stating that an earlier version was AI-assisted and the current version was substantially updated by a staff writer.": 1,
+  "CNET issued corrections on more than half of the more than 70 AI-generated stories it published over several months.": 1,
+  "CNET went back and updated dozens of previously published AI-generated stories that had triggered backlash in January 2023.": 1,
+  "Some of CNET's corrected AI-assisted stories contained factual errors, while others were updated to replace phrases that were not entirely original, suggesting possible plagiarism.": 1
+ },
+ "version": "insight-verify-v4"
+}

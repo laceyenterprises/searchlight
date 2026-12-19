@@ -1,0 +1,12 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "ed100654ba415f7d",
+ "resolved_url": "https://blog.stateshift.com/devrel-roi-metrics-how-to-measure-communitys-business-value/",
+ "url": "https://blog.stateshift.com/devrel-roi-metrics-how-to-measure-communitys-business-value/",
+ "verdicts": {
+  "Stateshift cites DMA that 89% of DevRel teams struggle to prove ROI with traditional metrics.": null,
+  "Stateshift cites Markepear that 76% of developer-focused companies struggle with multi-touch attribution.": null,
+  "Stateshift lists content-to-product conversion rate, by content type and channel, as an executive report metric.": null
+ },
+ "version": "insight-verify-v4"
+}

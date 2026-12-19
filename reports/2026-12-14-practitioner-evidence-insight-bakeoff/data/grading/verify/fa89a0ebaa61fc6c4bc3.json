@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "5063a045f5483cc8",
+ "resolved_url": "https://arxiv.org/html/2601.07006v1",
+ "url": "https://arxiv.org/html/2601.07006v1",
+ "verdicts": {
+  "Prior approaches to LLM uncertainty used token-level entropy and log-probability thresholds, ensemble-based sampling, and self-expressed confidence.": 1,
+  "The LLM Performance Predictors paper frames the choice of whether to trust an LLM's judgment or escalate to a human reviewer as an uncertainty estimation problem.": 1,
+  "The authors argue that existing LLM uncertainty metrics do not capture the economic value of moderation failure in content moderation.": 1,
+  "The authors formulate escalation as a cost minimization problem that balances the cost of misclassification against the cost of human review.": 1,
+  "The authors train a dedicated meta-model (LLM Performance Predictors) on LLM output signals: log-probabilities, entropy, and uncertainty attribution indicators.": 1,
+  "The paper's authors use a cost-aware threshold policy: a prediction is trusted if the meta-model score is at or above a threshold τ, and otherwise it is escalated to human review.": 1
+ },
+ "version": "insight-verify-v4"
+}

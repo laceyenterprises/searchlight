@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "search": {
+       "neural": 0.007
+      },
+      "total": 0.007
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.007
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:07:53.041403Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 8553,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-07-10",
+   "sha256": null,
+   "sha256_kept": "5192d8931063c915d1c8a84b02da72219fb51c692d8486f18aa8748125022e41",
+   "title": "2025 Docker State of App Dev: Key Insights Revealed",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/"
+  },
+  {
+   "chars_delivered": 6254,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-06",
+   "sha256": null,
+   "sha256_kept": "6623951754ba1999daf59b843635d371c74dd088cbe272af4bcc06e9c0a7da96",
+   "title": "The results of the 2026 Developer Survey are here!",
+   "url": "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/"
+  },
+  {
+   "chars_delivered": 6251,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-09",
+   "sha256": null,
+   "sha256_kept": "081c511c77cfc35b93135472aafb88477fd15fb5b3049b4cff10d7a2428c3866",
+   "title": "What Is Developer Marketing? A Devtool Strategy Guide",
+   "url": "https://www.studio1hq.com/blog/what-is-developer-marketing"
+  },
+  {
+   "chars_delivered": 5229,
+   "chars_kept": 5066,
+   "clip": true,
+   "published": "2026-06-01",
+   "sha256": null,
+   "sha256_kept": "dd9b78514c904dd8858f6037c0474b6a0542e20e322bab5e76e7194344d84476",
+   "title": "The 2026 state of developer adoption | SlashData",
+   "url": "https://www.slashdata.co/research/the-2026-state-of-developer-adoption"
+  },
+  {
+   "chars_delivered": 8783,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-11",
+   "sha256": null,
+   "sha256_kept": "e5ed5aefe54b71be84c94aa8ae24afedb26d2d945fd149b0f85c62bc0f0192a5",
+   "title": "The 2026 Developer Insights Survey: The Report - SAP Community",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/the-2026-developer-insights-survey-the-report/ba-p/14391535"
+  },
+  {
+   "chars_delivered": 2955,
+   "chars_kept": 2593,
+   "clip": true,
+   "published": "2026-11-05",
+   "sha256": null,
+   "sha256_kept": "a136c460b66712a7f16edcf4ea5489529366c8e76fadf6de7cac7c9ea80b33c1",
+   "title": "Stack Overflow survey finds AI tools second for learning to code | The Yoink Report",
+   "url": "https://codeyoink.com/news/stack-overflow-survey-learning-to-code"
+  },
+  {
+   "chars_delivered": 7015,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-19",
+   "sha256": null,
+   "sha256_kept": "470e033b2e4b66dc73438679196249cb756937a4ce62ecd1b06e5c04b8021a0b",
+   "title": "40+ Developer Marketing Statistics for 2026, Freshly Verified",
+   "url": "https://devmarklab.com/blog/developer-marketing-statistics-2026/"
+  },
+  {
+   "chars_delivered": 6041,
+   "chars_kept": 4244,
+   "clip": true,
+   "published": "2024-12-19",
+   "sha256": null,
+   "sha256_kept": "98c089c1e42ba4daa48cd13132e660c837b7ef4259bb4393f66abccfd1c86048",
+   "title": "Investigating Developers' Preferences for Learning and Issue Resolution Resources in the ChatGPT Era",
+   "url": "https://ieeexplore.ieee.org/document/10795042"
+  },
+  {
+   "chars_delivered": 7098,
+   "chars_kept": 5942,
+   "clip": true,
+   "published": "2026-09-10",
+   "sha256": null,
+   "sha256_kept": "fd1d05f365d7e72fc0f769c7c0a806b8648021c2347f10e207dbf3bed7187b56",
+   "title": "How developers discover and adopt new tools | CodeTrendy",
+   "url": "https://codetrendy.com/blog/how-developers-discover-new-tools"
+  },
+  {
+   "chars_delivered": 6861,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-11-06",
+   "sha256": null,
+   "sha256_kept": "ee551ec08e4ddc0f6889020918cd8b860b96cfd87268d72815a8ac9f0a4dda05",
+   "title": "What 202 Open Source Developers Taught Us About Tool Adoption",
+   "url": "https://www.catchyagency.com/post/what-202-open-source-developers-taught-us-about-tool-adoption"
+  }
+ ],
+ "latency_ms": 1077.2,
+ "notices": null,
+ "profile_sha256": "80bc527984bc4ad61c5d872777fcdc4232061bec05f3ea4eb22bef1892a5ed1e",
+ "question_id": "Q07",
+ "request": {
+  "body": {
+   "contents": {
+    "highlights": {
+     "dynamic": true
+    },
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "query": "What do developer surveys show about which written formats developers use to learn a new tool?",
+   "startPublishedDate": "2024-12-14T00:00:00.000Z",
+   "type": "auto"
+  },
+  "headers": {
+   "Exa-Beta": "dynamic-highlights-2026-08-28",
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "2f31806005dd43d8b75b79685b3be394",
+ "response": {
+  "chars": 71424,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:07:51.964213Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

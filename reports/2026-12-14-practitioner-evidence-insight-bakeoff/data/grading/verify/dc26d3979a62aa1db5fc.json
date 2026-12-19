@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "2b8114cc76952a1b",
+ "resolved_url": "https://agenciaefe.es/wp-content/uploads/2026/07/Guia-editorial-IA-Agencia-EFE-v2.pdf",
+ "url": "https://agenciaefe.es/wp-content/uploads/2026/07/Guia-editorial-IA-Agencia-EFE-v2.pdf",
+ "verdicts": {
+  "For trend monitoring, the EFE guide requires that any event detected by AI tools be verified by an EFE reporter, taking AI bias into account.": 1,
+  "The EFE guide prohibits using AI to generate synthetic informational content that could be mistaken for reality.": 1,
+  "The EFE guide requires a designated editorial figure to be accountable for overseeing the implementation and ongoing use of AI for informational purposes.": 1,
+  "The EFE guide requires human editorial supervision and approval of AI use, proportionate to the nature of the use.": 1,
+  "The EFE guide requires that all AI-generated or AI-assisted content go through the same rigorous verification processes as other EFE content.": 1,
+  "The EFE guide requires that any AI use be consistent with the Libro de estilo and Estatuto de redacción, including impartiality, accuracy and fact verification.": 1,
+  "The EFE guide specifies a voluntary AI disclosure formula for AI-assisted content: assisted by AI and supervised by an EFE journalist.": 1,
+  "The EFE guide states that the journalist or editor keeps control and is ultimately responsible for AI-assisted published content, not the machine.": 1
+ },
+ "version": "insight-verify-v4"
+}

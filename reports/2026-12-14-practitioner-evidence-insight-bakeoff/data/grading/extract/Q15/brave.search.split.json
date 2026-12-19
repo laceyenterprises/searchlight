@@ -1,0 +1,547 @@
+{
+ "arm_id": "brave.search.split",
+ "cell_sha": "7244e1eb01813404",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "collectively generated 6 booked discovery calls across the account group over the 60 days",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Digital Minds Solutions' 60-day experiment across 8 client accounts found thought leadership posts collectively generated 6 booked discovery calls over the 60 days.",
+   "url": "https://digitalmindssolution.com/blog-linkedin-b2b",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Add a required, open-text field to your \"Book a Demo\" form that asks: **\"How did you exactly hear about us?\"**",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sotros recommends that B2B teams add a required open-text \"How did you exactly hear about us?\" field to demo forms to surface dark social and word-of-mouth sources that software attribution misses.",
+   "url": "https://sotrosinfotech.com/blog/dark-social-attribution-b2b-saas-measurement/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "95% of “hidden” decision-makers say strong thought leadership makes them more receptive to sales and marketing outreach",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Edelman-LinkedIn's 2025 report found 95% of hidden decision-makers say strong thought leadership makes them more receptive to sales and marketing outreach.",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The most headline-grabbing figure was the generation of **$2.4 million in new, qualified sales pipeline opportunities**.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A B2B consulting firm reported generating $2.4 million in new, qualified sales pipeline from a thought-leadership program built around a gated original-research report.",
+   "url": "https://leadgenerationdubai.ae/unlocking-a-2-4m-pipeline-b2b-consultings-content-thought-leadership-secret/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It requires a structured omnichannel attribution model that connects anonymous engagement, self-reported intent, and downstream CRM outcomes into one consistent measurement system.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The source's recommended measurement approach for dark social is a structured omnichannel attribution model that connects anonymous engagement, self-reported intent, and downstream CRM outcomes into one system.",
+   "url": "https://www.sotaventomedios.com/omnichannel-attribution-how-to-prove-the-roi-of-your-dark-social-presence/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "93% of B2B marketers using original research based content feel that it is effective at driving engagement and lead**s. 48% feel it is very effective.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the TopRank Marketing/Ascend2 survey, 93% of B2B marketers using original research-based content said it is effective at driving engagement and leads, and 48% said it is very effective.",
+   "url": "https://www.toprankmarketing.com/blog/b2b-thought-leadership-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Total ad spend: $8,000. Pipeline generated: $700,000. Closed-won revenue: $400,000.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Goldcast ran thought leader ads on LinkedIn using posts from four real product users, paid $500-$1,000 each, and reported $700,000 pipeline and $400,000 closed-won revenue from $8,000 ad spend (paid promotion, not purely organic).",
+   "url": "https://exitfive.com/newsletter/5-b2b-ad-campaigns-that-actually-worked/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "HubSpot credited web search with 78% of conversions, while buyers credited it with 12%.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Refine Labs found HubSpot attributed 78% of conversions to web search, while buyers' self-reports credited web search with only 12%.",
+   "url": "https://www.understoryagency.com/blog/orchestrating-dark-social-attributable-pipeline",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "only around 22% of B2B marketers rate their content marketing as very or extremely successful, and the most common reason cited for underperformance is a lack of clear goals",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source reports that only around 22% of B2B marketers rate their content marketing as very or extremely successful, with lack of clear goals the most common reason for underperformance.",
+   "url": "https://www.thegrowthsyndicate.com/resources/b2b-marketing-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The video creative ran at roughly **20% click-through**, against the roughly **1%** click-through we set as the bar on LinkedIn.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "RB2B's LinkedIn thought-leader ads program, built from CEO Adam Robinson's existing organic posts, produced video creative with roughly 20% click-through versus the roughly 1% bar Understory Agency set for LinkedIn.",
+   "url": "https://www.understoryagency.com/blog/rb2b-thought-leader-ads-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "averaged a 3.2% engagement rate across all 8 accounts, 2.4 inbound direct messages per post",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Thought leadership posts averaged a 3.2% engagement rate and 2.4 inbound direct messages per post across the 8 accounts.",
+   "url": "https://digitalmindssolution.com/blog-linkedin-b2b",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This self-reported data will immediately prove that your podcasts, social media, and community efforts are driving high-intent revenue.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sotros says self-reported attribution data will show that podcasts, social media, and community efforts drive high-intent revenue.",
+   "url": "https://sotrosinfotech.com/blog/dark-social-attribution-b2b-saas-measurement/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "86% of decision-makers would likely invite that producer into an RFP. Only 38% of producers expect their thought leadership to earn an RFP invitation.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the Edelman-LinkedIn 2024 report, 86% of decision-makers said they would likely invite a consistent, high-quality thought leadership producer into an RFP, while only 38% of producers expected thought leadership to earn an RFP invitation.",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Their strategy was built on a foundation of original, data-driven research.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The consulting firm's thought-leadership engine centered on original, data-driven research compiled into a gated report that converted anonymous visitors into leads.",
+   "url": "https://leadgenerationdubai.ae/unlocking-a-2-4m-pipeline-b2b-consultings-content-thought-leadership-secret/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Last-click will often assign all value to direct traffic or branded search, even though the original spark came from content distributed in an untracked environment.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Last-click attribution tends to assign value to direct traffic or branded search, creating systematic bias against upper-funnel and peer-sharing channels such as organic social posts shared privately.",
+   "url": "https://www.sotaventomedios.com/omnichannel-attribution-how-to-prove-the-roi-of-your-dark-social-presence/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "73% who frequently collaborate with influencers report their research-based content as very effective at driving engagement and leads** vs. just 29% of everyone else.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "73% of B2B marketers who frequently collaborate with influencers reported their research-based content as very effective at driving engagement and leads, versus 29% of everyone else.",
+   "url": "https://www.toprankmarketing.com/blog/b2b-thought-leadership-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "paid them $500 to $1,000 each to post about it in their own words, and then ran those posts as thought leader ads against a tight list of target accounts.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Goldcast's campaign paid four genuine product users to post about it in their own words, then promoted those posts as thought leader ads to target accounts.",
+   "url": "https://exitfive.com/newsletter/5-b2b-ad-campaigns-that-actually-worked/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Dark social received roughly 0% of the software attribution but accounted for 98% of closed-won revenue in self-report.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In Refine Labs' comparison, dark social received roughly 0% of software-based attribution but accounted for 98% of closed-won revenue in self-reported attribution.",
+   "url": "https://www.understoryagency.com/blog/orchestrating-dark-social-attributable-pipeline",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A 3.4% engagement rate on LinkedIn is considered strong for a B2B brand.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A 3.4% LinkedIn engagement rate is considered strong for a B2B brand.",
+   "url": "https://www.thegrowthsyndicate.com/resources/b2b-marketing-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Blended cost per free signup came in at roughly **$22**, against the **$50 to $100** range we treat as the category norm.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "RB2B's blended cost per free signup from the thought-leader ads program was roughly $22, against a $50 to $100 range Understory Agency treats as the category norm.",
+   "url": "https://www.understoryagency.com/blog/rb2b-thought-leader-ads-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Zero booked meetings directly attributed to promotional content in the 60-day window.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Promotional posts produced zero booked meetings directly attributed to them in the 60-day window, with near-zero inbound messages and a 0.6% average engagement rate.",
+   "url": "https://digitalmindssolution.com/blog-linkedin-b2b",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "your software attribution might not spike—but your overall inbound pipeline, direct traffic, and total revenue will increase.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sotros states that after launching an organic LinkedIn strategy and podcast tour, software-attributed leads may not spike, but overall inbound pipeline, direct traffic, and total revenue will increase.",
+   "url": "https://sotrosinfotech.com/blog/dark-social-attribution-b2b-saas-measurement/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "79% are more likely to champion an RFP proposal from a consistent producer",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the 2025 Edelman-LinkedIn report, 79% of hidden decision-makers are more likely to champion an RFP proposal from a consistent thought leadership producer.",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The quality of incoming leads improved dramatically.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The consulting firm said lead quality improved dramatically, so the sales team stopped wasting time on unproductive conversations and spoke with prospects who had educated themselves through the report.",
+   "url": "https://leadgenerationdubai.ae/unlocking-a-2-4m-pipeline-b2b-consultings-content-thought-leadership-secret/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A prospect may read a LinkedIn post, receive the link in a group message, return directly to the site later, and then convert after a sales call.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The source describes a typical B2B journey where a prospect reads a LinkedIn post, receives the link in a group message, returns directly, and converts after a sales call, which last-click misattributes.",
+   "url": "https://www.sotaventomedios.com/omnichannel-attribution-how-to-prove-the-roi-of-your-dark-social-presence/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "97% of B2B marketers say thought leadership is critical to full-funnel success**, and yet only 43% extend it beyond acquisition to engage and retain customers post-sale.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "97% of surveyed B2B marketers said thought leadership is critical to full-funnel success, but only 43% extend it beyond acquisition to engage and retain customers post-sale.",
+   "url": "https://www.toprankmarketing.com/blog/b2b-thought-leadership-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "34% increase in net new traffic, 22% increase in demo requests, and 41% more pipeline month over month.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Vector's surround sound campaign, which included LinkedIn thought leader ads alongside CTV, YouTube and brand solution ads, reported a 41% pipeline increase month over month and 22% more demo requests.",
+   "url": "https://exitfive.com/newsletter/5-b2b-ad-campaigns-that-actually-worked/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They may encounter a founder's post or hear a podcast recommendation. A colleague may also send a screenshot. The eventual website visit reveals little about those earlier interactions.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Buyers may encounter a founder's post before visiting the site, but the eventual website visit reveals little about that earlier interaction, so organic posts' influence is largely untracked.",
+   "url": "https://www.understoryagency.com/blog/orchestrating-dark-social-attributable-pipeline",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn's own data shows that thought leadership influences buying decisions and that branded discovery carries far more commercial value than generic reach.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "LinkedIn's own data is cited as showing that thought leadership influences buying decisions, with branded discovery carrying more commercial value than generic reach.",
+   "url": "https://www.thegrowthsyndicate.com/resources/b2b-marketing-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "At 22 days in, the program had produced **98 click conversions**, and the ads had collected **100+ comments**.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "22 days into the RB2B program, it had produced 98 click conversions, and the ads had collected more than 100 comments.",
+   "url": "https://www.understoryagency.com/blog/rb2b-thought-leader-ads-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Data-led posts** generated the highest average engagement rate at 4.1%",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Data-led posts had the highest average engagement rate (4.1%) of the content types tested.",
+   "url": "https://digitalmindssolution.com/blog-linkedin-b2b",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Research from Rand Fishkin and SparkToro estimates that 60-80% of B2B purchase influence happens through dark social channels.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sotros cites Rand Fishkin and SparkToro as estimating that 60-80% of B2B purchase influence happens through dark social channels.",
+   "url": "https://sotrosinfotech.com/blog/dark-social-attribution-b2b-saas-measurement/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "More than 75% say a piece of thought leadership led them to research a product or service they had not been considering.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the Edelman-LinkedIn 2024 report, more than 75% of respondents said a piece of thought leadership led them to research a product or service they had not been considering.",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Through organic posts, they teased key statistics and compelling findings from the report, driving curiosity and directing followers to the download page.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The consulting firm promoted its report through organic LinkedIn posts that teased key statistics, alongside paid LinkedIn ads, email, sales outreach and partner channels, so the results were not from organic posts alone.",
+   "url": "https://leadgenerationdubai.ae/unlocking-a-2-4m-pipeline-b2b-consultings-content-thought-leadership-secret/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Add a concise intake question on forms and in SDR qualification calls, such as: What prompted you to reach out today?",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The source recommends adding self-reported attribution questions on forms and in SDR qualification calls to validate analytics for dark social influence.",
+   "url": "https://www.sotaventomedios.com/omnichannel-attribution-how-to-prove-the-roi-of-your-dark-social-presence/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "78% of B2B marketers surveyed say interactive and experiential content increases repeat engagement,** but only 33% regularly build it into their campaigns.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The survey found 78% of B2B marketers say interactive and experiential content increases repeat engagement, but only 33% regularly build it into campaigns.",
+   "url": "https://www.toprankmarketing.com/blog/b2b-thought-leadership-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Four of the five live-session examples above involve content from actual humans",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source's takeaway notes that four of five live-session campaigns relied on content from real humans, such as thought leader ads from real LinkedIn profiles.",
+   "url": "https://exitfive.com/newsletter/5-b2b-ad-campaigns-that-actually-worked/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Consistency matters because buyers may encounter several posts before forwarding one internally or visiting the site directly.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Understory recommends consistent founder and exec LinkedIn posting because buyers may see several posts before forwarding one internally or visiting the site directly.",
+   "url": "https://www.understoryagency.com/blog/orchestrating-dark-social-attributable-pipeline",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Consistent thought leadership compounds, building the familiarity that makes a brand the first one a buyer thinks of when a need finally surfaces.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Thought leadership is described as compounding over time and having a measurable downstream effect on brand familiarity, though no qualified-lead figures are given.",
+   "url": "https://www.thegrowthsyndicate.com/resources/b2b-marketing-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Adam Robinson sent over a document of his 25 best organic posts, and that document was the entire creative inventory for the program.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The entire creative inventory for RB2B's paid program was a document of Adam Robinson's 25 best organic posts; no new creative was produced for launch.",
+   "url": "https://www.understoryagency.com/blog/rb2b-thought-leader-ads-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "averaging 34 comments per post — and the highest inbound connection request rate",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Personal story posts averaged 34 comments per post and had the highest inbound connection request rate.",
+   "url": "https://digitalmindssolution.com/blog-linkedin-b2b",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| % of leads citing dark social | HDYHAU form | 30-50% |",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sotros sets a target of 30-50% of leads citing dark social in the how-did-you-hear-about-us form responses.",
+   "url": "https://sotrosinfotech.com/blog/dark-social-attribution-b2b-saas-measurement/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "81% say they can quantify the value.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Promise and Peril (APQC, February 2026) found 81% of executives say they can quantify the value of thought leadership.",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The sales team spent countless hours sifting through unqualified leads, trying to find the few golden nuggets hidden within.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Before the program, the consulting firm's lead generation produced many contacts of poor quality, and the sales team spent many hours sifting through unqualified leads.",
+   "url": "https://leadgenerationdubai.ae/unlocking-a-2-4m-pipeline-b2b-consultings-content-thought-leadership-secret/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If private sharing of a thought leadership asset leads to more searches for your company, product, or named executive, that is a measurable proxy for influence.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Branded search lift is cited as a measurable proxy for influence from privately shared thought leadership content.",
+   "url": "https://www.sotaventomedios.com/omnichannel-attribution-how-to-prove-the-roi-of-your-dark-social-presence/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "32% of professionals now discover thought leadership through GenAI tools",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "32% of professionals now discover thought leadership through GenAI tools, according to the report.",
+   "url": "https://www.toprankmarketing.com/blog/b2b-thought-leadership-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ran those posts as thought leader ads against a tight list of target accounts.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source reports no figures on qualified leads from purely organic thought-leadership posts; the thought leader examples cited involved paid promotion.",
+   "url": "https://exitfive.com/newsletter/5-b2b-ad-campaigns-that-actually-worked/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Treat self-report as a directional signal that tells you where to look, then triangulate.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Self-reported attribution is described as a directional signal with limitations (forgotten or vague answers), and should be triangulated rather than treated as proof of causation.",
+   "url": "https://www.understoryagency.com/blog/orchestrating-dark-social-attributable-pipeline",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "engagement and thought leadership pay off slowly, since their job is to plant familiarity that surfaces months later when a need appears.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Engagement and thought leadership are said to pay off slowly, planting familiarity that surfaces months later when a need appears.",
+   "url": "https://www.thegrowthsyndicate.com/resources/b2b-marketing-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Blended cost per free signup settled at roughly **$22**, with click-through-only signups at roughly **$57**.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "RB2B's click-through-only signups cost roughly $57 each, compared with the roughly $22 blended cost per free signup.",
+   "url": "https://www.understoryagency.com/blog/rb2b-thought-leader-ads-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "averaged 2.8% engagement and showed the highest save rate",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Educational how-to posts averaged 2.8% engagement and had the highest save rate, which the authors say leads to inquiries months later from quiet followers.",
+   "url": "https://digitalmindssolution.com/blog-linkedin-b2b",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "40% weight to self-reported attribution (HDYHAU)\n- 40% weight to multi-touch software attribution (UTM, cookie-based)\n- 20% weight to qualitative sales feedback",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sotros proposes a weighted attribution model: 40% self-reported, 40% multi-touch software attribution, and 20% qualitative sales feedback.",
+   "url": "https://sotrosinfotech.com/blog/dark-social-attribution-b2b-saas-measurement/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Only 15% of decision-makers rate most of the thought leadership they read as very good or excellent.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Edelman-LinkedIn 2024 found only 15% of decision-makers rate most thought leadership they read as very good or excellent.",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They partnered with other respected, non-competing organizations in their industry.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The consulting firm used co-marketing with non-competing partners who promoted the report to their own audiences in exchange for co-branding and access to leads, extending its reach.",
+   "url": "https://leadgenerationdubai.ae/unlocking-a-2-4m-pipeline-b2b-consultings-content-thought-leadership-secret/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sales-reported influence rate from private sharing or forwarded resources.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The source lists metrics for evaluating content-driven influence, including sales-reported influence rate from private sharing and opportunity creation rate tied to content-assisted accounts.",
+   "url": "https://www.sotaventomedios.com/omnichannel-attribution-how-to-prove-the-roi-of-your-dark-social-presence/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Marketers cite measurement gaps, resource constraints, and weak cross-team collaboration as top causes of underperformance.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Marketers cited measurement gaps, resource constraints and weak cross-team collaboration as top causes of underperformance in proving content and thought leadership ROI; the excerpt gives no figure for qualified leads from organic posts.",
+   "url": "https://www.toprankmarketing.com/blog/b2b-thought-leadership-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Paid amplification of a founder's organic post can extend its reach without making the message look like a conventional company ad.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Understory suggests amplifying founder organic posts that already express a clear point of view with Thought Leader Ads, which can extend reach without looking like a conventional company ad.",
+   "url": "https://www.understoryagency.com/blog/orchestrating-dark-social-attributable-pipeline",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Leads from organic traffic also tend to be better qualified leads, because they arrive through problem-aware searches rather than interruption.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Organic search leads in B2B tend to be better qualified, arriving through problem-aware searches; organic search converts at roughly 2.6% per Ruler Analytics.",
+   "url": "https://www.thegrowthsyndicate.com/resources/b2b-marketing-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RB2B started 2024 with no paid media of any kind and a founder whose LinkedIn posts were already outperforming his own expectations.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Before paid promotion, RB2B's founder's organic LinkedIn presence was already performing better than he expected, and RB2B had no paid media at the start of 2024.",
+   "url": "https://www.understoryagency.com/blog/rb2b-thought-leader-ads-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "All accounts were managed by founders or senior executives posting from personal profiles, not company pages.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The experiment covered 8 client accounts (B2B SaaS, professional services, digital marketing agencies) managed by founders or senior executives posting from personal profiles.",
+   "url": "https://digitalmindssolution.com/blog-linkedin-b2b",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q15"
+}

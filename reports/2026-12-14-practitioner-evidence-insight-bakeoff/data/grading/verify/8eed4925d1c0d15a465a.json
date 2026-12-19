@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "d5ef3712a5bfc185",
+ "resolved_url": "https://arxiv.org/abs/2610.20634",
+ "url": "https://arxiv.org/abs/2610.20634",
+ "verdicts": {
+  "arXiv 2610.20634 found Jev admitted 23.2% of claims annotators marked unsupported, versus 14.1% for the frontier model.": 1,
+  "arXiv 2610.20634 found Jev and the frontier LLM disagreed on 15.2% of claims.": 1,
+  "arXiv 2610.20634 found a random-escalation baseline at the same budget did about as well as the confidence-based cascade.": 1,
+  "arXiv 2610.20634 reports a cascade scoring 74.10 at USD 2.92 per 1,000 claims versus 73.83 at USD 8.93 for the frontier model alone.": 1,
+  "arXiv 2610.20634 tested on 495 human-labelled LLM-AggreFact claims, finding the non-generative verifier Jev statistically indistinguishable in accuracy (−0.56 points) from a frontier LLM at about 187 times less cost.": 1
+ },
+ "version": "insight-verify-v4"
+}

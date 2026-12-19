@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "3561129d7ccda510",
+ "resolved_url": "https://www.3dissue.com/ethical-ai-for-editors-fact-checking-bias-controls-and-attribution/",
+ "url": "https://www.3dissue.com/ethical-ai-for-editors-fact-checking-bias-controls-and-attribution/",
+ "verdicts": {
+  "3D Issue's guidance says that for every fact in an AI-assisted piece editors should check at least two independent, reputable sources and record URLs and access dates in project notes.": 1,
+  "The guidance requires an audit trail: key prompts and significant AI outputs must be logged for every piece that involved AI.": 1,
+  "The guidance requires extra sign-off by a subject expert and/or senior editor before release for sensitive or high-impact pieces.": 1,
+  "The guidance requires removing hallucinated content: fake reports, spurious statistics, or invented quotes that cannot be traced to a real document must be cut.": 1,
+  "The guidance says planning documents should include a field declaring whether AI was used, how, and for what purpose.": 1,
+  "The guidance sets a rule that uncited, AI-originated facts must never reach publication, and that a human editor must verify all data from reputable, independent sources.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "90a2535de14fb7b2",
+ "resolved_url": "https://nikoalho.fi/writing/ai-writer-brief-templates/",
+ "url": "https://nikoalho.fi/writing/ai-writer-brief-templates",
+ "verdicts": {
+  "A practitioner AI-writer brief template lists acceptance criteria as the eighth of eight required brief fields.": 1,
+  "The brief template's author argues that a brief without acceptance criteria is merely a creative writing prompt, not a content pipeline.": 1,
+  "The nikoalho.fi brief template's acceptance criteria include a length range of 1,800 to 2,400 words, a passing banned-words scan, entity coverage of 6 of 6, and a pass on eval rubric v3.": 1,
+  "The same brief requires at least three verifiable numbers per H2 section, at least one named case study, and at least two outbound citations to primary sources.": 1
+ },
+ "version": "insight-verify-v4"
+}

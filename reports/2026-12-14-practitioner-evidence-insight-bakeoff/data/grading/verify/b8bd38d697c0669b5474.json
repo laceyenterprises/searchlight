@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "2d3585374909e3c7",
+ "resolved_url": "https://chicong115.com/blog/knowledge-decay-20261013",
+ "url": "https://chicong115.com/blog/knowledge-decay-20261013",
+ "verdicts": {
+  "A newer decision on the same topic is the trigger for marking a reversed decision (e.g. an ADR) stale; the documented fix is an explicit superseded_by link and a graveyard entry.": 1,
+  "For drifted runbooks, the post proposes review_by dates plus a check of the doc's review date against recent commits to the code paths it mentions; changes to the referenced code, infra or config since the last review signal staleness.": 1,
+  "Phrases such as 'temporary', 'for now', 'workaround' and 'until we' in docs are a detection signal for temporary workarounds that outlived their intent.": 1,
+  "Terms that appear in docs but no longer appear in the codebase or service catalog signal renamed systems; the fix is a query-time alias map plus bulk edits.": 1,
+  "The Chi Cong post describes a weekly CI-scheduled freshness job that automatically sets knowledge-base entries with no owner to status 'deprecated' and notifies a hygiene channel.": 0,
+  "The post recommends machine-readable freshness/validity metadata (status, supersession, review dates, ownership) on every document, inherited by chunks at indexing time so it can be used as a filter field in the vector store.": 1
+ },
+ "version": "insight-verify-v4"
+}

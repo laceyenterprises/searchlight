@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "c0504dc48eab5a98",
+ "resolved_url": "https://www.sprinklr.com/stories/umniah/",
+ "url": "http://www.sprinklr.com/stories/umniah",
+ "verdicts": {
+  "Umniah reports 89% faster first response time and 91% lower average handling time after deploying the AI chatbot.": 1,
+  "Umniah's Sprinklr-powered AI chatbot cut average handling time from around 53 minutes with the old chatbot to around five minutes, a 91% improvement.": 1,
+  "Umniah's chatbot efficiency (share of chats not handed to a live agent) rose from 55% to 80%, and agent handovers fell 53%.": 1,
+  "Umniah's previous non-AI chatbot had a 55% efficiency rate, meaning 45% of chats were still transferred to live agents.": 1,
+  "Umniah's response times improved by 89% after implementing the Sprinklr AI chatbot.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,79 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "cell_sha": "5f4c699569e5bade",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "The objective of the AI disclosure statement is to provide full transparency as to the type and extent of AI use during the preparation of the work.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Current Issues in Auditing Guide for Authors states that the objective of its AI disclosure statement is to provide full transparency about the type and extent of AI use during preparation of the work.",
+   "url": "https://aaahq.org/Research/Journals/Current-Issues-in-Auditing/Guide-for-Authors",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "An AI-assisted audit of 2.5 million biomedical papers identified nearly 3,000 publications containing fake citations",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "An AI-assisted audit of 2.5 million biomedical papers identified nearly 3,000 publications containing fake citations.",
+   "url": "https://www.facebook.com/physorg/posts/an-ai-assisted-audit-of-25-million-biomedical-papers-identified-nearly-3000-publ/1450692367086147/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-assisted writing should be reviewed for changes in factual meaning, certainty, causality, and methodological description.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The guide advises that AI-assisted writing should be reviewed for changes in factual meaning, certainty, causality, and methodological description, but it provides no share of AI-assisted articles requiring factual corrections.",
+   "url": "https://manuelgarcia.info/guides/research/guide/ai-error-research-record-correction",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Only 1.7% of articles at papers with circulation of more than 100,000 were partially or fully AI-generated.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "At U.S. newspapers with circulation above 100,000, only 1.7% of articles were found to be partially or fully AI-generated.",
+   "url": "https://today.umd.edu/report-ai-use-in-newspapers-is-widespread-uneven-and-rarely-disclosed",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Honesty: Fact-check AI-generated content to prevent the spread of misinformation or fabricated information",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The PRSA guidance 'The Ethical Use of AI' says that, under the Code of Ethics value of honesty, public relations practitioners should fact-check AI-generated content to prevent the spread of misinformation or fabricated information.",
+   "url": "https://www.prsa.org/docs/default-source/about/ethics/ethicaluseofai.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Corrections are needed for errors of fact that",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The ICMJE Recommendations state that corrections are needed for errors of fact, but the supplied excerpt gives no share of AI-assisted articles requiring corrections.",
+   "url": "https://www.icmje.org/icmje-recommendations.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: connection_failed",
+   "quote": "actively reviewing all our AI-assisted pieces to make sure no further inaccuracies made it through the editing process",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Bankrate and CNET stated they were actively reviewing all of their AI-assisted pieces to make sure no further inaccuracies made it through the editing process.",
+   "url": "https://www.washingtonpost.com/media/2023/01/17/cnet-ai-articles-journalism-corrections/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "But at smaller ones, nearly 1 in 10 (9.3%) was shown",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "At smaller newspapers, nearly 1 in 10 articles (9.3%) was shown to be partially or fully AI-generated.",
+   "url": "https://today.umd.edu/report-ai-use-in-newspapers-is-widespread-uneven-and-rarely-disclosed",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q04"
+}

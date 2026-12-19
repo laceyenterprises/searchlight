@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "accde25c344cd79a",
+ "resolved_url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy/",
+ "url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy",
+ "verdicts": {
+  "Active developers building in production with the platform is described as a Build-stage strategic metric that DevRel work can be traced back from.": 1,
+  "Blog traffic, video views, community engagement rates and tutorial completion are described as tactical metrics that are necessary but not sufficient to show impact.": 1,
+  "DevRel teams commonly report blog traffic, video views, event attendance, GitHub stars, community growth and Net Promoter Scores.": 1,
+  "The article describes tactical metrics as necessary but not sufficient, and says they should be tied to product adoption and developer experience impact.": 1,
+  "The article lists tutorial completion rate as a tactical DevRel metric that serves the Learn stage in a chain toward strategic outcomes.": 1,
+  "The article lists video views, blog traffic, event attendance, GitHub stars, community growth and Net Promoter Scores as metrics DevRel teams commonly use to show what they did.": 1,
+  "The article names blog traffic, video views, community engagement rates and tutorial completion as tactical DevRel metrics that indicate whether content is consumed and how teams are performing.": 1,
+  "The article proposes that stronger measures of whether readers act include whether viewers went on to try the product and whether they came back.": 1,
+  "The article suggests measuring whether content moves developers between journey stages, such as Evaluate to Learn or Learn to Build.": 1,
+  "The article suggests views of a blog post (e.g. 10,000) are only a starting point and should be judged against a baseline for that type of content and whether the views came from the target developers.": 1,
+  "Time-to-first-success is proposed as an intermediate metric for the Learn stage, which feeds a Build-stage strategic metric such as active builders.": 1,
+  "To judge whether readers act on content, the author suggests asking whether viewers tried the product, came back, or progressed between journey stages such as Evaluate to Learn or Learn to Build.": 1
+ },
+ "version": "insight-verify-v4"
+}

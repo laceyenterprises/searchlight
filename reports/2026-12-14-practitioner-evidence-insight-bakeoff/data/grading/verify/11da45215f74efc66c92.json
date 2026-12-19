@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "dd3fdaf8ab4a1af8",
+ "resolved_url": "https://operatoriq.io/blog/agent-observability-verification/",
+ "url": "https://operatoriq.io/blog/agent-observability-verification/",
+ "verdicts": {
+  "OperatorIQ describes a three-rule sampling scheme in which a separate verification agent samples outputs from other agents and sends the bottom of the score distribution to a human queue.": 1,
+  "The first rule is a uniform random sample of 4 outputs per agent per day, intended to catch drift the other rules miss.": 1,
+  "The sampling thresholds were tuned from experience: random samples rose from 2 to 4 per agent per day after a missed issue in April, and the confidence threshold rose from 0.6 to 0.7 because the verifier flagged too many borderline-fine outputs.": 1,
+  "The second rule is confidence-based: any output whose self-rating from the agent is below 0.7 is sampled, catching cases the doing-agent already suspected.": 1,
+  "The team's rule of thumb for the high-impact category is that any action that cannot be undone with one click is sampled at 100%, whereas internal Slack posts and internal database reads are not.": 1,
+  "The third rule samples 100% of high-impact, irreversible actions: outbound emails to non-team addresses, payments, contract changes, public posts and customer-facing decisions.": 1
+ },
+ "version": "insight-verify-v4"
+}

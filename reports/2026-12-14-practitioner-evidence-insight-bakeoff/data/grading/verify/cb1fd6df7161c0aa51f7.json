@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "df8ecab1e06bb947",
+ "resolved_url": "https://aiagentslist.com/blog/ai-agents-for-customer-support-real-implementations-and-what-actually-works",
+ "url": "https://aiagentslist.com/blog/ai-agents-for-customer-support-real-implementations-and-what-actually-works",
+ "verdicts": {
+  "Compass reached a 65% one-touch resolution rate with Zendesk's AI agent.": 1,
+  "Esusu achieved 64% faster first replies and 34% shorter resolution times across 10,000 monthly tickets using Zendesk AI.": 1,
+  "Freshworks' benchmark found first response times dropped from over 6 hours to under 4 minutes with AI.": 1,
+  "In top implementations, resolution times fell from 32 hours to 32 minutes, per the Freshworks Customer Service Benchmark Report 2025.": 1,
+  "Klarna's AI assistant reduced resolution times from 11 minutes to under 2 minutes, though quality later suffered.": 1,
+  "Unity saw 83% faster first response with Zendesk's AI agent.": 1
+ },
+ "version": "insight-verify-v4"
+}

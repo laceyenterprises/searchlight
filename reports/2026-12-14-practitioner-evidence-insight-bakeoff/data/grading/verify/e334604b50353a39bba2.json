@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "4b2a3cb4f18d16b6",
+ "resolved_url": "https://chatarmin.com/en/blog/ai-in-customer-service",
+ "url": "https://chatarmin.com/en/blog/ai-in-customer-service",
+ "verdicts": {
+  "Chatarmin's resolution-time benchmark does not include handling time, which requires per-ticket time tracking.": 1,
+  "Chatarmin's study of 131 e-commerce shops and 2,907,990 resolved tickets found median resolution time of 3.0 days for manual tickets versus 1.9 days when AI resolved the ticket alone (about 37% less).": 1,
+  "In the Chatarmin study, tickets that AI handed off to the team had a median resolution time of 2.7 days versus 3.0 days for manual tickets.": 1,
+  "In the Chatarmin study, workflow tickets (e.g., shipment-status or returns-label requests) had a median resolution time of 1.0 day, about 65% less than manual tickets.": 1
+ },
+ "version": "insight-verify-v4"
+}

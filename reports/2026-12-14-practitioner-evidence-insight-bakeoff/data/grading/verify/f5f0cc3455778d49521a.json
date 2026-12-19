@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "e6df2b98cb4eaef7",
+ "resolved_url": "https://agcstudio.ai/blog/best-5-content-metrics-for-software-developers-to-monitor",
+ "url": "https://agcstudio.ai/blog/best-5-content-metrics-for-software-developers-to-monitor",
+ "verdicts": {
+  "The agcstudio.ai article lists five metrics developers/technical content teams should track: time on page, conversion to demo, AI visibility, CTR on technical headlines, and bounce rate.": 1,
+  "The article cites a benchmark of CTR above 8% on technical tutorials, versus a 3.17% industry average, as a high-performing signal.": 1,
+  "The article treats citations in AI-generated answers/overviews as a metric of whether technical content is authoritative and found.": 1,
+  "The article treats demo sign-ups after reading a tutorial as a signal that readers act on technical content.": 1,
+  "The article uses a bounce rate below 40% on targeted queries as a high-performing signal, and says bounce rates above 70% on tutorial pages indicate poor targeting or shallow depth.": 1,
+  "The article uses time-on-page over 4 minutes as a high-performing content signal, and treats it as a proxy for problem-solving depth.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "9f719e0ef1d10bcf",
+ "resolved_url": "https://arxiv.org/abs/2609.31871",
+ "url": "https://arxiv.org/abs/2609.31871",
+ "verdicts": {
+  "The IndustryLLM paper abstract (arXiv 2609.31871) describes randomized online A/B experiments in production reporting GMV +4.25% and satisfied inquiries +8.3%.": 1
+ },
+ "version": "insight-verify-v4"
+}

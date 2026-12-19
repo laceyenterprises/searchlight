@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "5063a5ef83f1ce74",
+ "resolved_url": "https://proofmap.com/insights/toolkit/ai-use-policy-editorial-review-standard",
+ "url": "https://proofmap.com/insights/toolkit/ai-use-policy-editorial-review-standard",
+ "verdicts": {
+  "Proofmap's checklist prohibits sources that cannot be linked.": 1,
+  "Proofmap's checklist requires each external citation to be opened and confirmed to say what the content claims.": 1,
+  "Proofmap's checklist requires every derived figure (multiple, difference, percentage-point gap) to be checked, and treats restatement surfaces such as headline, meta description, summary and social copy as places where governed claims go wrong.": 1,
+  "Proofmap's checklist requires statistics to be traced to the primary source rather than to an article citing it.": 1,
+  "Proofmap's editorial review standard includes a pre-publication ship gate checklist that requires every customer quote to trace to a named person who said it.": 1,
+  "Under Proofmap's standard, any edit after sign-off sends the asset back through review, and the review ends in a recorded decision of approved, returned for changes or rejected.": 0
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,2479 @@
+{
+ "digest": "6a54e2e27077cf98",
+ "text_digests": {
+  "Q16-k1": "e3927fb6467f9822",
+  "Q16-k10": "2b2ae98edde6b5a6",
+  "Q16-k100": "64d17abaa60287c5",
+  "Q16-k101": "2bc61b67a30c469a",
+  "Q16-k102": "418d6b16900d0fcf",
+  "Q16-k103": "08c827555d7d9edc",
+  "Q16-k104": "cd4a6182232e60da",
+  "Q16-k105": "0beeca878b3226ba",
+  "Q16-k106": "a1349ead4d4d11bd",
+  "Q16-k108": "1cbf309f2fb9dc68",
+  "Q16-k109": "49a09348a27736fa",
+  "Q16-k11": "89a2c172ef825c71",
+  "Q16-k110": "c9f277a3e25dc6b7",
+  "Q16-k111": "f31d6eb679a9d5d0",
+  "Q16-k112": "7c0880f1f90c2079",
+  "Q16-k113": "7603311699e85b28",
+  "Q16-k114": "6869984b61c3c5fe",
+  "Q16-k115": "e831ef86b9cbcd60",
+  "Q16-k116": "144f9659e73cc053",
+  "Q16-k118": "8e29d0598c6e2bc7",
+  "Q16-k119": "7b478100b9d780c8",
+  "Q16-k12": "552f26f371992c4c",
+  "Q16-k120": "594282b3b1d0e4b0",
+  "Q16-k122": "979d172ef4e349b8",
+  "Q16-k124": "f2e9ba7377a12ab9",
+  "Q16-k125": "37350e3a98bdee49",
+  "Q16-k127": "07e2fdd28557481b",
+  "Q16-k128": "7bda7d3a2480ac55",
+  "Q16-k13": "5314c53f0ece0a92",
+  "Q16-k130": "b823b090eaddd29a",
+  "Q16-k131": "383d3c1f4b88a66d",
+  "Q16-k134": "c0b478b3119f447c",
+  "Q16-k136": "6550d2999199cb29",
+  "Q16-k137": "d040cf5ea63ef049",
+  "Q16-k138": "c19aadd961aa5a6d",
+  "Q16-k139": "67b70e3c9b78e81b",
+  "Q16-k14": "caf0c8ba800616cb",
+  "Q16-k140": "791d0c016f308d14",
+  "Q16-k141": "8739a88ed8043306",
+  "Q16-k143": "1662ace247e9b500",
+  "Q16-k144": "4bdc83a0e3d0430c",
+  "Q16-k145": "104b7d2986725627",
+  "Q16-k146": "b1da6fd7033ef22b",
+  "Q16-k147": "f7778f1bd5e6a379",
+  "Q16-k148": "526bee5a58b8dcee",
+  "Q16-k149": "8e82a0d86f74d900",
+  "Q16-k15": "117698abccad2c59",
+  "Q16-k150": "a483c77c9bca3369",
+  "Q16-k151": "31e4a6f82cb4ead9",
+  "Q16-k152": "71fa850f46c295aa",
+  "Q16-k153": "ae15b6fa289f860f",
+  "Q16-k154": "d6716f86095739d1",
+  "Q16-k155": "dc1dd918bc951184",
+  "Q16-k156": "df5efaa6c45cfe47",
+  "Q16-k157": "61043441603a50df",
+  "Q16-k158": "0978823069508c3c",
+  "Q16-k159": "38b7297fe75523c3",
+  "Q16-k16": "5eeb3479efc797a6",
+  "Q16-k160": "c9c6edfe5cba4c69",
+  "Q16-k161": "7c87ae632428865d",
+  "Q16-k162": "754c7d180cfc32b4",
+  "Q16-k163": "9bf71868f09eb2b1",
+  "Q16-k164": "f351d355e04bc5ed",
+  "Q16-k165": "25f7db21f8747ca9",
+  "Q16-k166": "9ae2226463fd3d87",
+  "Q16-k167": "2d477be2fa1e6d2d",
+  "Q16-k168": "77b6cb9648a1ccda",
+  "Q16-k169": "36a1d3abc2e1e0e6",
+  "Q16-k17": "b32d45a0b99ee9dd",
+  "Q16-k170": "13cf34d8a1fdf18a",
+  "Q16-k171": "1fc0edc6ae20d4c9",
+  "Q16-k172": "68e34188c4220060",
+  "Q16-k173": "8c8fd6b0b55db67a",
+  "Q16-k174": "7f437017e5bc99df",
+  "Q16-k175": "55b71a62633cb89d",
+  "Q16-k176": "5830ec064a735ffb",
+  "Q16-k177": "393528544f1ddbe7",
+  "Q16-k178": "ae1f58e0e2bfcbe6",
+  "Q16-k179": "b43639317a741644",
+  "Q16-k18": "b0cdde38c9fb14fc",
+  "Q16-k180": "452ceba412539725",
+  "Q16-k181": "17c2ca632e96225f",
+  "Q16-k182": "4bdb3bf7f9180e7c",
+  "Q16-k184": "e3c6002c9816d28a",
+  "Q16-k186": "9225c83f7ec29108",
+  "Q16-k187": "81591ff5d4e391a8",
+  "Q16-k188": "accedf2a9d21e89a",
+  "Q16-k189": "38f070b67b8a479f",
+  "Q16-k19": "74b6040c190fcb6c",
+  "Q16-k190": "bdda5e00c1b74d50",
+  "Q16-k191": "19a5c4b6b653c9fa",
+  "Q16-k192": "92583643051146dc",
+  "Q16-k193": "03d2f34a677b2dd5",
+  "Q16-k194": "f94c7f01a82e19fa",
+  "Q16-k195": "ebd3fbc7ea91f33c",
+  "Q16-k196": "4892a1b5946ca00c",
+  "Q16-k197": "1f9b7399bfbb46fc",
+  "Q16-k198": "c6b69035fbfea18f",
+  "Q16-k199": "9d709d6c3f4af419",
+  "Q16-k2": "f5a901a94c357518",
+  "Q16-k20": "5b95021b41572a0a",
+  "Q16-k200": "9c69931a223a0ef1",
+  "Q16-k201": "200a0bd0e5512e1a",
+  "Q16-k202": "509d522ab7259622",
+  "Q16-k203": "0f2bea4068d3c05c",
+  "Q16-k204": "2151b3dac75ddfb4",
+  "Q16-k205": "1d961a4f44fdd877",
+  "Q16-k207": "51749209bdd14d5a",
+  "Q16-k208": "ec3095033ac0d123",
+  "Q16-k209": "3076993523d1f540",
+  "Q16-k21": "bf2e571d9bca8002",
+  "Q16-k210": "41b2621b7ed5d2e3",
+  "Q16-k211": "66b29f1509eb4533",
+  "Q16-k212": "7d381631a1c361f5",
+  "Q16-k213": "a152e2567d107edd",
+  "Q16-k214": "4d9cc8f8d239f3ce",
+  "Q16-k216": "343b025025ad670e",
+  "Q16-k217": "130fb98ff385893d",
+  "Q16-k218": "f918230117dd3b38",
+  "Q16-k219": "17e06099be747987",
+  "Q16-k22": "a1cdc48b64d3b127",
+  "Q16-k220": "e5816b55e492f753",
+  "Q16-k222": "ff7f28febbfc3673",
+  "Q16-k223": "0a28956989636b16",
+  "Q16-k224": "6b393096b9453f38",
+  "Q16-k226": "49a96957e922a118",
+  "Q16-k227": "4e130845f6fd6919",
+  "Q16-k228": "d85dd26f7a523454",
+  "Q16-k229": "32445f71e5e79ca0",
+  "Q16-k23": "e9982c9e26c0713f",
+  "Q16-k230": "e56ccc5a8dfc1d47",
+  "Q16-k231": "99326fbd759a1664",
+  "Q16-k232": "184b01a8dac41066",
+  "Q16-k233": "2b59d9b8ab178d5c",
+  "Q16-k234": "89b7d4910d7d47f3",
+  "Q16-k236": "a909fa81c73e64ad",
+  "Q16-k237": "bb05a1870ba785da",
+  "Q16-k238": "5fcb2ce5e8a02c61",
+  "Q16-k239": "e86056e2df0d54cc",
+  "Q16-k24": "0f6bf2d89025ea89",
+  "Q16-k240": "07216e3f2dbacbd4",
+  "Q16-k241": "adcba52bbcc48715",
+  "Q16-k245": "6a56a0109a0e5cf9",
+  "Q16-k246": "63a844507522de09",
+  "Q16-k247": "207e14d4f7f14c82",
+  "Q16-k248": "05e62bea413f0aa5",
+  "Q16-k249": "d71e743aee6c567c",
+  "Q16-k25": "b456a5e10cdd457c",
+  "Q16-k250": "08c3227d2e0da886",
+  "Q16-k252": "933d7a7f8ed16390",
+  "Q16-k254": "b0f64f1c644b2157",
+  "Q16-k256": "bf6955548b368d07",
+  "Q16-k257": "97d91797c3de1c44",
+  "Q16-k26": "faf627fb29ce0af9",
+  "Q16-k261": "dbfdc5df0d169b0c",
+  "Q16-k263": "62b33c35eb2fe65c",
+  "Q16-k264": "57b55c5e63242dec",
+  "Q16-k268": "6c1ec38d38ae48e6",
+  "Q16-k27": "7eb338ba430ce978",
+  "Q16-k271": "f9ea7ef8023ec14b",
+  "Q16-k272": "27230b81cbcf1fd3",
+  "Q16-k274": "0c1c6984dfd45f45",
+  "Q16-k275": "c06626b2743c06c3",
+  "Q16-k276": "b8dd9ae884058bcc",
+  "Q16-k278": "df78e37d956ec846",
+  "Q16-k28": "b6efc8c11295b460",
+  "Q16-k280": "34881000d6501bb3",
+  "Q16-k281": "1b314c0587140f87",
+  "Q16-k282": "e26080a5f60fe9cd",
+  "Q16-k284": "7e97f85d6f0ee671",
+  "Q16-k285": "796cbf4919d6b844",
+  "Q16-k287": "ea03ea744a7b3727",
+  "Q16-k289": "bda0c63036089f4f",
+  "Q16-k29": "31bc9241c4eda6fd",
+  "Q16-k290": "94d5c14a15fd45a1",
+  "Q16-k292": "bb991b9dcc843d52",
+  "Q16-k293": "126649c0b51c12f2",
+  "Q16-k294": "ee4cf6f67b34cd5b",
+  "Q16-k295": "05dd9be4cb083645",
+  "Q16-k296": "d52b927de16648e4",
+  "Q16-k297": "3064231ac8b7a91f",
+  "Q16-k298": "da47e6efe0edef11",
+  "Q16-k299": "f3c3ca22319e9d33",
+  "Q16-k3": "d3d1c118fc2cc1f2",
+  "Q16-k30": "2abc1ba25f795176",
+  "Q16-k300": "d2292d7b5f708843",
+  "Q16-k301": "d8f2066e033ddd31",
+  "Q16-k302": "a3b19d9991ec951f",
+  "Q16-k303": "714a359979f46684",
+  "Q16-k304": "51a3c6b28917872e",
+  "Q16-k305": "f0238422f46bbe7a",
+  "Q16-k306": "05dea6ecf58ad8ce",
+  "Q16-k307": "b78838a810a56a20",
+  "Q16-k308": "5c968a86f4703ceb",
+  "Q16-k309": "789766f3ea81fa3c",
+  "Q16-k31": "bb0e48132a8a7819",
+  "Q16-k310": "608b841158abb38f",
+  "Q16-k311": "0fc4816911951670",
+  "Q16-k312": "968c11e6a4c715aa",
+  "Q16-k313": "dc77dd2754d04c94",
+  "Q16-k314": "00286c43484d9e5e",
+  "Q16-k315": "c81d80793a953a7c",
+  "Q16-k316": "b345c8483b30cdd2",
+  "Q16-k317": "7ef6e2b247aa1f4a",
+  "Q16-k318": "455749fce5927910",
+  "Q16-k319": "5d6ecd604f6ee764",
+  "Q16-k32": "f50b42a14fe1b3cd",
+  "Q16-k320": "70636bf4fb97e6ae",
+  "Q16-k321": "9c946ab99f3b2a9c",
+  "Q16-k322": "85cf0f95d98d182f",
+  "Q16-k323": "234c2f837e7d5f8f",
+  "Q16-k325": "17973224008722f4",
+  "Q16-k326": "09ec8ce216874a05",
+  "Q16-k327": "75af657943f7b79f",
+  "Q16-k329": "f0ec17b04a359b0a",
+  "Q16-k33": "9956025a60973ec1",
+  "Q16-k330": "88293c30f78c0dd4",
+  "Q16-k331": "80c85f47e83e24de",
+  "Q16-k332": "b5539c00c8ad8932",
+  "Q16-k333": "6aab4f9fdb1d3c1b",
+  "Q16-k334": "23485c90697f7eca",
+  "Q16-k335": "c7f699fd90206333",
+  "Q16-k336": "e51a6e71c237756d",
+  "Q16-k338": "9c64b6e787e2abe8",
+  "Q16-k339": "ff1216b4de57c3e7",
+  "Q16-k34": "7863b803c37c1b57",
+  "Q16-k340": "d68396d65dffa40f",
+  "Q16-k341": "4cee8d9a8ceecec0",
+  "Q16-k342": "e952c255eaa4a277",
+  "Q16-k343": "4023b04aa0925615",
+  "Q16-k344": "b73f7fabebe11a4b",
+  "Q16-k345": "2374989e5e8f4a0e",
+  "Q16-k347": "05a9be2e8dc1e167",
+  "Q16-k349": "9ccdd91f7695176e",
+  "Q16-k35": "e7625512d422056f",
+  "Q16-k350": "0c057b2b5ff94950",
+  "Q16-k351": "9c59588165fe14eb",
+  "Q16-k352": "673721c4780efa0f",
+  "Q16-k353": "8582db61a5b8b2e0",
+  "Q16-k354": "935a676daf9198f7",
+  "Q16-k355": "862e443e64ed1b31",
+  "Q16-k356": "4e916ed39abb6dc4",
+  "Q16-k357": "1adb5234ec334881",
+  "Q16-k358": "e79e99cb9508cc7d",
+  "Q16-k359": "90c8cbabbab04456",
+  "Q16-k36": "d0b8b244b58941ee",
+  "Q16-k360": "508e6d428b5dd96b",
+  "Q16-k361": "e0d3d81497a0a7ea",
+  "Q16-k362": "249306601163cad1",
+  "Q16-k363": "6fba7192cd0ff828",
+  "Q16-k364": "41e04d996b92fc1f",
+  "Q16-k365": "7c6593d262f4fea6",
+  "Q16-k366": "ff54b297acf4ea08",
+  "Q16-k367": "2c59d9d9e0aacd7d",
+  "Q16-k369": "4cab57b09c161d89",
+  "Q16-k37": "794353c468048020",
+  "Q16-k370": "2e937ab23fd49c51",
+  "Q16-k371": "e34a4accbae25ec2",
+  "Q16-k372": "7da8d45c84f671a9",
+  "Q16-k373": "3b7742f66c4bab08",
+  "Q16-k374": "c7364072931177a1",
+  "Q16-k375": "065f90c91f881117",
+  "Q16-k377": "f92c1b52bebcad75",
+  "Q16-k378": "2516dd61143d2659",
+  "Q16-k379": "7c484f3eba39fb3c",
+  "Q16-k38": "a9c46b0c60671fbc",
+  "Q16-k380": "5795762f0743256a",
+  "Q16-k381": "4128e3ced09768cc",
+  "Q16-k382": "5e174651ade3cb51",
+  "Q16-k383": "c5c3445efc60e26e",
+  "Q16-k384": "aa338c85d42c46b6",
+  "Q16-k385": "dd229029713cb6a7",
+  "Q16-k386": "7ef7a0f9f4dea48c",
+  "Q16-k387": "ec36b34fc618a5f7",
+  "Q16-k388": "b7f7c9fad683ff4a",
+  "Q16-k389": "15e972ee8bc7546c",
+  "Q16-k390": "5a5e188d53eb7f8e",
+  "Q16-k391": "c93a2773ab6b0d8d",
+  "Q16-k392": "53771e7f8505fa79",
+  "Q16-k393": "549cb37959226a40",
+  "Q16-k394": "052221fa020b1718",
+  "Q16-k395": "5e4464e3e3bac354",
+  "Q16-k396": "07380af02fb7d9cc",
+  "Q16-k397": "6748935198817be2",
+  "Q16-k398": "eecd62923f59090e",
+  "Q16-k399": "7746943012eefb6b",
+  "Q16-k4": "85eeb9841a71f243",
+  "Q16-k400": "21771dbefa89a472",
+  "Q16-k401": "14f974d000caa042",
+  "Q16-k404": "ff251e68d7c42bf5",
+  "Q16-k405": "7deae277e1e7647f",
+  "Q16-k406": "5a0852a5ff9d4d52",
+  "Q16-k407": "f5279316d9260af5",
+  "Q16-k408": "84110ce88f9e2662",
+  "Q16-k409": "0da7d28f49aceb95",
+  "Q16-k41": "f8ee879e6a2b7990",
+  "Q16-k410": "bcbdeb5f52e4393b",
+  "Q16-k412": "1f9b5ab2b0a8f0dd",
+  "Q16-k413": "803edbce4ed913b3",
+  "Q16-k414": "9a123269bac556c0",
+  "Q16-k415": "d502ff5494bdec05",
+  "Q16-k416": "b531a8b9899be14e",
+  "Q16-k417": "c317836e416692b8",
+  "Q16-k418": "64859b59140a9569",
+  "Q16-k42": "96f2bb0d6741c9f7",
+  "Q16-k420": "d359082f7aaa20dd",
+  "Q16-k421": "8f42835b5aa3a336",
+  "Q16-k422": "5db984079b8e7a8e",
+  "Q16-k423": "b928cdcc38f32f4f",
+  "Q16-k424": "81ba88b57434c24f",
+  "Q16-k425": "923d5fdaf5f5d56b",
+  "Q16-k426": "e638c23069f2534e",
+  "Q16-k428": "61a29ffadd00cc8a",
+  "Q16-k429": "e31e617da0bdd4eb",
+  "Q16-k43": "b21b890557aa45b9",
+  "Q16-k430": "177a67edad1776ca",
+  "Q16-k431": "3c33bbd6cb1e6b0f",
+  "Q16-k432": "0f9b09617d9c902b",
+  "Q16-k433": "e23406f50b6b350b",
+  "Q16-k435": "503c60db81c522e8",
+  "Q16-k436": "73135a50e5122130",
+  "Q16-k437": "bd86fd5df361e118",
+  "Q16-k438": "71ab77e742a5142d",
+  "Q16-k439": "5cbf41d700d48d19",
+  "Q16-k44": "c55af5d00d0c8cc9",
+  "Q16-k440": "3386f7c67f0b2716",
+  "Q16-k441": "107b5d0d8006c97f",
+  "Q16-k443": "a40db3faa0d2fed6",
+  "Q16-k444": "78a9bdbb65c456a8",
+  "Q16-k445": "8c163f72fd747f39",
+  "Q16-k446": "b05f3728c07559f2",
+  "Q16-k447": "093790bcd23ad91c",
+  "Q16-k448": "493299fe4b29a868",
+  "Q16-k449": "d427a382f2aa900a",
+  "Q16-k45": "56510d83907efa22",
+  "Q16-k450": "158d76ae0082baac",
+  "Q16-k451": "90be74638f863c2b",
+  "Q16-k452": "9aeba18fcd900815",
+  "Q16-k453": "877ea9dab4af8639",
+  "Q16-k454": "02997f71a8c12cdb",
+  "Q16-k455": "465a2c0916fd7f3e",
+  "Q16-k456": "2090fa1e43d33069",
+  "Q16-k457": "abfe9169fe4c1925",
+  "Q16-k458": "26ebd8d50fe26a02",
+  "Q16-k459": "549287bc1a3875ac",
+  "Q16-k46": "b4753472ff70fb47",
+  "Q16-k460": "7bcbe78a3fc46beb",
+  "Q16-k461": "3e9ba62d5536c6be",
+  "Q16-k462": "9fabceb0f55e200c",
+  "Q16-k463": "e104e3aece0c6e79",
+  "Q16-k464": "1512394822eb1447",
+  "Q16-k465": "b40ba6b92837ee9e",
+  "Q16-k466": "d159947e1cf28cd5",
+  "Q16-k467": "58a7976c01e29baa",
+  "Q16-k468": "619bbb11753cf73b",
+  "Q16-k469": "b0633125f5c1ef72",
+  "Q16-k47": "d0af540c796dfe00",
+  "Q16-k470": "1ba47894e27fb145",
+  "Q16-k471": "c1da27e447c5bf7e",
+  "Q16-k472": "cb13ec9c03f6a41a",
+  "Q16-k473": "a27b84b11d91f304",
+  "Q16-k474": "4b5adb0e2326ab7e",
+  "Q16-k475": "7a1dedc90c9f7b2a",
+  "Q16-k476": "de3099df37e8e2f3",
+  "Q16-k477": "6034ebea71ccd9ac",
+  "Q16-k478": "f55b17121a1f9eb6",
+  "Q16-k479": "81b1664932c1306a",
+  "Q16-k48": "7dbd6afdf9c3bd96",
+  "Q16-k480": "fb329198e934e746",
+  "Q16-k481": "7f615a29fc0c3040",
+  "Q16-k482": "0f52a8faee88bd9d",
+  "Q16-k483": "e89e546d4ef26231",
+  "Q16-k485": "ac56ab361f344501",
+  "Q16-k486": "33404bdf79969459",
+  "Q16-k49": "b62c5c1a936f3677",
+  "Q16-k5": "2be489b93ba2b99f",
+  "Q16-k50": "fb7567bf4bdefa3a",
+  "Q16-k51": "ac2410fc83bc3507",
+  "Q16-k52": "69960942f0442497",
+  "Q16-k53": "1e1aab03f1ea61ee",
+  "Q16-k54": "c4549a3c17c60b88",
+  "Q16-k55": "0aeec87d69204db7",
+  "Q16-k56": "c1438043115c0e3e",
+  "Q16-k57": "a6f9d5b1569411f6",
+  "Q16-k58": "4feee35c7714d775",
+  "Q16-k59": "7131384fb4ac1ce6",
+  "Q16-k6": "e67fbcf3f6f034d8",
+  "Q16-k60": "5f752aaeb9a6eb01",
+  "Q16-k61": "7fe8d2e9e5406fdf",
+  "Q16-k62": "81e868464a248bda",
+  "Q16-k63": "8afa2682b859399c",
+  "Q16-k64": "c8f26e6e958be71e",
+  "Q16-k65": "7accbc62c7d76c36",
+  "Q16-k66": "89c39aced9185218",
+  "Q16-k67": "290461015958c46f",
+  "Q16-k68": "4ddae6ebcaf42289",
+  "Q16-k69": "e2b5f00765f4cad1",
+  "Q16-k7": "5174b45020a1ce29",
+  "Q16-k71": "402f31fc37d00657",
+  "Q16-k72": "41e8c0d8cdb6a59c",
+  "Q16-k73": "07cc19714154fa5d",
+  "Q16-k74": "0d819a2d2437db3e",
+  "Q16-k75": "d45cc8b8aecfde96",
+  "Q16-k76": "4ff6622a564fe995",
+  "Q16-k77": "b40c473a44126138",
+  "Q16-k8": "a30ae651245594ba",
+  "Q16-k83": "d5bb5c82a93bf79b",
+  "Q16-k86": "2bb5a4382b42b336",
+  "Q16-k9": "5a59a39a09ec5f4f",
+  "Q16-k97": "0e3cd163b6e84644",
+  "Q16-k98": "76cf76cdd52daad5",
+  "Q16-k99": "7d91c8425624b9a3"
+ },
+ "values": {
+  "Q16-k1": {
+   "position": 146,
+   "reason": "Measured result for heading splitting, but on a tiny six-chunk benchmark with no comparison baseline given.",
+   "score": 1
+  },
+  "Q16-k10": {
+   "position": 13,
+   "reason": "Structural breadth measurement from a biomedical graph method; tangential to heading splitting of KB articles.",
+   "score": 1
+  },
+  "Q16-k100": {
+   "position": 62,
+   "reason": "Quantified MRR@5 gain (0.374 to 0.463, +23.8%) for a header-split pipeline on 1,600 queries, with a clear baseline.",
+   "score": 3
+  },
+  "Q16-k101": {
+   "position": 6,
+   "reason": "Methodological caveat that the heading split's individual contribution was not measured, which helps weigh evidence but is minor.",
+   "score": 1
+  },
+  "Q16-k102": {
+   "position": 410,
+   "reason": "This measured ablation shows the heading/title-chain prefix changes the top-1 result in 86.9% of queries, a specific result relevant to design, though it measures change rather than accuracy.",
+   "score": 2
+  },
+  "Q16-k103": {
+   "position": 304,
+   "reason": "A measured result showing heading-aligned chunks matched accuracy (11/12) with 23% fewer retrieved tokens, though on a small sample.",
+   "score": 3
+  },
+  "Q16-k104": {
+   "position": 340,
+   "reason": "A small-sample measured improvement in hit@5 and MRR from headings and heading paths, which corroborates other findings.",
+   "score": 2
+  },
+  "Q16-k105": {
+   "position": 197,
+   "reason": "This is a measured progression showing heading chunks and heading paths substantially raised MRR over fixed chunks.",
+   "score": 3
+  },
+  "Q16-k106": {
+   "position": 165,
+   "reason": "It is a small practitioner benchmark of 13 questions showing heading chunks tied with or trailed fixed windows, which is mixed evidence with a clear sample size.",
+   "score": 2
+  },
+  "Q16-k108": {
+   "position": 233,
+   "reason": "Failure modes named with no measurement.",
+   "score": 0
+  },
+  "Q16-k109": {
+   "position": 341,
+   "reason": "Measured elimination of section crossing and reduced code-block splitting versus size-matched windows.",
+   "score": 2
+  },
+  "Q16-k11": {
+   "position": 123,
+   "reason": "Strong measured result on a real docs corpus: heading-aware chunking raised hit@1 from 0.39 to 0.71 over the fixed-size default.",
+   "score": 3
+  },
+  "Q16-k110": {
+   "position": 33,
+   "reason": "Author-flagged bias in query design that favors heading splits, important for discounting that benchmark's results.",
+   "score": 2
+  },
+  "Q16-k111": {
+   "position": 109,
+   "reason": "Ablation isolates the gain from structural boundaries (+0.041/+0.019 cov-nDCG@10) and shows it is larger than the heading-path prefix gain, which directly informs architecture.",
+   "score": 3
+  },
+  "Q16-k112": {
+   "position": 8,
+   "reason": "Measured small marginal gain from adding heading paths on top of structural chunks, which informs whether metadata enrichment is worth it.",
+   "score": 2
+  },
+  "Q16-k113": {
+   "position": 283,
+   "reason": "It is a measured loss from section-first routing, with section recall rates explaining why, which could directly change an architecture decision.",
+   "score": 3
+  },
+  "Q16-k114": {
+   "position": 3,
+   "reason": "Measured on a real 150-article knowledge base against length-matched windows, it shows heading alignment had no significant nDCG effect, a decision-relevant null result.",
+   "score": 3
+  },
+  "Q16-k115": {
+   "position": 160,
+   "reason": "This is independent research showing that heading-aligned chunks produced no significant change in failure rates after statistical correction, a key null result.",
+   "score": 3
+  },
+  "Q16-k116": {
+   "position": 65,
+   "reason": "Quantified MRR gain on the answerable subset that corroborates k13 with a stated sample size.",
+   "score": 2
+  },
+  "Q16-k118": {
+   "position": 205,
+   "reason": "Paired measurement with a confidence interval showing no significant gain from section splitting over fixed windows, a direct and decision-relevant null result.",
+   "score": 3
+  },
+  "Q16-k119": {
+   "position": 135,
+   "reason": "Measured gain from section-boundary chunking on QASPER (0.098 to 0.117) in independent research.",
+   "score": 3
+  },
+  "Q16-k12": {
+   "position": 190,
+   "reason": "It is a measured, cheap intervention in which prepending headings raised top-result answerability from 80% to 90%.",
+   "score": 3
+  },
+  "Q16-k120": {
+   "position": 69,
+   "reason": "Quantified recall gain from structure-aware chunking (0.204 to 0.371) against both fixed-window and raw-layout baselines.",
+   "score": 3
+  },
+  "Q16-k122": {
+   "position": 107,
+   "reason": "Vague result with no attribution to heading splitting and no magnitudes, so of minor value.",
+   "score": 1
+  },
+  "Q16-k124": {
+   "position": 366,
+   "reason": "Measured decomposition showing boundary placement is worth 2-4x heading-path prefixing, which directly guides implementation priorities.",
+   "score": 3
+  },
+  "Q16-k125": {
+   "position": 223,
+   "reason": "Measured nDCG gain for a structure-aware method over both fixed and layout chunking, relevant independent research.",
+   "score": 2
+  },
+  "Q16-k127": {
+   "position": 35,
+   "reason": "Describes study setup and sample size but gives no result.",
+   "score": 1
+  },
+  "Q16-k128": {
+   "position": 75,
+   "reason": "A minor implementation detail of the pipeline.",
+   "score": 1
+  },
+  "Q16-k13": {
+   "position": 332,
+   "reason": "A large measured gain in hit@5 and MRR for heading-aware versus fixed chunks.",
+   "score": 3
+  },
+  "Q16-k130": {
+   "position": 36,
+   "reason": "Measured finding that all chunking conditions found the answer at least 96.4% of the time, suggesting chunking differences can be negligible, a decision-relevant null result.",
+   "score": 3
+  },
+  "Q16-k131": {
+   "position": 379,
+   "reason": "Measured faithfulness scores for a layout-aware method versus fixed and layout chunking, relevant end-to-end evidence.",
+   "score": 2
+  },
+  "Q16-k134": {
+   "position": 111,
+   "reason": "First-hand production account quantifying fixed-threshold failure (272 garbage chunks, 31% duplication) that motivated structure-aware splitting.",
+   "score": 2
+  },
+  "Q16-k136": {
+   "position": 231,
+   "reason": "Measured null effect of heading-path prefixes, with a confidence interval, which bears directly on a common practice.",
+   "score": 3
+  },
+  "Q16-k137": {
+   "position": 41,
+   "reason": "Measured rise in evidence share in the top 50 from 0.248 to 0.302 with structural chunks plus heading paths, a concrete effect size.",
+   "score": 2
+  },
+  "Q16-k138": {
+   "position": 311,
+   "reason": "Faithfulness scores for PALC versus fixed and layout chunking are only tangential to heading-based retrieval accuracy.",
+   "score": 1
+  },
+  "Q16-k139": {
+   "position": 314,
+   "reason": "A measured result favoring ToC-based retrieval with a completeness check, relevant to heading-based navigation but somewhat indirect.",
+   "score": 2
+  },
+  "Q16-k14": {
+   "position": 346,
+   "reason": "A weak baseline figure that is context only.",
+   "score": 1
+  },
+  "Q16-k140": {
+   "position": 320,
+   "reason": "A measured gain of about 7 points of hit@1 from adding the heading path at no cost is an actionable design detail.",
+   "score": 3
+  },
+  "Q16-k141": {
+   "position": 225,
+   "reason": "Large-sample measured retrieval rate for section-based chunks, directly relevant, though no baseline is stated here.",
+   "score": 2
+  },
+  "Q16-k143": {
+   "position": 145,
+   "reason": "Measured result that pronoun substitution hurts section-chunk retrieval and that heading paths did not restore it informs both content writing and the breadcrumb design.",
+   "score": 3
+  },
+  "Q16-k144": {
+   "position": 403,
+   "reason": "It offers a specific design detail (procedure-aware chunks with section-path metadata) that refines heading-based splitting, but it includes no measurement.",
+   "score": 2
+  },
+  "Q16-k145": {
+   "position": 344,
+   "reason": "A measured ToC retrieval gain concentrated in long multi-chapter documents, a useful condition for deciding when headings help.",
+   "score": 2
+  },
+  "Q16-k146": {
+   "position": 64,
+   "reason": "Important attribution caveat (gains come from the full pipeline, not header splitting alone) plus the useful fact that it needs no extra LLM calls.",
+   "score": 2
+  },
+  "Q16-k147": {
+   "position": 298,
+   "reason": "It reports that procedure- and heading-aware chunking gave the best step-level retrieval on a defined SOP benchmark (20 PDFs, 100 questions), which is relevant measured evidence though the magnitudes are not stated.",
+   "score": 2
+  },
+  "Q16-k148": {
+   "position": 238,
+   "reason": "Significant measured effect of heading-guided retrieval on answer quality, relevant independent evidence.",
+   "score": 2
+  },
+  "Q16-k149": {
+   "position": 394,
+   "reason": "Measured MRR gain (0.365 vs 0.326) for structure-aware late chunking over plain late chunking.",
+   "score": 2
+  },
+  "Q16-k15": {
+   "position": 318,
+   "reason": "A counter-result in which paragraph-aligned chunks underperformed fixed-size chunks substantially, which is important for a balanced decision.",
+   "score": 3
+  },
+  "Q16-k150": {
+   "position": 323,
+   "reason": "A measured MRR advantage for section-level over paragraph chunking (0.67 vs 0.61).",
+   "score": 3
+  },
+  "Q16-k151": {
+   "position": 359,
+   "reason": "Concrete recall@1 measurement (53.1% vs 21.6%/22.0%) against clear baselines that could drive a chunking decision.",
+   "score": 3
+  },
+  "Q16-k152": {
+   "position": 397,
+   "reason": "Comparative legal-domain result that structure-preserving chunking gave the strongest recall, though no figures are stated.",
+   "score": 2
+  },
+  "Q16-k153": {
+   "position": 94,
+   "reason": "Substantial quantified gains in Recall@5 and top-1 accuracy from structure-aware splitting on a legal corpus.",
+   "score": 3
+  },
+  "Q16-k154": {
+   "position": 406,
+   "reason": "This measured null result for header-based splitting directly answers the question and could change whether a team invests in it.",
+   "score": 3
+  },
+  "Q16-k155": {
+   "position": 26,
+   "reason": "Counter-finding that smaller fixed chunks beat structure-based chunks on top-1 precision, which tempers claims about heading splits.",
+   "score": 2
+  },
+  "Q16-k156": {
+   "position": 280,
+   "reason": "It gives measured MRR and R@1 gains for structure-aware over plain late chunking, which is relevant independent evidence on partial documents.",
+   "score": 2
+  },
+  "Q16-k157": {
+   "position": 361,
+   "reason": "Measured Recall@5 and MRR gains for section-level over paragraph chunking on conceptual queries.",
+   "score": 3
+  },
+  "Q16-k158": {
+   "position": 32,
+   "reason": "Large measured recall@5 gain (84.5% vs 56.7% fixed and 60.4% paragraph) for heading-aware chunking against explicit baselines.",
+   "score": 3
+  },
+  "Q16-k159": {
+   "position": 7,
+   "reason": "Statistically tested result that section retrieval beats non-structural strategies after Holm correction, with specific evidence on section-based units.",
+   "score": 3
+  },
+  "Q16-k16": {
+   "position": 336,
+   "reason": "A conclusion that organization of the content, not merely prepended tokens, drives the gain, which is a useful causal insight.",
+   "score": 2
+  },
+  "Q16-k160": {
+   "position": 278,
+   "reason": "It is a measured Recall@5 gain on a legal corpus, but the finding does not say which intervention produced it, so its relevance to heading splitting is unclear.",
+   "score": 1
+  },
+  "Q16-k161": {
+   "position": 102,
+   "reason": "Specific measured result showing header splitting with a token cap and heading path had the lowest recall of five chunkers, a counterexample that could change a design decision.",
+   "score": 3
+  },
+  "Q16-k162": {
+   "position": 325,
+   "reason": "Duplicates the Precision@1 result in k6.",
+   "score": 1
+  },
+  "Q16-k163": {
+   "position": 398,
+   "reason": "Practitioner benchmark on about 15k technical docs showing Recall@5 of 0.81 vs 0.73, a concrete measured gain at scale.",
+   "score": 3
+  },
+  "Q16-k164": {
+   "position": 128,
+   "reason": "Measured MRR result showing structure-aware chunking trails semantic chunking (0.365 vs 0.517), an important counterpoint.",
+   "score": 3
+  },
+  "Q16-k165": {
+   "position": 245,
+   "reason": "Measured result that section chunking strongly helps procedural queries, which pairs with k36 to support a query-type decision.",
+   "score": 3
+  },
+  "Q16-k166": {
+   "position": 129,
+   "reason": "Nuanced measured result on real text: heading-aware wins at recall@1 but not at recall@5, with the author's own noise caveat.",
+   "score": 3
+  },
+  "Q16-k167": {
+   "position": 79,
+   "reason": "Study conclusion favoring section-level structure over complex organizations, corroborating other findings.",
+   "score": 1
+  },
+  "Q16-k168": {
+   "position": 199,
+   "reason": "This is a measured attribution showing the splitting method drove most of the retrieval gain, which is decision-relevant even without full context.",
+   "score": 2
+  },
+  "Q16-k169": {
+   "position": 326,
+   "reason": "A counter-result that heading-path prepending hurt on one corpus, which is important against k21 and k40.",
+   "score": 3
+  },
+  "Q16-k17": {
+   "position": 260,
+   "reason": "This is a minor finding about very small chunk sizes that does not bear on heading-based splitting.",
+   "score": 1
+  },
+  "Q16-k170": {
+   "position": 70,
+   "reason": "Claims structure-based chunking beats fixed-size, but a recall@10 of nearly 2.9 is an ambiguous metric, which limits its usefulness.",
+   "score": 1
+  },
+  "Q16-k171": {
+   "position": 218,
+   "reason": "Large measured recall@3 gain for heading-aware chunking over fixed-size and paragraph chunking on a 245-question set, which directly answers the question.",
+   "score": 3
+  },
+  "Q16-k172": {
+   "position": 235,
+   "reason": "Measured result that section chunking hurts factual short queries compared with paragraph chunking, which matters for query-mix decisions.",
+   "score": 3
+  },
+  "Q16-k173": {
+   "position": 47,
+   "reason": "Shows the heading-aware advantage vanished on a smaller set at higher k, an important counter-result about the robustness of the effect.",
+   "score": 3
+  },
+  "Q16-k174": {
+   "position": 66,
+   "reason": "Ablation corroborating that structure-aligned chunking performs best.",
+   "score": 1
+  },
+  "Q16-k175": {
+   "position": 76,
+   "reason": "Large quantified gain (+104% Char-Recall@8) for section-aligned chunking against a same-embedder baseline on a public benchmark.",
+   "score": 3
+  },
+  "Q16-k176": {
+   "position": 220,
+   "reason": "Measured ablation showing the heading path reduced recall in a header split, a specific design detail.",
+   "score": 2
+  },
+  "Q16-k177": {
+   "position": 382,
+   "reason": "Methodology description only, with no results.",
+   "score": 1
+  },
+  "Q16-k178": {
+   "position": 202,
+   "reason": "Measured benchmark result showing that section and subsection granularity perform almost the same on structured legal text, which matters when choosing split depth.",
+   "score": 2
+  },
+  "Q16-k179": {
+   "position": 181,
+   "reason": "It is the author's explanation of why whole sections underperform on point lookups, which supports the related measurements.",
+   "score": 1
+  },
+  "Q16-k18": {
+   "position": 345,
+   "reason": "A nuance by question type that is relevant but not quantified here.",
+   "score": 2
+  },
+  "Q16-k180": {
+   "position": 251,
+   "reason": "It is a measured recall@3 comparison (64.6% vs 38.5% vs 25.0%) on a specific question subset, and it identifies heading-path prepending as the mechanism, which could directly change chunking design.",
+   "score": 3
+  },
+  "Q16-k181": {
+   "position": 342,
+   "reason": "Describes the evaluation setup without a result.",
+   "score": 1
+  },
+  "Q16-k182": {
+   "position": 208,
+   "reason": "Measured downside: long section chunks lower first-result precision on legal retrieval, which matters for chunk-size decisions.",
+   "score": 3
+  },
+  "Q16-k184": {
+   "position": 48,
+   "reason": "Describes a framework's components with no result relevant to heading splits.",
+   "score": 0
+  },
+  "Q16-k186": {
+   "position": 207,
+   "reason": "Large measured HR@5 gain from section splitting over fixed fragments on a real dataset, which directly answers the question.",
+   "score": 3
+  },
+  "Q16-k187": {
+   "position": 328,
+   "reason": "An independent benchmark showing header-only chunking was no better than fixed 400-token windows, a decision-relevant null result.",
+   "score": 3
+  },
+  "Q16-k188": {
+   "position": 362,
+   "reason": "Independent study reporting superior recall for structure-based chunking, but without figures in the finding.",
+   "score": 1
+  },
+  "Q16-k189": {
+   "position": 252,
+   "reason": "This is a generic boundary recommendation from a vendor article and contains no data.",
+   "score": 1
+  },
+  "Q16-k19": {
+   "position": 404,
+   "reason": "It is independent multi-domain evidence that content-aware chunking beats fixed-length splitting, which is relevant to the decision, though the finding gives no effect size.",
+   "score": 2
+  },
+  "Q16-k190": {
+   "position": 42,
+   "reason": "Qualitative description of Markdown header splitting with no measured effect.",
+   "score": 1
+  },
+  "Q16-k191": {
+   "position": 308,
+   "reason": "Describes recursive chunking without a measured effect, so it offers little toward the question.",
+   "score": 0
+  },
+  "Q16-k192": {
+   "position": 92,
+   "reason": "Gives specific size and overlap parameters but no measured results.",
+   "score": 1
+  },
+  "Q16-k193": {
+   "position": 183,
+   "reason": "It describes a vendor configuration example that reports no measured effect.",
+   "score": 0
+  },
+  "Q16-k194": {
+   "position": 155,
+   "reason": "It is a generic recommendation about document-specific splitting with no accuracy data behind it.",
+   "score": 1
+  },
+  "Q16-k195": {
+   "position": 105,
+   "reason": "Generic claim about fixed-size chunking problems with no data.",
+   "score": 0
+  },
+  "Q16-k196": {
+   "position": 98,
+   "reason": "Generic recommendation that explicitly gives no measurement.",
+   "score": 0
+  },
+  "Q16-k197": {
+   "position": 196,
+   "reason": "It is a generic statement about chunk-size trade-offs.",
+   "score": 0
+  },
+  "Q16-k198": {
+   "position": 212,
+   "reason": "No measurement, only a generic recommendation to run evals.",
+   "score": 0
+  },
+  "Q16-k199": {
+   "position": 266,
+   "reason": "This is a generic claimed benefit of structure-aware chunking without data.",
+   "score": 0
+  },
+  "Q16-k2": {
+   "position": 391,
+   "reason": "Independent measured result showing structure-aligned chunks beat contextualized fixed windows, with small but quantified gains on two corpora.",
+   "score": 3
+  },
+  "Q16-k20": {
+   "position": 4,
+   "reason": "Quantifies the context-size tradeoff of heading chunks versus whole documents (787 vs 2,356 characters), which bears on cost and design.",
+   "score": 2
+  },
+  "Q16-k200": {
+   "position": 277,
+   "reason": "This is a generic qualitative claim about chunk size and precision.",
+   "score": 0
+  },
+  "Q16-k201": {
+   "position": 335,
+   "reason": "Generic advice to start simple.",
+   "score": 1
+  },
+  "Q16-k202": {
+   "position": 272,
+   "reason": "This is a generic statement of what chunking is for and contains no measurement.",
+   "score": 0
+  },
+  "Q16-k203": {
+   "position": 71,
+   "reason": "Gives a baseline for a recursive splitter, not a heading-split measurement.",
+   "score": 1
+  },
+  "Q16-k204": {
+   "position": 215,
+   "reason": "A caution about a small sample with no specific figure for heading-based splitting.",
+   "score": 1
+  },
+  "Q16-k205": {
+   "position": 191,
+   "reason": "This is generic advice to evaluate chunk sizes on your own data.",
+   "score": 1
+  },
+  "Q16-k207": {
+   "position": 400,
+   "reason": "This is a qualitative recommendation with no measurement, so it does not answer a question about measured effect.",
+   "score": 0
+  },
+  "Q16-k208": {
+   "position": 110,
+   "reason": "Qualitative, unmeasured statement about chunk size dilution.",
+   "score": 0
+  },
+  "Q16-k209": {
+   "position": 182,
+   "reason": "This is independent research showing the choice of embedding model outweighs the chunking strategy and that fixed-size often beats semantic, which could redirect investment.",
+   "score": 3
+  },
+  "Q16-k21": {
+   "position": 49,
+   "reason": "Measured best hit@5 (0.966) and MRR (0.859) among five strategies for heading-aware chunking with heading path, though it lacks baseline numbers here.",
+   "score": 2
+  },
+  "Q16-k210": {
+   "position": 11,
+   "reason": "Generic framing statement with no specific data.",
+   "score": 0
+  },
+  "Q16-k211": {
+   "position": 103,
+   "reason": "Measured recall figures for recursive and semantic chunking give useful baselines but do not isolate heading-based splitting.",
+   "score": 1
+  },
+  "Q16-k212": {
+   "position": 330,
+   "reason": "A methodological reporting recommendation rather than a result.",
+   "score": 1
+  },
+  "Q16-k213": {
+   "position": 159,
+   "reason": "This is a qualitative trade-off table entry that adds only a minor caveat about unstructured text.",
+   "score": 1
+  },
+  "Q16-k214": {
+   "position": 189,
+   "reason": "This describes a specific retrieval design pattern, small-to-big retrieval, but gives no measurement.",
+   "score": 2
+  },
+  "Q16-k216": {
+   "position": 273,
+   "reason": "It is a qualitative claim about how important heading metadata is, with no data.",
+   "score": 1
+  },
+  "Q16-k217": {
+   "position": 12,
+   "reason": "Generic chunk-size starting-point advice, not a measured effect of heading splits.",
+   "score": 0
+  },
+  "Q16-k218": {
+   "position": 411,
+   "reason": "This is a generic operational tip about overlap and is unrelated to heading-based splitting.",
+   "score": 0
+  },
+  "Q16-k219": {
+   "position": 241,
+   "reason": "Generic recommendation.",
+   "score": 0
+  },
+  "Q16-k22": {
+   "position": 122,
+   "reason": "Generic definition of structure-aware chunking.",
+   "score": 0
+  },
+  "Q16-k220": {
+   "position": 270,
+   "reason": "This is a measured late-chunking gain on BEIR, which is not about heading-based splitting.",
+   "score": 1
+  },
+  "Q16-k222": {
+   "position": 143,
+   "reason": "General finding favoring content-aware chunking, with no numbers given.",
+   "score": 1
+  },
+  "Q16-k223": {
+   "position": 327,
+   "reason": "Notes the absence of a measurement plus a generalizability caveat, which is minor.",
+   "score": 1
+  },
+  "Q16-k224": {
+   "position": 363,
+   "reason": "Useful scoping note for content teams that chunk engineering matters mainly for one's own RAG, but not about accuracy.",
+   "score": 1
+  },
+  "Q16-k226": {
+   "position": 198,
+   "reason": "It is a specific implementation detail about token-aware splitting, but it is not about heading splitting.",
+   "score": 1
+  },
+  "Q16-k227": {
+   "position": 25,
+   "reason": "Describes semantic chunking output, not retrieval accuracy or heading splits.",
+   "score": 0
+  },
+  "Q16-k228": {
+   "position": 96,
+   "reason": "Generic advice to start simple.",
+   "score": 0
+  },
+  "Q16-k229": {
+   "position": 68,
+   "reason": "Independent clinical study isolating chunking strategy that found structure-following chunks far more accurate, though with a small sample and no numbers here.",
+   "score": 2
+  },
+  "Q16-k23": {
+   "position": 154,
+   "reason": "This is a measured counterexample in which structure-aware chunks scored well below fixed-size chunks on MRR, an important caveat for any architecture decision.",
+   "score": 3
+  },
+  "Q16-k230": {
+   "position": 355,
+   "reason": "Measured 87% vs 13% accuracy with significance testing for topic-aligned adaptive chunking, a strong independent result, though from the clinical domain.",
+   "score": 3
+  },
+  "Q16-k231": {
+   "position": 378,
+   "reason": "Generic advice to evaluate with labeled sets, with no measurement.",
+   "score": 0
+  },
+  "Q16-k232": {
+   "position": 101,
+   "reason": "Practitioner recommendation for header-first then recursive splitting, but explicitly reports no measured accuracy effect.",
+   "score": 1
+  },
+  "Q16-k233": {
+   "position": 176,
+   "reason": "This is an SEO vendor recommendation with no measured data.",
+   "score": 0
+  },
+  "Q16-k234": {
+   "position": 117,
+   "reason": "SEO page with only a validation suggestion and no measured effect.",
+   "score": 0
+  },
+  "Q16-k236": {
+   "position": 249,
+   "reason": "Generic, unmeasured claim.",
+   "score": 0
+  },
+  "Q16-k237": {
+   "position": 237,
+   "reason": "Methodology detail only.",
+   "score": 0
+  },
+  "Q16-k238": {
+   "position": 352,
+   "reason": "Generic tool description with no measurement.",
+   "score": 0
+  },
+  "Q16-k239": {
+   "position": 82,
+   "reason": "States outright that there is no measured effect, only a generic recommendation.",
+   "score": 0
+  },
+  "Q16-k24": {
+   "position": 348,
+   "reason": "Notes small but consistent effect sizes, which is useful calibration but lacks the context of which comparison.",
+   "score": 2
+  },
+  "Q16-k240": {
+   "position": 54,
+   "reason": "Measured comparison showing heading chunking matches semantic chunking's hit@1 at about one fifth of the embedding calls, which is a direct cost and architecture tradeoff.",
+   "score": 3
+  },
+  "Q16-k241": {
+   "position": 377,
+   "reason": "Sample-size caveat that tempers a small result, which is minor but relevant to evaluating evidence.",
+   "score": 1
+  },
+  "Q16-k245": {
+   "position": 89,
+   "reason": "A single-query anecdote with similarity scores, too narrow to be a solid measurement.",
+   "score": 1
+  },
+  "Q16-k246": {
+   "position": 263,
+   "reason": "This concrete example shows a short chapter-title chunk outscoring a substantive chunk, a specific failure mode of structure-based chunks that matters for design.",
+   "score": 2
+  },
+  "Q16-k247": {
+   "position": 115,
+   "reason": "Vendor writing guidance whose example is hypothetical rather than evaluated.",
+   "score": 0
+  },
+  "Q16-k248": {
+   "position": 106,
+   "reason": "Specific design detail: repeated headings create near-duplicate chunks that take hybrid top-5 slots, with the caveat that only BM25 was tested.",
+   "score": 2
+  },
+  "Q16-k249": {
+   "position": 186,
+   "reason": "It is a practitioner benchmark of 30 questions showing heading prefixes lifted hit@1 to 100% from 80% for fixed and 93% for plain recursive chunking.",
+   "score": 3
+  },
+  "Q16-k25": {
+   "position": 120,
+   "reason": "Statistically tested in-house result on hierarchical retrieval returning more correct-chapter chunks gives a specific design insight about section expansion.",
+   "score": 2
+  },
+  "Q16-k250": {
+   "position": 19,
+   "reason": "Small-sample (30 questions) practitioner measurement showing recursive-with-headings got all top-1 hits versus 24 for fixed-size, a specific comparison of value.",
+   "score": 2
+  },
+  "Q16-k252": {
+   "position": 305,
+   "reason": "A measured comparison showing structured chunking roughly tripled Precision@1 and more than doubled MRR versus 256-token fixed chunks.",
+   "score": 3
+  },
+  "Q16-k254": {
+   "position": 152,
+   "reason": "This is an independent measurement with a confidence interval showing that structural chunks improve precision over fixed windows under hybrid retrieval.",
+   "score": 3
+  },
+  "Q16-k256": {
+   "position": 30,
+   "reason": "Measured 95% recall@5 for structure-aware chunks with heading paths, but lacks the baseline comparison in this finding.",
+   "score": 2
+  },
+  "Q16-k257": {
+   "position": 370,
+   "reason": "Measured but small gain (about 2 points precision, 1 point recall) for heading-aware graph RAG on StructuredQA, a useful counterweight on effect size.",
+   "score": 3
+  },
+  "Q16-k26": {
+   "position": 389,
+   "reason": "Narrow measured result for KG-infused retrieval that is only loosely tied to heading splitting.",
+   "score": 1
+  },
+  "Q16-k261": {
+   "position": 0,
+   "reason": "Independent measurement with confidence intervals showing structural chunks win strongly on Qasper but not detectably on FreshStack, a corpus-dependent result that could change an architecture decision.",
+   "score": 3
+  },
+  "Q16-k263": {
+   "position": 401,
+   "reason": "It gives specific measured recall gains from adding heading paths to structure-aware chunks, which could directly shape a chunking design decision, though sample and baseline details are thin.",
+   "score": 3
+  },
+  "Q16-k264": {
+   "position": 17,
+   "reason": "Measured modest gain of a graph-augmented method over a fixed baseline, only indirectly about heading splits.",
+   "score": 1
+  },
+  "Q16-k268": {
+   "position": 376,
+   "reason": "Qualitative note that structure-based precision is more stable as k grows, which is somewhat useful but unquantified.",
+   "score": 1
+  },
+  "Q16-k27": {
+   "position": 285,
+   "reason": "This is a practitioner measurement where fixed-size chunking beat whole-article retrieval on Passage-hit@5, a useful counterpoint even though it is not a direct heading-split comparison.",
+   "score": 2
+  },
+  "Q16-k271": {
+   "position": 169,
+   "reason": "This is a measured comparison showing heading-path chunks beat small fixed and recursive chunks but only matched 510-token fixed chunks, a nuanced and decision-relevant result.",
+   "score": 3
+  },
+  "Q16-k272": {
+   "position": 255,
+   "reason": "It gives measured F1/Rouge-L gains of a structure-aware graph method over a fixed-size baseline on StructuredQA, which is relevant but only indirectly about heading splitting.",
+   "score": 2
+  },
+  "Q16-k274": {
+   "position": 295,
+   "reason": "It is a measured 23-point evidence-recall gain for header-led chunks over fixed windows on Qasper with a confidence interval, strong independent evidence that could drive decisions.",
+   "score": 3
+  },
+  "Q16-k275": {
+   "position": 119,
+   "reason": "Additional latency measurement for heading-aware graph RAG that corroborates k9.",
+   "score": 1
+  },
+  "Q16-k276": {
+   "position": 324,
+   "reason": "A qualitative stability observation that corroborates other findings.",
+   "score": 1
+  },
+  "Q16-k278": {
+   "position": 353,
+   "reason": "Notes structural chunking was the most consistent gain at no LLM cost, which is relevant but lacks numbers.",
+   "score": 1
+  },
+  "Q16-k28": {
+   "position": 175,
+   "reason": "It is a practitioner measurement showing heading chunks with titles beat 800-char chunks and matched 400-char chunks at a similar text cost.",
+   "score": 2
+  },
+  "Q16-k280": {
+   "position": 59,
+   "reason": "Measured finding that structural splits without carrying the heading path underperform 256-token fixed chunks, a critical implementation caveat.",
+   "score": 3
+  },
+  "Q16-k281": {
+   "position": 108,
+   "reason": "Measured latency cost of the heading-aware approach against the fixed-size baseline is a relevant tradeoff for production agents.",
+   "score": 2
+  },
+  "Q16-k282": {
+   "position": 118,
+   "reason": "Specific measured recall@3 gain for heading-aware chunking (88.8% vs 52.5% fixed) on a defined question subset.",
+   "score": 3
+  },
+  "Q16-k284": {
+   "position": 21,
+   "reason": "Opaque latency and metric figures for a baseline that do not inform the heading-split effect.",
+   "score": 0
+  },
+  "Q16-k285": {
+   "position": 56,
+   "reason": "Study result that structured chunking beats fixed-size chunking across top-k, though stated here without numbers.",
+   "score": 2
+  },
+  "Q16-k287": {
+   "position": 329,
+   "reason": "An untested hypothesis about when section boundaries matter less, which is a useful but minor nuance.",
+   "score": 1
+  },
+  "Q16-k289": {
+   "position": 219,
+   "reason": "End-to-end result where plain fixed chunks beat heading-path chunks, with a cost trade-off, which could change the decision.",
+   "score": 3
+  },
+  "Q16-k29": {
+   "position": 18,
+   "reason": "Quantifies that 58.8% of fixed chunks straddle sections versus 0% for heading-aware chunks, a concrete mechanism explaining the retrieval difference.",
+   "score": 2
+  },
+  "Q16-k290": {
+   "position": 301,
+   "reason": "Describes the baseline of a comparison, which gives context but is a minor detail.",
+   "score": 1
+  },
+  "Q16-k292": {
+   "position": 267,
+   "reason": "A measured 25% recall@5 for structure-aware chunks without the heading path shows that the heading context, not the split alone, drives the gains, which is a decision-relevant result.",
+   "score": 3
+  },
+  "Q16-k293": {
+   "position": 90,
+   "reason": "Describes a study's chunking method without results.",
+   "score": 1
+  },
+  "Q16-k294": {
+   "position": 167,
+   "reason": "It gives measured header-based results with context-token cost, but the finding as stated lacks a comparison baseline.",
+   "score": 2
+  },
+  "Q16-k295": {
+   "position": 28,
+   "reason": "Specific observation that whole H2 sections (~170 words) diluted keyword matches, a new design detail about over-large section chunks.",
+   "score": 2
+  },
+  "Q16-k296": {
+   "position": 43,
+   "reason": "Measured result that structure-only chunking with BM25 reached R@5 1.000 and MRR 0.911 versus 0.933/0.858 for fixed-size, a direct comparison with a baseline.",
+   "score": 3
+  },
+  "Q16-k297": {
+   "position": 240,
+   "reason": "Measured result where small fixed windows beat header chunks at recall@1, counter-evidence with a small count.",
+   "score": 2
+  },
+  "Q16-k298": {
+   "position": 293,
+   "reason": "It is a small measured comparison showing the gain from a title+heading prefix on whole H2 sections and the word cost per question, which is directly relevant though the sample is only 24 questions.",
+   "score": 2
+  },
+  "Q16-k299": {
+   "position": 364,
+   "reason": "Specific chunk-count reduction (717 to 269) relevant to index cost, but not accuracy.",
+   "score": 2
+  },
+  "Q16-k3": {
+   "position": 236,
+   "reason": "Measured gain from adding section titles to heading chunks, though the sample appears small.",
+   "score": 2
+  },
+  "Q16-k30": {
+   "position": 375,
+   "reason": "Measured nDCG for a different strategy showing context dependence, which is only tangential to heading splitting.",
+   "score": 1
+  },
+  "Q16-k300": {
+   "position": 10,
+   "reason": "Shows the structural advantage holds across all four retrievers, including BM25 with a CI, strengthening the generality of the measured effect.",
+   "score": 3
+  },
+  "Q16-k301": {
+   "position": 383,
+   "reason": "Measured context-cost difference (399 vs 1,122 tokens at top 5) that is relevant to production cost and efficiency.",
+   "score": 2
+  },
+  "Q16-k302": {
+   "position": 180,
+   "reason": "This is a practitioner measurement showing paragraph splitting with a heading prefix beat whole-section chunking on first-place hits, a useful design signal.",
+   "score": 2
+  },
+  "Q16-k303": {
+   "position": 136,
+   "reason": "Measured result that structural chunking with dense retrieval underperformed fixed-size on Recall@3 shows the effect depends on the retriever, which is decision-relevant.",
+   "score": 3
+  },
+  "Q16-k304": {
+   "position": 247,
+   "reason": "Shows that part of the gain from structure-aware chunking comes from chunk size, an important confound for interpreting results.",
+   "score": 2
+  },
+  "Q16-k305": {
+   "position": 365,
+   "reason": "Measured result showing the structural gain depends on the retriever/embedding model, an important caveat for architecture choices.",
+   "score": 3
+  },
+  "Q16-k306": {
+   "position": 95,
+   "reason": "Measured result showing that adding Contextual Retrieval on top of header chunks gives limited recall benefit at higher token cost, which is useful for deciding whether to add it.",
+   "score": 2
+  },
+  "Q16-k307": {
+   "position": 407,
+   "reason": "It is a specific measured result on a sizeable query set with a naive baseline, showing a large retrieval gain from structure-based chunking.",
+   "score": 3
+  },
+  "Q16-k308": {
+   "position": 161,
+   "reason": "It is a qualitative note that heading-based results were middling, which corroborates the mixed evidence without adding numbers.",
+   "score": 1
+  },
+  "Q16-k309": {
+   "position": 149,
+   "reason": "Small-sample measured result for header-based chunking (16/30 at recall@1) with no baseline in the finding.",
+   "score": 1
+  },
+  "Q16-k31": {
+   "position": 217,
+   "reason": "Measured effect of how the full article is represented in the index, relevant to how articles are indexed but not to heading splits as such.",
+   "score": 2
+  },
+  "Q16-k310": {
+   "position": 300,
+   "reason": "A useful caveat on noise in small-sample benchmarks, but it does not measure the heading-split effect itself.",
+   "score": 1
+  },
+  "Q16-k311": {
+   "position": 150,
+   "reason": "This is a measured, concrete failure mode in which fixed-size chunking makes 29.6% of legal sections unretrievable, which bears directly on choosing a splitting strategy.",
+   "score": 3
+  },
+  "Q16-k312": {
+   "position": 331,
+   "reason": "Zero code-block or table splits is a specific structural-integrity outcome but secondary to accuracy.",
+   "score": 2
+  },
+  "Q16-k313": {
+   "position": 193,
+   "reason": "This is a practitioner measurement showing whole H2 sections underperform, with only a small gain from adding a prefix.",
+   "score": 2
+  },
+  "Q16-k314": {
+   "position": 371,
+   "reason": "Measured counterexample where structure-only chunking underperformed fixed 512-char chunking on Recall@5 and MRR, critical for a balanced decision.",
+   "score": 3
+  },
+  "Q16-k315": {
+   "position": 248,
+   "reason": "Minor qualitative observation from a small test.",
+   "score": 1
+  },
+  "Q16-k316": {
+   "position": 127,
+   "reason": "Generic tutorial recommendation with no measurement.",
+   "score": 1
+  },
+  "Q16-k317": {
+   "position": 20,
+   "reason": "Vendor description with no accuracy measurement.",
+   "score": 0
+  },
+  "Q16-k318": {
+   "position": 380,
+   "reason": "Strong claim about header-trail prepending lacking measured figures, and partly contradicted by the boundary-placement evidence.",
+   "score": 1
+  },
+  "Q16-k319": {
+   "position": 53,
+   "reason": "Generic qualitative endorsement with no data.",
+   "score": 0
+  },
+  "Q16-k32": {
+   "position": 78,
+   "reason": "Measured negative result for section-routing retrieval, which warns against one tempting architecture.",
+   "score": 2
+  },
+  "Q16-k320": {
+   "position": 15,
+   "reason": "Vendor documentation stating chunking matters, with no data.",
+   "score": 0
+  },
+  "Q16-k321": {
+   "position": 100,
+   "reason": "Generic qualitative description of structural chunking with no measured retrieval effect.",
+   "score": 0
+  },
+  "Q16-k322": {
+   "position": 5,
+   "reason": "Generic advice to adapt strategy to the content source, with no data.",
+   "score": 0
+  },
+  "Q16-k323": {
+   "position": 204,
+   "reason": "Quantified trade-off that heading-based chunking gets close to semantic chunking at much lower preprocessing cost, which could steer the architecture choice.",
+   "score": 3
+  },
+  "Q16-k325": {
+   "position": 261,
+   "reason": "It is vendor documentation saying heading syntax can be used for chunking, with no measured effect.",
+   "score": 0
+  },
+  "Q16-k326": {
+   "position": 38,
+   "reason": "Generic recommendation to add heading paths, with no measurement.",
+   "score": 1
+  },
+  "Q16-k327": {
+   "position": 386,
+   "reason": "Vendor feature pointer with no accuracy impact.",
+   "score": 0
+  },
+  "Q16-k329": {
+   "position": 113,
+   "reason": "Generic guide recommendation for header-first splitting with no measurement.",
+   "score": 1
+  },
+  "Q16-k33": {
+   "position": 315,
+   "reason": "Describes the scale of the study design without giving the heading-split result itself.",
+   "score": 1
+  },
+  "Q16-k330": {
+   "position": 164,
+   "reason": "This is a generic rationale for splitting on headings with no data.",
+   "score": 0
+  },
+  "Q16-k331": {
+   "position": 44,
+   "reason": "Recommendation of heading-based chunking with a fixed fallback is a useful default pattern but is not a measurement.",
+   "score": 1
+  },
+  "Q16-k332": {
+   "position": 367,
+   "reason": "Generic tutorial claim without measurement.",
+   "score": 0
+  },
+  "Q16-k333": {
+   "position": 50,
+   "reason": "Vendor documentation offering only a qualitative claim, with no measured retrieval effect.",
+   "score": 0
+  },
+  "Q16-k334": {
+   "position": 211,
+   "reason": "Vague comparative claim from a guide with no data shown.",
+   "score": 1
+  },
+  "Q16-k335": {
+   "position": 104,
+   "reason": "Generic guide recommendation to split on structure, with no measurement.",
+   "score": 0
+  },
+  "Q16-k336": {
+   "position": 83,
+   "reason": "Specific implementation priorities (a heading-preserving extractor and carrying section context into sub-chunks), though unmeasured here.",
+   "score": 2
+  },
+  "Q16-k338": {
+   "position": 170,
+   "reason": "It is a specific implementation detail for handling long sections within heading-based splitting.",
+   "score": 2
+  },
+  "Q16-k339": {
+   "position": 24,
+   "reason": "Vendor fixed-size guidance without measured accuracy.",
+   "score": 0
+  },
+  "Q16-k34": {
+   "position": 39,
+   "reason": "Generic framing claim.",
+   "score": 0
+  },
+  "Q16-k340": {
+   "position": 148,
+   "reason": "Qualitative claim about fixed-size splitting severing context.",
+   "score": 0
+  },
+  "Q16-k341": {
+   "position": 392,
+   "reason": "Generic description.",
+   "score": 0
+  },
+  "Q16-k342": {
+   "position": 402,
+   "reason": "It describes header splitting but explicitly reports no measured effect, so it adds little beyond a definition.",
+   "score": 1
+  },
+  "Q16-k343": {
+   "position": 393,
+   "reason": "Generic guidance without a measured figure.",
+   "score": 1
+  },
+  "Q16-k344": {
+   "position": 234,
+   "reason": "Generic guidance with no measurement.",
+   "score": 0
+  },
+  "Q16-k345": {
+   "position": 284,
+   "reason": "It is a 12-18% recall claim with no stated sample or source details, so it is weakly supported.",
+   "score": 1
+  },
+  "Q16-k347": {
+   "position": 246,
+   "reason": "Tutorial lab test with a positive but unquantified outcome.",
+   "score": 1
+  },
+  "Q16-k349": {
+   "position": 72,
+   "reason": "Notes the cost tradeoff that whole-article retrieval matches recall but uses far more tokens than heading chunks, which is useful for design.",
+   "score": 2
+  },
+  "Q16-k35": {
+   "position": 259,
+   "reason": "It reports a statistically significant MRR improvement from hierarchical section expansion in an in-house evaluation, which is relevant measured evidence even though the effect size is not given.",
+   "score": 2
+  },
+  "Q16-k350": {
+   "position": 61,
+   "reason": "A chunk count, not an accuracy measurement, so it is trivia for this question.",
+   "score": 0
+  },
+  "Q16-k351": {
+   "position": 163,
+   "reason": "It is a guide's claim that a reranker usually beats further chunk tuning, which is relevant to prioritization but unmeasured here.",
+   "score": 1
+  },
+  "Q16-k352": {
+   "position": 303,
+   "reason": "A generic definition of fixed-size chunking.",
+   "score": 0
+  },
+  "Q16-k353": {
+   "position": 22,
+   "reason": "Anecdotal note that tiny chunks did worst, which is corroborating but minor.",
+   "score": 1
+  },
+  "Q16-k354": {
+   "position": 385,
+   "reason": "Qualitative suggestion with no figures.",
+   "score": 0
+  },
+  "Q16-k355": {
+   "position": 179,
+   "reason": "It is a generic starting-point recommendation for fixed-size chunking, not a measured result.",
+   "score": 0
+  },
+  "Q16-k356": {
+   "position": 77,
+   "reason": "Explicitly gives no numbers; the advice to test against a gold set is generic.",
+   "score": 0
+  },
+  "Q16-k357": {
+   "position": 321,
+   "reason": "Offers a practical evaluation method and threshold but no heading-split measurement.",
+   "score": 2
+  },
+  "Q16-k358": {
+   "position": 337,
+   "reason": "A trivial illustration of word splitting.",
+   "score": 0
+  },
+  "Q16-k359": {
+   "position": 209,
+   "reason": "States the source has no measurement and adds only a generic list of use cases.",
+   "score": 0
+  },
+  "Q16-k36": {
+   "position": 63,
+   "reason": "Study setup details that give context but report no result.",
+   "score": 1
+  },
+  "Q16-k360": {
+   "position": 203,
+   "reason": "A design detail about which heading levels to use and the uneven-length risk, but generic.",
+   "score": 1
+  },
+  "Q16-k361": {
+   "position": 156,
+   "reason": "This is a generic chunk-size trade-off statement from vendor documentation with no measurement.",
+   "score": 1
+  },
+  "Q16-k362": {
+   "position": 173,
+   "reason": "This is a generic list of the document structures that chunking can use.",
+   "score": 0
+  },
+  "Q16-k363": {
+   "position": 302,
+   "reason": "A concrete design detail (a header breadcrumb in the chunk text) for disambiguating similar sections, but it is a vendor suggestion without data.",
+   "score": 2
+  },
+  "Q16-k364": {
+   "position": 242,
+   "reason": "Minor implementation detail of a vendor's section chunking.",
+   "score": 1
+  },
+  "Q16-k365": {
+   "position": 288,
+   "reason": "It is an unquantified claim from a vendor.",
+   "score": 0
+  },
+  "Q16-k366": {
+   "position": 132,
+   "reason": "Describes a study setup without results or any heading condition.",
+   "score": 0
+  },
+  "Q16-k367": {
+   "position": 257,
+   "reason": "This is a generic qualitative tradeoff with no measurement.",
+   "score": 0
+  },
+  "Q16-k369": {
+   "position": 243,
+   "reason": "Generic metadata advice.",
+   "score": 0
+  },
+  "Q16-k37": {
+   "position": 405,
+   "reason": "A 60-point spread between chunking strategies shows the choice matters a great deal, but it does not isolate heading-based splitting.",
+   "score": 2
+  },
+  "Q16-k370": {
+   "position": 275,
+   "reason": "This describes a specific practitioner pipeline (structure split, re-split oversized units, never mid-sentence), which is a concrete design detail but has no outcome data.",
+   "score": 2
+  },
+  "Q16-k371": {
+   "position": 299,
+   "reason": "This is a generic caveat.",
+   "score": 0
+  },
+  "Q16-k372": {
+   "position": 282,
+   "reason": "It is a qualitative caution that dropping a heading can change a passage's meaning, which corroborates other findings.",
+   "score": 1
+  },
+  "Q16-k373": {
+   "position": 338,
+   "reason": "A specific metadata design detail (section_path) for filtering and citation.",
+   "score": 2
+  },
+  "Q16-k374": {
+   "position": 157,
+   "reason": "It is a vendor claim about how retrieval models scan chunk labels, offered without supporting data.",
+   "score": 0
+  },
+  "Q16-k375": {
+   "position": 168,
+   "reason": "This latency observation from a chunk-granularity study is tangential to retrieval accuracy.",
+   "score": 1
+  },
+  "Q16-k377": {
+   "position": 227,
+   "reason": "Generic, unquantified claim.",
+   "score": 0
+  },
+  "Q16-k378": {
+   "position": 97,
+   "reason": "Vendor cost note on semantic chunking, not relevant to heading splits.",
+   "score": 1
+  },
+  "Q16-k379": {
+   "position": 144,
+   "reason": "First-hand account preferring structural splitting over embedding-based topic detection for consistency, a specific practice choice.",
+   "score": 2
+  },
+  "Q16-k38": {
+   "position": 309,
+   "reason": "A size-matched control separates the effect of section boundaries from chunk size (0.61→0.77 from size, 0.93 with headings), which is highly decision-relevant.",
+   "score": 3
+  },
+  "Q16-k380": {
+   "position": 1,
+   "reason": "Useful qualitative design guidance on where boundaries hurt, but no measured effect.",
+   "score": 1
+  },
+  "Q16-k381": {
+   "position": 291,
+   "reason": "It is a generic caution that evaluation is needed.",
+   "score": 0
+  },
+  "Q16-k382": {
+   "position": 356,
+   "reason": "Vendor qualitative claim with no measurement.",
+   "score": 0
+  },
+  "Q16-k383": {
+   "position": 276,
+   "reason": "It gives a concrete domain example (safety warnings staying attached to procedures), which is a useful design point but unmeasured.",
+   "score": 2
+  },
+  "Q16-k384": {
+   "position": 37,
+   "reason": "Generic statement with no data.",
+   "score": 0
+  },
+  "Q16-k385": {
+   "position": 322,
+   "reason": "A generic description of the no-chunking option.",
+   "score": 1
+  },
+  "Q16-k386": {
+   "position": 9,
+   "reason": "Generic recommendation without measurement.",
+   "score": 0
+  },
+  "Q16-k387": {
+   "position": 80,
+   "reason": "Generic default recommendation with no data.",
+   "score": 0
+  },
+  "Q16-k388": {
+   "position": 29,
+   "reason": "Qualitative vendor claim, not a measurement.",
+   "score": 0
+  },
+  "Q16-k389": {
+   "position": 279,
+   "reason": "This is generic advice on evaluation metrics.",
+   "score": 0
+  },
+  "Q16-k390": {
+   "position": 373,
+   "reason": "Vendor qualitative claim with no data.",
+   "score": 0
+  },
+  "Q16-k391": {
+   "position": 343,
+   "reason": "A use-case claim about citations in HR assistants without data.",
+   "score": 1
+  },
+  "Q16-k392": {
+   "position": 307,
+   "reason": "A generic truism.",
+   "score": 0
+  },
+  "Q16-k393": {
+   "position": 296,
+   "reason": "This only notes that the source has no specific measurement.",
+   "score": 0
+  },
+  "Q16-k394": {
+   "position": 86,
+   "reason": "Generic vendor advice.",
+   "score": 0
+  },
+  "Q16-k395": {
+   "position": 381,
+   "reason": "Vendor qualitative taxonomy of failures without data.",
+   "score": 0
+  },
+  "Q16-k396": {
+   "position": 125,
+   "reason": "Concrete design detail: oversized sections up to 3,000 tokens need a secondary recursive splitter with overlap.",
+   "score": 2
+  },
+  "Q16-k397": {
+   "position": 408,
+   "reason": "This is a generic qualitative claim about citation quality with no measurement.",
+   "score": 0
+  },
+  "Q16-k398": {
+   "position": 23,
+   "reason": "A specific failure-mode caution for structure-aware chunking with tables, useful as a design detail though unquantified.",
+   "score": 2
+  },
+  "Q16-k399": {
+   "position": 185,
+   "reason": "This is a generic claim with no data.",
+   "score": 0
+  },
+  "Q16-k4": {
+   "position": 339,
+   "reason": "A measured further gain from heading-path prepending (hit@1 0.785, MRR 0.859).",
+   "score": 3
+  },
+  "Q16-k400": {
+   "position": 313,
+   "reason": "General content-hygiene advice that does not address heading splits.",
+   "score": 1
+  },
+  "Q16-k401": {
+   "position": 213,
+   "reason": "Qualitative note that generic headings hurt retrieval, a minor content-team tip with no data.",
+   "score": 1
+  },
+  "Q16-k404": {
+   "position": 158,
+   "reason": "It gives a concrete illustration of how fixed-size splits can separate conditions from their content, which is useful context but not a measurement.",
+   "score": 1
+  },
+  "Q16-k405": {
+   "position": 396,
+   "reason": "Vendor qualitative description without data.",
+   "score": 0
+  },
+  "Q16-k406": {
+   "position": 310,
+   "reason": "A specific threshold (over 600 words) for answer fragmentation is a useful content-team guideline, though it comes from vendor documentation.",
+   "score": 2
+  },
+  "Q16-k407": {
+   "position": 187,
+   "reason": "This is a generic assertion about how AI systems retrieve knowledge-base sections, given without evidence.",
+   "score": 0
+  },
+  "Q16-k408": {
+   "position": 254,
+   "reason": "It is a quantified share (20%) of citations coming from heading/ToC-loaded pages, which suggests heading-based retrieval adds evidence that chunk retrieval misses, though it is not a direct accuracy comparison.",
+   "score": 2
+  },
+  "Q16-k409": {
+   "position": 194,
+   "reason": "It is a generic prioritization recommendation for support chatbots with no data.",
+   "score": 1
+  },
+  "Q16-k41": {
+   "position": 409,
+   "reason": "It gives methodology detail (matched chunk sizes, corrected statistics, named corpora and sample sizes) that makes the related ablation results credible, but it is not itself a result.",
+   "score": 1
+  },
+  "Q16-k410": {
+   "position": 265,
+   "reason": "This is generic evaluation advice with no measurement.",
+   "score": 0
+  },
+  "Q16-k412": {
+   "position": 74,
+   "reason": "Mechanism finding that boundary placement drives most of the gain, which guides what to prioritize.",
+   "score": 2
+  },
+  "Q16-k413": {
+   "position": 27,
+   "reason": "Qualitative design benefits of structure-aware splitting, with no measurement.",
+   "score": 1
+  },
+  "Q16-k414": {
+   "position": 294,
+   "reason": "This is a generic description of how fixed-length chunking fails.",
+   "score": 0
+  },
+  "Q16-k415": {
+   "position": 116,
+   "reason": "Secondhand report of a structure benefit with no numbers or chunking specifics.",
+   "score": 1
+  },
+  "Q16-k416": {
+   "position": 153,
+   "reason": "It is a specific authoring rule for content teams on making retrieved sections stand alone, though it reports no measured effect.",
+   "score": 2
+  },
+  "Q16-k417": {
+   "position": 200,
+   "reason": "Qualitative claim about structure loss with no measurement, so it does not answer the question.",
+   "score": 1
+  },
+  "Q16-k418": {
+   "position": 350,
+   "reason": "Generic qualitative suggestion with no measured effect on retrieval accuracy.",
+   "score": 1
+  },
+  "Q16-k42": {
+   "position": 162,
+   "reason": "This is a measured null result showing hierarchical retrieval gave no significant accuracy difference, though it lacks detail about the sample or setup.",
+   "score": 2
+  },
+  "Q16-k420": {
+   "position": 177,
+   "reason": "It is explicitly not a measurement of heading-based splitting and is only tangential.",
+   "score": 0
+  },
+  "Q16-k421": {
+   "position": 58,
+   "reason": "Its numbers are for hybrid search, not heading chunking, so it does not answer the question.",
+   "score": 0
+  },
+  "Q16-k422": {
+   "position": 121,
+   "reason": "Unsupported marketing-style citation-rate claim that is not about retrieval accuracy.",
+   "score": 0
+  },
+  "Q16-k423": {
+   "position": 88,
+   "reason": "Content-writing guidance that is off-topic for heading splits and unmeasured.",
+   "score": 1
+  },
+  "Q16-k424": {
+   "position": 347,
+   "reason": "A finding that coarser full-page heading-based loading improves answer quality is a decision-relevant result.",
+   "score": 2
+  },
+  "Q16-k425": {
+   "position": 45,
+   "reason": "Generic troubleshooting advice.",
+   "score": 0
+  },
+  "Q16-k426": {
+   "position": 292,
+   "reason": "This is a vendor claim of improvement without figures.",
+   "score": 0
+  },
+  "Q16-k428": {
+   "position": 354,
+   "reason": "Directional corroboration without figures or baseline detail.",
+   "score": 1
+  },
+  "Q16-k429": {
+   "position": 222,
+   "reason": "A generic description of evaluation method with no result.",
+   "score": 0
+  },
+  "Q16-k43": {
+   "position": 142,
+   "reason": "Methodological argument that MRR undervalues structure-aware retrieval, useful when interpreting results.",
+   "score": 2
+  },
+  "Q16-k430": {
+   "position": 131,
+   "reason": "Qualitative claim of coherence with no measurement.",
+   "score": 0
+  },
+  "Q16-k431": {
+   "position": 40,
+   "reason": "Content-team design detail on separating concept from procedure, but qualitative.",
+   "score": 1
+  },
+  "Q16-k432": {
+   "position": 351,
+   "reason": "Specific cost comparison (zero LLM cost vs ~40 calls for a 195-page manual) that informs pipeline design, though not an accuracy measurement.",
+   "score": 2
+  },
+  "Q16-k433": {
+   "position": 99,
+   "reason": "Generic vendor description of fixed-size chunking tradeoffs.",
+   "score": 0
+  },
+  "Q16-k435": {
+   "position": 395,
+   "reason": "Measured citation-rate difference by section length across 1,400 pages, actionable for content teams, though from an internal analysis.",
+   "score": 2
+  },
+  "Q16-k436": {
+   "position": 55,
+   "reason": "Measured decomposition showing that heading-path content matters less than where boundaries fall, which helps set implementation priorities.",
+   "score": 2
+  },
+  "Q16-k437": {
+   "position": 229,
+   "reason": "A useful but generic point that parsing quality comes before chunking.",
+   "score": 1
+  },
+  "Q16-k438": {
+   "position": 281,
+   "reason": "This is a specific content-team design detail about heading phrasing affecting retrieval, but no measurement is reported.",
+   "score": 2
+  },
+  "Q16-k439": {
+   "position": 138,
+   "reason": "Writing and maintenance advice for content teams that is unmeasured.",
+   "score": 1
+  },
+  "Q16-k44": {
+   "position": 239,
+   "reason": "A narrow comparison of gold versus induced structure that is only marginally useful.",
+   "score": 1
+  },
+  "Q16-k440": {
+   "position": 137,
+   "reason": "Evaluation methodology detail with no result attached.",
+   "score": 1
+  },
+  "Q16-k441": {
+   "position": 147,
+   "reason": "Generic starting-point recommendation.",
+   "score": 0
+  },
+  "Q16-k443": {
+   "position": 357,
+   "reason": "Comparative finding that structural cutting beat LLM contextualization, which is useful directionally but has no figures.",
+   "score": 2
+  },
+  "Q16-k444": {
+   "position": 2,
+   "reason": "Notes that a source has no measurement and offers only a qualitative claim, which is of minor value to the question.",
+   "score": 1
+  },
+  "Q16-k445": {
+   "position": 250,
+   "reason": "This only notes that the source has no measurement and repeats generic heading advice, so it gives no evidence.",
+   "score": 0
+  },
+  "Q16-k446": {
+   "position": 151,
+   "reason": "It gives a measured head-to-head comparison of heading-based and 512-token chunking across three metrics, showing a large gain for structure-aware splitting.",
+   "score": 3
+  },
+  "Q16-k447": {
+   "position": 226,
+   "reason": "Notes the lack of benchmarks, which carries little value.",
+   "score": 0
+  },
+  "Q16-k448": {
+   "position": 312,
+   "reason": "A useful design caveat that chunking can hurt short, focused support content, though it is a secondhand vendor claim.",
+   "score": 2
+  },
+  "Q16-k449": {
+   "position": 334,
+   "reason": "A first-hand account attributing recall gains solely to structure-respecting boundaries, though no numbers are stated here.",
+   "score": 2
+  },
+  "Q16-k45": {
+   "position": 369,
+   "reason": "Measured result showing paragraph packing fails because chunks cross sections 57.2% of the time, isolating section boundaries as the key factor.",
+   "score": 3
+  },
+  "Q16-k450": {
+   "position": 244,
+   "reason": "Hedged 'up to' claim about semantic chunking, not about heading splitting.",
+   "score": 1
+  },
+  "Q16-k451": {
+   "position": 399,
+   "reason": "Practitioner measurement that fixed-size reaches about 94% of a custom chunker without the operational cost, directly relevant to the build-vs-simple decision.",
+   "score": 3
+  },
+  "Q16-k452": {
+   "position": 14,
+   "reason": "Generic description of how RAG bots work.",
+   "score": 0
+  },
+  "Q16-k453": {
+   "position": 306,
+   "reason": "A generic recommendation without data.",
+   "score": 1
+  },
+  "Q16-k454": {
+   "position": 195,
+   "reason": "This is a qualitative claim about knowledge-base setups with no numeric figure.",
+   "score": 1
+  },
+  "Q16-k455": {
+   "position": 256,
+   "reason": "It is a measured baseline for recursive splitting that the finding itself says is not heading-based, so it is only useful as context.",
+   "score": 1
+  },
+  "Q16-k456": {
+   "position": 274,
+   "reason": "It is an unsourced 15-30% figure with no sample, baseline, or method, so it carries little weight.",
+   "score": 1
+  },
+  "Q16-k457": {
+   "position": 114,
+   "reason": "Design detail on breadcrumb prefixing, but its value is asserted rather than measured.",
+   "score": 1
+  },
+  "Q16-k458": {
+   "position": 130,
+   "reason": "Vague baseline recall figure for fixed-size chunking.",
+   "score": 1
+  },
+  "Q16-k459": {
+   "position": 87,
+   "reason": "Illustrative content-team scenario of multi-topic articles splitting badly, with no measurement.",
+   "score": 1
+  },
+  "Q16-k46": {
+   "position": 214,
+   "reason": "A chunk-size plateau finding that only bears indirectly on heading-based splitting.",
+   "score": 1
+  },
+  "Q16-k460": {
+   "position": 264,
+   "reason": "This is an unsupported claim about embedding model training, with no data.",
+   "score": 0
+  },
+  "Q16-k461": {
+   "position": 34,
+   "reason": "First-hand practitioner account of recall@5 rising from about 0.6 to 0.85, though explicitly illustrative, which weakens its evidential weight.",
+   "score": 2
+  },
+  "Q16-k462": {
+   "position": 134,
+   "reason": "Fixed-size baseline recall and precision figures that do not involve heading splitting.",
+   "score": 1
+  },
+  "Q16-k463": {
+   "position": 228,
+   "reason": "Practitioner case where splitting on section numbers raised answer accuracy from 67% to 89% with other components unchanged, which is decision-relevant.",
+   "score": 3
+  },
+  "Q16-k464": {
+   "position": 290,
+   "reason": "This is a specific configuration recommendation (512 tokens, 10-20% overlap) without measured results.",
+   "score": 1
+  },
+  "Q16-k465": {
+   "position": 287,
+   "reason": "This is a baseline failure rate for chunked pipelines, not a heading-split effect.",
+   "score": 1
+  },
+  "Q16-k466": {
+   "position": 388,
+   "reason": "Cost figure for semantic chunking that is tangential to heading-based splitting.",
+   "score": 1
+  },
+  "Q16-k467": {
+   "position": 31,
+   "reason": "Important caveat that benchmark gaps came from ingestion failures rather than chunking quality, which affects how to interpret comparisons.",
+   "score": 2
+  },
+  "Q16-k468": {
+   "position": 384,
+   "reason": "Specific content-authoring guidance for content teams (100-250 words per H2, no backward references), but unmeasured.",
+   "score": 2
+  },
+  "Q16-k469": {
+   "position": 126,
+   "reason": "Semantic chunking claim that is reported rather than sourced and not about heading splitting.",
+   "score": 1
+  },
+  "Q16-k47": {
+   "position": 221,
+   "reason": "Statistically significant accuracy gain from structure-based hierarchical retrieval over flat retrieval, strong independent evidence.",
+   "score": 3
+  },
+  "Q16-k470": {
+   "position": 192,
+   "reason": "It is a measured result showing structure-aware chunking beat semantic chunking, which corroborates the related benchmark.",
+   "score": 2
+  },
+  "Q16-k471": {
+   "position": 258,
+   "reason": "It offers a qualitative point about metadata inheritance and explicitly has no accuracy figure.",
+   "score": 1
+  },
+  "Q16-k472": {
+   "position": 93,
+   "reason": "Benchmark setup only, with a very small sample and no result stated.",
+   "score": 1
+  },
+  "Q16-k473": {
+   "position": 210,
+   "reason": "Generic claim about embeddings that does not address section splitting.",
+   "score": 0
+  },
+  "Q16-k474": {
+   "position": 289,
+   "reason": "It is a measured finding that splitter choice mainly changes precision and token cost rather than recall, which is useful context for weighing heading splits.",
+   "score": 2
+  },
+  "Q16-k475": {
+   "position": 171,
+   "reason": "This is a measured result showing that a hybrid of structure-aware and semantic chunking edged out pure structure-aware chunking.",
+   "score": 2
+  },
+  "Q16-k476": {
+   "position": 188,
+   "reason": "It reports a small measured advantage for heading-aware hierarchical chunking in Bedrock but gives no numbers.",
+   "score": 2
+  },
+  "Q16-k477": {
+   "position": 140,
+   "reason": "Generic claim with no actual measurement given.",
+   "score": 0
+  },
+  "Q16-k478": {
+   "position": 124,
+   "reason": "Useful methodological note about which evaluation metric is sensitive to chunking, but not directly about heading splitting.",
+   "score": 1
+  },
+  "Q16-k479": {
+   "position": 60,
+   "reason": "Practical content-team guidance on article granularity, supported by a retrieval rationale but no data.",
+   "score": 1
+  },
+  "Q16-k48": {
+   "position": 216,
+   "reason": "Measured result showing semantic chunking wins on MRR but loses section coverage, a useful comparison point for the decision.",
+   "score": 2
+  },
+  "Q16-k480": {
+   "position": 91,
+   "reason": "Generic evaluation-design suggestion.",
+   "score": 0
+  },
+  "Q16-k481": {
+   "position": 262,
+   "reason": "It provides sample size and recall range for non-heading splitters, which is useful context but not the effect the question asks about.",
+   "score": 1
+  },
+  "Q16-k482": {
+   "position": 360,
+   "reason": "Practical design limitations requiring a fallback, specific but not measured.",
+   "score": 2
+  },
+  "Q16-k483": {
+   "position": 349,
+   "reason": "A recall/precision tradeoff for LLM-based splitting that is off-topic for heading splits.",
+   "score": 1
+  },
+  "Q16-k485": {
+   "position": 178,
+   "reason": "This is a qualitative rating table with no actual measurement behind it.",
+   "score": 1
+  },
+  "Q16-k486": {
+   "position": 201,
+   "reason": "Notes that the source has no measurement, which has little value for the reader.",
+   "score": 0
+  },
+  "Q16-k49": {
+   "position": 51,
+   "reason": "Describes how heading-aware chunking works but gives no measured effect, so it is a minor design note.",
+   "score": 1
+  },
+  "Q16-k5": {
+   "position": 67,
+   "reason": "Measured results showing paragraph grouping as the top strategy, a relevant comparative datapoint against heading-only approaches.",
+   "score": 2
+  },
+  "Q16-k50": {
+   "position": 52,
+   "reason": "Names a practical failure mode (plain text has no headings) that is useful but not measured.",
+   "score": 1
+  },
+  "Q16-k51": {
+   "position": 141,
+   "reason": "Generic limitation that section-based chunking needs clear delimiters.",
+   "score": 1
+  },
+  "Q16-k52": {
+   "position": 374,
+   "reason": "Specific design detail of heading splitting with recursive fallback and heading-path recording.",
+   "score": 2
+  },
+  "Q16-k53": {
+   "position": 85,
+   "reason": "Quantifies that the overall chunking choice matters (up to a 9% recall gap) but is not specific to heading splits.",
+   "score": 2
+  },
+  "Q16-k54": {
+   "position": 184,
+   "reason": "The source explicitly reports no measurement of heading-based splitting.",
+   "score": 0
+  },
+  "Q16-k55": {
+   "position": 268,
+   "reason": "This is a generic caveat about uneven section sizes with no measurement.",
+   "score": 1
+  },
+  "Q16-k56": {
+   "position": 224,
+   "reason": "Practitioner case with a specific failure rate fixed by heading-path prefixes, though the outcome after the fix is not quantified.",
+   "score": 2
+  },
+  "Q16-k57": {
+   "position": 139,
+   "reason": "Measured benchmark ranking recursive 512-token splitting over semantic chunking is a useful comparator but not heading-specific.",
+   "score": 2
+  },
+  "Q16-k58": {
+   "position": 46,
+   "reason": "Generic definition of section-based chunking.",
+   "score": 0
+  },
+  "Q16-k59": {
+   "position": 133,
+   "reason": "Measured evidence that no strategy wins everywhere, with page-level chunking best on average, is a relevant counterpoint but not heading-specific.",
+   "score": 2
+  },
+  "Q16-k6": {
+   "position": 73,
+   "reason": "Measured MRR comparison showing fixed-size chunks ranking better than full articles, which counters a simple whole-article approach.",
+   "score": 2
+  },
+  "Q16-k60": {
+   "position": 316,
+   "reason": "A generic caveat that headings may not match semantic boundaries.",
+   "score": 1
+  },
+  "Q16-k61": {
+   "position": 368,
+   "reason": "Mechanistic explanation without measurement, which is minor.",
+   "score": 1
+  },
+  "Q16-k62": {
+   "position": 387,
+   "reason": "Measured fixed-size baseline figures that are useful as a reference point but say nothing about heading splitting directly.",
+   "score": 1
+  },
+  "Q16-k63": {
+   "position": 172,
+   "reason": "It is a measured cross-domain result favoring paragraph grouping, which is relevant as a competing strategy but does not directly measure heading splitting.",
+   "score": 2
+  },
+  "Q16-k64": {
+   "position": 319,
+   "reason": "Chunk-size optimum varies by dataset, which is useful context but not about heading splits.",
+   "score": 1
+  },
+  "Q16-k65": {
+   "position": 297,
+   "reason": "It describes the evaluation methodology only, with no result.",
+   "score": 0
+  },
+  "Q16-k66": {
+   "position": 81,
+   "reason": "Plausible caveat about fine-grained queries, but generic and unmeasured.",
+   "score": 1
+  },
+  "Q16-k67": {
+   "position": 206,
+   "reason": "Practical failure condition for heading-based splitting that content teams should check, though not measured.",
+   "score": 2
+  },
+  "Q16-k68": {
+   "position": 232,
+   "reason": "Measured benefit of preserving headings and paragraph structure in content, relevant to content teams.",
+   "score": 2
+  },
+  "Q16-k69": {
+   "position": 57,
+   "reason": "Vendor recommendation with no measured effect.",
+   "score": 0
+  },
+  "Q16-k7": {
+   "position": 84,
+   "reason": "Placebo-controlled measurement showing the gain comes from real heading content rather than extra tokens, which is rigorous and decision-relevant.",
+   "score": 3
+  },
+  "Q16-k71": {
+   "position": 358,
+   "reason": "Notes the absence of a measured figure plus a minor caveat about small chunks being over-prioritized.",
+   "score": 1
+  },
+  "Q16-k72": {
+   "position": 271,
+   "reason": "It is a qualitative claim that hierarchical chunking suits structured documents, with no measurement.",
+   "score": 1
+  },
+  "Q16-k73": {
+   "position": 317,
+   "reason": "A measured MRR gain for structured content versus dense prose, relevant to how content teams format articles.",
+   "score": 2
+  },
+  "Q16-k74": {
+   "position": 390,
+   "reason": "Large measured multiplier (10.4x Precision@1), though the strongest methods aren't specified in the finding.",
+   "score": 2
+  },
+  "Q16-k75": {
+   "position": 372,
+   "reason": "Benchmark setup details (151 docs, 773 queries, BM25, hit definition) give context needed to interpret related results.",
+   "score": 2
+  },
+  "Q16-k76": {
+   "position": 174,
+   "reason": "The source explicitly reports no measured effect and offers only a generic claim.",
+   "score": 0
+  },
+  "Q16-k77": {
+   "position": 230,
+   "reason": "Concerns contextual embeddings rather than heading splitting, so it is only tangential.",
+   "score": 1
+  },
+  "Q16-k8": {
+   "position": 112,
+   "reason": "Concerns semantic versus fixed-size chunking, not heading splitting, and gives no numbers.",
+   "score": 1
+  },
+  "Q16-k83": {
+   "position": 333,
+   "reason": "A measured hit@1 gain (0.481 to 0.712) against size-matched windows is strong evidence.",
+   "score": 3
+  },
+  "Q16-k86": {
+   "position": 286,
+   "reason": "It is an important methodological caveat that heading-derived queries inflate the measured gains of heading-aware chunking, which affects how such results should be read.",
+   "score": 2
+  },
+  "Q16-k9": {
+   "position": 16,
+   "reason": "Measured tie between hierarchical and flat retrieval on NovelQA is a relevant null result, though on long novels rather than KB articles.",
+   "score": 2
+  },
+  "Q16-k97": {
+   "position": 166,
+   "reason": "This is a statistically significant result that bare heading chunks beat fixed windows even when those windows had LLM-written context, which could inform architecture choices.",
+   "score": 3
+  },
+  "Q16-k98": {
+   "position": 269,
+   "reason": "It is a measured production improvement, but it comes from changes to retrieval and context assembly rather than heading splitting.",
+   "score": 1
+  },
+  "Q16-k99": {
+   "position": 253,
+   "reason": "This is a measured production result, but it concerns reranking rather than heading-based splitting, so it is only tangential to the question.",
+   "score": 1
+  }
+ }
+}

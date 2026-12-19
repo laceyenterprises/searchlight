@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "351ff02bdf2a1bb6",
+ "resolved_url": "https://arxiv.org/html/2608.04625",
+ "url": "https://arxiv.org/html/2608.04625#S5.SS3",
+ "verdicts": {
+  "Kuaishou ran each round on 10% of live traffic against an equally sized control.": 1,
+  "Kuaishou's experts needed 10 iterations over 14 days to reach +2.679% cart GMV, while the agent needed five iterations over eight days to reach +4.829%.": 1
+ },
+ "version": "insight-verify-v4"
+}

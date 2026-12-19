@@ -1,0 +1,316 @@
+{
+ "arm_id": "brave.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "estimate",
+  "credits": 0.0,
+  "usd": 0.015
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T06:56:58.004446Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1595,
+   "chars_kept": 1618,
+   "clip": false,
+   "published": "2026-10-28",
+   "sha256": null,
+   "sha256_kept": "eeaf8579ed5ca5a834ce6945044dbd9b4b4720e9ba4b1fc78393ec9dbb28f5db",
+   "title": "Seeing AI in the Byline: Disclosure Labels, Visual Scrutiny, and Trust in AI‐Attributed News - information for practice",
+   "url": "https://ifp.nyu.edu/2026/journal-article-abstracts/jasp-70084/"
+  },
+  {
+   "chars_delivered": 9031,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-08-17",
+   "sha256": null,
+   "sha256_kept": "fb49c12954d1b4003b7531fed0d4ff0d3fc54b42c3bdd76e50388a7e6e33cc71",
+   "title": "Never ask a reader what they want. Give them what they do. | Noah Intelligence",
+   "url": "https://noah-news.com/never-ask-a-reader-what-they-want/"
+  },
+  {
+   "chars_delivered": 9863,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-28",
+   "sha256": null,
+   "sha256_kept": "a44238c9267c74b4d781bddb63d4ef9d796cfa3561a62c55b9d313049221caef",
+   "title": "When Should You Disclose AI Use? The PACED Framework - NN/G",
+   "url": "https://www.nngroup.com/articles/disclose-ai-paced/"
+  },
+  {
+   "chars_delivered": 1399,
+   "chars_kept": 1421,
+   "clip": false,
+   "published": "2026-07-09",
+   "sha256": null,
+   "sha256_kept": "c25706111f3d0a0b4c784fce815c37800676aaca1353b24b669420ef1aafa598",
+   "title": "Does labelling AI-generated content build or erode trust? A national experiment on label intensity, credibility, policy support, and willingness to pay by Juyong Lee :: SSRN",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7086474"
+  },
+  {
+   "chars_delivered": 5259,
+   "chars_kept": 5270,
+   "clip": false,
+   "published": "2026-11-16",
+   "sha256": null,
+   "sha256_kept": "a7136f964981e85859f8dadf5a3b2a1516c2ddaf8b9c43335f11740515973b25",
+   "title": "AI in journalism: authorship, tools and reader trust | AUP",
+   "url": "https://www.aup.com.ua/en/novostien/ai-journalism-authorship-trust-yurychko/"
+  },
+  {
+   "chars_delivered": 15671,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-10",
+   "sha256": null,
+   "sha256_kept": "afcfec745c1e51005b7115ef2897beb2cf922a4090bece576e71611905c189fd",
+   "title": "The Authorship Reveal: Effects of AI Authorship Disclosure on Employer Attractiveness - Martin Haupt, Stefanie Wannow, Jan Freidank, 2026",
+   "url": "https://journals.sagepub.com/doi/10.1177/23409444261496297"
+  },
+  {
+   "chars_delivered": 16665,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-09",
+   "sha256": null,
+   "sha256_kept": "ea75afc626bf716d6e24cfdadb365d4ddc39d0b04d51b61b10fe8d97f374b20e",
+   "title": "Visible sources and invisible risks: exploring the impact of AI disclosure on perceived credibility of AI-generated content - Journal of Science Communication",
+   "url": "https://jcom.sissa.it/article/pubid/JCOM_2501_2026_A09/"
+  },
+  {
+   "chars_delivered": 6655,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-16",
+   "sha256": null,
+   "sha256_kept": "6071da3ce100d0a52272658115369e444d14abfa204dd92f1d11448c8b8673e3",
+   "title": "Should You Disclose AI-Assisted Content? Evidence Says | DeepSmith",
+   "url": "https://deepsmith.ai/blog/should-you-disclose-ai-assisted-content"
+  },
+  {
+   "chars_delivered": 15153,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-01-14",
+   "sha256": null,
+   "sha256_kept": "a582cf2df1e0264ad50813c3b2d45fc3728988ee70bd06bd0a556b3a22038eba",
+   "title": "Full Disclosure, Less Trust? How the Level of Detail about AI Use in News Writing Affects Readers’ Trust",
+   "url": "https://arxiv.org/html/2601.09620v1"
+  },
+  {
+   "chars_delivered": 1595,
+   "chars_kept": 1618,
+   "clip": false,
+   "published": "2026-09-22",
+   "sha256": null,
+   "sha256_kept": "2bcb076a766ee02a33c54f602d5eb355e47241f4e075b6c550d2ac9ee01cb518",
+   "title": "Seeing AI in the Byline: Disclosure Labels, Visual Scrutiny, and Trust in AI‐Attributed News - Zheng - 2026 - Journal of Applied Social Psychology - Wiley Online Library",
+   "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/jasp.70084"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 938.2,
+ "notices": null,
+ "post_step_calls": 0,
+ "profile_sha256": "07878d4d77e217b3e744306c73c6b0b9b21a35d917c12faf3af05acb84b76b2f",
+ "question_id": "Q05",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2025-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What do experimental studies show about how AI-assisted article disclosure labels change reader trust and perceived credibility?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "0dfebd5305144888a8fd4e003b7894b7",
+ "response": {
+  "chars": 234732,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "What do experimental studies show about how AI-assisted article disclosure labels change reader trust and perceived credibility?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2025-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "What do experimental studies show about how AI-assisted article disclosure labels change reader trust and perceived credibility?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://ifp.nyu.edu/2026/journal-article-abstracts/jasp-70084/",
+     "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7086474",
+     "https://jcom.sissa.it/article/pubid/JCOM_2501_2026_A09/",
+     "https://onlinelibrary.wiley.com/doi/abs/10.1111/jasp.70084",
+     "https://www.academia.edu/168743750/Are_all_uses_of_AI_created_equal_An_experimental_review_of_AI_disclosure_types_on_credibility",
+     "https://arxiv.org/abs/2601.09620",
+     "https://www.nature.com/articles/s41598-026-58743-0",
+     "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1992187/full",
+     "https://scout7.ai/content/ai-content-disclosure",
+     "https://newslabs.io/blog/ai-byline-trust-study"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "What do Reuters Institute and Pew surveys report about audience comfort with AI-assisted article disclosure in news?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2025-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "What do Reuters Institute and Pew surveys report about audience comfort with AI-assisted article disclosure in news?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://noah-news.com/never-ask-a-reader-what-they-want/",
+     "https://www.aup.com.ua/en/novostien/ai-journalism-authorship-trust-yurychko/",
+     "https://deepsmith.ai/blog/should-you-disclose-ai-assisted-content",
+     "https://yelzkizi.org/ai-and-news-survey-2026-38-percent-use-ai/",
+     "https://voxbooster.com/blog/ai-in-journalism-statistics-2026/",
+     "https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2026-standalone-tools-information-infrastructure",
+     "https://whatsnewinpublishing.substack.com/p/ai-use-is-soaring-but-audiences-dont",
+     "https://radioink.com/2026/12/02/audiences-still-want-humans-behind-the-news-reuters-finds/",
+     "https://africabrief.substack.com/p/ai-use-surges-as-public-trust-in",
+     "https://x.com/risj_oxford/status/2115723904035549338"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "How have publishers reported reader reactions to AI-assisted article disclosure after labeling their content?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2025-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "How have publishers reported reader reactions to AI-assisted article disclosure after labeling their content?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://www.nngroup.com/articles/disclose-ai-paced/",
+     "https://journals.sagepub.com/doi/10.1177/23409444261496297",
+     "https://arxiv.org/html/2601.09620v1",
+     "https://newslabs.io/blog/ai-byline-trust-study",
+     "https://www.fipp.com/news/the-reality-of-ai-in-publishing-from-testing-to-daily-newsroom-integration/",
+     "http://novelmage.com/blog/the-ai-disclosure-penalty-should-you-tell-readers",
+     "https://www.nature.com/articles/s41598-026-58743-0",
+     "https://pubmed.ncbi.nlm.nih.gov/42374100/",
+     "https://www.sciencedaily.com/releases/2024/12/241209122541.htm",
+     "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7628839"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T06:56:57.066290Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

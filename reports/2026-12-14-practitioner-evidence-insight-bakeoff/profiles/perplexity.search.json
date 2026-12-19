@@ -1,0 +1,65 @@
+{
+ "arm": "perplexity",
+ "async": null,
+ "cost_model": "$5 per 1,000 successful requests (web); no token charge. A multi-query request bills as one request (price-table note 2026-09-27) but consumes one rate-limit unit per query.",
+ "docs": [
+  {
+   "read_on": "2026-11-11",
+   "supports": "specific queries, multi-query up to 5, max_results <=20 web",
+   "url": "https://docs.perplexity.ai/docs/search/best-practices.md"
+  },
+  {
+   "read_on": "2026-11-11",
+   "supports": "Request shape for multi-query, per-page token ceiling and date filters",
+   "url": "https://docs.perplexity.ai/api-reference/search-post.md"
+  },
+  {
+   "read_on": "2026-11-11",
+   "supports": "Search $5/1k web, $1/1k fast",
+   "url": "https://docs.perplexity.ai/docs/getting-started/pricing.md"
+  },
+  {
+   "read_on": "2026-11-11",
+   "supports": "50 query units/s",
+   "url": "https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md"
+  }
+ ],
+ "endpoint": "POST https://api.perplexity.ai/search",
+ "est_cost_usd_per_question": 0.005,
+ "freshness_overlay": {
+  "search_after_date_filter": "{{AFTER_DATE_MDY}}"
+ },
+ "headers": {
+  "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+ },
+ "keep_unique": 10,
+ "operation": "search",
+ "pace_seconds": 0.1,
+ "params": {
+  "country": "US",
+  "max_results": 20,
+  "max_tokens_per_page": 4096,
+  "query": "{{KEYWORD_QUERIES}}",
+  "search_type": "web"
+ },
+ "post_steps": [],
+ "query_transform": "shared keywords",
+ "query_transform_notes": "Use only the shared short keyword list. Removing the long verbatim question should improve coverage across facets.",
+ "rationale": {
+  "keep_unique": "Search shares max_results across all queries. Request up to 20 and keep up to 10 unique URLs with text.",
+  "max_tokens_per_page": "Ceiling on each page's relevance excerpts. It does not request the full page.",
+  "search_type": "'web' (standard) over 'fast' for research quality."
+ },
+ "top_k": 10,
+ "unverified": true,
+ "unverified_fields": {
+  "est_cost_usd_per_question": {
+   "note": "Pricing page says per successful request; multi-query billing as one request is from the 2026-09-27 read, not re-confirmed.",
+   "unverified": true
+  },
+  "max_tokens_per_page": {
+   "note": "No documented default or recommendation for the Search API. 4096 matches the per-page budget Perplexity's own Agent effort presets give web_search (Oct 2026 changelog: 4,000).",
+   "unverified": true
+  }
+ }
+}

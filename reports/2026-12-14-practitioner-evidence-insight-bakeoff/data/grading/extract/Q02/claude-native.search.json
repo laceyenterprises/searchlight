@@ -1,0 +1,199 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "0e9bb0e820da5eb4",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "No existing NN/G article covers it. The field needs it. It offers a unique perspective or a clarifying framework.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Nielsen Norman Group's editor accepts a proposed topic only if no existing NN/G article covers it, the field needs it, and it offers a unique perspective or clarifying framework.",
+   "url": "https://www.nngroup.com/articles/ai-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Article summaries are capped at 160 characters including spaces.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "NN/G caps article summaries at 160 characters including spaces.",
+   "url": "https://www.nngroup.com/articles/ai-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Two editors review each draft for logical coherence, UX accuracy and copy.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "NN/G has two editors review each draft for logical coherence, UX accuracy and copy.",
+   "url": "https://www.nngroup.com/articles/ai-editorial-process/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Typical revision count is 2–3.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "NN/G's typical revision count is 2–3, continuing until all reviewers agree the piece is publishable.",
+   "url": "https://www.nngroup.com/articles/ai-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI never certifies that the claim is correct.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "At NN/G, a human verifies any claim the AI flags, and AI never certifies that a claim is correct.",
+   "url": "https://www.nngroup.com/articles/ai-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "NN/G does not name AI as an author.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "NN/G does not name AI as an author.",
+   "url": "https://www.nngroup.com/articles/ai-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A named human editor holds final responsibility for each AI-assisted piece.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Newsroom AI policies assign final responsibility for each AI-assisted piece to a named human editor.",
+   "url": "https://mediahelpingmedia.org/advanced/how-newsrooms-are-applying-ai-rules/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The policy defines what human review involves, such as checking original documents and source links.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Newsroom policies define what human review involves, such as checking original documents and source links.",
+   "url": "https://mediahelpingmedia.org/advanced/how-newsrooms-are-applying-ai-rules/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "publishing unchecked AI-written copy",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Newsroom policies list permitted AI tasks (e.g. transcription, translation) and prohibited ones (publishing unchecked AI-written copy).",
+   "url": "https://mediahelpingmedia.org/advanced/how-newsrooms-are-applying-ai-rules/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Scroll (India) sets such a daily limit.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Scroll (India) sets a daily limit on how much AI-assisted content one person checks.",
+   "url": "https://mediahelpingmedia.org/advanced/how-newsrooms-are-applying-ai-rules/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tool accuracy and bias are checked regularly, ideally every two weeks.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Newsroom policies call for regular checks of AI tool accuracy and bias, ideally every two weeks.",
+   "url": "https://mediahelpingmedia.org/advanced/how-newsrooms-are-applying-ai-rules/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-generated content on matters of public interest must be labelled unless a named human editor has reviewed it.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Under Article 50 of the EU AI Act, AI-generated public-interest content must be labelled unless a named human editor has reviewed it.",
+   "url": "https://mediahelpingmedia.org/advanced/how-newsrooms-are-applying-ai-rules/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every statistic, quote and claim is verified against a reliable source.",
+   "quote_found": false,
+   "resolved_url": "https://rankai.ai/blog/editorial-qa-checklist-for-ai-assisted-articles",
+   "source_index": 3,
+   "text": "Rankai's editorial QA checklist requires every statistic, quote and claim to be verified against a reliable source and every link to be clicked.",
+   "url": "https://rankai.ai/articles/editorial-qa-checklist-for-ai-assisted-articles",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review has three stages (outline, draft, final proofread), each with a named owner.",
+   "quote_found": false,
+   "resolved_url": "https://rankai.ai/blog/editorial-qa-checklist-for-ai-assisted-articles",
+   "source_index": 3,
+   "text": "Rankai's checklist has three review stages (outline, draft, final proofread), each with a named owner.",
+   "url": "https://rankai.ai/articles/editorial-qa-checklist-for-ai-assisted-articles",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The CMS should block publishing when content fails predefined criteria",
+   "quote_found": false,
+   "resolved_url": "https://rankai.ai/blog/editorial-qa-checklist-for-ai-assisted-articles",
+   "source_index": 3,
+   "text": "Rankai recommends the CMS block publishing when content fails predefined criteria such as a plagiarism-score threshold or missing alt text.",
+   "url": "https://rankai.ai/articles/editorial-qa-checklist-for-ai-assisted-articles",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CNET issuing corrections on 41 of 77 AI-assisted stories.",
+   "quote_found": false,
+   "resolved_url": "https://rankai.ai/blog/editorial-qa-checklist-for-ai-assisted-articles",
+   "source_index": 3,
+   "text": "Rankai cites CNET issuing corrections on 41 of 77 AI-assisted stories.",
+   "url": "https://rankai.ai/articles/editorial-qa-checklist-for-ai-assisted-articles",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "what success looks like, editorial standards, and length and format constraints",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Scripted says a brief's acceptance criteria cover what success looks like, editorial standards, and length and format constraints.",
+   "url": "https://www.scripted.com/ai/ai-briefs-human-brilliance-for-content-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Must include, Must avoid, Output format, Verification checks and Done when.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The DEV Community template has five sections: Must include, Must avoid, Output format, Verification checks and Done when.",
+   "url": "https://dev.to/novaelvaris/acceptance-criteria-for-ai-tasks-a-simple-template-that-cuts-rework-3995",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "word limit of under 700 words",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The DEV template's article-drafting example sets a word limit under 700 words and asks for at least 3 examples and 3 failure modes.",
+   "url": "https://dev.to/novaelvaris/acceptance-criteria-for-ai-tasks-a-simple-template-that-cuts-rework-3995",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A reviewer should be able to approve or reject in under 2 minutes.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The DEV template says a reviewer should be able to approve or reject in under 2 minutes and warns against conflicting criteria.",
+   "url": "https://dev.to/novaelvaris/acceptance-criteria-for-ai-tasks-a-simple-template-that-cuts-rework-3995",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q02",
+ "render": {
+  "chars_in": 4783,
+  "chars_out": 4783,
+  "citations_mapped": 5,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "b5462a5c448b8079"
+}

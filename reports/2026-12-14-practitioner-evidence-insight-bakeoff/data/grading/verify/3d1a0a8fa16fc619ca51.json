@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "73d7b0f34e3d9dea",
+ "resolved_url": "https://cluagents.com/case-studies/CLU-Case-Study-HelpDesk-AI-Agent.pdf",
+ "url": "http://cluagents.com/case-studies/CLU-Case-Study-HelpDesk-AI-Agent.pdf",
+ "verdicts": {
+  "A CLU help-desk identity-verification agent was compared with an existing three-person human team, with vendor-reported costs of $500 versus $2,700 per month (81% lower).": 1,
+  "The CLU agent processed 6,775 cases in 37 days, with an 82.2% approval rate versus 82.3% for humans.": 1
+ },
+ "version": "insight-verify-v4"
+}

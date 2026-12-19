@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "5a5e70e3eb2597ba",
+ "resolved_url": "https://www.startearly.ai/post/developer-productivity-metrics/",
+ "url": "https://www.startearly.ai/post/developer-productivity-metrics/",
+ "verdicts": {
+  "The Early article defines developer productivity metrics as team-level signals showing how effectively engineering effort becomes valuable, reliable product change.": 1,
+  "The Early article recommends a balanced scorecard of product improvement, delivery smoothness, failure and rework, and developer experience as the practical way to measure developer productivity.": 1,
+  "The Early article says AI prompts, tokens, or acceptance rate measure interaction with a tool rather than the result of the work, so it advises avoiding them as productivity metrics.": 1,
+  "The source cautions that AI usage measures such as prompts, tokens, or acceptance rate reflect tool interaction rather than the result of the work.": 1,
+  "The source defines product outcome measures as depending on the product, such as task completion, feature adoption, successful transactions, retention, or support volume.": 1,
+  "The source does not address developer relations measurement of article readers; it covers engineering developer productivity metrics, which are team-level signals of how effectively engineering effort becomes valuable, reliable product change.": 1,
+  "The source notes that product outcome results are hard to attribute and may lag a release, so they should connect delivery to value rather than calculate an individual's contribution.": 1,
+  "The source's balanced scorecard combines product outcome, delivery flow, quality and reliability, and developer experience, with product outcome signals including task success, adoption, and customer-reported defects.": 1
+ },
+ "version": "insight-verify-v4"
+}

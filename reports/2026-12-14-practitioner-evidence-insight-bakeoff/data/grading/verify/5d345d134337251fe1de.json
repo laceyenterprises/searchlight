@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "ba91db21c8335f63",
+ "resolved_url": "https://www.reddit.com/r/webdev/comments/1tzwdoi/saw_this_on_linkedin_do_devs_often_read_blogs/",
+ "url": "https://www.reddit.com/r/webdev/comments/1tzwdoi/saw_this_on_linkedin_do_devs_often_read_blogs/",
+ "verdicts": {
+  "A commenter believes engineering blog posts are shared on Reddit at the same rate as in the past, though another says they were more commonly shared before.": null,
+  "A commenter says post-mortem posts, such as AWS outage post-mortems, are still shared on Reddit, but company engineering blog sharing is less common than before.": null,
+  "A commenter says that only occasionally do Netflix or Uber post technical content of value, and that Spotify and Pinterest did so 10-15 years ago.": null,
+  "A commenter with about 20 years of experience says they have probably never read these company engineering blogs regularly, only occasional single posts.": null,
+  "One commenter reports that readers find engineering blog posts incidentally through search rather than by subscribing to an industry blog.": null,
+  "The Reddit thread contains no actual readership metrics (page views, read-through rates, etc.) shared by engineering blog teams; it only has anecdotal reader opinions on whether developers read such blogs.": null
+ },
+ "version": "insight-verify-v4"
+}

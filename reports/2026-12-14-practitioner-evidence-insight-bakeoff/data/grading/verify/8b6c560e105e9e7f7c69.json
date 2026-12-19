@@ -1,0 +1,17 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "f27b5f4c3f8ed9e2",
+ "resolved_url": "https://www.facebook.com/officialstackoverflow/posts/over-14000-developers-shared-how-theyre-learning-to-code-in-this-years-developer/1532454385596738",
+ "url": "https://www.facebook.com/officialstackoverflow/posts/over-14000-developers-shared-how-theyre-learning-to-code-in-this-years-developer/1532454385596738",
+ "verdicts": {
+  "In Stack Overflow's 2026 Developer Survey, AI tools were the second most popular learning method, used by 53% of respondents, just behind technical docs.": null,
+  "In Stack Overflow's 2026 Developer Survey, reading technical documentation was the most popular way developers learn to code, chosen by 59% of respondents.": null,
+  "In Stack Overflow's 2026 Developer Survey, traditional schooling (14%) and coding bootcamps (6%) were among the least popular ways developers learn to code.": null,
+  "In the Stack Overflow 2026 Developer Survey, AI tools were the second most popular way developers learn to code, at 53%.": null,
+  "In the Stack Overflow 2026 Developer Survey, reading technical documentation was the top way developers reported learning to code, at 59%.": null,
+  "In the Stack Overflow 2026 Developer Survey, traditional schooling (14%) and coding bootcamps (6%) were among the least popular ways to learn to code.": null,
+  "Stack Overflow's 2026 Developer Survey on learning to code drew responses from over 14,000 developers.": null,
+  "The Stack Overflow 2026 Developer Survey learning-to-code question drew over 14,000 developer respondents.": null
+ },
+ "version": "insight-verify-v4"
+}

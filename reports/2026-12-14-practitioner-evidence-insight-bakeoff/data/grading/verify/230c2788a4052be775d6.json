@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "84c444185eac71fa",
+ "resolved_url": "https://arxiv.org/html/2608.30685",
+ "url": "https://arxiv.org/html/2608.30685#S4.SS5",
+ "verdicts": {
+  "Meituan ran a 14-day concurrent A/B test of its ATLAS-guided agent against the incumbent production agent with nearly two million users per arm.": 1,
+  "Meituan's agent raised paid orders 6.13% and read-through 2.84%, with p < 0.0001.": 1,
+  "Meituan's estimated paid transaction value rose 4.51% but was not significant (p = 0.1355).": 1
+ },
+ "version": "insight-verify-v4"
+}

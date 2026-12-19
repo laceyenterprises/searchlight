@@ -1,0 +1,25 @@
+{
+ "capture": "captured",
+ "digest": "1eec6451b30594bf",
+ "resolved_url": "https://csarko.sh/research/what-keeps-readers-reading",
+ "url": "https://csarko.sh/research/what-keeps-readers-reading",
+ "verdicts": {
+  "About half of Sarkosh's visits came from Google and a quarter from ChatGPT answers.": 1,
+  "About half of csarko.sh visits came from Google and a quarter from links inside ChatGPT answers, half of those on phones.": 1,
+  "Cyrus Sarkosh's site logged 184 human visits from Oct. 15 to Nov. 13, with bots accounting for about 60% of logged page loads.": 1,
+  "Cyrus Sarkosh's site recorded 184 human visits in a month with 21.5 seconds median visible-tab time per document, and 37% of 145 document reads held a body section mid-screen for five seconds.": 1,
+  "In 172 csarko.sh doc page loads after the end-of-doc blocks were added on Oct 23, the Keep reading cards got 1 click and Read next got none, while the Play button was clicked by 4 of the 29 readers who finished a doc carrying it.": 1,
+  "Of 170 doc reads on csarko.sh, 56 reached the end marker, but 23 of those took under 30 seconds, so they were flicks to the bottom rather than reads.": 1,
+  "Of 170 document reads on Sarkosh's site, 56 hit the end marker, including 23 in under 30 seconds.": 1,
+  "On Cyrus Sarkosh's site csarko.sh, the median engaged time on a research doc was 21.5 seconds between Oct 15 and Nov 13, 2026, across 184 human visits.": 1,
+  "On Sarkosh's site, 37% of reads with section tracking held a body section mid-screen for five seconds, and 10–14% met both body-reading and end-marker criteria.": 1,
+  "On csarko.sh, 168 of 184 visits never opened a second page.": 1,
+  "On csarko.sh, doc length did not predict time spent (rank correlation about 0.01); the best-holding doc, a 2,500-word answer to one concrete question, had a median of 84 seconds over 18 visits.": 1,
+  "On csarko.sh, of 145 doc reads since Oct 23, 54 (37%) held a body section mid-screen for five seconds, 29 (20%) held two or more sections, and only 10 to 14% both read the body and reached the end.": 1,
+  "Sarkosh found 168 of 184 visits opened no second page; related-reading cards drew one click and the 'Read next' link zero.": 1,
+  "Sarkosh found word count and time spent had a rank correlation of about 0.01; the best-held article was 2,500 words with a median 84 seconds across 18 visits.": 1,
+  "Sarkosh measured a median 21.5 seconds of visible-tab time per document using a 3 KB cookieless script.": 1,
+  "Sarkosh's redesign had no measured outcome; at roughly 200 visits per four weeks the reader rate would need to rise from 37% to about 51% to be distinguishable from noise.": 1
+ },
+ "version": "insight-verify-v4"
+}

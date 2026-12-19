@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "a2432883c341da6a",
+ "resolved_url": "https://www.readsignal.io/article/heading-structure-chunking-llm-retrieval-optimization-2026",
+ "url": "https://www.readsignal.io/article/heading-structure-chunking-llm-retrieval-optimization-2026",
+ "verdicts": {
+  "An internal analysis of 1,400 content pages found that sections averaging 280 words were cited about 2.3x as often as sections averaging 580 words on the same topics.": 1,
+  "Anthropic research on long-context retrieval is reported to show that structured documents with clear section demarcation outperform unstructured prose on retrieval recall at all context lengths tested.": 1,
+  "Chunks under topic-label headings like 'Key Considerations' score poorly on retrieval, while question-phrased or answer-shaped headings raise the retrieval score through semantic alignment with query intent.": 1,
+  "Content teams that completed a systematic heading audit and rewrite report citation rate improvements of 40–80% within 90 days.": 1,
+  "Heading-boundary chunking is described as the most semantically coherent chunking approach because it keeps related content together under the question its heading signals.": 1,
+  "Perplexity's indexing documentation (February 2026) reported that sections over 600 words before the next heading frequently cause answer fragmentation, where only part of the intended answer is retrieved.": 1
+ },
+ "version": "insight-verify-v4"
+}

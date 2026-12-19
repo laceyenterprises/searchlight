@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "77e1c823594e17c1",
+ "resolved_url": "https://noah-news.com/never-ask-a-reader-what-they-want/",
+ "url": "https://noah-news.com/never-ask-a-reader-what-they-want/",
+ "verdicts": {
+  "Audiences expect AI to make news cheaper (net +29) and more up to date (+16), but less transparent (-8), less accurate (-8) and less trustworthy (-18).": 1,
+  "Comfort with AI-generated news varies sharply by country, from 44% in India to 11% in the UK.": 1,
+  "In Germany, 54% are uncomfortable with news produced primarily by AI, while 34% accept human-led AI-assisted news.": 1,
+  "In the Reuters Institute's global panel, only 33% believe journalists routinely check AI outputs before publication, which suggests discomfort with AI news is substantially about perceived diligence rather than the tool itself.": 1,
+  "Reuters Institute respondents' comfort with AI in news varied by task: 55% for spelling and grammar, 53% for translation, 30% for rewriting for different audiences, 26% for generating realistic images, and 19% for artificial presenters.": 1,
+  "The Reuters Institute found 12% of respondents comfortable with news produced entirely by AI, versus 62% comfortable with news made entirely by humans.": 1
+ },
+ "version": "insight-verify-v4"
+}

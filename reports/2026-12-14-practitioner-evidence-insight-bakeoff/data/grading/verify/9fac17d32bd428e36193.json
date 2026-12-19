@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "3f542d0f5a311a16",
+ "resolved_url": "https://kaizen-ai-strategy.com/en/blog/page-structure-ai-retrieval/",
+ "url": "https://kaizen-ai-strategy.com/en/blog/page-structure-ai-retrieval/",
+ "verdicts": {
+  "Adding the true heading path on top of structural chunks added only 0.011 on Wikipedia and 0.009 on the scientific papers.": 1,
+  "Changing the cut to structural chunks was worth two to four times as much as adding a heading-path prefix on both collections.": 1,
+  "In arXiv:2610.10170, re-cutting the same text at section boundaries (structural chunking) with nothing added raised the retrieval score (coverage-nDCG@10) on Wikipedia from 0.362 to 0.403.": 1,
+  "In arXiv:2610.10170, section-boundary chunking raised the retrieval score on the scientific papers (QASPER) collection from 0.098 to 0.117.": 1,
+  "On the scientific papers, the share of evidence passages in the top 50 results rose from 0.248 with fixed windows to 0.302 with structural chunks and real heading paths.": 1,
+  "Plain structural chunks (0.403 Wikipedia, 0.117 papers) outscored fixed windows with an LLM-generated context sentence (0.391 and 0.114).": 1
+ },
+ "version": "insight-verify-v4"
+}

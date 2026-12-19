@@ -1,0 +1,528 @@
+{
+ "arm_id": "perplexity.search.context",
+ "cell_sha": "a9e7d0a57b035ba2",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Which writer created this entry.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Databricks Agent Bricks ManagedMemoryEntry object has a `source_type` field that records which writer created the entry.",
+   "url": "https://docs.databricks.com/api/agent-kit/v1/memory-entry",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Provenance tagging** attaches metadata to every memory entry: when it was created, what session created it, what source document it derived from, and what trust score it received at ingestion.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Provenance tagging attaches metadata to every agent memory entry recording its creation time, originating session, source document, and the trust score assigned at ingestion.",
+   "url": "https://christian-schneider.net/blog/persistent-memory-poisoning-in-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the agent queries a KG tool that returns structured data (service_id, team_id, confidence).",
+   "quote_found": true,
+   "resolved_url": "https://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "source_index": 3,
+   "text": "The Knowledge Graphs for Agents post says KG tools return structured data that includes a confidence field (service_id, team_id, confidence).",
+   "url": "http://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "implementing guardrails, such as provenance, confidence signals, and human review gates, is **nonnegotiable**.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The Coworker.ai blog says guardrails for enterprise knowledge management, namely provenance, confidence signals, and human review gates, are nonnegotiable.",
+   "url": "https://coworker.ai/blog/enterprise-knowledge-management-systems",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|`tags`|Free-form labels.|",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "COGX records carry a free-form `tags` field of labels, which teams can use to mark knowledge entries.",
+   "url": "https://docs.cognee.ai/core-concepts/further-concepts/cogx",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Memory entries** with content, originating agent, round, evidence, source confidence, hop count, verification state and trust score",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The provenance-aware-agent-memory simulation models memory entries with fields for content, originating agent, round, evidence, source confidence, hop count, verification state and trust score.",
+   "url": "https://github.com/DrNFRZM/provenance-aware-agent-memory/tree/main",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Quality metadata**: - Confidence score.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The GSA guide on knowledge-graph data provenance lists a confidence score as a quality metadata field attached to knowledge items (EKI).",
+   "url": "https://github.com/GSA/guides_4_AIagents/blob/master/guide_KG_DataProvenanceEvidenceTracking.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "migrations\nadded provenance (`source`, `trust_score`,\n`checksum`)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Remembra's memories table carries provenance fields named source, trust_score and checksum, added through migrations.",
+   "url": "https://neoneye.github.io/agent-memory-atlas/systems/remembra/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Source identifier**: Which agent, user, or document created this entry",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The article recommends that every agent memory entry carry a source identifier naming the agent, user, or document that created it.",
+   "url": "https://tianpan.co/blog/2026/04/10/agent-memory-poisoning-persistent-compromise",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`extracted` (user-written, 1.0× rank)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The agent-knowledge project defines a `confidence` frontmatter field whose value `extracted` marks user-written entries, ranked at 1.0×.",
+   "url": "https://github.com/keshrath/agent-knowledge/blob/main/docs/USER-MANUAL.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Values: - `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT` - `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The `source_type` tag takes one of two values, AGENT or DREAMER, marking whether an agent or a 'dreamer' process wrote the memory entry.",
+   "url": "https://docs.databricks.com/api/agent-kit/v1/memory-entry",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every memory entry should record its source, creation time, session context, and initial trust score.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Schneider recommends that every memory entry in agentic AI systems with persistent memory record its source, creation time, session context, and initial trust score.",
+   "url": "https://christian-schneider.net/blog/persistent-memory-poisoning-in-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "trust tiers ensure agents prefer authoritative sources over unreviewed tickets.",
+   "quote_found": true,
+   "resolved_url": "https://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "source_index": 3,
+   "text": "The post describes trust tiers as a mechanism so agents prefer authoritative sources over unreviewed tickets.",
+   "url": "http://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The first system the record came from (`system`, `id`, optional `version`).",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The COGX `origin` field records the first system a record came from (system, id, optional version), showing the source of a memory.",
+   "url": "https://docs.cognee.ai/core-concepts/further-concepts/cogx",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Provenance metadata is a good filter against a **careless** fabricator (false retrieval 0.711 to 0.122)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the simulation, provenance metadata cut false retrieval from 0.711 to 0.122 against a careless fabricator.",
+   "url": "https://github.com/DrNFRZM/provenance-aware-agent-memory/tree/main",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Quality flags (e.g., auto-extracted, human-verified, disputed).",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The GSA guide suggests quality flags such as auto-extracted, human-verified, and disputed to indicate how an entry was produced or validated.",
+   "url": "https://github.com/GSA/guides_4_AIagents/blob/master/guide_KG_DataProvenanceEvidenceTracking.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`trust_score` is the\nsanitizer's injection score at write time.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Remembra's trust_score field records the sanitizer's injection score at the time the memory is written.",
+   "url": "https://neoneye.github.io/agent-memory-atlas/systems/remembra/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Trust score**: A composite score based on source reliability, corroboration by other sources, and age",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The article recommends that each memory entry carry a trust score combining source reliability, corroboration by other sources, and age.",
+   "url": "https://tianpan.co/blog/2026/04/10/agent-memory-poisoning-persistent-compromise",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`inferred` (auto-distilled / auto-promoted, 0.85× rank)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The agent-knowledge `confidence` field uses the value `inferred` for auto-distilled or auto-promoted entries, which rank at 0.85×.",
+   "url": "https://github.com/keshrath/agent-knowledge/blob/main/docs/USER-MANUAL.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Caller sets this on Create; immutable after creation.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The caller sets `source_type` on Create, and it cannot be changed afterward.",
+   "url": "https://docs.databricks.com/api/agent-kit/v1/memory-entry",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Content from verified internal systems gets higher trust than content from external websites. Content from known partners gets higher trust than anonymous uploads.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Source provenance scoring assigns higher trust to verified internal systems than to external websites, and higher trust to known partners than to anonymous uploads, as a continuous score rather than a binary allow/block.",
+   "url": "https://christian-schneider.net/blog/persistent-memory-poisoning-in-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "properties: metadata (timestamps, confidence, provenance)",
+   "quote_found": true,
+   "resolved_url": "https://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "source_index": 3,
+   "text": "The post recommends storing provenance and confidence as properties, alongside timestamps, on KG facts.",
+   "url": "http://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A record imported without an `origin` gets its source’s `external_system` / `external_id` as origin",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "A COGX record imported without an `origin` gets its source's external_system/external_id as origin, so a Mem0 memory still names Mem0 after Cognee exports it.",
+   "url": "https://docs.cognee.ai/core-concepts/further-concepts/cogx",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "gives **no retrieval benefit** once the adversary can copy valid-looking metadata (0.711 to 0.711)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Provenance metadata gave no retrieval benefit (0.711 to 0.711) once the adversary could copy valid-looking metadata.",
+   "url": "https://github.com/DrNFRZM/provenance-aware-agent-memory/tree/main",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Which human or AI agent created, verified, or modified the EKI (PROV agents).",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The GSA guide uses agent metadata (PROV agents) to record which human or AI agent created, verified, or modified an EKI, indicating its source.",
+   "url": "https://github.com/GSA/guides_4_AIagents/blob/master/guide_KG_DataProvenanceEvidenceTracking.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`metadata.verified` and `grounding_score` record",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Remembra records grounding results in metadata using the verified and grounding_score fields.",
+   "url": "https://neoneye.github.io/agent-memory-atlas/systems/remembra/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Timestamp**: When the entry was created and last accessed",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The article recommends that each memory entry carry a timestamp recording when it was created and last accessed.",
+   "url": "https://tianpan.co/blog/2026/04/10/agent-memory-poisoning-persistent-compromise",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Optional 0–1 float carrying a finer-grained model certainty for distilled content.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Agent-knowledge entries can carry an optional `confidence_score` (0–1 float) expressing finer-grained model certainty for distilled content.",
+   "url": "https://github.com/keshrath/agent-knowledge/blob/main/docs/USER-MANUAL.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The server may store an omitted or UNSPECIFIED value as AGENT.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "If `source_type` is omitted or UNSPECIFIED, the server may store it as AGENT by default.",
+   "url": "https://docs.databricks.com/api/agent-kit/v1/memory-entry",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Trust-weighted ranking** adjusts retrieval scores based on the provenance metadata attached at write time.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Trust-weighted ranking uses the provenance metadata attached at write time to adjust retrieval scores, so a relevant memory from a low-trust source can be demoted below a moderately relevant one from a high-trust source.",
+   "url": "https://christian-schneider.net/blog/persistent-memory-poisoning-in-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "- `source_doc_id`\n- `confidence`",
+   "quote_found": true,
+   "resolved_url": "https://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "source_index": 3,
+   "text": "The post lists source_doc_id and confidence as fields stored per triple in production for provenance.",
+   "url": "http://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`outcome` (`unverified`, `confirmed`, `corrected`, `contradicted`), `verified_at`, `verified_by` (`human`, `agent`, `automatic`) and a `score` in [0, 1].",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The COGX `confidence` field measures trust after writing, with an outcome (unverified, confirmed, corrected, contradicted), verified_at, verified_by (human, agent, automatic) and a score in [0, 1].",
+   "url": "https://docs.cognee.ai/core-concepts/further-concepts/cogx",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most of the robust gain came from an **independent check** and from **distrusting the origin** after a refutation (quarantine cascade)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Most of the robust gain in the simulation came from independent checks and distrusting an origin after a refutation (quarantine cascade), not from the metadata fields.",
+   "url": "https://github.com/DrNFRZM/provenance-aware-agent-memory/tree/main",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Freshness (time since last validation).",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The GSA guide includes freshness, the time since last validation, as a quality metadata field.",
+   "url": "https://github.com/GSA/guides_4_AIagents/blob/master/guide_KG_DataProvenanceEvidenceTracking.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The source record and `source_id` receipt make every derived fact traceable to the\nexact text it came from",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Remembra uses a source record and source_id receipt so each derived fact can be traced to the exact text it came from.",
+   "url": "https://neoneye.github.io/agent-memory-atlas/systems/remembra/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Cryptographic checksum**: Detects tampering after storage",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The article recommends that each memory entry carry a cryptographic checksum to detect tampering after storage.",
+   "url": "https://tianpan.co/blog/2026/04/10/agent-memory-poisoning-persistent-compromise",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "when `true`, the entry skips time-based decay in ranking AND the scored promoter appends to rather than overwrites the entry.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Agent-knowledge supports an `evergreen` boolean flag (v1.8) marking durable entries that skip time-based decay in ranking and are appended to rather than overwritten by the scored promoter.",
+   "url": "https://github.com/keshrath/agent-knowledge/blob/main/docs/USER-MANUAL.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human-readable description of the memory entry.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Memory entries also carry a human-readable `description` field (e.g., 'Contact preferences', 'Open billing issue') that can label the entry, though it is not a source or confidence tag.",
+   "url": "https://docs.databricks.com/api/agent-kit/v1/memory-entry",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "effective input moderation uses composite trust scoring across multiple orthogonal signals.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Composite trust scoring across multiple orthogonal signals is described (citing Sunil et al.) as the effective approach to input moderation for memory poisoning defense.",
+   "url": "https://christian-schneider.net/blog/persistent-memory-poisoning-in-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "trust threshold (only facts with provenance from approved sources)",
+   "quote_found": true,
+   "resolved_url": "https://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "source_index": 3,
+   "text": "The post says facts can be filtered by a trust threshold requiring provenance from approved sources.",
+   "url": "http://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "entries with a `role` (`observed`, `stated`, `inferred`, `derived`), a `ref`",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The COGX `evidence` field shows what supports a record, with roles observed, stated, inferred or derived, a ref, and an optional write-time confidence.",
+   "url": "https://docs.cognee.ai/core-concepts/further-concepts/cogx",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Which field matters: evidence resolvability against a sloppy fabricator",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Evidence resolvability was the metadata field that mattered against a sloppy fabricator.",
+   "url": "https://github.com/DrNFRZM/provenance-aware-agent-memory/tree/main",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "visibility`,\n`scope`, `supersedes`, `contradicts`,\n`importance`, `pinned`,\n`valid_from` and `valid_to`",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Remembra's memories table also has visibility, scope, supersedes, contradicts, importance, pinned, valid_from and valid_to fields.",
+   "url": "https://neoneye.github.io/agent-memory-atlas/systems/remembra/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A memory from an authenticated admin action should rank higher than a memory derived from processing an external document.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The article recommends weighting retrieval results by provenance metadata, ranking memories from authenticated admin actions above those derived from external documents.",
+   "url": "https://tianpan.co/blog/2026/04/10/agent-memory-poisoning-persistent-compromise",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Inline array form, e.g. `[auth, security]`. Filterable via `knowledge(action=\"list\", tag=…)`.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Agent-knowledge has a `tags` field (string array, e.g. `[auth, security]`) that is filterable through `knowledge(action=\"list\", tag=…)`.",
+   "url": "https://github.com/keshrath/agent-knowledge/blob/main/docs/USER-MANUAL.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Returns matching entries and scores ranked by relevance.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The documentation shows no confidence-level field on memory entries; search returns a relevance `score`, which reflects match ranking rather than confidence in the knowledge.",
+   "url": "https://docs.databricks.com/api/agent-kit/v1/memory-entry",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This metadata supports trust-aware retrieval later and enables forensic analysis when problems are detected.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Provenance metadata supports trust-aware retrieval and enables forensic analysis when problems are detected.",
+   "url": "https://christian-schneider.net/blog/persistent-memory-poisoning-in-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "rank sources by trust tier (system-of-record wins)",
+   "quote_found": true,
+   "resolved_url": "https://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "source_index": 3,
+   "text": "The post suggests ranking sources by trust tier, with the system of record winning when sources conflict.",
+   "url": "http://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|`ai_involvement`|`none`, `draft`, `mixed` or `full`.|",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The COGX `ai_involvement` field marks the degree of AI involvement as none, draft, mixed or full.",
+   "url": "https://docs.cognee.ai/core-concepts/further-concepts/cogx",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "multi-origin agreement\nis the only field that helped against a single forger, and it fails against fabricated identities.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Multi-origin agreement was the only field that helped against a single forger, but it fails against fabricated identities.",
+   "url": "https://github.com/DrNFRZM/provenance-aware-agent-memory/tree/main",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "whether the agent's\nidentity was proven by a scoped key.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Remembra tracks whether an agent's identity was proven by a scoped key, alongside whether information came from a transcript or from the agent's declaration.",
+   "url": "https://neoneye.github.io/agent-memory-atlas/systems/remembra/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A memory corroborated by multiple independent sources should rank higher than a single-source entry.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The article recommends ranking memories corroborated by multiple independent sources higher than single-source entries.",
+   "url": "https://tianpan.co/blog/2026/04/10/agent-memory-poisoning-persistent-compromise",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it may be impossible to determine which prior email introduced the problematic context, making root-cause analysis and remediation ineffective.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Without provenance, an agent storing summarized email content over weeks cannot trace which email introduced problematic context, making root-cause analysis ineffective.",
+   "url": "https://christian-schneider.net/blog/persistent-memory-poisoning-in-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Confidence thresholds**: require higher confidence for high-impact relations (OWNED_BY, APPROVED_VENDOR).",
+   "quote_found": true,
+   "resolved_url": "https://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "source_index": 3,
+   "text": "The post recommends higher confidence thresholds for high-impact relations such as OWNED_BY and APPROVED_VENDOR.",
+   "url": "http://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "entries with a `role` (`initiator`, `author`, `approver`, `system`), an `actor`, a `kind` (`human`, `agent`, `unknown`)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The COGX `contributors` field records who took part, with a role, actor, kind (human, agent, unknown) and optional time, while `accountable` names the one responsible human.",
+   "url": "https://docs.cognee.ai/core-concepts/further-concepts/cogx",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "confidence and source (“from Terraform state”)",
+   "quote_found": true,
+   "resolved_url": "https://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "source_index": 3,
+   "text": "The post suggests showing confidence and source (e.g., from Terraform state) when explaining answers.",
+   "url": "http://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A bare number, as in COGX 0.1 facts, becomes `{\"score\": n}` with outcome `unverified`.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In COGX 0.1 facts a bare numeric confidence becomes a score with outcome `unverified`.",
+   "url": "https://docs.cognee.ai/core-concepts/further-concepts/cogx",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q17"
+}

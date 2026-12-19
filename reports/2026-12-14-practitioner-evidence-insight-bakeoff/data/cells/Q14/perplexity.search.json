@@ -1,0 +1,165 @@
+{
+ "arm_id": "perplexity.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 15
+    }
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:33:50.548622Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 12475,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-16",
+   "sha256": null,
+   "sha256_kept": "a60627a32df06b21f46bc959987c15e1846f807d3bf1902c250fe96d040e91e4",
+   "title": "2026 LinkedIn Benchmarks",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin"
+  },
+  {
+   "chars_delivered": 1161,
+   "chars_kept": 1168,
+   "clip": false,
+   "published": "2026-09-25",
+   "sha256": null,
+   "sha256_kept": "5d71e7a401d45d6e55105045bd00dd763ef7cc9d8774367c0c9ebac093a2e4c8",
+   "title": "What is a good engagement rate for a LinkedIn company page?",
+   "url": "https://ligosocial.com/research/linkedin-company-page-engagement-rate"
+  },
+  {
+   "chars_delivered": 1252,
+   "chars_kept": 1259,
+   "clip": false,
+   "published": "2026-09-25",
+   "sha256": null,
+   "sha256_kept": "93949f7145b9588f57cb844cfb742c73b882a62e82bac6635c1b56a1ccff67a7",
+   "title": "LinkedIn company pages in 2026: what actually earns engagement",
+   "url": "https://ligosocial.com/research/linkedin-company-pages-2026"
+  },
+  {
+   "chars_delivered": 1069,
+   "chars_kept": 1072,
+   "clip": false,
+   "published": "2026-12-02",
+   "sha256": null,
+   "sha256_kept": "9f07f213a8e923867c93b36ed4419abc9610e3894bf13bfab41dd836d67507e0",
+   "title": "LinkedIn organic benchmarks (2026): engagement rate, impressions and reach for B2B company pages and founder profiles",
+   "url": "https://www.thegrowthsyndicate.com/benchmark/linkedin-organic-benchmarks"
+  },
+  {
+   "chars_delivered": 766,
+   "chars_kept": 785,
+   "clip": false,
+   "published": "2026-02-25",
+   "sha256": null,
+   "sha256_kept": "4b069e7fb6ca18b1c8d8f6f06856117f498460cae3e797b0264b2d266aa9d6cd",
+   "title": "LinkedIn Engagement Statistics 2026 (Updated Data)",
+   "url": "https://linkedreply.appendment.com/blog/linkedin-engagement-statistics"
+  },
+  {
+   "chars_delivered": 907,
+   "chars_kept": 918,
+   "clip": false,
+   "published": "2026-09-25",
+   "sha256": null,
+   "sha256_kept": "921d24fed27fc13b735675115526232f86a21e328064d0a4af2bfb31c2f0ac68",
+   "title": "LinkedIn engagement benchmarks by follower count",
+   "url": "https://ligosocial.com/research/linkedin-engagement-benchmarks"
+  },
+  {
+   "chars_delivered": 610,
+   "chars_kept": 625,
+   "clip": false,
+   "published": "2025-12-09",
+   "sha256": null,
+   "sha256_kept": "c9e2da3eb0fed8ea4f1c687cf60d8981605d63ede763aacc706d7c0d51d67745",
+   "title": "LinkedIn Engagement Benchmarks: What 100,000 Real Posts Actually Show",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/"
+  },
+  {
+   "chars_delivered": 335,
+   "chars_kept": 358,
+   "clip": false,
+   "published": "2026-05-02",
+   "sha256": null,
+   "sha256_kept": "6b16a8d8c2fa957a2e9b8213436af6edaf8376b92106699b3840303d8adc6ea6",
+   "title": "What Is a Good Engagement Rate on LinkedIn in 2026? (Based on 40,000+ Profiles)",
+   "url": "https://sociavault.com/blog/good-engagement-rate-linkedin-2026"
+  },
+  {
+   "chars_delivered": 712,
+   "chars_kept": 735,
+   "clip": false,
+   "published": "2026-04-14",
+   "sha256": null,
+   "sha256_kept": "a6fb853d84b81c11155fdc4803ba1af63159ddf03fc7860197b6420f7a36169c",
+   "title": "LinkedIn Engagement Shifts Toward Clicks as Visible Metrics Decline, Study Finds",
+   "url": "https://www.netinfluencer.com/linkedin-engagement-shifts-toward-clicks-as-visible-metrics-decline-study-finds"
+  },
+  {
+   "chars_delivered": 686,
+   "chars_kept": 709,
+   "clip": false,
+   "published": "2026-05-22",
+   "sha256": null,
+   "sha256_kept": "423abc189f89d39082f2ac5453447a0c0d445d5ff9bc0b8af74a2783b5fc4fcc",
+   "title": "LinkedIn engagement rate benchmarks 2026: real numbers from 197,044 posts",
+   "url": "https://gtmbrigade.com/blog/linkedin-engagement-rate-benchmarks-2026/"
+  }
+ ],
+ "latency_ms": 380.3,
+ "notices": null,
+ "profile_sha256": "7e817e31630bb738f2ace1e04eb7025aa9fa6728ca4bb1b285cc7f1c94a240cd",
+ "question_id": "Q14",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "LinkedIn organic engagement rate benchmarks by follower count",
+    "LinkedIn engagement rate benchmark report company page size",
+    "LinkedIn average engagement rate by account size 2026"
+   ],
+   "search_after_date_filter": "12/14/2024",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "bd71df418ccf4ddf9ea8a3703bbaadea",
+ "response": {
+  "chars": 25545,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:33:50.168271Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

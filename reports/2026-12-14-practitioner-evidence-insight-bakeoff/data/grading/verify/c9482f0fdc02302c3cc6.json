@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "4989a573effd1ba5",
+ "resolved_url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/operational-standards",
+ "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/operational-standards",
+ "verdicts": {
+  "Business owners should approve the acceptance criteria that determine whether a production agent delivers acceptable outcomes.": 1,
+  "Cost monitoring guidance calls for consistent cost reporting that gives business owners visibility into spending against approved budgets, attributable to individual agents or business functions where supported.": 1,
+  "The Cloud Adoption Framework guidance says organizations should establish requirements for measuring agent operating costs against successful business outcomes.": 1,
+  "The Cloud Adoption Framework operational standards guidance recommends measuring agent operating costs against successful business outcomes, using cost per successful task as a measure when outcomes are comparable.": 1,
+  "The guidance recommends that business owners get visibility into agent spending against approved budgets, but it names no comparison groups (such as control groups or pre-deployment baselines) for estimating business impact.": 1,
+  "The source's cost-efficiency standard suggests measuring agent operating costs against successful business outcomes, using cost per successful task as a measure when outcomes are comparable; it does not name comparison groups for estimating business impact.": 1
+ },
+ "version": "insight-verify-v4"
+}

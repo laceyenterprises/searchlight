@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "624fc1c9d4714df2",
+ "resolved_url": "https://cameronrwolfe.substack.com/p/agent-evals",
+ "url": "https://cameronrwolfe.substack.com/p/agent-evals",
+ "verdicts": {
+  "Agents use a more dynamic, progressive-disclosure approach to context, exploring and deciding when new context is needed instead of pre-loading all relevant context.": 1,
+  "Agents using tool calls load context dynamically through progressive disclosure, exploring and deciding when new context is needed, rather than pre-loading all relevant context.": 1,
+  "Model recall accuracy degrades as the number of tokens in an agent's context grows (context rot), even with long-context models, so context must be actively refined.": 1,
+  "The source contrasts RAG with agents: RAG is a static approach in which the model retrieves all necessary information and adds it to the context window before answering.": 1,
+  "The source describes standard RAG as a static approach in which all needed information is retrieved and added to the context window before the model answers, in contrast to agents' dynamic, progressive-disclosure context loading. It reports no accuracy comparison.": 1,
+  "The source says that as the number of tokens in an agent's context grows, models recall information less accurately (context rot), which is why context must be actively refined. This bears on putting material directly in the prompt, but no measured accuracy numbers are given.": 1
+ },
+ "version": "insight-verify-v4"
+}

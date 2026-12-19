@@ -1,0 +1,312 @@
+{
+ "arm_id": "grok-native.search",
+ "cell_sha": "88ff918d691927c0",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "about **5% golden cases** (fixed input, expected output, tool mocks), **80% real prompts graded on trajectory**, **15% judged by the author**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Uber recommends an eval-suite mix of about 5% golden cases, 80% real prompts graded on trajectory, and 15% judged by the author.",
+   "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "replay the same prompts with and without a skill (and with parts removed); a blind judge picks the better answer",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Uber runs ablations on real prompts, replaying the same prompts with and without a skill and having a blind judge pick the better answer, reported against a per-skill noise band.",
+   "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "sessions without the skill made **13% more tool calls**, had **six times as many tool errors**, took **31% longer**, and the with-skill answer won **87%** of comparisons",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Uber's warehouse-query skill ablation, the with-skill answer won 87% of comparisons, with sessions without the skill making 13% more tool calls and six times as many tool errors.",
+   "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an author reads where a skill’s real runs went wrong and turns each failure into a test case",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Uber's 'improve skills from traces' practice has an author read where a skill's real runs went wrong and turn each failure into a test case.",
+   "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agents filed **thousands of papercuts in three months**; **hundreds** were fixed.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Uber's always-on log-papercut skill lets agents file structured bug reports; agents filed thousands in three months and hundreds were fixed.",
+   "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**blocked PRs become part of the eval set**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Uber's Fawkes software-maintenance factory, blocked skill-opened PRs become part of the eval set.",
+   "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They treat **70%–90% pass rates as more useful than 100%**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Uber treats 70%-90% pass rates as more useful than 100%, since a perfect score can mean the eval is missing meaningful answer changes.",
+   "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they backtest against **past production incidents**, turning those incidents into a suite they rerun when the skill or model changes",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "OpenAI tested and refined its perf-forensics skill using evals based on past regressions, and backtests against past production incidents rerun when the skill or model changes.",
+   "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**cannot use saved memories, read the incident writeup, or see previous-run results**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "OpenAI's historical-incident evals start a fresh Codex investigator with the original signal stripped of answer-revealing details, and bar it from memories, the incident writeup, or prior-run results.",
+   "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An agent can get timing right and still blame the wrong deployment.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "OpenAI scores separately when the problem began, its size, affected requests, and how evidence is used to rank causes; an agent can get timing right yet blame the wrong deployment.",
+   "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**metrics and traces expire**; **evidence collected after recovery can give away the cause**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "OpenAI names failure modes of historical tests: metrics and traces expire, and post-recovery evidence can give away the cause.",
+   "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "compare agent-proposed PRs with the changes engineers ultimately merge, then build evals from the gaps",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "OpenAI is building an eval loop from gaps between agent-proposed PRs and the changes engineers ultimately merge.",
+   "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**manual review of 100 root-cause suggestions**, they graded **70% as accurate**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "OpenAI's manual review of 100 root-cause suggestions graded 70% as accurate.",
+   "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Production-derived:** sampled from real seller and leadership queries, **including low-scoring live sessions promoted in Stage 7**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "AWS's SMGS golden set is built from production-derived queries (including low-scoring live sessions), failure-derived regressions, and synthetic edge cases, and is version-controlled and continuously extended.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-agents-a-production-ready-evaluation-framework-with-amazon-bedrock-agentcore/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They defined **six failure types derived from real production errors**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "AWS defined six failure types derived from real production errors, any of which marks a response inaccurate.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-agents-a-production-ready-evaluation-framework-with-amazon-bedrock-agentcore/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A regression that slips to production is **immediately promoted into a permanent case**.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "AWS's CI sentinel covers 15 cases, runs on every staging deployment, and any regression that reaches production is immediately promoted into a permanent case.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-agents-a-production-ready-evaluation-framework-with-amazon-bedrock-agentcore/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "candidate answers **200 held-out questions** end-to-end; tools are **mocked from a frozen, versioned dataset of validated tool behavior**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "AWS's CD quality gate runs 200 held-out questions end-to-end with tools mocked from a frozen, versioned dataset of validated tool behavior.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-agents-a-production-ready-evaluation-framework-with-amazon-bedrock-agentcore/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They page only after **three consecutive windows** breach threshold.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "AWS's canary uses 30-minute batch-evaluation windows over a round-robin slice of the golden set and pages only after three consecutive windows breach threshold.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-agents-a-production-ready-evaluation-framework-with-amazon-bedrock-agentcore/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**drove pass rate from 93% to a stable 96%**; **pure hallucinations dropped from 138 to under 52 per 10,000 responses**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "AWS reports the scorecard drove pass rate from 93% to a stable 96% over three months, with pure hallucinations dropping from 138 to under 52 per 10,000 responses.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-agents-a-production-ready-evaluation-framework-with-amazon-bedrock-agentcore/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Domain experts review a response, complete **“This response should have…,”**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Microsoft builds evals from production traces: domain experts complete 'This response should have...' and split requirements into universal rubrics and task-specific criteria.",
+   "url": "https://commandline.microsoft.com/continuous-improvement-of-agents-evaluation-of-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**experts turn them into new tasks and criteria**, so the dataset grows where the agent is weakest",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Microsoft's loop has monitoring surface new error cases, and experts turn them into new tasks and criteria so the dataset grows where the agent is weakest.",
+   "url": "https://commandline.microsoft.com/continuous-improvement-of-agents-evaluation-of-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "change one lever at a time (prompt, skill, tool, model, orchestration), rerun the **same evaluation set**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Microsoft changes one lever at a time and reruns the same evaluation set, keeping the new version only if it scores better without violating guardrails.",
+   "url": "https://commandline.microsoft.com/continuous-improvement-of-agents-evaluation-of-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**comparisons with golden answers supplied by subject-matter experts**",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "In the Novo Nordisk clinical-trials agent, the same evaluation set and graders were kept when moving to a hosted agent, including comparisons with expert-supplied golden answers.",
+   "url": "https://commandline.microsoft.com/from-custom-infrastructure-to-hosted-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**golden scenarios, customer cases, captured real runs**",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Komodor's dataset layer combines golden scenarios, customer cases, and captured real runs, with shadow runs beside the production agent before every promotion.",
+   "url": "https://komodor.com/blog/evaluation-factory-ai-agents/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "coach experiments on **development cases**; **regression cases** protect what already works; **held-out cases** give the final verdict",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Komodor splits cases into development, regression, and held-out sets, and measures baseline noise so a gain counts only if it clears that bar.",
+   "url": "https://komodor.com/blog/evaluation-factory-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**production-driven improvement, “where live runs surface the opportunities,” is next**",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Komodor says production-driven improvement from live runs is next, after proving the loop on ITBench and SWE-bench.",
+   "url": "https://komodor.com/blog/evaluation-factory-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**add the precise error trace to the offline golden set**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Entrans describes a six-step loop (detect, triage, name, root-cause, fix, ship) in which the precise error trace is added to the offline golden set.",
+   "url": "https://www.entrans.ai/blog/ai-agent-evaluation-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**~150 conversations** to detect a 2% failure at 95% confidence; **~300** for 1%; **~600** for 0.5%",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Entrans states roughly 150 conversations are needed to detect a 2% failure rate at 95% confidence, about 300 for 1%, and about 600 for 0.5%.",
+   "url": "https://www.entrans.ai/blog/ai-agent-evaluation-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "production failure → trace + external outcome → triage → minimal reproduction → candidate eval case → human validation → versioned suite",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "ArchCrux describes an ingestion path from production failure through trace, triage, minimal reproduction, candidate eval case, and human validation into a versioned suite.",
+   "url": "https://www.archcrux.com/articles/designing-continuous-evaluation-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "remove unrelated state; **redact customer information**; freeze only the environment needed to reproduce",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "ArchCrux advises not dumping the full production trace: remove unrelated state, redact customer information, and freeze only the environment needed to reproduce.",
+   "url": "https://www.archcrux.com/articles/designing-continuous-evaluation-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A production failure is **not automatically a good eval**.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "ArchCrux says a production failure is not automatically a good eval and suggests checking solvability, implied criteria, reproducibility, and multiple valid solutions.",
+   "url": "https://www.archcrux.com/articles/designing-continuous-evaluation-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "adding thirty production failures changes the score independently of the agent",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "ArchCrux versions the suite itself because adding thirty production failures changes the score independently of the agent.",
+   "url": "https://www.archcrux.com/articles/designing-continuous-evaluation-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "conversations behind a pattern become **eval dataset rows with the input, expected answer, and a link back to the trace**",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Agnost AI's product ingests OpenTelemetry traces, batch-judges conversations after 15 minutes idle, and turns failure patterns into eval dataset rows linked to traces, with an optional GitHub Actions pass-bar check.",
+   "url": "https://agnost.ai/blog/ai-agent-benchmarks-vs-production-evals/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q21",
+ "render": {
+  "chars_in": 19932,
+  "chars_out": 19932,
+  "citations_mapped": 9,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "6855a1d448681b2e"
+}

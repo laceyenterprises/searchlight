@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "c5050d72361b669c",
+ "resolved_url": "https://medium.com/@yash24.botify/how-ai-agents-increased-customer-support-efficiency-by-70-1e7ffb61db23",
+ "url": "https://medium.com/@yash24.botify/how-ai-agents-increased-customer-support-efficiency-by-70-1e7ffb61db23",
+ "verdicts": {
+  "AI agents integrated with order management systems can pull real-time shipment data and process return requests without human involvement.": 1,
+  "AI agents respond instantly and around the clock, giving immediate acknowledgment and often immediate resolution instead of customers waiting minutes or hours for a human reply.": 1,
+  "AI agents triage tickets by analyzing sentiment, urgency, and complexity in real time, routing them to the right human agents so urgent issues do not wait behind routine ones.": 1,
+  "Businesses across industries have reported efficiency gains as high as 70% after deploying AI-powered support agents into their support workflows.": 1,
+  "Companies commonly see 40–60% of incoming support tickets fully resolved by AI agents without any human involvement.": 1,
+  "Faster first response times from AI agents can significantly reduce average handle time because customers are not left waiting for basic information.": 1,
+  "For e-commerce order tracking and returns, AI agents integrated with order management systems cut resolution time from hours to seconds for these ticket types.": 1,
+  "For online retailers, AI agents integrated with order management systems cut resolution time from hours to seconds for order status and return ticket types.": 1,
+  "The Medium article reports that businesses across industries have seen efficiency gains as high as 70% after deploying AI-powered support agents over the past two years.": 1,
+  "The article attributes the combined 70% efficiency improvement to faster response times, higher deflection rates, shorter handle times, fewer errors, and smarter routing.": 1,
+  "When tickets still need a human, AI agents do groundwork first (gathering details, summarizing, suggesting a resolution path), which cuts handle times by a significant margin.": 1
+ },
+ "version": "insight-verify-v4"
+}

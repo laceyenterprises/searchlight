@@ -1,0 +1,13 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "884e39ac5cee42cf",
+ "resolved_url": "https://papers.ssrn.com/sol3/papers.cfm",
+ "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6502379",
+ "verdicts": {
+  "In the Chinese FinTech telemarketing study, the firm ran three agent types in parallel: human agents, a standard LLM-based agentic AI system, and a retrieval-augmented generation (RAG) system grounded in verified internal knowledge, which serve as comparison groups.": null,
+  "Standard agentic AI raised the odds of same-day loan initiation by 96.0% relative to the human agent comparison group, while RAG-enhanced agentic AI raised them by 213.9%.": null,
+  "The RAG-enhanced agentic AI was also compared against the standard agentic AI system, outperforming it by 39.8%.": null,
+  "The study used a quasi-experimental design on 7.41 million unique customer interactions to compare AI agents against human agents.": null
+ },
+ "version": "insight-verify-v4"
+}

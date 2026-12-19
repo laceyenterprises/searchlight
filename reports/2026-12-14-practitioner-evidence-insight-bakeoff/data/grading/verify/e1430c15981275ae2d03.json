@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "2775b94a114cefc8",
+ "resolved_url": "https://lp.jetbrains.com/cs-learning-curve-report-2024/",
+ "url": "https://lp.jetbrains.com/cs-learning-curve-report-2024",
+ "verdicts": {
+  "Among the practices respondents used to master CS topics, 54% worked through a topic with different types of content, including online tutorials, video courses, and coding platforms.": 1,
+  "In the JetBrains Academy 2024 CS Learning Curve Survey, 56% of respondents named documentation as a preferred resource for learning computer science.": 0,
+  "In the JetBrains Academy 2024 survey, 28% of respondents preferred social media and tech blogs as a learning resource, and 9% preferred podcasts.": 1,
+  "In the JetBrains Academy 2024 survey, 36% of respondents preferred books and eBooks as a resource for learning computer science.": 0,
+  "Poor documentation was reported by 40% of computer science learners in the JetBrains Academy 2024 survey as one of their top struggles.": 1,
+  "When seeking help with computer science questions, 60% of respondents in the JetBrains Academy 2024 survey used Stack Overflow, and 19% used online tech media such as Medium.": 0
+ },
+ "version": "insight-verify-v4"
+}

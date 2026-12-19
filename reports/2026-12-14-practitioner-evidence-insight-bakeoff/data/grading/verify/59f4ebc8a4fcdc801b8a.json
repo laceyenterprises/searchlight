@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "bbc45a4ed7a55f91",
+ "resolved_url": "https://sociavault.com/blog/linkedin-engagement-rate-fastest-growing-platform-2026",
+ "url": "https://sociavault.com/blog/linkedin-engagement-rate-fastest-growing-platform-2026",
+ "verdicts": {
+  "LinkedIn has the steepest drop-off from nano to mega of any platform in the study: nano creators get 5.0× the engagement rate of mega accounts.": 1,
+  "LinkedIn has the steepest nano-to-mega engagement drop-off of any platform in SociaVault's data: nano accounts get five times the engagement rate of mega accounts.": 1,
+  "LinkedIn macro accounts (100K–500K followers) have a median engagement rate of 1.68% (25th percentile 1.08%, 75th percentile 2.54%).": 1,
+  "LinkedIn mega accounts (500K+ followers) have a median engagement rate of 1.12% (25th percentile 0.71%, 75th percentile 1.73%).": 1,
+  "LinkedIn micro accounts (10K–50K followers) have a median engagement rate of 3.83% (25th percentile 2.51%, 75th percentile 5.64%).": 1,
+  "LinkedIn mid-tier accounts (50K–100K followers) have a median engagement rate of 2.47% (25th percentile 1.62%, 75th percentile 3.71%).": 1,
+  "SociaVault's 2026 benchmarks report LinkedIn nano accounts (1K–10K followers) have a median engagement rate of 5.62%, with a 25th–75th percentile range of 3.74%–8.31%.": 1,
+  "SociaVault's benchmarks report a median LinkedIn engagement rate of 1.12% for Mega accounts (500K+ followers), with a 25th–75th percentile range of 0.71%–1.73%.": 1,
+  "SociaVault's benchmarks report a median LinkedIn engagement rate of 1.68% for Macro accounts (100K–500K followers), with a 25th–75th percentile range of 1.08%–2.54%.": 1,
+  "SociaVault's benchmarks report a median LinkedIn engagement rate of 2.47% for Mid-tier accounts (50K–100K followers), with a 25th–75th percentile range of 1.62%–3.71%.": 1,
+  "SociaVault's benchmarks report a median LinkedIn engagement rate of 3.83% for Micro accounts (10K–50K followers), with a 25th–75th percentile range of 2.51%–5.64%.": 1,
+  "SociaVault's benchmarks report a median LinkedIn engagement rate of 5.62% for Nano accounts (1K–10K followers), with a 25th–75th percentile range of 3.74%–8.31%.": 1
+ },
+ "version": "insight-verify-v4"
+}

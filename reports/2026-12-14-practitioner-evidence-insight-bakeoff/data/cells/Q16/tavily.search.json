@@ -1,0 +1,235 @@
+{
+ "arm_id": "tavily.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 2,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 4.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   },
+   {
+    "request": {
+     "path": "/extract"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.032
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:41:01.652641Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1958,
+   "chars_kept": 1965,
+   "clip": false,
+   "page_chars_delivered": 1849,
+   "page_chars_kept": 1824,
+   "page_clip": true,
+   "page_sha256_kept": "900a856cfcc956fb3feb95e6f946a636a29862676d243a97099e083aa871f14a",
+   "post_step": "fetched",
+   "published": "2026-07-07",
+   "sha256": null,
+   "sha256_kept": "d4e078a1ce55339a7328a481d19647c204566d8f5d8e1c20785e1785d44c19cb",
+   "title": "RAG Chunking Strategies: Types, Sizes & Best Fit",
+   "url": "https://customgpt.ai/rag-chunking-strategies"
+  },
+  {
+   "chars_delivered": 1685,
+   "chars_kept": 1692,
+   "clip": false,
+   "page_chars_delivered": 2176,
+   "page_chars_kept": 2155,
+   "page_clip": true,
+   "page_sha256_kept": "10e7426bd727aff8018240a5f9c6be838ccef034d07db7a70c098be4b2a43724",
+   "post_step": "fetched",
+   "published": "2026-08-30",
+   "sha256": null,
+   "sha256_kept": "a6cda6e0d47e34a0ffafae3d5d39e43355932b47307ce03c8c0e15ec9866227e",
+   "title": "Chunking Strategies for Amazon Bedrock Knowledge Bases | AWS Builder Center",
+   "url": "https://builder.aws.com/content/3IcXVXaS3xrA1NbAjG1PiPynNww/chunking-strategies-for-amazon-bedrock-knowledge-bases"
+  },
+  {
+   "chars_delivered": 2069,
+   "chars_kept": 2088,
+   "clip": false,
+   "page_chars_delivered": 2122,
+   "page_chars_kept": 2116,
+   "page_clip": true,
+   "page_sha256_kept": "8dae16d31a4851fb2ae4597f0c4bac5f51a099343a82d6c51a14fbf0563ed611",
+   "post_step": "fetched",
+   "published": "2026-10-08",
+   "sha256": null,
+   "sha256_kept": "9196066fcca6563f44f1b0655a7c3d452dd644ab6259e9229f3fdb6347990a2b",
+   "title": "RAG Best Practices: Why Retrieval Quality Sets Accuracy | Covalience",
+   "url": "https://www.covalience.com/insights/rag-best-practices-why-retrieval-quality-sets-accuracy"
+  },
+  {
+   "chars_delivered": 2158,
+   "chars_kept": 2177,
+   "clip": false,
+   "page_chars_delivered": 2158,
+   "page_chars_kept": 2155,
+   "page_clip": true,
+   "page_sha256_kept": "1a6a69033abff6198fed4aaa0d83fb056aa2264f6941e7a0554595a7f4cd3714",
+   "post_step": "fetched",
+   "published": "2025-12-29",
+   "sha256": null,
+   "sha256_kept": "53ebca9500835fec865695239d688d76ed89a538f0102da656f2219a8042f65f",
+   "title": "AI Retrieval Content Structure: Chunking, Citations & Tools | Seattle Organic SEO",
+   "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context"
+  },
+  {
+   "chars_delivered": 2138,
+   "chars_kept": 2141,
+   "clip": false,
+   "page_chars_delivered": 2228,
+   "page_chars_kept": 2204,
+   "page_clip": true,
+   "page_sha256_kept": "2fd35e28e38b3a6ce33e0ec9edc13633b6956102fb8a047ba6d704530d2d3d1e",
+   "post_step": "fetched",
+   "published": "2026-08-01",
+   "sha256": null,
+   "sha256_kept": "43abb8c5c9883d9f5e23cf7a51e2e7fb689305651285a0cf55839885586457dc",
+   "title": "Medium",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7"
+  },
+  {
+   "chars_delivered": 1916,
+   "chars_kept": 1931,
+   "clip": false,
+   "page_chars_delivered": 2300,
+   "page_chars_kept": 2272,
+   "page_clip": true,
+   "page_sha256_kept": "aa3094d2611e2ccef2ad58770a47a73cf5e09e7d267774a3ae893aa20a35a4e3",
+   "post_step": "fetched",
+   "published": "2026-02-24",
+   "sha256": null,
+   "sha256_kept": "0ac1ba72fa174dacacdfb3b4ebc43d06a422fce1eae7fdde3d39d2ad5e93f2f0",
+   "title": "Chunking Strategies for RAG: How to Optimize Document Retrieval - StackAI · AI Agents for the Enterprise",
+   "url": "https://www.stackai.com/insights/chunking-strategies-for-rag-how-to-optimize-document-retrieval"
+  },
+  {
+   "chars_delivered": 2112,
+   "chars_kept": 2125,
+   "clip": false,
+   "page_chars_delivered": 2083,
+   "page_chars_kept": 2069,
+   "page_clip": true,
+   "page_sha256_kept": "751f47b5b09fd0e25e15e326277190ec0aaf884a90712cbf18153e94d167a94d",
+   "post_step": "fetched",
+   "published": "2026-04-23",
+   "sha256": null,
+   "sha256_kept": "2fdf1a6f3847b371b1670f9c8b0d30fa3bfe22ca6d621e835e2289668325fded",
+   "title": "Chunking Best Practices for DigitalOcean Knowledge Base Indexing | DigitalOcean Documentation",
+   "url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies"
+  },
+  {
+   "chars_delivered": 1308,
+   "chars_kept": 1329,
+   "clip": false,
+   "page_chars_delivered": 1952,
+   "page_chars_kept": 1944,
+   "page_clip": true,
+   "page_sha256_kept": "9e03166b6b89a153128a592f586fe24d98cc713f716513f76ee5f813cc956f43",
+   "post_step": "fetched",
+   "published": "2026-05-14",
+   "sha256": null,
+   "sha256_kept": "1e31b10bbb4874e05273c07f68d158a6117961f42abafad5d19cfe516688bccb",
+   "title": "Headings and Landmarks: The Fastest Way to Improve AI Extraction",
+   "url": "https://www.siteimprove.com/blog/heading-hierarchy-ai-extraction"
+  },
+  {
+   "chars_delivered": 1774,
+   "chars_kept": 1794,
+   "clip": false,
+   "page_chars_delivered": 1792,
+   "page_chars_kept": 1787,
+   "page_clip": true,
+   "page_sha256_kept": "eee55dc650b54a1c6fe4f248a9a83af43aa0815c2379418685c43dc5ccc21b79",
+   "post_step": "fetched",
+   "published": "2026-11-18",
+   "sha256": null,
+   "sha256_kept": "c5de8a0f959086b50a300ce3dab4d070db295d5dbdd712ef8012fdb432bc9f31",
+   "title": "8 RAG Chunking Strategies Explained (and When to Use Each)",
+   "url": "https://yellow.ai/conversational/rag-chunking-strategies"
+  },
+  {
+   "chars_delivered": 927,
+   "chars_kept": 927,
+   "clip": false,
+   "page_chars_delivered": 12648,
+   "page_chars_kept": 2299,
+   "page_clip": true,
+   "page_sha256_kept": "fed946d289156ae5cda9d3777ba0061900a96ec491bbe714758dfdae945b2b4f",
+   "post_step": "fetched",
+   "published": "2026-03-08",
+   "sha256": "ded3491970a32ef8253309b920402222d545d18248e0bbe44374e46ad416cd8d",
+   "sha256_kept": "ded3491970a32ef8253309b920402222d545d18248e0bbe44374e46ad416cd8d",
+   "title": "Stop Blaming Your LLM: Your RAG System Is Failing Because of Chunking",
+   "url": "https://pub.towardsai.net/stop-blaming-your-llm-your-rag-system-is-failing-because-of-chunking-521e4dbdd20d"
+  }
+ ],
+ "latency_ms": 4375.9,
+ "notices": null,
+ "profile_sha256": "710734f27f7dd41f21807dad61ec39058ca7063d713f233de82ff9f4fa0aa217",
+ "question_id": "Q16",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What measured effect does splitting knowledge-base articles by section heading have on retrieval accuracy?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search-Q16-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "8ac1a290e2e749fbbb824f05ebf4f9a0",
+ "response": {
+  "chars": 21931,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:40:57.276694Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

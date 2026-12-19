@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "da7f48a88c1b9cf6",
+ "resolved_url": "https://www.airops.com/blog/ai-agents-content-monitoring-refresh",
+ "url": "https://www.airops.com/blog/ai-agents-content-monitoring-refresh",
+ "verdicts": {
+  "AirOps is described as letting content teams surface declining pages and generate draft updates grounded in first-party knowledge and brand rules, so declining page performance acts as a refresh signal.": 1,
+  "Blog posts in competitive categories are refreshed every 90 to 120 days, triggered by traffic decline or stale statistics.": 1,
+  "Evergreen educational content gets an annual review, with a performance baseline check as the trigger.": 1,
+  "FAQ and glossary pages are monitored continuously by agents, with changes in user query patterns as the trigger for refresh.": 1,
+  "Product and feature pages are refreshed on feature changes or competitive shift, at every major release and quarterly otherwise.": 1,
+  "The source recommends refreshing cornerstone/pillar pages quarterly, with a ranking or citation drop as the primary trigger.": 1
+ },
+ "version": "insight-verify-v4"
+}

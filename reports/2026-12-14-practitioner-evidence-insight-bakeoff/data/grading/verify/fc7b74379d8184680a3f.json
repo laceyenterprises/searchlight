@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "3db2faa021715d01",
+ "resolved_url": "https://nanonets.com/blog/context-graphs-vs-vector-rag-vs-raw-context/",
+ "url": "https://nanonets.com/blog/context-graphs-vs-vector-rag-vs-raw-context/",
+ "verdicts": {
+  "On a 26-question real LoCoMo subset, vector RAG scored 19.2% versus 42.3% for the context graph.": 1,
+  "On a synthetic 360-test set, overall accuracy was 61% for raw context dump, 62% for vector RAG and 83% for a context graph.": 1,
+  "On multi-hop questions, vector RAG scored 7% (two-hop) and 0% (three-hop) while raw dump scored 33% on both.": 1,
+  "On paraphrase questions, raw context dump scored 0% while vector RAG scored 100%.": 1,
+  "On update questions, raw dump scored 100% versus 63% for vector RAG, attributed to recency luck.": 1
+ },
+ "version": "insight-verify-v4"
+}

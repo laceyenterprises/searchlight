@@ -1,0 +1,174 @@
+{
+ "arm_id": "tavily.search.raw",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.016
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:58:06.243959Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 33204,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-28",
+   "sha256": null,
+   "sha256_kept": "21486fe738dd65de59c4a0b39cf1d373fae616624d4648c82457ad5d87503016",
+   "title": "Knowledge base statistics - how knowledge bases actually behave in production",
+   "url": "https://slite.com/learn/knowledge-base-statistics"
+  },
+  {
+   "chars_delivered": 15926,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-02-14",
+   "sha256": null,
+   "sha256_kept": "f68863ce70b36e85fc81db499705157e9446b2b1ed29a0ac510c8fc431dd838c",
+   "title": "Internal Knowledge Base Best Practices for AI Agents 2026",
+   "url": "https://www.prismocode.io/internal-knowledge-base"
+  },
+  {
+   "chars_delivered": 27496,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-11",
+   "sha256": null,
+   "sha256_kept": "cb3e142f5a9e7107b6750e64eaab1addc8057ddc5736f31704dfc266584d94fb",
+   "title": "AI Knowledge Base: How It Works and 4 Tools Tested (2026)",
+   "url": "https://emergent.sh/learn/ai-knowledge-base"
+  },
+  {
+   "chars_delivered": 31455,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-03",
+   "sha256": null,
+   "sha256_kept": "448d432b50e6c814aab5cc7c111357834ab9de9f65fae05626235b1242535b3b",
+   "title": "7 AI Agent Tools for Knowledge Management (Ranked) + Governance Checklist & KPI Framework",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools"
+  },
+  {
+   "chars_delivered": 2505,
+   "chars_kept": 2503,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "93497bd1bd5e7d43b8a37291ca7d1d3396a8fcd3fd9f01394a08868c6d9ae755",
+   "title": "Evaluating agent responses | OriginTrail",
+   "url": "https://docs.origintrail.io/build-a-dkg-node-ai-agent/evaluating-agent-responses"
+  },
+  {
+   "chars_delivered": 12868,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-06",
+   "sha256": null,
+   "sha256_kept": "d48d45c37912032458563185fd440bf8c05ba0d4438b67634b3a8d1f118094f7",
+   "title": "​Knowledge Base Tool in Agent Studio | HighLevel : HighLevel Support Portal",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000007824-how-ai-agents-use-the-knowledge-base-tool-to-answer-customer-inquiries"
+  },
+  {
+   "chars_delivered": 11375,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-19",
+   "sha256": null,
+   "sha256_kept": "8fe04e0bb9780bb06ac96237de6a9699399029440519bbc8ae9e4c32d2190442",
+   "title": "How to connect AI agents to your knowledge base (2026)",
+   "url": "https://www.kore.ai/blog/how-to-connect-ai-agents-to-your-knowledge-base"
+  },
+  {
+   "chars_delivered": 17283,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-11",
+   "sha256": null,
+   "sha256_kept": "e5d2e24cd45387d5724906c768cb538db2357055d089bbf2af28ae2250ff412f",
+   "title": "Building an AI Agent Knowledge Base: A Step-by-Step Guide",
+   "url": "https://www.sphereinc.com/guides/building-an-ai-agent-knowledge-base-guide"
+  },
+  {
+   "chars_delivered": 51487,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-19",
+   "sha256": null,
+   "sha256_kept": "66519332c1cd8c1804b41d7dfb056234e30c55da3402a37a546a2cdd7f10bbd7",
+   "title": "AstronautBench: Measuring Agent Self-Improvement Across EpisodesThrough Knowledge, Evidence, and Progress",
+   "url": "https://arxiv.org/html/2611.26910v1"
+  },
+  {
+   "chars_delivered": 12343,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-10-27",
+   "sha256": null,
+   "sha256_kept": "3d03bd426349712d3fb535c4a4b1e5f2f8ca9c9591509b1f1e95898149bf6406",
+   "title": "Why Do We Need a Knowledge Base When AI Agents Can Read the Raw Files?",
+   "url": "https://www.linkedin.com/pulse/why-do-we-need-knowledge-base-when-ai-agents-can-read-albert-tsai-synvc"
+  }
+ ],
+ "latency_ms": 2754.2,
+ "notices": null,
+ "profile_sha256": "a676f6ea1b4df4ac6b8e3976dc0b750ae005f85fa5f04505077272673b18cca8",
+ "question_id": "Q20",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": "markdown",
+   "include_usage": true,
+   "max_results": 10,
+   "query": "How have teams tested whether answers from their agents are supported by the knowledge-base pages they cite?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.raw-Q20-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "2e18eccc1f2a4a1291b52453dfb36985",
+ "response": {
+  "chars": 224360,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:58:03.489737Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

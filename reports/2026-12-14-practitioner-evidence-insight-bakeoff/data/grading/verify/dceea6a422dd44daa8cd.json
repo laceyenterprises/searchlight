@@ -1,0 +1,16 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "52d2b504237be7a4",
+ "resolved_url": "https://journals.sagepub.com/doi/10.1177/14648849261460934",
+ "url": "https://journals.sagepub.com/doi/10.1177/14648849261460934",
+ "verdicts": {
+  "AI literacy did not moderate the effects of AI disclosure labels on credibility in the Merle et al. study.": null,
+  "In the Merle et al. study, message credibility varied significantly by AI disclosure label, with AI-generated content rated least credible and AI-influenced content rated most credible.": null,
+  "In the Merle et al. study, source credibility was not affected by the AI disclosure label, but was higher for a news agency than for blogs.": null,
+  "Merle, Schneider and Krueger's experiment (n=415) tested how the AI-involvement label (influenced, assisted, generated), media format (blog vs news agency), and individual differences affected credibility.": null,
+  "Perceived AI editorial value was a strong predictor of source credibility in the Merle et al. study.": null,
+  "The authors conclude that audiences respond negatively to full AI authorship when judging message credibility, while source trust depends more on perceived editorial value than on AI labeling.": null,
+  "The authors suggest the lower credibility of AI-generated messages may reflect a preference for human judgment in content creation and skepticism toward fully AI-produced messages.": null
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,516 @@
+{
+ "arm_id": "tavily.search",
+ "cell_sha": "49aa041a0738a92e",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Klarna reported cutting average resolution from 11 minutes to two minutes per ticket after deploying AI across its support operations.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Klarna reported cutting average resolution time from 11 minutes to two minutes per ticket after deploying AI across its support operations in 2024.",
+   "url": "https://www.glean.com/perspectives/what-is-the-impact-of-ai-on-resolution-time-in-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "MIT Sloan's analysis of a generative AI contact center study found a 14% productivity increase overall",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "MIT Sloan's analysis of a generative AI contact center study found a 14% overall productivity increase for agents working with AI assistance.",
+   "url": "https://cloudtech.com/feeds/blog/ai-chatbot-customer-support-response-time-improvement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Teams using voice AI report average wait times dropping to under 40 seconds while providing 24/7 support, which human-only teams cannot match.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Bland AI reports that teams using voice AI see average phone wait times drop to under 40 seconds while providing 24/7 support.",
+   "url": "https://www.bland.ai/blog/benefits-of-ai-in-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "71% of contacts were resolved automatically with response times under 4 minutes",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In an e-commerce scenario, an AI agent integrated with order management, the returns platform, and shipping carriers resolved 71% of contacts automatically with response times under 4 minutes.",
+   "url": "https://www.tommasomariaricci.com/blog/ai-for-customer-service-guide-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "Seventy percent of organizations that deployed AI agents reported measurable value within 60 days.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Seventy percent of organizations that deployed AI agents in customer service reported measurable value within 60 days, per Salesforce's State of Service: AI Agents Edition report.",
+   "url": "https://fin.ai/learn/agentic-ai-cx-teams",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time to resolution dropped by 8x, with a 99.7% call success rate.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Revolut's deployment of ElevenAgents across the UK and Europe, serving customers in 31+ languages, reduced time to resolution by 8x.",
+   "url": "https://elevenlabs.io/blog/ai-customer-service-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Salesforce's 2025 State of Service survey found organizations using AI agents expect an average 20% decrease in customer wait times",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Salesforce's 2025 State of Service survey found organizations using AI agents expect an average 20% decrease in customer wait times.",
+   "url": "https://cloudtech.com/feeds/blog/ai-chatbots-virtual-agents-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a gen AI deployment at a European bank eliminated wait times for about 20% of contact center requests within seven weeks of going live.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "McKinsey's research found a gen AI deployment at a European bank eliminated wait times for about 20% of contact center requests within seven weeks of going live.",
+   "url": "https://www.phonely.ai/learn/voice-ai/how-ai-reduces-wait-times",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "cutting resolution time from hours to seconds for these ticket types.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "For e-commerce order tracking and returns, AI agents integrated with order management systems cut resolution time from hours to seconds for these ticket types.",
+   "url": "https://medium.com/@yash24.botify/how-ai-agents-increased-customer-support-efficiency-by-70-1e7ffb61db23",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Mastermind also reported a 75% faster responses while handling 60% more contacts.",
+   "quote_found": true,
+   "resolved_url": "https://www.mavenagi.com/learn/customer-wait-time-statistics",
+   "source_index": 10,
+   "text": "Mastermind reported a 75% reduction in response time (75% faster responses) after deploying Maven AGI, while also handling 60% more contacts.",
+   "url": "https://www.mavenagi.com/blog/customer-wait-time-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reducing average response time from five hours and 42 minutes to 70 minutes within a single year produced measurable improvements in customer retention",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "AkzoNobel reduced average response time from five hours and 42 minutes to 70 minutes within a single year, with measurable improvements in customer retention.",
+   "url": "https://www.glean.com/perspectives/what-is-the-impact-of-ai-on-resolution-time-in-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with less-experienced agents resolving 35% more chats per hour when AI assistance was in play",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the MIT Sloan-analyzed study, less-experienced agents resolved 35% more chats per hour with AI assistance.",
+   "url": "https://cloudtech.com/feeds/blog/ai-chatbot-customer-support-response-time-improvement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "At 70% automation, blended first-response time drops to 3–4 minutes. At 30% automation, you're averaging 7–8 minutes.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Bland AI states that at 70% automation, blended first-response time falls to 3–4 minutes, versus 7–8 minutes at 30% automation (across 1,000 daily questions).",
+   "url": "https://www.bland.ai/blog/benefits-of-ai-in-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "E-Commerce: From 4 Days to 4 Minutes",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The e-commerce scenario's headline describes a drop in response time from 4 days to 4 minutes after AI agent deployment.",
+   "url": "https://www.tommasomariaricci.com/blog/ai-for-customer-service-guide-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "customer satisfaction is now the number one improved KPI after deploying AI agents, ranking ahead of service rep productivity, average handle time, and first-response time.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "After deploying AI agents, customer satisfaction ranked as the number one improved KPI, ahead of average handle time and first-response time (the source gives no specific time-to-resolution change figures).",
+   "url": "https://fin.ai/learn/agentic-ai-cx-teams",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For queries handled by the agent, time to resolution became 10x faster, freeing human agents to focus on complex cases.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "For queries handled by the ElevenAgents agent at Klarna, time to resolution became 10x faster.",
+   "url": "https://elevenlabs.io/blog/ai-customer-service-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A defensible planning range is 30%–65% of queries resolved without human involvement for well-scoped deployments",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Cloudtech article gives a defensible planning range of 30%–65% of queries resolved without human involvement for well-scoped AI chatbot deployments, with results depending on query scope, knowledge base quality, and integration depth.",
+   "url": "https://cloudtech.com/feeds/blog/ai-chatbots-virtual-agents-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "IVR menu, hold queue, and account lookup add up to 90 to 420 seconds of wait per call.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Phonely states that a typical inbound customer service call contains IVR menu, hold queue, and account lookup waits that add up to 90 to 420 seconds per call, which voice AI is claimed to eliminate.",
+   "url": "https://www.phonely.ai/learn/voice-ai/how-ai-reduces-wait-times",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "businesses across industries have reported efficiency gains as high as 70% after deploying AI-powered support agents into their workflows.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Businesses across industries have reported efficiency gains as high as 70% after deploying AI-powered support agents into their support workflows.",
+   "url": "https://medium.com/@yash24.botify/how-ai-agents-increased-customer-support-efficiency-by-70-1e7ffb61db23",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The company also achieved a 70% first-contact resolution rate and reduced cost per ticket by 50%.",
+   "quote_found": true,
+   "resolved_url": "https://www.mavenagi.com/learn/customer-wait-time-statistics",
+   "source_index": 10,
+   "text": "Papaya reported a 70% first-contact resolution rate and a 50% reduction in cost per ticket after deploying Maven Agent.",
+   "url": "https://www.mavenagi.com/blog/customer-wait-time-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A 2024 Gartner survey of customer service technology found that organizations deploying AI in support see a median 35% improvement in resolution time.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A 2024 Gartner survey found organizations deploying AI in support see a median 35% improvement in resolution time.",
+   "url": "https://www.glean.com/perspectives/what-is-the-impact-of-ai-on-resolution-time-in-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Gartner documented Solo Brands reaching 75%",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Gartner documented Solo Brands reaching 75% of customer interactions resolved automatically by an AI chatbot.",
+   "url": "https://cloudtech.com/feeds/blog/ai-chatbot-customer-support-response-time-improvement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI response time sits under 30 seconds, while human response time ranges from 2 to 18 minutes depending on queue length.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Bland AI states that AI response time is under 30 seconds, while human response time ranges from 2 to 18 minutes depending on queue length (across 1,000 daily questions).",
+   "url": "https://www.bland.ai/blog/benefits-of-ai-in-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A team of 12 agents, previously drowning, absorbed 40% more total contact volume without adding headcount.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In the e-commerce scenario, a team of 12 agents absorbed 40% more total contact volume without adding headcount after AI deployment.",
+   "url": "https://www.tommasomariaricci.com/blog/ai-for-customer-service-guide-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "saw a 50.8% resolution rate in the first month with 1,700+ hours saved.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Anthropic, after buying Fin, saw a 50.8% resolution rate in the first month and over 1,700 hours saved.",
+   "url": "https://fin.ai/learn/agentic-ai-cx-teams",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "achieving double-digit improvements in both resolution speed and transfer rates.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "eDreams ODIGEO, after scaling ElevenAgents from a single-language test to five languages in production, achieved double-digit improvements in resolution speed and transfer rates.",
+   "url": "https://elevenlabs.io/blog/ai-customer-service-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with Salesforce projecting an average 20% reduction in wait times from AI agent use",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Salesforce projects an average 20% reduction in wait times from AI agent use.",
+   "url": "https://cloudtech.com/feeds/blog/ai-chatbots-virtual-agents-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ASA and abandonment change on day one, because the first call is answered without a queue.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Phonely reports that queue-related metrics such as average speed of answer (ASA) and abandonment change on day one, while resolution metrics such as FCR, containment, and intent accuracy keep improving over the first few weeks.",
+   "url": "https://www.phonely.ai/learn/voice-ai/how-ai-reduces-wait-times",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "can pull real-time shipment data and process return requests without human involvement",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "AI agents integrated with order management systems can pull real-time shipment data and process return requests without human involvement.",
+   "url": "https://medium.com/@yash24.botify/how-ai-agents-increased-customer-support-efficiency-by-70-1e7ffb61db23",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ClickUp reported that rep solves per hour increased by 25% after one week of deploying Maven AGI.",
+   "quote_found": true,
+   "resolved_url": "https://www.mavenagi.com/learn/customer-wait-time-statistics",
+   "source_index": 10,
+   "text": "ClickUp reported that rep solves per hour increased by 25% after one week of deploying Maven AGI.",
+   "url": "https://www.mavenagi.com/blog/customer-wait-time-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI reduces customer support resolution time by 30% to 50%, according to a 2023 McKinsey analysis of AI in customer operations",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A 2023 McKinsey analysis of AI in customer operations found AI reduces customer support resolution time by 30% to 50%, varying with issue complexity, knowledge base quality, and workflow integration.",
+   "url": "https://www.glean.com/perspectives/what-is-the-impact-of-ai-on-resolution-time-in-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Zendesk / Best Egg | 80% of chat inquiries automated",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Zendesk's Best Egg deployment automated 80% of chat inquiries.",
+   "url": "https://cloudtech.com/feeds/blog/ai-chatbot-customer-support-response-time-improvement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Customers who receive quick acknowledgment are less likely to submit duplicate tickets, call your phone line, or escalate to social media.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Bland AI claims that quick acknowledgment reduces duplicate tickets, phone calls and social media escalations, lowering total contact volume.",
+   "url": "https://www.bland.ai/blog/benefits-of-ai-in-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Satisfaction scores improved by 18 points in the first quarter.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In the e-commerce scenario, satisfaction scores improved by 18 points in the first quarter after deployment.",
+   "url": "https://www.tommasomariaricci.com/blog/ai-for-customer-service-guide-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "Nuuly reported a 10% increase in resolution rate from subscription management automation alone, equating to 20,000 additional conversations resolved monthly.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Nuuly reported a 10% increase in resolution rate from subscription management automation alone, equating to 20,000 additional conversations resolved monthly.",
+   "url": "https://fin.ai/learn/agentic-ai-cx-teams",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time to resolution dropped by 8x, with a 99.7% call success rate.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Revolut's ElevenAgents deployment achieved a 99.7% call success rate.",
+   "url": "https://elevenlabs.io/blog/ai-customer-service-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A chatbot that pulls order status from a live CRM record resolves in seconds; one that can't will escalate every time.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A chatbot integrated with a live CRM record can resolve order status inquiries in seconds, whereas one without such access will escalate every time.",
+   "url": "https://cloudtech.com/feeds/blog/ai-chatbots-virtual-agents-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Cost dropped, first-call resolution climbed, and the queue stopped growing with volume.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Etech Global Services moved its full inbound queue onto Phonely's voice AI, and first-call resolution climbed (no figures given).",
+   "url": "https://www.phonely.ai/learn/voice-ai/how-ai-reduces-wait-times",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This reduces bottlenecks and ensures urgent issues don’t sit in a queue behind routine ones.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "AI agents triage tickets by analyzing sentiment, urgency, and complexity in real time, routing them to the right human agents so urgent issues do not wait behind routine ones.",
+   "url": "https://medium.com/@yash24.botify/how-ai-agents-increased-customer-support-efficiency-by-70-1e7ffb61db23",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Mastermind reported that 93% of live-chat questions were answered by Maven Agent.",
+   "quote_found": true,
+   "resolved_url": "https://www.mavenagi.com/learn/customer-wait-time-statistics",
+   "source_index": 10,
+   "text": "Mastermind reported that Maven Agent answered 93% of live-chat questions.",
+   "url": "https://www.mavenagi.com/blog/customer-wait-time-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Support reps using AI assistants save up to two hours and 20 minutes each day on response drafting and knowledge retrieval",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A 2024 McKinsey study found support reps using AI assistants save up to two hours and 20 minutes each day on response drafting and knowledge retrieval.",
+   "url": "https://www.glean.com/perspectives/what-is-the-impact-of-ai-on-resolution-time-in-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Zendesk / Lush | 60% first contact resolution",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Zendesk's Lush deployment achieved 60% first contact resolution.",
+   "url": "https://cloudtech.com/feeds/blog/ai-chatbot-customer-support-response-time-improvement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-powered customer service systems can reduce operational costs by up to 40% while maintaining 24/7 availability that traditional teams can't match.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "An Enterprise AI Report (2024), quoted by Bland AI, says AI-powered customer service can reduce operational costs by up to 40% while maintaining 24/7 availability.",
+   "url": "https://www.bland.ai/blog/benefits-of-ai-in-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Access to a generative AI assistant raised issues resolved per hour by 15% on average.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A study of more than 5,000 customer support agents found that access to a generative AI assistant raised issues resolved per hour by 15% on average.",
+   "url": "https://www.tommasomariaricci.com/blog/ai-for-customer-service-guide-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "adoption of AI agents in customer service increased 1.7x from 2025 to 2026, rising from 39% to 66%.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Adoption of AI agents in customer service rose from 39% in 2025 to 66% in 2026, a 1.7x increase.",
+   "url": "https://fin.ai/learn/agentic-ai-cx-teams",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Klarna deployed ElevenAgents as the first line of phone support for its 35 million US customers.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Klarna deployed ElevenAgents as first-line phone support for its 35 million US customers.",
+   "url": "https://elevenlabs.io/blog/ai-customer-service-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Salesforce projects AI will resolve 30% of service cases by 2025 and 50% by 2027",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Salesforce projects AI will resolve 30% of service cases by 2025 and 50% by 2027.",
+   "url": "https://cloudtech.com/feeds/blog/ai-chatbots-virtual-agents-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "instead of putting the caller on hold to pull up records or transfer, the AI resolves the request inside the same conversation.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Phonely says voice AI resolves requests within the same conversation instead of placing callers on hold to pull up records or transfer them.",
+   "url": "https://www.phonely.ai/learn/voice-ai/how-ai-reduces-wait-times",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "faster response times, higher deflection rates, shorter handle times, fewer errors, and smarter routing",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The article attributes the combined 70% efficiency improvement to faster response times, higher deflection rates, shorter handle times, fewer errors, and smarter routing.",
+   "url": "https://medium.com/@yash24.botify/how-ai-agents-increased-customer-support-efficiency-by-70-1e7ffb61db23",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Papaya reported that Maven Agent answered 90% of inquiries autonomously through chat.",
+   "quote_found": true,
+   "resolved_url": "https://www.mavenagi.com/learn/customer-wait-time-statistics",
+   "source_index": 10,
+   "text": "Papaya reported that Maven Agent autonomously answered 90% of chat inquiries.",
+   "url": "https://www.mavenagi.com/blog/customer-wait-time-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "teams typically see measurable resolution time improvements within two to four weeks of going live.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Teams typically see measurable resolution time improvements within two to four weeks of going live with AI in high-volume, low-complexity ticket categories.",
+   "url": "https://www.glean.com/perspectives/what-is-the-impact-of-ai-on-resolution-time-in-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Well-configured deployments typically resolve 40%–75% of inquiries without human involvement.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Well-configured AI chatbot deployments typically handle 40%-75% of inquiries without human involvement, improving as the knowledge base is refined.",
+   "url": "https://cloudtech.com/feeds/blog/ai-chatbot-customer-support-response-time-improvement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The same study found a 34% improvement for novice and low-skilled workers, with minimal impact on experienced and highly skilled workers.",
+   "url": "https://www.tommasomariaricci.com/blog/ai-for-customer-service-guide-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "customers reporting operational cost reductions of 72% and up.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Phonely reports customers achieving operational cost reductions of 72% and up across 10,000+ customers handling over 100,000 calls per day.",
+   "url": "https://www.phonely.ai/learn/voice-ai/how-ai-reduces-wait-times",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Intercom Fin (product benchmark) | Up to 50% instantly resolved",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Intercom's Fin benchmark shows roughly 50% of inquiries resolved instantly.",
+   "url": "https://cloudtech.com/feeds/blog/ai-chatbot-customer-support-response-time-improvement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "best-in-class FRT is under one hour for email and social media, and instant for live chat.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Zendesk's 2026 data puts best-in-class first response time under one hour for email and social media, and instant for live chat, which AI chatbots can deliver at any hour.",
+   "url": "https://cloudtech.com/feeds/blog/ai-chatbot-customer-support-response-time-improvement",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q23"
+}

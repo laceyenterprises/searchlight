@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "e617e3b46b4fc1b9",
+ "resolved_url": "https://www.readsignal.io/article/genpact-2026-ai-agents-production-p-l-accountability-gap",
+ "url": "https://www.readsignal.io/article/genpact-2026-ai-agents-production-p-l-accountability-gap",
+ "verdicts": {
+  "In the 90-day sprint, outcome metrics are compared between treatment and control groups, and the delta adjusted for confounders is the first P&L attribution data point.": 1,
+  "The Genpact 2026 article describes a geographic control group running without the agent as one comparison option for a 90-day measurement sprint.": 1,
+  "The article describes a matched cohort of accounts or employees not yet using the agent as a comparison option for estimating an agent's impact.": 1,
+  "The article lists control groups, matched cohorts, and time-series analysis as the comparison methodologies in the attribution layer of the agent accountability stack.": 1,
+  "The article states that P&L accountability requires a baseline measured before the agent is live plus a comparison method that distinguishes the agent's contribution from other factors.": 1,
+  "The recommended sprint uses a baseline for the outcome metric measured over the 60 days before the sprint begins.": 1
+ },
+ "version": "insight-verify-v4"
+}

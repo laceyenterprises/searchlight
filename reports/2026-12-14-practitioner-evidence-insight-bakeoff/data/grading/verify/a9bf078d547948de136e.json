@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "3385f01bfdff118f",
+ "resolved_url": "https://mach1ai.com/customers/dnsfilter",
+ "url": "https://mach1ai.com/customers/dnsfilter",
+ "verdicts": {
+  "About a third of DNSFilter's 10,000+ monthly domain requests are processed automatically.": 1,
+  "Before Mach 1, DNSFilter's support team was days behind on tickets.": 1,
+  "DNSFilter routed 75% of inbound tickets through Mach 1 within a month.": 1,
+  "DNSFilter's four-minute first-contact time is a deliberate delay for a human touch, not time to resolution; Mach 1 can respond immediately.": 1,
+  "DNSFilter's knowledge base updates that previously took a week now take under 10 minutes with Mach 1.": 1,
+  "DNSFilter's support backlog was cleared within 2 months of adopting Mach 1.": 1,
+  "DNSFilter's time to first contact dropped from multiple days to four minutes in the first few months after implementing Mach 1.": 1
+ },
+ "version": "insight-verify-v4"
+}

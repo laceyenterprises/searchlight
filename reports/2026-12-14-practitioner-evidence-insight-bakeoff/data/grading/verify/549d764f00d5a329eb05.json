@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "370fd6ddd78e2765",
+ "resolved_url": "https://labelstud.io/blog/how-to-evaluate-ai-agents-in-production/",
+ "url": "https://labelstud.io/blog/how-to-evaluate-ai-agents-in-production",
+ "verdicts": {
+  "Human reviewers in the Mind Moves evaluation accepted only 50 percent of the early-stage system's outputs.": 1,
+  "In the Mind Moves healthcare evaluation, domain experts were more conservative than the parallel GPT-4 judges and caught evidence support errors and clinical logic gaps the automated system missed.": 1,
+  "Label Studio argues human review of agent outputs scales only if nested JSON trace data is transformed into readable visual trees.": 1,
+  "Label Studio notes teams naturally default to automated LLM judges to score long agent trajectories instead of human review, but such judges share the blind spots of the agents they evaluate, motivating human calibration.": 1,
+  "Label Studio recommends that reviewers for specialized workflows (e.g., medical or financial agents) be domain experts rather than crowdsourced generalists, since reviewers must have the context the agent operates within.": 1,
+  "The Mind Moves team used Label Studio to coordinate 32 NIH subject matter experts as human reviewers in a healthcare GenAI evaluation, running in parallel with GPT-4 judges.": 1
+ },
+ "version": "insight-verify-v4"
+}

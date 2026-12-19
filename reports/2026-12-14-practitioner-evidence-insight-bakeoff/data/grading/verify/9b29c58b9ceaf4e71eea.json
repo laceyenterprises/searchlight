@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "5cc077769f6b6e6c",
+ "resolved_url": "https://www.bigeyeagency.com/insights/social-media-engagement-rate-benchmarks-by-industry",
+ "url": "https://www.bigeyeagency.com/seobot/social-media-engagement-rates-industry-benchmarks",
+ "verdicts": {
+  "Benchmarks should be matched to your follower tier rather than a much larger or smaller account base.": 1,
+  "Large brand accounts usually post lower engagement rates than small ones, so benchmarks should be compared against accounts of similar follower count.": 1,
+  "Professional services and B2B brands usually see lower engagement rates than consumer brands, with LinkedIn remaining their main channel.": 1,
+  "Socialinsider's 2026 LinkedIn benchmarks report that native document posts averaged a 7.00% engagement rate by impressions in 2025, higher than every other LinkedIn format it tracks.": 1
+ },
+ "version": "insight-verify-v4"
+}

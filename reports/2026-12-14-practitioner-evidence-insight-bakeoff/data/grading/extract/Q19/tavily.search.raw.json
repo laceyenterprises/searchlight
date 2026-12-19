@@ -1,0 +1,479 @@
+{
+ "arm_id": "tavily.search.raw",
+ "cell_sha": "e4de9acaffbdfefe",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "It achieved an average answer quality score of 3.74 out of 5, meaning most responses approach human performance.",
+   "quote_found": true,
+   "resolved_url": "https://www.legionintel.com/command-papers/why-retrieval-agents-fail",
+   "source_index": 1,
+   "text": "The source does not compare retrieval against putting reference material directly in the prompt; it only reports that Legion's out-of-the-box retrieval agent scored 3.74/5 average answer quality on the 259-question Army Doctrine benchmark.",
+   "url": "https://www.legionintel.com/blog/taking-rag-beyond-documents-how-legion-empowers-bidirectional-data-flow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_410",
+   "quote": "The quality of retrieved documents in a Retrieval-Augmented Generation (RAG) system directly impacts the accuracy of its final answers.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In RAG systems, retrieved document relevance directly affects final answer accuracy, making retrieval quality a critical performance bottleneck.",
+   "url": "https://milvus.io/ai-quick-reference/how-does-the-quality-relevance-of-retrieved-documents-impact-the-final-answer-accuracy-in-rag-and-what-metrics-could-highlight-this-impact",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Evidence Override — the model ignoring correct retrieved context — accounted for 28.4% of hallucinations in medical QA and 42.3% in HotpotQA.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Elchafei et al. (2025) found Evidence Override, where the model ignores correct retrieved context, accounted for 28.4% of hallucinations in medical QA.",
+   "url": "https://kili-technology.com/blog/rag-evaluation-guide-measuring-retrieval-and-generation-as-separate-problems",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "dialogue-based retrieval significantly improves generation quality relative to direct prompting (e.g., ROUGE-1-f: +12.6%, BERTScore\\_F1: +1.5%, *p* < 0.05)",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145/",
+   "source_index": 4,
+   "text": "In a study of Chinese doctor-patient dialogues as a RAG retrieval source, dialogue-based retrieval significantly improved generation quality over direct prompting without retrieval (ROUGE-1-f +12.6%, BERTScore_F1 +1.5%, p < 0.05).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAG answers: *what text is most relevant to this query?*",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-rag/",
+   "source_index": 6,
+   "text": "The Atlan page does not report any accuracy comparison between retrieval and putting reference material directly in an agent's prompt; it contrasts RAG alone with RAG plus a context layer, not with in-prompt context.",
+   "url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The benchmark covered here is **RGB — the Retrieval-Augmented Generation Benchmark**, which tests these behaviors through controlled changes to the supplied documents.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source describes the RGB benchmark (Retrieval-Augmented Generation Benchmark) as testing RAG behaviors through controlled changes to the supplied documents, rather than directly comparing retrieval against in-prompt reference material.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every one degraded unevenly as input grew, even on simple tasks, and distractors that closely resembled the answer did the most damage.",
+   "quote_found": true,
+   "resolved_url": "https://thenewstack.io/ai-agent-data-reliability/",
+   "source_index": 8,
+   "text": "Chroma's 2025 'Context Rot' report tested 18 frontier models and found every one degraded unevenly as input grew, even on simple tasks, with distractors closely resembling the answer doing the most damage.",
+   "url": "https://thenewstack.io/ai-agent-data-reliability",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "improve response accuracy by retrieving relevant information from external sources before generating an answer",
+   "quote_found": true,
+   "resolved_url": "https://testingdocs.com/differences-between-rag-and-cag/",
+   "source_index": 10,
+   "text": "The TestingDocs article describes RAG as retrieving relevant information from external sources before generating an answer, which it says improves response accuracy.",
+   "url": "https://www.testingdocs.com/questions/differences-between-rag-and-cag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Its retrieval quality score was 0.69 out of 1, showing that the passages it found strongly overlapped with the expected sources.",
+   "quote_found": true,
+   "resolved_url": "https://www.legionintel.com/command-papers/why-retrieval-agents-fail",
+   "source_index": 1,
+   "text": "Legion's out-of-the-box retrieval agent had a retrieval quality score of 0.69 out of 1 on the Army Doctrine benchmark.",
+   "url": "https://www.legionintel.com/blog/taking-rag-beyond-documents-how-legion-empowers-bidirectional-data-flow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_410",
+   "quote": "if a RAG system achieves 80% Precision@5 and 90% answer F1, but dropping to 50% Precision@5 reduces F1 to 60%, this demonstrates the dependency.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "An illustrative example in the source shows RAG answer F1 falling from 90% to 60% when Precision@5 drops from 80% to 50%, demonstrating dependence of answer accuracy on retrieval quality.",
+   "url": "https://milvus.io/ai-quick-reference/how-does-the-quality-relevance-of-retrieved-documents-impact-the-final-answer-accuracy-in-rag-and-what-metrics-could-highlight-this-impact",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounted for 28.4% of hallucinations in medical QA and 42.3% in HotpotQA.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Elchafei et al. (2025) found Evidence Override accounted for 42.3% of hallucinations in HotpotQA.",
+   "url": "https://kili-technology.com/blog/rag-evaluation-guide-measuring-retrieval-and-generation-as-separate-problems",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Expert evaluation further confirms improvements in readability, accuracy, and authenticity (all *p* < 0.001).",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145/",
+   "source_index": 4,
+   "text": "Expert evaluation of the RAG approach found improvements in readability, accuracy, and authenticity over the non-RAG baseline (all p < 0.001).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LangChain’s survey of 1,300+ practitioners found 32% cite output quality as their top production barrier.",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-rag/",
+   "source_index": 6,
+   "text": "LangChain's survey of 1,300+ practitioners found 32% cite output quality as their top production barrier for agents.",
+   "url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Their use in RAG depends on the evaluation setup: whether evidence is supplied or the system must retrieve it.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Whether NQ-Open and similar question-answering benchmarks measure RAG depends on the evaluation setup: whether evidence is supplied to the system or the system must retrieve it.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Even with perfect recall, accuracy dropped from 13.9% to 85% across five models as the input grew longer. It dropped even when the extra tokens were blank whitespace.",
+   "quote_found": true,
+   "resolved_url": "https://thenewstack.io/ai-agent-data-reliability/",
+   "source_index": 8,
+   "text": "The EMNLP 2025 paper 'Context Length Alone Hurts LLM Performance Despite Perfect Retrieval' found accuracy dropped across five models as input grew longer even when models recited the relevant evidence verbatim, and even when the extra tokens were blank whitespace.",
+   "url": "https://thenewstack.io/ai-agent-data-reliability",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "More accurate due to real-time retrieval.",
+   "quote_found": true,
+   "resolved_url": "https://testingdocs.com/differences-between-rag-and-cag/",
+   "source_index": 10,
+   "text": "The article says RAG is more accurate than CAG because it retrieves data in real time, but it cites no evaluation or benchmark for this.",
+   "url": "https://www.testingdocs.com/questions/differences-between-rag-and-cag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The average answer score increased from 3.74 to 3.87 out of 5, and the retrieval score rose from 0.69 to 0.77.",
+   "quote_found": true,
+   "resolved_url": "https://www.legionintel.com/command-papers/why-retrieval-agents-fail",
+   "source_index": 1,
+   "text": "After changes, Legion's agent average answer score rose from 3.74 to 3.87 out of 5 and retrieval score rose from 0.69 to 0.77.",
+   "url": "https://www.legionintel.com/blog/taking-rag-beyond-documents-how-legion-empowers-bidirectional-data-flow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_410",
+   "quote": "if Precision@k is low but the answer F1 score is high, it might indicate the generator is “hallucinating” rather than relying on retrieved data.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Low retrieval precision combined with high answer F1 may indicate the generator is hallucinating rather than relying on retrieved data.",
+   "url": "https://milvus.io/ai-quick-reference/how-does-the-quality-relevance-of-retrieved-documents-impact-the-final-answer-accuracy-in-rag-and-what-metrics-could-highlight-this-impact",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Evidence Failure, where retrieval actually returned the wrong documents, caused problems 4 to 7 times less often. The generation side was the dominant failure mode, not retrieval.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the Elchafei et al. study, Evidence Failure (retrieval returning wrong documents) caused problems 4 to 7 times less often than Evidence Override, so generation was the dominant failure mode rather than retrieval.",
+   "url": "https://kili-technology.com/blog/rag-evaluation-guide-measuring-retrieval-and-generation-as-separate-problems",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The lower standard deviations observed in the RAG group’s scores further indicate greater consistency",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145/",
+   "source_index": 4,
+   "text": "The RAG group's scores had lower standard deviations, indicating more consistent responses than the non-RAG group.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "buyer intent for hybrid retrieval tripled from 10.3% to 33.3% in a single quarter",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-rag/",
+   "source_index": 6,
+   "text": "VentureBeat reported that buyer intent for hybrid retrieval tripled from 10.3% to 33.3% in a single quarter as of May 2026.",
+   "url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These benchmarks evaluate components used in RAG systems. Their retrieval scores do not evaluate the generated answer.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Retrieval benchmarks used for RAG components measure retrieval only and do not evaluate the generated answer's accuracy.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accuracy was highest when it sat first or last and fell roughly 20 percentage points in the middle.",
+   "quote_found": true,
+   "resolved_url": "https://thenewstack.io/ai-agent-data-reliability/",
+   "source_index": 8,
+   "text": "In the 2023 'Lost in the Middle' study by Stanford researchers, models given 20 documents were most accurate when the answer document was first or last, and accuracy fell roughly 20 percentage points when it was in the middle.",
+   "url": "https://thenewstack.io/ai-agent-data-reliability",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accuracy depends on the quality of the given context.",
+   "quote_found": true,
+   "resolved_url": "https://testingdocs.com/differences-between-rag-and-cag/",
+   "source_index": 10,
+   "text": "The article says the accuracy of CAG, which supplies context directly in the prompt, depends on the quality of the given context.",
+   "url": "https://www.testingdocs.com/questions/differences-between-rag-and-cag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a set of 259 challenging questions that require pulling information from multiple documents",
+   "quote_found": true,
+   "resolved_url": "https://www.legionintel.com/command-papers/why-retrieval-agents-fail",
+   "source_index": 1,
+   "text": "The Army Doctrine benchmark consists of 259 challenging questions requiring information from multiple documents.",
+   "url": "https://www.legionintel.com/blog/taking-rag-beyond-documents-how-legion-empowers-bidirectional-data-flow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_410",
+   "quote": "When the retrieved documents are highly relevant to the input query, the generation component has a stronger foundation to produce accurate, specific, and contextually appropriate responses.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "When retrieved documents are highly relevant, the generator can produce more accurate, specific and contextually appropriate responses.",
+   "url": "https://milvus.io/ai-quick-reference/how-does-the-quality-relevance-of-retrieved-documents-impact-the-final-answer-accuracy-in-rag-and-what-metrics-could-highlight-this-impact",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Models exhibited some noise robustness but struggled with negative rejection",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The RGB benchmark (AAAI 2024) found LLMs showed some noise robustness but struggled with negative rejection and with integrating information across multiple retrieved passages.",
+   "url": "https://kili-technology.com/blog/rag-evaluation-guide-measuring-retrieval-and-generation-as-separate-problems",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Rerank-only provides the best accuracy–latency balance, while the cascade pipeline introduces noise and yields no additional benefit.",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145/",
+   "source_index": 4,
+   "text": "Among retrieval strategies compared, Rerank-only gave the best accuracy-latency balance, while the cascade RRF→Rerank pipeline added noise and no additional benefit.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "No filter: retrieves certified and uncertified assets equally",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-rag/",
+   "source_index": 6,
+   "text": "Atlan states that raw RAG without a context layer retrieves certified and uncertified assets equally and does not check user authorization, so answers lack provenance.",
+   "url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the reference evaluation checks the predicted string against accepted answers and reports answer accuracy. Matching 70 of 100 questions would give **70% accuracy**.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "NQ-Open answer accuracy is computed by checking the predicted string against accepted answers; for example, 70 of 100 matches gives 70% accuracy.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When it isn’t, they tend to answer anyway instead of saying they don’t know, and adding more context can make them even less likely to hold back.",
+   "quote_found": true,
+   "resolved_url": "https://thenewstack.io/ai-agent-data-reliability/",
+   "source_index": 8,
+   "text": "Google's 'Sufficient Context' paper found frontier models answer well when retrieved context is complete, but when it is incomplete they tend to answer anyway rather than abstain, and more context can make them less likely to hold back.",
+   "url": "https://thenewstack.io/ai-agent-data-reliability",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Uses pre-supplied context within the input prompt.",
+   "quote_found": true,
+   "resolved_url": "https://testingdocs.com/differences-between-rag-and-cag/",
+   "source_index": 10,
+   "text": "The article says CAG needs no external data retrieval and instead uses context supplied within the input prompt.",
+   "url": "https://www.testingdocs.com/questions/differences-between-rag-and-cag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Retrieval-focused agent performance is bounded independently by three variables: the model's reasoning, the retrieval stack's coverage and precision, and the prompt guidance",
+   "quote_found": true,
+   "resolved_url": "https://www.legionintel.com/command-papers/why-retrieval-agents-fail",
+   "source_index": 1,
+   "text": "Legion's analysis says retrieval-agent performance is bounded independently by model reasoning, retrieval stack coverage and precision, and prompt guidance.",
+   "url": "https://www.legionintel.com/blog/taking-rag-beyond-documents-how-legion-empowers-bidirectional-data-flow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_410",
+   "quote": "developers can identify whether inaccuracies stem from poor retrieval (e.g., low MRR) or generation flaws (e.g., high retrieval precision but low answer F1)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Tracking retrieval and answer metrics together helps determine whether inaccuracies come from poor retrieval or from generation flaws.",
+   "url": "https://milvus.io/ai-quick-reference/how-does-the-quality-relevance-of-retrieved-documents-impact-the-final-answer-accuracy-in-rag-and-what-metrics-could-highlight-this-impact",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LLMs frequently introduce unsupported information even when provided with relevant context.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Vectara's FaithJudge (EMNLP 2025) found LLMs frequently introduce unsupported information even when given relevant context.",
+   "url": "https://kili-technology.com/blog/rag-evaluation-guide-measuring-retrieval-and-generation-as-separate-problems",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "data representation and metadata structure have a greater impact on RAG performance than retrieval algorithm complexity",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145/",
+   "source_index": 4,
+   "text": "The study found that data representation and metadata structure affect RAG performance more than retrieval algorithm complexity.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The context layer executes first, enriching the query with governed semantic anchors. RAG executes second",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-rag/",
+   "source_index": 6,
+   "text": "Atlan recommends running a context layer first and RAG second, then LLM generation, as the production-grade approach; this is an architectural claim, not a measured accuracy result.",
+   "url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It emphasizes standardized testing procedures because differences in prompting and setup can substantially affect results.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "HELM stresses standardized testing procedures because differences in prompting and setup can substantially affect benchmark results.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A separate benchmark from LMU Munich and Adobe Research found the same pattern.",
+   "quote_found": true,
+   "resolved_url": "https://thenewstack.io/ai-agent-data-reliability/",
+   "source_index": 8,
+   "text": "A separate benchmark from LMU Munich and Adobe Research found the same pattern as Chroma's report, that similar-but-wrong content harms models most.",
+   "url": "https://thenewstack.io/ai-agent-data-reliability",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Depends on an external knowledge base or search system.",
+   "quote_found": true,
+   "resolved_url": "https://testingdocs.com/differences-between-rag-and-cag/",
+   "source_index": 10,
+   "text": "The article says RAG depends on an external knowledge base or search system, whereas CAG does not.",
+   "url": "https://www.testingdocs.com/questions/differences-between-rag-and-cag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Low retrieval quality points to the stack or to how the agent is searching, while strong retrieval paired with weak answers points to the model or the prompts.",
+   "quote_found": true,
+   "resolved_url": "https://www.legionintel.com/command-papers/why-retrieval-agents-fail",
+   "source_index": 1,
+   "text": "Low retrieval quality points to the retrieval stack or search behavior, whereas strong retrieval with weak answers points to the model or prompts.",
+   "url": "https://www.legionintel.com/blog/taking-rag-beyond-documents-how-legion-empowers-bidirectional-data-flow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An LLM-as-judge approach using curated human-annotated hallucination examples outperformed zero-shot prompting for catching these failures.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "An LLM-as-judge approach using curated human-annotated hallucination examples outperformed zero-shot prompting for catching faithfulness failures.",
+   "url": "https://kili-technology.com/blog/rag-evaluation-guide-measuring-retrieval-and-generation-as-separate-problems",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "GPT-4o achieves stronger automatic metrics and 4–5× lower latency, whereas GPT-5 receives slightly higher human preference scores (+ 0.08, *p* < 0.001)",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145/",
+   "source_index": 4,
+   "text": "Under identical retrieval settings, GPT-4o achieved stronger automatic metrics and 4–5× lower latency than GPT-5, while GPT-5 received slightly higher human preference scores (+0.08, p < 0.001).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "MRCR tests precise retrieval and disambiguation within supplied context. It provides narrower evidence than a benchmark requiring synthesis or an explanation of the retrieved material.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "MRCR tests precise retrieval and disambiguation within supplied context, giving narrower evidence than benchmarks requiring synthesis or explanation.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Filling the context window prioritizes coverage at the expense of relevance, hoping that more information will include everything the agent needs.",
+   "quote_found": true,
+   "resolved_url": "https://thenewstack.io/ai-agent-data-reliability/",
+   "source_index": 8,
+   "text": "The article states that reliability depends on both sufficiency and relevance of context, and that filling the context window favors coverage over relevance.",
+   "url": "https://thenewstack.io/ai-agent-data-reliability",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fact-checking, research assistance, answering questions with up-to-date data.",
+   "quote_found": true,
+   "resolved_url": "https://testingdocs.com/differences-between-rag-and-cag/",
+   "source_index": 10,
+   "text": "The article says RAG suits fact-checking, research assistance and questions needing up-to-date data, while CAG suits chatbots, personalized recommendations and structured content generation.",
+   "url": "https://www.testingdocs.com/questions/differences-between-rag-and-cag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Unlike a static retrieval augmented generation (RAG) pipeline, which uses retrieval for context delivery, a retrieval agent treats retrieval as a set of tools used via reasoning.",
+   "quote_found": true,
+   "resolved_url": "https://www.legionintel.com/command-papers/why-retrieval-agents-fail",
+   "source_index": 1,
+   "text": "Legion's agentic RAG treats retrieval as tools used via reasoning, unlike static RAG, which uses retrieval for context delivery.",
+   "url": "https://www.legionintel.com/blog/taking-rag-beyond-documents-how-legion-empowers-bidirectional-data-flow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This method not only enhances the accuracy and relevance of the model’s answers, but also reduces the occurrence of “hallucination” issues to a certain extent.",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145/",
+   "source_index": 4,
+   "text": "RAG is described as reducing hallucination to a certain extent by supplying retrieved relevant documents to the model as context alongside the query.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**LongBench v2** contains 503 English multiple-choice questions across six categories",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "LongBench v2 has 503 English multiple-choice questions with contexts from roughly 8,000 to two million words, measured in words rather than tokens.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q19"
+}

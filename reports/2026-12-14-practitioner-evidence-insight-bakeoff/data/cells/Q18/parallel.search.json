@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "advanced",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.7,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:48:55.075996Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 5971,
+   "chars_kept": 5944,
+   "clip": true,
+   "page_chars_delivered": 54462,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "9948aa923551171003292f128a93d356707bd0528ad166e510870baf50931472",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "62716b7ca8bbf3feeb5084506a6da9366d25106d1e3f8f2d8e973455afda8305",
+   "title": "How to Update RAG Knowledge Base Without Rebuilding Everything",
+   "url": "https://particula.tech/blog/update-rag-knowledge-without-rebuilding"
+  },
+  {
+   "chars_delivered": 4394,
+   "chars_kept": 4379,
+   "clip": true,
+   "page_chars_delivered": 43674,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "9de3c6d733800387b010b1b1d6714bac6360db85c1fc63b70c2b0129e04db22c",
+   "post_step": "fetched",
+   "published": "2026-09-17",
+   "sha256": null,
+   "sha256_kept": "431985009e64d958dd765665109bf424323266387cfbbc8d67c9691de20c1fcc",
+   "title": "RAG Knowledge Base Freshness in Practice: Why Your AI Is Still Quoting Policies From Three Months Ago (2026 Edition) · AIGC Harness",
+   "url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness"
+  },
+  {
+   "chars_delivered": 4625,
+   "chars_kept": 4332,
+   "clip": true,
+   "page_chars_delivered": 16801,
+   "page_chars_kept": 14738,
+   "page_clip": true,
+   "page_sha256_kept": "62b03e2bbff24df08b3f20c8e52a493e63800f70815a4a5060b0af0317acf261",
+   "post_step": "fetched",
+   "published": "2026-07-16",
+   "sha256": null,
+   "sha256_kept": "e615d88a8f100f01cfbe91a322409d6155c10c6d576599bb9a920dd3e5aca758",
+   "title": "How to Detect RAG Index Drift: Deleted Docs, Stale Chunks, and Duplicate Embeddings | developers",
+   "url": "https://blogs.oracle.com/developers/how-to-detect-rag-index-drift-deleted-docs-stale-chunks-and-duplicate-embeddings"
+  },
+  {
+   "chars_delivered": 5004,
+   "chars_kept": 4341,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "ef8c61abadb1945fc60cf35aa7f84e7ff7e6cabbe31c3fba68c2f331d1601b8e",
+   "title": "Sync a data source - Amazon Bedrock",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-sync.html"
+  },
+  {
+   "chars_delivered": 5340,
+   "chars_kept": 5329,
+   "clip": true,
+   "published": "2026-08-30",
+   "sha256": null,
+   "sha256_kept": "7e62819a5ee21cf184d6d8365341a7a55da763d610cf0264c997918fd0b4c3a6",
+   "title": "Building a Self-Maintaining AI Knowledge Base for the Enterprise | Paul Serban",
+   "url": "https://blog.paulserban.eu/post/building-a-self-maintaining-ai-knowledge-base-for-the-enterprise"
+  },
+  {
+   "chars_delivered": 6139,
+   "chars_kept": 5732,
+   "clip": true,
+   "published": "2026-10-31",
+   "sha256": null,
+   "sha256_kept": "59024b8ddf2f6192bb55de1fea991b80b2293cfa5a8490de456e084cc5f0db4b",
+   "title": "RAG Knowledge Base Freshness and Incremental Updates | Abhishek Patoliya",
+   "url": "https://www.abhishekpatoliya.com/blog/rag-knowledge-base-freshness-staleness-incremental-updates"
+  },
+  {
+   "chars_delivered": 4185,
+   "chars_kept": 4139,
+   "clip": true,
+   "published": "2026-07-16",
+   "sha256": null,
+   "sha256_kept": "9cf31202b9a5c90d1370f1854780bdd114cc675ec1e22f93a510216e91068abd",
+   "title": "Real-Time RAG: Live SQL, Incremental Indexing, and Freshness Tests | developers",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and-freshness-tests"
+  },
+  {
+   "chars_delivered": 5705,
+   "chars_kept": 5598,
+   "clip": true,
+   "published": "2026-09-05",
+   "sha256": null,
+   "sha256_kept": "4dec9c7d169a3d2a00c384744366f7cdacba1974832cb0bae42e0b45a2f56090",
+   "title": "Index Freshness Strategies for Live-Web RAG · The Data Conduit",
+   "url": "https://thedataconduit.com/posts/index-freshness-strategies-for-live-web-rag"
+  },
+  {
+   "chars_delivered": 3030,
+   "chars_kept": 2696,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "35e9b41a61f558cd4bc841edce8cd6218d32491809255716599caf08ab6feded",
+   "title": "Schedule Indexer Execution - Foundry IQ (Azure AI Search) | Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-howto-schedule-indexers"
+  },
+  {
+   "chars_delivered": 5307,
+   "chars_kept": 4695,
+   "clip": true,
+   "published": "2026-07-16",
+   "sha256": null,
+   "sha256_kept": "4774b8ec1c906bd428ac0e3d85571fbd284e3b769bbbfec5a659bc5fb6ac7b7b",
+   "title": "Real-Time RAG: Live SQL, Incremental Indexing, and Freshness Tests | developers",
+   "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and"
+  }
+ ],
+ "latency_ms": 2641.8,
+ "notices": null,
+ "profile_sha256": "88308d01ed23b49ec569daa2ee71d3c899468937cb93d84db6f9d9f9cebfd885",
+ "question_id": "Q18",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2025-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "advanced",
+   "objective": "Identify documented triggers that teams use to refresh stale knowledge-base content (RAG corpora, documentation, or retrieval sources) supplied to AI agents. Prioritize engineering blog posts, vendor documentation, case studies, conference talks, and credible reporting describing concrete refresh triggers such as source document changes, time-based TTL or schedules, freshness monitoring, user feedback or low-confidence answers, evaluation regressions, and event-driven webhooks or re-indexing pipelines. Pages should include specific implementation details, thresholds, tooling, and observed outcomes.",
+   "search_queries": [
+    "knowledge base refresh triggers AI agents",
+    "stale knowledge base content agents re-indexing",
+    "RAG knowledge base staleness detection refresh"
+   ],
+   "session_id": "sl-parallel.search-Q18-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "1150536b6f804b2a9dd32db7961b7d89",
+ "response": {
+  "chars": 53397,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:48:52.434113Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

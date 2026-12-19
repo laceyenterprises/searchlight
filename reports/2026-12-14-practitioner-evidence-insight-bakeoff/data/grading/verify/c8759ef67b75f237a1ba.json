@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "fde814508630023b",
+ "resolved_url": "https://cursor.com/blog/agent-autonomy-auto-review",
+ "url": "https://cursor.com/blog/agent-autonomy-auto-review",
+ "verdicts": {
+  "Cursor built 6,122 labeled rows for its action-review agent from about 12 hours of internal developer sessions, supplemented by synthetic cases for rare high-consequence actions.": 1,
+  "Cursor's Auto-review eval runs through the production classifier loop, and repeated allow/block flips exposed underspecified policy or prompts.": 1
+ },
+ "version": "insight-verify-v4"
+}

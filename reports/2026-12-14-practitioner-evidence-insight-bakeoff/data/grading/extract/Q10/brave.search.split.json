@@ -1,0 +1,553 @@
+{
+ "arm_id": "brave.search.split",
+ "cell_sha": "2dfbb9607d593ff6",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Activated accounts with a tracked tutorial touchpoint ÷ unique tutorial readers × 100.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Hackmamba defines tutorial-to-activation conversion as the percentage of unique tutorial readers who activate, calculated as activated accounts with a tracked tutorial touchpoint divided by unique tutorial readers times 100.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stripe found that developers who visit 5 or more unique documentation pages in their first session convert at a rate 340% higher than those who visit just one page",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Stripe found that developers who visit 5 or more unique documentation pages in their first session convert at a rate 340% higher than those who visit just one page.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "developers who viewed 5 or more unique documentation pages in their first session had a **340% higher conversion rate** compared to those who only checked out a single page",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Stripe found that developers who viewed 5 or more unique documentation pages in their first session had a 340% higher conversion rate than those who viewed only a single page.",
+   "url": "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the median elapsed time from a developer arriving at your docs to receiving their first non-error response.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The article names time to first successful call, the median elapsed time from a developer arriving at the docs to receiving their first non-error response, as its key onboarding metric.",
+   "url": "https://kompassify.com/blog/developer-onboarding-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Focus on actions like copying code snippets, deep documentation exploration, and time to first success (TTFS).",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Developer marketing guidance lists copying code snippets, deep documentation exploration, and time to first success (TTFS) as engagement metrics.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When it comes to identifying purchase intent, documentation visits are one of the most telling indicators.",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/",
+   "source_index": 6,
+   "text": "Documentation visits are described as one of the most telling indicators of purchase intent among developers, carrying more weight than generic page views.",
+   "url": "https://business.daily.dev/resources/marketing-attribution-developer-products-what-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Time to first call** is the number of minutes between a developer finding your API",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Time to first call is the number of minutes between a developer finding an API and getting one successful response back.",
+   "url": "https://lukeocodes.dev/time-to-first-call-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stack Overflow's own 2021 study found that 25% of visitors to a question page copy something within five minutes.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Stack Overflow's 2021 internal study found that 25% of visitors to a question page copy something within five minutes, making copy rate a measure of whether readers act on technical content.",
+   "url": "https://clickport.io/blog/content-engagement-metrics",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Track time-to-first-call (median minutes from signup to first successful API request), time-to-hello-world, activation rate (signups that hit first-call within seven days)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Moesif's guide lists time-to-first-call, defined as median minutes from signup to first successful API request, as a DevRel activation metric.",
+   "url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Code blocks | Event: copy\\_code\\_sample | Add a click event to copy buttons | Shows intent to test code in local environment",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Hackmamba lists code sample copy events (a copy_code_sample click event on code block copy buttons) as a developer engagement signal showing intent to test code in a local environment.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if a tutorial aims to generate product trials, track how many readers start a trial through its call to action.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "For a tutorial intended to generate product trials, a DevRel team can track how many readers start a trial through the tutorial's call to action.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "users who read beyond setup instructions are four times more likely to convert",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Users who read beyond setup instructions in technical documentation are four times more likely to convert, making documentation depth a useful tracked metric.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Datadog** identifies Product Qualified Leads (PQLs) as users who send at least 100 monitoring events and stay active for 7+ days, achieving a 22% conversion rate",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Datadog defines Product Qualified Leads as users who send at least 100 monitoring events and stay active for 7+ days, which yields a 22% conversion rate.",
+   "url": "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "under ten minutes for a simple endpoint, measured from first docs visit and not from key creation.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The article recommends a target of under ten minutes for a simple endpoint, measured from first docs visit rather than from key creation.",
+   "url": "https://kompassify.com/blog/developer-onboarding-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Developers who go beyond the basic setup are four times more likely to convert.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Developers who go beyond basic setup in documentation are reported to be four times more likely to convert, and tools like PostHog or Plausible can track docs depth via docs_page_path_depth.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "you might assign 30% credit to documentation visits, 30% to local development testing, and 20% to the final conversion event.",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/",
+   "source_index": 6,
+   "text": "A weighted attribution model example assigns 30% credit to documentation visits, 30% to local development testing, and 20% to the final conversion event.",
+   "url": "https://business.daily.dev/resources/marketing-attribution-developer-products-what-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the first successful call took 17 minutes without a collection and 10 minutes with one.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In Postman's 2023 data, one API (Company A) had a first successful call time of 17 minutes without a collection and 10 minutes with one.",
+   "url": "https://lukeocodes.dev/time-to-first-call-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On a software documentation site, a 2020 academic study found that 22% of unique visitors copied at least once.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A 2020 academic study of a software documentation site found that 22% of unique visitors copied text at least once.",
+   "url": "https://clickport.io/blog/content-engagement-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "activation rate (signups that hit first-call within seven days), and SDK adoption by language",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Moesif's guide defines DevRel activation rate as the share of signups that reach a first API call within seven days, and also tracks SDK adoption by language.",
+   "url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Event: docs\\_page\\_path\\_depth and scroll depth | Track via google analytics, Plausible, or PostHog",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Hackmamba recommends tracking documentation depth of navigation (docs_page_path_depth and scroll depth) via Google Analytics, Plausible, or PostHog to show exploration beyond the landing page.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Add UTM parameters to links shared through workshops, tutorials, and campaigns to track referred traffic and conversions where attribution data is available.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "UTM parameters added to links shared in tutorials, workshops, and campaigns can be used to track referred traffic and conversions where attribution data is available.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "track metrics like scroll depth, code block copies, and page path depth",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Documentation engagement can be measured with scroll depth, code block copies, and page path depth.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "One key metric here is **\"Time to First Hello World\"** - how quickly a developer can execute a core action. Ideally, this should happen in under 5 minutes",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "\"Time to First Hello World\", how quickly a developer can execute a core action (ideally under 5 minutes), is a key metric for whether developers act on and stick with a product.",
+   "url": "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Share of new keys that ever make a successful request | How many evaluators you lose after handing them credentials",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Signup to first call rate measures the share of new keys that ever make a successful request, showing how many evaluators are lost after receiving credentials.",
+   "url": "https://kompassify.com/blog/developer-onboarding-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Actions like copying code snippets, cloning starter repos, or forking your GitHub repository indicate developers are preparing to test your tool in their own environment.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Code interaction such as copy-button clicks on code samples, cloning starter repos, or forking a GitHub repository is tracked as a signal of intent to test the tool.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Are they moving from a blog post to your homepage, product page, or documentation? This navigation flow provides more meaningful insights.",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/",
+   "source_index": 6,
+   "text": "Teams track where developers navigate after engaging with content (e.g., blog post to homepage, product page, or documentation) as a more meaningful signal than the content view alone.",
+   "url": "https://business.daily.dev/resources/marketing-attribution-developer-products-what-works/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "How long does it take a developer to go from signup to a real, working result?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Marcos Placona proposes time to first value, the time from signup to a real, working result, as a DevRel metric.",
+   "url": "https://lukeocodes.dev/time-to-first-call-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The tutorial worked. The visitor is implementing what you taught them. This is the highest-quality engagement signal for developer content.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Clickport's author describes a copied code snippet as a sign the tutorial worked and the visitor is implementing it, calling it the highest-quality engagement signal for developer content.",
+   "url": "https://clickport.io/blog/content-engagement-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Track 30/60/90-day retention curves, API call volume per active developer, feature adoption across the API surface, and activation-to-paid conversion.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Moesif's guide lists 30/60/90-day retention curves, API call volume per active developer, feature adoption and activation-to-paid conversion as engagement and retention metrics.",
+   "url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "GitHub Insights → Traffic | Clone counts and referrers | Review weekly in the Traffic tab | Shows preparation for hands-on evaluation",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Hackmamba treats starter repo clones, measured via GitHub Insights Traffic clone counts and referrers, as a signal of preparation for hands-on evaluation.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Activated accounts ÷ new signups in the same cohort × 100, using product analytics.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Developer activation rate is measured as activated accounts divided by new signups in the same cohort, using product analytics.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By tracking the docs\\_page\\_path\\_depth, you can see how many pages a developer navigates in a single session.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Page path depth (docs_page_path_depth) tracks how many pages a developer navigates in a single session.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Search success rate**: Are developers finding what they need in your docs?",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Documentation engagement metrics tracked include search success rate, code sample execution, and API reference visits.",
+   "url": "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Top error codes on keys under one hour old | Your onboarding backlog, pre-ranked",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "First-hour error mix, the top error codes on keys under one hour old, serves as a pre-ranked onboarding backlog.",
+   "url": "https://kompassify.com/blog/developer-onboarding-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Auth/API libraries (5–15 minutes), Frameworks/SDKs (15–45 minutes), and Infrastructure tools (45–90 minutes).",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Time to First Success (TTFS) benchmarks vary by tool type: Auth/API libraries 5–15 minutes, Frameworks/SDKs 15–45 minutes, Infrastructure tools 45–90 minutes.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Track high-intent actions such as demo requests, trial sign-ups, and API documentation interactions with custom events, rather than relying solely on generic page views",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/",
+   "source_index": 6,
+   "text": "High-intent actions such as demo requests, trial sign-ups, and API documentation interactions are tracked as custom events rather than relying only on generic page views.",
+   "url": "https://business.daily.dev/resources/marketing-attribution-developer-products-what-works/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "gives 15% to 35% as a typical range for activation inside 24 hours.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Placona pairs time to first value with activation (share of sign-ups who become active users), citing a typical range of 15% to 35% within 24 hours.",
+   "url": "https://lukeocodes.dev/time-to-first-call-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It watched copy behavior across about 500,000 websites. Its numbers showed that 2 to 6 in every 100 pageviews ended in a copy.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Tynt/33Across, a clipboard analytics service watching about 500,000 websites, found that 2 to 6 in every 100 pageviews ended in a copy.",
+   "url": "https://clickport.io/blog/content-engagement-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "content engagement (time on page, scroll depth, repeat visits), NPS among active developers",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Moesif's guide lists content engagement metrics (time on page, scroll depth, repeat visits) as ways DevRel measures content, alongside community contribution rate and NPS.",
+   "url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Track event: setup\\_started on Quickstart or Getting Started links",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Hackmamba suggests tracking a setup_started event on Quickstart or Getting Started links in documentation to mark when a developer begins evaluating the tool.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tutorial engagement, demo completions, evaluation-to-signup conversion rate",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "At the Evaluate stage, Hackmamba's framework tracks tutorial engagement, demo completions, and evaluation-to-signup conversion rate.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "documentation depth (how many unique documentation pages a user views), code sample copy events, and Time to First Value (TTFV)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Leading real-time indicators of developer intent include documentation depth (unique docs pages viewed), code sample copy events, and Time to First Value (TTFV).",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Code sample execution**: Are they testing your examples?",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Code sample execution (whether developers test the provided examples) is tracked as an evaluation-stage metric.",
+   "url": "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "New integrations reaching live traffic within 30 days",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Integration to production rate measures new integrations reaching live traffic within 30 days.",
+   "url": "https://kompassify.com/blog/developer-onboarding-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Look for technical milestones like “API key created” or “first successful request” as signs of serious intent.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Technical milestones such as API key creation or a first successful request are used as indicators of serious intent among qualified signups.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Store first-touch data in localStorage and pass it into hidden fields during trial sign-ups, connecting initial content discovery to specific leads in your CRM",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/",
+   "source_index": 6,
+   "text": "Trial sign-ups are linked to paid conversions using server-side event tracking, with first-touch data stored in localStorage and passed into hidden sign-up form fields to connect content discovery to CRM leads.",
+   "url": "https://business.daily.dev/resources/marketing-attribution-developer-products-what-works/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Page views, follower counts, booth scans (badges scanned at a conference stand), GitHub stars and community member counts all go further down his list.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Placona ranks vanity metrics such as page views, follower counts, booth scans, GitHub stars and community member counts lower on his list.",
+   "url": "https://lukeocodes.dev/time-to-first-call-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Scroll depth** tells you how far someone got.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Scroll depth shows how far readers got in a piece of content, and can reveal where in an article readers drop off.",
+   "url": "https://clickport.io/blog/content-engagement-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "unique visitors to developer content, organic search traffic on target queries, conference talk attendance, podcast listens, social reach",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Moesif's guide lists awareness and reach metrics for DevRel content, including unique visitors to developer content and organic search traffic on target queries.",
+   "url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Emit event: setup\\_success only on a successful run",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Hackmamba suggests emitting a setup_success event only on a successful first run, indicating the developer reached a basic functional state.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Activation is the first meaningful action that shows a developer is getting value. Leggetter uses the first API call as an example.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Activation is defined as the first meaningful action showing a developer is getting value, such as a first API call, first successful query, or first live deployment, and should be agreed with the product team beforehand.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "how long it takes a developer to go from starting your Quickstart guide to making their first successful API call",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Time to First Success (TTFS) measures the time from starting the Quickstart guide to making a first successful API call.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Trial | Time to First Hello World, API calls made, integration connections, feature usage",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Trial-stage metrics to track include Time to First Hello World, API calls made, integration connections, and feature usage.",
+   "url": "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Search terms returning nothing useful | The cheapest roadmap input you already own",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Empty doc searches, meaning search terms returning nothing useful, are described as a cheap roadmap input.",
+   "url": "https://kompassify.com/blog/developer-onboarding-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "completing a “getting started” tutorial, making their first successful API call, or integrating the tool into a production system.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Product activation events include completing a getting-started tutorial, making a first successful API call, or integrating the tool into production; trial-to-paid conversion rate is also measured.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "capture UTM parameters during the first visit and store them server-side, tied to a persistent visitor ID.",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/",
+   "source_index": 6,
+   "text": "UTM parameters are captured on the first visit and stored server-side against a persistent visitor ID, to work around Safari's Intelligent Tracking Prevention limiting cookies to as little as 24 hours.",
+   "url": "https://business.daily.dev/resources/marketing-attribution-developer-products-what-works/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On normal web pages (HTML) they made 2.23 requests per task for pages that did not exist.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Mintlify's tests found agents requested nonexistent pages 2.23 times per task on HTML docs, 1.42 on Markdown, and 0.11 on Markdown linking to llms.txt, making failed requests on docs a measurable metric.",
+   "url": "https://lukeocodes.dev/time-to-first-call-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engaged time only counts the seconds the visitor is really there.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Engaged time counts only the seconds a visitor is actually present, unlike time on page, which counts every second the tab is open.",
+   "url": "https://clickport.io/blog/content-engagement-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "influenced pipeline (opportunities that touched DevRel-owned content or events along the way)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Moesif's guide ties DevRel to business impact through sourced and influenced pipeline, where influenced pipeline includes opportunities that touched DevRel-owned content.",
+   "url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Event: api\\_key\\_created | Log key creation event with timestamp",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Hackmamba suggests logging an api_key_created event with a timestamp in the developer dashboard as a sign the developer is preparing to evaluate the tool in real context.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q10"
+}

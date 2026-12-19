@@ -1,0 +1,577 @@
+{
+ "arm_id": "parallel.search",
+ "cell_sha": "826168c99d09b1ef",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Every week, Devin, the coding agent from Cognition, reads real conversations on Rox from our production traces in Braintrust, turns them into evals, and opens a pull request that we review.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Rox uses Devin, a coding agent, to read weekly production traces from Braintrust, turn them into evals, and open a pull request that engineers review, instead of hand-writing evals.",
+   "url": "https://www.rox.com/articles/living-evals-an-eval-suite-that-grows-from-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "turn the traces your agent already emits into a curated, versioned\ndataset you can evaluate against.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Microsoft Foundry's data generation feature turns the traces a deployed agent already emits into a curated, versioned dataset that can be used for evaluation.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "samples production traces from Application Insights into a versioned dataset registered in your project.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Microsoft Foundry trace dataset generation samples production traces from Application Insights into a versioned dataset registered in the project.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a **curated label set that defines representative investigations** and an **orchestration platform that executes and scores the agent against them**",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "source_index": 4,
+   "text": "Datadog's Bits evaluation system pairs a curated label set of representative investigations with an orchestration platform that executes and scores the agent against them.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we built an automated process for creating offline evaluations from real incidents.",
+   "quote_found": true,
+   "resolved_url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "source_index": 5,
+   "text": "Mercor built an automated process that turns real production incidents into offline evaluation tasks for its incident-response agent, and each closed incident now becomes a new evaluation task.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "20-50 simple tasks drawn from real failures is a great start.",
+   "quote_found": true,
+   "resolved_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "source_index": 6,
+   "text": "Anthropic advises that teams can start agent evals with 20-50 simple tasks drawn from real failures rather than waiting to build hundreds of tasks.",
+   "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "We instrument each agent session with OpenTelemetry . Each session becomes a trace, which we store in an internal ClickHouse instance.",
+   "quote_found": true,
+   "resolved_url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation",
+   "source_index": 7,
+   "text": "DoorDash instruments each agent session with OpenTelemetry, making each session a trace stored in an internal ClickHouse instance, which is the raw material every eval starts from.",
+   "url": "https://doordash.engineering/2024/05/08/building-ask-doordash-part-three-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We constructed a small dataset of ~30 real (sanitized) resolved IT tickets, chosen from our internal IT help desk",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "monday Service built its initial offline evaluation dataset from about 30 real, sanitized resolved IT tickets taken from its internal IT help desk.",
+   "url": "https://www.langchain.com/blog/customers-monday?trk=ad_library_ad_preview_headline_content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We constructed a small dataset of ~30 real (sanitized) resolved IT tickets, chosen from our internal IT help desk",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 9,
+   "text": "monday Service built its initial offline evaluation dataset from about 30 real, sanitized resolved IT tickets taken from its internal IT help desk.",
+   "url": "https://blog.langchain.com/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Starting from a failure cluster, a coding agent can inspect failing traces, relevant code paths, recent changes, and prior investigations.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "DoorDash's Ask DoorDash team uses a coding agent that, starting from a failure cluster, inspects failing traces, relevant code paths, recent changes, and prior investigations to diagnose production failures.",
+   "url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Replays the user's message** with our real agent and compares the outcome with the production trace in Braintrust to ensure the bug is faithfully reproduced.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "To convert a production trace into an eval, Rox's Devin writes synthetic data mimicking what the request touched, replays the user's message against a preview environment, and compares the outcome with the production trace to confirm the bug is reproduced.",
+   "url": "https://www.rox.com/articles/living-evals-an-eval-suite-that-grows-from-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Filters out uninteresting traces** such as single-character messages and other low-intent traffic that add no evaluation signal.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "When max_samples is set, Foundry's intelligent sampling filters out low-intent traces such as single-character messages that add no evaluation signal.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Microsoft Foundry uses MinHash sampling to filter out repetitive messages and select diverse conversations.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "When max_samples is set, Foundry uses MinHash sampling to filter out repetitive messages and select diverse conversations from production traces.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each evaluation label represents a single investigation scenario Bits would encounter in production. The label has two parts.",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "source_index": 4,
+   "text": "Each Datadog evaluation label represents one production investigation scenario and consists of a ground-truth root cause plus a world-snapshot of the signals available when the issue occurred.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The **world** is a frozen copy of the information the agent could have used.",
+   "quote_found": true,
+   "resolved_url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "source_index": 5,
+   "text": "Mercor defines an offline evaluation as a fixed dataset plus a defined scoring method, made up of a frozen world, a task, and a grader that scores outputs against a human-confirmed answer key.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Begin with the manual checks you run during development—the behaviors you verify before each release and common tasks end users try.",
+   "quote_found": true,
+   "resolved_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "source_index": 6,
+   "text": "Anthropic recommends building the initial eval dataset from the manual checks developers already run during development, such as behaviors verified before each release and common end-user tasks.",
+   "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Its spans record the steps the agent took, including the user’s input, the model’s output, tool calls and responses, and the widgets shown to the user.",
+   "quote_found": true,
+   "resolved_url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation",
+   "source_index": 7,
+   "text": "DoorDash's traces record the user's input, model output, tool calls and responses, and widgets shown to the user, providing the full record of production sessions.",
+   "url": "https://doordash.engineering/2024/05/08/building-ask-doordash-part-three-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Access & Identity (e.g. IDP, SSO, Software Access)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The monday Service resolved-ticket dataset covered common request categories such as access and identity, VPN and connectivity, and device/OS support.",
+   "url": "https://www.langchain.com/blog/customers-monday?trk=ad_library_ad_preview_headline_content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Access & Identity (e.g. IDP, SSO, Software Access)",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 9,
+   "text": "monday Service's resolved-ticket dataset covered common request categories such as access and identity, VPN and connectivity issues, and device/OS support.",
+   "url": "https://blog.langchain.com/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "When the fix is clear, it can draft a pull request directly; for prompt or in-context-learning changes, it produces a diagnosis and proposed change for human review.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "When the fix is clear, DoorDash's coding agent drafts a pull request directly; for prompt or in-context-learning changes it produces a diagnosis and proposed change for human review.",
+   "url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Mocks can hide bugs in the very code they replace",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Rox replaced frozen snapshots replayed through a mocked data layer with preview environments, because mocks can hide bugs in the code they replace; each eval now runs on an isolated real copy of Rox.",
+   "url": "https://www.rox.com/articles/living-evals-an-eval-suite-that-grows-from-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Selects a diverse, representative sample** by using MinHash so the result covers the range of your agent's scenarios",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Foundry's intelligent sampling uses MinHash to select a diverse, representative sample, so the dataset covers the range of agent scenarios instead of overrepresenting frequent near-identical prompts.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pinning `agent_version` samples behavior from one known release while redacting private content ( `redact_private_content=True` ) by default.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Trace sampling can pin a single agent_version to sample behavior from one known release, and redacts private content by default.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a world snapshot that preserves the telemetry queries the agent would need—such as where to find memory metrics, container logs, and deployment events—rather than raw data.",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "source_index": 4,
+   "text": "Datadog's world-snapshots preserve the telemetry queries the agent needs (e.g., where to find memory metrics, container logs, deployment events) rather than raw data.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each task for our offline agent starts as a real incident that on-call engineers closed with a written root-cause analysis (RCA) and post-mortem.",
+   "quote_found": true,
+   "resolved_url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "source_index": 5,
+   "text": "Each Mercor evaluation task starts as a real incident that on-call engineers closed with a written root-cause analysis and post-mortem.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If you're already in production, look at your bug tracker and support queue.",
+   "quote_found": true,
+   "resolved_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "source_index": 6,
+   "text": "For agents already in production, Anthropic suggests mining the bug tracker and support queue to source eval tasks.",
+   "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The evidence for a criterion can also be spread across several spans or turns,so it has to be reassembled before a judge can use it.",
+   "quote_found": true,
+   "resolved_url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation",
+   "source_index": 7,
+   "text": "DoorDash uses a Transcript Builder because raw traces are hard to grade directly: tool responses are large, schema scaffolding adds noise, and evidence for a criterion can span multiple spans or turns that must be reassembled.",
+   "url": "https://doordash.engineering/2024/05/08/building-ask-doordash-part-three-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "off-the-shelf evaluator from OpenEvals (Correctness) that compares the agent response to the reference output from the same resolved-ticket dataset",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "monday Service's first evaluation suite used an off-the-shelf OpenEvals Correctness LLM-as-judge that compares the agent response to the reference output from the resolved-ticket dataset.",
+   "url": "https://www.langchain.com/blog/customers-monday?trk=ad_library_ad_preview_headline_content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We started with an off-the-shelf evaluator from OpenEvals (Correctness) that compares the agent response to the reference output from the same resolved-ticket dataset.",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 9,
+   "text": "monday Service's first LLM-as-judge check used the off-the-shelf OpenEvals Correctness evaluator, comparing agent responses to the reference output from the resolved-ticket dataset.",
+   "url": "https://blog.langchain.com/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Each skill defines a repeatable task, such as clustering failures or investigating a failure mode.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "DoorDash packages its eval-driven development workflows as Agent Skills, each defining a repeatable task such as clustering failures or investigating a failure mode, so other teams can adopt them.",
+   "url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each week, Devin samples about 350 conversations from Braintrust and labels each one. Conversations with the same four labels form one behavior.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Rox groups sampled production conversations into 'behaviors' defined by four labels (goal, output, mutation, target), sampling about 350 conversations weekly, with each behavior getting at least one eval.",
+   "url": "https://www.rox.com/articles/living-evals-an-eval-suite-that-grows-from-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Set `max_samples` from 1 through 1,000 to cap the generated dataset. Omit `max_samples` to turn off sampling.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Foundry trace-to-dataset jobs can be scoped by time window, by explicit trace IDs, or by capping samples from 1 to 1,000; omitting max_samples turns sampling off.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "flagged traces often expose three failure patterns:",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the order refund agent example, flagged production traces exposed failure patterns: unsafe write retries after a tool timeout, premature completion claims on asynchronous work, and prompt injection inside untrusted tool data.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Validation time per label dropped by more than 95% in a single week",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "source_index": 4,
+   "text": "Datadog used its agent to propose ground-truth root causes and signal sets, with humans shifting to validating and refining Bits' outputs, which cut validation time per label by more than 95% in a week.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the on-call engineer replies to Medic’s own alert thread with a single request including the incident number, root cause, post-mortem, and mitigation strategies.",
+   "quote_found": true,
+   "resolved_url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "source_index": 5,
+   "text": "Mercor's on-call engineer triggers task creation by replying to the agent's alert thread with the incident number, root cause, post-mortem, and mitigation strategies, after which the agent builds the evaluation task in six steps.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Converting user-reported failures into test cases ensures your suite reflects actual usage; prioritizing by user impact helps you invest effort where it counts.",
+   "quote_found": true,
+   "resolved_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "source_index": 6,
+   "text": "Anthropic says converting user-reported failures into test cases makes the eval suite reflect actual usage, and that prioritizing by user impact focuses effort where it matters.",
+   "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Each criterion is graded as a binary check, and the individual checks are aggregated into a final session-level score.",
+   "quote_found": true,
+   "resolved_url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation",
+   "source_index": 7,
+   "text": "DoorDash's rubrics describe what a successful session looks like rather than a single right answer, with each criterion graded as a binary check and aggregated into a session-level score.",
+   "url": "https://doordash.engineering/2024/05/08/building-ask-doordash-part-three-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Runtime health: the agent ran with no crashes/timeouts, request succeeds end-to-end.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The first monday Service suite also included deterministic smoke checks: runtime health, output schema, state and persistence, and tool invocation sanity.",
+   "url": "https://www.langchain.com/blog/customers-monday?trk=ad_library_ad_preview_headline_content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we expanded with smaller, **use-case-specific** datasets to probe **specific behaviors** – including session memory, KB retrieval, grounding and conflict resolution, and guardrails.",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 9,
+   "text": "After the baseline, monday Service expanded with smaller use-case-specific datasets targeting behaviors such as session memory, KB retrieval, grounding and conflict resolution, and guardrails.",
+   "url": "https://blog.langchain.com/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "we update the skill rather than patching a one-off run, and that improvement carries forward to future invocations.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "When a DoorDash Agent Skill misclassifies a cluster or drafts a weak fix, the team updates the skill rather than patching a one-off run, so the improvement carries to future invocations.",
+   "url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Built from the first sweep | 67 | 72%",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A suite built from Rox's first automated sweep covered 72% of unseen conversations in the following two weeks, versus 43–57% for 142 hand-written evals, with 67 behaviors covered versus 34.",
+   "url": "https://www.rox.com/articles/living-evals-an-eval-suite-that-grows-from-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By default, the service\nredacts private content from traces.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Foundry redacts private content from traces by default when generating datasets, and redaction can be disabled only via redact_private_content=false when privacy and retention requirements allow.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Inspect each sampled trace and add the reviewed business outcome ( `status` , `order_id` , `refund_id` , and `reason` ) to `ground_truth` .",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Reviewers inspect each sampled trace and add the verified business outcome to ground_truth, while preserving the original captured response as the historical record.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "each generated label is assigned confidence scores, and anything below a defined threshold is flagged for human review.",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "source_index": 4,
+   "text": "Datadog assigns confidence scores to generated labels on dimensions such as thoroughness, specificity, and accuracy, and flags labels below a threshold for human review.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An incident’s score is the average of its graded checks. Not every incident grades every check",
+   "quote_found": true,
+   "resolved_url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "source_index": 5,
+   "text": "In Mercor's grading, the agent writes three output files (a structured decision, observations for a coordination board, and an on-call briefing), and an incident's score is the average of its graded checks, omitting checks that cannot be established.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Wait too long and you're reverse-engineering success criteria from a live system.",
+   "quote_found": true,
+   "resolved_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "source_index": 6,
+   "text": "Anthropic argues evals should be started early because early product requirements translate naturally into test cases, while waiting forces teams to reverse-engineer success criteria from a live system.",
+   "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "That scale rules out human review as the default grading path.",
+   "quote_found": true,
+   "resolved_url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation",
+   "source_index": 7,
+   "text": "DoorDash uses LLM-as-a-judge rather than human review as the default grading path because it needs enough samples daily to estimate production quality and fast scores to catch regressions.",
+   "url": "https://doordash.engineering/2024/05/08/building-ask-doordash-part-three-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we expanded with smaller, **use-case-specific** datasets to probe **specific behaviors**",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "After the baseline, monday Service added smaller use-case-specific datasets to probe behaviors like session memory, KB retrieval, grounding and conflict resolution, and guardrails.",
+   "url": "https://www.langchain.com/blog/customers-monday?trk=ad_library_ad_preview_headline_content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every CI run is **automatically** logged as a distinct experiment in the **LangSmith platform** , and each test suite functions as a **dataset** .",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 9,
+   "text": "monday Service runs offline evals with the LangSmith Vitest integration, so each CI run is logged as a distinct experiment and each test suite functions as a dataset.",
+   "url": "https://blog.langchain.com/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "a control plane for iteration that connects production monitoring, failure clustering, agent-assisted investigation, and pre-ship validation into one loop.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "DoorDash's eval harness acts as a control plane connecting production monitoring, failure clustering, agent-assisted investigation, and pre-ship validation into one loop.",
+   "url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Across 1,337 conversations, that produced 1,214 groups: nearly one per conversation",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Rox's first grouping approach (by exact request, output, and state changes) produced 1,214 groups from 1,337 conversations, so Devin proposed the four-label definition, which converged to 132 tracked behaviors.",
+   "url": "https://www.rox.com/articles/living-evals-an-eval-suite-that-grows-from-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Without it, the job mixes spans from every active version, which can include stale behavior and weaken your evaluation signal.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Foundry recommends pinning agent_version for trace jobs, because otherwise the job mixes spans from every active agent version, including stale behavior, weakening the evaluation signal.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Bind each evaluation case to controlled tool doubles and a resettable test database or ledger snapshot.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Each evaluation case is bound to controlled tool doubles and a resettable test database or ledger snapshot, so runs execute fresh tool calls in a sandbox isolated from live payment APIs and customer databases.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We observed roughly a 30% increase in the quality of root causes in the generated labels",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "source_index": 4,
+   "text": "Datadog saw roughly a 30% increase in the quality of root causes in generated labels, i.e., root causes that hold up under a '5 Whys' postmortem analysis.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "deterministic checks wherever possible, with an LLM judge reserved for root-cause analysis.",
+   "quote_found": true,
+   "resolved_url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "source_index": 5,
+   "text": "Mercor's grader uses deterministic checks where possible with an LLM judge reserved for root-cause analysis, and is validated against known correct and incorrect answers before a task is added to the suite.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "this large effect size means small sample sizes suffice.",
+   "quote_found": true,
+   "resolved_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "source_index": 6,
+   "text": "Anthropic states that small samples suffice early in agent development because each system change tends to have a large, noticeable effect, whereas more mature agents need larger, harder evals to detect smaller effects.",
+   "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Each failed session already carries the criterion it violated, so rubric criteria act as natural issue clusters.",
+   "quote_found": true,
+   "resolved_url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation",
+   "source_index": 7,
+   "text": "DoorDash clusters failed sessions by the rubric criterion each violated, turning a long list of failures into a ranked set of themes.",
+   "url": "https://doordash.engineering/2024/05/08/building-ask-doordash-part-three-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Guardrail ordering:** Safety/policy guardrails should run at the right stage (before producing the final answer). This is another trajectory check.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "monday Service added trajectory checks, such as KB usage timing and guardrail ordering, as behaviors became more nuanced than a single correctness score.",
+   "url": "https://www.langchain.com/blog/customers-monday?trk=ad_library_ad_preview_headline_content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Runtime health: the agent ran with no crashes/timeouts, request succeeds end-to-end.",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 9,
+   "text": "monday Service's early deterministic smoke checks covered runtime health, output schema, state/persistence, and tool invocation sanity.",
+   "url": "https://blog.langchain.com/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Daily online scoring surfaced a spike in reasoning leakage.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Daily online scoring at DoorDash surfaced a spike in reasoning leakage in a grocery agent, where user-facing narration used system-oriented language such as tool names and phrases like \"fetch\" and \"in parallel\".",
+   "url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q21"
+}

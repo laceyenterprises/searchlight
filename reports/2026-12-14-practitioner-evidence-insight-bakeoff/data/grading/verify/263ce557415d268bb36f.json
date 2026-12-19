@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "466e0a8b8f64d478",
+ "resolved_url": "https://mohababdelkarim.substack.com/p/the-authenticity-audit-reviewing",
+ "url": "https://mohababdelkarim.substack.com/p/the-authenticity-audit-reviewing",
+ "verdicts": {
+  "Chicago Public Media's policy permits nothing to publish without human review and requires prior supervisor approval for significant generative AI use.": 1,
+  "Eight 2026 Pulitzer awardees disclosed AI use, and all of them used AI as a document processing layer rather than a writing tool.": 1,
+  "In a Klaviyo and Datalily survey of 8,000 consumers, 7 percent said visible AI-generated marketing increased their trust in a brand, versus 31 percent who said it decreased trust.": 1,
+  "The Associated Press requires every AI-generated output to be reviewed and edited by an AP journalist before publication.": 1,
+  "The EU AI Act's Article 50 exempts AI-generated public-interest text from disclosure only if it received substantive human review and a named person or organization takes editorial responsibility.": 1,
+  "The source does not report what share of AI-assisted articles in public editorial audits required factual corrections; it describes the audit process rather than correction rates.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "db1dd5339488a897",
+ "resolved_url": "https://www.seangoedecke.com/2025-wrapup/",
+ "url": "https://www.seangoedecke.com/2025-wrapup",
+ "verdicts": {
+  "Goedecke recalled a peak of about 1.3 million monthly views in August and 700,000 in December, but lacks full-year analytics.": 1,
+  "Goedecke remembered an August 2025 peak of about 1.3 million monthly views and 700,000 in December, without proper traffic statistics.": 1,
+  "Goedecke said Netlify analytics stores only 30 days, tracks only the top ten referrers, and cannot break traffic down by source.": 1,
+  "Goedecke's email subscriptions via Buttondown, started in May 2025, reached just over 2,500.": 1,
+  "Sean Goedecke reported 141 posts in 2025, 33 of which reached the front page of Hacker News or similar aggregators.": 1,
+  "Sean Goedecke slowed from about 15 posts per month in the first half of 2025 to about 8 in the second half, publishing 141 posts, 33 of which reached Hacker News or similar front pages.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "a36e093dc7f8664f",
+ "resolved_url": "https://ipjournal.interpore.org/index.php/interpore/AI_Policy",
+ "url": "https://ipjournal.interpore.org/index.php/interpore/AI_Policy",
+ "verdicts": {
+  "The InterPore Journal AI policy requires authors to critically assess any AI-assisted material to confirm its accuracy, completeness, and neutrality.": 1,
+  "The InterPore Journal does not allow AI tools to be listed as authors because they cannot be responsible for accuracy, integrity, and originality.": 1,
+  "The InterPore Journal prohibits AI-generated citations or references without human verification; authors must check that all citations are accurate and exist.": 1,
+  "The InterPore Journal requires AI disclosure in the Materials and Methods section, including representative prompts, key settings and parameters when AI output materially affects content.": 1,
+  "The InterPore Journal requires a clear AI-use statement at submission, and all AI uses (drafting, editing, analysis, or other) must be openly disclosed to readers.": 1,
+  "The InterPore Journal requires a clear AI-use statement at submission, disclosing all uses of AI (drafting, editing, analysis, or other).": 1,
+  "The InterPore Journal requires authors to critically assess AI-assisted material for accuracy, completeness, and neutrality, including independently verifying facts, data, and references.": 1,
+  "The InterPore Journal requires authors to critically assess all AI-assisted material to confirm its accuracy, completeness, and neutrality.": 1,
+  "The InterPore Journal requires authors to disclose in the Materials and Methods section how they validated AI-generated or AI-assisted outputs.": 1,
+  "The InterPore Journal requires authors to explain how they validated all AI-generated or AI-assisted outputs for accuracy, replicability, and scientific integrity.": 1,
+  "The InterPore Journal requires authors to verify factual claims, data, and references independently, since AI tools may generate incorrect or non-existent sources.": 1,
+  "The InterPore Journal requires representative prompts, key settings, and parameters to be provided when AI output materially affects content.": 1,
+  "The InterPore Journal requires that AI-generated citations be verified by humans for accuracy and existence.": 1
+ },
+ "version": "insight-verify-v4"
+}

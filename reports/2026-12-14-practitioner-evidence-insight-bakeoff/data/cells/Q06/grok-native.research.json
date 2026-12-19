@@ -1,0 +1,89 @@
+{
+ "arm_id": "grok-native.research",
+ "attempted": true,
+ "auth": "subscription",
+ "auth_source": "account",
+ "budget": {
+  "max_fetches": 20,
+  "max_searches": 15,
+  "max_turns": 24,
+  "timeout_s": 1200.0
+ },
+ "budget_enforcement": {
+  "max_fetches": "advisory",
+  "max_searches": "advisory",
+  "max_turns": "enforced",
+  "timeout_s": "enforced"
+ },
+ "cited_urls": [
+  "https://contentmarketinginstitute.com/strategy-planning/award-winning-corporate-blog",
+  "https://contentmarketinginstitute.com/awards/github-blog-practical-guidance-for-developers",
+  "https://www.linkedin.com/pulse/journalisticseo-how-stop-writing-crap-one-reads-aaron-winston-6byme",
+  "https://posthog.com/newsletter/best-of-2025",
+  "https://brandchemistry.co/p/posthog-guarantee-virality",
+  "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+  "https://www.seangoedecke.com/2025-wrapup",
+  "https://inblog.ai/blog/publishing-frequency-data",
+  "https://inblog.ai/blog/organic-growth-rate-benchmarks-2026",
+  "https://iamondemand.com/blog/right-publishing-frequency-tech-content/",
+  "https://draft.dev/learn/scaling-developer-content",
+  "https://www.orbitmedia.com/blog/blogging-statistics/",
+  "https://deepsmith.ai/blog/how-often-should-you-blog",
+  "https://write.as/search-shift/how-often-to-publish-blog-posts-what-the-frequency-studies-show"
+ ],
+ "cost": {
+  "basis": "subscription",
+  "credits": 0.0,
+  "usd": 0.0
+ },
+ "date": "2026-12-14",
+ "ended_at": "2026-12-14T18:19:03.171916Z",
+ "error_class": null,
+ "items": [],
+ "kind": "answer",
+ "latency_ms": 179406.0,
+ "model": "grok-4.6",
+ "profile_sha256": "da72df36b3f7d042696f361aee4e851bd721c009949a2321ea95cf74bc4b3425",
+ "question_id": "Q06",
+ "reported_models": [
+  "grok-4.6"
+ ],
+ "request": {
+  "body": {
+   "brief": "Research question: What have engineering blog teams reported about readership after changing their publishing cadence?\n\nSearch the web as needed and read primary sources such as engineering posts, documentation, talks, papers, filings, and code. Use credible independent reporting where it adds evidence. Run further searches to investigate material gaps or conflicting evidence. Look for specific facts that answer the question, including mechanisms, components, design decisions, measured results, and reported problems or failure modes. Report every distinct supported finding with enough context to verify it against its cited page. Identify who or what it concerns, what happened or how it works, when it applies, and any relevant numbers with their units. Cite the URL of the page that supports each finding. Say when a detail is not publicly disclosed.\n\nOnly use sources published on or after 2024-12-14.\n\nUse at most 24 turns, 15 web searches and 20 page fetches. Return the cited answer within 1200 seconds.",
+   "max_fetches": 20,
+   "max_searches": 15,
+   "max_turns": 24,
+   "model": "grok-4.6"
+  },
+  "headers": {},
+  "method": "CLI",
+  "url": "grok"
+ },
+ "reservation_id": "0b4ba690565f4029a16ea5aa8841f5f7",
+ "response": {
+  "chars": 12630,
+  "local_only": true
+ },
+ "started_at": "2026-12-14T18:16:03.764620Z",
+ "status": "ok",
+ "stop_reason": "end_turn",
+ "subagents_enabled": false,
+ "timeout_s": 1200.0,
+ "tool_counts": {
+  "fetches": 20,
+  "searches": 15,
+  "turns": 9
+ },
+ "tools_enabled": [
+  "web_search",
+  "web_fetch"
+ ],
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 741120,
+  "input_tokens": 196973,
+  "output_tokens": 10815
+ },
+ "version": "insight-run-v6"
+}

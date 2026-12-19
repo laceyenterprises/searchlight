@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "2a1d3945a7df0353",
+ "resolved_url": "https://www.langchain.com/blog/how-schneider-electric-built-their-llmops-foundations-at-enterprise-scale-with-langsmith",
+ "url": "https://www.langchain.com/blog/how-schneider-electric-built-their-llmops-foundations-at-enterprise-scale-with-langsmith",
+ "verdicts": {
+  "About 20% of Schneider Electric's 60-plus AI products had at least one active annotation queue with subject-matter expert participation.": 1,
+  "About 20% of Schneider Electric's AI products had at least one active annotation queue with expert participation.": 1,
+  "Schneider Electric's One Jo assistant traces every conversation in LangSmith, and experts can annotate production traces and add them to datasets.": 1
+ },
+ "version": "insight-verify-v4"
+}

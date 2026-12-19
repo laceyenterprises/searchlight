@@ -1,0 +1,534 @@
+{
+ "arm_id": "exa.search",
+ "cell_sha": "230bd8c4527f9760",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Median first-response time: 47 seconds (vs. 6h 40m baseline)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Northwind's median first-response time fell from 6h 40m before the AI agent to 47 seconds after going live.",
+   "url": "https://oldara.com/blogs/blog/case-study-ai-agent-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We’ve reduced the live-messaging process time from five minutes to just 30 seconds,” Rhonda says. “That gives every agent four and a half minutes back per chat.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Fortnum & Mason reduced its live-messaging process time from five minutes to about 30 seconds after adopting Zendesk agentic AI, giving each agent four and a half minutes back per chat.",
+   "url": "https://www.zendesk.com/customer/fortnum-mason/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The support backlog was gone within 2 months.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "DNSFilter's support backlog was cleared within 2 months of adopting Mach 1.",
+   "url": "https://mach1ai.com/customers/dnsfilter",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Median resolution time dropped from 54.4 hours to 5.2 hours, a 90% reduction.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "GCIT reported median ticket resolution time fell from 54.4 hours in December 2025 to 5.2 hours in May 2026, a 90% reduction, after its AI coworker Belle went live on the service desk on 10 May.",
+   "url": "https://gcit.com.au/belle-three-weeks-on-the-service-team/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sam also helped reduce average handle time for escalated cases by 45%, lightening administrative work for specialists.",
+   "quote_found": true,
+   "resolved_url": "https://www.salesforce.com/customer-stories/trustpilot/agentic-support/",
+   "source_index": 5,
+   "text": "Trustpilot's Agentforce AI agent Sam reduced average handle time for escalated support cases by 45%, by automatically gathering context and routing issues to the right team.",
+   "url": "https://www.salesforce.com/customer-stories/trustpilot/agentic-support/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Praktika reports median time to close a ticket down 49%.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Praktika reports its median time to close a ticket fell by 49% after deploying the Mira AI agent.",
+   "url": "https://mach1ai.com/customers/praktika",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "average resolution time fell from 5.1 hours to 1.4 (a 73% reduction)",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In IgniteTech's pilot queue using Kayako's AI agent, average resolution time fell from 5.1 hours to 1.4 hours, a 73% reduction, within 90 days.",
+   "url": "https://go.kayako.com/case-studies/ignitetech/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It's stable at two minutes, down from 70–80 minutes during our worst weeks.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Paysend's first reply time in customer support dropped from 70–80 minutes during its worst weeks to a stable two minutes after deploying AI agents.",
+   "url": "https://paysend.com/news/how-our-ai-approach-brought-non-biological-colleagues-into-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Average response time | 4 hours | 18 minutes | −93% |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A 7-figure DTC apparel brand's average response time fell from 4 hours to 18 minutes (−93%) within 30 days of deploying SOP-driven AI agents.",
+   "url": "https://corepiper.com/blog/dtc-ai-customer-service-case-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Since launching our GenAI Support Assistant, we’ve seen a 23% improvement in mean time to first response (MTFR) to our customers.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Elastic's Support Assistant, a generative AI tool, improved mean time to first response (MTFR) to customers by 23% since launch.",
+   "url": "https://www.elastic.co/resources/article/elastic-support-assistant",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Median full resolution time: 4m 12s for autonomous tickets, 38m for human-touched",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "At Northwind, autonomously resolved tickets had a median full resolution time of 4m 12s, versus 38m for human-touched tickets.",
+   "url": "https://oldara.com/blogs/blog/case-study-ai-agent-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "where end-to-end handle time used to stretch beyond an hour, it now averages about 15 minutes—an impressive 75 percent decrease.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Fortnum & Mason's end-to-end handle time, which previously stretched beyond an hour, now averages about 15 minutes, a 75 percent decrease.",
+   "url": "https://www.zendesk.com/customer/fortnum-mason/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "our time to first contact dropped from multiple days, our team was that far behind on their support queue, to four minutes.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "DNSFilter's time to first contact dropped from multiple days to four minutes in the first few months after implementing Mach 1.",
+   "url": "https://mach1ai.com/customers/dnsfilter",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Against January to June 2025, before that stretch, May 2026 resolved tickets 27% faster and replied in about the same time.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "GCIT later corrected the December-to-May comparison: December 2025 was the low point of a short-staffed stretch, so the comparison flattered results. Against January to June 2025, May 2026 resolved tickets 27% faster.",
+   "url": "https://gcit.com.au/belle-three-weeks-on-the-service-team/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Within three months, Sam helped Trustpilot reduce their support backlog by 90%, reaching a 99% reduction within six months.",
+   "quote_found": true,
+   "resolved_url": "https://www.salesforce.com/customer-stories/trustpilot/agentic-support/",
+   "source_index": 5,
+   "text": "Trustpilot's support backlog fell by 90% within three months of Sam going live and by 99% within six months.",
+   "url": "https://www.salesforce.com/customer-stories/trustpilot/agentic-support/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Praktika reports median first-response time down from days to approximately four minutes.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Praktika reports its median first-response time dropped from days to approximately four minutes.",
+   "url": "https://mach1ai.com/customers/praktika",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "first-touch resolution went from 56% to 84%",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In IgniteTech's pilot queue, first-touch resolution rose from 56% to 84% after deploying Kayako's AI agent.",
+   "url": "https://go.kayako.com/case-studies/ignitetech/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Around 20% of conversations are fully resolved by AI, with no human needed.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Around 20% of Paysend's customer support conversations are fully resolved by AI with no human involvement, and the rest reach human agents with context already in place so they can resolve them faster.",
+   "url": "https://paysend.com/news/how-our-ai-approach-brought-non-biological-colleagues-into-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The direct speed improvement on automated tickets is from 4 hours to <2 minutes.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Tickets handled by the automated SOP clusters received a response in under 2 minutes, versus the prior 4-hour average response time.",
+   "url": "https://corepiper.com/blog/dtc-ai-customer-service-case-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "by reducing the time elapsed between support case submission and support engineer response.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Elastic's Support Assistant reduced the time elapsed between support case submission and support engineer response, producing the 23% MTFR improvement.",
+   "url": "https://www.elastic.co/resources/article/elastic-support-assistant",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tickets autonomously resolved: 71% (vs. 0% baseline)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Northwind's AI agent autonomously resolved 71% of tickets in the first six weeks, versus 0% at baseline.",
+   "url": "https://oldara.com/blogs/blog/case-study-ai-agent-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "average handling times drop by 75 percent, live chat processing times decrease by 90 percent",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Fortnum & Mason saw average handling times drop by 75 percent and live chat processing times decrease by 90 percent after integrating agentic AI with Zendesk.",
+   "url": "https://www.zendesk.com/customer/fortnum-mason/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Mach 1 can be an immediate response to a customer request, but we have it set on a slight delay just to give it a little bit more of a human touch.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "DNSFilter's four-minute first-contact time is a deliberate delay for a human touch, not time to resolution; Mach 1 can respond immediately.",
+   "url": "https://mach1ai.com/customers/dnsfilter",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "From 20 July to 11 October 2026, half of support tickets were resolved within 2.2 business hours.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "From 20 July to 11 October 2026, half of GCIT's support tickets were resolved within 2.2 business hours.",
+   "url": "https://gcit.com.au/belle-three-weeks-on-the-service-team/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Just eight weeks after purchase, Sam was live and helping customers.",
+   "quote_found": true,
+   "resolved_url": "https://www.salesforce.com/customer-stories/trustpilot/agentic-support/",
+   "source_index": 5,
+   "text": "Sam went live eight weeks after purchase, so the time from purchase to a live agent at Trustpilot was 8 weeks.",
+   "url": "https://www.salesforce.com/customer-stories/trustpilot/agentic-support/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Praktika reports a median time to refund of about five minutes, with no human involved.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Praktika reports a median time to refund of about five minutes, handled with no human involved.",
+   "url": "https://mach1ai.com/customers/praktika",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "autonomous resolution rose from 6% to 68%",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "IgniteTech's autonomous resolution rate rose from 6% to 68% in the pilot queue within 90 days, while CSAT held steady at 91 to 92%.",
+   "url": "https://go.kayako.com/case-studies/ignitetech/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Customers waited more than an hour for a first reply.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "During the summer demand spike, Paysend customers waited more than an hour for a first reply before the AI was deployed.",
+   "url": "https://paysend.com/news/how-our-ai-approach-brought-non-biological-colleagues-into-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "settled at 18 minutes within the first week, because the volume of tickets waiting in queue dropped by 60%+ as soon as WISMO was covered.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The brand's overall 18-minute average response time (automated plus human-escalated) settled within the first week, as queue volume dropped by over 60% once WISMO tickets were covered.",
+   "url": "https://corepiper.com/blog/dtc-ai-customer-service-case-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We improved mean time to first customer response by 23% and reduced assisted support case volume by 7%.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Elastic's Support Assistant reduced assisted support case volume by 7%.",
+   "url": "https://www.elastic.co/resources/article/elastic-support-assistant",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Order status / WISMO | 31% | 4 min",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Before the agent, Northwind's human median resolution times ranged from 4 minutes for order status (WISMO) tickets to 40+ minutes for edge cases.",
+   "url": "https://oldara.com/blogs/blog/case-study-ai-agent-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "41%\nAI automated resolution rate\n91%\nAI understanding rate",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Fortnum & Mason reports a 41 percent AI automated resolution rate and a 91 percent AI understanding rate alongside the time reductions.",
+   "url": "https://www.zendesk.com/customer/fortnum-mason/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "75% of inbound tickets routed through Mach 1 in a month.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "DNSFilter routed 75% of inbound tickets through Mach 1 within a month.",
+   "url": "https://mach1ai.com/customers/dnsfilter",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "January and February both read elevated on the resolution chart because in those two months we closed a batch of long-standing tickets",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "GCIT's monthly median resolution time was 119.7 hours in January 2026, 67.9 in February, 30.6 in March and 19.9 in April, before falling to 5.2 in May. GCIT attributed the January and February elevation to closing a batch of long-standing tickets.",
+   "url": "https://gcit.com.au/belle-three-weeks-on-the-service-team/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sam resolved many customer issues through self-service, deflecting 28% of support cases overall and 40% of inquiries in the B2B admin portal.",
+   "quote_found": true,
+   "resolved_url": "https://www.salesforce.com/customer-stories/trustpilot/agentic-support/",
+   "source_index": 5,
+   "text": "Sam deflected 28% of Trustpilot's support cases overall and 40% of inquiries in the B2B admin portal through self-service resolution.",
+   "url": "https://www.salesforce.com/customer-stories/trustpilot/agentic-support/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Praktika reports 92% of refunds completed within an hour.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Praktika reports 92% of refunds were completed within an hour.",
+   "url": "https://mach1ai.com/customers/praktika",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Kayako cut our ticket age from 18 hours to under 5 and half of those tickets disappeared entirely.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Trilogy's SVP of Customer Support reported that Kayako cut ticket age from 18 hours to under 5.",
+   "url": "https://go.kayako.com/case-studies/ignitetech/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "From idea to the AI's first live day took about a week and a half.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Paysend's AI went from idea to its first live day in about a week and a half, compared with three weeks of training and roughly six months for a new human hire to reach seasoned-colleague level.",
+   "url": "https://paysend.com/news/how-our-ai-approach-brought-non-biological-colleagues-into-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Human-handled ticket volume | 8,000/mo | ~2,200/mo | −73% |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The brand automated 72% of tickets end-to-end in 30 days, reducing human-handled ticket volume from 8,000 to about 2,200 per month (−73%).",
+   "url": "https://corepiper.com/blog/dtc-ai-customer-service-case-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We achieved full investment payback in four months and realized $1.7M in cost avoidance from case deflections in the first year.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Elastic reported $1.7M in cost avoidance from case deflections in the first year and full investment payback in four months.",
+   "url": "https://www.elastic.co/resources/article/elastic-support-assistant",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Knowledge base updates that took a week now take under 10 minutes.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "DNSFilter's knowledge base updates that previously took a week now take under 10 minutes with Mach 1.",
+   "url": "https://mach1ai.com/customers/dnsfilter",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It comes from ConnectWise’s own responded timestamp, which marks when a ticket is first acknowledged, not when a person first replies.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The reported 80% drop in average first response time (5.5 hours to 1.1 hours) reflects ConnectWise's acknowledgement timestamp, which Belle usually sets, rather than a person's first reply.",
+   "url": "https://gcit.com.au/belle-three-weeks-on-the-service-team/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "leaving 20 reps to manage a 15,000-case backlog.",
+   "quote_found": true,
+   "resolved_url": "https://www.salesforce.com/customer-stories/trustpilot/agentic-support/",
+   "source_index": 5,
+   "text": "Before Sam, Trustpilot had 20 reps managing a 15,000-case backlog, with reps spending time gathering missing sender and company context.",
+   "url": "https://www.salesforce.com/customer-stories/trustpilot/agentic-support/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before we were taking some hours, even a couple of days to respond to our user request. Now we’re taking minutes.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Praktika's Daniel Byrd said that before the agent, responses to user requests took hours or even a couple of days, and now take minutes.",
+   "url": "https://mach1ai.com/customers/praktika",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "What used to take hours now takes minutes.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A Tivian VP of Customer Support said that after adopting Kayako One, tasks that used to take hours now take minutes.",
+   "url": "https://go.kayako.com/case-studies/ignitetech/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we went from idea to live in 1.5 weeks instead of an estimated three months with off-the-shelf tools.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Paysend estimated that off-the-shelf tools would have taken about three months to go live, versus 1.5 weeks for its in-house build.",
+   "url": "https://paysend.com/news/how-our-ai-approach-brought-non-biological-colleagues-into-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| CSAT score | 82% | 81% | −1 pt (within margin of error) |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "CSAT stayed roughly flat at 82% before and 81% after, a 1-point change described as within margin of error.",
+   "url": "https://corepiper.com/blog/dtc-ai-customer-service-case-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "About a third of 10,000+ monthly domain requests processed automatically.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "About a third of DNSFilter's 10,000+ monthly domain requests are processed automatically.",
+   "url": "https://mach1ai.com/customers/dnsfilter",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Belle closed 631 tickets in May. That puts her at the top of our service desk leaderboard, ahead of every human on the team.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Belle closed 631 tickets in May 2026, the most on GCIT's service desk leaderboard, ahead of every human on the team.",
+   "url": "https://gcit.com.au/belle-three-weeks-on-the-service-team/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Praktika reports approximately 85% of tickets resolved end-to-end by Mira, against a 40% target.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Praktika reports approximately 85% of tickets were resolved end-to-end by the Mira agent, against a 40% target.",
+   "url": "https://mach1ai.com/customers/praktika",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Time to first automation live | — | 6 hours | — |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The first automation went live in 6 hours.",
+   "url": "https://corepiper.com/blog/dtc-ai-customer-service-case-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before Mach 1, the support team was days behind on tickets, burned out, and working extra hours.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Before Mach 1, DNSFilter's support team was days behind on tickets.",
+   "url": "https://mach1ai.com/customers/dnsfilter",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "had a GCIT technician working on them within 12 business minutes of being logged, across 1,835 tickets.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "From 20 July to 11 October 2026, half of GCIT's support tickets had a technician working on them within 12 business minutes of being logged, across 1,835 tickets.",
+   "url": "https://gcit.com.au/belle-three-weeks-on-the-service-team/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Praktika reports handling 24% more conversations per week.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Praktika reports handling 24% more conversations per week after deploying the agent.",
+   "url": "https://mach1ai.com/customers/praktika",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The 18-minute average blends automated (fast) and escalated (still faster because the queue is shorter).",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The faster average response time is partly a queue-depth effect: human-escalated tickets also got faster first contact because the queue was shorter.",
+   "url": "https://corepiper.com/blog/dtc-ai-customer-service-case-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It is that the routine work is no longer the bottleneck.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "GCIT said the routine work (licence changes, account creations, mailbox tweaks, MFA resets) was consistently inside its SLA windows, so it is no longer the bottleneck.",
+   "url": "https://gcit.com.au/belle-three-weeks-on-the-service-team/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Praktika’s CSAT positive rate rose from 30% to 72% since January 2025.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Praktika's CSAT positive rate rose from 30% to 72% since January 2025 as the agent took on more work.",
+   "url": "https://mach1ai.com/customers/praktika",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average handle time dropped from 6 minutes to 4 minutes.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "With Zendesk Copilot (a drafting aid), average handle time dropped only from 6 minutes to 4 minutes, as humans still had to look up and verify carrier status.",
+   "url": "https://corepiper.com/blog/dtc-ai-customer-service-case-study/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q23"
+}

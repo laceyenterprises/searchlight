@@ -1,0 +1,20 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "ff7e5c2525f8ac87",
+ "resolved_url": "https://dl.acm.org/doi/10.1145/3742413.3789076",
+ "url": "https://dl.acm.org/doi/10.1145/3742413.3789076",
+ "verdicts": {
+  "A controlled study of 261 participants (990 evaluations) found that disclosing AI authorship generally eroded perceived trustworthiness, caring, competence, and likability of the author.": null,
+  "In the study's mixed-effects models, a higher disclosed percentage of AI involvement (AIRatio) significantly lowered perceptions of the author across all five metrics (p < .001).": null,
+  "Prior research (Schilke and Reimann) found that people with more positive attitudes toward AI show a smaller decline in trust upon disclosure.": null,
+  "Reader AI literacy moderated the effect: participants with higher AI literacy showed greater tolerance toward, and even appreciation of, AI authorship.": null,
+  "Research on AI disclosure describes its effect on interpersonal trust as paradoxical.": null,
+  "Several studies report that when readers learn AI contributed to a text, their trust in the human author declines, even when the text's quality is unchanged.": null,
+  "Several studies show readers' trust in the human author declines upon learning AI contributed to a text, even when text quality is unchanged, a phenomenon termed the 'transparency penalty'.": null,
+  "The decline in reader trust following AI disclosure has been termed a \"transparency penalty\", which challenges the assumption that openness builds trust.": null,
+  "The most prevalent negative theme in participant feedback (144 responses) was diminished author credibility and expertise, including doubt that the author verified AI-provided information.": null,
+  "The study found that interpersonal (Interact) writing had a significant negative effect on trustworthiness, caring, and likability shifts (p < .001), indicating AI authorship is viewed negatively for social communication.": null,
+  "The study used a deception-based design: all texts were entirely AI-generated, but participants were told only specific portions (0% to 100%) were AI-created or edited, and rated impressions before and after disclosure.": null
+ },
+ "version": "insight-verify-v4"
+}

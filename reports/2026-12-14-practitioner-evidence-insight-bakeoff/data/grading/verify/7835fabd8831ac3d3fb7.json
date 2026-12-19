@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "86d8da1787193e64",
+ "resolved_url": "https://prerenderbuddy.com/blog/ai-visibility-gap-to-content-brief",
+ "url": "https://prerenderbuddy.com/blog/ai-visibility-gap-to-content-brief",
+ "verdicts": {
+  "Prerender Buddy's publication checks include URL status, correct canonical, intended indexability, crawler-readable content, and structured data matching the visible page.": 1,
+  "Prerender Buddy's template requires a direct answer near the beginning, verified product claims, real attributed examples, stated limitations, accurate title and description, and working internal links.": 0
+ },
+ "version": "insight-verify-v4"
+}

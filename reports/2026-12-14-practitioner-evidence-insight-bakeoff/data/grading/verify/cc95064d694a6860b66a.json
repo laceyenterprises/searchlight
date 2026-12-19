@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "3eaa6c183bd048e1",
+ "resolved_url": "https://engineered.at/articles/100-blog-posts-6-years-5-million-views",
+ "url": "https://engineered.at/articles/100-blog-posts-6-years-5-million-views",
+ "verdicts": {
+  "On Engineered.at, a series on challenging projects/algorithms remains among the top viewed posts even several years later, indicating durable demand for progressively difficult engineering topics.": null,
+  "On Engineered.at, a series on challenging projects/algorithms remains among the top viewed posts even several years later, indicating long-tail popularity.": null,
+  "The Engineered.at article reports a blog of 100 posts over 6 years that accumulated 5 million views.": null,
+  "The Engineered.at article title reports a blog with 100 posts over 6 years that accumulated 5 million views.": null,
+  "The Engineered.at author reports being poor at predicting which of their posts will perform well.": null,
+  "The Engineered.at author reports being poor at predicting which posts will perform well.": null
+ },
+ "version": "insight-verify-v4"
+}

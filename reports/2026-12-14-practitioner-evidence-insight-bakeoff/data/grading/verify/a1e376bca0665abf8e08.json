@@ -1,0 +1,24 @@
+{
+ "capture": "captured",
+ "digest": "fe5ea283e0b65f58",
+ "resolved_url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+ "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+ "verdicts": {
+  "Anthropic's Contextual Retrieval research reportedly showed a 35% average reduction in top-20 retrieval failures with contextual embeddings in its tested datasets (this is about contextual embeddings, not heading-based splitting).": 1,
+  "Google advises that website owners do not need to split pages into tiny chunks for Google AI Search; chunk engineering is controllable mainly in one's own RAG index.": 1,
+  "Google advises website owners that they do not need to split pages into tiny chunks for Google AI Search, so chunk engineering mainly applies to one's own RAG index.": 1,
+  "LangChain text splitters are described as suited to Markdown header splitting and testing of developer-controlled document splitting.": 1,
+  "The article cites Anthropic's 2024 Contextual Retrieval research as reporting a 35% average reduction in top-20 retrieval failures with contextual embeddings on its tested datasets (not a measure of heading-based splitting).": 1,
+  "The article recommends heading-aware or semantic chunking, or parent-child retrieval, for internal RAG systems that split critical facts apart, and says to validate with Recall@k / hit rate on a labeled question set.": 1,
+  "The article says any table comparing fixed-size, heading-aware and semantic chunking should specify sample size, model, retrieval configuration and test date if it reports answer accuracy.": 1,
+  "The article states there is no universal ideal chunk size for AI search citations; in an owned RAG system, chunk size is an engineering variable to be evaluated across multiple sizes.": 1,
+  "The seattleorganicseo.com article reports no measured accuracy figure for heading-based chunking; it says chunking methods should be evaluated on labeled question sets rather than assumed best.": 1,
+  "The seattleorganicseo.com page recommends an editorial brief, semantic HTML, and a question-led rewrite as the solution for pages with vague sections or missing answers, to optimize content structure for passage retrieval.": 1,
+  "The seattleorganicseo.com page says to validate content-structure fixes for passage retrieval through section-by-section completeness review and query testing, and it reports no measured effect of heading-based splitting on retrieval accuracy.": 1,
+  "The source reports no measured accuracy effect of splitting knowledge-base articles by section heading; it only recommends heading-aware or semantic chunking for internal RAG systems where critical facts are split apart.": 1,
+  "The source says heading-aware chunking should be validated using Recall@k / hit rate on a labeled question set, rather than stating a measured result.": 1,
+  "The source says there is no universal ideal chunk length, and chunk size in an owned RAG system should be evaluated across multiple sizes on the user's own questions, documents and models.": 1,
+  "The source states that any table comparing fixed-size, heading-aware and semantic chunking should specify sample size, model, retrieval configuration and test date for accuracy claims, and no method should be called 'best' without supporting comparison.": 1
+ },
+ "version": "insight-verify-v4"
+}

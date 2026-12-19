@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "bc4b531af8df691e",
+ "resolved_url": "https://powdertechnology.info/about-powdertechnology-info/policies-transparency/editorial-ai-policy/",
+ "url": "https://powdertechnology.info/about-powdertechnology-info/policies-transparency/editorial-ai-policy/",
+ "verdicts": {
+  "For PowderTechnology.info bylined expert articles, the named author reviews the whole article for technical accuracy and can amend or reject any part before publication.": 1,
+  "For bylined expert articles at Powdertechnology.info, the named expert reviews the complete article for technical accuracy and has authority to amend or reject any part before publication.": 1,
+  "PowderTechnology.info permits AI tools in bylined expert articles for research support, drafting, structuring, comparison of source material, and language editing.": 1,
+  "PowderTechnology.info says AI-assisted material in bylined expert articles is subject to substantive human editorial review before publication.": 0,
+  "PowderTechnology.info says articles may additionally be reviewed by named subject-matter experts where specialist technical validation is required.": 1,
+  "PowderTechnology.info's editorial policy says its bylined expert articles are written or co-developed with a named subject-matter expert who has relevant academic, scientific, technical, or industrial expertise.": 1,
+  "Powdertechnology.info allows AI to organize, compare and synthesize identified scientific literature, standards and technical documentation, and to flag questions needing further verification, with the output subject to substantive human editorial review before publication.": 1,
+  "Powdertechnology.info permits AI tools in bylined expert articles for research support, drafting, structuring, comparison of source material, and language editing.": 1,
+  "Powdertechnology.info's bylined expert articles are written or co-developed with a named subject-matter expert who has relevant academic, scientific, technical, or industrial expertise.": 1,
+  "Powdertechnology.info's editorial policy allows articles to additionally be reviewed by named subject-matter experts where specialist technical validation is required.": 1
+ },
+ "version": "insight-verify-v4"
+}

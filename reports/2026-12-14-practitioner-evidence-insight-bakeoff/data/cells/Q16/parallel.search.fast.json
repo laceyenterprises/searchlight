@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search.fast",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "fast",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.004
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.7,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:40:54.844078Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 5052,
+   "chars_kept": 4769,
+   "clip": true,
+   "page_chars_delivered": 11556,
+   "page_chars_kept": 9847,
+   "page_clip": true,
+   "page_sha256_kept": "b9cb847a9919d3e951a460f46d604c4b44d20f8fd0d84df2e47598d31c22d7f2",
+   "post_step": "fetched",
+   "published": "2026-09-27",
+   "sha256": null,
+   "sha256_kept": "695286a464b20439a34e2265bad96f6b0c1bdbc35284b51cc213d8a02c483f31",
+   "title": "RAG chunking, measured: heading-aware chunks doubled hit@1 on the FastAPI docs | RecallRun",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured"
+  },
+  {
+   "chars_delivered": 5302,
+   "chars_kept": 5265,
+   "clip": true,
+   "page_chars_delivered": 101224,
+   "page_chars_kept": 19999,
+   "page_clip": true,
+   "page_sha256_kept": "96855835e3eeabba134f69ee7868e9afb01e88ba782cecf1804dcdb45d0bf12c",
+   "post_step": "fetched",
+   "published": "2026-10-07",
+   "sha256": null,
+   "sha256_kept": "2cf64675a566864ffc43d5ec81801ec3d520fbbafcb1e8e41c6448a5a6eee6fe",
+   "title": "Does Document Structure Help Dense Retrieval? A Placebo-Controlled Ablation of Four Mechanisms Across Two Corpora",
+   "url": "https://arxiv.org/html/2610.10170"
+  },
+  {
+   "chars_delivered": 4775,
+   "chars_kept": 4730,
+   "clip": true,
+   "page_chars_delivered": 127713,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "f26d18f8a6d76077ed308ed6bf7b5a28ace5a252a41d98606db4ea7018d44d73",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "0d84fbf462dbdd2df26f2fac518611e17afeee38603f0a323494a3ef446590d0",
+   "title": "MDKeyChunker: What Does One LLM Call per ChunkBuy for Markdown Retrieval?",
+   "url": "https://arxiv.org/html/2603.23533v3"
+  },
+  {
+   "chars_delivered": 1749,
+   "chars_kept": 1770,
+   "clip": false,
+   "published": "2026-02-27",
+   "sha256": null,
+   "sha256_kept": "9f3a8c66c61c446e53d4e3696e2f17dc7a5a1f9c41a977f5cd2eafbe1e1f162f",
+   "title": "Empirical Analysis of Text Segmentation for Statute-Level Retrieval ...",
+   "url": "https://ieeexplore.ieee.org/document/11454314"
+  },
+  {
+   "chars_delivered": 4806,
+   "chars_kept": 4747,
+   "clip": true,
+   "published": "2026-11-08",
+   "sha256": null,
+   "sha256_kept": "00299892927dbaae560527d2e203456520e42df236fd96b05f4219ae1a37ade4",
+   "title": "Chunking Strategies: Token-Based, Header-Based, Semantic, Overlap and Contextual Retrieval — Mert Özen",
+   "url": "https://www.mertozen.com/en/blog/rag-chunking-stratejileri-contextual-retrieval"
+  },
+  {
+   "chars_delivered": 6394,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-20",
+   "sha256": null,
+   "sha256_kept": "0c1c81a4277e8a4e874ad75fef6a13b77139e7f28f226c67f215bbc8268ea28e",
+   "title": "RAG Chunking Strategies, Measured: Recall@k on 8 Strategies",
+   "url": "https://iambishal.com/ai-lab/projects/rag-chunking-benchmark"
+  },
+  {
+   "chars_delivered": 6906,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-10-19",
+   "sha256": null,
+   "sha256_kept": "27d6cc939d1af0d1b166580a9ec59b987b29e224821d06ee308c0474d6fe99a5",
+   "title": "StrucChunk: Structure-Aware Retrieval for Legal Document RAG",
+   "url": "https://arxiv.org/pdf/2610.26313"
+  },
+  {
+   "chars_delivered": 5997,
+   "chars_kept": 5961,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "81efdc558ef07d8f676e04006b174909088c79b24019c50d05c45a4b1ed1cbe5",
+   "title": "RAG chunking strategies, tested on the same document set",
+   "url": "https://elrootlabs.com/blog/rag-chunking-strategies"
+  },
+  {
+   "chars_delivered": 3678,
+   "chars_kept": 3643,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "a233f957e0b522df6a20a18d693b8de729bf5973361559c74b37deccb30326d3",
+   "title": "MDKeyChunker: Single-Call LLM Enrichment with Rolling Keys and Key-Based Restructuring for High-Accuracy RAG",
+   "url": "https://arxiv.org/html/2603.23533v2"
+  },
+  {
+   "chars_delivered": 5149,
+   "chars_kept": 5136,
+   "clip": true,
+   "published": "2026-10-08",
+   "sha256": null,
+   "sha256_kept": "cf7d752264f93b62c52fcb1aef6faff0df9f25296ca32c567a77b4298e3aaed0",
+   "title": "Chunking Strategies Compared on Real Documents: Fixed, Paragraph and Heading-Aware, Measured | MasterPrompting.net",
+   "url": "https://masterprompting.net/blog/chunking-strategies-compared-on-real-documents"
+  }
+ ],
+ "latency_ms": 1859.2,
+ "notices": null,
+ "profile_sha256": "7ce93e8b5ea9ffeb4b4ea3b014f78b28e6d42aabd9361eed6578d14d6fbdd70c",
+ "question_id": "Q16",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2025-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "fast",
+   "objective": "Determine the measured effect of splitting (chunking) knowledge-base articles by section heading on retrieval accuracy in retrieval-augmented generation and search systems. Top-ranked pages should be primary sources such as peer-reviewed papers, arXiv preprints, benchmark studies, and credible engineering or vendor blog posts with experiments. They should report quantitative results (recall@k, precision, MRR, nDCG, answer accuracy) comparing heading-based or structure-aware chunking against fixed-size or whole-document chunking, and describe the dataset, embedding model, chunk sizes, and evaluation method.",
+   "search_queries": [
+    "section heading chunking retrieval accuracy knowledge base",
+    "structure-aware chunking headings RAG recall benchmark",
+    "heading-based document splitting versus fixed-size chunking"
+   ],
+   "session_id": "sl-parallel.search.fast-Q16-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "304d5b861ab14858ae150cd992b7ded8",
+ "response": {
+  "chars": 53663,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:40:52.984808Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

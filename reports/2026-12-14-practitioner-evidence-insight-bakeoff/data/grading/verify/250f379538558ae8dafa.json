@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "46cd9b7fd129f406",
+ "resolved_url": "https://openskills.info/it/developer-relations-strategy-and-metrics",
+ "url": "https://openskills.info/it/developer-relations-strategy-and-metrics",
+ "verdicts": {
+  "A DevRel qualified lead (DQL) is a metric DevRel can control, counting the connections the team makes, such as handing a likely buyer to Sales.": 1,
+  "DevRel activities are scored by goal weight and alignment count, as in the Nexmo activity scoring from 2016 to 2017.": 1,
+  "DevRel teams use DQL handoffs to receiving teams (Product, Engineering, Sales) as a measure instead of outcomes they cannot control.": 1,
+  "Follower totals and badge scans are cheap-to-count DevRel metrics that are hard to defend in a budget meeting.": 1,
+  "Time to first call (TTFC) is a DevRel metric measured from a discovery point to the first API call, in small increments.": 1,
+  "UTM tags, small labels appended to URLs, show which channel a visitor came through, but they prove little because developers often sign up later from untagged devices.": 1
+ },
+ "version": "insight-verify-v4"
+}

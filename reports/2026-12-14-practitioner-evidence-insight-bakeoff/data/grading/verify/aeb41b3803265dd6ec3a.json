@@ -1,0 +1,18 @@
+{
+ "capture": "captured",
+ "digest": "47e49646ed17ca45",
+ "resolved_url": "https://survey.stackoverflow.co/2025/",
+ "url": "https://survey.stackoverflow.co/2025",
+ "verdicts": {
+  "37% of 18-24 year olds want \"Chat (people)\" content, compared with only 20% of 55-64 year olds.": 1,
+  "39% of the youngest cohort (18-24) want \"Coding challenges\" as a content format, aligning with a motivation to skill up.": 1,
+  "In the 2025 Stack Overflow Developer Survey, 37% of 18-24 year olds want \"Chat (people)\" developer content, compared to only 20% of 55-64 year olds.": 1,
+  "In the 2025 Stack Overflow Developer Survey, 39% of the youngest developer cohort want \"Coding challenges\" as a content format.": 1,
+  "In the 2025 Stack Overflow Developer Survey, all age groups want lists and articles as developer content formats, while younger developers show significantly higher interest in social and interactive formats.": 1,
+  "Markdown was the most admired sync tool for the third year, and GitHub replaced Jira as the most desired code documentation and collaboration tool.": 1,
+  "Over 36% of respondents learned how to use AI-enabled tools for their job or career advancement in the last year.": 1,
+  "Respondents learning to code use YouTube for community more than professional developers do (70% vs. 60%).": 1,
+  "The 2025 Stack Overflow Developer Survey found that all age groups want lists and articles as developer content, while younger developers show significantly higher interest in social and interactive formats.": 1
+ },
+ "version": "insight-verify-v4"
+}

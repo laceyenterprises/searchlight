@@ -1,0 +1,249 @@
+{
+ "arm_id": "codex-native.search",
+ "cell_sha": "765813ecabcd7730",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "40 sales-qualified leads in 90 days from 52 founder-led LinkedIn posts",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "LiFast reported that an unnamed mid-market workflow automation SaaS got 40 sales-qualified leads in 90 days from 52 founder-led LinkedIn posts.",
+   "url": "https://www.lifa.st/blog/linkedin-automation-case-study-0-to-40-sqls-90-days",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Five posts accounted for 27 of the 40.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the LiFast case, five posts accounted for 27 of the 40 sales-qualified leads.",
+   "url": "https://www.lifa.st/blog/linkedin-automation-case-study-0-to-40-sqls-90-days",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "52 founder-led posts in 13 weeks, with no paid ads or sales development support and about two founder hours per week",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The LiFast program ran 52 posts in 13 weeks with no paid ads or sales development support and about two founder hours per week.",
+   "url": "https://www.lifa.st/blog/linkedin-automation-case-study-0-to-40-sqls-90-days",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "178,400 impressions, 3.4% average engagement, 612 keyword-bearing comments or DMs, 59% form completion, 361 asset deliveries and 58 booked meetings",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "LiFast reported 178,400 impressions, 612 keyword-bearing comments or DMs, 361 asset deliveries and 58 booked meetings, of which 40 became sales-qualified leads.",
+   "url": "https://www.lifa.st/blog/linkedin-automation-case-study-0-to-40-sqls-90-days",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "24 opportunities worth about $940,000 and six wins totaling $132,000 in new annual recurring revenue",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "LiFast reported 24 opportunities worth about $940,000 and six wins totaling $132,000 in new ARR.",
+   "url": "https://www.lifa.st/blog/linkedin-automation-case-study-0-to-40-sqls-90-days",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The first arrived on day 17. Median time to a meeting was 8.5 days.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the LiFast case, the first sales-qualified lead arrived on day 17 and median time to a meeting was 8.5 days.",
+   "url": "https://www.lifa.st/blog/linkedin-automation-case-study-0-to-40-sqls-90-days",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A three-screen approval demo produced 11 qualified leads and one win. The ROI calculator launch produced six and two wins.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the LiFast case, a three-screen approval demo post produced 11 qualified leads and one win; the ROI calculator launch produced six leads and two wins.",
+   "url": "https://www.lifa.st/blog/linkedin-automation-case-study-0-to-40-sqls-90-days",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Comments naming a system, date or metric converted 5.1× better than generic reactions",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "LiFast reported comments naming a system, date or metric converted 5.1× better than generic reactions, and comment-to-DM flows booked 2.7× as many meetings as profile-link clicks.",
+   "url": "https://www.lifa.st/blog/linkedin-automation-case-study-0-to-40-sqls-90-days",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "same-day replies improved meeting rates by 22% versus next-day replies",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "LiFast reported same-day replies improved meeting rates by 22% versus next-day replies.",
+   "url": "https://www.lifa.st/blog/linkedin-automation-case-study-0-to-40-sqls-90-days",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Organic social drove **three qualified leads in the second half of 2024, versus zero in the first half**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Marketri reported organic social drove three qualified leads in the second half of 2024 versus zero in the first half for an unnamed B2B healthcare client.",
+   "url": "https://www.reddit.com/r/content_marketing/comments/1kwna1o/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "website sessions rose 147%, from 171 to 422",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Marketri's healthcare client saw website sessions rise 147% from 171 to 422 after shifting LinkedIn to people-focused posts.",
+   "url": "https://www.reddit.com/r/content_marketing/comments/1kwna1o/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "followers rose 751%, from 136 to 1,158",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Marketri's client followers rose 751% from 136 to 1,158 and engagement rose from 7.54% to 14.3% over a year.",
+   "url": "https://www.reddit.com/r/content_marketing/comments/1kwna1o/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Marketri did not disclose its qualification criteria or which posts generated the leads.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Marketri did not disclose qualification criteria or which posts generated the leads.",
+   "url": "https://www.reddit.com/r/content_marketing/comments/1kwna1o/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**23 qualified discovery calls in 90 days** for an unnamed Dubai DIFC strategy and operations consultancy",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Percee Digital reported 23 qualified discovery calls in 90 days for an unnamed Dubai DIFC consultancy that started with zero LinkedIn pipeline.",
+   "url": "https://www.perceedigital.com/insights/linkedin-lead-generation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "each published three weekly posts",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Percee's program combined three weekly posts per partner with 30 targeted connection requests weekly and post-specific DMs, so calls are not attributable to posts alone.",
+   "url": "https://www.perceedigital.com/insights/linkedin-lead-generation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "720 requests, 302 acceptances (42%), about 115 people engaging with content, about 88 DMs, about 38 replies (43% of DMs), and 23 calls (3.2% of requests)",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Percee's funnel recorded 720 requests, 302 acceptances, about 88 DMs, about 38 replies and 23 calls.",
+   "url": "https://www.perceedigital.com/insights/linkedin-lead-generation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "buyer questions drew 5.1–7.4% engagement, original insights 4.2–6.8%, and anonymized outcomes 3.8–5.5%",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Percee reported buyer-question posts drew 5.1–7.4% engagement versus 0.3–0.9% for company news or awards.",
+   "url": "https://www.perceedigital.com/insights/linkedin-lead-generation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The case study does not disclose a posts-only call count, a post-level breakdown or closed mandates.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Percee's case study does not disclose a posts-only call count, post-level breakdown or closed mandates.",
+   "url": "https://www.perceedigital.com/insights/linkedin-lead-generation/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "roughly **15–20 qualified leads per month**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "A Reddit user reported roughly 15–20 qualified leads per month after shifting to substantive comments and personalized video DMs, versus 2–3 poor-fit leads per month from posting alone.",
+   "url": "https://www.reddit.com/r/SaaS/comments/1qwgr2j/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "posting alone generated awareness and zero demos, and results came when founder-led content was paired with outbound",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "A r/SaaS commenter said posting alone generated awareness and zero demos, with results coming when paired with outbound.",
+   "url": "https://www.reddit.com/r/SaaS/comments/1qwgr2j/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "78,206 impressions over roughly five months versus about 4,000 in the previous five",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "GenerateMore reported Suplari's LinkedIn posts reached 78,206 impressions over about five months versus about 4,000 previously, with zero promotion spend.",
+   "url": "https://generatemore.ai/linkedin-organic-case-suplari",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reported one inbound demo request that named LinkedIn as its source",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Suplari's VP of Revenue Strategy reported one inbound demo request naming LinkedIn as its source; total qualified leads were not disclosed.",
+   "url": "https://generatemore.ai/linkedin-organic-case-suplari",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn became the AI-native CRM startup’s largest inbound lead source in six months",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Foundation reported LinkedIn became Clarify's largest inbound lead source in six months, without a lead count or attribution breakdown.",
+   "url": "https://foundationinc.co/lab/clarify-linkedin-strategy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "creator product reviews tended to drive signups more directly, while thought-leadership collaborations tended to drive engagement and awareness",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Foundation reported creator product reviews tended to drive signups more directly, while thought-leadership collaborations drove engagement and awareness.",
+   "url": "https://foundationinc.co/lab/clarify-linkedin-strategy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn interactions led to discovery calls, with regular calls developing over 12–18 months",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Contentifai's composite UK professional-services client reported LinkedIn interactions led to discovery calls, developing over 12–18 months.",
+   "url": "https://www.contentifai.agency/professional-services-marketing-how-we-built-authority-that-overwhelmed-a-clients-sales-team/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ties the surge in qualified enquiries to a later methodology white paper that did not require an email to access",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Contentifai tied the surge in qualified enquiries to a later methodology white paper not requiring an email, and gave no qualified-lead count.",
+   "url": "https://www.contentifai.agency/professional-services-marketing-how-we-built-authority-that-overwhelmed-a-clients-sales-team/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q15",
+ "render": {
+  "chars_in": 7680,
+  "chars_out": 7680,
+  "citations_mapped": 13,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "1a366b0514757337"
+}

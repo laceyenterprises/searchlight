@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "4c4ab4eb30363cb6",
+ "resolved_url": "https://inferensys.com/differences/knowledge-graph-and-semantic-memory-systems/unstructured-data-processing-pipelines/semantic-chunking-vs-fixed-size-chunking",
+ "url": "https://inferensys.com/differences/knowledge-graph-and-semantic-memory-systems/unstructured-data-processing-pipelines/semantic-chunking-vs-fixed-size-chunking",
+ "verdicts": {
+  "A LangChain SemanticChunker with a percentile breakpoint threshold can achieve up to 15-20% higher retrieval precision on multi-hop reasoning tasks than naive splitting, measured by hit-rate on Qasper or NarrativeQA.": 1,
+  "Chunk boundaries that align with document structure (sections, lists, tables) let chunks inherit metadata such as headings and hierarchies cleanly, which helps filtered retrieval; fixed-size chunking often scrambles these boundaries. No accuracy figure is given for heading-based splitting specifically.": 1,
+  "Fixed-size chunking with a 512-token window is associated with a baseline recall of roughly 80-85%.": 1,
+  "Fixed-size chunking's arbitrary breaks create context fragments, and retrieval recall drops measurably on multi-hop or complex queries whose answers span multiple chunks.": 1,
+  "Semantic chunking (embedding-based breakpoints) is reported to improve retrieval precision by 15-25% on multi-hop reasoning tasks, as measured by Mean Reciprocal Rank (MRR).": 1,
+  "Semantic chunking costs about 3-5x more in preprocessing time and API cost than fixed-size chunking.": 1
+ },
+ "version": "insight-verify-v4"
+}

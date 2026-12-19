@@ -1,0 +1,547 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "cell_sha": "ca599c4ba5cd46cf",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Begin with the manual checks you run during development—the behaviors you verify before each release and common tasks end users try.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Anthropic advises teams building initial agent evals to start with the manual checks developers already run before each release and the common tasks end users try.",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Source tasks from real failures and production edge cases, not synthetic generation alone",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Mastra article recommends sourcing golden dataset and benchmark tasks from real failures and production edge cases, not from synthetic generation alone.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "So, the platform team changed tracing from an optional integration into an automatic part of deployment.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Uber's platform team changed tracing from an optional integration into an automatic part of deployment, because teams often added observability only after an agent was already in production.",
+   "url": "https://arize.com/blog/how-uber-evaluates-ai-agents-at-production-scale/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each production incident is a test case you didn't write yet.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Himal B. says teams should treat each production incident (an escaped issue) as a test case not yet written, and feed it into the eval suite.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_most-teams-shipping-ai-agents-still-lack-activity-7534640341103235073--N-u",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Practical layers that actually catch failures:",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The LinkedIn post does not describe converting production cases into evaluation suites; it instead recommends layered agent tests: tool selection and arguments, trajectory checks, outcome plus state, multiple runs, policy and refusal cases, and sandboxed tools.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_qualityengineering-aiagents-softwaretesting-activity-7533794610507067392-a-Rp",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Instead of invoking an agent, your Task Function retrieves previously recorded traces from logs, databases, or observability systems.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Strands Evals supports offline evaluation, where the Task Function retrieves previously recorded traces from logs, databases, or observability systems and parses them into the format evaluators expect, enabling evaluation of production traffic.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-for-production-a-practical-guide-to-strands-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "From production logs (preferred when available):** If the agent is already handling real traffic, sample traces directly.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Orq.ai recommends sampling traces from production logs, when an agent already handles real traffic, as the preferred way to source evaluation scenarios.",
+   "url": "https://orq.ai/reports/evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A mature evaluation strategy converts every production incident into a permanent regression test, ensuring that identified failure patterns",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A mature evaluation strategy converts every production incident into a permanent regression test so identified failure patterns (design, coordination, or verification gaps) cannot reach users again.",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/agent-evaluation-framework.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If you're already in production, look at your bug tracker and support queue. Converting user-reported failures into test cases ensures your suite reflects actual usage",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "For agents already in production, Anthropic recommends mining the bug tracker and support queue, converting user-reported failures into test cases so the suite reflects actual usage, and prioritizing by user impact.",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Schedule quarterly reviews: add tasks sourced from recent production failures, and retire tasks that have been at 100% for multiple consecutive months.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Mastra advises that teams maintain eval suites through quarterly reviews that add tasks sourced from recent production failures and retire tasks that have been at 100% for multiple months.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Capture production failures and assemble them into an initial offline dataset",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "For teams with no existing dataset, Uber's default is to capture production failures and assemble them into an initial offline dataset, so the first test set reflects real agent behavior.",
+   "url": "https://arize.com/blog/how-uber-evaluates-ai-agents-at-production-scale/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Keeping a short log of misses linked back to the golden dataset is what makes the suite grow with the product.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Himal B. recommends keeping a short log of misses linked back to the golden dataset so the eval suite grows with the product.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_most-teams-shipping-ai-agents-still-lack-activity-7534640341103235073--N-u",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Multiple runs. One pass means little. Run critical paths several times and track success rate.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The post recommends running critical agent paths multiple times and tracking success rate, since a single pass means little for non-deterministic agents.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_qualityengineering-aiagents-softwaretesting-activity-7533794610507067392-a-Rp",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This pattern works well when you need to evaluate production traffic, perform historical analysis, or compare agent versions against the same set of real user interactions.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Offline evaluation in Strands Evals is suited to evaluating production traffic, historical analysis, and comparing agent versions against the same set of real user interactions.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-for-production-a-practical-guide-to-strands-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Avoid sampling only the most common queries. Focus on using stratified sampling or clustering on query embeddings to ensure coverage across different types of user behavior.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Orq.ai advises against sampling only the most common production queries when building an evaluation set, and recommends stratified sampling or clustering on query embeddings to cover different user behaviors.",
+   "url": "https://orq.ai/reports/evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "One custom regression suite built from production incidents",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Splunk guidance recommends including one custom regression suite built from production incidents as part of combining broad and domain-specific evals.",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/agent-evaluation-framework.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In reality, 20-50 simple tasks drawn from real failures is a great start.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Anthropic says a good starting eval suite is 20-50 simple tasks drawn from real failures, rather than hundreds of tasks.",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Run evaluations locally during development, then reuse the same scorers for CI checks and sampled production evaluations.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Mastra describes reusing the same scorers across local development, CI checks, and sampled production evaluations, so production cases are evaluated with the same scoring used offline.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review production failures with human annotators, then promote useful examples into the offline set",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "For teams with an existing dataset, Uber's default is for human annotators to review production failures and promote useful examples into the offline set, so the dataset evolves with the product.",
+   "url": "https://arize.com/blog/how-uber-evaluates-ai-agents-at-production-scale/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Track escaped issues back to missing eval coverage so the suite improves.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Shamshuddin S. recommends tracking escaped issues back to missing eval coverage so the evaluation suite improves.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_most-teams-shipping-ai-agents-still-lack-activity-7534640341103235073--N-u",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Confirm the final business result (reservation exists, refund issued, ticket updated) not just the message.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The post recommends evaluating agent outcomes against business state (e.g., reservation exists, refund issued, ticket updated) rather than only the final message.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_qualityengineering-aiagents-softwaretesting-activity-7533794610507067392-a-Rp",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They might come from real user queries, synthetic generation, or edge cases that you have identified.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Strands Evals Cases can originate from real user queries, synthetic generation, or edge cases the team has identified, and are then bundled with evaluators into an Experiment.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-for-production-a-practical-guide-to-strands-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Keep in mind the goal is diversity, not representativeness of traffic volume.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Orq.ai says the goal of sampling production traces for evaluation is diversity of scenarios, not representativeness of traffic volume.",
+   "url": "https://orq.ai/reports/evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Your custom suite should verify what no public benchmark tests: dependency policies, input validation, test coverage, and permitted file changes.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Custom suites built from a team's own production context should verify things public benchmarks do not test, such as dependency policies, input validation, test coverage, and permitted file changes.",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/agent-evaluation-framework.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The Bolt AI team started building evals later, after they already had a widely used agent. In 3 months, they built an eval system",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Bolt built its eval system after it already had a widely used agent; within 3 months it graded agent outputs with static analysis, browser agents that test apps, and LLM judges for behaviors like instruction following.",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start with a small set of real tasks, define unambiguous success criteria, combine grader types",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Mastra recommends starting with a small set of real tasks and iterating by reading transcripts and adding tasks from production failures.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Generate simulations using agent context and representative production traces",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "For complex multi-turn agents, Uber generates simulations from agent context and representative production traces, keeping synthetic conversations grounded in realistic interactions.",
+   "url": "https://arize.com/blog/how-uber-evaluates-ai-agents-at-production-scale/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Build a small golden dataset of boundary cases, adversarial inputs, and realistic long-context examples.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Shamshuddin S. recommends building a small golden dataset that includes boundary cases, adversarial inputs, and realistic long-context examples.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_most-teams-shipping-ai-agents-still-lack-activity-7534640341103235073--N-u",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Verify the sequence of steps, avoid forbidden tools, and catch loops or redundant calls.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The post recommends trajectory checks that verify step sequence, forbid certain tools, and catch loops or redundant calls.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_qualityengineering-aiagents-softwaretesting-activity-7533794610507067392-a-Rp",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For production monitoring, use offline evaluation to assess real user interactions periodically.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "For production monitoring, Strands Evals recommends periodically running offline evaluation on real user interactions, which reveals unusual queries, unanticipated edge cases, and gradual drift in agent behavior that development testing might miss.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-for-production-a-practical-guide-to-strands-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "evaluate failure clusters (ambiguity, multi-intent, long queries) and expand the eval set.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "For generalization failures such as retrieval failing on ambiguous or multi-part questions, Orq.ai recommends evaluating failure clusters (ambiguity, multi-intent, long queries) and expanding the eval set.",
+   "url": "https://orq.ai/reports/evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A useful failure taxonomy separates design, coordination, and verification gaps. Map each to an observable eval:",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Production failures are categorized into design, coordination, and verification gaps, and each category is mapped to an observable eval.",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/agent-evaluation-framework.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they built evals around three dimensions of a successful editing workflow: don’t break things, do what I asked, and do it well.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Descript built evals around three dimensions of a successful editing workflow: don't break things, do what I asked, and do it well.",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Online evaluation runs against real traffic and captures distribution drift, edge cases your offline dataset missed, and performance under real load.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Online evaluation on real traffic captures distribution drift and edge cases that the offline dataset missed, complementing offline evaluation on a fixed dataset.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Production exposes a weakness, a human reviews it, the example enters the evaluation dataset, and future versions of the agent have to demonstrate that they can handle it.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Uber describes a feedback loop in which a production weakness is reviewed by a human and added to the evaluation dataset, and future agent versions must then show they can handle it.",
+   "url": "https://arize.com/blog/how-uber-evaluates-ai-agents-at-production-scale/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Write explicit success and failure criteria before generating any tests (hallucination types, safety boundaries, required facts, format rules).",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Shamshuddin S. advises writing explicit success and failure criteria before generating tests, such as hallucination types, safety boundaries, required facts, and format rules.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_most-teams-shipping-ai-agents-still-lack-activity-7534640341103235073--N-u",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "of 598 teams that raised a testing problem, 27% had no dependable method to test their AI agent.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "TestMu AI research found that 27% of 598 teams that raised a testing problem had no dependable method to test their AI agent.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_qualityengineering-aiagents-softwaretesting-activity-7533794610507067392-a-Rp",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Complement this with offline evaluation of production traces to catch issues that only appear with real user behavior.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Strands Evals recommends combining online evaluation during development with offline evaluation of production traces, since the two approaches catch different types of problems.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-for-production-a-practical-guide-to-strands-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "evaluate long-horizon tasks separately; add progression/termination evaluators and expand scenarios.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "For planning and state failures on complex tasks, Orq.ai recommends evaluating long-horizon tasks separately and expanding scenarios.",
+   "url": "https://orq.ai/reports/evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Run them daily or weekly against stable datasets and recent production samples to reveal model updates, changed API formats, and traffic shifts.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Scheduled daily or weekly eval runs against stable datasets and recent production samples catch drift such as model updates, changed API formats, and traffic shifts.",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/agent-evaluation-framework.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They evolved from manual grading to LLM graders with criteria defined by the product team and periodic human calibration",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Descript's grading evolved from manual grading to LLM graders with product-team-defined criteria and periodic human calibration, and it now runs separate suites for quality benchmarking and regression testing.",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Set pass rate thresholds as merge gates so regressions cannot ship without explicit override.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Mastra says regression eval suites should run on every pull request that changes agent behavior, with pass-rate thresholds acting as merge gates.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A spike in session length should lead the team to the relevant traces, which should then support an investigation, an evaluator update, and a new dataset example.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Uber links alerts to underlying evidence: a metric spike should lead to the relevant traces, which support an investigation, an evaluator update, and a new dataset example.",
+   "url": "https://arize.com/blog/how-uber-evaluates-ai-agents-at-production-scale/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Run each case multiple times and measure consistency, not just a single pass.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Shamshuddin S. recommends running each case multiple times to measure consistency, since agent outputs are probabilistic.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_most-teams-shipping-ai-agents-still-lack-activity-7534640341103235073--N-u",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Separate surveys show only about half of teams run offline evaluations, and far fewer evaluate in production.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The post cites surveys saying only about half of teams run offline evaluations and far fewer evaluate in production.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_qualityengineering-aiagents-softwaretesting-activity-7533794610507067392-a-Rp",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In CI/CD pipelines, include evaluation as a quality gate before deployment. Set score thresholds that must be met for a build to pass.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In CI/CD pipelines, Strands Evals evaluation can serve as a quality gate with score thresholds that must be met for a build to pass, preventing quality regressions from reaching production.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-for-production-a-practical-guide-to-strands-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Combined with observability and controlled rollouts, it turns an agent from a black box into a managed production service.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Orq.ai recommends pairing evaluation with observability and controlled rollouts to turn an agent from a black box into a managed production service.",
+   "url": "https://orq.ai/reports/evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "build custom evals from your production failures, policies, tools, and workflows.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Custom evals should be built from a team's production failures, policies, tools, and workflows, alongside public benchmarks for broad comparison.",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/agent-evaluation-framework.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "development accelerates as failures become test cases, test cases prevent regressions, and metrics replace guesswork.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Anthropic notes that when failures become test cases, those test cases prevent regressions, which speeds development.",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When a score drops, traces show what happened inside that run.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "When a score drops, Mastra says traces show what happened inside that run, helping diagnose failures for conversion into eval cases.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A background comment about pizza exposed a failure that Uber’s offline evaluations had missed.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "A production incident in which a background comment about pizza exposed a failure missed by Uber's offline evaluations led a conversational designer to follow the traces and change how the agent handles requests unrelated to booking.",
+   "url": "https://arize.com/blog/how-uber-evaluates-ai-agents-at-production-scale/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "assert on the trace, not only the final answer. Did the required tool call happen, did a blocked action fire, how many steps did it take?",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Dr Srinivas Padmanabhuni suggests asserting on the agent's execution trace (required tool calls, blocked actions, step count), not only the final answer.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_most-teams-shipping-ai-agents-still-lack-activity-7534640341103235073--N-u",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If an agent doesn't record its tool calls, \"no refund was issued\" can't be confirmed, and it shouldn't count as a pass.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A TestMu AI comment adds that agents should record tool calls and that unverifiable checks (e.g., 'no refund was issued') should not count as a pass.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_qualityengineering-aiagents-softwaretesting-activity-7533794610507067392-a-Rp",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An **Experiment** bundles multiple Cases together with one or more evaluators. Think of it as a test suite in traditional testing.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A Strands Evals Experiment bundles multiple Cases with one or more evaluators, running the agent on each Case and scoring results, analogous to a test suite.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-for-production-a-practical-guide-to-strands-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "slight changes to prompts, retrieval corpora, tools, model versions, or even user behavior can change outcomes in ways that are hard to spot until you have enough real usage.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Orq.ai notes that agent failures in production often appear as quality drift from changes to prompts, retrieval corpora, tools, model versions, or user behavior, which motivates evaluating with real usage.",
+   "url": "https://orq.ai/reports/evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An e-commerce support agent may reissue refund checks after completion.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "An example production failure that evals target is an e-commerce support agent reissuing refund checks after task completion, adding latency and API cost and risking duplicate downstream actions despite a correct answer.",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/agent-evaluation-framework.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Test both the cases where a behavior _should_ occur and where it _shouldn't_.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Anthropic recommends testing both cases where a behavior should occur and where it shouldn't, e.g. queries where the model should search and queries it should answer from existing knowledge.",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "only 52.4% of teams run offline evaluations on test sets, and just 37.3% run online evals",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Per LangChain's 2026 State of AI Agents report cited by Mastra, only 52.4% of teams run offline evaluations and 37.3% run online evals.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Uber has started building an eval copilot around this idea.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Uber has started building an eval copilot that draws on agent configuration, product and architectural documents, production traces, and previous evaluation results.",
+   "url": "https://arize.com/blog/how-uber-evaluates-ai-agents-at-production-scale/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "37% of teams building AI agents have no systematic way to evaluate them",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Shamshuddin S. cites survey data that 37% of teams building AI agents have no systematic evaluation method.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_most-teams-shipping-ai-agents-still-lack-activity-7534640341103235073--N-u",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q21"
+}

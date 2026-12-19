@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "d4b8502fd87d24f9",
+ "resolved_url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio",
+ "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio",
+ "verdicts": {
+  "Copilot Studio includes a knowledge source setting for restricting to official sources, which relates to source trust, though the supplied text gives no detail on tags or confidence levels.": 0,
+  "Copilot Studio knowledge sources are categorized as External (public website) or Internal (documents, SharePoint, Dataverse, enterprise connectors); this is a classification of source type, not a confidence tag on entries.": 1,
+  "Copilot Studio offers an 'Official sources' knowledge source setting, which relates to source provenance but is not described as a tag on entries.": 1,
+  "Copilot Studio tags knowledge sources by authentication requirement; SharePoint, Dataverse, and enterprise connector data use the agent user's Microsoft Entra ID authentication, while public websites and uploaded documents list none.": 1,
+  "Copilot Studio uses agent user authentication so that the agent only surfaces content the specific user can access; this is an access control mechanism, not a source or confidence tag.": 1,
+  "Copilot Studio's knowledge source summary labels each source type as either Internal or External in its Source column, which indicates where the knowledge originates (e.g., Public website is External; SharePoint, Dataverse, Documents are Internal).": 1,
+  "Microsoft Copilot Studio knowledge sources are used to ground an agent's responses in enterprise content, but the supplied excerpt does not mention tags indicating source or confidence level.": 1,
+  "The Copilot Studio knowledge sources summary describes knowledge sources as grounding an agent's responses in enterprise data, but it does not describe tags that mark the source or confidence level of knowledge-base entries.": 1,
+  "With more than 25 knowledge sources, generative orchestration filters sources before searching them, with filtering guided by authoring descriptions rather than confidence tags.": 1,
+  "With user authentication on knowledge sources, the agent surfaces only content that the specific asking user can access.": 1
+ },
+ "version": "insight-verify-v4"
+}

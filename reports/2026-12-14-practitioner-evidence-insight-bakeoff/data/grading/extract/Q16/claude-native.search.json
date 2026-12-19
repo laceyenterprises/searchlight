@@ -1,0 +1,231 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "676893c812a1d65b",
+ "claims": [
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "section-aware chunking was the best single chunking, with retrieval recall of 0.4256 (bge-small) and 0.4262 (nomic) at a 1024-token budget.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the GitHub rag-findings study, section-aware chunking was the best single chunking, with retrieval recall of 0.4256 (bge-small) and 0.4262 (nomic) at a 1024-token budget.",
+   "url": "https://github.com/lbildzinkas/rag-findings**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "QASPER (2,197 questions over 684 NLP papers) plus 1,000 Natural Questions items, pooled to 3,197 questions.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The rag-findings study pooled QASPER (2,197 questions over 684 NLP papers) and 1,000 Natural Questions items into 3,197 questions.",
+   "url": "https://github.com/lbildzinkas/rag-findings**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "it was best at 1024 and 2048 tokens on both datasets and both embedders.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In rag-findings, section-aware chunking was best at 1024 and 2048 tokens on both datasets and both embedders.",
+   "url": "https://github.com/lbildzinkas/rag-findings**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "At 1024 tokens with bge-small it was best in 0.9997 of bootstrap resamples.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "At 1024 tokens with bge-small, section-aware chunking was best in 0.9997 of bootstrap resamples in the rag-findings study.",
+   "url": "https://github.com/lbildzinkas/rag-findings**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "at 512 tokens and below, \"small-to-big\" chunking won.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In rag-findings, small-to-big chunking beat section-aware chunking at 512 tokens and below.",
+   "url": "https://github.com/lbildzinkas/rag-findings**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "At 4096 and 8192 tokens, an 8-chunk cap favored large fixed windows.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In rag-findings, at 4096 and 8192 tokens an 8-chunk cap favored large fixed windows over section-aware chunking.",
+   "url": "https://github.com/lbildzinkas/rag-findings**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "small-to-big trailed section-aware by -0.0174.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Small-to-big chunking trailed section-aware chunking by -0.0174 in the rag-findings study.",
+   "url": "https://github.com/lbildzinkas/rag-findings**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Late-128: -0.0686",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In rag-findings v2, Late-128 chunking scored 0.0686 below section-aware, the largest gap among the contenders listed.",
+   "url": "https://github.com/lbildzinkas/rag-findings**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "an oracle per-question router reached 0.5552–0.5575, leaving +0.13 of headroom over section-aware.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "An oracle per-question router reached 0.5552–0.5575 in rag-findings, leaving about +0.13 headroom over section-aware chunking.",
+   "url": "https://github.com/lbildzinkas/rag-findings**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "gave 0.4497 against 0.4269, a gain of +0.0228. QASPER gained +0.0168 and NQ +0.0361.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In rag-findings, indexing chunks with document and section titles raised recall from 0.4269 to 0.4497 (+0.0228), with QASPER +0.0168 and NQ +0.0361.",
+   "url": "https://github.com/lbildzinkas/rag-findings**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "With a depth-50 rerank, the titles margin narrowed to +0.0209.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "With a depth-50 rerank, the titles margin in rag-findings narrowed to +0.0209.",
+   "url": "https://github.com/lbildzinkas/rag-findings**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "section-aware answers scored 0.1822 against 0.1193 with no retrieval.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "With a local Qwen3-8B reader on 1,000 questions, section-aware answers scored 0.1822 versus 0.1193 with no retrieval.",
+   "url": "https://github.com/lbildzinkas/rag-findings**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "at 1024 tokens section-aware packed chunks from past rank 30 for 58% of QASPER questions and 85% of NQ questions.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In rag-findings, at 1024 tokens section-aware chunking packed chunks from past rank 30 for 58% of QASPER questions and 85% of NQ questions, though the reranker only orders the top 30.",
+   "url": "https://github.com/lbildzinkas/rag-findings**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "151 FastAPI Markdown files and 773 queries generated from h2/h3 headings. Retrieval used BM25 only.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The FastAPI docs experiment used 151 Markdown files and 773 queries generated from h2/h3 headings, with BM25-only retrieval.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Heading-aware | 0.712 | 0.933 | 0.804 | 0%",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "On the FastAPI docs, heading-aware chunking reached hit@1 of 0.712 versus 0.389 for fixed 800/100 chunks.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Fixed 530/100 (size-matched control) | 0.481 | 0.766 | 0.598 | 47.5%",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Fixed 530/100 chunks (size-matched control) scored hit@1 0.481, showing chunk size explains only part of the heading-aware gain.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Heading-aware + heading path prepended | 0.785 | 0.966 | 0.859 | 0%",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Prepending the heading path to heading-aware chunks raised hit@1 to 0.785, hit@5 to 0.966 and MRR to 0.859 on the FastAPI docs.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Paragraph-packed 800 | 0.375 | 0.576 | 0.455 | 57.2%",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Paragraph-packed 800 chunking did not help on the FastAPI docs (hit@1 0.375).",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Fixed 800/100 | 0.389 | 0.611 | 0.477 | 58.8%",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Fixed 800/100 chunks crossed section boundaries 58.8% of the time, while heading-aware chunks crossed 0%.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "code-block splits fell from 7.3% (fixed 800/100) to 2.1% (heading-aware).",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Code-block splits fell from 7.3% with fixed 800/100 chunking to 2.1% with heading-aware chunking.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "The queries were section titles, which likely favors heading-aware chunking.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The FastAPI author cautions that queries were section titles, which likely favors heading-aware chunking, and only BM25 was tested.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "It recommends measuring recall@k and MRR on a golden set of 50–100 real questions.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The Nov 17 dev.to article gives no measured retrieval numbers and recommends measuring recall@k and MRR on a golden set of 50–100 real questions.",
+   "url": "https://dev.to/quantumbreakz/rag-chunking-strategies-fixed-size-by-heading-and-what-actually-changes-retrieval-quality-3k0f**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Answers that span sections can come back confidently wrong.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The dev.to chunking article warns that answers spanning sections can come back confidently wrong, e.g. returning a 30-day refund limit without the defective-item exception.",
+   "url": "https://dev.to/quantumbreakz/rag-chunking-strategies-fixed-size-by-heading-and-what-actually-changes-retrieval-quality-3k0f**",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "A chunk without its heading loses meaning, such as \"The limit is 30 days.\"",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The dev.to chunking article warns that a chunk without its heading loses meaning, such as \"The limit is 30 days.\"",
+   "url": "https://dev.to/quantumbreakz/rag-chunking-strategies-fixed-size-by-heading-and-what-actually-changes-retrieval-quality-3k0f**",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q16",
+ "render": {
+  "chars_in": 5484,
+  "chars_out": 5484,
+  "citations_mapped": 6,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "736c641df79db76e"
+}

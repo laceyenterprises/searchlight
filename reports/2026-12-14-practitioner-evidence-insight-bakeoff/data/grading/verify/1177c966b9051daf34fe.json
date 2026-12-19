@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "4da861e2064cd7a9",
+ "resolved_url": "https://lrec.elra.info/lrec2026-ws-fnp-04",
+ "url": "https://doi.org/10.63317/25dqodqmcsa4",
+ "verdicts": {
+  "Kabra et al. ran a month-long pilot of a standard RAG enterprise assistant with 55 users across support, operations, compliance, and product roles, processing about 4,000 real-world queries, to study citation faithfulness failures.": 0,
+  "Reported results: groundedness improved by 29% over baselines, hallucinations were reduced to near-zero, and document-span traceability was near-perfect.": 1,
+  "The EvidenT study defines an answer as grounded only if at least one generated citation overlaps with the expert-annotated sufficient set and no citation is hallucinated.": 0,
+  "The EvidenT study reports a 29% relative groundedness improvement for M2 with zero observed hallucinations on the evaluated set.": 0,
+  "The EvidenT study scores hallucination as a binary measure, giving 0 to any answer containing a citation that does not correspond to a retrieved document.": 0,
+  "The EvidenT study uses an LLM-as-a-judge that decomposes each answer into individual factual statements and labels each Yes, Partial, or No for whether the cited source document supports it.": 0,
+  "The EvidenT study uses human-annotated URLs sufficient to answer each test instance as the gold set, which is sufficient but not exhaustive because multiple documents may support the same answer.": 0,
+  "The EvidenT study's entailment judge is a different off-the-shelf LLM from the one generating answers, and results are reported only for the larger model M2.": 0,
+  "The authors characterize faithfulness along two dimensions: whether claims are supported by the cited source documents, and whether claims can be linked to specific verifiable spans within those sources.": 0,
+  "The authors evaluated their inference-time grounding framework in a production financial enterprise assistant using intrinsic faithfulness metrics, baseline comparisons, and real-world user feedback.": 1,
+  "The pilot deployment surfaced three failure modes in citation support: hallucinated links, citation drift (valid documents cited that did not substantiate the claims), and limited traceability.": 0,
+  "The study defines an answer as grounded if at least one generated citation overlaps with the expert-annotated sufficient set and no citation is hallucinated (all citations correspond to retrieved documents).": 0
+ },
+ "version": "insight-verify-v4"
+}

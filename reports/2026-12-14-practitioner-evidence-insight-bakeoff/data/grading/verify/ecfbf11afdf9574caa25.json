@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "b5782aff51aaf344",
+ "resolved_url": "https://nhimg.org/glossary/risk-based-routing",
+ "url": "https://nhimg.org/glossary/risk-based-routing",
+ "verdicts": {
+  "A system can be technically allowed to act while still being routed into additional checks because the risk signal is elevated.": null,
+  "An AI agent requesting production tool access is allowed to continue only after higher assurance checks.": null,
+  "An example of risk-based routing is an onboarding flow that auto-approves a standard laptop and low-risk role while routing a high-privilege finance request to a human reviewer.": null,
+  "Friction (extra checks or review) should rise only when the potential blast radius is meaningful, such as in onboarding, credential issuance, API access, and autonomous agent approvals.": null,
+  "Risk-based routing sends low-risk cases through an automated path and escalates higher-risk cases for human review.": null,
+  "Risk-based routing uses identity, behavioural, and context signals to decide whether a request stays automated or is escalated for review.": null
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,405 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 8.0,
+  "usd": 0.064
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T05:40:04.346955Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1851,
+   "chars_kept": 1869,
+   "clip": false,
+   "page_chars_delivered": 2221,
+   "page_chars_kept": 2185,
+   "page_clip": true,
+   "page_sha256_kept": "9f520a9059a26ede10f400b845e1653e6bf815ed8e67b87082e377d3e52b11c9",
+   "post_step": "fetched",
+   "published": "2026-11-03",
+   "sha256": null,
+   "sha256_kept": "fc5ffc90c6a3d1272e48bbca8cd5293996bfbd297225de48a0fb11e5832d95d8",
+   "title": "AI-Assisted Content Workflow: Human Review Gates That Matter",
+   "url": "https://www.aiexplorermedia.com/blog/assisted-content-workflow"
+  },
+  {
+   "chars_delivered": 1894,
+   "chars_kept": 1912,
+   "clip": false,
+   "page_chars_delivered": 1988,
+   "page_chars_kept": 1983,
+   "page_clip": true,
+   "page_sha256_kept": "4b730c7e2cb6969247ae7bd4cfcab12666779946c12129f590f003b27228daa9",
+   "post_step": "fetched",
+   "published": "2026-04-13",
+   "sha256": null,
+   "sha256_kept": "f871de9aa03226c12576e280586f3b528036eb9fa3d2636af74b81f84c37fa08",
+   "title": "Fact-Check by Prompt for Newsrooms",
+   "url": "https://digitalvision.cloud/fact-check-by-prompt-practical-templates-journalists-and-pub"
+  },
+  {
+   "chars_delivered": 2078,
+   "chars_kept": 2093,
+   "clip": false,
+   "page_chars_delivered": 1913,
+   "page_chars_kept": 1907,
+   "page_clip": true,
+   "page_sha256_kept": "f00eb64b826c0220f06dd1d1e513423d0092d696fcde776acb08a17ac2b09b8c",
+   "post_step": "fetched",
+   "published": "2026-06-30",
+   "sha256": null,
+   "sha256_kept": "8535cfe80cda7fa3fc69fef768e99ccbb9b9006bd776927b58c9a7d406bfee77",
+   "title": "Editorial Policies | Science Societies",
+   "url": "https://www.sciencesocieties.org/publications/journals/author-resources/editorial-policies"
+  },
+  {
+   "chars_delivered": 2007,
+   "chars_kept": 2027,
+   "clip": false,
+   "page_chars_delivered": 1843,
+   "page_chars_kept": 1840,
+   "page_clip": true,
+   "page_sha256_kept": "e1b66c33caf7674796ad9b052797bce25df0cbbfe249be4a46118619ba77e292",
+   "post_step": "fetched",
+   "published": "2026-04-01",
+   "sha256": null,
+   "sha256_kept": "0e70fcb3f90397b805360754a1b060220d31fb2340565a1a27961476bea919c4",
+   "title": "Best Practices for Human Review of AI-Generated Content 2026 - SEOBrain",
+   "url": "https://seobrain.io/blogs/best-practices-human-review-ai-generated-content-2026"
+  },
+  {
+   "chars_delivered": 1196,
+   "chars_kept": 1218,
+   "clip": false,
+   "page_chars_delivered": 1644,
+   "page_chars_kept": 1621,
+   "page_clip": true,
+   "page_sha256_kept": "0972f618ee5343e1da7f010139317cb8dc6aef0f0ea0f80fb19a4e1f5d6fd71e",
+   "post_step": "fetched",
+   "published": "2025-12-17",
+   "sha256": null,
+   "sha256_kept": "cc025f69e9f77966412531336d40eb07fd402bdeb265f8cf67e339aeb645ac80",
+   "title": "Ethical AI for Editors: Fact-Checking, Bias Controls, and Attribution - 3D Issue",
+   "url": "https://www.3dissue.com/ethical-ai-for-editors-fact-checking-bias-controls-and-attribution"
+  },
+  {
+   "chars_delivered": 1636,
+   "chars_kept": 1659,
+   "clip": false,
+   "page_chars_delivered": 1932,
+   "page_chars_kept": 1932,
+   "page_clip": false,
+   "page_sha256_kept": "8f2e7e5882b056bc4b4611359192170d2a5a1b5c9adab830c8d4c8fff4642d31",
+   "post_step": "fetched",
+   "published": "2026-08-08",
+   "sha256": null,
+   "sha256_kept": "1cb2809802b2208215dbeb7b379b6ad16d5dbd16f9b2083c18a26f4ff1af2087",
+   "title": "AI Disclosure Statement Examples & Templates — CASRAI",
+   "url": "https://casrai.org/guides/ai-disclosure-statement-examples"
+  },
+  {
+   "chars_delivered": 2263,
+   "chars_kept": 2280,
+   "clip": false,
+   "page_chars_delivered": 2223,
+   "page_chars_kept": 2212,
+   "page_clip": true,
+   "page_sha256_kept": "a3b1e648cad305913c6607c2fde1f3e1cfcb23c682ed2e0f9b5d9be12cf74dec",
+   "post_step": "fetched",
+   "published": "2026-08-26",
+   "sha256": null,
+   "sha256_kept": "1073d773e33ccc90bf379b36d210649ce8fc6b21bf6c717c940d9daa849c3e37",
+   "title": "AI Writing Tools in Editorial Workflows (2026)",
+   "url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow"
+  },
+  {
+   "chars_delivered": 1581,
+   "chars_kept": 1603,
+   "clip": false,
+   "page_chars_delivered": 1580,
+   "page_chars_kept": 1577,
+   "page_clip": true,
+   "page_sha256_kept": "8724aa597a6799b5bce20c9afd910397a1e083ed5dce8b1810efa1c2dfa1ebde",
+   "post_step": "fetched",
+   "published": "2026-10-25",
+   "sha256": null,
+   "sha256_kept": "f5f158735a836f850e2041d23c730486bd6c4e88d1108f50d0dc4d32c8b88f4c",
+   "title": "Fact-Checking Essential for Journalists in AI Era",
+   "url": "https://emergent.sh/news/fact-checking-essential-journalists-ai-era"
+  },
+  {
+   "chars_delivered": 2449,
+   "chars_kept": 2439,
+   "clip": true,
+   "page_chars_delivered": 2038,
+   "page_chars_kept": 1992,
+   "page_clip": true,
+   "page_sha256_kept": "c6dafe184cc76c013f9bd5acb2e9b672543456f46ab4345d688d18f05748b040",
+   "post_step": "fetched",
+   "published": "2026-05-08",
+   "sha256": null,
+   "sha256_kept": "3d7922e14b8f40dc2b825ab672911fdc8f5a094565d414072a468a6843282352",
+   "title": "Small AI Policy 2026: ChatGPT Disclosure",
+   "url": "https://manusights.com/blog/small-ai-policy"
+  },
+  {
+   "chars_delivered": 2028,
+   "chars_kept": 2038,
+   "clip": false,
+   "page_chars_delivered": 1714,
+   "page_chars_kept": 1703,
+   "page_clip": true,
+   "page_sha256_kept": "d5a4921a6bf37412f9024eadcaa82855644a382af06fa3262e8385a92ef6131b",
+   "post_step": "fetched",
+   "published": "2026-07-09",
+   "sha256": null,
+   "sha256_kept": "52fd3d0dcb1b5d45995fc5c2dae3a026b50d955d40772fbe7a62888c79bd0b07",
+   "title": "A Practical Editorial Workflow for AI-Assisted Writing",
+   "url": "https://www.gpthuman.org/blog/ai-assisted-writing-editorial-workflow"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 3953.1,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q02",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What human review and editor approval criteria do editorial briefs require for AI-assisted articles?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q02-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "bd9f5294eb8e46c0a3058f01718d3ea0",
+ "response": {
+  "chars": 67404,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What human review and editor approval criteria do editorial briefs require for AI-assisted articles?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What human review and editor approval criteria do editorial briefs require for AI-assisted articles?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q02-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.aiexplorermedia.com/blog/assisted-content-workflow",
+     "https://seobrain.io/blogs/best-practices-human-review-ai-generated-content-2026",
+     "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow",
+     "https://www.gpthuman.org/blog/ai-assisted-writing-editorial-workflow",
+     "https://dev.to/jeric-19/how-editorial-teams-can-review-ai-assisted-content-at-scale-3ob8",
+     "https://www.newsbolts.com/post/how-human-editors-can-review-ai-generated-news-without-slowing-down-the-newsroom",
+     "https://5star-articles.com/ai-human-editing-the-smartest-editorial-workflow-for-fast-publishable-blog-content",
+     "https://recited.io/kb/human-ai-collaboration-in-content-creation/hybrid-workflow-operations-and-business-practices/what-human-reviewed-should-mean-and-how-often-its-just-a-rubber-stamp",
+     "https://writebros.ai/resources/how-to-build-human-ai-collaborative-writing-workflows",
+     "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What fact-checking and source verification standards do editorial teams set for AI-assisted articles?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What fact-checking and source verification standards do editorial teams set for AI-assisted articles?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q02-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://digitalvision.cloud/fact-check-by-prompt-practical-templates-journalists-and-pub",
+     "https://www.3dissue.com/ethical-ai-for-editors-fact-checking-bias-controls-and-attribution",
+     "https://emergent.sh/news/fact-checking-essential-journalists-ai-era",
+     "https://www.tryvizup.com/blog/fact-checking-ai-content-google-s-2026-review-guidelines",
+     "https://rankai.ai/articles/editorial-qa-checklist-for-ai-assisted-articles",
+     "https://globaladvisoryexperts.com/editorial-policy",
+     "https://docs.civicdb.org/en/latest/about/ai-editorial-policies.html",
+     "https://www.overseeros.com/blog/ai-assisted-youtube-editorial-standards",
+     "https://globallawexperts.com/editorial-policy",
+     "https://recited.io/kb/human-ai-collaboration-in-content-creation/strengths-and-division-of-labor/editorial-fact-checking-principles-standards-and-workflow"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What disclosure or labeling requirements do editorial policies set for AI-assisted articles?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What disclosure or labeling requirements do editorial policies set for AI-assisted articles?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q02-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.sciencesocieties.org/publications/journals/author-resources/editorial-policies",
+     "https://casrai.org/guides/ai-disclosure-statement-examples",
+     "https://manusights.com/blog/small-ai-policy",
+     "https://support.jmir.org/hc/en-us/articles/13387268671771-JMIR-Publications-Editorial-Policy-on-the-use-of-generative-AI-during-manuscript-preparation",
+     "https://www.editage.com/blog/ai-in-academic-publishing-policies-disclosure-peer-review-and-researcher-compliance",
+     "https://guides.lib.purdue.edu/c.php?g=1371380&p=10135076",
+     "https://ipjournal.interpore.org/index.php/interpore/AI_Policy",
+     "https://biointerfaceresearch.com/research-ethics-policies/ai-and-generative-tools-policy",
+     "https://jsomer.org/index.php/pub/artificial_intelligence_policy",
+     "https://ai-cards.org/do-i-need-to-disclose-ai-usage"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T05:40:00.393884Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

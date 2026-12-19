@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "08a0145d930fdbb0",
+ "resolved_url": "https://testingdocs.com/differences-between-rag-and-cag/",
+ "url": "https://www.testingdocs.com/questions/differences-between-rag-and-cag",
+ "verdicts": {
+  "CAG does not perform external retrieval; it enriches the input prompt with context such as conversation history, predefined knowledge, or structured input.": 1,
+  "RAG is described as suited to fact-checking, research assistance, and answering questions with up-to-date data, whereas CAG is suited to chatbots, personalized recommendations, and structured content generation.": 1,
+  "RAG retrieves relevant information from external sources before generating an answer, which is said to improve response accuracy and factual correctness.": 1,
+  "The TestingDocs article describes RAG as retrieving relevant information from external sources before generating an answer, which it says improves response accuracy.": 1,
+  "The TestingDocs comparison states that CAG accuracy depends on the quality of the context supplied in the prompt.": 1,
+  "The TestingDocs comparison states that RAG is more accurate than CAG because it retrieves information in real time.": 1,
+  "The article says CAG needs no external data retrieval and instead uses context supplied within the input prompt.": 1,
+  "The article says RAG depends on an external knowledge base or search system, whereas CAG does not.": 1,
+  "The article says RAG is more accurate than CAG because it retrieves data in real time, but it cites no evaluation or benchmark for this.": 1,
+  "The article says RAG suits fact-checking, research assistance and questions needing up-to-date data, while CAG suits chatbots, personalized recommendations and structured content generation.": 1,
+  "The article says the accuracy of CAG, which supplies context directly in the prompt, depends on the quality of the given context.": 1
+ },
+ "version": "insight-verify-v4"
+}

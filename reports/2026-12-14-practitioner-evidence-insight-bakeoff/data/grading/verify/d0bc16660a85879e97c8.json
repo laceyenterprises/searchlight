@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "1b06d7ca8490408b",
+ "resolved_url": "https://kompassify.com/blog/developer-onboarding-guide",
+ "url": "https://kompassify.com/blog/developer-onboarding-guide",
+ "verdicts": {
+  "Empty doc searches, meaning search terms returning nothing useful, are described as a cheap roadmap input.": 1,
+  "First-hour error mix, the top error codes on keys under one hour old, serves as a pre-ranked onboarding backlog.": 1,
+  "Integration to production rate measures new integrations reaching live traffic within 30 days.": 1,
+  "Signup to first call rate measures the share of new keys that ever make a successful request, showing how many evaluators are lost after receiving credentials.": 1,
+  "The article names time to first successful call, the median elapsed time from a developer arriving at the docs to receiving their first non-error response, as its key onboarding metric.": 1,
+  "The article recommends a target of under ten minutes for a simple endpoint, measured from first docs visit rather than from key creation.": 1
+ },
+ "version": "insight-verify-v4"
+}

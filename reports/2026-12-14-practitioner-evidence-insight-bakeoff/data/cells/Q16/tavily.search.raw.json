@@ -1,0 +1,174 @@
+{
+ "arm_id": "tavily.search.raw",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.016
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:41:04.470250Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 21713,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-09",
+   "sha256": null,
+   "sha256_kept": "8f5b524d28e9edeaa6572a73a8d098d6f16ab6d5d4302b145aed7260112af3ba",
+   "title": "Summarizing \"Does Document Structure Help Dense Retrieval? A Placebo-Controlled Ablation of Four Mechanisms Across Two Corpora\": A Hamsterdam Research Post - Ethan Lazuk",
+   "url": "https://ethanlazuk.com/blog/summarizing-does-document-structure-help-dense-retrieval-hamsterdam-research"
+  },
+  {
+   "chars_delivered": 21977,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-11-20",
+   "sha256": null,
+   "sha256_kept": "62a632153d7021a71d27359445e572834e7cd66f496fba2dfda331b53522d268",
+   "title": "Enterprise RAG Knowledge Architecture: 7 Components | Monterail blog",
+   "url": "https://www.monterail.com/blog/enterprise-rag-knowledge-architecture"
+  },
+  {
+   "chars_delivered": 11431,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-24",
+   "sha256": null,
+   "sha256_kept": "21270ae8af948fbb4c9a03c141da02e8156f39c343bfc8530da23b96978e5b3d",
+   "title": "Structure-Aware Semantic Chunking with Title-Chain Prefixes:A 1600-Query Evaluation and the Measurement Trap in Text-Transform Ablations",
+   "url": "https://arxiv.org/html/2608.00824v1"
+  },
+  {
+   "chars_delivered": 30933,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-02-25",
+   "sha256": null,
+   "sha256_kept": "646fcc963be15fae005adb954ce4515b6adbf74fa0dfd4aa124eb1335bbed3cb",
+   "title": "Improving RAG accuracy: 10 techniques that actually work",
+   "url": "https://redis.io/blog/10-techniques-to-improve-rag-accuracy"
+  },
+  {
+   "chars_delivered": 34989,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-25",
+   "sha256": null,
+   "sha256_kept": "017168c997ef7592f9d62afcec81d67f02f4a516b1538ee9f8a89d9e0471688d",
+   "title": "How Your Heading Structure Determines What LLMs Quote From Your Site | Signal",
+   "url": "https://www.readsignal.io/article/heading-structure-chunking-llm-retrieval-optimization-2026"
+  },
+  {
+   "chars_delivered": 28623,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-21",
+   "sha256": null,
+   "sha256_kept": "6e5536c8f50a9fa1d9d0efa18462ec1995c97a5bf3e1731ba9df8913eec0be50",
+   "title": "How to Write Knowledge Base Articles That Stay Current",
+   "url": "https://www.happysupport.ai/en/blog/how-to-write-knowledge-base-articles"
+  },
+  {
+   "chars_delivered": 65914,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-29",
+   "sha256": null,
+   "sha256_kept": "f077f5abdd459347299313e718115f5137f8134beffd32d79d7d9242eb247732",
+   "title": "Three Sides of Retrieval: Factorial Evidence for Document-Side, Query-Side, and Answer-Side Complementarity in RAG",
+   "url": "https://arxiv.org/pdf/2607.24781"
+  },
+  {
+   "chars_delivered": 36333,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-07",
+   "sha256": null,
+   "sha256_kept": "eb56ea162f40086c41311a52e38ac447d3d90601146fdde792b83a6117549074",
+   "title": "RAG Chunking Strategies: Types, Sizes & Best Fit",
+   "url": "https://customgpt.ai/rag-chunking-strategies"
+  },
+  {
+   "chars_delivered": 10574,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-30",
+   "sha256": null,
+   "sha256_kept": "189cf814d9e3a8643ab1fafd790c3bb24da4cbd14f10580ba45c6f26613149e4",
+   "title": "Chunking Strategies for Amazon Bedrock Knowledge Bases | AWS Builder Center",
+   "url": "https://builder.aws.com/content/3IcXVXaS3xrA1NbAjG1PiPynNww/chunking-strategies-for-amazon-bedrock-knowledge-bases"
+  },
+  {
+   "chars_delivered": 11654,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-02",
+   "sha256": null,
+   "sha256_kept": "fbb70b4993e0a95dee8c00733abcaaf8de50f5589abcefa3fabd6e3495f17a0b",
+   "title": "Structuring knowledge articles for Talkdesk AI retrieval – Knowledge Base",
+   "url": "https://support.talkdesk.com/hc/en-us/articles/59547665885851-Structuring-knowledge-articles-for-Talkdesk-AI-retrieval"
+  }
+ ],
+ "latency_ms": 2712.2,
+ "notices": null,
+ "profile_sha256": "a676f6ea1b4df4ac6b8e3976dc0b750ae005f85fa5f04505077272673b18cca8",
+ "question_id": "Q16",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": "markdown",
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What measured effect does splitting knowledge-base articles by section heading have on retrieval accuracy?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.raw-Q16-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "8d3134489f664b12aff081c0279e5e9a",
+ "response": {
+  "chars": 282451,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:41:01.758025Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

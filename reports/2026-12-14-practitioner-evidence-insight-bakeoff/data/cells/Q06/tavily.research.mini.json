@@ -1,0 +1,72 @@
+{
+ "arm_id": "tavily.research.mini",
+ "async_run_handle": "be4d7f8d-23ad-4f63-be13-68c63166c4e1",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 46.0,
+  "usage": [
+   {
+    "request": {
+     "model": "mini",
+     "path": "/research"
+    },
+    "response": {
+     "model": "mini",
+     "status": "completed",
+     "usage": {
+      "credits": 46
+     }
+    }
+   }
+  ],
+  "usd": 0.368
+ },
+ "date": "2026-12-14",
+ "ended_at": "2026-12-14T07:56:11.699082Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [],
+ "latency_ms": 50941.9,
+ "notices": null,
+ "profile_sha256": "bc249f62192e419e01866ad55e82b4337dd45297fb49f32e93a076804edf1cf1",
+ "question_id": "Q06",
+ "request": {
+  "body": {
+   "citation_format": "numbered",
+   "input": "Research question: What have engineering blog teams reported about readership after changing their publishing cadence?\n\nSearch the web as needed and read primary sources such as engineering posts, documentation, talks, papers, filings, and code. Use credible independent reporting where it adds evidence. Run further searches to investigate material gaps or conflicting evidence. Look for specific facts that answer the question, including mechanisms, components, design decisions, measured results, and reported problems or failure modes. Report every distinct supported finding with enough context to verify it against its cited page. Identify who or what it concerns, what happened or how it works, when it applies, and any relevant numbers with their units. Cite the URL of the page that supports each finding. Say when a detail is not publicly disclosed.\n\nOnly use sources published on or after 2024-12-14.",
+   "model": "mini",
+   "output_length": "long",
+   "stream": false
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.research.mini-Q06-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/research"
+ },
+ "reservation_id": "81e1d30092c54ad093f0a739792eb881",
+ "response": {
+  "chars": 18042,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:55:20.756854Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "submission_accepted": true,
+ "vendor_stop": {
+  "status": "completed"
+ },
+ "version": "insight-run-v6",
+ "warnings": []
+}

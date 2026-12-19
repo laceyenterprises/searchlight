@@ -1,0 +1,150 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "09a77a8cb5e532bc",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "The study was a 3×2×2 mixed factorial experiment with 40 participants.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The Prajod et al. study (arXiv 2601.09620) used a 3×2×2 mixed factorial design with 40 participants, varying disclosure level (none, one-line, detailed), news type (politics or lifestyle), and AI involvement (low or high).",
+   "url": "https://arxiv.org/abs/2601.09620",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Questionnaire scores and subscription rates fell only for detailed disclosures. One-line disclosures did not show the drop.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Prajod et al. study, questionnaire trust scores and subscription rates fell only for detailed AI disclosures, not for one-line disclosures.",
+   "url": "https://arxiv.org/abs/2601.09620",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This increased for both one-line and detailed disclosures. The increase was stronger for detailed ones.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Prajod et al. study, source-checking increased for both one-line and detailed disclosures, more strongly for detailed ones.",
+   "url": "https://arxiv.org/abs/2601.09620",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Source-checking was driven mainly by interest in the topic, then by trust. Subscription decisions were driven mainly by trust.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Prajod et al. study, source-checking was driven mainly by topic interest and then trust, while subscription decisions were driven mainly by trust.",
+   "url": "https://arxiv.org/abs/2601.09620",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "About two-thirds of participants preferred detailed disclosures. Most of those who preferred one-line disclosures wanted detail-on-demand.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "About two-thirds of participants in the Prajod et al. study preferred detailed disclosures, and most who preferred one-line disclosures wanted detail-on-demand.",
+   "url": "https://arxiv.org/abs/2601.09620",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Not all AI disclosures produce a \"transparency dilemma.\" The authors describe a trade-off between readers' desire for transparency and their trust in AI-assisted news.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The authors of arXiv 2601.09620 conclude that not all AI disclosures produce a transparency dilemma, describing a trade-off between readers' desire for transparency and their trust in AI-assisted news.",
+   "url": "https://arxiv.org/abs/2601.09620",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "One-line disclosures produced significantly longer fixation durations and more saccades. The effect was strongest for AI-edited content. Detailed disclosures did not add attentional burden.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The gaze study (arXiv 2605.14999) found one-line AI disclosures produced significantly longer fixation durations and more saccades, strongest for AI-edited content, while detailed disclosures added no attentional burden.",
+   "url": "https://arxiv.org/abs/2605.14999",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "NASA-TLX scores and pupil diameter did not differ significantly across conditions.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The gaze study found NASA-TLX scores and pupil diameter did not differ significantly across disclosure conditions.",
+   "url": "https://arxiv.org/abs/2605.14999",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a one-line label signals AI use without resolving readers' curiosity, which may prompt closer scrutiny.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The gaze study authors, using Information-Gap Theory, suggest a one-line label signals AI use without resolving curiosity, which may prompt closer scrutiny.",
+   "url": "https://arxiv.org/abs/2605.14999",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Interviews showed a strong preference for detailed or detail-on-demand designs.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Interviews in the gaze study showed a strong preference for detailed or detail-on-demand disclosure designs, and the authors propose gaze-informed adaptive disclosure interfaces.",
+   "url": "https://arxiv.org/abs/2605.14999",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This was also a 3×2×2 mixed factorial study.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The gaze study (arXiv 2605.14999) was a 3×2×2 mixed factorial study using NASA-TLX, eye-tracking, and interviews, varying disclosure detail, news type, and AI role (editing or partial content generation).",
+   "url": "https://arxiv.org/abs/2605.14999",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The abstract cites an existing controlled experiment with 34 news readers.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The CHIWORK '26 position paper (arXiv 2606.11116) cites a controlled experiment with 34 news readers, in which detailed disclosures created a transparency dilemma and lowered trust.",
+   "url": "https://arxiv.org/abs/2606.11116",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These avoid the trust drop but leave an information gap. Readers must look for signs of AI use themselves.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The position paper says one-line AI labels avoid the trust drop but leave an information gap, requiring readers to look for signs of AI use themselves.",
+   "url": "https://arxiv.org/abs/2606.11116",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They also risk becoming dark patterns, where readers scroll past them and feel informed without being informed.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The position paper warns detailed disclosures risk becoming dark patterns, where readers scroll past them and feel informed without being informed.",
+   "url": "https://arxiv.org/abs/2606.11116",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Readers do not reject transparency. They proposed detail-on-demand interactions, proportional AI-ratio visualizations, outlet-level signals, and explicit \"no AI\" labels.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Readers in the cited experiment proposed detail-on-demand interactions, proportional AI-ratio visualizations, outlet-level signals, and explicit 'no AI' labels rather than rejecting transparency.",
+   "url": "https://arxiv.org/abs/2606.11116",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q05",
+ "render": {
+  "chars_in": 4181,
+  "chars_out": 4181,
+  "citations_mapped": 6,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "67694a31d9c4124c"
+}

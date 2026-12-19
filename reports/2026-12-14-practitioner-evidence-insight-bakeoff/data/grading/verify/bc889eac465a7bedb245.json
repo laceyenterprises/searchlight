@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "7283081c61c88bc8",
+ "resolved_url": "https://www.eesel.ai/blog/zendesk-ai-agent-testing",
+ "url": "https://www.eesel.ai/blog/zendesk-ai-agent-testing",
+ "verdicts": {
+  "Zendesk's example of 75% versus 68% automated resolution on 49 and 45 conversations was still inconclusive.": 1,
+  "Zendesk's generative-procedure A/B tests split live traffic 50/50 between a live control procedure and a draft variant, for up to 375 conversations, using automated resolution rate as the metric.": 1
+ },
+ "version": "insight-verify-v4"
+}

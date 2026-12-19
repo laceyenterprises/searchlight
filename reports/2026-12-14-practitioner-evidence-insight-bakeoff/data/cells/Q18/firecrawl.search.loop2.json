@@ -1,0 +1,414 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 35.0,
+  "usd": 0.02905
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.2,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:48:52.150585Z",
+ "error_class": null,
+ "gap_call": {
+  "cost": {
+   "basis": "subscription",
+   "usd": 0.0
+  },
+  "model": "claude-sonnet-5-5",
+  "model_calls": 1,
+  "queries": [
+   "CDC or webhook triggered re-embedding and vector index update when source documents change in RAG pipeline for AI agents",
+   "detect stale RAG knowledge base content using low-confidence answers, user feedback, and evaluation regression monitoring for agents"
+  ],
+  "status": "ok",
+  "usage": {
+   "cache_write": 4840,
+   "cache_write_1h": 0,
+   "cache_write_5m": 4840,
+   "cached_input": 649,
+   "input": 4842,
+   "output": 91,
+   "reasoning": 0,
+   "total_billable": 5582
+  }
+ },
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 17030,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "f4dd75d1aa22b83597509e199647dc8be3f9fdffcbdd9ad4dcd6fb93c3629cca",
+   "title": "Why my Copilot Agent in Teams is not using my new knowledge source ...",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5789868/why-my-copilot-agent-in-teams-is-not-using-my-new"
+  },
+  {
+   "chars_delivered": 33479,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "1e0a024a76a23adc93c6418491ba58c57e04710c27e3ac6d0e432fa9204f7d8d",
+   "title": "Add knowledge sources to an agent in Agent Builder",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge"
+  },
+  {
+   "chars_delivered": 9527,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "3d4b0ebd85b4363da3f2cc6c39a423ca8d3e4500b1292ca0dc06d6a05d8aba17",
+   "title": "Auto Refresh for Knowledge Base Trained Links",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000006539-auto-refresh-of-knowledge-base-trained-links"
+  },
+  {
+   "chars_delivered": 22676,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "d7d555d486ea75b976da69dc2e8449d52fda6f35de73f389129d25a84861d251",
+   "title": "AI knowledge base: 7 steps to fix wrong answers - Rezolve.ai",
+   "url": "https://www.rezolve.ai/blog/ai-knowledge-base-what-actually-breaks-ai-answers-and-how-to-fix-it"
+  },
+  {
+   "chars_delivered": 19575,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "5293417cc86101a12becd604f02bf27fe5d1f553b44c1a654a4a1d1b71674760",
+   "title": "How to Keep Your Knowledge Base Up to Date Automatically",
+   "url": "https://ferndesk.com/blog/how-to-keep-knowledge-base-up-to-date-automatically"
+  },
+  {
+   "chars_delivered": 34674,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-13",
+   "sha256": null,
+   "sha256_kept": "9121a05cd70f1c06f3c7fe5b32eb4d1871d2054eaf3d1a6ae11cad2c3fd1b7a7",
+   "title": "What Is a Knowledge Base? Types, Examples & How to Build",
+   "url": "https://pluno.ai/blog/knowledge-base"
+  },
+  {
+   "chars_delivered": 27965,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "f4e2c64690d1804508c557e61a64fb8cec868cb38131746cc4059fb1dac6b5b7",
+   "title": "What Is an Agent Knowledge Base? How To Build It (and Why You Need ...",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one"
+  },
+  {
+   "chars_delivered": 28108,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "c3960f3e8bf745bbc294459961936462d689d2f6720dc09576cefff2783c2934",
+   "title": "AI Agent Knowledge Base Management Guide for 2026",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/"
+  },
+  {
+   "chars_delivered": 24338,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-06",
+   "sha256": null,
+   "sha256_kept": "9111134c85cb14cf68de0c1f2dba5eae1ef8d84f3e8c0ef519b56c04a301f4d8",
+   "title": "Self-Updating Knowledge Base: How to Keep Documentation Up to Date",
+   "url": "https://www.dewstack.com/blog/self-updating-knowledge-base"
+  },
+  {
+   "chars_delivered": 23480,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "2ad4430360ffd5aec54d3a602c73576af52be7692ab357c5da8abd8a6cf31ee9",
+   "title": "What to Fix Before You Deploy an AI Agent on Your Knowledge Base",
+   "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 17434.9,
+ "notices": null,
+ "post_step_calls": 0,
+ "profile_sha256": "15f8aa1cf894c300cdd1d16e7b903d204aa07d66565600cbd8904c5604a26a5b",
+ "question_id": "Q18",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What triggers have teams documented for refreshing stale knowledge-base content supplied to agents?",
+   "scrapeOptions": {
+    "formats": [
+     {
+      "type": "markdown"
+     }
+    ],
+    "onlyMainContent": true,
+    "parsers": [
+     {
+      "maxPages": 10,
+      "type": "pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "09aedcd44cff497989c966b2d12a3783",
+ "response": {
+  "chars": 1715995,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 12.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 12
+       }
+      }
+     ],
+     "usd": 0.00996
+    },
+    "error_class": null,
+    "query": "What triggers have teams documented for refreshing stale knowledge-base content supplied to agents?",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "What triggers have teams documented for refreshing stale knowledge-base content supplied to agents?",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://learn.microsoft.com/en-us/answers/questions/5789868/why-my-copilot-agent-in-teams-is-not-using-my-new",
+     "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+     "https://help.gohighlevel.com/support/solutions/articles/155000006539-auto-refresh-of-knowledge-base-trained-links",
+     "https://www.rezolve.ai/blog/ai-knowledge-base-what-actually-breaks-ai-answers-and-how-to-fix-it",
+     "https://ferndesk.com/blog/how-to-keep-knowledge-base-up-to-date-automatically",
+     "https://pluno.ai/blog/knowledge-base",
+     "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+     "https://fast.io/resources/ai-agent-knowledge-base-management/",
+     "https://www.dewstack.com/blog/self-updating-knowledge-base",
+     "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/"
+    ],
+    "status": "ok"
+   }
+  ],
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 12.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 12
+       }
+      }
+     ],
+     "usd": 0.00996
+    },
+    "error_class": null,
+    "query": "CDC or webhook triggered re-embedding and vector index update when source documents change in RAG pipeline for AI agents",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "CDC or webhook triggered re-embedding and vector index update when source documents change in RAG pipeline for AI agents",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://medium.com/@diwakarkumar_18755/building-a-production-grade-data-ingestion-pipeline-for-rag-systems-43a9245a4a4b",
+     "https://algomaster.io/learn/genai-system-design-interviews/rag-and-retrieval",
+     "https://www.linkedin.com/pulse/system-design-rag-ingestion-layer-avani-chaskar-vqrgc",
+     "https://www.agent-context.org/guides/how-to-set-up-an-embedding-refresh-pipeline-that-never-goes-stale",
+     "https://skyvia.com/blog/rag-pipeline/",
+     "https://www.domo.com/glossary/rag-pipelines",
+     "https://www.mindstudio.ai/blog/what-is-rag",
+     "https://desiarchitect.com/all-about-rag/",
+     "https://aicertguides.com/ccar-p/learn/3-integration/3-5-rag-pipeline-design",
+     "https://www.progress.com/blogs/what-is-a-rag-pipeline--the-four-stages-explained"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 11.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 11
+       }
+      }
+     ],
+     "usd": 0.00913
+    },
+    "error_class": null,
+    "query": "detect stale RAG knowledge base content using low-confidence answers, user feedback, and evaluation regression monitoring for agents",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "detect stale RAG knowledge base content using low-confidence answers, user feedback, and evaluation regression monitoring for agents",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://www.confident-ai.com/knowledge-base/guides/rag-evaluation",
+     "https://www.sweet.security/agent-security/rag-poisoning",
+     "https://www.reddit.com/r/LLMDevs/comments/1xrsz8w/what_evals_actually_caught_real_problems_in_your/",
+     "https://qaskills.sh/blog/rag-evaluation-metrics-complete-2026",
+     "https://medium.com/@synfinitydynamics/5-practical-challenges-of-rag-and-their-mitigation-ideas-c7ab7e6b4fcc",
+     "https://www.linkedin.com/posts/shivam-patel-025b421a1_generativeai-agenticai-rag-activity-7526852590366707712-I3wB",
+     "https://atlan.com/know/rag-accuracy-problems/",
+     "https://link.springer.com/article/10.1007/s41019-025-00335-5",
+     "https://www.dataiku.com/blog/llm-output-quality-monitoring",
+     "https://fluence.ai/blog/llm-evaluation-framework/"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:48:34.715634Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

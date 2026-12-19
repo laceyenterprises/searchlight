@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "8c3b8cec4ddfb0bc",
+ "resolved_url": "https://www.ap.org/the-definitive-source/announcements/ap-updates-newsroom-standards-for-artificial-intelligence/",
+ "url": "https://www.ap.org/the-definitive-source/announcements/ap-updates-newsroom-standards-for-artificial-intelligence/",
+ "verdicts": {
+  "AP assigns prepublication review and editing of AI output to AP journalists, who retain verification, editorial judgment, and accountability.": 1,
+  "AP requires AI-generated or manipulated material in its journalism to be clearly identified and presented in context.": 1,
+  "AP requires journalists to review and edit generated output before publication and establish disclosure when generative AI plays a material role.": 1,
+  "AP states that AI does not replace reporting, sourcing, editorial judgment, or verification, and prohibits generative AI from creating, altering, or enhancing news photography.": 1,
+  "The AP requires its journalists to review and edit AI output in every approved use case before publication.": 1
+ },
+ "version": "insight-verify-v4"
+}

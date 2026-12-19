@@ -1,0 +1,14 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "e503988fa4266d2d",
+ "resolved_url": "https://exa.ai/library/podcast/3zf5g88srns/episode/c29jx1bkt88",
+ "url": "https://exa.ai/library/podcast/3zf5g88srns/episode/c29jx1bkt88",
+ "verdicts": {
+  "In the 2026 Stack Overflow Developer Survey, 51% of respondents currently use AI for documenting code, up from 33% the previous year.": null,
+  "In the 2026 Stack Overflow Developer Survey, 51% of those learning to code for AI said they use AI tools to learn to code for AI.": null,
+  "In the 2026 Stack Overflow Developer Survey, 53% of users reported using AI tools to learn to code.": null,
+  "In the 2026 Stack Overflow Developer Survey, among respondents learning to code or learning anew, technical documentation was a typical learning resource.": null,
+  "When deciding what to learn next, 44% of Stack Overflow 2026 survey respondents cited coworkers and peers as their source.": null
+ },
+ "version": "insight-verify-v4"
+}

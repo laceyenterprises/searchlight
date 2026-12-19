@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "a3c7128ac4b036a8",
+ "resolved_url": "https://clawli.ai/blog/stop-posting-daily",
+ "url": "https://clawli.ai/blog/stop-posting-daily",
+ "verdicts": {
+  "After TechTide AI reduced its posting cadence, comments per post roughly doubled.": 1,
+  "TechTide AI (Alex Cinovoj) reported that cutting its own LinkedIn cadence from five posts a week to two dropped total impressions about 20% in month one, with recovery by month three.": 1,
+  "TechTide AI reported that inbound conversations increased after the cadence cut, and their quality shifted toward more substantive replies.": 1,
+  "The author reports that two well-evidenced posts a week beat five observations on every metric TechTide AI tracks.": 1,
+  "The blog says total impressions usually dip for a few weeks after posting less, then recover as engagement quality rises.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "c9044f9ebed34398",
+ "resolved_url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+ "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured",
+ "verdicts": {
+  "A size-matched fixed-chunk control (530/100, avg 516 chars) reached only hit@5 0.766 versus 0.933 for heading-aware chunks of similar size (534 chars), so section boundaries, not just chunk size, explain much of the gain.": 1,
+  "Fixed 800/100 chunks crossed a section boundary 58.8% of the time, while heading-aware chunks crossed 0.0%.": 1,
+  "Fixed 800/100 chunks crossed a section boundary 58.8% of the time, while heading-aware chunks crossed sections 0.0% of the time.": 1,
+  "Heading-aware chunks of about the same average size as a size-matched fixed-size control scored hit@5 0.93 versus 0.77 for the control, so section-boundary respect, not size alone, explains much of the gain.": 1,
+  "In RecallRun's FastAPI docs benchmark, heading-aware chunking raised hit@1 from 0.39 (fixed 800/100 chunks) to 0.71, and hit@5 to 0.933 from 0.611.": 1,
+  "On the FastAPI docs benchmark, heading-aware chunking (split at headings, then paragraph-pack) raised BM25 hit@1 from 0.39 to 0.71 versus fixed-size 800/100 chunks.": 1,
+  "Paragraph-packed 800 chunking alone did not help: it scored hit@1 0.375 and crossed sections 57.2% of the time, though it reduced split code blocks to 3.6% from 7.3%.": 1,
+  "Paragraph-packed 800 chunking did not help retrieval: its chunks crossed sections 57.2% of the time and scored hit@1 0.375, though it halved broken code blocks.": 1,
+  "Prepending the heading path (Page title > Section > Subsection) to indexed heading-aware chunks raised hit@1 further to 0.785, with hit@5 0.966 and MRR 0.859.": 1,
+  "Prepending the heading path (Page title > Section > Subsection) to the indexed text of heading-aware chunks raised hit@1 further to 0.79 (0.785), hit@5 to 0.966 and MRR to 0.859.": 1,
+  "Smaller fixed-size chunks (530/100) also improved over fixed 800/100, with hit@5 rising from 0.61 to 0.77, showing part of the gain is chunk size.": 1,
+  "The author cautions that using headings as queries favors heading-aware chunking, so gaps with real user questions are expected to be smaller, though the direction should hold.": 1,
+  "The benchmark used 151 FastAPI Markdown docs, 773 heading-derived queries, and BM25 retrieval, with a hit defined as a chunk at least half inside the target section.": 1
+ },
+ "version": "insight-verify-v4"
+}

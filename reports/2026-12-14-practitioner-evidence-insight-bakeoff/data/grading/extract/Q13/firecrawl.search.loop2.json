@@ -1,0 +1,547 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "cell_sha": "d9d5f9ecd8549128",
+ "claims": [
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Understanding of their business challenges (85%)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Hidden B2B buyers rank a vendor's understanding of their business challenges as a top factor, cited by 85% of them.",
+   "url": "https://www.edelman.com/insights/hidden-buyer-b2b",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Credibility depends on respondent fit, neutral questions, transparent methodology, careful analysis, and a useful narrative.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The TrendCandy guide says credibility of a thought leadership survey report depends on respondent fit, neutral questions, transparent methodology, careful analysis, and a useful narrative.",
+   "url": "https://www.trendcandy.io/blog/thought-leadership-survey-report-b2b-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "66% of buyers trust third-party review sites more than they did last year.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the UserEvidence survey, 66% of B2B buyers said they trust third-party review sites more than they did the year before.",
+   "url": "https://userevidence.com/report/the-evidence-gap-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "55% named strong research and data as a mark of the highest-quality thought leadership, ahead of helping them understand their business challenges (44%) and concrete guidance and case studies (43%)",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In the 2024 Edelman-LinkedIn report, 55% of decision-makers named strong research and data as a mark of the highest-quality thought leadership, ahead of understanding business challenges (44%) and concrete guidance and case studies (43%).",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "According to the 2025 Edelman-LinkedIn B2B Thought Leadership Impact Report, 91% of hidden decision-makers value thought leadership that helps them uncover challenges or opportunities they had not rec",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "According to the 2025 Edelman-LinkedIn B2B Thought Leadership Impact Report, 91% of hidden decision-makers value thought leadership that helps them uncover challenges or opportunities they had not recognized.",
+   "url": "https://directiveconsulting.com/blog/b2b-thought-leadership-research-foundation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "97% of B2B marketers say thought leadership is critical to full-funnel success.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The State of B2B Thought Leadership in 2026 report, based on a survey of 797 senior B2B marketers, found that 97% say thought leadership is critical to full-funnel success.",
+   "url": "https://www.linkedin.com/posts/leeodden_thought-leadership-has-long-been-a-staple-activity-7426745944395767808-BMIe",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Ninety-six percent of buyers say they stay current on solutions relevant to their careers even when they are not actively evaluating a purchase.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The 6sense source does not report which kinds of evidence make thought leadership credible; it instead reports that 96% of B2B buyers stay current on relevant solutions and vendors even when not actively evaluating a purchase.",
+   "url": "https://6sense.com/science-of-b2b/the-never-ending-journey",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "According to research from Sopro, 52% of B2B buyers cite peer recommendations as their most influential information source.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Sopro research found that 52% of B2B buyers cite peer recommendations as their most influential information source.",
+   "url": "https://www.geisheker.com/b2b-buyer-journey-13-touchpoint-rule/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "76% of B2B marketers rate LinkedIn the most effective thought leadership channel, ahead of email newsletters (54%) and events or webinars (52%)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source does not say which kinds of evidence make thought leadership credible; it only reports channel effectiveness and reading habits, with 76% of B2B marketers rating LinkedIn the most effective thought leadership channel.",
+   "url": "https://kiin.co/research/b2b-marketing-statistics",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the majority of senior B2B buyers use thought leadership content to vet potential vendors",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The LinkedIn-Edelman B2B Thought Leadership Impact Study finds that the majority of senior B2B buyers use thought leadership content to vet potential vendors.",
+   "url": "https://iresearchservices.com/blog/why-thought-leadership-is-critical-for-b2b-sales-success-in-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Domain expertise (74%)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "74% of hidden buyers cite domain expertise as a factor they prioritize in a vendor.",
+   "url": "https://www.edelman.com/insights/hidden-buyer-b2b",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Defined decision-makers who represent the intended market.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The TrendCandy guide says a strong approach to respondent fit uses defined decision-makers who represent the intended market, rather than an unclear audience unconnected to the business question.",
+   "url": "https://www.trendcandy.io/blog/thought-leadership-survey-report-b2b-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "68% say they trust vendor data either “completely” (34%) or “more often than not” (34%)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The UserEvidence survey found 68% of buyers trust vendor data either completely (34%) or more often than not (34%), yet they still look for external validation.",
+   "url": "https://userevidence.com/report/the-evidence-gap-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "more than 70% of executives rank originality, a unique perspective and proprietary data as key to quality",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In GTLI's study, more than 70% of executives rank originality, a unique perspective and proprietary data as key to thought leadership quality.",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Another 86% prefer ideas that challenge their assumptions.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "According to the 2025 Edelman-LinkedIn B2B Thought Leadership Impact Report, 86% of hidden decision-makers prefer ideas that challenge their assumptions.",
+   "url": "https://directiveconsulting.com/blog/b2b-thought-leadership-research-foundation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Original research and data-informed insights give structure to thought leadership, grounding it in something more durable than opinion.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Per the TopRank Marketing post, original research and data-informed insights are a way top-performing B2B marketers build credibility, grounding thought leadership in something more durable than opinion.",
+   "url": "https://www.linkedin.com/posts/leeodden_thought-leadership-has-long-been-a-staple-activity-7426745944395767808-BMIe",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "71% say their opinions about the vendors within the categories they monitor changed somewhat or significantly during this out-of-market period.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "6sense found that 71% of buyers say their opinions about vendors in the categories they monitor changed somewhat or significantly during the out-of-market period.",
+   "url": "https://6sense.com/science-of-b2b/the-never-ending-journey",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "generative AI and conversational search have overtaken vendor websites, product experts, and sales as the information source buyers name as most meaningful",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Forrester's Buyers' Journey Survey 2025 found that generative AI and conversational search are named by buyers as a more meaningful information source than vendor websites, product experts, or sales.",
+   "url": "https://www.geisheker.com/b2b-buyer-journey-13-touchpoint-rule/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Decision makers who read thought leadership for more than an hour a week | **64%** (54% in 2021)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "According to Edelman and LinkedIn (2025), 64% of decision makers read thought leadership for more than an hour a week, up from 54% in 2021.",
+   "url": "https://kiin.co/research/b2b-marketing-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "49% of B2B buyers thought less of a company after reading poor thought leadership content from them",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "An Edelman and LinkedIn study found that 49% of B2B buyers thought less of a company after reading poor thought leadership content from it.",
+   "url": "https://iresearchservices.com/blog/why-thought-leadership-is-critical-for-b2b-sales-success-in-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Understanding of industry trends (76%)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "76% of hidden buyers prioritize a vendor's understanding of industry trends over simply being the safest choice.",
+   "url": "https://www.edelman.com/insights/hidden-buyer-b2b",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Transparent methodology, careful analysis, and qualified conclusions.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The TrendCandy guide says strong data quality means transparent methodology, careful analysis, and qualified conclusions, rather than unexplained samples, selective statistics, or overextended claims.",
+   "url": "https://www.trendcandy.io/blog/thought-leadership-survey-report-b2b-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Analyst reports may still top the trust list, but the gap is slim. Third-party reviews (-3 points YoY) and peer recommendations (-6 points YoY) are right behind.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Analyst reports still top the buyer trust list, with third-party reviews (-3 points YoY) and peer recommendations (-6 points YoY) close behind.",
+   "url": "https://userevidence.com/report/the-evidence-gap-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "86% of hidden decision-makers prefer ideas that challenge their assumptions, and 91% say the best work surfaces a need they had missed",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In the 2025 Edelman-LinkedIn report, 86% of hidden decision-makers prefer thought leadership ideas that challenge their assumptions.",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Proprietary evidence creates defensibility. Your point of view becomes harder to dismiss when buyers can inspect the evidence behind it.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The article argues that proprietary evidence (surveys, platform data, customer evidence, operating benchmarks) gives buyers something they can inspect, which makes a point of view harder to dismiss.",
+   "url": "https://directiveconsulting.com/blog/b2b-thought-leadership-research-foundation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fortify credibility with evidence buyers can stand behind",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Top-performing B2B marketers use evidence buyers can stand behind to fortify credibility.",
+   "url": "https://www.linkedin.com/posts/leeodden_thought-leadership-has-long-been-a-staple-activity-7426745944395767808-BMIe",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "an estimated 60% of a company’s ideal customer profile account set is out-of-market but still in-category",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "6sense estimates that about 60% of a company's ideal customer profile account set is out-of-market but still in-category, following vendors and forming or revising opinions.",
+   "url": "https://6sense.com/science-of-b2b/the-never-ending-journey",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "94% of B2B buyers now use AI in their buying process, up from 89% the prior year",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Forrester's Buyers' Journey Survey 2025 found that 94% of B2B buyers use AI in their buying process, up from 89% the prior year.",
+   "url": "https://www.geisheker.com/b2b-buyer-journey-13-touchpoint-rule/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hidden buyers with little or no contact with sales | 71%",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Edelman and LinkedIn (2025) found 71% of hidden buyers have little or no contact with sales.",
+   "url": "https://kiin.co/research/b2b-marketing-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "hidden buyers actively discover, consume, and evaluate thought leadership, and that strong thought leadership makes them more receptive to a company’s outreach",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Edelman and LinkedIn's 2025 B2B Thought Leadership Impact Report found that hidden buyers actively discover, consume, and evaluate thought leadership, and that strong thought leadership makes them more receptive to a company's outreach.",
+   "url": "https://iresearchservices.com/blog/why-thought-leadership-is-critical-for-b2b-sales-success-in-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "64% trust thought leadership more than product sheets or brochures when assessing capabilities",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "64% of hidden buyers trust thought leadership more than product sheets or brochures when assessing a vendor's capabilities.",
+   "url": "https://www.edelman.com/insights/hidden-buyer-b2b",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Readers should understand who answered, what was asked, what the results show, and where interpretation begins.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The TrendCandy guide says readers should be able to see who answered, what was asked, what the results show, and where interpretation begins.",
+   "url": "https://www.trendcandy.io/blog/thought-leadership-survey-report-b2b-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Despite buyers ranking case studies and testimonials as the 4th most trustworthy type of evidence",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Buyers rank case studies and testimonials as the 4th most trustworthy type of customer evidence.",
+   "url": "https://userevidence.com/report/the-evidence-gap-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "With 69% of CxOs put off by AI use (GTLI), say who wrote the piece and how the data was gathered.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In GTLI's research, 69% of CxOs are put off by AI use in thought leadership, so the source recommends disclosing authorship and how data was gathered.",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Credible research-backed content explains its methodology, population, limitations, and interpretation so readers can evaluate the evidence behind the conclusion.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The article states that credible research-backed content explains its methodology, population, limitations, and interpretation so readers can evaluate the evidence.",
+   "url": "https://directiveconsulting.com/blog/b2b-thought-leadership-research-foundation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Experts, customers, and partners add perspective while influencers add context and validation.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Human voices such as experts, customers, and partners add perspective during buyer evaluation, while influencers add context and validation.",
+   "url": "https://www.linkedin.com/posts/leeodden_thought-leadership-has-long-been-a-staple-activity-7426745944395767808-BMIe",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Ninety-one percent of buyers say they rank their vendor shortlist in order of preference before ever reaching out to a seller.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "6sense reports that 91% of buyers rank their vendor shortlist in order of preference before contacting a seller.",
+   "url": "https://6sense.com/science-of-b2b/the-never-ending-journey",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The average B2B buyer consumes **13 pieces of content** before a vendor decision, roughly eight vendor-created and five third-party",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A FocusVision study found the average B2B buyer consumes 13 pieces of content before a vendor decision, about eight vendor-created and five third-party; the study surveyed marketing executives at large companies who had bought martech and dates to roughly 2019.",
+   "url": "https://www.geisheker.com/b2b-buyer-journey-13-touchpoint-rule/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Of those who shared thought leadership, shared it privately (email, DMs, chat) | 89%",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Edelman and LinkedIn reported that 89% of those who shared thought leadership shared it privately, via email, DMs or chat.",
+   "url": "https://kiin.co/research/b2b-marketing-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "buyers now navigate an average of ten channels across the purchasing journey — and expect seamless access to expertise throughout",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "McKinsey's 2026 Global B2B Pulse Survey found that buyers navigate an average of ten channels across the purchasing journey and expect seamless access to expertise throughout.",
+   "url": "https://iresearchservices.com/blog/why-thought-leadership-is-critical-for-b2b-sales-success-in-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "71% of hidden buyers say thought leadership is more effective than traditional marketing or sales materials at demonstrating a vendor's potential value",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "71% of hidden buyers say thought leadership is more effective than traditional marketing or sales materials at demonstrating a vendor's potential value.",
+   "url": "https://www.edelman.com/insights/hidden-buyer-b2b",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "distinguish observation from interpretation, and avoid presenting a narrow result as a universal market truth.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The TrendCandy guide says a report should distinguish observation from interpretation and avoid presenting a narrow result as a universal market truth.",
+   "url": "https://www.trendcandy.io/blog/thought-leadership-survey-report-b2b-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "There’s not that big of a trust difference between third-party verified reviews and blind-but-verified reviews, or between analyst ratings and blind-but-verified proof.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Anonymous but third-party verified customer evidence is described as nearly as credible as named evidence, with little trust difference between third-party verified reviews and blind-but-verified reviews, or between analyst ratings and blind-but-verified proof.",
+   "url": "https://userevidence.com/report/the-evidence-gap-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "65% prefer a human, less formal tone, and 57% prefer quick takeaways over academic-style deep dives",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In the 2025 Edelman-LinkedIn report, 65% of hidden buyers prefer a human, less formal tone and 57% prefer quick takeaways over academic-style deep dives.",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "fewer than half consistently extend it beyond acquisition into later stages where reinforcement matters most.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Fewer than half of B2B marketers consistently extend thought leadership beyond acquisition into later stages of the customer journey.",
+   "url": "https://www.linkedin.com/posts/leeodden_thought-leadership-has-long-been-a-staple-activity-7426745944395767808-BMIe",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The vendor buyers settle on during Selection goes on to win the business more than 80% of the time.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "6sense reports that the vendor buyers settle on during Selection wins the business more than 80% of the time, and Selection accounts for roughly 60% of the buying journey.",
+   "url": "https://6sense.com/science-of-b2b/the-never-ending-journey",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These are self-reported attitudes, not measured win rates.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source cautions that its thought leadership statistics are self-reported attitudes rather than measured win rates.",
+   "url": "https://kiin.co/research/b2b-marketing-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "B2B research reports, original data studies, executive viewpoints, and sector-specific insight pieces all function as sales assets",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The source lists original data studies, research reports, and executive viewpoints as thought leadership formats that function as sales assets, though it does not tie them to buyer survey findings on credibility.",
+   "url": "https://iresearchservices.com/blog/why-thought-leadership-is-critical-for-b2b-sales-success-in-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "And 53% say strong content can outweigh brand recognition alone.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "53% of hidden buyers say strong content can outweigh brand recognition alone.",
+   "url": "https://www.edelman.com/insights/hidden-buyer-b2b",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The more clearly the report explains who participated and why those perspectives matter, the easier it is for buyers, journalists, and sales teams to trust the findings.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The TrendCandy guide says explaining who participated and why their perspectives matter makes it easier for buyers, journalists, and sales teams to trust the findings.",
+   "url": "https://www.trendcandy.io/blog/thought-leadership-survey-report-b2b-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "buyers are looking for concrete, statistical proof and hyper-relevant use cases, vendors are still defaulting to one-size-fits-all case studies and logo walls.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Buyers want concrete, statistical proof and hyper-relevant use cases, whereas vendors default to generic case studies and logo walls.",
+   "url": "https://userevidence.com/report/the-evidence-gap-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Anderson and Marshall found 66% of executives read long-form reports rather than watch video.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Anderson and Marshall found 66% of executives read long-form reports rather than watch video.",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Thought leadership requires consistent publication of leading ideas (with data), distributed broadly.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A commenter (Lee Densmer) argues that thought leadership requires consistent publication of leading ideas backed by data, distributed broadly, rather than just an SME byline or CEO involvement.",
+   "url": "https://www.linkedin.com/posts/leeodden_thought-leadership-has-long-been-a-staple-activity-7426745944395767808-BMIe",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "it is rarely internal disagreement (fewer than 2% of cases) and almost always a technical issue, such as solution fit or price.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "When buyers end up buying from someone other than their original favorite, 6sense finds the cause is almost always technical, such as solution fit or price, rather than internal disagreement (fewer than 2% of cases).",
+   "url": "https://6sense.com/science-of-b2b/the-never-ending-journey",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "only 41% of hidden buyers say \"the safest choice\" is what matters most at the moment of purchase.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Only 41% of hidden buyers say 'the safest choice' matters most at the moment of purchase, all things being equal.",
+   "url": "https://www.edelman.com/insights/hidden-buyer-b2b",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Findings organized into an assumption-challenging industry story.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The TrendCandy guide says a strong narrative organizes findings into an assumption-challenging industry story, rather than presenting data without a clear implication for the reader.",
+   "url": "https://www.trendcandy.io/blog/thought-leadership-survey-report-b2b-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Buyers need to see themselves in your evidence—their industry, their company size, their specific use case.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Relevance to the buyer's industry, company size and use case is the key factor in how buyers judge customer evidence.",
+   "url": "https://userevidence.com/report/the-evidence-gap-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "73% trust is the 2024 seven-country figure. In 2025 the trust figure is 64% hidden and 65% target.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The 2025 Edelman-LinkedIn trust figure for thought leadership is 64% among hidden buyers and 65% among target buyers; the 73% trust figure is from the 2024 seven-country survey.",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the average buyer has engaged in eight-plus prior evaluation cycles (partial or complete) in categories relevant to their career.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The average buyer surveyed by 6sense has engaged in eight-plus prior evaluation cycles in categories relevant to their career.",
+   "url": "https://6sense.com/science-of-b2b/the-never-ending-journey",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**Stylish and distinctive:** 60% associate unique format and design with higher quality",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "60% of hidden buyers associate unique format and design with higher quality thought leadership, and 57% prefer quick takeaways over dense reports.",
+   "url": "https://www.edelman.com/insights/hidden-buyer-b2b",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q13"
+}

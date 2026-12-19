@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "540f79b412cf41a6",
+ "resolved_url": "https://lexometrica.com/posts/2026-10-20-2610-26313/",
+ "url": "https://lexometrica.com/posts/2026-10-20-2610-26313/",
+ "verdicts": {
+  "In the 2×2 experiment, splitting accounted for 88% (CrPC) and 73% (CPC) of the total gain, with the retrieval method accounting for the rest.": 1,
+  "On LegalBench-RAG, character-level recall at eight results was 48.18% versus 23.59% for the baseline with the same model.": 1,
+  "On LegalBench-RAG, precision of the first result was lower with structure-aware splitting (4.51% versus 6.64%) because section fragments are longer than the labeled answer.": 1,
+  "On the Indian CPC, Recall@5 rose from 0.158 to 0.259, though the absolute level remained low.": 1,
+  "On the Indian CrPC, StrucChunk's structure-aware splitting raised Recall@5 from 0.557 to 0.804 and the share of questions where the right section ranked first from 0.214 to 0.627.": 1,
+  "On the Thai dataset, moving from 553-character fragments to splitting by section raised HR@5 from 0.594 to 0.861.": 1
+ },
+ "version": "insight-verify-v4"
+}

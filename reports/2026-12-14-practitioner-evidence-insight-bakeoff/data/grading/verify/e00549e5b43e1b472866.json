@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "44a8f876d63e6cc3",
+ "resolved_url": "https://futureagi.com/blog/",
+ "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026/",
+ "verdicts": {
+  "A semantic failure mode is citing a real document that does not contain the claim; resolvability passes (URL live, document in retrieval log) but the semantic check catches it.": 0,
+  "Atomic-claim decomposition is the unit of evaluation: answers are split into one-fact-per-claim units and each (claim, cited_passage) pair is scored by a calibrated judge.": 0,
+  "Teams join each cited source_id against the retriever's retrieval log on the same trace, catching citations to documents the agent never retrieved; this is a cheap set-membership check that most stacks skip.": 0,
+  "The claim-entailment LLM judge uses a three-level rubric: 1.0 if the passage entails the claim, 0.5 if topically relevant but not entailing, 0.0 if unsupported.": 0,
+  "The evaluation approach splits citation checking into three layers: structural (schema), resolvability (real, fetchable source), and semantic (cited source actually contains the claim).": 0,
+  "The judge is calibrated against a 50-sample human-labelled hold-out from senior domain reviewers, with alarms when judge-vs-human disagreement exceeds inter-rater baseline.": 0
+ },
+ "version": "insight-verify-v4"
+}

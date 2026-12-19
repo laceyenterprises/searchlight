@@ -1,0 +1,24 @@
+{
+ "facets": [
+  "What traffic or readership changes did an engineering blog report after increasing its publishing frequency?",
+  "What did an engineering blog report about readership after reducing posts or moving to a slower cadence?",
+  "How did engineering blog teams measure readership, subscribers, or engagement before and after a cadence change?",
+  "What lessons do engineering blog editors share about consistent publishing schedules versus quality-driven timing?"
+ ],
+ "keyword_queries": [
+  "engineering blog publishing cadence readership change",
+  "engineering blog posting frequency traffic results",
+  "company tech blog fewer posts higher engagement"
+ ],
+ "model": {
+  "harness": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "reported_models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "objective": "Find what engineering blog teams (company tech blogs) have reported about readership, traffic, subscribers, or engagement after changing their publishing cadence, such as publishing more or less often, moving to a fixed schedule, or pausing. Top results should be first-person postmortems or retrospectives by engineering blog editors and teams, plus credible reporting or case studies on developer content strategy. Pages should include verifiable details: the cadence before and after, the timeframe, specific metrics (page views, subscribers, referral traffic, Hacker News or social pickup), and the stated reasons or lessons.",
+ "question_id": "Q06",
+ "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+ "writer_version": "writer-v3"
+}

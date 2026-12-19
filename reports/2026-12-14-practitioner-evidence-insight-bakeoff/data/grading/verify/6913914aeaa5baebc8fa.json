@@ -1,0 +1,21 @@
+{
+ "capture": "capture_failed: source_too_large",
+ "digest": "487829ff7688a229",
+ "resolved_url": null,
+ "url": "https://www.cnn.com/2023/01/25/tech/cnet-ai-tool-news-stories",
+ "verdicts": {
+  "CNET issued corrections on a number of articles, some described as \"substantial\", after using an AI-powered tool to help write dozens of stories.": null,
+  "CNET paused use of the AI tool to generate stories, according to editor-in-chief Connie Guglielmo.": null,
+  "CNET said it issued corrections on a number of articles, including some it described as \"substantial,\" after using an AI-powered tool to help write stories.": null,
+  "CNET used an internally designed AI engine, not ChatGPT, to help write 77 published stories since November 2022.": null,
+  "CNET's AI-written stories were part of a test project for the CNET Money team to help editors create basic explainers about financial services topics.": null,
+  "CNET's audit also found several AI-assisted stories with minor issues such as incomplete company names, transposed numbers, or language senior editors viewed as vague.": null,
+  "CNET's audit also found several other stories with minor issues such as incomplete company names, transposed numbers, or language senior editors viewed as vague.": null,
+  "CNET's audit of its AI-assisted articles identified additional stories that required correction, with a small number requiring substantial correction.": null,
+  "CNET's audit of its AI-written stories identified additional stories that required correction, with a small number requiring substantial correction.": null,
+  "CNET's editor-in-chief Connie Guglielmo said the outlet paused use of the AI tool to generate stories.": null,
+  "Futurism reported that CNET was quietly using AI to write articles and found errors in one of those posts.": null,
+  "The 77 AI-assisted stories at CNET amounted to about 1% of the total content CNET published during the same period.": null
+ },
+ "version": "insight-verify-v4"
+}

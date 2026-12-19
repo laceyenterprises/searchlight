@@ -1,0 +1,571 @@
+{
+ "arm_id": "tavily.search",
+ "cell_sha": "a1a9ae8da621c3ec",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Buffer’s analysis found that reach per post actually rises with higher posting frequency.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer's analysis found that reach per post rises with higher posting frequency rather than falling.",
+   "url": "https://professionalbeauty.co.uk/instagram-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Native documents — posted just twice a month on average — lead the engagement chart at a striking 6.90%.",
+   "quote_found": true,
+   "resolved_url": "https://www.socialinsider.io/blog/social-media-posting-frequency/",
+   "source_index": 2,
+   "text": "On LinkedIn, native documents, posted only about 2 times per month on average, have the highest engagement rate at 6.90%.",
+   "url": "https://www.socialinsider.io/blog/social-media-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the findings do support the idea that posts have a birth window for reaching peak engagement and a decay process where those metrics continually decrease.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The LinkedIn engagement study found that posts have a birth window for reaching peak engagement followed by a decay process in which engagement metrics continually decrease.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "moving from 1 post to 2–5 posts per week is the real turning point, where LinkedIn starts distributing your content more widely and rewarding you with stronger performance per post.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/social-media-frequency-guide/",
+   "source_index": 4,
+   "text": "Buffer's analysis found that moving from 1 post to 2–5 posts per week is the real turning point on LinkedIn, where the platform starts distributing content more widely and rewarding stronger performance per post.",
+   "url": "https://buffer.com/resources/social-media-frequency-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Post 1-2 times per day on LinkedIn.",
+   "quote_found": true,
+   "resolved_url": "https://blog.hootsuite.com/how-often-to-post-on-social-media/",
+   "source_index": 5,
+   "text": "Hootsuite recommends companies post 1-2 times per day on LinkedIn.",
+   "url": "https://blog.hootsuite.com/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we saw our average impressions per post increase by over 130%. Same content strategy. Same posting frequency. Different timing.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "GK3 Capital reported that shifting its LinkedIn posts from Monday/Wednesday/Friday to Tuesday/Wednesday/Thursday at late morning and early afternoon, with the same posting frequency, raised average impressions per post by over 130%.",
+   "url": "https://www.gk3capital.com/insights/social-media-posting-cadence-when-to-post",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Buffer’s analysis of more than 100,000 users found that those who posted consistently received five times more engagement than those who posted inconsistently.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Buffer's analysis of more than 100,000 users found that users who posted consistently received five times more engagement than those who posted inconsistently.",
+   "url": "https://www.bawcreative.co.uk/post/how-often-should-businesses-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "While the overall intersection rate was 0.627 %",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the Instagram study, the overall intersection rate of multiple engagement (React-Comment, MEB02) was 0.627%, indicating multiple engagement by one individual on a post is rare.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Publishing two to four times per week keeps a consistent presence while giving each post room to generate meaningful engagement.",
+   "quote_found": true,
+   "resolved_url": "https://linkcreativeco.com/how-often-should-your-business-post-on-social-media/",
+   "source_index": 9,
+   "text": "The linkcreativeco.com article recommends that B2B companies, professional services, and brands seeking industry authority post two to four times per week on LinkedIn, so each post has room to generate meaningful engagement.",
+   "url": "https://linkcreativeco.com/how-often-should-your-business-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "I was posting 10 times a day, my posts were all being diluted, I started posting strategically early morning mid day and late evening, the numbers started to rise for these posts",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A Facebook commenter (Melissa Buckley) reported that posting 10 times a day diluted her posts, and engagement per post rose after she cut back to strategically timed posts (early morning, midday, late evening).",
+   "url": "https://www.facebook.com/groups/3868728716717515/posts/4377611125829269",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reach per post can increase by around 12% when posting 3-5 times weekly.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Posting 3-5 times per week can increase reach per post by around 12%, according to Buffer's research as reported for beauty businesses on Instagram.",
+   "url": "https://professionalbeauty.co.uk/instagram-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "images, despite being the most posted format, come in fourth at 5.00%.",
+   "quote_found": true,
+   "resolved_url": "https://www.socialinsider.io/blog/social-media-posting-frequency/",
+   "source_index": 2,
+   "text": "On LinkedIn, images are the most frequently posted format (7 posts per month) but rank only fourth in engagement at 5.00%.",
+   "url": "https://www.socialinsider.io/blog/social-media-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "There is no way to stop this inevitable decay, so users should try to post fresh content often.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The study suggests the decay in LinkedIn post engagement may be explained by the algorithm prioritizing newer posts over older ones, and it advises users to post fresh content often.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "11+ posts unlock the biggest gains of all — nearly triple the engagements per post compared to once a week.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/social-media-frequency-guide/",
+   "source_index": 4,
+   "text": "Buffer reports that posting 11+ times per week on LinkedIn yields the biggest gains, nearly triple the engagements per post compared to posting once a week.",
+   "url": "https://buffer.com/resources/social-media-frequency-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn itself says companies that post weekly see a 2x life in content engagement.",
+   "quote_found": true,
+   "resolved_url": "https://blog.hootsuite.com/how-often-to-post-on-social-media/",
+   "source_index": 5,
+   "text": "LinkedIn states that companies posting weekly see a 2x lift in content engagement.",
+   "url": "https://blog.hootsuite.com/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Increased frequency can spread your engagement thin. Focus on consistency and quality over volume. Three strong posts per week often outperform five mediocre ones.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "GK3 Capital advises that increasing posting frequency can spread engagement thin, and that three strong posts per week often outperform five mediocre ones.",
+   "url": "https://www.gk3capital.com/insights/social-media-posting-cadence-when-to-post",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "However, consistency does not mean you need to publish something every day.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "BAW Creative states that consistency in social media posting does not require publishing something every day.",
+   "url": "https://www.bawcreative.co.uk/post/how-often-should-businesses-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Shopping and Telecommunication exhibited significantly higher proportions of MEB02, with 16.84 % and 8.10 % respectively.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Shopping and Telecommunication account categories had significantly higher proportions of MEB02 (React-Comment) on Instagram, at 16.84% and 8.10% respectively.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posting more often doesn’t automatically mean better performance.",
+   "quote_found": true,
+   "resolved_url": "https://linkcreativeco.com/how-often-should-your-business-post-on-social-media/",
+   "source_index": 9,
+   "text": "The article states that posting more often does not automatically produce better performance, so quality, audience behavior, and platform expectations must be balanced.",
+   "url": "https://linkcreativeco.com/how-often-should-your-business-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "I post anywhere from 3-5 on most days. If I post too much I don’t get the engagement.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A commenter (Nancy Ann Olson) who posts 3-5 times on most days reported that posting too much reduces the engagement she gets.",
+   "url": "https://www.facebook.com/groups/3868728716717515/posts/4377611125829269",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Contrary to concerns, posting more frequently does not hurt reach.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer's analysis states that posting more frequently does not hurt reach.",
+   "url": "https://professionalbeauty.co.uk/instagram-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Links tell a familiar story: 4 posts per month, 3.55% engagement.",
+   "quote_found": true,
+   "resolved_url": "https://www.socialinsider.io/blog/social-media-posting-frequency/",
+   "source_index": 2,
+   "text": "On LinkedIn, links are posted 4 times per month and earn 3.55% engagement, while native documents earn nearly double that rate at half the posting frequency.",
+   "url": "https://www.socialinsider.io/blog/social-media-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "a post that receives more impressions gets more likes, which leads to higher follower counts and therefore more impressions.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Mora Cortez and Ghosh Dastidar (2022) suggest a cyclical relationship among posts, engagement, and follower counts, in which more impressions lead to more likes, more followers, and then more impressions.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "6–10 posts per week push reach and engagement higher",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/social-media-frequency-guide/",
+   "source_index": 4,
+   "text": "Buffer reports that 6–10 LinkedIn posts per week push reach and engagement higher than the 2–5 per week cadence.",
+   "url": "https://buffer.com/resources/social-media-frequency-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They also recommend posting at least once a day, even on weekends.",
+   "quote_found": true,
+   "resolved_url": "https://blog.hootsuite.com/how-often-to-post-on-social-media/",
+   "source_index": 5,
+   "text": "LinkedIn recommends companies post at least once a day, including weekends.",
+   "url": "https://blog.hootsuite.com/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "compared to Q3, our Q4 impressions were up over 130%, clicks up nearly 70%, and engagements more than doubled.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "GK3 Capital reported that Q4 results versus Q3 showed impressions up over 130%, clicks up nearly 70%, and engagements more than doubled after the timing change, with no change in posting frequency.",
+   "url": "https://www.gk3capital.com/insights/social-media-posting-cadence-when-to-post",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "No single frequency suits every business, so published recommendations should be treated as starting points rather than strict rules.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "BAW Creative says no single posting frequency suits every business, so published recommendations should be treated as starting points rather than strict rules.",
+   "url": "https://www.bawcreative.co.uk/post/how-often-should-businesses-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "News and Travel showed much lower MEB02 percentages (0.92 % and 0.64 %), with high average likes (1193.37 and 7109.86)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "News and Travel Instagram categories had low MEB02 percentages (0.92% and 0.64%) despite high average likes (1193.37 and 7109.86) and comments (52.78 and 116.38).",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If posting more often causes average engagement or content quality to drop, it may be worth adjusting your cadence.",
+   "quote_found": true,
+   "resolved_url": "https://linkcreativeco.com/how-often-should-your-business-post-on-social-media/",
+   "source_index": 9,
+   "text": "The article advises that if increased posting causes average engagement or content quality to drop, a brand should consider adjusting its cadence.",
+   "url": "https://linkcreativeco.com/how-often-should-your-business-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "I tri3d the hour thing and it didn't get much attention. But when I space them out few hours my numbers went up.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A commenter (Jessie Smith) reported that hourly posting got little attention, while spacing posts a few hours apart raised the numbers.",
+   "url": "https://www.facebook.com/groups/3868728716717515/posts/4377611125829269",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Increasing posting frequency is like buying more lottery tickets – the more you post, the greater the chances of landing on the Explore page or Reels feed",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer's data scientist Julian Winternheimer compared higher posting frequency to buying more lottery tickets, increasing chances of reaching the Explore page or Reels feed.",
+   "url": "https://professionalbeauty.co.uk/instagram-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Multi-image posts | 1 | 6.80% |",
+   "quote_found": true,
+   "resolved_url": "https://www.socialinsider.io/blog/social-media-posting-frequency/",
+   "source_index": 2,
+   "text": "On LinkedIn, multi-image posts are published about once a month yet achieve a 6.80% engagement rate, second highest among formats.",
+   "url": "https://www.socialinsider.io/blog/social-media-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "comments are instead the highest form of engagement on LinkedIn. After all, comments increase expected reposts and reactions. Reposts only increase reactions.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the LinkedIn study, comments increase expected reposts and reactions, whereas reposts only increase reactions, which leads the authors to suggest comments are the highest form of engagement.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You should post on LinkedIn two to five times per week.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/social-media-frequency-guide/",
+   "source_index": 4,
+   "text": "Buffer recommends posting on LinkedIn two to five times per week as the most sustainable cadence, delivering meaningful lifts in reach and engagement.",
+   "url": "https://buffer.com/resources/social-media-frequency-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "two good posts a week will get you more overall engagement than 20 pieces of mediocre content — and 6 to 7 great posts per week is the sweet spot.",
+   "quote_found": true,
+   "resolved_url": "https://blog.hootsuite.com/how-often-to-post-on-social-media/",
+   "source_index": 5,
+   "text": "Hootsuite's Instagram data indicates two good posts per week yield more overall engagement than 20 mediocre posts, with 6 to 7 great posts per week being the sweet spot.",
+   "url": "https://blog.hootsuite.com/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the highest activity happens Tuesday through Thursday, with peak engagement during late morning and early afternoon hours. Monday and Friday? Significantly lower activity.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "GK3 Capital cites an October 2025 Sprout Social study showing that financial services professionals on LinkedIn are most active Tuesday through Thursday, with peak engagement in late morning and early afternoon, and much less active on Monday and Friday.",
+   "url": "https://www.gk3capital.com/insights/social-media-posting-cadence-when-to-post",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the extra posts receive less engagement and generate no meaningful results, your time might be better spent improving fewer pieces of content.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "BAW Creative notes that if extra posts receive less engagement and generate no meaningful results, effort is better spent improving fewer pieces of content.",
+   "url": "https://www.bawcreative.co.uk/post/how-often-should-businesses-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "These categories also recorded a high average number of MEB02 per post, 20.03 and 16.93 for Shopping and Telecommunication, respectively.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Shopping and Telecommunication posts averaged 20.03 and 16.93 MEB02 per post respectively.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Industry benchmarks are a starting point, but your ideal posting frequency should ultimately come from your brand’s own performance data.",
+   "quote_found": true,
+   "resolved_url": "https://linkcreativeco.com/how-often-should-your-business-post-on-social-media/",
+   "source_index": 9,
+   "text": "The article says industry benchmarks are only a starting point and that ideal posting frequency should come from a brand's own performance data.",
+   "url": "https://linkcreativeco.com/how-often-should-your-business-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "I just started this account and have been posting 10 plus times a day . I have views but not much engagement",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A commenter (Amanda Terria) with a new account posting 10+ times daily reported getting views but little engagement.",
+   "url": "https://www.facebook.com/groups/3868728716717515/posts/4377611125829269",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posting 3-5 times weekly can more than double follower growth rates compared to posting 1-2 times per week.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer's analysis of over two million Instagram posts from 102,000 accounts found posting 3-5 times weekly can more than double follower growth compared to posting 1-2 times per week.",
+   "url": "https://professionalbeauty.co.uk/instagram-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Videos | 4 | 5.90% |",
+   "quote_found": true,
+   "resolved_url": "https://www.socialinsider.io/blog/social-media-posting-frequency/",
+   "source_index": 2,
+   "text": "On LinkedIn, videos are posted 4 times per month with a 5.90% engagement rate, while polls are posted about once a month with the lowest engagement at 2.90%.",
+   "url": "https://www.socialinsider.io/blog/social-media-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "if users tag others more frequently, they should expect to see more reactions and comments to their posts.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Tagging others in LinkedIn posts is infrequent (mean and median below 1 tag per post), but more frequent tagging is associated with more reactions and comments.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn’s posts have a longer shelf life than other social media platforms.",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/social-media-frequency-guide/",
+   "source_index": 4,
+   "text": "LinkedIn posts have a longer shelf life than posts on other platforms, appearing in audiences' feeds for weeks, which makes content quality important.",
+   "url": "https://buffer.com/resources/social-media-frequency-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Three quality posts are worth more than five low-quality posts.",
+   "quote_found": true,
+   "resolved_url": "https://blog.hootsuite.com/how-often-to-post-on-social-media/",
+   "source_index": 5,
+   "text": "A Hootsuite social media manager says three quality posts are worth more than five low-quality posts, so quality should come before quantity.",
+   "url": "https://blog.hootsuite.com/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Even the first month (October) showed strong gains, with impressions jumping 113%.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "GK3 Capital reports that impressions rose 113% in the first month (October) after the schedule change.",
+   "url": "https://www.gk3capital.com/insights/social-media-posting-cadence-when-to-post",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If engagement drops and your content becomes repetitive, it might be time to scale back.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "BAW Creative advises that if increasing post volume leads to more reach, traffic or enquiries the change may be worthwhile, but if engagement drops and content becomes repetitive, scaling back may be appropriate.",
+   "url": "https://www.bawcreative.co.uk/post/how-often-should-businesses-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "If MEB is rare, publicly available engagement counts may be a reasonable proxy for the audience.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Whether public engagement counts proxy audience size depends on how frequent multiple engagement behavior is; if rare, counts are a reasonable proxy for audience.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "I started out doing daily and crickets mostly so I build up my content to do a large dump once a week now",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A commenter (Tmacnvee Mckinley) reported that daily posting drew little engagement, and that one large evening batch of posts per week works better for engagement.",
+   "url": "https://www.facebook.com/groups/3868728716717515/posts/4377611125829269",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posting 6-9 times per week can yield nearly a 3.7× increase in follower growth, while 10+ posts per week could mean about a 5.5× increase.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer's data indicate posting 6-9 times per week yields nearly 3.7x follower growth, and 10+ posts per week about 5.5x.",
+   "url": "https://professionalbeauty.co.uk/instagram-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the gap between what brands post most and what actually performs best is wider here than on any other platform I've looked at.",
+   "quote_found": true,
+   "resolved_url": "https://www.socialinsider.io/blog/social-media-posting-frequency/",
+   "source_index": 2,
+   "text": "Socialinsider's analysis concludes that on LinkedIn, higher posting volume of a format does not track with higher engagement; the gap between most-posted and best-performing formats is wider than on any other platform it examined.",
+   "url": "https://www.socialinsider.io/blog/social-media-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "As the post ages, it gets reposted less because of the primacy of newer content.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Reposts of a LinkedIn post decline as the post ages because newer content is prioritized.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posting 10+ posts/week = ~24% more reach per post",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/social-media-frequency-guide/",
+   "source_index": 4,
+   "text": "On Instagram (not a professional network), Buffer found median reach per post rises with posting frequency: about 12% more for 3–5 posts/week, 18% for 6–9, and 24% for 10+ compared with 1–2 posts/week.",
+   "url": "https://buffer.com/resources/social-media-frequency-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Research shows that two great posts a week can generate solid engagement on your account.",
+   "quote_found": true,
+   "resolved_url": "https://blog.hootsuite.com/how-often-to-post-on-social-media/",
+   "source_index": 5,
+   "text": "Hootsuite says research shows two great posts a week can generate solid engagement on Facebook, emphasizing quality over quantity.",
+   "url": "https://blog.hootsuite.com/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "sharing excessive, unrelated, or low-quality content can result in a loss of social capital.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Interviewees were strategic about sharing content and considered content density, since sharing excessive or low-quality content can cost social capital in friend circles.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "I post every hour and it seems to be working for me",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Some commenters (Alejandra Palacios, Kayla Vincent) reported that posting every hour or every 1-2 hours works for them, contradicting the diminishing-returns view.",
+   "url": "https://www.facebook.com/groups/3868728716717515/posts/4377611125829269",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Even at higher volumes, Instagram’s algorithm prevents posts from overwhelming followers, ensuring that additional posts still reach new audiences.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article says Instagram's algorithm prevents posts from overwhelming followers, so additional posts still reach new audiences even at higher volumes.",
+   "url": "https://professionalbeauty.co.uk/instagram-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "With an average monthly volume of 5 posts per month, carousels lead the engagement chart at 0.52%.",
+   "quote_found": true,
+   "resolved_url": "https://www.socialinsider.io/blog/social-media-posting-frequency/",
+   "source_index": 2,
+   "text": "On Instagram, carousels at about 5 posts per month lead engagement at 0.52%, while Reels reach 0.50% with roughly twice the posting volume, so volume and performance do not move together.",
+   "url": "https://www.socialinsider.io/blog/social-media-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "10+ posts per week: +0.66% follower growth rate",
+   "quote_found": true,
+   "resolved_url": "https://buffer.com/resources/social-media-frequency-guide/",
+   "source_index": 4,
+   "text": "On Instagram, Buffer found follower growth rate increases with posting frequency, from +0.12% at 1–2 posts per week to +0.66% at 10+ posts per week.",
+   "url": "https://buffer.com/resources/social-media-frequency-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "if someone did not engage with their content, participants were less likely to engage with that person's posts",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Interview participants aimed to maintain reciprocity: they engaged less with people who did not engage with their content.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q11"
+}

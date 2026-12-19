@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "ac17c355bc9e772c",
+ "resolved_url": "https://www.forcesnews.com/editorial-guidelines",
+ "url": "https://www.forcesnews.com/editorial-guidelines",
+ "verdicts": {
+  "BFBS Forces News does not require disclosure for post-production AI tools used for efficiency rather than creation, such as audio clean-up, auto-captioning or colour correction.": 1,
+  "BFBS Forces News holds the human, not the AI tool, responsible for AI-assisted content, and the use of AI must be flagged internally during the editorial process.": 1,
+  "BFBS Forces News prohibits uploading any document classified as official sensitive or above to any AI platform, and bars confidential material such as FOIs from unsecure AI platforms.": 1,
+  "BFBS Forces News requires any content produced using AI to go through the usual editorial checking and sign-off process.": 1,
+  "BFBS Forces News requires content where AI has been used to create or alter it to be publicly labelled as made with AI technology, in writing on digital platforms.": 1,
+  "BFBS Forces News requires that AI voice translation be disclosed to the audience and that the translation be thoroughly checked and verified.": 1,
+  "BFBS Forces News states that human editorial judgement cannot be delegated to AI tools, which may be used for research or to explore weaknesses in an editorial approach.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "4a1f38b326221df3",
+ "resolved_url": "https://daehnhardt.com/blog/2026/08/12/geo-results-after-one-month/",
+ "url": "https://daehnhardt.com/blog/2026/08/12/geo-results-after-one-month/",
+ "verdicts": {
+  "Daehnhardt's acquisition slice showed about 88% Direct, 11% Organic Search, and under 1% AI Assistant, and missing referrer data can put other traffic into Direct.": 1,
+  "Daehnhardt's report does not specify the old and new posting rates or quantify cadence's contribution.": 1,
+  "Elena Daehnhardt's 30-day GA4 active users rose from 19,164 to 28,924 (50.93%) after changing cadence, page structure, and internal links together, excluding Singapore traffic.": 1,
+  "In Daehnhardt's report, the Codex CLI tutorial grew roughly 70% and the Cline/Ollama/MCP tutorial roughly 90%, while the homepage and blog index grew modestly.": 1
+ },
+ "version": "insight-verify-v4"
+}

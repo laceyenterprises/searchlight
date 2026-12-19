@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "70a185628eb364c3",
+ "resolved_url": "https://www.braintrust.dev/articles/ai-agent-evaluation-framework",
+ "url": "https://www.braintrust.dev/articles/ai-agent-evaluation-framework",
+ "verdicts": {
+  "Braintrust automatically surfaces low-scoring production traces for review, so teams spend time fixing problems rather than hunting for them.": 1,
+  "Braintrust's production monitoring samples live traffic, runs metrics asynchronously, and sends alerts when scores fall below thresholds.": 0,
+  "In Braintrust, a failed production query can be added to a dataset with one click, immediately becoming a regression test that prevents the same failure from recurring.": 1,
+  "Production traces that score below thresholds should be fed back into the development test suite, so a real user query that exposes a failure becomes a regression test.": 1,
+  "The recommended agent development loop starts with test cases from known requirements and production failures, and new production failures become new test cases that restart the cycle.": 1,
+  "The same Braintrust scorers can run on demand in CI tests or continuously on production traffic without modification, so one scorer serves both development and production.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,55 @@
+{
+ "arm_id": "codex-native.search",
+ "attempted": true,
+ "auth": "subscription",
+ "auth_source": "broker",
+ "context_size": "high",
+ "cost": {
+  "basis": "subscription",
+  "credits": 0.0,
+  "usd": 0.0
+ },
+ "date": "2026-12-14",
+ "ended_at": "2026-12-14T11:18:04.992496Z",
+ "error_class": null,
+ "harness_event_count": 28,
+ "items": [],
+ "kind": "answer",
+ "latency_ms": 127960.0,
+ "model": "gpt-6.2-sol",
+ "profile_sha256": "3d021aab47919123fcc0f9fee17f0c74e2062b9080a218388e54cf7ff7b31156",
+ "question_id": "Q11",
+ "reported_models": [],
+ "request": {
+  "body": {
+   "brief": "Question: What do published analyses of professional social networks show about the relationship between posting frequency and engagement per post?\n\nSearch the web and read at most 10 pages. From what the pages actually state, list every specific, verifiable finding that answers the question (mechanisms, design details, numbers, names, dates, measured results, failure modes), each with the URL of the page that states it. Do not use prior knowledge. If something is not publicly disclosed, say so.\n\nOnly use sources published on or after 2024-12-14.",
+   "context_size": "high",
+   "model": "gpt-6.2-sol",
+   "reasoning_effort": "medium"
+  },
+  "headers": {},
+  "method": "CLI",
+  "url": "codex exec (Codex CLI headless) with hosted web_search"
+ },
+ "reservation_id": "7134ed06c51e44dba8ef9a38e63e82ab",
+ "response": {
+  "chars": 12252,
+  "local_only": true
+ },
+ "started_at": "2026-12-14T11:15:57.031382Z",
+ "status": "ok",
+ "timeout_s": 1200.0,
+ "tool_counts": {
+  "fetches": 8,
+  "searches": 3,
+  "turns": 1
+ },
+ "usage": {
+  "cached_input": 570240,
+  "input": 93496,
+  "output": 5074,
+  "reasoning": 179,
+  "total_billable": 668989
+ },
+ "version": "insight-run-v6"
+}

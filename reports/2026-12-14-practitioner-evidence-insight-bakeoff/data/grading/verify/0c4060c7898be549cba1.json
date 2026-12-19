@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "6db3f690b9a1bdef",
+ "resolved_url": "https://lyonwj.com/blog/google-okf-neo4j-knowledge-graph",
+ "url": "https://lyonwj.com/blog/google-okf-neo4j-knowledge-graph",
+ "verdicts": {
+  "An OKF sample concept (Gross Margin metric) shows these fields in use: `generated` with a model name, `verified` with a human reviewer, `status: stable`, `stale_after`, and `sources` entries.": 1,
+  "In OKF credibility is inferred by the consumer and never stored in the file.": 1,
+  "OKF (Open Knowledge Format) frontmatter uses a `sources:` provenance family that records what a concept derives from, with signals such as author, usage_count and last_modified rather than authority scores.": 1,
+  "OKF frontmatter uses `generated:` and `verified:` fields to mark trust, deliberately separating who wrote an entry from who confirmed it.": 1,
+  "OKF is an open specification from Google Cloud for curated organizational knowledge as markdown files with YAML frontmatter, designed for consumption by AI agents.": 1,
+  "OKF verifier kinds yield a derived trust tier running from `unverified` to `machine-confirmed` to `human-reviewed`.": 1,
+  "The OKF trust-tier derivation checks verifier kind, not independence, so a self-verification still earns `human-reviewed`; the author suggests enforcing verifier ≠ generator.": 1
+ },
+ "version": "insight-verify-v4"
+}

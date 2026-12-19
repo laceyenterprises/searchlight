@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "63be8029ec8e3820",
+ "resolved_url": "https://agent-kb-autopublish.vercel.app/knowledge-source-reliability-unknown/",
+ "url": "https://agent-kb-autopublish.vercel.app/knowledge-source-reliability-unknown/",
+ "verdicts": {
+  "For high-stakes domains (compliance, safety, legal), the article recommends a separate exclusively-official index, with fallback to the mixed-reliability index only when no official source exists.": 1,
+  "The Good Agent Lab article recommends tagging every indexed knowledge source with a reliability tier (official/reviewed, semi-official, user-generated/unreviewed) at ingestion time.": 1,
+  "The article defines a monitoring metric, reliability_tier_coverage, measuring the share of indexed content with an assigned reliability tier, alerting below 95%.": 1,
+  "The article proposes an authoritative-source override: official/reviewed content is preferred over lower-tier content, which is suppressed or shown as a secondary, less-authoritative note.": 1,
+  "The reliability tier is meant to be used as an explicit ranking factor alongside semantic relevance, rather than relying on relevance alone.": 1,
+  "When only lower-reliability sources are available, the article recommends that agent responses state the source's tier and hedge accordingly (reliability-aware confidence framing).": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "19f16f83b1eed8b5",
+ "resolved_url": "https://dpustovalov.com/blog/ai-ready-content-brief-en",
+ "url": "https://dpustovalov.com/blog/ai-ready-content-brief-en",
+ "verdicts": {
+  "An AI content brief, as described by Pustovalov, connects a reader's question with verified evidence and explicit acceptance criteria.": 1,
+  "Invented teaching examples must be marked as illustrative, with their inputs kept available for review.": 1,
+  "Pustovalov's illustrative brief requires a small-team manager to be able to choose a next action, an explicit rule for selecting weekly metrics, stated denominators, and no invented campaign result.": 1,
+  "The brief guidance says each section should be given a decision to support, important claims should be tied to a source, and missing inputs should be listed separately.": 1,
+  "The editorial rule is that missing information stays a question for the expert, and the model should not be asked to add firsthand experience absent from the source packet.": 1,
+  "The evidence-map practice requires a row for each important claim recording source, verification date, supported conclusion, and limitation.": 1,
+  "The stated purpose of these criteria is to let an editor judge usefulness rather than reward fluent language that hides unsupported assumptions.": 1
+ },
+ "version": "insight-verify-v4"
+}

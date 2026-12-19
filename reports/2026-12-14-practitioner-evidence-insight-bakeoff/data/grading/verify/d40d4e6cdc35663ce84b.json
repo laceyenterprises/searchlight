@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "66c2bf5394f578c0",
+ "resolved_url": "https://kube.today/kubernetes-insights-march-2026",
+ "url": "https://kube.today/kubernetes-insights-march-2026",
+ "verdicts": {
+  "Configuration Management had the highest CTR (3.78%) among topic categories in March 2026 and has held at least second place in the trending list for 6+ months.": 1,
+  "Infrastructure was the highest-volume topic category in March 2026, with 78 content pieces, 53,875 impressions and a 3.15% CTR.": 1,
+  "Kube Architect, which publishes architecture content exclusively, accounted for 38% of total social media impressions across the LearnKube network in March 2026, roughly 3x the average per brand.": 1,
+  "Networking was the most content-efficient major topic category in March 2026, with 1,347 average impressions per content piece across 17 pieces.": 1,
+  "The LearnKube network's content reached readers 1,146,770 times in March 2026, 7.42% higher than March 2025 and 7.89% lower than February 2026.": 1,
+  "Tool overviews made up 80% of the highest-volume content and 50% of the most-clicked content in March 2026.": 1
+ },
+ "version": "insight-verify-v4"
+}

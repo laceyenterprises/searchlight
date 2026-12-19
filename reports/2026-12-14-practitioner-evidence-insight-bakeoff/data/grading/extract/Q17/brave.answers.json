@@ -1,0 +1,78 @@
+{
+ "arm_id": "brave.answers",
+ "cell_sha": "9f34284d41cf8264",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Entries are labeled as \"client-facing,\" \"internal,\" \"training-only,\" or \"needs verification\" to indicate approval levels for agent usage",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Benefitlab.ai describes labeling knowledge-base entries as \"client-facing,\" \"internal,\" \"training-only,\" or \"needs verification\" to indicate approval levels for agent usage.",
+   "url": "https://benefitlab.ai/ai-foundations-lesson-8/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"High\" requires multiple strong sources or internal confirmation, while \"Low\" indicates limited evidence or significant conflicts",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Teams assign a confidence level (e.g., High, Medium, Low) to entries based on corroboration; High requires multiple strong sources or internal confirmation, while Low indicates limited evidence or significant conflicts.",
+   "url": "https://skills.lc/uhbeee/workbench-template/uhbeee-workbench-template-agents-skills-research-skill-md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tags identify the nature of the data, such as \"primary source,\" \"expert analysis,\" \"news report,\" or \"user-generated material\"",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Source-type tags such as \"primary source,\" \"expert analysis,\" \"news report,\" or \"user-generated material\" help agents weight claims against primary records like official documentation or court filings.",
+   "url": "https://notontech.com/how-to-build-reliable-ai-research-workflows-with-better-web-evidence/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "Tier A\" represents peer-reviewed or government sources requiring no qualifiers, and Tier C represents vendor blogs or hot takes",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Info.link's methodology ranks sources with publisher reputation tier badges (Tier A, Tier B, Tier C), where Tier A is peer-reviewed or government sources requiring no qualifiers and Tier C is vendor blogs or hot takes.",
+   "url": "https://info.link/research/methodology",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tags define the specific domain or version, such as \"billing,\" \"v1,\" \"legacy-docs,\" or specific jurisdictions",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Docsbot.ai describes contextual scope tags such as \"billing,\" \"v1,\" \"legacy-docs,\" or specific jurisdictions that let agents retrieve relevant subsets of the knowledge base.",
+   "url": "https://docsbot.ai/article/help-your-ai-agent-find-the-right-sources-for-better-answers",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Metadata includes \"date collected,\" \"last reviewed date,\" or \"plan year\" to ensure agents prioritize current information",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Benefitlab.ai describes temporal metadata such as \"date collected,\" \"last reviewed date,\" or \"plan year\" so agents prioritize current information over outdated content.",
+   "url": "https://benefitlab.ai/ai-foundations-lesson-8/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "teams utilize specific metadata tags to categorize knowledge base entries by their origin and reliability, enabling AI agents to filter information based on authority and verification status",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Teams use metadata tags to categorize knowledge base entries by origin and reliability so AI agents can filter by authority and verification status.",
+   "url": "https://www.aiappsapi.com/articles/airesearch/organizesknowledge",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q17",
+ "render": {
+  "chars_in": 1733,
+  "chars_out": 1733,
+  "citations_mapped": 6,
+  "citations_unmapped": 0,
+  "renderer": "brave-answers"
+ },
+ "render_sha": "93802ccf6a6128aa"
+}

@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "a60bb1b42baefac6",
+ "resolved_url": "https://julienflorkin.com/business/editorial-quality-gates-for-ai-assisted-publishing/",
+ "url": "https://julienflorkin.com/business/editorial-quality-gates-for-ai-assisted-publishing/",
+ "verdicts": {
+  "Florkin's guide says the brief is the stage where quality is won or lost, and an AI prompt is not a brief.": 1,
+  "Julien Florkin's guide says a usable brief must include primary reader, search intent, article promise, differentiation, required sources, internal links, exclusions, and CTA logic, and that drafting is withheld if the brief is weak.": 1
+ },
+ "version": "insight-verify-v4"
+}

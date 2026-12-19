@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "8c5491b22cecdb4a",
+ "resolved_url": "https://arxiv.org/html/2606.20898v1",
+ "url": "https://arxiv.org/html/2606.20898v1",
+ "verdicts": {
+  "Across 324 matched question/evaluation pairs, long-context prompting was 7.7 percentage points more correct than OpenAI semantic RAG (73.1% vs 65.4%).": 1,
+  "For gpt-5.4-mini, long context scored 75.93%, semantic RAG 67.28% and keyword RAG 62.35%.": 1,
+  "For gpt-5.4-nano, long context scored 70.37%, semantic RAG 63.58% and keyword RAG 59.26%.": 1,
+  "Helpfulness showed the same ordering but with smaller gaps: with mini, long-context was 79.63% helpful vs 76.54% for semantic RAG and 75.93% for keyword RAG.": 1,
+  "In a benchmark of safety questions on three manufacturing machines, long-context prompting scored higher correctness than semantic RAG with the gpt-5.4-mini model (75.93% vs 67.28%).": 1,
+  "In a controlled study of 162 machine-safety questions over three manuals, long-context prompting scored 73.1% overall correctness versus 65.4% for semantic RAG.": 1,
+  "In discordant pairs, long-context was correct where semantic RAG was not in 52 cases, versus 27 cases in the reverse direction.": 1,
+  "In the manuals study, long context was right and semantic RAG wrong in 52 matched pairs, versus 27 pairs the other way (McNemar p = 0.0049).": 1,
+  "Long-context prompting cost about $0.118 per query versus about $0.0045 for semantic RAG, roughly 26 times more.": 1,
+  "Mean latency in the manuals study was 4.69 s for long context versus 5.40 s for semantic RAG, with no significant differences.": 1,
+  "The long-context vs semantic RAG correctness difference was statistically significant by McNemar's test (p = 0.0049 uncorrected; 0.0069 with Yates correction).": 1,
+  "The manuals study authors concluded that giving the model all the evidence mattered more than model size.": 1,
+  "With gpt-5.4-nano, long-context prompting achieved 70.37% correctness versus 63.58% for semantic RAG and 59.26% for keyword RAG.": 1
+ },
+ "version": "insight-verify-v4"
+}

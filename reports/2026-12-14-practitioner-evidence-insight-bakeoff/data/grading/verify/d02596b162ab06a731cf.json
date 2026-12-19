@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "75b925276f2d9bfb",
+ "resolved_url": "https://www.braincuber.com/blog/case-study-ai-agent-deployment-saas-company",
+ "url": "https://www.braincuber.com/blog/case-study-ai-agent-deployment-saas-company",
+ "verdicts": {
+  "After the AI agent deployment, 73.4% of support tickets were resolved autonomously, with first-response time falling from 4.3 hours to 47 seconds.": 1,
+  "In a SaaS company's AI agent support deployment, first-response time dropped from 4.3 hours before deployment to 47 seconds after 90 days.": 1,
+  "In the SaaS company's AI agent deployment, first-response time fell from 4.3 hours to 47 seconds after 90 days.": 1,
+  "In the SaaS company's deployment, 73.4% of support tickets were resolved autonomously and first-response time went from 4.3 hours to 47 seconds.": 1,
+  "The SaaS company's AI agent deployment reported an average resolution time of 47 seconds, compared with 4.3 hours previously.": 1,
+  "The case study reports average resolution time of 47 seconds after the AI agent deployment, versus 4.3 hours previously.": 1,
+  "The share of tickets resolved autonomously at the SaaS company rose from 0% to 73.4% after 90 days.": 1,
+  "Within 90 days, the share of tickets resolved autonomously rose from 0% to 73.4% in the SaaS company's support queue.": 1
+ },
+ "version": "insight-verify-v4"
+}

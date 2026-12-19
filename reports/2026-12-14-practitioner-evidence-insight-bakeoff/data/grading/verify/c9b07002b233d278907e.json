@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "7ab8d99d06e97de7",
+ "resolved_url": "https://builder.aws.com/content/33NcGD572lACKZ5K3ZtbimSIPiM/building-patient-companion-agents-with-langchain-on-aws",
+ "url": "https://builder.aws.com/content/33NcGD572lACKZ5K3ZtbimSIPiM/building-patient-companion-agents-with-langchain-on-aws",
+ "verdicts": {
+  "At Spring Health, clinicians define the evaluation rubrics.": 1,
+  "Spring Health's guardrail screens every message for crisis and the agent escalates to a human when needed.": 1,
+  "The Spring Health reference design runs automated evaluators on flagged crises, a routine-conversation sample, and a slice of unflagged messages to look for missed escalations.": 0
+ },
+ "version": "insight-verify-v4"
+}

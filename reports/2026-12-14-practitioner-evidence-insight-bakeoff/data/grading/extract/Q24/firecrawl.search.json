@@ -1,0 +1,430 @@
+{
+ "arm_id": "firecrawl.search",
+ "cell_sha": "2eaa744080bbc3e5",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Aral’s research has found that when humans work with AI agents, such pairings can lead to improved productivity and performance.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Aral's research found that human-AI agent pairings can improve productivity and performance relative to humans working without agents.",
+   "url": "https://mitsloan.mit.edu/ideas-made-to-matter/agentic-ai-explained",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the focus is tangible improvement in outcomes compared to traditional methods, not the underlying technology.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Google Cloud's framework compares agent business impact against traditional methods, focusing on tangible improvement in outcomes rather than the underlying technology.",
+   "url": "https://cloud.google.com/transform/the-kpis-that-actually-matter-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "over two-thirds of teams with 90%–100% behavior coverage reported excellent reliability, against 32.4% of teams testing under half their behaviors.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In a Galileo survey, over two-thirds of teams with 90%–100% behavior coverage reported excellent reliability, versus 32.4% of teams testing under half their behaviors.",
+   "url": "https://www.splunk.com/en_us/blog/learn/agent-performance-metrics.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Only 25% of companies measure AI’s impact with clear KPIs. 23% are planning to, 22% measure it inconsistently, and 16% aren't sure",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "The Liferay 2026 survey found only 25% of companies measure AI's impact with clear KPIs, so most do not have a formal basis for comparing impact.",
+   "url": "https://www.liferay.com/resource-hub/blogs/companies-are-adopting-ai-agents-faster-than-they-can-govern-them",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An NBER field study examined the rollout of a generative AI conversational assistant across 5,179 customer support agents. Access to the tool increased productivity, measured by issues resolved per ho",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "An NBER field study of 5,179 customer support agents compared agents with access to a generative AI conversational assistant against agents without it, finding a 14% average increase in issues resolved per hour.",
+   "url": "https://www.mavenagi.com/learn/chatbot-vs-ai-agent-performance-statistics",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: http_405",
+   "quote": "Total agent operating cost divided by successful resolutions. Compare against human-handled equivalents.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Domo AI agent KPI guide recommends comparing agent cost per resolution against human-handled equivalents as a way to estimate business impact.",
+   "url": "https://www.domo.com/glossary/ai-agent-kpis",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Cost per successful task provides a useful measure when outcomes are comparable.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source's cost-efficiency standard suggests measuring agent operating costs against successful business outcomes, using cost per successful task as a measure when outcomes are comparable; it does not name comparison groups for estimating business impact.",
+   "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/operational-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I analyze the output metrics sample, where the comparison is between 24",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The paper's output-metrics analysis compares a group of firms with 24 firms (a baseline group) against others, using metadata from 32 firms, to estimate the effect of agents on output.",
+   "url": "https://suproteem.is/assets/files/agents.pdf",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It compares two groups of similar changes: 30 prepared using its usual process and 30 prepared with the agent’s help.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A suggested pilot design compares two groups of similar changes: 30 prepared using the team's usual process and 30 prepared with the AI agent's help.",
+   "url": "https://ttms.com/when-do-ai-agents-help-teams-deploy-software-changes-faster/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While 85% of global enterprises are already using generative AI, many initiatives fail to progress beyond pilot projects.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Databricks article says that 85% of global enterprises already use generative AI, but many initiatives fail to progress beyond pilot projects, which it attributes to the difficulty of operationalizing accurate, context-aware and reliable agents rather than to experimentation or model access.",
+   "url": "https://www.databricks.com/blog/ai-agent-examples-shaping-business-landscape",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "designing AI agents to have personalities that complement the personalities of other agents and human colleagues led to better performance, productivity, and teamwork outcomes.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In a large-scale marketing experiment, Aral's team compared agents designed with personalities complementing those of human and agent colleagues, finding better performance, productivity, and teamwork outcomes.",
+   "url": "https://mitsloan.mit.edu/ideas-made-to-matter/agentic-ai-explained",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "run factuality and style checks across our entire generative AI documentation on demand — a task that would have been impossible for a human team to complete manually.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Google Cloud documentation team compared the agents' on-demand factuality and style checks across all generative AI documentation against what a human team could do manually, which would have been impossible.",
+   "url": "https://cloud.google.com/transform/the-kpis-that-actually-matter-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Only 51.7% of teams in the same survey consistently create evals after production incidents. Teams that do so systematically report a 27.6-point reliability improvement.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Teams that systematically create evals after production incidents report a 27.6-point reliability improvement, compared with teams that do not; only 51.7% of teams consistently do so.",
+   "url": "https://www.splunk.com/en_us/blog/learn/agent-performance-metrics.html",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The same NBER research found a 34% productivity improvement among novice and less-skilled workers, while the effect was smaller for the most experienced agents.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The NBER study compared novice and less-skilled workers against more experienced agents, finding a 34% productivity improvement for novices and a smaller effect for the most experienced agents.",
+   "url": "https://www.mavenagi.com/learn/chatbot-vs-ai-agent-performance-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_405",
+   "quote": "Capture the current process cycle time, cost per resolution, error rates, and customer satisfaction scores for the workflow the agent will handle.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Domo guide says teams should capture pre-deployment baseline figures (cycle time, cost per resolution, error rates, customer satisfaction) for the workflow the agent will handle, so ROI can be calculated against that baseline.",
+   "url": "https://www.domo.com/glossary/ai-agent-kpis",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Organizations should establish requirements for measuring agent operating costs against successful business outcomes.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Cloud Adoption Framework guidance says organizations should establish requirements for measuring agent operating costs against successful business outcomes.",
+   "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/operational-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "variation from the agent feature’s release timeline, I estimate that agents increased",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The paper estimates agents' effect on software output using variation from the timing of the agent feature's release on the platform, comparing firms across that release timeline.",
+   "url": "https://suproteem.is/assets/files/agents.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For changes that developers marked as AI-generated, that interval was about 20% longer than for other changes.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A study of a business software company analysed more than 196,000 pull requests, comparing changes marked as AI-generated with other changes, and found AI-generated changes took about 20% longer to reach the main codebase after first review.",
+   "url": "https://ttms.com/when-do-ai-agents-help-teams-deploy-software-changes-faster/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Block uses agentic AI capabilities to support risk detection and financial operations at scale, enabling teams to identify suspicious activity more quickly",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Block is described as using agentic AI for risk detection and financial operations at scale, helping teams identify suspicious activity more quickly while maintaining performance across high-volume transactions. The article says this delivers measurable business value but names no comparison group.",
+   "url": "https://www.databricks.com/blog/ai-agent-examples-shaping-business-landscape",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "people who have “open” personalities perform better when working with a conscientious and agreeable AI agent, whereas conscientious people perform worse with agreeable AI.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The marketing experiment found that the effect of agent personality differs by human personality: open people perform better with a conscientious, agreeable AI agent, while conscientious people perform worse with agreeable AI.",
+   "url": "https://mitsloan.mit.edu/ideas-made-to-matter/agentic-ai-explained",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "How many manual steps did the agent remove, and what was the impact on business metrics? If an agent handles a percentage of support tickets without escalation",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "OpEx reduction is estimated by comparing manual steps removed and the share of support tickets the agent handles without escalation.",
+   "url": "https://cloud.google.com/transform/the-kpis-that-actually-matter-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Teams that skipped evals for supposedly low-risk behaviors experienced 2.3x more production incidents.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Teams that skipped evals for supposedly low-risk behaviors experienced 2.3x more production incidents than teams that did not skip them.",
+   "url": "https://www.splunk.com/en_us/blog/learn/agent-performance-metrics.html",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Papaya Pay reported 90% autonomous answers, 70% first-contact resolution, and a 50% reduction in cost per ticket.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Papaya Pay reported results from deploying Maven AGI, including 90% autonomous answers, 70% first-contact resolution, and a 50% reduction in cost per ticket.",
+   "url": "https://www.mavenagi.com/learn/chatbot-vs-ai-agent-performance-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_405",
+   "quote": "Without these pre-deployment numbers, calculating ROI becomes guesswork.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Without pre-deployment baseline numbers, the Domo guide says calculating ROI becomes guesswork.",
+   "url": "https://www.domo.com/glossary/ai-agent-kpis",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Business owners should approve the criteria that determine whether an agent delivers acceptable outcomes.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Business owners should approve the acceptance criteria that determine whether a production agent delivers acceptable outcomes.",
+   "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/operational-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "specific platform feature is used in the final section to estimate effects on output.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The paper uses a platform feature release timeline to estimate effects on output, with the output sample drawn from metadata on 32 firms.",
+   "url": "https://suproteem.is/assets/files/agents.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The researchers compared changes submitted by the same developer in the same month and accounted for their size.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The business software company study controlled for the developer, the month and the size of the change by comparing changes from the same developer in the same month.",
+   "url": "https://ttms.com/when-do-ai-agents-help-teams-deploy-software-changes-faster/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Just because an agentic AI model reclaims 20% of someone’s time, that doesn’t mean it’s a 20% labor-cost savings,” Kellogg said.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Kellogg cautions that time reclaimed by an agent should not be equated with labor-cost savings, so business impact metrics must be aligned to business goals.",
+   "url": "https://mitsloan.mit.edu/ideas-made-to-matter/agentic-ai-explained",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If an agent costs $0.10 per run but fails 50% of the time, your actual cost per successful outcome doubles.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Cost per successful task compares agent cost with success rate: an agent costing $0.10 per run that fails 50% of the time doubles the cost per successful outcome.",
+   "url": "https://cloud.google.com/transform/the-kpis-that-actually-matter-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "found 72% of AI teams say thorough testing drives reliability. Yet only 15% achieve elite eval coverage, a 57-percentage-point gap between intent and execution.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "A 2025 Galileo survey of 500+ enterprise AI practitioners found 72% say thorough testing drives reliability, but only 15% achieve elite eval coverage, a 57-point gap.",
+   "url": "https://www.splunk.com/en_us/blog/learn/agent-performance-metrics.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Independent research provides broader evidence about adoption, productivity, workforce design, and customer expectations. Customer case studies provide deployment-specific evidence about what a partic",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The source distinguishes independent research (broader evidence on adoption, productivity, and customer expectations) from customer case studies (deployment-specific evidence for a particular platform in a defined environment) as evidence types for AI agent impact.",
+   "url": "https://www.mavenagi.com/learn/chatbot-vs-ai-agent-performance-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_405",
+   "quote": "For agents in sales or conversion workflows, track attributed revenue or conversion lift.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "For agents in sales or conversion workflows, the Domo guide suggests tracking attributed revenue or conversion lift as revenue impact.",
+   "url": "https://www.domo.com/glossary/ai-agent-kpis",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reporting should provide business owners with visibility into spending against approved budgets.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Cost monitoring guidance calls for consistent cost reporting that gives business owners visibility into spending against approved budgets, attributable to individual agents or business functions where supported.",
+   "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/operational-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "agents increase software output, especially for firms with more verifiable work and more experienced workers.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The study finds that firms with more verifiable work and more experienced workers see larger output gains from agents, so comparisons are also drawn across firm types (verifiability, expertise).",
+   "url": "https://suproteem.is/assets/files/agents.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviews also got faster on projects where developers worked without agents. A simple before-and-after comparison could therefore overstate the impact of AI.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A study published in October 2026 found code reviews got faster on projects that introduced AI agents, but also on projects without agents, so a simple before-and-after comparison can overstate AI's impact.",
+   "url": "https://ttms.com/when-do-ai-agents-help-teams-deploy-software-changes-faster/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agents can shorten time-to-close by automating cross-functional workflows, such as RFP responses or sales support.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Revenue acceleration is assessed by whether agents shorten time-to-close by automating cross-functional workflows such as RFP responses or sales support.",
+   "url": "https://cloud.google.com/transform/the-kpis-that-actually-matter-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Claw-Eval research found trajectory-opaque methods missed 44% of safety violations.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Claw-Eval research found trajectory-opaque evaluation methods missed 44% of safety violations, a comparison against trajectory-aware evaluation.",
+   "url": "https://www.splunk.com/en_us/blog/learn/agent-performance-metrics.html",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI performance should be evaluated against issue complexity, confidence thresholds, source quality, and escalation requirements rather than a single universal resolution target.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Evaluating AI agent performance should account for issue complexity, confidence thresholds, source quality, and escalation requirements rather than a single universal resolution target, as shown by the Papaya Pay payroll case.",
+   "url": "https://www.mavenagi.com/learn/chatbot-vs-ai-agent-performance-statistics",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "output manually after AI agents were introduced, and are more likely to delegate work",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Usage-pattern analysis compares workers' behavior before and after AI agents were introduced, showing workers became less likely to produce output manually.",
+   "url": "https://suproteem.is/assets/files/agents.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "researchers found that code reviews took less time on projects that had introduced AI agents.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The October 2026 study of development practices compared projects that introduced AI agents with projects where developers worked without agents.",
+   "url": "https://ttms.com/when-do-ai-agents-help-teams-deploy-software-changes-faster/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "faster documentation fixes from the resolution and quality check agents improved developer experience and made product adoption more efficient.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Google Cloud documentation team's case study linked faster documentation fixes from the resolution and quality check agents to improved developer experience and more efficient product adoption.",
+   "url": "https://cloud.google.com/transform/the-kpis-that-actually-matter-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A Gartner survey found 75% of IT application leaders were piloting, deploying, or had deployed some form of AI agents. Only 13% strongly agreed their governance",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "A Gartner survey found 75% of IT application leaders were piloting, deploying, or had deployed AI agents, while only 13% strongly agreed their governance structures were adequate.",
+   "url": "https://www.splunk.com/en_us/blog/learn/agent-performance-metrics.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Customer outcomes are not universal guarantees and may vary based on issue mix, channel, knowledge quality, workflow design, integration depth, and deployment maturity.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Customer outcomes from AI agent deployments are not universal and vary with issue mix, channel, knowledge quality, workflow design, integration depth, and deployment maturity.",
+   "url": "https://www.mavenagi.com/learn/chatbot-vs-ai-agent-performance-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Developers chose which tasks to use AI for, so the types of tasks they selected may explain part of the difference.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Developers' own choice of which tasks to use AI for may explain part of the observed difference in the software company study, since task types were not randomly assigned.",
+   "url": "https://ttms.com/when-do-ai-agents-help-teams-deploy-software-changes-faster/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Gartner predicts more than 40% of agentic AI projects will be canceled by the end of 2027",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Gartner predicts more than 40% of agentic AI projects will be canceled by the end of 2027, citing escalating costs, unclear business value, and inadequate risk controls.",
+   "url": "https://www.splunk.com/en_us/blog/learn/agent-performance-metrics.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use the same post-deployment observation period for both groups. Record the impact of any bugs and the proportion of deployments that required an urgent fix or a rollback",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Recommended comparison metrics for agent versus usual-process groups include median and 90th-percentile time from starting work to deployment, with the same post-deployment observation period, plus bug impact and share of deployments needing urgent fix or rollback.",
+   "url": "https://ttms.com/when-do-ai-agents-help-teams-deploy-software-changes-faster/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the cost per successfully deployed change provides a useful benchmark.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The cost of delivering similar changes with an agent versus through the usual process can be compared, using cost per successfully deployed change as a benchmark when task number and scope are comparable.",
+   "url": "https://ttms.com/when-do-ai-agents-help-teams-deploy-software-changes-faster/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q24"
+}

@@ -1,0 +1,17 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "d1fc1fd804dcd236",
+ "resolved_url": "https://www.reddit.com/r/Rag/comments/1r47duk/we_benchmarked_7_chunking_strategies_most_best/",
+ "url": "https://www.reddit.com/r/Rag/comments/1r47duk/we_benchmarked_7_chunking_strategies_most_best/",
+ "verdicts": {
+  "In the benchmark, smaller chunks retrieved with k=5 achieved higher answer accuracy of 67-69%, because retrieval could draw from multiple specific locations.": null,
+  "In the chunking benchmark, larger chunks retrieved with k=2-3 improved document coverage to 0.88 document F1 but often missed on answer accuracy.": null,
+  "In the chunking benchmark, smaller chunks retrieved with k=5 reached higher answer accuracy, about 67-69%, because retrieval could draw from multiple specific locations.": null,
+  "Larger chunks retrieved with k=2-3 improved document coverage to 0.88 document F1 but often missed on answer accuracy.": null,
+  "Semantic chunking produced an excessive number of small chunks averaging 43 tokens, yielding 54% accuracy and 0.42 document-level retrieval F1.": null,
+  "Semantic chunking produced an excessive number of small chunks, averaging 43 tokens, and scored low accuracy (54%) and low document-level retrieval (0.42 F1).": null,
+  "The benchmark applied seven distinct chunking methods to each document and assessed both retrieval quality and answer accuracy; the supplied excerpt reports no result specific to splitting by section heading.": null,
+  "The benchmark applied seven distinct chunking methods to each document and assessed both retrieval quality and downstream answer accuracy.": null
+ },
+ "version": "insight-verify-v4"
+}

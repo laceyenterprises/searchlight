@@ -1,0 +1,12 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "4ffbf2a91e54a4d3",
+ "resolved_url": "https://www.tandfonline.com/doi/abs/10.1080/08838151.2026.2656696",
+ "url": "https://www.tandfonline.com/doi/abs/10.1080/08838151.2026.2656696",
+ "verdicts": {
+  "A third party revealing previously undisclosed AI use lowered credibility and weakened correction of false beliefs.": null,
+  "Chung, Choi and Jones-Jang's experiment with 393 participants found direct disclosure of AI-assisted fact-checking did not lower message, author, or source credibility.": null,
+  "Detailed disclosure explaining procedures and human oversight increased author and source credibility through greater perceived transparency.": null
+ },
+ "version": "insight-verify-v4"
+}

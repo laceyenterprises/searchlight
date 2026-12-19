@@ -1,0 +1,554 @@
+{
+ "arm_id": "parallel.search",
+ "cell_sha": "1dbf006b258fe843",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "splitting at headings first, then packing paragraphs, raised hit@1 from 0.39 to 0.71.",
+   "quote_found": true,
+   "resolved_url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "source_index": 1,
+   "text": "In RecallRun's FastAPI docs benchmark, heading-aware chunking raised hit@1 from 0.39 (fixed 800/100 chunks) to 0.71, and hit@5 to 0.933 from 0.611.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Precision@1 reaches approx- imately 0.45, notably higher than any fixed-length configuration, and remains above 0.28 even at top- 𝑘=10.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Structure-based chunking reached Precision@1 of about 0.45 in the study, higher than any fixed-length chunking configuration tested.",
+   "url": "https://eltikom.poliban.ac.id/index.php/eltikom/article/download/2013/183",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "comparing fixed-size chunking (256, 512, and 1024 tokens) with a structure-aware chunking method based on the inherent hierarchy of legal articles (Article-Paragraph-Subparagraph)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The study compared fixed-size chunking (256, 512, 1024 tokens) with a structure-aware chunking method based on the legal Article-Paragraph-Subparagraph hierarchy.",
+   "url": "https://ieeexplore.ieee.org/document/11454314",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Qasper +23.0 points [+12.8, +33.5]",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Under hybrid retrieval on Qasper, header-led structural chunks outperformed 512-character windows by 23.0 points (95% CI +12.8 to +33.5).",
+   "url": "https://arxiv.org/html/2603.23533v3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "|Baseline |0\\.8867 |0\\.6750 |0\\.9065 |0\\.4371 |\n|\\+ Markdown Chunking |0\\.8963 |0\\.6875 |0\\.8884 |0\\.4698 |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the MHTA-RAG ablation, replacing RAPTOR's fixed 1,000-token chunking with Markdown heading splitting raised Context Recall from 0.8867 to 0.8963.",
+   "url": "https://dl.acm.org/doi/full/10.1145/3777577.3777603",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structure-aware chunks without it scored 25% recall@5: the right row came back, but never said whose it was.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the chunking benchmark, structure-aware chunks without the heading path scored 25% recall@5, because the right row came back but never said whose it was.",
+   "url": "https://iambishal.com/ai-lab/projects/rag-chunking-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The chunking process is carried out by recognizing the heading markers that were assigned during pre-processing. The result of this process is that each chunk represents a complete part of a subchapte",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The study's chunking process splits Markdown documents by recognizing heading markers assigned during pre-processing, so each chunk represents a complete subchapter or chapter.",
+   "url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/download/13368/3846",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On set A the gap is large: 74.3 percent against 46.9 and 48.6 at recall@3.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "On the synthetic manuals set A (245 questions, 600-character chunks), heading-aware chunking reached 74.3% recall@3, versus 46.9% for fixed and 48.6% for paragraph chunking.",
+   "url": "https://masterprompting.net/blog/chunking-strategies-compared-on-real-documents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "|Fixed-Length |0\\.682 |0\\.754 |0\\.631 |0\\.703 |\n|Sentence-Based |0\\.714 |0\\.781 |0\\.668 |0\\.729 |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "On national-level policy documents, the structure-aware chunking method (SAC) reached Recall@5 of 0.795, versus 0.682 for fixed-length chunking, 0.714 for sentence-based and 0.703 for paragraph-based chunking.",
+   "url": "https://dl.acm.org/doi/full/10.1145/3802133.3802307",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixed size RAG (baseline)\n3 - 0.10% 0.09% 0.04% 0.00% 0.04% 97.78",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Fixed-size RAG baseline with top-k 3 achieved a recall of 0.10% and F1 score of 0.09%, with Exact Match of 0.00% and Rouge-L of 0.04%.",
+   "url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/download/13368/3846/44270",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Adding the heading path to each chunk raised it again to 0.79.",
+   "quote_found": true,
+   "resolved_url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "source_index": 1,
+   "text": "Prepending the heading path (Page title > Section > Subsection) to the indexed text of heading-aware chunks raised hit@1 further to 0.79 (0.785), hit@5 to 0.966 and MRR to 0.859.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structured - 1 0.4541 0.4541 0.5262 3 0.3435 1.0306 5 0.3061 1.5306 10 0.2852 2.8520",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In Table 1, structured chunking had Precision@1 of 0.4541 and MRR of 0.5262, versus Precision@1 of 0.1480 to 0.1633 and MRR around 0.2 for 256-token fixed chunks.",
+   "url": "https://eltikom.poliban.ac.id/index.php/eltikom/article/download/2013/183",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "achieves retrieval performance comparable to large-context strategies in semantic retrieval (MRR 0.737 vs. 0.736, i.e., a numerically small difference)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Under semantic (dense) retrieval, structure-aware chunking achieved an MRR of 0.737 versus 0.736 for large-context fixed chunking, a numerically small difference, while preserving complete legal provisions.",
+   "url": "https://ieeexplore.ieee.org/document/11454314",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "FreshStack +5.1 [+1.4, +9.0]",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Under hybrid retrieval on FreshStack, header-led structural chunks outperformed 512-character windows by 5.1 points (95% CI +1.4 to +9.0).",
+   "url": "https://arxiv.org/html/2603.23533v3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "|\\+ Markdown Chunking |0\\.8963 |0\\.6875 |0\\.8884 |0\\.4698 |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Markdown heading chunking raised Answer Correctness from 0.4371 to 0.4698 over the fixed-size chunking baseline.",
+   "url": "https://dl.acm.org/doi/full/10.1145/3777577.3777603",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The same chunks with the path prefixed scored 87%, 95% with dense retrieval, and 100% on questions that depend on headings.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Prefixing the heading path to the same structure-aware chunks raised recall@5 to 87%, and to 95% with dense retrieval.",
+   "url": "https://iambishal.com/ai-lab/projects/rag-chunking-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "5 0.5 **50\\.84 50.77** 49\\.38 38.83 **48\\.76** 291\\.75",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "On StructuredQA with top-k=5, the heading-aware Chunk-Graph RAG (alpha 0.5) reached 50.84% precision and 50.77% recall, versus 48.33% precision and 49.54% recall for fixed-size RAG baseline at top-k=5.",
+   "url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/download/13368/3846",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|A |heading-aware |213 |393 |100\\.0 |53\\.1 |74\\.3 |84\\.5 |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "On set A at 600 characters, heading-aware chunking achieved 53.1% recall@1, compared with 21.6% for fixed and 22.0% for paragraph chunking.",
+   "url": "https://masterprompting.net/blog/chunking-strategies-compared-on-real-documents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "|Paragraph-Based |0\\.703 |0\\.772 |0\\.655 |0\\.718 |\n|**SAC (ours)** |**0\\.795** |**0\\.843** |**0\\.762** |**0\\.804** |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "On national-level policy documents, SAC achieved an MRR of 0.843, higher than fixed-length (0.754), sentence-based (0.781) and paragraph-based (0.772) chunking.",
+   "url": "https://dl.acm.org/doi/full/10.1145/3802133.3802307",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "3 0.3 **0\\.09% 0.09% 0.04%** 0\\.00% **0\\.04%** 101\\.65",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Chunk-Graph RAG with k=3 and thresholds 0.3, 0.5 and 0.7 achieved the same 0.09% F1 and 0.04% Rouge-L as the fixed-size baseline, i.e. no accuracy improvement over it.",
+   "url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/download/13368/3846/44270",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixed-size chunks crossed section boundaries 59% of the time. Heading-aware chunks never did.",
+   "quote_found": true,
+   "resolved_url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "source_index": 1,
+   "text": "Fixed 800/100 chunks crossed a section boundary 58.8% of the time, while heading-aware chunks crossed sections 0.0% of the time.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structured-based chunking demonstrates the strongest recall improvements, with recall@10 approaching 2.9, substantially higher than any fixed-size configuration.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Structure-based chunking achieved recall@10 of nearly 2.9, substantially higher than any fixed-size configuration.",
+   "url": "https://eltikom.poliban.ac.id/index.php/eltikom/article/download/2013/183",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "smaller fixed chunks (256 tokens) benefit keyword-based search due to length bias",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Under keyword-based (BM25) retrieval, smaller fixed chunks of 256 tokens performed better than the other approaches, which the authors attribute to length bias.",
+   "url": "https://ieeexplore.ieee.org/document/11454314",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "structure helps on Qasper under hybrid retrieval (+12.7 [+5.3, +20.3])",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "On Qasper under hybrid retrieval, structural chunks beat 256-token overlapping windows by 12.7 points (95% CI +5.3 to +20.3).",
+   "url": "https://arxiv.org/html/2603.23533v3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "|\\+ Markdown Chunking |0\\.8963 |0\\.6875 |0\\.8884 |0\\.4698 |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Markdown heading chunking raised Context Relevance only slightly, from 0.6750 to 0.6875, versus the fixed-size baseline.",
+   "url": "https://dl.acm.org/doi/full/10.1145/3777577.3777603",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The same chunks went from 0% to 100% on heading-dependent questions and 0% to 78% on table rows when the path was added.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Adding the heading path took structure-aware chunks from 0% to 100% on heading-dependent questions and from 0% to 78% on table rows.",
+   "url": "https://iambishal.com/ai-lab/projects/rag-chunking-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "5 0.3 50.00 50.60 **50\\.23 39.60** 48\\.69 254.17",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "On StructuredQA with top-k=5, the fixed-size baseline scored F1 47.62, Exact Match 37.86 and Rouge-L 47.09, while Chunk-Graph RAG with alpha 0.3 scored F1 50.23 and Exact Match 39.60.",
+   "url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/download/13368/3846",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|A |heading-aware |213 |393 |100\\.0 |53\\.1 |74\\.3 |84\\.5 |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "On set A, heading-aware recall@5 was 84.5%, versus 56.7% for fixed and 60.4% for paragraph chunking.",
+   "url": "https://masterprompting.net/blog/chunking-strategies-compared-on-real-documents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "|**SAC (ours)** |**0\\.795** |**0\\.843** |**0\\.762** |**0\\.804** |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "On institution-level documents (university student handbooks), SAC achieved Recall@5 of 0.762 and MRR of 0.804, versus fixed-length at 0.631 and 0.703, the lowest baseline.",
+   "url": "https://dl.acm.org/doi/full/10.1145/3802133.3802307",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "5 0.3 0.08% 0.01% 0.02% 0.00% 0.02% 107.24",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Chunk-Graph RAG with k=5 scored lower than the fixed-size baseline, with 0.01% F1-related value and 0.02% Rouge-L, versus 0.04% Rouge-L for the baseline, at all thresholds (0.3, 0.5, 0.7).",
+   "url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/download/13368/3846/44270",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "But heading-aware chunks of the _same_ average size scored 0.93. The remaining gap comes from respecting section boundaries.",
+   "quote_found": true,
+   "resolved_url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "source_index": 1,
+   "text": "A size-matched fixed-chunk control (530/100, avg 516 chars) reached only hit@5 0.766 versus 0.933 for heading-aware chunks of similar size (534 chars), so section boundaries, not just chunk size, explain much of the gain.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "structured-based chunking exhibits a more stable precision profile, maintaining higher rele- vance at top positions even as 𝑘 increases.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Structure-based chunking kept a more stable precision profile as k increased, while fixed-size chunking's precision diluted more.",
+   "url": "https://eltikom.poliban.ac.id/index.php/eltikom/article/download/2013/183",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Experimental results reveal a performance inversion",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The authors describe a performance inversion between lexical and semantic retrieval settings across chunking strategies.",
+   "url": "https://ieeexplore.ieee.org/document/11454314",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "but not on FreshStack ( $-$ 2\\.6 [ $-$ 6\\.4, +1.2]), where the interval leaves room for the token windows to be better",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "On FreshStack, structural chunks showed no detectable advantage over 256-token windows (-2.6 points, CI -6.4 to +1.2), leaving room for token windows to be better.",
+   "url": "https://arxiv.org/html/2603.23533v3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "|\\+ Markdown Chunking |0\\.8963 |0\\.6875 |0\\.8884 |0\\.4698 |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Markdown heading chunking lowered Faithfulness from 0.9065 to 0.8884 relative to the baseline.",
+   "url": "https://dl.acm.org/doi/full/10.1145/3777577.3777603",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Beat 256-token fixed (87% vs 79%) and recursive (78%), only matched 510-token fixed (88%) with hybrid retrieval; led clearly with dense (95%).",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Structure-aware chunks with the heading path (87% recall@5) beat 256-token fixed chunks (79%) and recursive splitting (78%), but only matched 510-token fixed chunks (88%) with hybrid retrieval.",
+   "url": "https://iambishal.com/ai-lab/projects/rag-chunking-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "3 0.3 47.27 48.01 47.58 37.62 46.13 **172\\.90**",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "At top-k=3 on StructuredQA, the fixed-size baseline had F1 40.83 and Rouge-L 40.25, compared with Chunk-Graph RAG's F1 of 47.58 and Rouge-L of 46.13 (alpha 0.3).",
+   "url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/download/13368/3846",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Gold sentence says \"the unit\" |96 |38\\.5 |25\\.0 |64\\.6 |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "For set A questions whose gold sentence says 'the unit' instead of the model name, heading-aware recall@3 was 64.6%, versus 38.5% for fixed and 25.0% for paragraph chunking; heading-aware prepends the heading path to each chunk, which supplies the missing context.",
+   "url": "https://masterprompting.net/blog/chunking-strategies-compared-on-real-documents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "|Fixed-Length |0\\.682 |0\\.754 |0\\.631 |0\\.703 |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Recall@5 gain of SAC over fixed-length chunking is about 0.113 at national level (0.795 vs 0.682) and about 0.131 at institution level (0.762 vs 0.631).",
+   "url": "https://dl.acm.org/doi/full/10.1145/3802133.3802307",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "3 0.5 **0\\.09% 0.09% 0.04%** 0\\.00% **0\\.04% 101.20**",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Chunk-Graph RAG took longer than the fixed-size baseline (about 101-107 seconds versus about 94-98 seconds).",
+   "url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/download/13368/3846/44270",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Paragraph packing alone didn’t help. It halves the number of broken code blocks",
+   "quote_found": false,
+   "resolved_url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "source_index": 1,
+   "text": "Paragraph-packed 800 chunking alone did not help: it scored hit@1 0.375 and crossed sections 57.2% of the time, though it reduced split code blocks to 3.6% from 7.3%.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While fixed-size chunking shows notable fluctuations, structured-based chunking maintains relatively stable MRR values",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Structure-based chunking maintained relatively stable MRR, whereas fixed-size chunking showed notable fluctuations.",
+   "url": "https://eltikom.poliban.ac.id/index.php/eltikom/article/download/2013/183",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "evaluate retrieval performance using Hit@k and Mean Reciprocal Rank (MRR) under both lexical (BM25) and semantic (dense) retrieval settings",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Retrieval was evaluated with Hit@k and MRR on a synthetic dataset built from South Korea's Personal Information Protection Act, under both BM25 and dense retrieval.",
+   "url": "https://ieeexplore.ieee.org/document/11454314",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The most consistent result costs nothing.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The structural chunking gain comes at no LLM cost; it was the most consistent result in the study.",
+   "url": "https://arxiv.org/html/2603.23533v3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "**1) Baseline** : RAPTOR employing recursive character text splitting with a chunk size of 1,000 tokens.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The baseline was RAPTOR using recursive character text splitting with a chunk size of 1,000 tokens, while the Markdown Chunking variant used Markdown heading text splitting.",
+   "url": "https://dl.acm.org/doi/full/10.1145/3777577.3777603",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Splitting by structure without carrying the structure is worse than not splitting: plain structure-aware chunks scored below 256-token fixed chunks.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Splitting by structure without carrying the heading path performed worse than 256-token fixed-size chunks.",
+   "url": "https://iambishal.com/ai-lab/projects/rag-chunking-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "5 - **48\\.33** 49\\.54 **47\\.62 37.86 47.09** 152\\.50",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The heading-aware Chunk-Graph approach costs more time: at top-k=5, durations were 254-292 seconds versus 152.50 seconds for the fixed-size baseline.",
+   "url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/download/13368/3846",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Gold sentence names the model |80 |52\\.5 |68\\.8 |88\\.8 |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "For set A questions whose gold sentence names the model, heading-aware recall@3 was 88.8%, versus 52.5% for fixed and 68.8% for paragraph chunking.",
+   "url": "https://masterprompting.net/blog/chunking-strategies-compared-on-real-documents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "|**SAC (ours)** |**0\\.803** |**4\\.12** |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "SAC also improved answer quality: F1 of 0.803 versus 0.742 for fixed-length, 0.761 for sentence-based and 0.755 for paragraph-based chunking.",
+   "url": "https://dl.acm.org/doi/full/10.1145/3802133.3802307",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "5 - **0\\.18% 0.09% 0.04%** 0\\.00% **0\\.04% 94.19**",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The fixed-size baseline with top-k 5 had the fastest duration (94.19 seconds) and a 0.18% value in the first metric column, with Rouge-L of 0.04%.",
+   "url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/download/13368/3846/44270",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "FastAPI English docs (151 Markdown files, 1.45M characters), 773 queries, BM25 retrieval (k1=1.5, b=0.75), Python 3.11.",
+   "quote_found": true,
+   "resolved_url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "source_index": 1,
+   "text": "The benchmark used 151 FastAPI Markdown docs, 773 heading-derived queries, and BM25 retrieval, with a hit defined as a chunk at least half inside the target section.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "structured-based chunking consistently out- performs fixed-size approaches under both low-𝑘 and high-𝑘 conditions",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The study reports that structured chunking outperforms fixed-size chunking at both low and high top-k.",
+   "url": "https://eltikom.poliban.ac.id/index.php/eltikom/article/download/2013/183",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Although these results are obtained in a single-statute, retrieval-only setting, they provide an initial empirical basis",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The results come from a single statute and a retrieval-only setting, so they provide only an initial empirical basis rather than a general conclusion.",
+   "url": "https://ieeexplore.ieee.org/document/11454314",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "FreshStack gold spans are long documentation chunks (median 7,842 characters)",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The authors hypothesize (untested) that FreshStack's long gold spans (median 7,842 characters) make 256-token windows as pure as structural chunks, so section boundaries matter less there.",
+   "url": "https://arxiv.org/html/2603.23533v3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "|\\+ Heading Tree Retrieval |0\\.8924 |0\\.9571 |0\\.8967 |0\\.5012 |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Adding heading tree retrieval (hybrid retrieval with the RAPTOR tree, markdown heading tree and reranking) after Markdown chunking raised Context Relevance sharply from 0.6875 to 0.9571 and Answer Correctness to 0.5012.",
+   "url": "https://dl.acm.org/doi/full/10.1145/3777577.3777603",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixed 510: recall 88%, Haiku 92%, Sonnet 96%. Recursive: 78%, 84%, 86%. Heading path: 87%, 88%, 88%.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "End to end, heading-path chunks scored 88% answer accuracy on both Haiku and Sonnet, while 510-token fixed chunks reached 92% (Haiku) and 96% (Sonnet).",
+   "url": "https://iambishal.com/ai-lab/projects/rag-chunking-benchmark",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the text was partitioned into fixed-size chunks without considering the chapter or subchapter structures.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The baseline vanilla RAG compared against used fixed-size chunks that ignored chapter or subchapter structure and retrieved on semantic similarity alone.",
+   "url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/download/13368/3846",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On set B the order is the same at recall@1, but at recall@3 paragraph and heading-aware tie, and at recall@5 fixed is actually highest",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "On the real-text set B (32 questions), heading-aware chunking had the best recall@1 (84.4% vs 65.6% fixed and 78.1% paragraph), but tied paragraph at recall@3 (90.6%) and was lowest at recall@5 (90.6% vs 96.9% fixed); the author treats gaps under about 5 points on B as noise.",
+   "url": "https://masterprompting.net/blog/chunking-strategies-compared-on-real-documents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "|Fixed-Length |0\\.742 |3\\.21 |\n|Sentence-Based |0\\.761 |3\\.40 |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Human-rated answer completeness was 4.12 for SAC, versus 3.21 for fixed-length, 3.40 for sentence-based and 3.35 for paragraph-based chunking.",
+   "url": "https://dl.acm.org/doi/full/10.1145/3802133.3802307",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Real user questions are phrased differently from section titles. The direction of the result should hold, but expect smaller gaps with real queries.",
+   "quote_found": true,
+   "resolved_url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "source_index": 1,
+   "text": "The author cautions that using headings as queries favors heading-aware chunking, so gaps with real user questions are expected to be smaller, though the direction should hold.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q16"
+}

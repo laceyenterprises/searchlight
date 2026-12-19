@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "cb0dbcfdbc1f6533",
+ "resolved_url": "https://www.microsoft.com/insidetrack/blog/building-trust-in-ai-powered-support-at-microsoft-our-employee-self-service-agent-story/",
+ "url": "https://www.microsoft.com/insidetrack/blog/building-trust-in-ai-powered-support-at-microsoft-our-employee-self-service-agent-story/",
+ "verdicts": {
+  "After a trust-building redesign, Microsoft reported a 30% overall reduction in IT support tickets created and 50% of employees starting support with the agent, up from 27%.": 1,
+  "Microsoft research found employees treated the agent as a dead end if it repeated tried steps or lacked a live-agent handoff.": 0
+ },
+ "version": "insight-verify-v4"
+}

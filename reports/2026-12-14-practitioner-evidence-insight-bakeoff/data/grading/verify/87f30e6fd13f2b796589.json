@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "d3144f257b69458c",
+ "resolved_url": "https://www.aicontent.marketing/the-ai-editorial-brief-how-to-give-writers-and-models-better-direction",
+ "url": "https://www.aicontent.marketing/the-ai-editorial-brief-how-to-give-writers-and-models-better-direction",
+ "verdicts": {
+  "AI Content Marketing describes an editorial brief as the operating layer between strategy and production that turns business priorities, audience needs, search context and quality standards into usable instructions.": 1,
+  "AI Content Marketing says required and optional links should have stated purposes, and expert input should identify where judgment, tradeoffs, or maturity-dependent recommendations belong.": 1,
+  "AI Content Marketing's framework (Maya Ellis, April 13, 2026) supplies six pre-drafting QA questions covering reader intent, sourced claims, natural internal links, specific examples, prohibited claims, and a clear next step.": 1,
+  "Ellis's brief lists prohibited examples such as unsupported ROI promises, legal advice, and exaggerated AI capabilities.": 1,
+  "Maya Ellis's brief uses six QA checks, including reader intent, sourced claims, natural internal links, usable examples, avoiding prohibited claims, and a clear next step.": 1
+ },
+ "version": "insight-verify-v4"
+}

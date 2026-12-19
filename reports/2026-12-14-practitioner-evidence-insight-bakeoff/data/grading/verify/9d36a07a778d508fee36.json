@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "002122f5928340c4",
+ "resolved_url": "https://seirai-tech.co.jp/en/cases/pr-content-production/",
+ "url": "https://seirai-tech.co.jp/en/cases/pr-content-production",
+ "verdicts": {
+  "At a B2B marketing and media company's Editorial and PR Department, monthly published articles rose from 10–12 before the AI production pipeline to 25 or more after, more than doubling output.": 1,
+  "At a B2B marketing and media company's editorial and PR department, an AI production workflow with PMO support cut average production time per article from 5 business days to 2 (a 60% reduction).": 1,
+  "Before the project, monthly output was capped at 10–12 articles by the capacity of 3 editors.": 1,
+  "Faster turnaround allows articles to be published in time for trade shows and new product releases.": 1,
+  "Team AI adoption rose from under 20% of members using AI individually to 100% using it as the standard flow.": 1,
+  "Team adoption of AI rose from under 20% of members using it individually to 100% of the editorial and PR team using it as the standard flow.": 1,
+  "The client's monthly published articles and case studies rose from 10–12 to 25 or more with the same headcount (3 editors), more than doubling output.": 1,
+  "The editor-in-chief's correction effort at the client fell by about 70% after a fact-extraction step that does not alter quoted statements was added and company style rules were built in.": 1,
+  "The editor-in-chief's correction effort fell by about 70% after a fact-extraction step that does not alter quoted statements was added.": 1,
+  "The output increase was achieved with the same headcount: the 3-editor team's capacity limit of 10–12 articles a month rose to 25 or more.": 1,
+  "The pipeline can generate an outline and first draft on the same day from interview audio, which shortened per-article production to 2 business days on average.": 1,
+  "The same client's production lead time per article fell by 60%, from an average of 5 business days to 2, after adopting the AI production pipeline with PMO support.": 1,
+  "The workflow generates an outline and first draft the same day from interview audio, using a four-stage pipeline (fact extraction, outline, tone-applied first draft, notation and fact check).": 1
+ },
+ "version": "insight-verify-v4"
+}

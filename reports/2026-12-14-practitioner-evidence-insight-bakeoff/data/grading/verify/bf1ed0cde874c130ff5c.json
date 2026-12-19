@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "5b46656eb284ac6a",
+ "resolved_url": "https://www.mindstudio.ai/blog/what-is-llm-wiki-karpathy-knowledge-base-architecture",
+ "url": "https://www.mindstudio.ai/blog/what-is-llm-knowledge-base-karpathy-wiki-architecture",
+ "verdicts": {
+  "Karpathy's LLM wiki approach calls for pipelines that update entries when source documents change, flag stale content, and track when entries were last verified.": 1,
+  "Many teams add a \"last verified\" date to each knowledge-base entry and build agents that flag content older than a defined age threshold for human review.": 1,
+  "Many teams add a \"last verified\" date to each knowledge-base entry and use agents to flag content older than a set threshold for human review.": 1,
+  "MindStudio describes the standard approach to keeping an LLM wiki current as building update triggers into the ingestion pipeline, so that when a source document changes, the corresponding chunks are automatically re-processed and re-embedded.": 1,
+  "More sophisticated LLM wiki schemas add confidence scores, related-entry links, or subject matter owner fields.": 1,
+  "Returning source chunks as citations alongside answers is described as the most effective guard against an agent answering from training data rather than the knowledge base.": 1,
+  "Stale agent results are treated as a failure mode whose remedy is to build update triggers into the ingestion pipeline.": 1,
+  "The LLM wiki architecture described by MindStudio gives every chunk metadata fields such as source, date, content type, and tags, which can be used to filter before semantic search.": 1,
+  "The LLM wiki schema includes a Chunk ID field for traceability of entries.": 1,
+  "The recommended LLM wiki entry schema includes a Source field recording where each chunk came from.": 1,
+  "The recommended LLM wiki schema includes created/updated timestamps recording when an entry was added and last verified.": 1,
+  "The recommended LLM wiki schema includes topic tags or a category on each entry, used for metadata filtering.": 1
+ },
+ "version": "insight-verify-v4"
+}

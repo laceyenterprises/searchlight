@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "a6bfc67d9eeb08db",
+ "resolved_url": "https://github.com/fatalSec/LLM-RE-Wiki",
+ "url": "https://github.com/fatalSec/LLM-RE-Wiki",
+ "verdicts": {
+  "LLM-RE-Wiki tags claims [V], [I], [U], [VS: …], [X: see …], and [AI Synthesis].": 1
+ },
+ "version": "insight-verify-v4"
+}

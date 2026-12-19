@@ -1,0 +1,30 @@
+{
+ "capture": "captured",
+ "digest": "eb6809dae07a41fe",
+ "resolved_url": "https://www.langchain.com/blog/production-monitoring",
+ "url": "https://www.langchain.com/blog/production-monitoring",
+ "verdicts": {
+  "Annotation queues are especially valuable for understanding a new failure mode, building training data for evaluators, or getting expert domain feedback on specialized queries.": 1,
+  "Annotation queues present runs to reviewers in a structured format with a predefined rubric, rather than having reviewers hunt through production logs.": 1,
+  "Annotation queues use predefined rubrics so reviewers know what to evaluate (e.g., relevance, correctness, tone, safety).": 1,
+  "Automated evaluators running on production traces add latency, which is a tradeoff when scaling evaluation beyond human review.": 1,
+  "Human reviewers can meaningfully assess only about 50-100 traces per hour, so full manual review of production traffic (e.g., 1,000 requests per day) is impractical, motivating selective review.": 1,
+  "LangChain describes annotation queues as routing specific subsets of production traces to human reviewers, such as runs with negative feedback, high-cost interactions, or queries from a specific time window, instead of reviewing everything.": 1,
+  "LangChain recommends annotation queues for specific high-value traces rather than comprehensive coverage.": 1,
+  "LangChain recommends focused annotation queues for negative feedback, high-cost interactions, or selected time windows.": 1,
+  "LangChain recommends running online evaluators on 10–20% of traffic and sending negative-feedback, expensive, or time-window traces to annotation queues.": 1,
+  "LangChain recommends typical sampling of 10–20% for LLM evaluators because evaluating every trace adds cost.": 1,
+  "LangChain reports that annotation queues work best when focused on specific high-value traces rather than attempting comprehensive coverage, because they require dedicated reviewer time and can add latency to the improvement cycle.": 1,
+  "LangChain reports that annotation queues work best when focused on specific high-value traces rather than attempting comprehensive coverage, because they require dedicated reviewer time and can slow the improvement cycle.": 1,
+  "LangChain says a reviewer handles about 50–100 traces an hour, so reviewing 1,000 requests a day would take 10–20 hours daily.": 1,
+  "LangChain says reviewers can assess about 50–100 traces per hour, so reviewing 1,000 daily requests would take 10–20 reviewer-hours per day.": 1,
+  "LangChain typically recommends sampling 10-20% of production traffic for evaluation, rather than evaluating all traces, to limit added inference costs.": 1,
+  "LangChain typically recommends sampling 10-20% of traffic for LLM-based evaluation to manage inference costs.": 1,
+  "LangChain's annotation queues let teams route specific subsets of production traces to human reviewers, such as runs with negative feedback, high-cost interactions, or queries from a specific time window, instead of reviewing everything.": 1,
+  "Manual review of all production traces does not scale: reviewers can assess about 50-100 traces per hour, so 1,000 requests per day would need 10-20 hours of human time daily.": 1,
+  "Off-the-shelf evaluators may not capture what 'good' means for a specific app, which is a limitation when using automated evaluators to decide what to surface for review.": 1,
+  "Online evaluators can select which production traces to evaluate: all traces, a sampled percentage (typically 10-20%), or specific filtered subsets.": 1,
+  "Reviewed queue data can be annotated with corrections and added to evaluation datasets, creating a feedback loop.": 1
+ },
+ "version": "insight-verify-v4"
+}

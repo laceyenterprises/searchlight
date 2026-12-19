@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "a5b8082bf58fe3d2",
+ "resolved_url": "https://www.synthseo.ai/blog/ai-generate-content-brief-draft-workflow-human-quality-checks",
+ "url": "https://www.synthseo.ai/blog/ai-generate-content-brief-draft-workflow-human-quality-checks",
+ "verdicts": {
+  "In the SynthSEO workshop example, the brief's listed criteria include audience (operations leaders new to workshops), format (blog section, set length), and voice (direct, accessible, professional).": 1,
+  "SynthSEO advises setting acceptance criteria before generation so the reviewer judges against a standard rather than a feeling.": 1,
+  "SynthSEO recommends making acceptance criteria observable and reusing the fields from the existing content brief and baseline, with the same process for each assignment.": 1,
+  "The SynthSEO article's pilot brief sets acceptance criteria requiring that required points are covered, claims are traceable, the content is useful, on voice, and approved by the named reviewer.": 1,
+  "The SynthSEO brief template embeds the acceptance criteria in the prompt, so the draft is accepted only if the criteria are met.": 1,
+  "The SynthSEO example brief defines approved evidence as the firm's checklist and methodology document, and excludes client names and unapproved claims.": 1
+ },
+ "version": "insight-verify-v4"
+}

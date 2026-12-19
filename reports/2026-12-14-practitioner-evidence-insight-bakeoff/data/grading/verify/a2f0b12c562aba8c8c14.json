@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "0a489347497be9bf",
+ "resolved_url": "https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals",
+ "url": "https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals",
+ "verdicts": {
+  "In Vercel's Next.js 16 coding evals, task pass rate was 53% without docs and with the default on-demand skill, 79% with an explicit instruction to use the skill, and 100% with a persistent AGENTS.md docs index.": 1,
+  "In Vercel's evaluation, compressing the injected docs index from 40 KB to 8 KB preserved the pass rate.": 1,
+  "In Vercel's evaluation, the default skill went uncalled in 56% of cases.": 1
+ },
+ "version": "insight-verify-v4"
+}

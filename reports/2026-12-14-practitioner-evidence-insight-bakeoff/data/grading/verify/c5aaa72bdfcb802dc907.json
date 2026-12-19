@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "f2fb5f5aacd74e5f",
+ "resolved_url": "https://blog.abdellatif.io/hackernews-front-page-26-hours-traffic",
+ "url": "https://blog.abdellatif.io/hackernews-front-page-26-hours-traffic",
+ "verdicts": {
+  "An Agentset production-RAG post spent 26 hours on Hacker News's front page alongside 838 GitHub stars, 187 new self-serve customers and eight demo requests, but the blog had no analytics configured.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "782fe1ad6299cd34",
+ "resolved_url": "https://www.authorflows.com/blogs/ai-writing-help-increases-writer-productivity",
+ "url": "https://www.authorflows.com/blogs/ai-writing-help-increases-writer-productivity",
+ "verdicts": {
+  "A 2023 MIT controlled study found participants using generative AI completed writing tasks around 40% faster than those without AI support (a task-completion speed measure, not editorial publication throughput).": 1,
+  "A 2023 MIT controlled study found that participants using generative AI completed writing tasks around 40% faster than those without AI support.": 1,
+  "In the 2023 MIT study, evaluators rated AI-assisted writing as higher quality, indicating the speed gain did not reduce clarity or effectiveness.": 1,
+  "In the 2023 MIT study, evaluators rated AI-assisted writing as higher quality, indicating the speed gain did not reduce quality.": 1
+ },
+ "version": "insight-verify-v4"
+}

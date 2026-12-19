@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "926cc34ba8e81480",
+ "resolved_url": "https://datagrid.com/blog/4-frameworks-test-non-deterministic-ai-agents",
+ "url": "https://datagrid.com/blog/4-frameworks-test-non-deterministic-ai-agents",
+ "verdicts": {
+  "Datagrid describes capturing project-team corrections of agent outputs (e.g., outdated sheet retrieved, already-resolved issue escalated) and converting the trace into a golden regression case.": 1,
+  "Datagrid recommends matching reviewers to the decision: project engineers review completeness and routing, superintendents assess field accuracy, and contract specialists handle issues outside contractor authority.": 1,
+  "Datagrid recommends selecting human-review sample cases through stratified sampling across project-file types, disciplines, and risk, including cases where the agent should abstain.": 1,
+  "Datagrid recommends using human review to calibrate automated graders and audit high-risk cases, while keeping deterministic checks in place.": 1,
+  "Datagrid says human review is reserved for ambiguous or high-risk decisions that automated graders cannot resolve reliably, such as contract interpretation or constructability judgment, rather than checks software already runs consistently.": 1,
+  "Datagrid says human-in-the-loop testing covers decisions automated graders cannot resolve reliably, such as contract interpretation and constructability judgment.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,17 @@
+{
+ "capture": "capture_failed: http_404",
+ "digest": "42b7900445f3ced6",
+ "resolved_url": "https://www.agilesoftlabs.com/blog/2026/07/ai-agents-for-customer-service-roi*",
+ "url": "https://www.agilesoftlabs.com/blog/2026/07/ai-agents-for-customer-service-roi*",
+ "verdicts": {
+  "A SaaS company's first response time went from 4.5 hours to 54 minutes, with auto-responses only above an 85% confidence threshold.": null,
+  "A fashion e-commerce company's first response time went from 8.2 hours to 1.3 minutes, per AgileSoftLabs.": null,
+  "A healthcare network's hold time went from 12.3 to 2.1 minutes, per AgileSoftLabs.": null,
+  "A regional bank's wealth division cut average resolution time from 8.5 to 3.2 minutes (−62.4%) over 10 months, per AgileSoftLabs.": null,
+  "A travel agency's peak response time went from 93 minutes to 2.5 minutes, per AgileSoftLabs.": null,
+  "At the regional bank, fraud false positives fell from 28% to 11%.": null,
+  "At the regional bank, post-call documentation fell from 2.5 minutes to 15 seconds.": null,
+  "The healthcare network's Epic EHR integration ran 8 weeks late.": null
+ },
+ "version": "insight-verify-v4"
+}

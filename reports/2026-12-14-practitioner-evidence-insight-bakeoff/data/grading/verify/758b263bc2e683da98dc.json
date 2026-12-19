@@ -1,0 +1,22 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "97632d2d877bc03d",
+ "resolved_url": "https://papers.ssrn.com/sol3/papers.cfm",
+ "url": "https://doi.org/10.2139/ssrn.7086474",
+ "verdicts": {
+  "A linear-trend test across label intensity was null, so credibility did not fall steadily as labels became more explicit; the pattern was non-monotonic.": null,
+  "In a Korean national experiment (n = 923), a mild \"AI-assisted, editorially reviewed\" label significantly lowered article credibility relative to no label (4.55 vs 4.75 on a seven-point scale).": null,
+  "In a three-arm experiment with a nationally quota-sampled survey of Korean adults (n = 923), the same news article carried no label, a mild label (\"AI-assisted, editorially reviewed\"), or a strong label (\"AI-generated, editorially reviewed\").": null,
+  "Support for a mandatory-labelling policy was high in every arm (about 5.7 of 7) and only marginally responsive to the label shown.": null,
+  "Support for mandatory AI labelling was high in every arm (about 5.7 of 7) and only marginally responsive to which label was shown.": null,
+  "The credibility effect of label intensity was small (η² = 0.01) but statistically significant in the one-way ANOVA.": null,
+  "The credibility effect of labelling was small (η² = 0.01) but robust, and concentrated on trust, accuracy, and fairness judgments.": null,
+  "The credibility effect of the labels was concentrated on trust, accuracy, and fairness judgments.": null,
+  "The mild \"AI-assisted, editorially reviewed\" label significantly lowered perceived credibility relative to no label (4.55 versus 4.75 on a seven-point scale; p = 0.01).": null,
+  "The strong \"AI-generated\" label did not reduce credibility relative to no label (4.71, approximately equal to no label), so the effect of label intensity was non-monotonic.": null,
+  "The strong \"AI-generated, editorially reviewed\" label did not significantly change credibility compared with no label (4.71 vs 4.75).": null,
+  "Tukey contrasts showed the mild label also scored marginally lower than the strong label (-0.16, p = 0.05), while strong versus no label did not differ (-0.04, p = 0.83).": null,
+  "Willingness to pay an annual levy to fund labelling regulation did not differ across arms once non-orthogonal bid assignment was controlled (p = 0.18).": null
+ },
+ "version": "insight-verify-v4"
+}

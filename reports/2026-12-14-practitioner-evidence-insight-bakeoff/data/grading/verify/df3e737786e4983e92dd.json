@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "4c53769a5e967fe8",
+ "resolved_url": "https://depost.ai/blog/linkedin-posting-frequency",
+ "url": "https://depost.ai/blog/linkedin-posting-frequency",
+ "verdicts": {
+  "Across creators, Depost found median engagement per 1,000 followers fell from 5.00 to 1.44 as median followers rose.": 1,
+  "Depost AI found that at 7 or more posts a week only 36% of writers beat their own median post, versus about 50% at 2-6 posts.": 1,
+  "Depost AI found that for creators with both quiet and busy weeks, a 1-post week earned 1.07 typical posts of total engagement and a 3-or-more week earned 4.11.": 1,
+  "Depost AI's cross-sectional data show median engagements per post rose from 252 (under 1 post/week) to 590 (5-7/week) then fell to 439 at daily or more, with audience size confounding cadence.": 1,
+  "Depost could not trace circulating 'daily posting penalty' figures of 45% or 26% to a published study.": 1,
+  "Depost found that for 166 creators with both quiet and busy weeks, a 3+-post week earned 4.11 typical posts in total versus 1.07 for a 1-post week.": 1,
+  "Depost's analysis of 13,104 posts from 409 creators found per-post engagement relative to the writer's own median was about 1.00 for weeks with 2 to 6 posts, and 0.99 for 7+ posts.": 1
+ },
+ "version": "insight-verify-v4"
+}

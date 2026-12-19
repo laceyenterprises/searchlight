@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "f1ed5b63fddba546",
+ "resolved_url": "https://gupea.ub.gu.se/items/6d2cb7f5-e395-4bad-b7fc-cccd72a8eadd",
+ "url": "https://hdl.handle.net/2077/93429",
+ "verdicts": {
+  "In the Getinge study, an HR validation expert accepted 55 of 57 cases and declined 2, showing that automated similarity indicators and expert judgments of acceptability differed.": 1,
+  "In the Getinge study, expert review assessed policy consistency, completeness, grounding, scope and consequences for employees, while automated harness indicators served only as descriptive monitoring.": 1,
+  "The Getinge HR knowledge-base chatbot study validated a RAG assistant with a formal 57-case expert-owned test suite that included preferred answers.": 1,
+  "The Getinge harness measured answer quality as Average Quality in Agreement, computed via embedding-based cosine similarity between generated answers and expert-defined preferred answers, and reported 72% overall.": 1,
+  "The Getinge study found test-suite adequacy depended mainly on the composition of test material (realistic phrasing, high-risk and ambiguous scenarios, cases exposing knowledge-base weaknesses) rather than on the number of test cases.": 1,
+  "The Getinge study ran each of the 57 test cases five times through its harness, producing 285 executions.": 1
+ },
+ "version": "insight-verify-v4"
+}

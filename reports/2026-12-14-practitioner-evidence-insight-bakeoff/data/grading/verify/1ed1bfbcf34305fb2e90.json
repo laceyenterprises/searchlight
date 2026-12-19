@@ -1,0 +1,11 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "ea42d832dd16802a",
+ "resolved_url": "https://hdsr.mitpress.mit.edu/pub/fdzqkh85/download/pdf",
+ "url": "https://hdsr.mitpress.mit.edu/pub/fdzqkh85/download/pdf#page=9",
+ "verdicts": {
+  "A Harvard Data Science Review supply-chain case compared manual tracking before deployment with the SCOM agent after deployment, reporting 99% fewer escalations.": null,
+  "The supply-chain case did not disclose sample size, measurement dates, or a parallel control.": null
+ },
+ "version": "insight-verify-v4"
+}

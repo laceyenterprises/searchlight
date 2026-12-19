@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "9ede720d19229d2c",
+ "resolved_url": "https://blog.jetbrains.com/ko/pycharm/2025/09/the-state-of-python-2025/",
+ "url": "https://blog.jetbrains.com/ko/pycharm/2025/09/the-state-of-python-2025/",
+ "verdicts": {
+  "A panel of experienced Python developers unanimously ranked documentation first as a learning resource, matching the survey result, while the survey showed YouTube at 51%, much higher than the panelists' assessment.": 1,
+  "Community members have on average 1–2 years of experience, and 45% of them are under 30, which the author notes as context for the learning-resource results.": 1,
+  "In the 2025 Python developer survey, respondents ranked documentation as the top place where developers and data scientists learn.": 1,
+  "The author calls documentation the clearest and most intuitive way to improve a project's user experience.": 1,
+  "The author says people prefer documentation most for learning languages or libraries, which suggests that effort spent on documentation and built-in tutorials is worthwhile.": 1,
+  "The share of respondents using AI tools as a learning resource rose from 19% to 27%, a 42% increase over the prior year.": 1
+ },
+ "version": "insight-verify-v4"
+}

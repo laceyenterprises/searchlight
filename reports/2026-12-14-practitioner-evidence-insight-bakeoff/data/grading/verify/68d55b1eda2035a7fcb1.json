@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "35844145d53f5cd6",
+ "resolved_url": "https://www.zendesk.com/blog/ai/agentic-ai/agentic-ai-with-customer-service-platforms/",
+ "url": "https://www.zendesk.com/blog/ai/agentic-ai/agentic-ai-with-customer-service-platforms/",
+ "verdicts": {
+  "Zendesk advises establishing baseline metrics such as resolution time, customer effort, escalation rate, and manual work before launching a pilot.": 1,
+  "Zendesk recommends tracking time to resolution alongside transfers, customer effort, repeat contacts, reopened cases, and cross-channel consistency as customer experience metrics.": 1,
+  "Zendesk says a focused pilot is the fastest path to measurable changes, with results compared against a prelaunch baseline that includes resolution time.": 1,
+  "Zendesk says a high automation rate alone does not prove success, and recommends a balanced scorecard that includes resolution speed, workload, cost, capacity, and risk.": 1,
+  "Zendesk says agentic AI lets teams manage rising volume and deliver faster resolutions, without giving measured figures.": 1,
+  "Zendesk says the time it takes to see results depends on data quality, integration complexity, testing, and escalation readiness.": 1,
+  "Zendesk's guidance says there is no standard timeline for seeing results from agentic AI integration, so it reports no measured change in time to resolution.": 0
+ },
+ "version": "insight-verify-v4"
+}

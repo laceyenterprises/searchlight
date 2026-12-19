@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "bf33a60c33bf17b5",
+ "resolved_url": "https://getnetra.ai/blog/online-evaluation-for-ai-agents-how-to-monitor-production-quality/",
+ "url": "https://getnetra.ai/blog/online-evaluation-for-ai-agents-how-to-monitor-production-quality",
+ "verdicts": {
+  "A failure identified during online evaluation can become a reusable test case for future releases.": 1,
+  "Feeding production failures back into offline regression tests makes it less likely the same issues return in future releases.": 1,
+  "Netra applies the same evaluator framework used for offline testing to selected production traces, so the same evaluation criteria apply to real customer conversations.": 1,
+  "Netra supports converting relevant production traces into evaluation datasets, which teams can then use for offline evaluations.": 1,
+  "Netra's Online Evaluation applies configured evaluators to production traces, avoiding the need to manually recreate real interactions as synthetic test cases.": 1,
+  "Production failures are added to offline regression datasets so future releases are tested against those cases before deployment.": 1,
+  "Teams can sample production traffic to balance coverage and cost, with high-impact workflows warranting more extensive monitoring.": 1,
+  "Teams run offline evaluations against cases derived from production before shipping prompt, model, or application changes, linking production monitoring to pre-release testing.": 1
+ },
+ "version": "insight-verify-v4"
+}

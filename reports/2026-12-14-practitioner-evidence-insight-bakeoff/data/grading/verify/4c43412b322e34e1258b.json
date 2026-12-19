@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "acc6d556db81613b",
+ "resolved_url": "https://www.slashdata.co/research/the-2026-state-of-developer-adoption",
+ "url": "https://www.slashdata.co/research/the-2026-state-of-developer-adoption",
+ "verdicts": {
+  "In SlashData's 2026 survey, structured learning beat peer-to-peer learning for security and compliance guidance and for installation and setup content, 56% vs 21% in both categories.": 1,
+  "In SlashData's 2026 survey, troubleshooting common errors was the only content category where peer-to-peer learning led structured learning, and only narrowly.": 1,
+  "SlashData's 2026 findings show structured learning leading peer-to-peer learning in nearly every developer content category.": 1,
+  "The SlashData 2026 developer adoption report says written documentation and video tutorials are widely adopted by vendors but are perceived as less effective than community and experiential formats.": 1,
+  "The SlashData 2026 survey of 424 North American marketing, sales and developer education professionals at software companies was fielded in March 2026; it reflects vendor practitioners' views, not developers' own reports.": 1
+ },
+ "version": "insight-verify-v4"
+}

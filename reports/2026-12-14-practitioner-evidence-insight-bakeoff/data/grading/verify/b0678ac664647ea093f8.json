@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "fa42995c0c4c4ee9",
+ "resolved_url": "https://github.com/microsoft/multi-agent-reference-architecture/blob/main/docs/memory/Long-Term-Memory.md",
+ "url": "https://github.com/microsoft/multi-agent-reference-architecture/blob/main/docs/memory/Long-Term-Memory.md#memory-entry-data-model",
+ "verdicts": {
+  "Microsoft's multi-agent reference architecture specifies a `source_type` field for an explicit user request, extraction, or import, plus `source_session_id` and a separate `confidence` field.": 1
+ },
+ "version": "insight-verify-v4"
+}

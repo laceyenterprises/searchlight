@@ -1,0 +1,24 @@
+{
+ "facets": [
+  "What percentage of developers use official documentation to learn a new tool in the Stack Overflow Developer Survey?",
+  "How do developers rank tutorials, blog posts, and written guides for learning a new tool in developer surveys?",
+  "How does developer preference for written formats versus video when learning a new tool differ by experience level?",
+  "What do JetBrains or SlashData developer surveys report about written resources developers use to learn a new tool?"
+ ],
+ "keyword_queries": [
+  "developer survey learning new tool documentation tutorials",
+  "Stack Overflow survey developers learn new technology resources",
+  "developer survey written documentation versus video learning tool"
+ ],
+ "model": {
+  "harness": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "reported_models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "objective": "Find what developer surveys show about which written formats developers use to learn a new tool, such as official documentation, tutorials, blog posts, Stack Overflow, README files, and written guides compared with video. Top-ranking pages should be primary survey reports (for example Stack Overflow Developer Survey, JetBrains Developer Ecosystem, SlashData, GitHub Octoverse) or credible reporting on them. They should contain verifiable details: survey year, sample size, exact question wording, and percentages of developers using each written learning resource, with any breakdown by experience level or age.",
+ "question_id": "Q07",
+ "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+ "writer_version": "writer-v3"
+}

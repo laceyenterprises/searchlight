@@ -1,0 +1,182 @@
+{
+ "arm_id": "firecrawl.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 12.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 12
+    }
+   }
+  ],
+  "usd": 0.00996
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.3,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:28:19.432079Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6602,
+   "chars_kept": 5397,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "14d0e783a9eaabcd1ba8c37dbbf989aa44d328e632533a5baaeb4e7d82615ca7",
+   "title": "The Rise of the Hidden Buyer: Rethinking B2B Influence Beyond ...",
+   "url": "https://www.edelman.com/insights/hidden-buyer-b2b"
+  },
+  {
+   "chars_delivered": 34643,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "8ee03747a5011cc3e6af129f71dc0c843d8108bbca0e27d611ed34a465031667",
+   "title": "Thought Leadership Survey Report: The B2B Buyer's Guide",
+   "url": "https://www.trendcandy.io/blog/thought-leadership-survey-report-b2b-guide"
+  },
+  {
+   "chars_delivered": 38503,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "80159f2ecf5443ffbe99c4447b53bd6a3058c482e15ca40e9d68c1b2db13d6bf",
+   "title": "The Evidence Gap: Original Research From UserEvidence",
+   "url": "https://userevidence.com/report/the-evidence-gap-2025/"
+  },
+  {
+   "chars_delivered": 37298,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-04",
+   "sha256": null,
+   "sha256_kept": "b6006ef65de0cfdb4172209da55bced9e1abd1d446b21e0b0180b627e3683a76",
+   "title": "B2B Thought Leadership Research 2026: 9 Studies Compared",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/"
+  },
+  {
+   "chars_delivered": 24822,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-04",
+   "sha256": null,
+   "sha256_kept": "4333a1a0bc1bc9f9bed1493ae5ba229f7b97a242cb9165c6cf53a8e890e0c4fd",
+   "title": "B2B Thought Leadership Research",
+   "url": "https://directiveconsulting.com/blog/b2b-thought-leadership-research-foundation/"
+  },
+  {
+   "chars_delivered": 2061,
+   "chars_kept": 2048,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "d9962f8a4bac8cf00ce125abc0a0e86b1ee76aa1e2e2a86a1e433d54f6b6dae8",
+   "title": "B2B Thought Leadership Strategies for Full-Funnel Success",
+   "url": "https://www.linkedin.com/posts/leeodden_thought-leadership-has-long-been-a-staple-activity-7426745944395767808-BMIe"
+  },
+  {
+   "chars_delivered": 30225,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "e63298ff247424bf4996b6638df4c29d3332953a1dbf47cebbae5022d280dce8",
+   "title": "The Never-ending Journey: What We Know About How B2B Buyers Stay ...",
+   "url": "https://6sense.com/science-of-b2b/the-never-ending-journey"
+  },
+  {
+   "chars_delivered": 55384,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-08",
+   "sha256": null,
+   "sha256_kept": "82e10233b2ce77e4d662454d0327729d6265261d02e0d9598618b13dc5a682e6",
+   "title": "The 13-Touchpoint Rule: B2B Buyer Journey in 2026",
+   "url": "https://www.geisheker.com/b2b-buyer-journey-13-touchpoint-rule/"
+  },
+  {
+   "chars_delivered": 135493,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "d529c5b93e9e6984db79e46463351f0507e06e3524c3370136aa74290759482b",
+   "title": "B2B Marketing Statistics 2026: Buyers, Budgets and Ads | Kiin Labs",
+   "url": "https://kiin.co/research/b2b-marketing-statistics"
+  },
+  {
+   "chars_delivered": 16455,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "8cd33e99472c07675eb67139ca22e7b8853c580105f811ffd7bcb73c6e19139c",
+   "title": "Why Thought Leadership Is Critical for B2B Sales Success in 2026",
+   "url": "https://iresearchservices.com/blog/why-thought-leadership-is-critical-for-b2b-sales-success-in-2026/"
+  }
+ ],
+ "latency_ms": 8494.1,
+ "notices": null,
+ "profile_sha256": "8e8ae6d695e515c2cf41f05cdda58e07139cfa99c6eb42df515b89046c87bd4f",
+ "question_id": "Q13",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "Which kinds of evidence do B2B buyers say make thought leadership credible, according to buyer surveys?",
+   "scrapeOptions": {
+    "formats": [
+     {
+      "type": "markdown"
+     }
+    ],
+    "onlyMainContent": true,
+    "parsers": [
+     {
+      "maxPages": 10,
+      "type": "pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "335803d166ad4b689dfa557742ec8835",
+ "response": {
+  "chars": 416921,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:28:10.937936Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

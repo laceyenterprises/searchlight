@@ -1,0 +1,26 @@
+{
+ "capture": "captured",
+ "digest": "e4d5d5f30eb9c414",
+ "resolved_url": "https://postiv.ai/blog/linkedin-post-study-2026",
+ "url": "https://postiv.ai/blog/linkedin-post-study-2026",
+ "verdicts": {
+  "Because images are nearly two thirds of posts, a creator's baseline is mostly image posts, which pulls image lift toward 1.00 and measures other formats against an image-heavy baseline.": 1,
+  "Carousel (PDF document) posts on LinkedIn drew the most comments per like (0.447) of any format, ahead of text (0.373), image (0.334) and video (0.271).": 1,
+  "Carousels (PDF document posts) drew the most conversation: 0.447 comments per like versus 0.373 for text, 0.334 for images and 0.271 for video.": 1,
+  "Carousels (PDF document posts) had the highest comments per like at 0.447, versus 0.373 for text, 0.334 for image and 0.271 for video.": 1,
+  "Carousels had the highest median comments per post (29), versus 22 for images, 18 for text and 16 for video, despite not leading on total engagement lift.": 1,
+  "Carousels had the highest median comments per post at 29, compared with 22 for images, 18 for text and 16 for video.": 1,
+  "Format composition in the dataset: images made up 63.5% of posts (39,832), video 17.7%, text 14.9% and carousels 3.9%.": 1,
+  "Images made up 63.5% of posts in the dataset, which pulls image lift toward 1.00 and measures other formats against an image-heavy baseline.": 1,
+  "Images make up 63.5% of posts in the dataset, which pulls image lift toward 1.00 and means other formats are measured against an image-heavy baseline.": 1,
+  "In Postiv's analysis of 62,820 LinkedIn posts from 1,340 creators, image posts had the highest median engagement lift at 1.03, the only format above a creator's usual engagement.": 1,
+  "In Postiv's analysis of 62,820 LinkedIn posts, image posts had the highest median engagement lift among formats at 1.03, relative to the creator's own median post.": 1,
+  "In Postiv's analysis of 62,820 public LinkedIn posts from 1,340 creators, image posts were the only format above a creator's usual engagement, with a median lift of 1.03.": 1,
+  "Text and carousel (PDF document) posts each had a median engagement lift of 0.96 and video had 0.92 in the Postiv LinkedIn dataset, a 0.11 spread across formats.": 1,
+  "The spread in median lift across LinkedIn formats (0.92 to 1.03) is about 0.11, roughly a third of the 0.33 spread between post types, so format is a smaller lever than topic.": 1,
+  "The spread in median lift across formats (0.11) is about a third of the 0.33 spread between post types, so format is a smaller lever than topic.": 1,
+  "Video posts had the lowest median lift of the four LinkedIn formats at 0.92, while text and carousel (PDF document) posts both had 0.96.": 1,
+  "Video posts had the lowest median lift of the four LinkedIn formats at 0.92, while text and carousel posts both had 0.96.": 1
+ },
+ "version": "insight-verify-v4"
+}

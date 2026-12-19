@@ -1,0 +1,30 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "3c1b962945935c4f",
+ "resolved_url": "https://ligosocial.com/research/linkedin-company-pages-2026",
+ "url": "https://ligosocial.com/research/linkedin-company-pages-2026",
+ "verdicts": {
+  "At equal follower counts, LinkedIn company pages match personal profiles from about 3,000 followers (0.31% vs 0.31% at 3,000 to 6,000; 0.20% vs 0.18% at 6,000 to 10,000).": null,
+  "Company pages roughly match personal profiles per follower from about 3,000 followers: 0.31% vs 0.31% at 3,000 to 6,000 followers and 0.20% vs 0.18% at 6,000 to 10,000.": null,
+  "For company pages posting 5+ times weekly, LigoSocial's 95% interval was −17% to +30%.": null,
+  "In the LigoSocial study, company pages with 100,000 to 1 million followers had a typical engagement rate of 0.03% (about 81 interactions per median post), and pages above 1 million had under 0.01% (about 200 per post).": null,
+  "In the LigoSocial study, company pages with 15,000 to 100,000 followers had a typical engagement rate of 0.06% (about 25 interactions per median post).": null,
+  "In the LigoSocial study, company pages with 2,500 to 15,000 followers had a typical engagement rate of 0.25% (about 17 interactions per median post).": null,
+  "In the LigoSocial study, the top quarter of company pages in each follower band roughly doubles the typical engagement rate for that band.": null,
+  "LigoSocial reports LinkedIn company pages with 2,500 to 15,000 followers earn about 0.25% engagement rate (17 engagements per post), and pages with 15,000 to 100,000 followers earn about 0.06% (25 per post).": null,
+  "LigoSocial reports company pages with 100,000 to 1 million followers earn about 0.03% engagement rate (81 per post), and pages above 1 million followers earn under 0.01% (about 200 per post).": null,
+  "LigoSocial's 2026 study found LinkedIn company pages with 100,000 to 1 million followers have an engagement rate of 0.03%, about 81 engagements per post.": null,
+  "LigoSocial's 2026 study found LinkedIn company pages with 15,000 to 100,000 followers have an engagement rate of 0.06%, about 25 engagements per post.": null,
+  "LigoSocial's 2026 study found LinkedIn company pages with 2,500 to 15,000 followers have an engagement rate of 0.25%, about 17 engagements per post.": null,
+  "LigoSocial's 2026 study found LinkedIn company pages with more than 1 million followers have an engagement rate under 0.01%, about 200 engagements per post.": null,
+  "LigoSocial's 2026 study found LinkedIn company pages with under 2,500 followers have an engagement rate of 0.37%, about 4.5 engagements per post.": null,
+  "LigoSocial's 2026 study of 200 LinkedIn company pages reports typical post engagement rates of 0.37% of followers for pages under 2,500 followers (about 4.5 engagements per post).": null,
+  "LigoSocial's company-page study covered 5,530 original posts from 200 pages, finding within-page engagement per post 1% lower at two posts/week and 2% and 3% higher at 3–4 and 5+, none statistically significant.": null,
+  "LigoSocial's study of 200 LinkedIn company pages found a typical engagement rate of 0.37% of followers for pages under 2,500 followers (about 4.5 interactions per median post).": null,
+  "Smaller company pages trail personal profiles in engagement rate: 0.33% vs 0.43% at 1,000 to 3,000 followers, and 0.77% vs 0.96% under 1,000 followers.": null,
+  "The LigoSocial study reports that LinkedIn company page engagement rate falls quickly as follower count grows, measured across 5,530 posts from 200 pages, each against the same page's own average.": null,
+  "The typical LinkedIn company page's median post earned 19 reactions, comments and reposts combined over the last 12 months, per the LigoSocial study of 200 pages.": null,
+  "The typical LinkedIn company page's median post got 19 combined reactions, comments and reposts in the last 12 months, and the study advises benchmarking against one's own follower band.": null
+ },
+ "version": "insight-verify-v4"
+}

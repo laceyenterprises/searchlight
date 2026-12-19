@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "4ca95b0ffacea6fd",
+ "resolved_url": "https://usenoren.ai/blog/the-ai-time-savings-are-a-lie",
+ "url": "https://usenoren.ai/blog/the-ai-time-savings-are-a-lie",
+ "verdicts": {
+  "Noren estimates that a tweet drafted by an AI that already matches the author's voice takes about two minutes in total (30 seconds to generate, 90 seconds to scan and publish).": 1,
+  "Noren estimates that when the AI draft already matches the author's voice, a blog post takes about 20 minutes in total (5 minutes outline, 5 minutes generation, 10 minutes review and polish).": 1,
+  "Noren says that editing AI drafts back into the author's own voice consumes most of the time saved on drafting, so net savings are marginal.": 1,
+  "Noren's illustrative estimate says a blog post that takes about 2 hours from scratch takes about 95 minutes with generate-then-rewrite AI drafting, saving about 25 minutes.": 1,
+  "Noren's illustrative estimate says a tweet takes about 4 minutes 30 seconds with AI generate-then-rewrite versus about 5 minutes from scratch, saving about 30 seconds.": 1
+ },
+ "version": "insight-verify-v4"
+}

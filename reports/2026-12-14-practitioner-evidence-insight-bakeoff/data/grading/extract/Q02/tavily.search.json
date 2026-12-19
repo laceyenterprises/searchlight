@@ -1,0 +1,583 @@
+{
+ "arm_id": "tavily.search",
+ "cell_sha": "b18ef9343216648e",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Editors define acceptance criteria (“no unverified statistics,” “no medical claims without source links”)",
+   "quote_found": true,
+   "resolved_url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy/",
+   "source_index": 1,
+   "text": "Editorial teams define acceptance criteria such as \"no unverified statistics\" and \"no medical claims without source links\" for AI editorial review.",
+   "url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "02. Product claims match approved documentation.",
+   "quote_found": true,
+   "resolved_url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template/",
+   "source_index": 2,
+   "text": "The AI Content Writer editorial acceptance checklist requires the Content Lead to confirm that product claims match approved documentation.",
+   "url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A stronger brief defines the reader, decision, evidence requirements, and editorial approach before writing begins.",
+   "quote_found": true,
+   "resolved_url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow/",
+   "source_index": 3,
+   "text": "The digimetrics.ai article says a stronger AI-assisted brief defines the reader, decision, evidence requirements, and editorial approach before writing begins.",
+   "url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structured content briefs referencing approved source materials and brand guidelines",
+   "quote_found": true,
+   "resolved_url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare/",
+   "source_index": 4,
+   "text": "AI Refine's benchmark describes mature AI content operations as using structured content briefs that reference approved source materials and brand guidelines.",
+   "url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "factual grounding, voice rules, snippet-ready H2 openers, schema present, and no fabricated links.",
+   "quote_found": true,
+   "resolved_url": "https://oleno.ai/blog/ai-assisted-content-workflow-8-step-playbook-to-cut-draft-time-60/",
+   "source_index": 5,
+   "text": "Oleno's playbook lists the practical acceptance criteria for AI-assisted articles as factual grounding, voice rules, snippet-ready H2 openers, schema present, and no fabricated links.",
+   "url": "https://oleno.ai/blog/ai-assisted-content-workflow-8-step-playbook-to-cut-draft-time-60",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pass condition: the editor can explain who the article serves, what it helps them do, and what evidence is required.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article's Gate 1 brief-approval pass condition is that the editor can explain who the article serves, what it helps them do, and what evidence is required.",
+   "url": "https://www.aiexplorermedia.com/blog/assisted-content-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Source Support\nCan every important claim be connected to an identifiable source?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Synterex lists Source Support as an acceptance criterion for AI-assisted regulatory medical writing: every important claim should be connectable to an identifiable source.",
+   "url": "https://www.synterex.com/post/acceptance-criteria-before-automation-how-regulatory-teams-should-evaluate-ai-assisted-medical-writ",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A structured input created by humans—objective, audience, key messages, constraints, acceptable sources, tone—which grounds AI generation in explicit context",
+   "quote_found": true,
+   "resolved_url": "https://recited.io/kb/human-ai-collaboration-in-content-creation/limits-of-all-ai-and-all-human-approaches/human-ai-collaboration-in-content-creation-workflows-ethics-and-quality-assurance/",
+   "source_index": 8,
+   "text": "A strategic brief written by humans specifies the objective, audience, key messages, constraints, acceptable sources, and tone to ground AI generation in explicit context.",
+   "url": "https://recited.io/kb/human-ai-collaboration-in-content-creation/limits-of-all-ai-and-all-human-approaches/human-ai-collaboration-in-content-creation-workflows-ethics-and-quality-assurance",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every claim that could influence a business decision should be checked.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The AI content QA scorecard from AI Content Marketing requires that every claim that could influence a business decision be checked.",
+   "url": "https://www.aicontent.marketing/ai-content-qa-scorecards-how-to-review-articles-before-they-go-live",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Which quality criteria are non-negotiable? Brand voice, fact-checking, editorial approval — these checkpoints must be explicitly built into the workflow.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Unic states that brand voice, fact-checking, and editorial approval are non-negotiable quality criteria that must be explicitly built into the AI content workflow.",
+   "url": "https://www.unic.com/en/resources/ai-content-empowering-editorial-teams-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Clarify intent and acceptance criteria. Define target audience, purpose, success metrics, and non-negotiables",
+   "quote_found": true,
+   "resolved_url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy/",
+   "source_index": 1,
+   "text": "The first step of the AI editorial review workflow is to clarify intent and acceptance criteria, including audience, purpose, success metrics and non-negotiables.",
+   "url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "03. Citations point to actual supporting sources.",
+   "quote_found": true,
+   "resolved_url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template/",
+   "source_index": 2,
+   "text": "The editorial acceptance checklist requires that citations point to actual supporting sources.",
+   "url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Verify plan limits, pricing, integrations, and documented features",
+   "quote_found": true,
+   "resolved_url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow/",
+   "source_index": 3,
+   "text": "The article's example evidence requirement for a brief is to verify plan limits, pricing, integrations, and documented features, in place of a vague instruction like \"Include pros and cons\".",
+   "url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Defined human-in-the-loop workflows with mandatory editorial review before publication",
+   "quote_found": true,
+   "resolved_url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare/",
+   "source_index": 4,
+   "text": "Mature AI content operations require mandatory human editorial review before publication of AI-assisted content.",
+   "url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "“opens every H2 with a 40–60 word direct answer” is concrete.",
+   "quote_found": true,
+   "resolved_url": "https://oleno.ai/blog/ai-assisted-content-workflow-8-step-playbook-to-cut-draft-time-60/",
+   "source_index": 5,
+   "text": "Oleno gives a concrete, testable acceptance criterion: every H2 opens with a 40–60 word direct answer.",
+   "url": "https://oleno.ai/blog/ai-assisted-content-workflow-8-step-playbook-to-cut-draft-time-60",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pass condition: decision-critical claims have supporting evidence, and unresolved gaps are visible.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Gate 2 research pass condition is that decision-critical claims have supporting evidence and unresolved gaps are visible.",
+   "url": "https://www.aiexplorermedia.com/blog/assisted-content-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Does the output maintain the limitations, qualifiers, and conditions present in the original material?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Synterex lists Context Preservation as a criterion: the output should keep the limitations, qualifiers, and conditions present in the original material.",
+   "url": "https://www.synterex.com/post/acceptance-criteria-before-automation-how-regulatory-teams-should-evaluate-ai-assisted-medical-writ",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the content lead writes a one-page brief specifying ICP, two proof points, required terminology, and banned claims.",
+   "quote_found": true,
+   "resolved_url": "https://recited.io/kb/human-ai-collaboration-in-content-creation/limits-of-all-ai-and-all-human-approaches/human-ai-collaboration-in-content-creation-workflows-ethics-and-quality-assurance/",
+   "source_index": 8,
+   "text": "In an example product launch blog brief, the content lead specifies the ICP, two proof points, required terminology, and banned claims, and the AI draft must adhere to it.",
+   "url": "https://recited.io/kb/human-ai-collaboration-in-content-creation/limits-of-all-ai-and-all-human-approaches/human-ai-collaboration-in-content-creation-workflows-ethics-and-quality-assurance",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Statistics need original sources where possible. Tool claims need current verification.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The scorecard's sourcing criterion requires statistics to cite original sources where possible and tool claims to be currently verified.",
+   "url": "https://www.aicontent.marketing/ai-content-qa-scorecards-how-to-review-articles-before-they-go-live",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Make quality standards explicit: What makes a good article? This answer must exist in writing — as the basis for AI briefs and review processes.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Unic recommends that quality standards for what makes a good article be documented in writing, as the basis for AI briefs and review processes.",
+   "url": "https://www.unic.com/en/resources/ai-content-empowering-editorial-teams-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "(e.g., “no financial advice,” “must reference current pricing page”)",
+   "quote_found": true,
+   "resolved_url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy/",
+   "source_index": 1,
+   "text": "Example non-negotiables in an AI content brief include \"no financial advice\" and \"must reference current pricing page\".",
+   "url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "06. AI-generated inaccuracies were removed.",
+   "quote_found": true,
+   "resolved_url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template/",
+   "source_index": 2,
+   "text": "The editorial acceptance checklist requires that AI-generated inaccuracies were removed from the draft.",
+   "url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Include a reproducible onboarding evaluation and buyer decision matrix",
+   "quote_found": true,
+   "resolved_url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow/",
+   "source_index": 3,
+   "text": "The article's example original-value requirement for a brief is to include a reproducible onboarding evaluation and a buyer decision matrix.",
+   "url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Do you have documented publish-ready criteria? Does every piece of AI-assisted content pass human editorial review before external publication?",
+   "quote_found": true,
+   "resolved_url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare/",
+   "source_index": 4,
+   "text": "The benchmark's checklist asks teams to have documented publish-ready criteria and to put every piece of AI-assisted content through human editorial review before external publication.",
+   "url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "draft time per asset, publish-ready pass rate, information gain thresholds, and percent of sections that open with snippet-ready paragraphs.",
+   "quote_found": true,
+   "resolved_url": "https://oleno.ai/blog/ai-assisted-content-workflow-8-step-playbook-to-cut-draft-time-60/",
+   "source_index": 5,
+   "text": "Oleno's Step 1 says teams should document target outcomes such as draft time per asset, publish-ready pass rate, information gain thresholds, and percent of sections opening with snippet-ready paragraphs.",
+   "url": "https://oleno.ai/blog/ai-assisted-content-workflow-8-step-playbook-to-cut-draft-time-60",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pass condition: every major section has a purpose, and the article’s contribution is clear.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Gate 3 outline pass condition is that every major section has a purpose and the article's contribution is clear.",
+   "url": "https://www.aiexplorermedia.com/blog/assisted-content-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Does the output use approved language consistently throughout the document?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Synterex lists Terminology Consistency as a criterion: approved language should be used consistently throughout the document.",
+   "url": "https://www.synterex.com/post/acceptance-criteria-before-automation-how-regulatory-teams-should-evaluate-ai-assisted-medical-writ",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "verifying each claim in the AI-assisted draft against primary sources, running a bias scan for sensitive phrasing, confirming rights for any included data, and logging reviewer sign-off.",
+   "quote_found": true,
+   "resolved_url": "https://recited.io/kb/human-ai-collaboration-in-content-creation/limits-of-all-ai-and-all-human-approaches/human-ai-collaboration-in-content-creation-workflows-ethics-and-quality-assurance/",
+   "source_index": 8,
+   "text": "The editorial QA checklist for AI-assisted drafts requires verifying each claim against primary sources, running a bias scan for sensitive phrasing, confirming rights for included data, and logging reviewer sign-off.",
+   "url": "https://recited.io/kb/human-ai-collaboration-in-content-creation/limits-of-all-ai-and-all-human-approaches/human-ai-collaboration-in-content-creation-workflows-ethics-and-quality-assurance",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Regulatory, legal, financial or technical statements need extra scrutiny.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The scorecard's accuracy criterion requires extra scrutiny of regulatory, legal, financial or technical statements.",
+   "url": "https://www.aicontent.marketing/ai-content-qa-scorecards-how-to-review-articles-before-they-go-live",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "consistent in brand voice, factually accurate, legally sound, and strategically aligned with objectives.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Unic defines 'good' corporate-communications content as consistent in brand voice, factually accurate, legally sound, and strategically aligned with objectives.",
+   "url": "https://www.unic.com/en/resources/ai-content-empowering-editorial-teams-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Capture these in a brief that lives with the content ticket.",
+   "quote_found": true,
+   "resolved_url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy/",
+   "source_index": 1,
+   "text": "Acceptance criteria and related requirements are captured in a brief that lives with the content ticket.",
+   "url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "07. The content includes substantive original contributions.",
+   "quote_found": true,
+   "resolved_url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template/",
+   "source_index": 2,
+   "text": "The editorial acceptance checklist requires that AI-assisted content include substantive original contributions.",
+   "url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Distinguish tested observations from documentation-based claims",
+   "quote_found": true,
+   "resolved_url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow/",
+   "source_index": 3,
+   "text": "The article's example limitations requirement is for the brief to distinguish tested observations from documentation-based claims.",
+   "url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Quality assessed subjectively with no defined publish-ready criteria",
+   "quote_found": true,
+   "resolved_url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare/",
+   "source_index": 4,
+   "text": "Immature AI content operations assess quality subjectively, without defined publish-ready criteria.",
+   "url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Define your acceptance rubric, banned claims, required citations, and voice rules.",
+   "quote_found": true,
+   "resolved_url": "https://oleno.ai/blog/ai-assisted-content-workflow-8-step-playbook-to-cut-draft-time-60/",
+   "source_index": 5,
+   "text": "Oleno's Step 1 says the acceptance rubric should include banned claims, required citations, and voice rules.",
+   "url": "https://oleno.ai/blog/ai-assisted-content-workflow-8-step-playbook-to-cut-draft-time-60",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The intended reader and their level of knowledge.\n- The primary question.\n- The article’s scope and exclusions.\n- The evidence needed.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A brief should specify the intended reader and their knowledge level, primary question, scope and exclusions, needed evidence, contribution beyond existing coverage, relevant internal pages, and the reader's next action.",
+   "url": "https://www.aiexplorermedia.com/blog/assisted-content-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Can reviewers determine how content was generated and what evidence influenced it?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Synterex lists Traceability as a criterion: reviewers should be able to determine how content was generated and what evidence influenced it.",
+   "url": "https://www.synterex.com/post/acceptance-criteria-before-automation-how-regulatory-teams-should-evaluate-ai-assisted-medical-writ",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Content cannot move to publishing until all checks are green",
+   "quote_found": true,
+   "resolved_url": "https://recited.io/kb/human-ai-collaboration-in-content-creation/limits-of-all-ai-and-all-human-approaches/human-ai-collaboration-in-content-creation-workflows-ethics-and-quality-assurance/",
+   "source_index": 8,
+   "text": "Content cannot move to publishing until all QA checks are green.",
+   "url": "https://recited.io/kb/human-ai-collaboration-in-content-creation/limits-of-all-ai-and-all-human-approaches/human-ai-collaboration-in-content-creation-workflows-ethics-and-quality-assurance",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The scorecard should make fact-checking a required step rather than an informal hope at the end of editing.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The scorecard makes fact-checking a required step in the process rather than an informal final check.",
+   "url": "https://www.aicontent.marketing/ai-content-qa-scorecards-how-to-review-articles-before-they-go-live",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI workflows require clear roles: content strategist, prompt owner, reviewer, approval authority.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Unic's AI content workflows assign clear roles, including content strategist, prompt owner, reviewer, and approval authority.",
+   "url": "https://www.unic.com/en/resources/ai-content-empowering-editorial-teams-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use structured prompts built on your brief, approved knowledge sources, and style guidelines.",
+   "quote_found": true,
+   "resolved_url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy/",
+   "source_index": 1,
+   "text": "Briefs feed into structured prompts that also use approved knowledge sources and style guidelines when generating AI drafts.",
+   "url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "04. Quotes are accurate and appropriately attributed.",
+   "quote_found": true,
+   "resolved_url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template/",
+   "source_index": 2,
+   "text": "The editorial acceptance checklist requires that quotes are accurate and appropriately attributed.",
+   "url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "However, the editor must still approve the angle and evidence requirements.",
+   "quote_found": true,
+   "resolved_url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow/",
+   "source_index": 3,
+   "text": "The article says an editor must approve the angle and evidence requirements of an AI-generated brief.",
+   "url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Quality metrics tracked over time — first-draft acceptance rates, editing time and post-publication corrections",
+   "quote_found": true,
+   "resolved_url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare/",
+   "source_index": 4,
+   "text": "Mature operations track quality metrics over time, including first-draft acceptance rates, editing time and post-publication corrections.",
+   "url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Brand vibes are subjective. Acceptance criteria are specific and testable.",
+   "quote_found": true,
+   "resolved_url": "https://oleno.ai/blog/ai-assisted-content-workflow-8-step-playbook-to-cut-draft-time-60/",
+   "source_index": 5,
+   "text": "Oleno argues acceptance criteria should be specific and testable rather than subjective brand impressions like 'sounds like us'.",
+   "url": "https://oleno.ai/blog/ai-assisted-content-workflow-8-step-playbook-to-cut-draft-time-60",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before approving a new article, check whether an existing page already answers the same question.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Before approving a new article, the workflow requires checking whether an existing page already answers the same question, since updating may serve readers better than publishing an overlapping guide.",
+   "url": "https://www.aiexplorermedia.com/blog/assisted-content-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Does the language reflect the strength of available evidence rather than overstate conclusions?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Synterex lists Appropriate Certainty as a criterion: language should reflect the strength of the available evidence and not overstate conclusions.",
+   "url": "https://www.synterex.com/post/acceptance-criteria-before-automation-how-regulatory-teams-should-evaluate-ai-assisted-medical-writ",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-assisted content must meet the same standards for accuracy, usefulness, tone, and ethical integrity as human-only content; increased volume does not justify reduced rigor",
+   "quote_found": true,
+   "resolved_url": "https://recited.io/kb/human-ai-collaboration-in-content-creation/limits-of-all-ai-and-all-human-approaches/human-ai-collaboration-in-content-creation-workflows-ethics-and-quality-assurance/",
+   "source_index": 8,
+   "text": "AI-assisted content must meet the same accuracy, usefulness, tone, and ethical integrity standards as human-only content, and higher volume does not justify reduced rigor.",
+   "url": "https://recited.io/kb/human-ai-collaboration-in-content-creation/limits-of-all-ai-and-all-human-approaches/human-ai-collaboration-in-content-creation-workflows-ethics-and-quality-assurance",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "named examples, practical constraints, experience-based caveats, expert review, credible sources and clarity about what the article does not cover",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The expertise-signals criterion expects named examples, practical constraints, experience-based caveats, expert review, credible sources and a statement of what the article does not cover.",
+   "url": "https://www.aicontent.marketing/ai-content-qa-scorecards-how-to-review-articles-before-they-go-live",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They provide the substance: project experience, assessments, figures. The editorial team shapes this into the article.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Unic advises that subject-matter experts supply substance (project experience, assessments, figures) while the editorial team shapes it into the article, as quality assurance.",
+   "url": "https://www.unic.com/en/resources/ai-content-empowering-editorial-teams-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "checking data points, named entities, causal claims, and instructions against trusted sources such as internal knowledge bases, legal guidelines, or primary research.",
+   "quote_found": true,
+   "resolved_url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy/",
+   "source_index": 1,
+   "text": "AI accuracy is checked by comparing data points, named entities, causal claims and instructions against trusted sources such as internal knowledge bases, legal guidelines, or primary research.",
+   "url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "01. The draft answers the intended reader’s questions.",
+   "quote_found": true,
+   "resolved_url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template/",
+   "source_index": 2,
+   "text": "The editorial acceptance checklist requires that the draft answers the intended reader's questions and that important limitations are explained.",
+   "url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An AI-generated brief shouldn’t decide that a product deserves first place simply because it appears frequently in competing articles.",
+   "quote_found": true,
+   "resolved_url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow/",
+   "source_index": 3,
+   "text": "The article says an AI-generated brief should not rank a product first just because it appears often in competing articles.",
+   "url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Governed prompt templates and AI parameters that reduce output variance across authors",
+   "quote_found": true,
+   "resolved_url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare/",
+   "source_index": 4,
+   "text": "Mature operations use governed prompt templates and AI parameters to reduce output variance across authors.",
+   "url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A good brief defines the decision the article should help a reader make.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A good brief should define the decision the article helps a reader make, rather than a vague topic such as 'Write about AI content tools'.",
+   "url": "https://www.aiexplorermedia.com/blog/assisted-content-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Is the content appropriate for the specific document type, audience, and regulatory context?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Synterex lists Intended Use as a criterion: content should suit the specific document type, audience, and regulatory context.",
+   "url": "https://www.synterex.com/post/acceptance-criteria-before-automation-how-regulatory-teams-should-evaluate-ai-assisted-medical-writ",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The editorial board pauses AI use in investigative formats until parity is consistently achieved in accuracy and source transparency",
+   "quote_found": true,
+   "resolved_url": "https://recited.io/kb/human-ai-collaboration-in-content-creation/limits-of-all-ai-and-all-human-approaches/human-ai-collaboration-in-content-creation-workflows-ethics-and-quality-assurance/",
+   "source_index": 8,
+   "text": "A media site tracks error rate, edit distance from first draft to final, and reader engagement for both AI-assisted and traditional pieces, and its editorial board pauses AI use in investigative formats until parity in accuracy and source transparency is consistently achieved.",
+   "url": "https://recited.io/kb/human-ai-collaboration-in-content-creation/limits-of-all-ai-and-all-human-approaches/human-ai-collaboration-in-content-creation-workflows-ethics-and-quality-assurance",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the piece promises a framework, the reader should leave with a framework. If it promises a checklist, the checklist should be usable without another meeting.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The search intent fit criterion requires the article to solve the query promised by the title, brief and introduction, and deliver any promised framework or checklist in usable form.",
+   "url": "https://www.aicontent.marketing/ai-content-qa-scorecards-how-to-review-articles-before-they-go-live",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Build prompt libraries: Proven prompts are documented and shared.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Unic recommends documenting and sharing proven prompts in prompt libraries so that institutional knowledge is built.",
+   "url": "https://www.unic.com/en/resources/ai-content-empowering-editorial-teams-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The writer must correct, remove, or qualify the other three claims before approval.",
+   "quote_found": true,
+   "resolved_url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template/",
+   "source_index": 2,
+   "text": "The template's source verification KPI example (27 of 30 claims supported = 90%) states that unsupported claims must be corrected, removed, or qualified before approval, and the percentage does not permit leaving them in published material.",
+   "url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q02"
+}

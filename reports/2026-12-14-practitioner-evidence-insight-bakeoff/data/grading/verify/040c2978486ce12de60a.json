@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "8fc8d22cc60ad366",
+ "resolved_url": "https://news.chathome.org/news/how-to-build-evidence-grounded-agent-memory-with-openwiki-and-graphs-VUA0xF6t",
+ "url": "https://news.chathome.org/news/how-to-build-evidence-grounded-agent-memory-with-openwiki-and-graphs-VUA0xF6t?locale=en",
+ "verdicts": {
+  "Answer accuracy was graded by checking answers and quoted evidence against a checklist from the fact ledger, rewarding required facts and penalizing contradictions.": 1,
+  "Evidence-grounding consistency was measured as the average pairwise Jaccard similarity of citation sets across three runs of each question; it measures grounding in the same sources, not correctness.": 1,
+  "On connected questions, the wiki raised accuracy from 0.10 (search) to 0.52, but citation overlap fell from 0.74 on simple lookups to 0.25, showing inconsistent evidence retrieval.": 1,
+  "OpenWiki tested its agent by comparing Search (keyword search over original documents) and Wiki (same agent with an OpenWiki-compiled, source-linked wiki), holding model, instructions, documents, and questions constant.": 1,
+  "The benchmark used a synthetic insurance library of 111 documents with a ledger of 972 facts to score answers.": 1,
+  "The test used 80 simple lookup questions and 50 connected questions requiring cross-document dependencies, each asked three times to measure run-to-run variation.": 1
+ },
+ "version": "insight-verify-v4"
+}

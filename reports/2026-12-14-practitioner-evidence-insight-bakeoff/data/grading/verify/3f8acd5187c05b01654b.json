@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "a288213bbffb8691",
+ "resolved_url": "https://linkedgrow.ai/blog/linkedin-posting-frequency-guide",
+ "url": "https://linkedgrow.ai/blog/linkedin-posting-frequency-guide",
+ "verdicts": {
+  "A LinkedIn analysis of over 1.8 million posts found that publishing two or more posts in the same day reduces median reach per post by over 40 percent compared with single-post days.": 0,
+  "An analysis of over 1.8 million LinkedIn posts found three to five posts per week to be the optimal frequency range for most users.": 1,
+  "For LinkedIn accounts above 25,000 followers, per-post engagement rate naturally decreases as the audience grows, even when posting three to five times per week.": 1,
+  "For LinkedIn accounts above 25,000 followers, three to five posts per week is sustainable, but per-post engagement rate naturally decreases as audience size grows.": 1,
+  "For LinkedIn accounts with 5,000 to 25,000 followers, four to five posts per week delivers the best reach growth.": 1,
+  "For LinkedIn accounts with fewer than 5,000 followers, the 1.8M-post analysis identifies three posts per week as the optimal frequency, since more posts risk content fatigue and weaker posts.": 1,
+  "LinkedIn accounts that publish two or more posts in the same day see a median reach drop of over 40 percent per post compared to their single-post days.": 1,
+  "LinkedIn accounts under 5,000 followers tend to do well with three posts per week, while larger accounts with engaged audiences can benefit from four to five.": 1,
+  "LinkedIn's algorithm avoids showing two posts from the same person to the same user within a short window, so same-day posts compete with each other and reduce reach.": 1,
+  "Publishing a new LinkedIn post early cuts off distribution of the previous post, which can otherwise keep reaching new people for 48 to 72 hours.": 1,
+  "Publishing two or more LinkedIn posts within 24 hours typically reduces reach per post because the algorithm avoids showing multiple posts from the same creator to the same user.": 1,
+  "The analysis recommends a minimum gap of 24 hours between LinkedIn posts, with 48 hours better for most creators, because a strong post keeps reaching new people for 48 to 72 hours and a new post cuts off that distribution.": 1
+ },
+ "version": "insight-verify-v4"
+}

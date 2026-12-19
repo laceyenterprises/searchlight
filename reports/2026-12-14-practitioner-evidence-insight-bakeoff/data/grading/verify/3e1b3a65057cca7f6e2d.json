@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "1a1e86beb38cbaa9",
+ "resolved_url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation/",
+ "url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation/",
+ "verdicts": {
+  "DoorDash calibrated its LLM judge against human labels using GEPA prompt optimization, keeping prompt revisions that improve agreement with human labels on a held-out set, and recalibrating as rubrics evolve.": null,
+  "DoorDash instruments each Ask DoorDash agent session with OpenTelemetry, making each session a trace stored in an internal ClickHouse instance that records user input, model output, tool calls and responses, and widgets shown.": null,
+  "DoorDash uses human review for defining rubrics, labeling calibration sets, and auditing judge behavior, while an LLM judge does the bulk of grading.": null,
+  "DoorDash's transcript builder, a set of Python scripts, reassembles scattered spans, strips tokens with no quality signal, and trims oversized payloads from stored traces to produce a compact view for evaluation.": null,
+  "In DoorDash's harness, each rubric criterion declares the evidence it depends on, and the transcript builder gives the judge only that slice of the trace.": null,
+  "The Ask DoorDash judge scores each criterion independently, receiving the criterion and its evidence and returning a verdict with a short rationale.": null
+ },
+ "version": "insight-verify-v4"
+}

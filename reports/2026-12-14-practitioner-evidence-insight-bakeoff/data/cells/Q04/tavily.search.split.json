@@ -1,0 +1,405 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 8.0,
+  "usd": 0.064
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.8,
+ "duplicates_merged": 3,
+ "ended_at": "2026-12-14T06:56:55.994117Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2147,
+   "chars_kept": 2167,
+   "clip": false,
+   "page_chars_delivered": 2147,
+   "page_chars_kept": 2144,
+   "page_clip": true,
+   "page_sha256_kept": "147a94cee3d7d4d0b7b41e75e38f2fbef76b7a69456fa00a73bcde9d1bbb87d6",
+   "post_step": "fetched",
+   "published": "2026-10-30",
+   "sha256": null,
+   "sha256_kept": "e27ce6b8014ef99cbb11c102c51c43779ee488bf91db4c3c7e57ec3d9d138dbc",
+   "title": "Content Engineering: AI Workflows With Human In The Loop",
+   "url": "https://www.beebyclarkmeyler.com/what-we-think/content-engineering-human-in-loop-process"
+  },
+  {
+   "chars_delivered": 1976,
+   "chars_kept": 1995,
+   "clip": false,
+   "page_chars_delivered": 1945,
+   "page_chars_kept": 1940,
+   "page_clip": true,
+   "page_sha256_kept": "18728c1281329fb78a5a6e5af521b64fac3738fe5198dfb2ce316b7f4ec296cf",
+   "post_step": "fetched",
+   "published": "2025-09-17",
+   "sha256": null,
+   "sha256_kept": "ff834c2b86c78da2704ab79eb40231c310fe165bdc597c81c44b0bfbcf4c8392",
+   "title": "Medium",
+   "url": "https://generative-ai-newsroom.com/the-news-industrys-genai-cautionary-tales-84387d1ca087"
+  },
+  {
+   "chars_delivered": 2089,
+   "chars_kept": 2098,
+   "clip": false,
+   "page_chars_delivered": 2302,
+   "page_chars_kept": 2280,
+   "page_clip": true,
+   "page_sha256_kept": "71aa75089278d93ac036f059f428e8412960dfbb2cac5751106d640771b5e027",
+   "post_step": "fetched",
+   "published": "2026-09-30",
+   "sha256": null,
+   "sha256_kept": "ae7a1f85c6ba348fc48d47eea3dde806b97063d94151f8b14e232a17b0e974f4",
+   "title": "How To Verify AI-Generated News Before Publishing: A Practical Newsroom Framework",
+   "url": "https://www.newsbolts.com/post/how-to-verify-ai-generated-news-before-publishing-a-practical-newsroom-framework"
+  },
+  {
+   "chars_delivered": 1870,
+   "chars_kept": 1890,
+   "clip": false,
+   "page_chars_delivered": 1929,
+   "page_chars_kept": 1923,
+   "page_clip": true,
+   "page_sha256_kept": "821bd992d26a5279c5720a05134a544dc871d92e6792c6ca7b240b6dc18106d2",
+   "post_step": "fetched",
+   "published": "2025-08-22",
+   "sha256": null,
+   "sha256_kept": "d9835818dde1301b1256cab4fd389164bc709b247aa16ef2f1f52d43e56543fd",
+   "title": "CNET mass-corrects AI-written finance explainers",
+   "url": "https://vibegraveyard.ai/story/cnet-ai-articles-corrections"
+  },
+  {
+   "chars_delivered": 2389,
+   "chars_kept": 2405,
+   "clip": false,
+   "page_chars_delivered": 1929,
+   "page_chars_kept": 1925,
+   "page_clip": true,
+   "page_sha256_kept": "6e1abeb00c38d4ec44ed131c52e3f0e7b7b7669fd9ee344db8a822027d0d240f",
+   "post_step": "fetched",
+   "published": "2026-01-21",
+   "sha256": null,
+   "sha256_kept": "7b9d404b8524111e6b4933e02c4365f370c283677d0e74e531801c279ff6bbbd",
+   "title": "Building an AI Editorial Review Process for Accuracy",
+   "url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy"
+  },
+  {
+   "chars_delivered": 1793,
+   "chars_kept": 1812,
+   "clip": false,
+   "page_chars_delivered": 1812,
+   "page_chars_kept": 1806,
+   "page_clip": true,
+   "page_sha256_kept": "9cdd979b2fff5712f760ff79cdd34beb4f42306b2779db1be7ee12f0d0bd0b6e",
+   "post_step": "fetched",
+   "published": "2023-01-31",
+   "sha256": null,
+   "sha256_kept": "ca616beff31757fb1afc4aed79688b3184ff23a0f1ddebc035b50751f1c5bec3",
+   "title": "CNET Admits to Publishing Low-Quality AI-Written Financial Advice Articles with Significant Errors",
+   "url": "https://www.youtube.com/watch?v=M79aiiXwskg"
+  },
+  {
+   "chars_delivered": 1206,
+   "chars_kept": 1227,
+   "clip": false,
+   "page_chars_delivered": 1502,
+   "page_chars_kept": 1499,
+   "page_clip": true,
+   "page_sha256_kept": "5fa4ef747fdd5e59f8c25d1a9ba7a42b19eb35f24ced4e5779d18042aa2f5198",
+   "post_step": "fetched",
+   "published": "2023-01-25",
+   "sha256": null,
+   "sha256_kept": "b5fdeee7810bc70d77f872757b51f85c068f7a63a62da73920daead7bcaf412c",
+   "title": "News Site Admits AI Journalist Plagiarized and Made Stuff Up, Announces Plans to Continue Publishing Its Work Anyway",
+   "url": "https://futurism.com/cnet-editor-in-chief-addresses-ai"
+  },
+  {
+   "chars_delivered": 2274,
+   "chars_kept": 2204,
+   "clip": true,
+   "page_chars_delivered": 2231,
+   "page_chars_kept": 2229,
+   "page_clip": true,
+   "page_sha256_kept": "14a241e7c511848845f02e91c49ec63a7a259579c60fa56df9b5dd8f91331b70",
+   "post_step": "fetched",
+   "published": "2026-05-25",
+   "sha256": null,
+   "sha256_kept": "2fa7c18cf31a1c038cade24713ec4cf51767c3edf04160097b0038168f93fe40",
+   "title": "AI Content Verification Solutions Compared: Top 5 Alternatives for Catching Hallucinations in 2026 - Clarity",
+   "url": "https://claritybot.io/ai-content-verification/ai-content-verification-solutions-compared-top-5-alternatives-for-catching-hallucinations-in-2026"
+  },
+  {
+   "chars_delivered": 1994,
+   "chars_kept": 2010,
+   "clip": false,
+   "page_chars_delivered": 2008,
+   "page_chars_kept": 2002,
+   "page_clip": true,
+   "page_sha256_kept": "0e342ff45faea7e03cc34844872dd96c98145aa8b70ab506a3015f82748f2f31",
+   "post_step": "fetched",
+   "published": "2023-01-25",
+   "sha256": null,
+   "sha256_kept": "18ed34dd1267d7f0c469d2ff09bdfcabe143df648637b502850f91017b772df1",
+   "title": "CNET Is Testing an AI Engine. Here's What We've Learned, Mistakes and All - CNET",
+   "url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all"
+  },
+  {
+   "chars_delivered": 2104,
+   "chars_kept": 2114,
+   "clip": false,
+   "page_chars_delivered": 2109,
+   "page_chars_kept": 2091,
+   "page_clip": true,
+   "page_sha256_kept": "150c77beaa0809bdeecbb58b48fb1a672b757374c6f909eaf246a6d573a40a9e",
+   "post_step": "fetched",
+   "published": "2023-01-27",
+   "sha256": null,
+   "sha256_kept": "81d26f65f2b93f17b3b7ebea3c771518e856cf6e6d24608ba1d942186f3121b1",
+   "title": "News website used AI to write articles. Now, it has to make ‘substantial’ corrections",
+   "url": "https://www.moneycontrol.com/news/trends/current-affairs/cnet-uses-artificial-intelligence-for-articles-corrects-errors-9946551.html"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 4269.7,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q04",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What percentage of AI-assisted articles needed factual corrections in the CNET editorial audit of AI-assisted articles?",
+   "search_depth": "advanced",
+   "start_date": "2022-12-15",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q04-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "d3c14756e6ac4e288c7d99d32d0caeeb",
+ "response": {
+  "chars": 59836,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What percentage of AI-assisted articles needed factual corrections in the CNET editorial audit of AI-assisted articles?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What percentage of AI-assisted articles needed factual corrections in the CNET editorial audit of AI-assisted articles?",
+      "search_depth": "advanced",
+      "start_date": "2022-12-15",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q04-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.beebyclarkmeyler.com/what-we-think/content-engineering-human-in-loop-process",
+     "https://vibegraveyard.ai/story/cnet-ai-articles-corrections",
+     "https://www.youtube.com/watch?v=M79aiiXwskg",
+     "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all",
+     "https://www.cbsnews.com/sanfrancisco/news/cnets-decision-to-write-stories-with-ai-backfires",
+     "https://futurism.com/cnet-editor-in-chief-addresses-ai",
+     "https://gizmodo.com/cnet-ai-chatgpt-news-robot-1849996151",
+     "https://gizmodo.com/cnet-artificial-intelligence-writing-scandal-1850031292",
+     "https://www.facebook.com/techinsider/posts/cnet-seems-to-have-learned-ais-limitations-the-hard-way-after-it-was-forced-to-i/2713626952168977",
+     "https://www.cnet.com/ai-policy"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What share of AI-assisted articles in newsroom audits besides CNET required factual corrections, and how many were reviewed?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What share of AI-assisted articles in newsroom audits besides CNET required factual corrections, and how many were reviewed?",
+      "search_depth": "advanced",
+      "start_date": "2022-12-15",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q04-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://generative-ai-newsroom.com/the-news-industrys-genai-cautionary-tales-84387d1ca087",
+     "https://vibegraveyard.ai/story/cnet-ai-articles-corrections",
+     "https://futurism.com/cnet-editor-in-chief-addresses-ai",
+     "https://www.moneycontrol.com/news/trends/current-affairs/cnet-uses-artificial-intelligence-for-articles-corrects-errors-9946551.html",
+     "https://www.cbsnews.com/sanfrancisco/news/cnets-decision-to-write-stories-with-ai-backfires",
+     "https://aicontentfy.com/en/blog/impact-of-ai-on-content-accuracy-and-reliability",
+     "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all",
+     "https://www.cnn.com/2023/01/25/tech/cnet-ai-tool-news-stories",
+     "https://www.facebook.com/groups/ai.philosophy/posts/8537027223034509",
+     "https://www.linkedin.com/pulse/ai-governance-electronic-media-trust-compliance-nagaraju-raju--dtydc"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What methodology and error types did public editorial audits of AI-assisted articles report when finding factual corrections?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What methodology and error types did public editorial audits of AI-assisted articles report when finding factual corrections?",
+      "search_depth": "advanced",
+      "start_date": "2022-12-15",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q04-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.newsbolts.com/post/how-to-verify-ai-generated-news-before-publishing-a-practical-newsroom-framework",
+     "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy",
+     "https://claritybot.io/ai-content-verification/ai-content-verification-solutions-compared-top-5-alternatives-for-catching-hallucinations-in-2026",
+     "https://auto-post.io/blog/trust-signals-for-ai-generated-drafts",
+     "https://www.newsbolts.com/post/how-human-editors-can-review-ai-generated-news-without-slowing-down-the-newsroom",
+     "https://www.digitalapplied.com/blog/blog-correction-policy-small-publishers",
+     "https://teledirectmd.com/health-guides/editorial-standards",
+     "https://skillveris.com/blog/who-owns-mistakes-in-an-ai-assisted-newsroom",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12722777",
+     "https://www.editage.com/blog/ai-errors-in-research-how-ai-introduces-mistakes-into-research-work"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T06:56:51.724452Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

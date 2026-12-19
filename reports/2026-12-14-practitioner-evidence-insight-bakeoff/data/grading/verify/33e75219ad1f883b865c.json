@@ -1,0 +1,13 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "28ca9e08b7e1062c",
+ "resolved_url": "https://www.computer.org/csdl/proceedings-article/icse-seet/2019/100000a170/1cJ1yuyewY8",
+ "url": "https://www.computer.org/csdl/proceedings-article/icse-seet/2019/100000a170/1cJ1yuyewY8",
+ "verdicts": {
+  "The ICSE-SEET 2019 survey found written tutorials and official documentation to be two of the most popular online resources currently used by developers and students.": null,
+  "The study indicates that online learning resources are considered valuable but that better support for searching and browsing them is needed.": null,
+  "The survey found participants preferred combined visual and auditory learning.": null,
+  "The survey of 205 participants with varying formal instruction and professional programming experience investigated learning preferences, information seeking behavior, preferred online resources, and learning needs.": null
+ },
+ "version": "insight-verify-v4"
+}

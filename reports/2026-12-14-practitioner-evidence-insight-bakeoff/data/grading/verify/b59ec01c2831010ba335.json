@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "cb1350a54da3c4a1",
+ "resolved_url": "https://www.nngroup.com/articles/ai-editorial-process/",
+ "url": "https://www.nngroup.com/articles/ai-editorial-process/",
+ "verdicts": {
+  "At NN/G, a human verifies any claim the AI flags, and AI never certifies that a claim is correct.": 1,
+  "At NN/G, two editors usually review drafts for logical coherence, UX accuracy, and copy, and revisions repeat until the author and reviewers agree the version is publishable.": 1,
+  "NN/G applies the same review process to all authors, including guest authors and senior people in the organization, regardless of tenure.": 1,
+  "NN/G caps article summaries at 160 characters including spaces.": 1,
+  "NN/G does not name AI as an author.": 1,
+  "NN/G has two editors review each draft for logical coherence, UX accuracy and copy.": 0,
+  "NN/G keeps a human editor responsible for spotting logical issues in arguments, using AI (e.g., ChatGPT critique) only as an assistant.": 1,
+  "NN/G states that humans with relevant expertise, not AI, evaluate and stand behind the insights and practices in its content, so editorial judgment remains with people.": 1,
+  "NN/G's editor says AI never certifies a claim as correct; when AI flags an issue, the editor or author must return to the source, double-check the claim, and correct any error.": 1,
+  "NN/G's typical revision count is 2–3, continuing until all reviewers agree the piece is publishable.": 1,
+  "Nielsen Norman Group's editor accepts a proposed topic only if no existing NN/G article covers it, the field needs it, and it offers a unique perspective or clarifying framework.": 1,
+  "When NN/G repurposes content from reports, courses, videos, or podcasts into articles, AI can help adapt it, but a human always performs the final pass and review.": 1
+ },
+ "version": "insight-verify-v4"
+}

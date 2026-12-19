@@ -1,0 +1,12 @@
+{
+ "capture": "capture_failed: http_404",
+ "digest": "e371f43ac59afd2a",
+ "resolved_url": "https://www.marketingmedian.com",
+ "url": "https://www.marketingmedian.com?p=15182",
+ "verdicts": {
+  "The NixCoders.org blog guide says that by months 6-8 a developer blog owner should stop spamming Reddit and engage on Mastodon and Lobsters instead, which is when they reach about 2,000 monthly readers.": null,
+  "The guide says that in months 3-5, highly specific bug-fix teardowns rank in search while generic Linux tutorials do not, bringing traffic to about 500 users.": null,
+  "The guide says that in months 6-8 a blogger works out their distribution channels, indicating that distribution is a key traffic driver. It gives no channel-by-channel traffic breakdown.": null
+ },
+ "version": "insight-verify-v4"
+}

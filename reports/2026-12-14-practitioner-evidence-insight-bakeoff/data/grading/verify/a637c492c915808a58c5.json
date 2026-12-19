@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "732136a07c48826d",
+ "resolved_url": "https://arxiv.org/html/2512.04123v4",
+ "url": "https://arxiv.org/html/2512.04123v4#S6.SS1",
+ "verdicts": {
+  "75% of interviewed production cases used no formal benchmark set.": 1,
+  "In MAP, 75% of case-study teams evaluated without formal benchmark sets, relying on A/B tests, user feedback and production monitoring.": 1,
+  "In a survey of 86 deployments, 38.7% of respondents compared agents with existing software, traditional automation, or human execution; 26% said no meaningful baseline existed.": 1,
+  "MAP reports production teams deliberately bound autonomy, with 47% of deployed agents executing fewer than 5 steps before requiring intervention, trading autonomy for reliability and control.": 1
+ },
+ "version": "insight-verify-v4"
+}

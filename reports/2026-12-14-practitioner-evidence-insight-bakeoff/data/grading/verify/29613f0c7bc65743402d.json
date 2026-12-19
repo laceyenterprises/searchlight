@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "1335c1ae5dcc4d80",
+ "resolved_url": "https://www.braintrust.dev/articles/continuous-evaluation-ai-agents-trace-classifications-2026",
+ "url": "https://www.braintrust.dev/articles/continuous-evaluation-ai-agents-trace-classifications-2026",
+ "verdicts": {
+  "Braintrust says high-volume apps often score about 1-10% of live traffic while critical flows can score 100%, and flagged traces can be assigned to a teammate for human review.": 1
+ },
+ "version": "insight-verify-v4"
+}

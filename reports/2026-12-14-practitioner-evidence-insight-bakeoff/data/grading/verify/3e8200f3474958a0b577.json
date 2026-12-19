@@ -1,0 +1,27 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "3f7f7522edc1d29a",
+ "resolved_url": "https://www.adobe.com/express/learn/blog/what-is-a-good-social-media-engagement-rate",
+ "url": "https://www.adobe.com/express/learn/blog/what-is-a-good-social-media-engagement-rate",
+ "verdicts": {
+  "Adobe cites 1% as a good engagement rate benchmark for Facebook.": null,
+  "Adobe cites 3% as a good engagement rate benchmark for Instagram.": null,
+  "Adobe cites 5% as a good engagement rate benchmark for LinkedIn.": null,
+  "Adobe reports Facebook's average engagement rate is 0.06–0.20%.": null,
+  "Adobe reports LinkedIn delivers the strongest engagement among major platforms, especially for B2B brands, thought leaders, and professional creators.": null,
+  "Adobe reports LinkedIn's average engagement rate is 3–3.5%.": null,
+  "Adobe's 2025 benchmark gives LinkedIn an average organic engagement rate of about 3–3.5%.": null,
+  "Adobe's guide says a good LinkedIn engagement rate is 5%.": null,
+  "Engagement rate is defined as total engagements divided by total impressions on a post, expressed as a percentage.": null,
+  "LinkedIn delivers the strongest engagement among major platforms, especially for B2B brands, thought leaders, and professional creators.": null,
+  "On LinkedIn, video and personal story posts outperform corporate updates.": null,
+  "On LinkedIn, video and personal story posts still outperform corporate updates.": null,
+  "The Adobe Express guide reports an average LinkedIn engagement rate of roughly 3–3.5%, making LinkedIn the strongest-engaging major platform.": null,
+  "The guide lists 5% as a 'good' engagement rate target for LinkedIn.": null,
+  "The guide states that what counts as a good engagement rate varies by platform, audience size, and content type, but it does not break LinkedIn benchmarks down by account size.": null,
+  "The guide states that what counts as a good engagement rate varies by platform, audience size, and content type, but it gives no figures broken down by account size.": null,
+  "The guide's 2025 benchmark for a 'good' LinkedIn engagement rate is about 3–3.5%, alongside Instagram ~0.45–0.6%, Facebook ~0.06–0.2%, and X ~0.04–0.15%.": null,
+  "The guide's 2025 benchmarks for other platforms are Instagram ~0.45–0.6%, Facebook ~0.06–0.2%, and X ~0.04–0.15%.": null
+ },
+ "version": "insight-verify-v4"
+}

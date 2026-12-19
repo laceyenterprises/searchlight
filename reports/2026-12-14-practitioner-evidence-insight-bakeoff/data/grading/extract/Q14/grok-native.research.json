@@ -1,0 +1,267 @@
+{
+ "arm_id": "grok-native.research",
+ "cell_sha": "c1147c86f3a99c93",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "1,001–5,000 | **2.68%** | 3.30% | 132,021",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "AuthoredUp's analysis of 372,812 personal-profile LinkedIn posts (Sep 2025–Feb 2026) found a median impression-based engagement rate of 2.68% for accounts with 1,001–5,000 followers, the peak band.",
+   "url": "https://authoredup.com/blog/linkedin-metrics-to-track",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "100,001+ | **1.53%** | 1.99% | 7,906",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "AuthoredUp reports a median impression-based rate of 1.53% for LinkedIn personal profiles with 100,001+ followers, versus 2.50% across all profiles.",
+   "url": "https://authoredup.com/blog/linkedin-metrics-to-track",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Under 1k | 2.98% | 4.99% | 43,593",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Kliver Analytics (501,303 personal posts) reports a typical impression-based rate of 2.98% under 1k followers and 1.94% at 100k+, with 'good' (p75) falling from 4.99% to 3.64%.",
+   "url": "https://kliver-analytics.com/blog/good-linkedin-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Under 1k | 0.46% | **1.39%** | **3.43%** | 7.25% | 81,060",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Kliver's follower-based rate for individual creators has a median of 1.39% under 1k followers, falling to 0.13% at 100k+.",
+   "url": "https://kliver-analytics.com/blog/good-linkedin-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1k–5k | 0.28% | 0.74% | 1.72% | 3.51% | 337,945",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Kliver's median follower-based rate for the 1k–5k band is 0.74%, and 0.27% for 10k–50k followers.",
+   "url": "https://kliver-analytics.com/blog/good-linkedin-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounts **above 50,000 fell from 0.37% to 0.12%**",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Kliver's historical cut of 2,554,217 posts found accounts under 5,000 followers held steady since 2022, while accounts above 50,000 fell from 0.37% to 0.12% (follower-based).",
+   "url": "https://kliver-analytics.com/blog/linkedin-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Overall median **2.29%** (95% CI 2.27–2.30); mean 3.62%; 90th percentile 7.65%.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "ContentIn's analysis of 93,696 LinkedIn personal posts found an overall median impression-based engagement rate of 2.29%, with a mean of 3.62%.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2,500–4,999 | 8,933 | 160 | 9 | **2.42%**",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "ContentIn found the median rate peaks at 2.42% for 2,500–4,999 followers and falls to 1.77% at 10,000+ followers.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**2.08% at 0–1k, 2.34% at 1–5k (highest), 2.19% at 5–10k, 2.00% at 10–25k, 1.79% at 25–50k, 1.66% at 50k+**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Taplio's March 2026 data (219,456 posts) shows median like+comment rates of 2.34% at 1–5k followers (highest) and 1.66% at 50k+.",
+   "url": "https://taplio.com/linkedin-benchmarks/mar-26",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Platform average (mean) was 3.49%.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Taplio's platform average (mean) engagement rate in March 2026 was 3.49%.",
+   "url": "https://taplio.com/linkedin-benchmarks/mar-26",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**2.5% at 0–1k, 2.3% at 1k–5k, 2.2% at 5k–10k, 1.9% at 10k–25k, 1.9% at 25k–50k, 2.1% at 50k–100k, 1.6% at 100k+**",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Kliver's November 2026 snapshot reports median impression-based rates of 2.5% at 0–1k followers and 1.6% at 100k+.",
+   "url": "https://kliver-analytics.com/linkedin-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Comments per 1,000 impressions fall from 3.9 at 1k–10k to 1.8 at 30k+.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "2pr.io reports comments per 1,000 impressions fall from 3.9 at 1k–10k followers to 1.8 at 30k+.",
+   "url": "https://2pr.io/linkedin-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Under 1,000 | 173 | 4 | **0.96%** | 2.17%",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "LigoSocial's follower-based typical author rate is 0.96% under 1,000 followers and 0.12% at 10,000+ followers (overall typical 0.32%).",
+   "url": "https://ligosocial.com/research/linkedin-engagement-benchmarks",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1k–10k: **0.93%** median (half between 0.51% and 2.49%)",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "Favikon reports a median follower-based rate of 0.93% for 1k–10k followers, 0.29% for 10k–50k, 0.13% for 50k–100k, 0.05% for 100k–500k, and 0.02% for 500k+.",
+   "url": "https://www.favikon.com/favlab/linkedin-engagement-rate-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Over 100k | 691 | 9 | 181 | **0.10**",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "traxy's B2B sample shows a median rate near 0.3 per 100 followers up to 100k followers, falling to 0.10 above 100k.",
+   "url": "https://traxy.ai/blog/linkedin-engagement-benchmarks",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "100–500 people | 257 | 8 | **3.15%** | 4.69%",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "AuthoredUp's company-page analysis (189,909 posts) found an overall median impression-based rate of 2.59%, falling from 3.15% for posts reaching 100–500 people to 1.47% for posts reaching 5,001+.",
+   "url": "https://authoredup.com/blog/linkedin-metrics-to-track",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Under 2,500 | 33 | 4.5 | **0.37%** | 0.98%",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "LigoSocial reports company-page follower-based typical rates of 0.37% under 2,500 followers, 0.06% at 15,000–100,000, and below 0.01% at 1 million+.",
+   "url": "https://ligosocial.com/research/linkedin-company-page-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Comments are **3.4% of page engagement vs 20% for people**; **59% of company posts get no comment**.",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "LigoSocial found comments are 3.4% of company-page engagement versus 20% for people, and 59% of company posts get no comment.",
+   "url": "https://ligosocial.com/research/linkedin-company-page-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Median engagement rate **5.10%** (p75 8.61%, p90 21.63%).",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "Oktopost's Q1 2026 B2B company-page median engagement rate was 5.10% (clicks included), and pages with 11–50 employees out-engaged 10,000+ employee pages in all three months.",
+   "url": "https://www.oktopost.com/linkedin-benchmark-report/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Click-inclusive company-page engagement **13.90%** in 2026 (102.32 of 115.63 interactions were clicks).",
+   "quote_found": false,
+   "source_index": 16,
+   "text": "Metricool reports company-page average engagement of 1.60–1.74% versus 2.60% for personal profiles, and 13.90% when clicks are included.",
+   "url": "https://metricool.com/linkedin-statistics/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tiny <2k **+38.83%**, Small 2k–10k **+23.17%**, Medium 10k–100k **+11.42%**, Big 100k–1M **−6.98%**",
+   "quote_found": false,
+   "source_index": 16,
+   "text": "Metricool reports year-over-year engagement change by page size: +38.83% for tiny (<2k) pages and −6.98% for big (100k–1M) pages.",
+   "url": "https://metricool.com/linkedin-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average (mean) engagement rate by impressions was **5.20% in 2025** (+8% YoY)",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "Socialinsider reports a mean impression-based engagement rate of 5.20% in 2025 for LinkedIn business pages with 1k–1M followers.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn's **median at ~6.2% by reach**, down ~5% from 2024 to 2025, with carousels at a **21.77% median**.",
+   "quote_found": false,
+   "source_index": 18,
+   "text": "Buffer's 2026 report puts LinkedIn's median engagement rate at about 6.2% by reach, a formula including clicks.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "define **engagement rate as interactions per impressions**. Interactions include **clicks, reactions, comments, and shares**.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "LinkedIn's help documentation defines Page engagement rate as interactions (clicks, reactions, comments, shares) per impressions and does not publish size-banded organic benchmarks.",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a564051",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**228 impressions under 1k, 1,890 at 10k–50k, 13,090 at 100k+**",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Kliver's median impressions rise from 228 under 1k followers to 13,090 at 100k+ while the follower-based rate falls from 1.39% to 0.13%.",
+   "url": "https://kliver-analytics.com/blog/linkedin-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**136 at 0–1k, 318 at 1–5k, 521 at 5–10k, 733 at 10–25k, 1,449 at 25–50k, 3,577 at 50k+**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Taplio's median views rise from 136 at 0–1k followers to 3,577 at 50k+.",
+   "url": "https://taplio.com/linkedin-benchmarks/mar-26",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "at 20,000–100,000, people **121.5 vs 31.5** median engagements",
+   "quote_found": false,
+   "source_index": 19,
+   "text": "traxy found that at 20,000–100,000 followers, people's posts got a median of 121.5 engagements versus 31.5 for company pages.",
+   "url": "https://traxy.ai/blog/linkedin-people-vs-company-page-engagement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "personal comments **237% higher**; pages **~15× more shares** (1.16 vs 0.08)",
+   "quote_found": false,
+   "source_index": 17,
+   "text": "Metricool found personal-profile comments 237% higher than company pages, while pages get about 15× more shares.",
+   "url": "https://metricool.com/press-release-linkedin-study-2026/",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q14",
+ "render": {
+  "chars_in": 19138,
+  "chars_out": 19138,
+  "citations_mapped": 44,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "8b665cb3d59db77b"
+}

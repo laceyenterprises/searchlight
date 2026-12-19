@@ -1,0 +1,547 @@
+{
+ "arm_id": "brave.search",
+ "cell_sha": "bcacd7d59b90fc7a",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "16,946 more at 11 or more",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer's analysis of more than 2 million LinkedIn posts from over 94,000 accounts found that accounts posting 11 or more times a week got about 16,946 more impressions per post than their own one-post weeks.",
+   "url": "https://shaflex.com/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn: 2 million+ posts, 94,000+ accounts | 2-5 a week / 6-10 / 11+ | About 1,182 / 5,001 / 17,000 more impressions per post than once a week",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Buffer's LinkedIn study (2 million+ posts, 94,000+ accounts) found posting more often raised impressions per post, by about 1,182 at 2-5 posts a week, 5,001 at 6-10, and 17,000 at 11+, versus once a week.",
+   "url": "https://skedcast.com/resources/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posting 2 to 5 times weekly on LinkedIn is the sweet spot for improving reach *and* engagement",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Buffer's analysis of over 2 million LinkedIn posts from 94,000+ accounts found that posting 2 to 5 times weekly is the sweet spot for improving reach and engagement.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Top-performing accounts publish more often and more consistently than the median account.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In Buffer's analysis, top-performing accounts publish more often and more consistently than the median account.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a month with twice as many posts brought roughly 1.8 to 2 times the interactions",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Zenodo study of European party and leader Facebook pages (856,699 posts, 112 party pages and 74 leader pages in 20 countries, 2010-2020) found that month-to-month engagement rose nearly in proportion to posting volume, with twice as many posts bringing roughly 1.8 to 2 times the interactions.",
+   "url": "https://zenodo.org/records/23416672",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On LinkedIn, 11 or more posts a week brought nearly 3x the engagements per post of a single weekly post^2.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "On LinkedIn, Buffer found that accounts posting 11 or more times a week earned nearly 3x the engagements per post compared with accounts posting once a week.",
+   "url": "https://marketsplash.com/social-media-posting-frequency-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On LinkedIn, research covering more than two million posts found that publishing two to five times weekly generated approximately 1,182 additional impressions per post compared with publishing once we",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Buffer's LinkedIn research covering more than two million posts found that publishing two to five times weekly generated approximately 1,182 additional impressions per post compared with publishing once weekly.",
+   "url": "https://smk.co/study-how-often-should-brands-post-on-instagram/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Against one a week, 11 or more gave nearly 17,000 more impressions per post (2 million posts, 94,000 accounts)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Buffer's LinkedIn study (2 million posts, 94,000 accounts) found that 11 or more posts a week produced nearly 17,000 more impressions per post than one post a week.",
+   "url": "https://eksis.io/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The most consistent posters received a whopping 5x more engagement — likes, comments, and shares — per post than users who posted inconsistently.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Buffer's analysis of more than 100,000 users found the most consistent posters received about 5x more engagement (likes, comments, shares) per post than inconsistent posters.",
+   "url": "https://buffer.com/resources/consistent-posting-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "while higher posting volume correlates with greater aggregate engagement and follower growth, reach per individual post tends to decline as posting frequency increases",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Buffer's report found a tension in its frequency data: higher posting volume correlates with greater aggregate engagement and follower growth, but reach per individual post tends to decline as posting frequency increases.",
+   "url": "https://www.netinfluencer.com/replying-to-comments-boosts-social-media-engagement-across-all-major-platforms-data-shows/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "5,001 more at 6 to 10",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In Buffer's LinkedIn study, weeks with 6 to 10 posts produced about 5,001 more impressions per post than the same account's one-post weeks.",
+   "url": "https://shaflex.com/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Buffer's study groups accounts only up to 11 or more posts a week and says nothing about several posts a day",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Buffer's LinkedIn study groups accounts only up to 11 or more posts a week and says nothing about several posts a day, so higher cadences should be checked against one's own per-post engagement.",
+   "url": "https://skedcast.com/resources/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "+1,182 more impressions per post** and a **0.23 percentage point lift in engagement rate** compared to posting just once a week",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Compared with posting once a week, posting 2 to 5 times weekly on LinkedIn was associated with +1,182 impressions per post and a 0.23 percentage point lift in engagement rate.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there's no single \"best time to post\" or magic number of posts per week that works across platforms, niches, account sizes, or teams",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Buffer found no single best posting time or posts-per-week number that works across platforms, niches, account sizes, or teams.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engagement per post fell little, by about 0 to 6% for each doubling in most comparisons",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the study of European party Facebook pages, engagement per post fell only slightly across months, by about 0 to 6% per doubling of posts in most comparisons.",
+   "url": "https://zenodo.org/records/23416672",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The gap was widest on text platforms such as X, LinkedIn and Threads, where a post costs the least to make.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Buffer found that its top 10% of accounts by weekly engagement posted more than the median account on every platform, with the gap widest on text platforms such as X, LinkedIn and Threads.",
+   "url": "https://marketsplash.com/social-media-posting-frequency-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accounts posting six to ten times achieved approximately 5,001 additional impressions.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "On LinkedIn, accounts posting six to ten times weekly achieved approximately 5,001 additional impressions per post (relative to once weekly), more than at two to five posts weekly.",
+   "url": "https://smk.co/study-how-often-should-brands-post-on-instagram/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Buffer's LinkedIn and TikTok studies found that more posts kept helping past the sweet spot.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Buffer names 2 to 5 LinkedIn posts a week as its recommended range, though its LinkedIn study found gains continued past that range.",
+   "url": "https://eksis.io/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "saw an impressive **450% more engagement per post** than the inconsistent group and **26%** more engagement than the consistent group.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Buffer's highly consistent group (20+ posting weeks of 26) saw 450% more median engagement per post than the inconsistent group and 26% more than the consistent group.",
+   "url": "https://buffer.com/resources/consistent-posting-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "sustainable posting cadence, prioritizing consistency over maximum volume, produces better long-term outcomes",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Buffer concluded that a sustainable, consistent posting cadence, rather than maximum volume, produces better long-term outcomes.",
+   "url": "https://www.netinfluencer.com/replying-to-comments-boosts-social-media-engagement-across-all-major-platforms-data-shows/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "about 1,182 more at 2 to 5 posts a week",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In Buffer's LinkedIn study, weeks with 2 to 5 posts produced about 1,182 more impressions per post than the same account's one-post weeks.",
+   "url": "https://shaflex.com/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Buffer's 2026 frequency guide gives 2 to 5 LinkedIn posts a week, from Buffer's own analysis of posting frequency.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Buffer's 2026 frequency guide recommends 2 to 5 LinkedIn posts a week, based on Buffer's own analysis of posting frequency.",
+   "url": "https://skedcast.com/resources/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posting 6 to 10 times weekly pushes the gains further with **+5,001 more impressions per post** and a **0.76 percentage point increase in engagement rate**",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Posting 6 to 10 times weekly on LinkedIn was associated with +5,001 impressions per post and a 0.76 percentage point increase in engagement rate compared with posting once weekly.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounts that didn't post in a given week consistently underperformed their own baseline growth rates. Any posting was better than not posting at all",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In a frequency analysis of 4.8 million channel-week observations, accounts that did not post in a given week underperformed their own baseline growth rates, and any posting was better than none across platforms.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "and by up to 8% in the strictest check.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The European party Facebook pages study found a per-post engagement decline of up to 8% per doubling of posting volume in its strictest check.",
+   "url": "https://zenodo.org/records/23416672",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It measured reach per post as a share of the audience across 15.7 million posts, and that share tends to fall as frequency rises.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Buffer's State of Social Media Engagement report, covering 15.7 million posts, found that reach per post as a share of the audience tends to fall as posting frequency rises.",
+   "url": "https://marketsplash.com/social-media-posting-frequency-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Although the studies measure different outcomes, they point towards a similar relationship between publishing frequency and organic social performance.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The LinkedIn findings are consistent with Buffer's Instagram and TikTok analyses, which also show a positive relationship between publishing frequency and organic social performance, though the studies measure different outcomes.",
+   "url": "https://smk.co/study-how-often-should-brands-post-on-instagram/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn was the exception: the gains kept growing, to nearly 17,000 more impressions per post at 11 or more a week.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "On LinkedIn, gains from posting more kept growing rather than tapering, unlike Instagram, and small accounts with a few hundred followers saw the same relative lift as accounts with tens of thousands.",
+   "url": "https://eksis.io/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The consistent group saw 340% more engagement per post** than the inconsistent group.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The moderately consistent group (5-19 posting weeks out of 26) saw 340% more engagement per post than the inconsistent group.",
+   "url": "https://buffer.com/resources/consistent-posting-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounts that did not post in a given week consistently underperformed their own baseline follower growth rates, a pattern the report calls the “no-post penalty.”",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Buffer's frequency analysis (4.8 million channel-week observations from about 161,000 profiles on Facebook, Instagram and X) found that accounts not posting in a given week underperformed their own baseline follower growth, a 'no-post penalty'.",
+   "url": "https://www.netinfluencer.com/replying-to-comments-boosts-social-media-engagement-across-all-major-platforms-data-shows/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Buffer compared each account's busier weeks with its own one-post weeks, so the comparison is within the same person. Impressions per post went up at every step",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer's LinkedIn analysis compared each account's busier weeks with its own one-post weeks, so the comparison was within the same account, and impressions per post rose at every frequency step.",
+   "url": "https://shaflex.com/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "regular posting went with five times more engagement. That is a correlation across accounts, not proof that a schedule causes the difference",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Buffer's analysis of more than 100,000 users found regular posting went with five times more engagement, but this is a correlation across accounts and does not prove a schedule causes the difference.",
+   "url": "https://skedcast.com/resources/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "nearly 17,000 more impressions** per post, **3x more engagements**, and a **1.4 percentage point jump in engagement rate** compared to posting just once",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Posting 11+ times per week on LinkedIn showed the largest per-post gains: nearly 17,000 more impressions, 3x more engagements, and a 1.4 percentage point higher engagement rate versus one post weekly.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Timing and frequency are worth optimizing once you know what content is landing, but not the place to start.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Buffer says timing and frequency are a secondary layer to optimize after knowing what content lands, and the biggest lever is content people want to engage with.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "each post drew about 13% less for each doubling",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "On days when European party pages posted more than usual for that month, each post drew about 13% less engagement per doubling of posts.",
+   "url": "https://zenodo.org/records/23416672",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accounts that post more tend to be bigger, so each post can reach more people while reaching a smaller share of them.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Buffer explains the apparent conflict between its two reports by noting that accounts that post more tend to be bigger, so each post reaches more people but a smaller share of the audience.",
+   "url": "https://marketsplash.com/social-media-posting-frequency-statistics/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "engagement and reach per post can weaken at higher volumes.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Buffer's broader 2026 research qualifies the findings: while frequent publishing is associated with stronger overall growth, engagement and reach per post can weaken at higher volumes.",
+   "url": "https://smk.co/study-how-often-should-brands-post-on-instagram/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Companies that post weekly see a 2x lift in engagement.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "LinkedIn says companies that post weekly see a 2x lift in engagement, but it does not state what that is compared with.",
+   "url": "https://eksis.io/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Inconsistent users posted 4 weeks or less out of the last 26 weeks",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Buffer defined inconsistent users as those who posted in 4 or fewer of the last 26 weeks, based on weeks with at least one post rather than number of posts.",
+   "url": "https://buffer.com/resources/consistent-posting-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounts posting ten or more times per week averaged 32 additional followers per week compared to weeks of inactivity",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Accounts posting ten or more times per week averaged 32 additional followers per week compared with weeks of inactivity, per Buffer's analysis.",
+   "url": "https://www.netinfluencer.com/replying-to-comments-boosts-social-media-engagement-across-all-major-platforms-data-shows/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "People who posted in at least 20 of those weeks got 450% more engagement per post than people who posted in very few weeks.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A Buffer study of more than 100,000 users over 26 weeks found that people who posted in at least 20 weeks got 450% more engagement per post than people who posted in very few weeks; consistency, not daily posting, was the driver.",
+   "url": "https://shaflex.com/blog/how-often-to-post-on-social-media",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posting more often tends to raise results per post, not only in total, but with clearly diminishing returns.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Buffer's data shows posting more raises results per post but with clearly diminishing returns, because each extra step adds less gain while the work grows.",
+   "url": "https://skedcast.com/resources/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the marginal payoff decreases as you climb higher. Going from 1 to 5 posts transforms your performance.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Buffer's analysis reports diminishing marginal returns as LinkedIn posting frequency rises: the jump from 1 to about 5 posts per week is largest, and gains beyond are incremental.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn, for example, includes clicks in its engagement rate, while most other platforms don't",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "LinkedIn has the highest median engagement rate (~6.2%) in Buffer's dataset, and LinkedIn's rate includes clicks, unlike most other platforms.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posts made within an hour of the page's previous post drew about 12% less.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the European party Facebook pages study, posts made within an hour of the same page's previous post drew about 12% less engagement.",
+   "url": "https://zenodo.org/records/23416672",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "successful accounts can afford more output, engagement motivates more posting, and some platforms reward frequent publishing more than others.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Buffer lists three reasons frequency and performance travel together: successful accounts can afford more output, engagement motivates more posting, and some platforms reward frequent publishing more than others.",
+   "url": "https://marketsplash.com/social-media-posting-frequency-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "However, the research remains observational.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The research is observational, so higher posting frequency does not guarantee better results; successful accounts may post often because of stronger creative capabilities, resources or established audiences.",
+   "url": "https://smk.co/study-how-often-should-brands-post-on-instagram/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn's Page guide asks for at least one post a day, while Buffer names two to five a week as the sweet spot.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "LinkedIn's own Page posting guide advises working toward at least one post a day, including weekends, which is higher than Buffer's 2 to 5 a week.",
+   "url": "https://eksis.io/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "After 21 weeks of posting, engagement started to plateau and eventually decline",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Median engagement per post peaked at 21 posting weeks (4.47 engagements per post), then plateaued and declined, suggesting diminishing returns for posting every week without breaks.",
+   "url": "https://buffer.com/resources/consistent-posting-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accounts posting just once or twice per week showed meaningful improvement over weeks with no posts",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Buffer found that posting only once or twice per week showed meaningful improvement over weeks with no posts.",
+   "url": "https://www.netinfluencer.com/replying-to-comments-boosts-social-media-engagement-across-all-major-platforms-data-shows/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Both are Buffer's own users, and both measure engagement, not follower growth.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer's findings come only from its own users and measure engagement, not follower growth, and are correlational rather than proof that posting more causes growth.",
+   "url": "https://shaflex.com/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Buffer’s models found the relative gains held for accounts of every size",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Buffer's models found that the relative gains from posting more held for accounts of every size.",
+   "url": "https://skedcast.com/resources/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Z-score analysis:** Compared each account’s high- and low-frequency weeks against its own average.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The analysis used within-account methods (Z-scores and fixed effects regression) to control for account size and niche, and the pattern held across small and large accounts.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**LinkedIn:** +30%",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Posts where creators or brands reply to comments on LinkedIn show an estimated 30% engagement lift, compared against each account's own baseline.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "was stronger for leaders' pages than for party pages",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The monthly pattern in the European party Facebook pages study held across the decade, for large and small pages, campaign and other months, and populist and other parties, and was stronger for leaders' pages than party pages.",
+   "url": "https://zenodo.org/records/23416672",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "10 or more posts a week, **about 24% more** reach per post^2.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Buffer's 2026 frequency guide found that on Instagram, accounts posting more got more median reach per post than accounts posting 1 to 2 times a week (about 12% more at 3 to 5 posts, 18% at 6 to 9, 24% at 10 or more).",
+   "url": "https://marketsplash.com/social-media-posting-frequency-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| LinkedIn | 1 to 2 posts a day | Hootsuite |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Hootsuite recommends 1 to 2 LinkedIn posts a day, while Sprout Social's data shows accounts average about 1 post a day on LinkedIn.",
+   "url": "https://eksis.io/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "this analysis didn’t take into account the impact of posting multiple times per week",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Buffer's analysis did not account for posting multiple times per week, so it measures weekly consistency rather than posting frequency within a week.",
+   "url": "https://buffer.com/resources/consistent-posting-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "from approximately 161,000 profiles on Facebook, Instagram, and X",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The frequency analysis covered only Facebook, Instagram and X; LinkedIn was not part of it, so the data do not directly address professional networks' frequency-per-post engagement.",
+   "url": "https://www.netinfluencer.com/replying-to-comments-boosts-social-media-engagement-across-all-major-platforms-data-shows/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Buffer's \"sweet spot\". LinkedIn ranks on dwell time and filters engagement bait, so each post needs to be worth reading.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer's LinkedIn data suggests 2 to 5 posts a week as a 'sweet spot', and LinkedIn ranks on dwell time and filters engagement bait, so each post needs to be worth reading.",
+   "url": "https://shaflex.com/blog/how-often-to-post-on-social-media",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q11"
+}

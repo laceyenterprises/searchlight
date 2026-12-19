@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "6ba8529059c4dc4a",
+ "resolved_url": "https://www.ringiermedienschweiz.ch/wp-content/uploads/2026/09/EN_RMS-AI-Guidelines.pdf",
+ "url": "https://www.ringiermedienschweiz.ch/wp-content/uploads/2026/09/EN_RMS-AI-Guidelines.pdf",
+ "verdicts": {
+  "For automated text such as sports, weather or markets, RMS requires pre-launch testing, editor-in-chief approval, an accountable operator, regular sample checks, error correction and shutdown for serious or repeated errors.": 1,
+  "RMS requires scene-reporting text to contain nothing unsupported by the reporter's observations or original material, and opinion positions and reasoning to remain human.": 1,
+  "RMS says AI labels should appear before or directly alongside the affected content, not only in metadata or at the foot of the article.": 1,
+  "Ringier Media Switzerland requires a journalist responsible for the subject to review the substance of the entire AI-assisted text, not merely skim it or check style, and accept responsibility as if it were their own work.": 1
+ },
+ "version": "insight-verify-v4"
+}

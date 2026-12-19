@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "4d32d25b254da831",
+ "resolved_url": "https://skillveris.com/blog/who-owns-mistakes-in-an-ai-assisted-newsroom",
+ "url": "https://skillveris.com/blog/who-owns-mistakes-in-an-ai-assisted-newsroom",
+ "verdicts": {
+  "The SkillVeris article recommends that spot audits re-check a sample of published AI-assisted pieces to reveal whether reviews are really happening.": 1,
+  "The SkillVeris article says a newsroom should log which content was AI-drafted so that the team can trace how an error entered and fix the process.": 1,
+  "The SkillVeris article says errors in AI drafts are often plausible details such as a wrong date or an invented quotation rather than obvious mistakes.": 1,
+  "The SkillVeris article says every claim and quotation in an AI-drafted article should be verified, because fabricated details read convincingly.": 1,
+  "The SkillVeris guide assigns the fact-checker ownership of verifying specific claims in AI-assisted pieces, which is the closest role it names to a specialist review of content.": 0,
+  "The SkillVeris guide makes whoever commissions and prompts an AI draft responsible for the brief and inputs of that draft.": 1,
+  "The SkillVeris guide recommends logging who completed each review stage of an AI-assisted draft, along with the tool, settings, brief and sections kept from the AI draft.": 1,
+  "The SkillVeris guide says roles for AI-assisted content must be assigned explicitly, or errors fall into gaps between people.": 1,
+  "The SkillVeris guide says the editor owns what is published in an AI-assisted piece, so the editor is the final accountable reviewer of the published content.": 0,
+  "The SkillVeris guide warns that fact-checkers in AI-assisted workflows may check only flagged claims, and that editors may treat review as polishing rather than verifying, which are gaps in review of subject matter.": 0
+ },
+ "version": "insight-verify-v4"
+}

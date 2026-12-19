@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "58923d043e0ebd7a",
+ "resolved_url": "https://dev.to/germey/why-100-technical-readers-can-matter-more-than-10000-page-views-3h57",
+ "url": "https://dev.to/germey/why-100-technical-readers-can-matter-more-than-10000-page-views-3h57",
+ "verdicts": {
+  "The article proposes reviewing where the reader stopped, as a diagnostic step for technical content aimed at driving action.": 1,
+  "The article suggests checking whether new registrations appear with the expected referral attribution.": 1,
+  "The article suggests checking whether readers opened the documentation after reading, as a measure of reader action.": 1,
+  "The article suggests checking whether readers reached the example in the post, as a measure of engagement beyond page views.": 1,
+  "The article suggests tracking whether eligible completed orders show up later as a downstream metric for a technical article.": 1,
+  "The article suggests verifying that rewards were recorded correctly and that refunds or adjustments were applied.": 1
+ },
+ "version": "insight-verify-v4"
+}

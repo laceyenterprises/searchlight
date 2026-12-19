@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "14256d2f118e4ada",
+ "resolved_url": "https://www.langchain.com/blog/how-we-built-langchains-gtm-agent",
+ "url": "https://www.langchain.com/blog/how-we-built-langchains-gtm-agent",
+ "verdicts": {
+  "LangChain's GTM agent has a 48-hour automatic-send exception for silver leads whose drafts receive no decision.": 1,
+  "LangChain's GTM agent sends a draft, rationale and sources to a sales rep in Slack for send, edit or cancel, with rep actions attached to the trace.": 1
+ },
+ "version": "insight-verify-v4"
+}

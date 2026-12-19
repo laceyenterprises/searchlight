@@ -1,0 +1,405 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 8.0,
+  "usd": 0.064
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:11:32.750025Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2099,
+   "chars_kept": 2111,
+   "clip": false,
+   "page_chars_delivered": 2028,
+   "page_chars_kept": 2012,
+   "page_clip": true,
+   "page_sha256_kept": "9a88edbb8c340873c72ee8897309ce4302dde8cae0a20144b870b6a1032c9fcd",
+   "post_step": "fetched",
+   "published": "2025-11-06",
+   "sha256": null,
+   "sha256_kept": "46bb45ddd8b9b72bc4c0d0c6300170b3f9e761ea4bddddd668c6cfd92956e3b1",
+   "title": "Organic Search vs Direct Traffic: What is the Difference?",
+   "url": "https://vrid.ai/blog/organic-search-vs-direct"
+  },
+  {
+   "chars_delivered": 2219,
+   "chars_kept": 2233,
+   "clip": false,
+   "page_chars_delivered": 2216,
+   "page_chars_kept": 2193,
+   "page_clip": true,
+   "page_sha256_kept": "86836ad26d439f96dffb9794ad8f2ad5b4df174ed1f06b369443d136e5793d76",
+   "post_step": "fetched",
+   "published": "2026-03-14",
+   "sha256": null,
+   "sha256_kept": "581fd733834630faab0cd54b03d94f6541e1202851d63b546682e7f2e3d6f5b8",
+   "title": "Reddit vs Hacker News 2026: Which Wins for Tech Marketing?",
+   "url": "https://www.teract.ai/resources/reddit-vs-hackernews-tech-marketing-2026"
+  },
+  {
+   "chars_delivered": 1961,
+   "chars_kept": 1980,
+   "clip": false,
+   "page_chars_delivered": 1576,
+   "page_chars_kept": 1572,
+   "page_clip": true,
+   "page_sha256_kept": "edb96df22e143ad6ab82ca9d47ab0fc24c15e2fafbebd37a7a42dd385ff72a23",
+   "post_step": "fetched",
+   "published": "2026-10-13",
+   "sha256": null,
+   "sha256_kept": "2d876c38d8fba9bfac30dd40f074b7de353596b81f7729fb66a8fed70a582661",
+   "title": "Website Traffic Analysis: The Complete 7-Step Method",
+   "url": "https://www.gemeosagency.com/en/blog/website-traffic-analysis"
+  },
+  {
+   "chars_delivered": 1699,
+   "chars_kept": 1718,
+   "clip": false,
+   "page_chars_delivered": 2196,
+   "page_chars_kept": 2175,
+   "page_clip": true,
+   "page_sha256_kept": "ab003546248e338430cf2e3ec97aa0dba1e1511794d4a6aa77b5a05475fe8b0f",
+   "post_step": "fetched",
+   "published": "2026-05-06",
+   "sha256": null,
+   "sha256_kept": "a6ef41796dc15821e1f3ca4f896a36f98216823a44d1a5a0067ad22c03f3669d",
+   "title": "Website Traffic Statistics in 2026: Key Data, Trends & Benchmarks",
+   "url": "https://readdy.ai/blog/website-traffic-statistics"
+  },
+  {
+   "chars_delivered": 2334,
+   "chars_kept": 2353,
+   "clip": false,
+   "page_chars_delivered": 2046,
+   "page_chars_kept": 2025,
+   "page_clip": true,
+   "page_sha256_kept": "e7217188709b4214e5af4789236b852684a60d2ba11c3321fabcee8617c1d06d",
+   "post_step": "fetched",
+   "published": "2026-08-10",
+   "sha256": null,
+   "sha256_kept": "99f8b61d1f7a2cd9323146cf392897923a91e38fb063ca162e8ac00cc654a12b",
+   "title": "Reddit vs. Hacker News vs. Indie Hackers: Which Community Actually Sends Traffic to a New Product in 2026? | AlexSignal",
+   "url": "https://alexsignal.com/blog/reddit-vs-hacker-news-vs-indie-hackers-traffic-comparison-2026"
+  },
+  {
+   "chars_delivered": 2079,
+   "chars_kept": 2078,
+   "clip": true,
+   "page_chars_delivered": 1822,
+   "page_chars_kept": 1815,
+   "page_clip": true,
+   "page_sha256_kept": "3d6731b62dcaa63d0b1d456586379934a327f116b26dc274fad50ed9aed289ef",
+   "post_step": "fetched",
+   "published": "2026-08-28",
+   "sha256": null,
+   "sha256_kept": "aafe448e95cfd40df102a2f718c29f7ea69ea09ebdc54a3d90a5603191d244ae",
+   "title": "How to check website traffic: A complete guide - Analytics Platform - Matomo",
+   "url": "https://matomo.org/blog/2026/08/how-to-check-website-traffic-a-complete-guide"
+  },
+  {
+   "chars_delivered": 2005,
+   "chars_kept": 2024,
+   "clip": false,
+   "page_chars_delivered": 2049,
+   "page_chars_kept": 2044,
+   "page_clip": true,
+   "page_sha256_kept": "90b40d7e5a3794ea9928efeae388765d4aa3d17a4570af5bbe8a18114539f82b",
+   "post_step": "fetched",
+   "published": "2026-04-10",
+   "sha256": null,
+   "sha256_kept": "03908036ee725f2f88a4fcdeba1c8942031a9bf8710a7c54763078170e780974",
+   "title": "How Much Traffic Comes from Organic Search? Benchmarks and What They Mean",
+   "url": "https://www.clustermagic.ai/blog/how-much-traffic-from-organic-search"
+  },
+  {
+   "chars_delivered": 2117,
+   "chars_kept": 2136,
+   "clip": false,
+   "page_chars_delivered": 2151,
+   "page_chars_kept": 2129,
+   "page_clip": true,
+   "page_sha256_kept": "9bfbddd257746a5f9eff5d5fbcc1511f64cc470edea09baebfee26b9da4df185",
+   "post_step": "fetched",
+   "published": "2025-12-17",
+   "sha256": null,
+   "sha256_kept": "070f2df2eaed198e3d83ffb6348974150d11437334b907a5fe68c1950ba69f5a",
+   "title": "Ask HN: Does anyone understand how Hacker News works? | Hacker News",
+   "url": "https://news.ycombinator.com/item?id=46307306"
+  },
+  {
+   "chars_delivered": 1604,
+   "chars_kept": 1620,
+   "clip": false,
+   "page_chars_delivered": 1665,
+   "page_chars_kept": 1594,
+   "page_clip": true,
+   "page_sha256_kept": "3dda3052fc3d2fae5e344348f68eded174e361579cb39e78e1c8543fcff22e7d",
+   "post_step": "fetched",
+   "published": "2026-05-21",
+   "sha256": null,
+   "sha256_kept": "87294c95024d44dd1ba4684da7753885b61318dfa2484937a6cfecb1750b918c",
+   "title": "About Analyze traffic sources, sessions, and page views – Webflow Help Center",
+   "url": "https://help.webflow.com/hc/en-us/articles/48824608583187-About-Analyze-traffic-sources-sessions-and-page-views"
+  },
+  {
+   "chars_delivered": 1540,
+   "chars_kept": 1556,
+   "clip": false,
+   "page_chars_delivered": 2044,
+   "page_chars_kept": 2037,
+   "page_clip": true,
+   "page_sha256_kept": "681bf1cf2e63a05fee58807842d05f2158f2bb52ee566e14488e3874cce27fcb",
+   "post_step": "fetched",
+   "published": "2026-07-15",
+   "sha256": null,
+   "sha256_kept": "411ba8c472008fdb6e592ea91884b8b06790bd2c59f6d64fa850f7eeb5cd1ba6",
+   "title": "Website Traffic Sources: The Complete 2026 Breakdown | Striped Horse",
+   "url": "https://www.stripedhorse.com/blog/website-traffic-sources"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 6574.7,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q09",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What percentage of developer blog traffic comes from organic search versus direct, social, and referral channels according to published analytics?",
+   "search_depth": "advanced",
+   "start_date": "2024-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q09-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "4d5e3e21eaee465d93798acad4e16ff4",
+ "response": {
+  "chars": 60252,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What percentage of developer blog traffic comes from organic search versus direct, social, and referral channels according to published analytics?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What percentage of developer blog traffic comes from organic search versus direct, social, and referral channels according to published analytics?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q09-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://vrid.ai/blog/organic-search-vs-direct",
+     "https://readdy.ai/blog/website-traffic-statistics",
+     "https://www.clustermagic.ai/blog/how-much-traffic-from-organic-search",
+     "https://www.stripedhorse.com/blog/website-traffic-sources",
+     "https://www.position.digital/blog/best-marketing-channels-for-saas",
+     "https://www.semrush.com/blog/traffic-channel-mix-study",
+     "https://topify.ai/blog/website-traffic-sources-explained",
+     "https://www.gofylo.io/blog/organic-traffic-explained-what-it-is-and-why-it-compounds",
+     "https://www.topdraw.com/insights/ad-blockers-steal-credit-from-your-best-marketing-channels",
+     "https://www.similarweb.com/blog/marketing/marketing-strategy/what-is-website-traffic"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How much traffic do developer blog posts receive from Hacker News and Reddit compared with steady sources?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How much traffic do developer blog posts receive from Hacker News and Reddit compared with steady sources?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q09-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.teract.ai/resources/reddit-vs-hackernews-tech-marketing-2026",
+     "https://alexsignal.com/blog/reddit-vs-hacker-news-vs-indie-hackers-traffic-comparison-2026",
+     "https://news.ycombinator.com/item?id=46307306",
+     "https://www.readsignal.io/article/hacker-news-strategy-developer-audience-aeo-citation-2026",
+     "https://cotera.co/articles/hacker-news-monitoring-brand-mentions",
+     "https://daily.dev/blog/hacker-news-vs-reddit-where-developers-hang-out",
+     "https://rockstardeveloperuniversity.com/start-developer-blog",
+     "https://www.thatsoftwaredude.com/mediakit",
+     "https://awesome-directories.com/blog/reddit-marketing-account-warmup-time-investment",
+     "https://www.infrasity.com/blog/top-developer-marketing-channels"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "Which analytics tools do developer blog authors use to publish traffic source breakdowns, and what do their reports show?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "Which analytics tools do developer blog authors use to publish traffic source breakdowns, and what do their reports show?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q09-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.gemeosagency.com/en/blog/website-traffic-analysis",
+     "https://matomo.org/blog/2026/08/how-to-check-website-traffic-a-complete-guide",
+     "https://help.webflow.com/hc/en-us/articles/48824608583187-About-Analyze-traffic-sources-sessions-and-page-views",
+     "https://optimizesmart.com/blog/google-analytics-4-channels-source-and-medium-explained",
+     "https://www.crazyegg.com/blog/web-analytics-tools",
+     "https://www.fullstory.com/blog/website-analytics-tools",
+     "https://www.owox.com/blog/articles/web-traffic-analytics",
+     "https://support.squarespace.com/hc/en-us/articles/217551548-Track-where-your-visits-come-from-in-traffic-sources",
+     "https://2i2c.org/blog/web-traffic-tracking-open-source",
+     "https://posthog.com/compare/best-open-source-analytics-tools"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:11:26.175305Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

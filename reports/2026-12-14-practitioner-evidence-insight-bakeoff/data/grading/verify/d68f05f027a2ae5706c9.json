@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "ee9d7aae18a0c56b",
+ "resolved_url": "https://customgpt.ai/rag-chunking-strategies/",
+ "url": "https://customgpt.ai/rag-chunking-strategies",
+ "verdicts": {
+  "Better chunking is said to reduce hallucination risk by grounding answers on complete context.": 1,
+  "Chunks that are too small, too large, or split across a key idea reduce retrieval accuracy.": 1,
+  "For a customer support chatbot, heading-based chunking with moderate size is prioritized because answers map to help sections and cite cleanly.": 1,
+  "For help center articles, the source suggests heading-based chunking with moderate size because sections map cleanly to user questions.": 1,
+  "Heading-based chunking pairs well with metadata such as title, section, product, region, and date.": 1,
+  "Heading-based chunking uses H2, H3, and H4 sections as boundaries, and its main risk is that sections can be very uneven in length.": 1,
+  "Heading-based chunking uses H2, H3, and H4 sections as natural chunk boundaries.": 1,
+  "Recursive or structure-aware chunking with moderate chunk size and light overlap is described as a strong starting point for most content.": 1,
+  "Retrieval quality depends directly on how content is chunked.": 1,
+  "Structure-aware chunking that preserves meaning and exact terms is said to improve both keyword and vector retrieval, but no figures are given.": 1,
+  "Structure-aware chunking that preserves meaning and exact terms is said to improve both keyword and vector retrieval, without any quantified figure.": 1,
+  "The source gives no measured effect of heading-based chunking on retrieval accuracy; it describes the approach only qualitatively, as strong for documentation, help centers, manuals, and policy pages.": 1,
+  "The source reports no measured effect of heading-based chunking on retrieval accuracy; it only qualitatively recommends tuning chunking by evaluating real retrieval results.": 1,
+  "Well-scoped chunks produce specific, verifiable citations, while poor chunks can cite incomplete or irrelevant sections.": 1
+ },
+ "version": "insight-verify-v4"
+}

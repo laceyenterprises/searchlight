@@ -1,0 +1,404 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 8.0,
+  "usd": 0.064
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:29:33.926652Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2049,
+   "chars_kept": 2068,
+   "clip": false,
+   "page_chars_delivered": 1509,
+   "page_chars_kept": 1506,
+   "page_clip": true,
+   "page_sha256_kept": "2402574ab87c231835fdf08b9edbdb9c837c5a212f4a09e920a6d1856413d2c9",
+   "post_step": "fetched",
+   "published": "2026-11-14",
+   "sha256": null,
+   "sha256_kept": "05b19f2c118a7f738781608416aa7f8d8637962437d4d693b3d150a6567a4d38",
+   "title": "82% of B2B buyers value thought leadership more as AI spreads, Edelman finds",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds"
+  },
+  {
+   "chars_delivered": 2318,
+   "chars_kept": 2282,
+   "clip": true,
+   "page_chars_delivered": 2388,
+   "page_chars_kept": 2369,
+   "page_clip": true,
+   "page_sha256_kept": "627625a25c7090b776cc884e51d974e7e22aa822be9945b2b935e63e98367d0b",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "650f16fb358562f76eee9feea5b511d19f22ea986d10c12360b9825b26e602fa",
+   "title": "Thought Leadership for B2B Lead Generation | Edge Linking",
+   "url": "https://www.edgelinking.com/blogs/b2b/thought-leadership-turning-expertise-into-qualified-b2b-demand"
+  },
+  {
+   "chars_delivered": 1797,
+   "chars_kept": 1815,
+   "clip": false,
+   "page_chars_delivered": 2090,
+   "page_chars_kept": 2081,
+   "page_clip": true,
+   "page_sha256_kept": "37c37d91c83833e6ecbb09ba95a3b3b153b70b78129e26987f522d5bdef38321",
+   "post_step": "fetched",
+   "published": "2026-11-27",
+   "sha256": null,
+   "sha256_kept": "78ed2895764c3dd3c8dff22216cebdf91a12a95a4a381428d6064daa0f55d9f3",
+   "title": "B2B Thought Leadership: Edelman-LinkedIn 2026 Key Findings | ITCOMMS",
+   "url": "https://itcomms.io/blog/b2b-thought-leadership-edelman-linkedin-2026-report-key-takeaways"
+  },
+  {
+   "chars_delivered": 2198,
+   "chars_kept": 2211,
+   "clip": false,
+   "page_chars_delivered": 2012,
+   "page_chars_kept": 2002,
+   "page_clip": true,
+   "page_sha256_kept": "bfc86943ea75edb3f770528330595e392a7f238823b04f83da5cf0cd5008bde3",
+   "post_step": "fetched",
+   "published": "2026-11-04",
+   "sha256": null,
+   "sha256_kept": "01418cac513b04a47f30558cd4d62255fe25a884f36d20cd1a4d9c697aab6a09",
+   "title": "B2B Thought Leadership Research: 2026 Complete Glossary | Cashew Research",
+   "url": "https://www.cashewresearch.com/blog/b2b-thought-leadership-research-glossary"
+  },
+  {
+   "chars_delivered": 2093,
+   "chars_kept": 2110,
+   "clip": false,
+   "page_chars_delivered": 2148,
+   "page_chars_kept": 2141,
+   "page_clip": true,
+   "page_sha256_kept": "c90dd42518b73d809e8f41ae99636ada1628951349a75dcdcfc7127a7d2b299e",
+   "post_step": "fetched",
+   "published": "2026-09-28",
+   "sha256": null,
+   "sha256_kept": "cdd3ef8a3885ceb5d92470c161bccc58c6865e5854316d4eb6dea7ab42273879",
+   "title": "Thought Leadership: Don’t Just Be Known for What You Sell. Be Known for What You Know. - Lages & Associatiates Inc",
+   "url": "https://lages.com/thought-leadership-dont-just-be-known-for-what-you-sell-be-known-for-what-you-know"
+  },
+  {
+   "chars_delivered": 2112,
+   "chars_kept": 2129,
+   "clip": false,
+   "page_chars_delivered": 1776,
+   "page_chars_kept": 1774,
+   "page_clip": true,
+   "page_sha256_kept": "d4d0bef1c56edf8a4d846f60db3ab17728ad3f741ac8ad83314bf7fa5dee598d",
+   "post_step": "fetched",
+   "published": "2025-06-11",
+   "sha256": null,
+   "sha256_kept": "7c86ef022be43e677063bd1bd96d79b256ead67c5eba8e069bb719068d6aea92",
+   "title": "2026 Thought Leadership Statistics and Trends You Need to Know - Column",
+   "url": "https://columncontent.com/thought-leadership-statistics"
+  },
+  {
+   "chars_delivered": 1460,
+   "chars_kept": 1476,
+   "clip": false,
+   "page_chars_delivered": 1933,
+   "page_chars_kept": 1910,
+   "page_clip": true,
+   "page_sha256_kept": "e8d581ebba9eb47203f9c9b9173cb75846b852b186bce98ba34652ca194dcdac",
+   "post_step": "fetched",
+   "published": "2025-11-10",
+   "sha256": null,
+   "sha256_kept": "73e1af2feaf93e9169b1c358459037340f498c6072dfce90584d51e8a58b8c5a",
+   "title": "The State of B2B Thought Leadership Research Report 2026 – TopRank® Marketing",
+   "url": "https://www.toprankmarketing.com/blog/b2b-thought-leadership-2026"
+  },
+  {
+   "chars_delivered": 2036,
+   "chars_kept": 2054,
+   "clip": false,
+   "page_chars_delivered": 2229,
+   "page_chars_kept": 2223,
+   "page_clip": true,
+   "page_sha256_kept": "0159986716ece9a239b1148d63527d18e71128299004d7344decd07efb9a4e5f",
+   "post_step": "fetched",
+   "published": "2026-11-30",
+   "sha256": null,
+   "sha256_kept": "ea3baa079fcd5dfdc7ea5655a4021ce83f75742b471363b0857be7f328955673",
+   "title": "What Is B2B Thought Leadership Marketing & How Do You Do It?",
+   "url": "https://www.insightsforprofessionals.com/growth-customer/brand-strategy/Articles/What-Is-B2B-Thought-Leadership-Marketing-How-Do-You-Do-It"
+  },
+  {
+   "chars_delivered": 1895,
+   "chars_kept": 1908,
+   "clip": false,
+   "page_chars_delivered": 1972,
+   "page_chars_kept": 1965,
+   "page_clip": true,
+   "page_sha256_kept": "dcf32d1476a776a3286ae59578bd671705da8c054aca6e8b6577af04117f27fc",
+   "post_step": "fetched",
+   "published": "2026-12-11",
+   "sha256": null,
+   "sha256_kept": "6b4793edfb1868119ac32c952990a1da79b9702abad5d805febca2e21d0ef65d",
+   "title": "The Secret Life Of Thought Leadership: How Invisible Influence Wins B2B Deals",
+   "url": "https://www.linkedin.com/business/marketing/blog/research-and-insights/the-invisible-influence-of-b2b-thought-leadership"
+  },
+  {
+   "chars_delivered": 2396,
+   "chars_kept": 2417,
+   "clip": false,
+   "page_chars_delivered": 2167,
+   "page_chars_kept": 2167,
+   "page_clip": false,
+   "page_sha256_kept": "fdcf0098098dce8ff11c8de3b15a42ae293819f6e8e9568265491378797dd2df",
+   "post_step": "fetched",
+   "published": "2026-07-04",
+   "sha256": null,
+   "sha256_kept": "ef561c0e27e950b654ef0b937f116748ba25436a0f76690155bddbd685bcacdf",
+   "title": "B2B Thought Leadership Research 2026: 9 Studies Compared",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 32006.6,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q13",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What percentage of B2B buyers say original data or research makes thought leadership credible in buyer surveys?",
+   "search_depth": "advanced",
+   "start_date": "2024-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q13-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "08fd623de21e49f497b42cf4d0b88828",
+ "response": {
+  "chars": 62532,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What percentage of B2B buyers say original data or research makes thought leadership credible in buyer surveys?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What percentage of B2B buyers say original data or research makes thought leadership credible in buyer surveys?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q13-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds",
+     "https://www.cashewresearch.com/blog/b2b-thought-leadership-research-glossary",
+     "https://www.toprankmarketing.com/blog/b2b-thought-leadership-2026",
+     "https://christopholivierconsulting.com/thought-leadership-statistics",
+     "https://www.toprankmarketing.com/blog/best-answer-buyers-ai",
+     "https://clash.cc/insights/how-b2b-buyers-actually-research-founders-2026",
+     "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it",
+     "https://www.linkedin.com/posts/deonbinneman_new-report-thought-leadership-is-still-highly-activity-7527006295669923840-kg__",
+     "https://www.socialmediatoday.com/news/thought-leadership-remains-highly-valuable-for-b2b-buyers/874464",
+     "https://medium.com@medium.com/@ninaalexkotova/what-trust-in-b2b-content-actually-looks-like-ad87aba2bf45"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "Which author attributes, such as subject-matter expertise or named experts, do B2B buyers say make thought leadership credible?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "Which author attributes, such as subject-matter expertise or named experts, do B2B buyers say make thought leadership credible?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q13-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.edgelinking.com/blogs/b2b/thought-leadership-turning-expertise-into-qualified-b2b-demand",
+     "https://lages.com/thought-leadership-dont-just-be-known-for-what-you-sell-be-known-for-what-you-know",
+     "https://www.insightsforprofessionals.com/growth-customer/brand-strategy/Articles/What-Is-B2B-Thought-Leadership-Marketing-How-Do-You-Do-It",
+     "https://resources.rework.com/libraries/leadership/thought-leadership",
+     "https://www.consideredcontent.com/blog/b2b-thought-leadership-faqs",
+     "https://www.linkedin.com/pulse/credibility-gap-b2b-thought-leadership-how-close-justin-ethington-4enlc",
+     "https://marketboats.com/the-role-of-thought-leadership-in-b2b-marketing",
+     "https://welcometoprofile.com/insight/2026/03/11/thought-leadership-in-b2b-sales-cycles-7-actions-that-build-trust",
+     "https://denicopywriter.com/b2b-thought-leadership-article-writing",
+     "https://infasomarketing.com/new-linkedin-report-thought-leadership-b2b-buyer-decisions"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 9,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What do the Edelman-LinkedIn B2B thought leadership studies report about evidence that makes B2B thought leadership credible?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What do the Edelman-LinkedIn B2B thought leadership studies report about evidence that makes B2B thought leadership credible?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q13-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://itcomms.io/blog/b2b-thought-leadership-edelman-linkedin-2026-report-key-takeaways",
+     "https://columncontent.com/thought-leadership-statistics",
+     "https://www.linkedin.com/business/marketing/blog/research-and-insights/the-invisible-influence-of-b2b-thought-leadership",
+     "https://www.linkedin.com/business/marketing/blog/content-marketing/the-importance-of-b2b-thought-leadership-content-and-how-to-get-it-right",
+     "https://www.linkedin.com/posts/deonbinneman_new-report-thought-leadership-is-still-highly-activity-7527006295669923840-kg__",
+     "https://www.edelman.com/expertise/Business-Marketing/2025-b2b-thought-leadership-report",
+     "https://www.linkedin.com/business/marketing/blog/research-and-insights/b2b-thought-leadership-influence-hidden-buyers",
+     "https://www.instagram.com/p/Df0tQIrzi4m",
+     "https://www.linkedin.com/posts/janns_2026-edelman-linkedin-b2b-thought-leadership-activity-7526617774673108992-r5J1"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:29:01.919862Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

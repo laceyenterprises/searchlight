@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "5f7527d66458781e",
+ "resolved_url": "https://s26.q4cdn.com/656283129/files/content_files/Airbnb-Q3-2026-Earnings-Call-Transcript.pdf",
+ "url": "https://s26.q4cdn.com/656283129/files/content_files/Airbnb-Q3-2026-Earnings-Call-Transcript.pdf#page=5",
+ "verdicts": {
+  "Airbnb did not disclose a randomized holdout or matched comparison for the assistant's contribution.": 0,
+  "Airbnb reported about 40% of Q3 support issues resolved without a human, up from about one-third in Q2.": 1,
+  "Airbnb reported support cost per booking fell more than 17% year over year.": 1
+ },
+ "version": "insight-verify-v4"
+}

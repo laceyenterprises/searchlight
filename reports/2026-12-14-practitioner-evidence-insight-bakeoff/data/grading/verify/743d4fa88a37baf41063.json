@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "8ed149b177d7662d",
+ "resolved_url": "https://dev.to/ashtech52/arxivs-ai-generated-papers-problem-why-it-now-caps-you-at-two-a-month-and-how-to-spot-slop-1eif",
+ "url": "https://dev.to/ashtech52/arxivs-ai-generated-papers-problem-why-it-now-caps-you-at-two-a-month-and-how-to-spot-slop-1eif",
+ "verdicts": {
+  "ICML desk-rejected 497 papers (about 2% of submissions) on 18 March 2026 whose authors, as reviewers, broke the no-AI review rule.": 1,
+  "arXiv imposed a limit of two new submissions per calendar month per submitter on 1 October 2026.": 1,
+  "arXiv received 40,363 submissions in September 2026 versus 20,569 two years earlier, and cs.AI grew more than six times.": 1
+ },
+ "version": "insight-verify-v4"
+}

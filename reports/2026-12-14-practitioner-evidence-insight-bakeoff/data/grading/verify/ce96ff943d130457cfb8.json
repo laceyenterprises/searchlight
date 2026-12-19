@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "2d7152f74ad21b14",
+ "resolved_url": "https://arxiv.org/pdf/2605.14830",
+ "url": "https://arxiv.org/pdf/2605.14830#page=14",
+ "verdicts": {
+  "Taobao AI-only resolutions (35.0%) were 64.6% shorter, with ratings down 0.858 points.": 1,
+  "Taobao emotional escalations (8.6%) took 40.8% longer, raised repeat contacts 6 points, and lowered ratings 0.928 points.": 1,
+  "Taobao matched 11,069 AI-handled chats one-to-one on 12 characteristics to human-only chats.": 1
+ },
+ "version": "insight-verify-v4"
+}

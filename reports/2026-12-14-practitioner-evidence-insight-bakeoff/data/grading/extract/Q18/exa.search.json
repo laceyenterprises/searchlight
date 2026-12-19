@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search",
+ "cell_sha": "a296380c5c403680",
+ "claims": [
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "A change trigger is an event that forces a review of named domains, whatever the calendar says.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The DevRev guide defines a change trigger as an event that forces a review of named domains regardless of the calendar.",
+   "url": "https://devrev.ai/blog/freshness-slas-owns-keeping-agent-current",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On any edit to a Tier 1 doc, immediately; on Tier 2 edits, batched nightly; Tier 3 on its rolling window.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Servyly says any edit to a Tier 1 (authoritative) document should trigger immediate re-embedding.",
+   "url": "https://servyly.com/blog/avoid-costly-ai-mistakes-in-support-phased-knowledge-engineering",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Document systems (Confluence, Notion, etc.) | Webhook / change API | First choice; near-instant",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "For document systems such as Confluence and Notion, the article recommends webhooks or a change API as the first-choice refresh trigger, since they are near-instant.",
+   "url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The pipeline draws from three sources, but the primary one is merged pull requests.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Emergent's KB-refresh pipeline treats merged pull requests in core product repositories as its primary trigger, firing a webhook with the PR URL via a lightweight GitHub Action.",
+   "url": "https://emergent.sh/blog/our-knowledge-base-is-code",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Scheduled sync: Re-crawl and reindex on a recurring schedule, such as hourly, daily, or weekly.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "SmartQ Bot lists scheduled sync (re-crawl and reindex hourly, daily, or weekly) as one trigger model for updating FAQ bot and RAG content.",
+   "url": "https://smartqbot.com/how-to-keep-a-knowledge-base-chatbot-in-sync-with-changing-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "New product feature | Add source owner, allowed bot use, and test cases before retrieval.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Cybergiz's checklist says a new product feature should trigger adding a source owner, allowed bot use, and test cases before the feature content is retrieved by the chatbot.",
+   "url": "https://cybergiz.com/checklists/ai-chatbot-knowledge-base-review-checklist/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "How-to/procedural articles: Shift to signal-based triggers — flagged AI interactions, low feedback scores, Article Quality Index alerts, or post-incident review",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A ServiceNow Community post recommends that how-to/procedural knowledge articles be refreshed via signal-based triggers such as flagged AI interactions, low feedback scores, Article Quality Index alerts, or post-incident review.",
+   "url": "https://www.servicenow.com/community/knowledge-management-forum/are-your-valid-to-timeframes-decreasing-due-to-ai/m-p/3511101",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a '4.2 released' event queries the dependency index and returns every chunk, memory, and graph edge that named 4.1 — flagged suspect within minutes of the release",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Knowledge-Base Freshness Monitor treats product release events (e.g., a '4.2 released' event) as a trigger that queries the dependency index and flags every chunk, memory, and graph edge that named the prior version 4.1 as suspect.",
+   "url": "https://dhruvil.work/automations/knowledge-base-freshness-monitor",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Help-center publish webhooks (Zendesk, Intercom, Confluence, and similar)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Help-center publish webhooks (e.g., Zendesk, Intercom, Confluence) are a documented trigger for detecting changes and refreshing agent knowledge-base content.",
+   "url": "https://makeyouragent.ai/blog/keep-product-agent-answers-fresh-when-help-docs-change",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Trigger a review when an edit could change what an AI answer should say, who it applies to, or what action a reader should take.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The ONES guide says teams should trigger a review when an edit could change what an AI answer should say, who it applies to, or what action a reader should take.",
+   "url": "https://ones.com/blog/for-an-ai-knowledge-base-should-teams-review-source-content-on-a-fixed-schedule-or-when-documents-change-a-practical-guide-for-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Migrations, tool retirements, policy changes, reorganizations, and approval-chain changes are the usual candidates.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Migrations, tool retirements, policy changes, reorganizations, and approval-chain changes are listed as the usual change triggers for knowledge review.",
+   "url": "https://devrev.ai/blog/freshness-slas-owns-keeping-agent-current",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "on Tier 2 edits, batched nightly; Tier 3 on its rolling window.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Servyly says Tier 2 document edits should trigger re-embedding in a nightly batch, and Tier 3 content refreshes on its rolling window.",
+   "url": "https://servyly.com/blog/avoid-costly-ai-mistakes-in-support-phased-knowledge-engineering",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Approval workflows | Approval-granted event | For policy — “approved” is the point of effect, not “edited”",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "For policy content, the article says the approval-granted event from approval workflows should trigger a refresh, because approval rather than editing is when the policy takes effect.",
+   "url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The gate is merged, not closed. GitHub sends the same event when a PR is merged and when it's abandoned; we only care about the former",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Emergent's pipeline fires only on merged PRs, not closed or abandoned ones, using a single condition on the merge flag, so only shipped code is considered.",
+   "url": "https://emergent.sh/blog/our-knowledge-base-is-code",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Event-driven sync: Trigger ingestion when docs are published, a CMS item changes, or a repository merge is completed.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "SmartQ Bot lists event-driven sync as a trigger model, where ingestion starts when docs are published, a CMS item changes, or a repository merge completes.",
+   "url": "https://smartqbot.com/how-to-keep-a-knowledge-base-chatbot-in-sync-with-changing-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pricing or plan change | Retest pricing, cancellation, billing, and sales questions.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Cybergiz's checklist says a pricing or plan change should trigger retesting of pricing, cancellation, billing, and sales questions.",
+   "url": "https://cybergiz.com/checklists/ai-chatbot-knowledge-base-review-checklist/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "FAQ/reference articles: Review on consumption signals — declining views, low helpfulness ratings, or Now Assist hallucination flags",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The ServiceNow Community post recommends reviewing FAQ/reference articles based on consumption signals: declining views, low helpfulness ratings, or Now Assist hallucination flags.",
+   "url": "https://www.servicenow.com/community/knowledge-management-forum/are-your-valid-to-timeframes-decreasing-due-to-ai/m-p/3511101",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Subscribe to the world's announcements: release feeds, document-updated webhooks, CRM field changes, policy repo commits — each becomes a change event.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The monitor subscribes to multiple external change signals, including release feeds, document-updated webhooks, CRM field changes, and policy repo commits, each of which becomes a change event that triggers refresh.",
+   "url": "https://dhruvil.work/automations/knowledge-base-freshness-monitor",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Git merges for docs-as-code",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Git merges in docs-as-code workflows are a documented change-detection trigger for refreshing agent knowledge bases.",
+   "url": "https://makeyouragent.ai/blog/keep-product-agent-answers-fresh-when-help-docs-change",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Policy or procedure updates: New eligibility rules, steps, deadlines, or exceptions can change the answer people receive.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The ONES guide lists policy or procedure updates (new eligibility rules, steps, deadlines, or exceptions) as a change that usually needs review.",
+   "url": "https://ones.com/blog/for-an-ai-knowledge-base-should-teams-review-source-content-on-a-fixed-schedule-or-when-documents-change-a-practical-guide-for-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "does the change plan list the knowledge domains it touches, and does each one have an owner to notify?",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The guide's practical test for change-triggered review is whether the change plan lists the knowledge domains it touches and whether each has an owner to notify.",
+   "url": "https://devrev.ai/blog/freshness-slas-owns-keeping-agent-current",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Don't re-embed the whole corpus on a fixed schedule — that wastes cycles and hides the docs that actually changed.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Servyly advises against re-embedding the whole corpus on a fixed schedule, since that wastes cycles and hides which docs actually changed.",
+   "url": "https://servyly.com/blog/avoid-costly-ai-mistakes-in-support-phased-knowledge-engineering",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human-maintained documents | Scheduled polling (daily) + version comparison | Fallback when no API exists",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "For human-maintained documents with no API, the article recommends daily scheduled polling combined with version comparison as a fallback trigger.",
+   "url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When our support tooling flags a genuine knowledge gap on a ticket (a question the KB couldn't answer), that becomes an input",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Emergent uses a support-tooling flag for a genuine knowledge gap on a ticket (a question the KB couldn't answer) as a second trigger for KB updates.",
+   "url": "https://emergent.sh/blog/our-knowledge-base-is-code",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Manual approval sync: Queue changes for review before they are exposed to the bot.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "SmartQ Bot lists manual approval sync as a trigger model, where changes are queued for review before the bot exposes them.",
+   "url": "https://smartqbot.com/how-to-keep-a-knowledge-base-chatbot-in-sync-with-changing-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Refund or support policy change | Retest disputes, exceptions, and angry-customer scenarios.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Cybergiz's checklist says a refund or support policy change should trigger retesting of disputes, exceptions, and angry-customer scenarios.",
+   "url": "https://cybergiz.com/checklists/ai-chatbot-knowledge-base-review-checklist/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Policy/compliance articles: Keep structured review cadence (90–180 days), tied to change management",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "For policy/compliance articles, the post recommends keeping a structured review cadence of 90–180 days tied to change management.",
+   "url": "https://www.servicenow.com/community/knowledge-management-forum/are-your-valid-to-timeframes-decreasing-due-to-ai/m-p/3511101",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a maintained set of facts known to have changed gets re-asked monthly; any answer that didn't track the change is a monitor failure, counted and investigated.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Scheduled drift probes act as a trigger for detecting stale content: facts known to have changed are re-asked monthly, and any answer that didn't track the change counts as a monitor failure to investigate.",
+   "url": "https://dhruvil.work/automations/knowledge-base-freshness-monitor",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Product release events that flag related articles for review",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Product release events can trigger refresh by flagging related articles for review.",
+   "url": "https://makeyouragent.ai/blog/keep-product-agent-answers-fresh-when-help-docs-change",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Changed ownership or authority: A new team, role, or approval path may make older guidance misleading.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The ONES guide lists changed ownership or authority, such as a new team, role, or approval path, as a review trigger.",
+   "url": "https://ones.com/blog/for-an-ai-knowledge-base-should-teams-review-source-content-on-a-fixed-schedule-or-when-documents-change-a-practical-guide-for-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "staleness is event-triggered, not time-triggered.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Atlan's context freshness guide argues that staleness of data definitions is event-triggered rather than time-triggered.",
+   "url": "https://devrev.ai/blog/freshness-slas-owns-keeping-agent-current",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You need a freshness check that flags any Tier 1 document whose \"last-verified\" date is older than its refresh window.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Servyly recommends a freshness check that flags Tier 1 documents whose last-verified date is older than their refresh window.",
+   "url": "https://servyly.com/blog/avoid-costly-ai-mistakes-in-support-phased-knowledge-engineering",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The point of effect should be the approval or publish event; edit time is only a fallback for change detection.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The article advises against using last-edited time as the point of effect, because a document can sit in review for two weeks after its last edit; the approval or publish event should be used, and edit time only for change detection.",
+   "url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "And sometimes a human just knows an article is due and kicks off a run directly.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Emergent also allows a human who knows an article is due to start a pipeline run directly, as a third trigger.",
+   "url": "https://emergent.sh/blog/our-knowledge-base-is-code",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "High-change public docs: event-driven plus daily verification crawl",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "SmartQ Bot recommends pairing event-driven sync with a daily verification crawl for high-change public docs.",
+   "url": "https://smartqbot.com/how-to-keep-a-knowledge-base-chatbot-in-sync-with-changing-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Security or privacy evidence update | Update customer-safe summary and retest trust questions.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Cybergiz's checklist says an update to security or privacy evidence should trigger updating the customer-safe summary and retesting trust questions.",
+   "url": "https://cybergiz.com/checklists/ai-chatbot-knowledge-base-review-checklist/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Now Assist in AI Search surfaces Q&A gap data — articles that were retrieved but didn't satisfy the query.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Now Assist in AI Search surfaces Q&A gap data (articles retrieved but not satisfying the query), which the post recommends routing to knowledge owners as review triggers rather than waiting for the calendar.",
+   "url": "https://www.servicenow.com/community/knowledge-management-forum/are-your-valid-to-timeframes-decreasing-due-to-ai/m-p/3511101",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Cascading dependencies (a superseded doc was itself the source of distilled memories) → derivation links propagate the suspect flag downstream.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Superseding or flagging a source document propagates the suspect flag downstream via derivation links to memories distilled from it (cascading dependencies).",
+   "url": "https://dhruvil.work/automations/knowledge-base-freshness-monitor",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hash comparison when timestamps lie",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Hash comparison of content is used as a change-detection trigger when timestamps are unreliable.",
+   "url": "https://makeyouragent.ai/blog/keep-product-agent-answers-fresh-when-help-docs-change",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Revised product or service details: Availability, pricing, limits, and supported actions should match current practice.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The ONES guide lists revised product or service details (availability, pricing, limits, supported actions) as a review trigger.",
+   "url": "https://ones.com/blog/for-an-ai-knowledge-base-should-teams-review-source-content-on-a-fixed-schedule-or-when-documents-change-a-practical-guide-for-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "VPN or identity tooling change, request-form retirement, approval-chain change",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the example VPN domain, documented change triggers are VPN or identity tooling change, request-form retirement, and approval-chain change, alongside a 90-day review window.",
+   "url": "https://devrev.ai/blog/freshness-slas-owns-keeping-agent-current",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the retrieval layer should down-rank or exclude it rather than serve it.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Servyly says that when a policy has not been verified within the required window, retrieval should down-rank or exclude it rather than serve it.",
+   "url": "https://servyly.com/blog/avoid-costly-ai-mistakes-in-support-phased-knowledge-engineering",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Business system data | Do not RAG — query the API / use NL2SQL",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "For business system data, the article says not to use RAG for refresh at all; it recommends querying the API or using NL2SQL instead of putting state into the vector store.",
+   "url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A repo opts in with a small workflow file or it doesn't.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Emergent's merged-PR trigger is opt-in per repository via a small workflow file, with no per-repo plugin or coupling to pipeline internals.",
+   "url": "https://emergent.sh/blog/our-knowledge-base-is-code",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The verification crawl matters because event triggers can fail silently. Scheduled checks act as a backstop.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "SmartQ Bot says event triggers can fail silently, so scheduled verification crawls serve as a backstop.",
+   "url": "https://smartqbot.com/how-to-keep-a-knowledge-base-chatbot-in-sync-with-changing-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "New incident or outage message | Confirm source priority and expiration date.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Cybergiz's checklist says a new incident or outage message should trigger confirming source priority and an expiration date.",
+   "url": "https://cybergiz.com/checklists/ai-chatbot-knowledge-base-review-checklist/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "the more important shift is moving from time-based review to signal-based review.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The post advises moving from time-based review to signal-based review, since a flat 365-day cycle treats all article types the same.",
+   "url": "https://www.servicenow.com/community/knowledge-management-forum/are-your-valid-to-timeframes-decreasing-due-to-ai/m-p/3511101",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "structural facts (entity relationships) last years; procedural content (how-tos, workarounds) lasts one product version; situational content (current state) lasts days.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Content is assigned volatility classes at ingestion that set its expected decay: structural facts last years, procedural content lasts one product version, and situational content lasts days.",
+   "url": "https://dhruvil.work/automations/knowledge-base-freshness-monitor",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A weekly full scan to catch deletions and coverage drift",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A weekly full scan is used to catch deletions and coverage drift that event-based triggers miss.",
+   "url": "https://makeyouragent.ai/blog/keep-product-agent-answers-fresh-when-help-docs-change",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Conflicting guidance: A new page that disagrees with existing instructions calls for a review of both.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The ONES guide says a new page that disagrees with existing instructions should trigger a review of both pages.",
+   "url": "https://ones.com/blog/for-an-ai-knowledge-base-should-teams-review-source-content-on-a-fixed-schedule-or-when-documents-change-a-practical-guide-for-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Periodic windows still earn their place, because they catch the changes nobody announced.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Periodic review windows are kept to catch unannounced changes and are tiered by rate of change; the fastest domains such as incident status may rely on event triggers alone.",
+   "url": "https://devrev.ai/blog/freshness-slas-owns-keeping-agent-current",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Re-verify monthly | | Tier 2 — Operational | How-to guides, troubleshooting steps, feature docs | Owner required, review quarterly | On product change",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Servyly's corpus tier table sets Tier 1 (policies, pricing, security answers) to be re-verified monthly, and Tier 2 (how-to, troubleshooting, feature docs) to refresh on product change.",
+   "url": "https://servyly.com/blog/avoid-costly-ai-mistakes-in-support-phased-knowledge-engineering",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Set a threshold (policy: ≤ 1 business day; process: ≤ 3 days) and alert on breach.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The article describes freshness SLA monitoring as the delta between the source-of-truth change timestamp and the index update completion timestamp, with example thresholds of ≤1 business day for policy and ≤3 days for process, alerting on breach.",
+   "url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When it merges, CI re-embeds the affected articles and the agents pick up the new answer immediately.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "After a KB-repo PR merges, Emergent's CI re-embeds the affected articles so agents pick up the new content immediately.",
+   "url": "https://emergent.sh/blog/our-knowledge-base-is-code",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sensitive policy content: manual approval before indexing",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "SmartQ Bot suggests sensitive policy content require manual approval before indexing, while internal wiki pages sync every few hours or daily.",
+   "url": "https://smartqbot.com/how-to-keep-a-knowledge-base-chatbot-in-sync-with-changing-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Deprecated article | Remove from source set and retest related questions.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Cybergiz's checklist says a deprecated article should trigger removal from the source set and retesting of related questions.",
+   "url": "https://cybergiz.com/checklists/ai-chatbot-knowledge-base-review-checklist/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "the authors\\owners will need to act quick to update that content to fill the gaps and tweak the content, much sooner than the 365 mandated check.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A commenter (owenbarber) says feedback from AI interactions will force authors/owners to update content to fill gaps much sooner than a mandated 365-day check, nearly negating Valid To except for policy-type content.",
+   "url": "https://www.servicenow.com/community/knowledge-management-forum/are-your-valid-to-timeframes-decreasing-due-to-ai/m-p/3511101",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a chunk about v4.1 behavior carries a dependency on 'product version 4.1'; a pricing chunk depends on 'rate card 2026-Q2'.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Chunks record explicit dependencies (e.g., 'product version 4.1' or 'rate card 2026-Q2') so that a change to the named dependency triggers targeted invalidation rather than a full re-crawl.",
+   "url": "https://dhruvil.work/automations/knowledge-base-freshness-monitor",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Webhooks, git merges, and release events enqueue affected sources; scheduled scans catch silent drift.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In the described lifecycle, webhooks, git merges, and release events enqueue affected sources for refresh, while scheduled scans catch silent drift.",
+   "url": "https://makeyouragent.ai/blog/keep-product-agent-answers-fresh-when-help-docs-change",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Marking an old page as obsolete helps prevent it from competing with its replacement.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The ONES guide says retired or replaced material should be marked obsolete so it does not compete with its replacement.",
+   "url": "https://ones.com/blog/for-an-ai-knowledge-base-should-teams-review-source-content-on-a-fixed-schedule-or-when-documents-change-a-practical-guide-for-2026/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q18"
+}

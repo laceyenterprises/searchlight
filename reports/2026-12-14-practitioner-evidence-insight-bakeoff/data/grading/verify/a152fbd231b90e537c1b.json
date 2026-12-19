@@ -1,0 +1,24 @@
+{
+ "capture": "captured",
+ "digest": "9abe45fcc24cd63d",
+ "resolved_url": "https://cloudtech.com/feeds/blog/ai-chatbot-customer-support-response-time-improvement",
+ "url": "https://cloudtech.com/feeds/blog/ai-chatbot-customer-support-response-time-improvement",
+ "verdicts": {
+  "AI chatbots reduce first response time from hours to seconds compared to human-only support models.": 1,
+  "Gartner documented Solo Brands reaching 75% of customer interactions resolved automatically by an AI chatbot.": 1,
+  "In the MIT Sloan-analyzed study, less-experienced agents resolved 35% more chats per hour with AI assistance.": 1,
+  "Intercom's Fin benchmark shows roughly 50% of inquiries resolved instantly.": 1,
+  "MIT Sloan's analysis of a generative AI contact center study found a 14% overall productivity increase for agents working with AI assistance.": 1,
+  "Salesforce's internal data shows Agentforce achieves 30% case deflection alongside its response time reduction.": 1,
+  "Salesforce's internal data shows Agentforce delivers a 65% reduction in response time for 90% of users.": 1,
+  "Solo Brands (per Gartner) automated resolution of 75% of customer interactions.": 1,
+  "Teams deploying well-configured AI chatbots typically see 40% to 75% of support volume handled without human involvement.": 1,
+  "Well-configured AI chatbot deployments typically handle 40%-75% of inquiries without human involvement, improving as the knowledge base is refined.": 1,
+  "When agents start interactions with full context from AI-assisted routing, average resolution time drops and first contact resolution improves (industry FCR standard is about 75%).": 1,
+  "Zendesk's 2026 data puts best-in-class first response time under one hour for email and social media, and instant for live chat, which AI chatbots can deliver at any hour.": 1,
+  "Zendesk's Best Egg deployment automated 80% of chat inquiries.": 1,
+  "Zendesk's Lush deployment achieved 60% first contact resolution.": 1,
+  "Zendesk's Lush deployment reached 60% first contact resolution with automation.": 1
+ },
+ "version": "insight-verify-v4"
+}

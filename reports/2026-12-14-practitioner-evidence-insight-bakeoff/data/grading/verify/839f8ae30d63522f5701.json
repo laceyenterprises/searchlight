@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "aa3fe78d2bf8ba3f",
+ "resolved_url": "https://blogs.oracle.com/developers/how-to-detect-rag-index-drift-deleted-docs-stale-chunks-and-duplicate-embeddings",
+ "url": "https://blogs.oracle.com/developers/how-to-detect-rag-index-drift-deleted-docs-stale-chunks-and-duplicate-embeddings",
+ "verdicts": {
+  "The Oracle blog lists cache invalidation on source update and delete, and recording of parser, chunking, and embedding model versions, as production freshness checklist items.": null,
+  "The Oracle blog lists source-system events as triggers for RAG index drift requiring refresh: a failed ingestion job, a partial batch update, a source-system delete, an embedding-model migration, a parser change, or a re-ingestion run lacking idempotency.": null,
+  "The Oracle blog recommends a scheduled reconciliation comparing the retrieval tables with the source of truth, checking source IDs, modified timestamps, chunk hashes, current-version flags, deletion markers, and embedding model IDs.": null,
+  "The Oracle blog says a source change where the chunk hash differs (same source, new chunk hash) should trigger superseding the old chunk and embedding the new one.": null,
+  "The Oracle blog states that a delete event must remove derived retrieval records or mark them inactive, and that caches must be invalidated on source update and delete.": null,
+  "The Oracle blog states that a source update after the chunk hash was recorded indicates a stale chunk, e.g., a policy changed but old text remains searchable.": null
+ },
+ "version": "insight-verify-v4"
+}

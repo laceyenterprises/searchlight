@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "12aeb7b20d109d35",
+ "resolved_url": "https://github.com/keshrath/agent-knowledge/blob/main/CHANGELOG.md",
+ "url": "https://github.com/keshrath/agent-knowledge/blob/main/CHANGELOG.md",
+ "verdicts": {
+  "agent-knowledge uses confidence: extracted for direct writes and confidence: inferred for automatically distilled entries, with inferred entries receiving a 0.85× search-ranking multiplier.": 1
+ },
+ "version": "insight-verify-v4"
+}

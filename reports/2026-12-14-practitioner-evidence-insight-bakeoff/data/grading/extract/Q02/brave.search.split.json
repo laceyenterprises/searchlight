@@ -1,0 +1,553 @@
+{
+ "arm_id": "brave.search.split",
+ "cell_sha": "b091e88eef3e505f",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Confirm that the question is genuine, all important claims have evidence, examples are accurately labeled, the proposed next step is appropriate, and the designated person has reviewed the final artic",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Guerrilla Growth brief requires that a designated person has reviewed the final article before publication, along with confirming the question is genuine and important claims have evidence.",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every specific claim in our articles must trace back to a real, named, verifiable source.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Editors Weblog requires that every specific claim in its articles trace back to a real, named, verifiable source.",
+   "url": "https://editorsweblog.org/2026/08/11/how-we-verify-fact-checking-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The statement should be inserted at the end of the manuscript, immediately above the references, entitled ‘Declaration of Generative AI and AI-assisted technologies in the writing process.’",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Elsevier requires that AI tools used be disclosed in a statement placed at the end of the manuscript, immediately above the references, titled 'Declaration of Generative AI and AI-assisted technologies in the writing process.'",
+   "url": "https://libguides.princeton.edu/generativeAI/disclosure",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before anyone prompts or drafts, create a commissioning card:",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The workflow's commissioning card requires editors to define the reader, the job the reader should be able to do afterward, the page's contribution, required evidence, explicit boundaries on what the article will not claim, and an owner who can hold publication.",
+   "url": "https://youraislopboresme.com/blog/human-editorial-pass-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For every fact, check at least two independent, reputable sources—academic journals, official stats, or trustworthy media. Record URLs and access dates in your project notes.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "3D Issue's guidance says that for every fact in an AI-assisted piece editors should check at least two independent, reputable sources and record URLs and access dates in project notes.",
+   "url": "https://www.3dissue.com/ethical-ai-for-editors-fact-checking-bias-controls-and-attribution/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "none of the six admits an AI tool as an author",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "COPE, ICMJE, Elsevier, Springer Nature, Wiley and SciELO all agree that an AI tool cannot be listed as an author, because authorship requires accountability that a tool cannot provide.",
+   "url": "https://zenodo.org/records/24804510",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every material claim has appropriate support or is identified as opinion, a named reviewer handles consequential details, and the revised page adds useful value beyond a generic summary.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The article's editorial contract sets acceptance criteria that every material claim has appropriate support or is identified as opinion, a named reviewer handles consequential details, and the revised page adds useful value beyond a generic summary.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "JSON-LD Article schema present and validates against schema.org and Google Structured Data Testing Tool.",
+   "quote_found": true,
+   "resolved_url": "https://5star-articles.com/editorial-qa-for-ai-optimized-content-new-checkpoints-for-fa",
+   "source_index": 8,
+   "text": "The editorial QA checklist requires JSON-LD Article schema to be present and to validate against schema.org and Google's structured data testing tool.",
+   "url": "https://5star-articles.com/editorial-qa-for-ai-optimized-content-new-checkpoints-for-fa/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the author(s) used [NAME OF TOOL / SERVICE] in order to [REASON]. After using this tool/service, the author(s) reviewed and edited the content as needed",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Elsevier's recommended AI declaration template requires naming the tool, the reason for use, and a statement that authors reviewed and edited the content and take full responsibility.",
+   "url": "https://aiforsciencehub.org/guides/disclose-ai-use-journal-submission",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Suggested quality target: At least 95% of central claims directly linked to supporting evidence.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The tomoguides.com standard sets a suggested quality target that at least 95% of central claims in an AI-assisted briefing be directly linked to supporting evidence.",
+   "url": "https://tomoguides.com/knowledge/what_are_the_best_ai_briefing_editorial_standards_for_reliable_expert_newsletters.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If a critical source cannot be verified, remove the claim or hold the article.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The brief sets a rule that if a critical source cannot be verified, the claim must be removed or the article held.",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Statistics and study findings are attributed to the organisation or publication that produced them, named explicitly in the text or the Sources section at the foot of each article.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Editors Weblog requires statistics and study findings to be attributed to the organisation or publication that produced them, named in the text or Sources section.",
+   "url": "https://editorsweblog.org/2026/08/11/how-we-verify-fact-checking-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Authors should document their use of AI, including the name of the AI Tool used, the purpose of the use, and the extent of their oversight.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Elsevier requires authors to document their AI use, including the name of the AI tool, the purpose of the use, and the extent of their oversight.",
+   "url": "https://libguides.princeton.edu/generativeAI/disclosure",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The author hands off evidence with the draft. No packet, no edit.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The workflow requires the author to hand off an evidence packet with the draft, and no editing begins without it.",
+   "url": "https://youraislopboresme.com/blog/human-editorial-pass-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Declare AI use up-front**. Add a simple field in your story planning docs: was AI used, how, and for what purpose?",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The guidance says planning documents should include a field declaring whether AI was used, how, and for what purpose.",
+   "url": "https://www.3dissue.com/ethical-ai-for-editors-fact-checking-bias-controls-and-attribution/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "total convergence that the human author answers for all the content, including the erroneous or fabricated outputs of the tool.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "All six policies require that the human author answers for all content, including erroneous or fabricated tool outputs.",
+   "url": "https://zenodo.org/records/24804510",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start with a brief that defines the audience, purpose, channel, approved sources, voice guidance, prohibited claims and required reviewer.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The recommended brief defines the audience, purpose, channel, approved sources, voice guidance, prohibited claims and required reviewer.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ClaimReview markup applied for contentious claims or research critiques.",
+   "quote_found": true,
+   "resolved_url": "https://5star-articles.com/editorial-qa-for-ai-optimized-content-new-checkpoints-for-fa",
+   "source_index": 8,
+   "text": "The checklist requires ClaimReview markup for contentious claims or research critiques.",
+   "url": "https://5star-articles.com/editorial-qa-for-ai-optimized-content-new-checkpoints-for-fa/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Inclusion of fabricated references may lead to rejection of a manuscript.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Elsevier warns that including fabricated references may lead to manuscript rejection.",
+   "url": "https://aiforsciencehub.org/guides/disclose-ai-use-journal-submission",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every consequential sentence must be supported by a source an editor can inspect, every material uncertainty must be visible, and every AI-generated claim must pass through a human editor",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The standard requires every consequential sentence in an AI-assisted briefing to be supported by an inspectable source, with material uncertainties visible and a human editor accepting responsibility for AI-generated claims.",
+   "url": "https://tomoguides.com/knowledge/what_are_the_best_ai_briefing_editorial_standards_for_reliable_expert_newsletters.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Boundaries: no invented client results, guaranteed rankings, unsupported technical claims or private customer information.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The brief sets boundaries prohibiting invented client results, guaranteed rankings, unsupported technical claims and private customer information.",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every article is reviewed and edited by a human editor before publication.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Editors Weblog requires that every AI-assisted article be reviewed and edited by a human editor before publication, who is responsible for accuracy of factual claims, appropriateness of sources and integrity of the final text.",
+   "url": "https://editorsweblog.org/2026/08/11/how-we-verify-fact-checking-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "should note this in the cover letter and in the methods section or acknowledgments section of the manuscript",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Science requires authors who use AI-assisted technologies in research or in writing/presentation to note this in the cover letter and in the methods or acknowledgments section of the manuscript.",
+   "url": "https://libguides.princeton.edu/generativeAI/disclosure",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A list of every primary or authoritative source used.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The minimum evidence packet includes a list of every primary or authoritative source used and notes showing which claim each source supports.",
+   "url": "https://youraislopboresme.com/blog/human-editorial-pass-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Never allow uncited, AI-originated facts to reach publication. All data must be verified by a human editor from clearly reputable, independent sources.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The guidance sets a rule that uncited, AI-originated facts must never reach publication, and that a human editor must verify all data from reputable, independent sources.",
+   "url": "https://www.3dissue.com/ethical-ai-for-editors-fact-checking-bias-controls-and-attribution/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "SciELO requires reporting it in the abstract and in methods",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "SciELO requires AI use to be reported in both the abstract and the methods.",
+   "url": "https://zenodo.org/records/24804510",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It should not invent sources or decide that a claim is verified.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The brief bounds the AI's job: it drafts an outline from supplied sources and flags claims needing citations, and must not invent sources or decide a claim is verified.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Article schema** with headline, author, datePublished, dateModified, and mainEntityOfPage.",
+   "quote_found": true,
+   "resolved_url": "https://5star-articles.com/editorial-qa-for-ai-optimized-content-new-checkpoints-for-fa",
+   "source_index": 8,
+   "text": "Article schema must include headline, author, datePublished, dateModified, and mainEntityOfPage.",
+   "url": "https://5star-articles.com/editorial-qa-for-ai-optimized-content-new-checkpoints-for-fa/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "may reject (pre-publication), retract (post-publication), or publish an editorial notice on the article.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "PLOS treats noncompliance with its AI policy as misrepresentation, with consequences including rejection, retraction, or an editorial notice.",
+   "url": "https://aiforsciencehub.org/guides/disclose-ai-use-journal-submission",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every name, number, date, quotation, institutional attribution, causal statement, and forecast should be treated as a separate verification target.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The standard treats every name, number, date, quotation, institutional attribution, causal statement, and forecast as a separate verification target, each marked as directly supported, supported with context, disputed, or unresolved.",
+   "url": "https://tomoguides.com/knowledge/what_are_the_best_ai_briefing_editorial_standards_for_reliable_expert_newsletters.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Can I publish the first generated draft?** ✅Not without the relevant factual and editorial checks.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The brief requires that the first AI-generated draft not be published without factual and editorial checks.",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Any claim introduced at the drafting stage is checked against named, external sources before it is allowed to stand.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Editors Weblog treats AI output as a draft rather than a source of fact, and checks any claim introduced at the drafting stage against named, external sources before it stands.",
+   "url": "https://editorsweblog.org/2026/08/11/how-we-verify-fact-checking-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Authors are accountable for the accuracy of the work and for ensuring that there is no plagiarism.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Science holds authors accountable for the accuracy of AI-assisted work and for ensuring there is no plagiarism.",
+   "url": "https://libguides.princeton.edu/generativeAI/disclosure",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Known uncertainties and facts that could not be confirmed.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The packet must also include known uncertainties and facts that could not be confirmed, plus permission or license notes for third-party media.",
+   "url": "https://youraislopboresme.com/blog/human-editorial-pass-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Keep an audit trail**. Log key prompts and significant AI outputs for every piece that involved AI.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The guidance requires an audit trail: key prompts and significant AI outputs must be logged for every piece that involved AI.",
+   "url": "https://www.3dissue.com/ethical-ai-for-editors-fact-checking-bias-controls-and-attribution/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Elsevier, in a separate declaration at the end of the manuscript with model text",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Elsevier requires AI disclosure in a separate declaration at the end of the manuscript, using model text.",
+   "url": "https://zenodo.org/records/24804510",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Record claim-to-source checks, confirm that each source supports the exact wording",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "At the claim-check stage, the editor records claim-to-source checks and confirms each source supports the exact wording; weak or outdated sources trigger revision or escalation rather than a cosmetic rewrite.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Map every factual assertion to a source: add an inline reference ID in the draft that links to the source record in your CMS or fact-log.",
+   "quote_found": true,
+   "resolved_url": "https://5star-articles.com/editorial-qa-for-ai-optimized-content-new-checkpoints-for-fa",
+   "source_index": 8,
+   "text": "Every factual assertion must be mapped to a source via an inline reference ID linking to a source record in the CMS or fact-log.",
+   "url": "https://5star-articles.com/editorial-qa-for-ai-optimized-content-new-checkpoints-for-fa/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Science and PLOS want the model name and version number, not just the product name.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Science and PLOS require the model name and version number, not just the product name, in AI disclosures.",
+   "url": "https://aiforsciencehub.org/guides/disclose-ai-use-journal-submission",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A final link check must open the cited page, confirm that it supports the associated sentence, and record the access date when the page may change.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The standard requires a final link check that opens each cited page, confirms it supports the associated sentence, and records the access date when the page may change.",
+   "url": "https://tomoguides.com/knowledge/what_are_the_best_ai_briefing_editorial_standards_for_reliable_expert_newsletters.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Keep a record of rejected claims and unresolved gaps.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The brief requires a record of rejected claims and unresolved gaps to be kept.",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Quotations are drawn only from published materials, public statements, or on-record interviews.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Editors Weblog restricts quotations to published materials, public statements, or on-record interviews, and prohibits presenting paraphrases as direct quotes.",
+   "url": "https://editorsweblog.org/2026/08/11/how-we-verify-fact-checking-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Editors may decline to move forward with manuscripts if AI is used inappropriately.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Science requires that all sources be appropriately cited and that authors review the work for bias introduced by AI; editors may decline manuscripts where AI is used inappropriately.",
+   "url": "https://libguides.princeton.edu/generativeAI/disclosure",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An AI answer, search result snippet, or autogenerated bibliography is not a source. It is a list of leads.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The workflow does not treat AI answers, search snippets, or autogenerated bibliographies as sources; the validator must open each cited page and confirm that the claim holds.",
+   "url": "https://youraislopboresme.com/blog/human-editorial-pass-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Watch for fake reports, spurious statistics, and invented quotes. If it can’t be traced to a real document, cut it.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The guidance requires removing hallucinated content: fake reports, spurious statistics, or invented quotes that cannot be traced to a real document must be cut.",
+   "url": "https://www.3dissue.com/ethical-ai-for-editors-fact-checking-bias-controls-and-attribution/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Wiley distributes it among acknowledgments, methods and figure captions; COPE locates it in methods",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Wiley distributes AI disclosure among acknowledgments, methods and figure captions, while COPE places it in methods.",
+   "url": "https://zenodo.org/records/24804510",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Unsupported material claims do not pass through rephrasing.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Unsupported material claims cannot be passed by rephrasing; a named subject-matter expert checks assigned high-risk claims and the editor records a pass, revision request or block.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Flag paraphrases: require an explicit 'paraphrase' label and provide the original phrasing in the source record.",
+   "quote_found": true,
+   "resolved_url": "https://5star-articles.com/editorial-qa-for-ai-optimized-content-new-checkpoints-for-fa",
+   "source_index": 8,
+   "text": "Quotes require provenance metadata (speaker, role, organization, timestamp), a context line, and paraphrases must be explicitly labeled with the original phrasing recorded.",
+   "url": "https://5star-articles.com/editorial-qa-for-ai-optimized-content-new-checkpoints-for-fa/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If you have doubts about specific scenarios or uses not covered here, err on the side of disclosure.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Wiley asks for tool name and version, date of use, role, sections touched, and the author's role in directing and reviewing, and advises erring toward disclosure when unsure.",
+   "url": "https://aiforsciencehub.org/guides/disclose-ai-use-journal-submission",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A two-person review is prudent for high-risk topics such as active military claims, sanctions, health guidance, election procedures, or financial recommendations.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The standard calls for two-person review of high-risk topics such as military claims, sanctions, health guidance, election procedures, or financial recommendations, while a single trained editor may suffice for lower-risk topics.",
+   "url": "https://tomoguides.com/knowledge/what_are_the_best_ai_briefing_editorial_standards_for_reliable_expert_newsletters.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Format: a direct answer, three diagnostic steps, a hypothetical example and four concise FAQs.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The brief specifies a defined format as an acceptance element: a direct answer, three diagnostic steps, a hypothetical example and four concise FAQs.",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Regulatory and policy claims reference the actual instrument: a named regulation, a published policy document, or an official announcement with a traceable origin.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Editors Weblog requires regulatory and policy claims to reference the actual instrument, such as a named regulation, published policy document, or official announcement.",
+   "url": "https://editorsweblog.org/2026/08/11/how-we-verify-fact-checking-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Science states that AI does not meet its standards for authorship and that AI-authored or co-authored sources cannot be cited.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Science does not accept AI-authored or co-authored sources as citable and prohibits AI-generated images.",
+   "url": "https://libguides.princeton.edu/generativeAI/disclosure",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For each material claim, choose one status:",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Each material claim must be assigned one status: supported, overstated, stale, misattributed, unverifiable, or original judgment.",
+   "url": "https://youraislopboresme.com/blog/human-editorial-pass-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sensitive or high-impact pieces need one more layer—subject expert and/or senior editor approval prior to release.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The guidance requires extra sign-off by a subject expert and/or senior editor before release for sensitive or high-impact pieces.",
+   "url": "https://www.3dissue.com/ethical-ai-for-editors-fact-checking-bias-controls-and-attribution/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Elsevier and Wiley exempt basic correction; Springer Nature also asks to declare assisted text editing",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Elsevier and Wiley exempt basic correction from disclosure, whereas Springer Nature also asks authors to declare assisted text editing.",
+   "url": "https://zenodo.org/records/24804510",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the note says only “rewrote for tone” or “replaced synonyms,” the section still needs an expert explanation",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Each substantial section must carry an annotated meaningful contribution; notes like 'rewrote for tone' or 'replaced synonyms' are insufficient and the section still needs expert explanation, example, original analysis or similar.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Two-pass verification**: a research pass to collect sources, followed by an independent fact-check pass that re-traces every reference.",
+   "quote_found": true,
+   "resolved_url": "https://5star-articles.com/editorial-qa-for-ai-optimized-content-new-checkpoints-for-fa",
+   "source_index": 8,
+   "text": "Fact-checking must use a two-pass verification, with an independent pass re-tracing every reference.",
+   "url": "https://5star-articles.com/editorial-qa-for-ai-optimized-content-new-checkpoints-for-fa/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "IEEE wants the specific sections that used AI-generated content named individually, not a blanket statement.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "IEEE requires that specific sections containing AI-generated content be named individually rather than a blanket statement.",
+   "url": "https://aiforsciencehub.org/guides/disclose-ai-use-journal-submission",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The editor records the briefing’s central question, deadline, intended reader, and the minimum evidence needed to support it.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Before a brief is drafted, the editor records the central question, deadline, intended reader, and minimum evidence needed, and prefers primary sources for laws, court decisions, studies, and official documents.",
+   "url": "https://tomoguides.com/knowledge/what_are_the_best_ai_briefing_editorial_standards_for_reliable_expert_newsletters.php",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q02"
+}

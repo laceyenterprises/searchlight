@@ -1,0 +1,84 @@
+{
+ "arm_id": "grok-native.search",
+ "attempted": true,
+ "auth": "subscription",
+ "auth_source": "account",
+ "budget": {
+  "max_fetches": 10,
+  "max_searches": 6,
+  "max_turns": 12,
+  "timeout_s": 600.0
+ },
+ "budget_enforcement": {
+  "max_fetches": "advisory",
+  "max_searches": "advisory",
+  "max_turns": "enforced",
+  "timeout_s": "enforced"
+ },
+ "cited_urls": [
+  "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+  "https://trevorfox.com/2026/06/the-best-day-to-post-on-linkedin-is-different-for-everyone/",
+  "https://depost.ai/blog/linkedin-posting-frequency",
+  "https://vistasocial.com/research/how-often-to-post/",
+  "https://ligosocial.com/research/how-often-to-post-on-linkedin",
+  "https://megaphonestudio.com/blog/how-often-should-founders-post-on-linkedin",
+  "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+  "https://willow.co/assets/media/LinkedIn-Consistency-Report---Willow.pdf",
+  "https://www.favikon.com/blog/how-often-to-post-on-linkedin"
+ ],
+ "cost": {
+  "basis": "subscription",
+  "credits": 0.0,
+  "usd": 0.0
+ },
+ "date": "2026-12-14",
+ "ended_at": "2026-12-14T17:06:16.083592Z",
+ "error_class": null,
+ "items": [],
+ "kind": "answer",
+ "latency_ms": 79227.9,
+ "model": "grok-4.6",
+ "profile_sha256": "9721a27331b9391f9a081ee117d8df41d601f7027f75be15b2b97842d6dcbbe9",
+ "question_id": "Q11",
+ "reported_models": [
+  "grok-4.6"
+ ],
+ "request": {
+  "body": {
+   "brief": "Question: What do published analyses of professional social networks show about the relationship between posting frequency and engagement per post?\n\nSearch the web and read at most 10 pages. From what the pages actually state, list every specific, verifiable finding that answers the question (mechanisms, design details, numbers, names, dates, measured results, failure modes), each with the URL of the page that states it. Do not use prior knowledge. If something is not publicly disclosed, say so.\n\nOnly use sources published on or after 2024-12-14.\n\nUse at most 12 turns, 6 web searches and 10 page fetches. Return the cited answer within 600 seconds.",
+   "max_fetches": 10,
+   "max_searches": 6,
+   "max_turns": 12,
+   "model": "grok-4.6"
+  },
+  "headers": {},
+  "method": "CLI",
+  "url": "grok"
+ },
+ "reservation_id": "1e5408be4ea34d438ac781aa1f4f86ad",
+ "response": {
+  "chars": 11824,
+  "local_only": true
+ },
+ "started_at": "2026-12-14T17:04:56.854668Z",
+ "status": "ok",
+ "stop_reason": "end_turn",
+ "subagents_enabled": false,
+ "timeout_s": 600.0,
+ "tool_counts": {
+  "fetches": 11,
+  "searches": 5,
+  "turns": 4
+ },
+ "tools_enabled": [
+  "web_search",
+  "web_fetch"
+ ],
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 187264,
+  "input_tokens": 113518,
+  "output_tokens": 9654
+ },
+ "version": "insight-run-v6"
+}

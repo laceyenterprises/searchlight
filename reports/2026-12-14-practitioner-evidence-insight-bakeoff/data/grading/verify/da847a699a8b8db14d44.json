@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "2d751106e89f7055",
+ "resolved_url": "https://dymesty.com/blogs/articles/ai-knowledge-base",
+ "url": "https://dymesty.com/blogs/articles/ai-knowledge-base",
+ "verdicts": {
+  "The Dymesty AI knowledge base article says generated or draft content should be labeled with distinct metadata values, so \"draft,\" \"generated summary,\" \"approved policy,\" and \"archived version\" are not treated as equivalent.": 1,
+  "The Dymesty article argues that uncertainty should be represented in the corpus through labeling rather than hidden inside a model prompt.": 1,
+  "The Dymesty article recommends that high-value knowledge base content carry metadata including source owner, source type, effective date or version, review date, access scope, and stable source location.": 1,
+  "The Dymesty article says additional metadata fields such as product, team, customer, region, language, or regulatory context can be added when those distinctions affect the answer.": 1,
+  "The Dymesty article says drafts and AI-generated summaries should not silently become authoritative sources, and that the original durable source should remain accessible for checking answers.": 1,
+  "The Dymesty article says metadata should travel with each chunk so retrieval can filter by version, permission, product, date, region, or source authority before ranking.": 1
+ },
+ "version": "insight-verify-v4"
+}

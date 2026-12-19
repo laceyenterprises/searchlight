@@ -1,0 +1,560 @@
+{
+ "arm_id": "parallel.search.fast",
+ "cell_sha": "89616a99f0fcd295",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "A layered sequence in which the journalist reviews first, then a role-specific checker, editor for on-air content and social media manager for platforms.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A layered review sequence is used in which the journalist reviews first, then a role-specific checker: an editor for on-air content and a social media manager for platforms.",
+   "url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A second editor reviews the piece for accuracy, fairness, framing, and our house style. Only after that review does the story publish.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "AI Chat Daily has a second editor review each piece for accuracy, fairness, framing, and house style before publication.",
+   "url": "https://www.aichatdaily.com/ethics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A journalist must always be involved in the editorial process. AI is a tool; it is not the creator. Final editorial judgment, fact-checking and accountability rest with our staff.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "CBC News requires that a journalist always be involved in the editorial process, with final editorial judgment, fact-checking and accountability resting with its staff rather than the AI tool.",
+   "url": "https://www.cbc.ca/news/editorsblog/cbc-news-artificial-intelligence-guidelines-9.6990760",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Both Newman and the reporters who feed in information verify that the resulting articles are accurate",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "At the Cleveland newsroom (Plain Dealer), both editor Newman and the reporters who feed information into the AI verify that the resulting AI-written articles are accurate.",
+   "url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Staff members must first submit a request, explaining how they plan to use AI and have it cleared by the committee before use.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Daily Collegian requires staff to submit a request explaining their planned AI use and have it cleared by the AI committee before using AI for data search and assembly, public records sorting, or Adobe features like Denoise.",
+   "url": "https://www.psucollegian.com/news/from_the_newsroom/letter-from-the-editor-how-we-re-navigating-ai-in-the-collegian-newsroom/article_0daf8c1f-1f8b-4364-a53a-9337e8bd4758.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stories naming an individual in a critical or accusatory context",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Mast Newsroom requires direct human editorial review before publication for stories naming an individual in a critical or accusatory context, and the system holds such stories until review is complete.",
+   "url": "https://hq.mastnewsroom.com/how-we-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A knowledgeable reviewer should verify technical details, business facts, interpretation and any claims that depend on specialist expertise.",
+   "quote_found": true,
+   "resolved_url": "https://aiscope.digital/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting/",
+   "source_index": 7,
+   "text": "AI Scope Digital's recommended workflow includes a dedicated expert review stage in which a knowledgeable reviewer verifies technical details, business facts, interpretation and claims that depend on specialist expertise.",
+   "url": "https://aiscopedigital.com/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Editors select relevant releases from that database to develop into articles.",
+   "quote_found": true,
+   "resolved_url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "source_index": 8,
+   "text": "Nikkei's SCOPE workflow has desk editors select relevant company press releases from a database, which the tool then develops into article drafts.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The model for AI use must always be: Human > Machine > Human.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "FMM's guide requires a human-AI-human model: a human decides to use AI and a human must validate the result before it is published.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Routing is automatable; approving is not.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LABUSA states that a named person must make the approval decision in an AI-assisted editorial workflow; routing may be automated but the approval itself may not.",
+   "url": "https://labusa.com/insight/ai-assisted-editorial-workflows",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "routing every output to a named approver (an art director, or an editor at the end of a Slack submission chain)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Newsrooms route every AI output to a named approver, such as an art director or an editor at the end of a Slack submission chain.",
+   "url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every claim of fact is checked against a primary source the editor has read directly.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "AI Chat Daily requires every factual claim to be checked by an editor against a primary source the editor has read directly, and does not accept LLM output as a source of fact.",
+   "url": "https://www.aichatdaily.com/ethics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "all content, whether assisted by AI or not, must meet our rigorous standards for verification and accuracy.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "CBC News requires all content, whether or not AI-assisted, to meet the same verification and accuracy standards, achieved through its journalistic standards.",
+   "url": "https://www.cbc.ca/news/editorsblog/cbc-news-artificial-intelligence-guidelines-9.6990760",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "including quotes, which they’ve found are the most likely thing for AI to screw up",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The Cleveland newsroom's verification specifically covers quotes, which they have found are the AI output element most likely to be wrong.",
+   "url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The reporter, the editor-in-chief, the managing editor and the two section editors will all reproduce the output to verify its accuracy.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "At the Daily Collegian, the reporter, editor-in-chief, managing editor and two section editors each reproduce AI output to verify its accuracy before publication, and editors also review the prompts and inputs used.",
+   "url": "https://www.psucollegian.com/news/from_the_newsroom/letter-from-the-editor-how-we-re-navigating-ai-in-the-collegian-newsroom/article_0daf8c1f-1f8b-4364-a53a-9337e8bd4758.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stories alleging wrongdoing by a person, business, or agency",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Mast Newsroom routes stories alleging wrongdoing by a person, business, or agency to pre-publication human review.",
+   "url": "https://hq.mastnewsroom.com/how-we-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Subject expert **Validates the substance** Checks specialist claims, business information, interpretation and practical accuracy.",
+   "quote_found": true,
+   "resolved_url": "https://aiscope.digital/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting/",
+   "source_index": 7,
+   "text": "AI Scope Digital assigns the subject expert the role of validating the substance of AI-assisted drafts, including specialist claims, business information, interpretation and practical accuracy.",
+   "url": "https://aiscopedigital.com/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before publication, editors and reporters review and verify the generated content, making corrections where necessary.",
+   "quote_found": true,
+   "resolved_url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "source_index": 8,
+   "text": "At Nikkei, editors and reporters review, verify and correct SCOPE-generated content before publication, and Nikkei's AI guidelines keep responsibility for the journalism with people.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "No publication or dissemination of content created by or with AI may take place without review, verification and editorial validation.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "FMM prohibits publishing or disseminating AI-created or AI-assisted content without review, verification and editorial validation.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Human decision:** the approval itself, always, by a named person.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LABUSA specifies that approval must be given by a named individual, always, rather than by a system.",
+   "url": "https://labusa.com/insight/ai-assisted-editorial-workflows",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "where journalists submit drafts, an editor reviews for accuracy and balance, revisions follow, approval precedes publication.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "At Radio Domus's Safeguard, the review loop runs in Slack: journalists submit drafts, an editor reviews for accuracy and balance, revisions follow, and approval precedes publication.",
+   "url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Quotes are verified against transcripts, recordings, or on-the-record correspondence.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "AI Chat Daily verifies quotes against transcripts, recordings, or on-the-record correspondence.",
+   "url": "https://www.aichatdaily.com/ethics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Is there any risk that the audience might be misled if we do not disclose the use of AI? If the answer is yes, a disclosure is required.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "CBC News requires disclosure of AI use when the audience might otherwise be misled.",
+   "url": "https://www.cbc.ca/news/editorsblog/cbc-news-artificial-intelligence-guidelines-9.6990760",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "hallucinations arise—but they are addressed through a series of checks and balances.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Atassi says hallucinations are addressed through a series of checks and balances, and that no errors have reached publication.",
+   "url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Prior to publication, editors will review prompts and any other inputs used.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Daily Collegian has editors review prompts and other inputs used for AI-assisted work prior to publication.",
+   "url": "https://www.psucollegian.com/news/from_the_newsroom/letter-from-the-editor-how-we-re-navigating-ai-in-the-collegian-newsroom/article_0daf8c1f-1f8b-4364-a53a-9337e8bd4758.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stories involving immigration status, mental health, or other sensitive personal contexts",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Mast Newsroom sends stories involving sensitive personal contexts such as immigration status or mental health to human editors before publication.",
+   "url": "https://hq.mastnewsroom.com/how-we-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The key principle is that generation and verification should not be treated as the same task .",
+   "quote_found": true,
+   "resolved_url": "https://aiscope.digital/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting/",
+   "source_index": 7,
+   "text": "AI Scope Digital separates the roles of AI operator, subject expert, editor and publisher, so the person who prompts the AI is not the one who validates specialist content.",
+   "url": "https://aiscopedigital.com/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The generated results are not used as is, but are checked, revised, and edited by our editors and reporters before publication,",
+   "quote_found": true,
+   "resolved_url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "source_index": 8,
+   "text": "Nikkei states that SCOPE output is never published as generated; editors and reporters check, revise and edit it first.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the reliability of which must be first be established by the journalist.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "At FMM, journalists must first establish the reliability of documentary sources that AI helps process, and AI cannot replace journalists' source verification and cross-checking with sources in the field.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Human decision:** every material factual claim.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LABUSA assigns every material factual claim in an AI-assisted draft to a human reviewer, with AI verification serving only to direct attention.",
+   "url": "https://labusa.com/insight/ai-assisted-editorial-workflows",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every output travels with the requester’s brief to the art director, who must approve it before anything is used.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "At the Slack-based image chatbot, every output goes with the requester's brief to the art director, who must approve it before use.",
+   "url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A human writer or editor drafts the story.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "At AI Chat Daily, a human writer or editor drafts each story, with AI used only as an aid and never publishing AI output as-is.",
+   "url": "https://www.aichatdaily.com/ethics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "How humans were or were not involved in the process and/or reviewed the content before publication.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "CBC News disclosures must state how humans were or were not involved in the process and whether they reviewed the content before publication.",
+   "url": "https://www.cbc.ca/news/editorsblog/cbc-news-artificial-intelligence-guidelines-9.6990760",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "content suspected to have been created through the unauthorized use of AI will be re-fact checked by two editors and the editor-in-chief, and an editor’s note will be added to the top notifying reader",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Daily Collegian re-fact-checks content suspected of unauthorized AI use with two editors and the editor-in-chief, and adds an editor's note at the top to notify readers.",
+   "url": "https://www.psucollegian.com/news/from_the_newsroom/letter-from-the-editor-how-we-re-navigating-ai-in-the-collegian-newsroom/article_0daf8c1f-1f8b-4364-a53a-9337e8bd4758.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stories where the verification system has flagged a claim that cannot be fully grounded",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Mast Newsroom requires human review when the verification system flags a claim that cannot be fully grounded.",
+   "url": "https://hq.mastnewsroom.com/how-we-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stage 04 — Expert review ### Check the substance",
+   "quote_found": true,
+   "resolved_url": "https://aiscope.digital/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting/",
+   "source_index": 7,
+   "text": "AI Scope Digital places subject-expert review (Stage 04) before editorial review (Stage 05), factual verification (Stage 06) and final approval (Stage 07) in its seven-stage pipeline.",
+   "url": "https://aiscopedigital.com/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the desk editor can submit further requests to regenerate or enhance the article,",
+   "quote_found": true,
+   "resolved_url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "source_index": 8,
+   "text": "Nikkei desk editors can submit further requests to SCOPE to regenerate or enhance a draft when more detail or extended content is needed.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "comply with editorial validation processes.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "FMM requires that AI-generated illustrative images and videos comply with editorial validation processes and be clearly labelled as AI-generated.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The **content owner** is accountable for whether a piece is accurate and current. The **approver** is accountable for the decision to publish.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LABUSA defines a content owner as accountable for the accuracy and currency of a piece, and an approver as accountable for the decision to publish; neither can be a system or a committee.",
+   "url": "https://labusa.com/insight/ai-assisted-editorial-workflows",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sensitive functions such as fact-checking centralised in one trained agent under two editors, with lower-risk uses left open to staff.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Lake Region Bulletin centralised sensitive fact-checking in one trained agent run by two editors, with a human editor reviewing all outputs before publication.",
+   "url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "summarizing long earnings calls and research papers for editors to then read in full",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "AI Chat Daily has AI summarize long earnings calls and research papers, but editors then read the originals in full.",
+   "url": "https://www.aichatdaily.com/ethics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Joining me on the The Daily Collegian’s very first AI committee is: Managing Editor and 2026-27 EIC-elect Kahlie Wray;",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Daily Collegian formed an AI committee with members from varied newsroom roles (editors, sports, multimedia, photo, video, data, crime and courts, DEI/social media), so different roles have input on AI policy and approvals.",
+   "url": "https://www.psucollegian.com/news/from_the_newsroom/letter-from-the-editor-how-we-re-navigating-ai-in-the-collegian-newsroom/article_0daf8c1f-1f8b-4364-a53a-9337e8bd4758.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stories where a single source's account is the basis for material factual claims",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Mast Newsroom requires human sign-off when a single source's account underlies material factual claims, or when facts are contested between sources.",
+   "url": "https://hq.mastnewsroom.com/how-we-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They can, but separating responsibilities can improve quality, particularly for important or high-risk content.",
+   "quote_found": true,
+   "resolved_url": "https://aiscope.digital/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting/",
+   "source_index": 7,
+   "text": "AI Scope Digital says separating responsibilities, including expert review, is particularly valuable for important or high-risk content, though the AI operator may also approve content.",
+   "url": "https://aiscopedigital.com/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Published articles carry a disclosure acknowledging the use of generative AI in the editorial workflow.",
+   "quote_found": true,
+   "resolved_url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "source_index": 8,
+   "text": "Nikkei's published SCOPE-assisted articles carry a disclosure that generative AI was used in the editorial workflow.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The use of AI for certain tasks must be known to everyone on the team, particularly the editorial manager.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "FMM requires that the editorial manager be aware of AI use for particular tasks, as part of internal transparency.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Review** : a person, with AI-surfaced claims and sources to check against.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In LABUSA's workflow, the review stage is performed by a person who is given AI-surfaced claims and sources to check against.",
+   "url": "https://labusa.com/insight/ai-assisted-editorial-workflows",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A journalist verifies every number before publication, including wind speeds, rainfall amounts, the departments affected.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the weather/figures-based auto-drafting workflow, a journalist verifies every number before publication, including wind speeds, rainfall amounts and affected departments.",
+   "url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "write the published version of a story without a human rewrite and fact-check",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "AI Chat Daily does not publish a story written by AI without a human rewrite and fact-check.",
+   "url": "https://www.aichatdaily.com/ethics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The committee’s primary goals include monitoring content management systems for updates that may include AI tools, writing clear guidance about how you will or will not use AI in content-generation",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Daily Collegian's AI committee is tasked with monitoring content management systems for AI tools, writing guidance on AI use, gathering staff input, and training editors to detect AI misuse.",
+   "url": "https://www.psucollegian.com/news/from_the_newsroom/letter-from-the-editor-how-we-re-navigating-ai-in-the-collegian-newsroom/article_0daf8c1f-1f8b-4364-a53a-9337e8bd4758.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stories on topics where the editorial register has been temporarily raised by the editorial team",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Mast Newsroom can temporarily raise the editorial register on certain topics, which triggers human pre-publication review, in response to events, litigation, or institutional sensitivity.",
+   "url": "https://hq.mastnewsroom.com/how-we-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Has a knowledgeable person reviewed specialist information?",
+   "quote_found": true,
+   "resolved_url": "https://aiscope.digital/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting/",
+   "source_index": 7,
+   "text": "AI Scope Digital's final publication checklist asks whether a knowledgeable person has reviewed specialist information before publishing.",
+   "url": "https://aiscopedigital.com/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The editor also developed training materials and helped colleagues adopt it.",
+   "quote_found": true,
+   "resolved_url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "source_index": 8,
+   "text": "Nikkei had an experienced desk editor test SCOPE for several months, develop training materials and help colleagues adopt it, so review sits with editors familiar with the workflow.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Any use of AI beyond the principles set out in this guide requires prior validation by the editorial",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "At FMM, any AI use beyond the guide's principles needs prior validation by the editorial manager and technical contacts.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI can determine who needs to see a change based on what changed (a pricing edit to finance, a policy edit to legal)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LABUSA says AI can route changes to relevant specialist reviewers based on what changed, such as pricing edits to finance and policy edits to legal.",
+   "url": "https://labusa.com/insight/ai-assisted-editorial-workflows",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Internal-facing outputs are checked lightly and audience-facing ones strictly.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Review intensity varies by audience: internal-facing outputs are checked lightly and audience-facing ones strictly.",
+   "url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Leads from tipsters are verified against at least one independent source before we write them up.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "AI Chat Daily verifies tips from tipsters against at least one independent source before writing them up.",
+   "url": "https://www.aichatdaily.com/ethics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tasks completed with AI will always be disclosed to readers with details on their use and our rigorous fact checking process.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Daily Collegian discloses AI-assisted tasks to readers, including details on their use and the fact-checking process.",
+   "url": "https://www.psucollegian.com/news/from_the_newsroom/letter-from-the-editor-how-we-re-navigating-ai-in-the-collegian-newsroom/article_0daf8c1f-1f8b-4364-a53a-9337e8bd4758.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Routine civic activity — meeting summaries, agenda postings, permit filings, public-record-derived items where the document is the source — moves through the editorial process directly.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Mast Newsroom lets routine civic items such as meeting summaries and permit filings proceed without pre-publication human review, with continuous audits and a Corrections process afterward.",
+   "url": "https://hq.mastnewsroom.com/how-we-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A documented process makes it easier to establish who supplied the source material, who reviewed the draft, which claims were verified and",
+   "quote_found": true,
+   "resolved_url": "https://aiscope.digital/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting/",
+   "source_index": 7,
+   "text": "AI Scope Digital recommends documenting who supplied source material, who reviewed the draft, which claims were verified and who approved publication, especially at scale with many experts and AI tools.",
+   "url": "https://aiscopedigital.com/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q03"
+}

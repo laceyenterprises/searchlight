@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "e6e063230f649c20",
+ "resolved_url": "https://casrai.org/guides/ai-disclosure-statement-examples",
+ "url": "https://casrai.org/guides/ai-disclosure-statement-examples",
+ "verdicts": {
+  "Elsevier requires authors to disclose substantive generative-AI use in the writing process in a standalone declaration placed at the end of the manuscript before the references, while basic grammar/spelling checks are exempt.": 1,
+  "PLOS requires authors to name each AI tool, how it was used, which aspects it affected, and how the output was validated.": 1,
+  "PLOS requires the AI disclosure to appear in the article body, in a dedicated Methods section, Acknowledgements, or relevant figure legends.": 1,
+  "Science/AAAS requires disclosure in both the cover letter and the Methods/Acknowledgments, including the full prompt, tool name, and version.": 1,
+  "Taylor & Francis names coding assistance and LLM-enhanced literature search as permitted-with-disclosure uses, with disclosure in Methods or Acknowledgments for articles.": 1,
+  "Wiley requires transparent description of substantial AI use, with its purpose and how output was verified, and excludes tools used solely for spelling, grammar and general editing.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,565 @@
+{
+ "arm_id": "tavily.search.raw",
+ "cell_sha": "0b7b6233b491d499",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Automated scorers, such as LLM-as-a-judge or deterministic checks, flag traces below a quality threshold and send them to review | 5-15% of production traces, depending on the threshold",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust describes score-based routing, where automated scorers (LLM-as-a-judge or deterministic checks) flag traces below a quality threshold and send them to human review, typically covering 5-15% of production traces depending on the threshold.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The first design decision is output classification: is the output informational, action-requiring, exception-flagging, or approval-seeking?",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The TFSF Ventures guide says the first design decision in routing agent outputs to humans in Microsoft 365 is output classification: informational, action-requiring, exception-flagging, or approval-seeking, each mapped to a different delivery mechanism.",
+   "url": "https://www.tfsfventures.com/blog/microsoft-365-and-teams-as-the-human-interface-for-agent-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ask one question: if this output is wrong and ships without review, what's the cost?",
+   "quote_found": true,
+   "resolved_url": "https://www.agentcenter.cloud/blogs/how-to-set-up-approval-workflows-for-agent-outputs",
+   "source_index": 3,
+   "text": "The AgentCenter guide recommends deciding which agent outputs need human review by asking what the cost is if the output is wrong and ships without review.",
+   "url": "https://agentcenter.cloud/blogs/how-to-set-up-approval-workflows-for-agent-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Assign reviewers who use the output, not who built it.**",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "AgentCenter's blog recommends assigning reviewers who use the agent's output rather than those who built it, because builders are systematically worse at catching substantive errors.",
+   "url": "https://www.agentcenter.cloud/blogs/why-reviewing-your-own-agents-output-doesnt-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Teams often add human review because they feel uneasy about AI, not because they have defined a real failure mode.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Van Data Team recommends choosing review points by defining which failures would actually hurt the business, rather than adding human review out of discomfort with AI.",
+   "url": "https://vandatateam.com/blog/human-review-loops-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Define task-based review triggers for high-impact actions, uncertainty, missing information, and outputs outside the agent’s scope.",
+   "quote_found": true,
+   "resolved_url": "https://ones.com/blog/how-to-set-up-human-review-for-ai-agent-outputs-a-workflow/",
+   "source_index": 6,
+   "text": "The ONES guide recommends defining task-based review triggers covering high-impact actions, uncertainty, missing information, and outputs outside the agent's scope as the criteria for sending outputs to human review.",
+   "url": "https://ones.com/blog/how-to-set-up-human-review-for-ai-agent-outputs-a-workflow?primary_category=knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the instructions should make the reviewer’s job easier by pre-answering the most common questions about structure, test coverage, and operational impact.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source does not describe how teams select which production agent outputs go to human reviewers; it instead advises that outputs which must pass human review should have instructions that pre-answer reviewers' common questions about structure, test coverage, and operational impact.",
+   "url": "https://nhimg.org/faq/how-should-engineering-teams-improve-ai-coding-agent-outputs-before-they-create",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Low-risk updates can be queued or auto-applied; high-risk updates require approval",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "MetaCTO's operating model routes system updates and write-backs by risk: low-risk updates can be queued or auto-applied, while high-risk updates require human approval.",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Route the highest-signal cases first, and use random sampling only as a backstop",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Confident AI recommends routing the highest-signal cases to human reviewers first, such as thumbs-downs, tool errors, and escalations, and using random sampling only as a backstop.",
+   "url": "https://www.confident-ai.com/blog/human-in-the-loop-ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Not every output needs the same level of review. A tiered approach matches review intensity to output risk.",
+   "quote_found": true,
+   "resolved_url": "https://www.mindstudio.ai/blog/piling-problem-ai-agent-workflows",
+   "source_index": 10,
+   "text": "MindStudio describes a tiered review approach that matches review intensity to output risk, rather than reviewing every agent output equally.",
+   "url": "https://mindstudio.ai/blog/piling-problem-ai-agent-workflows",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review traces that involve financial transactions, data changes, user-facing escalations, or compliance-sensitive actions, regardless of automated scores | All traces that match the criteria",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust describes high-stakes sampling, where all traces involving financial transactions, data changes, user-facing escalations, or compliance-sensitive actions are reviewed regardless of automated scores.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An agent can programmatically initiate an Approval request via the Microsoft Graph API, assign it to one or more reviewers, set a deadline, and receive the decision as a structured callback.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Approval-seeking agent outputs are best routed through Microsoft Approvals in Teams, where the agent creates the request via Microsoft Graph, assigns reviewers and a deadline, and receives the decision as a structured callback.",
+   "url": "https://www.tfsfventures.com/blog/microsoft-365-and-teams-as-the-human-interface-for-agent-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "High cost means requires approval. Low cost means let it run.",
+   "quote_found": true,
+   "resolved_url": "https://www.agentcenter.cloud/blogs/how-to-set-up-approval-workflows-for-agent-outputs",
+   "source_index": 3,
+   "text": "The AgentCenter guide says high-cost outputs should require approval, while low-cost outputs should be allowed to run without review.",
+   "url": "https://agentcenter.cloud/blogs/how-to-set-up-approval-workflows-for-agent-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For a research agent, the reviewer should be whoever acts on the research. For a support agent, someone from support. For a financial reporting agent, someone from finance.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The source says reviewer choice should match the downstream function that acts on the output: research agent outputs go to those who act on the research, support agent outputs to support staff, financial reporting outputs to finance.",
+   "url": "https://www.agentcenter.cloud/blogs/why-reviewing-your-own-agents-output-doesnt-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use this when the next step is expensive, irreversible, or externally visible.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Van Data Team uses approval before action for steps that are expensive, irreversible, or externally visible, such as customer outreach, account changes, or payment-related workflows.",
+   "url": "https://vandatateam.com/blog/human-review-loops-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Route each flagged output to a named reviewer and provide the proposed answer, relevant context, and reason for review.",
+   "quote_found": true,
+   "resolved_url": "https://ones.com/blog/how-to-set-up-human-review-for-ai-agent-outputs-a-workflow/",
+   "source_index": 6,
+   "text": "The ONES guide says flagged outputs should be routed to a named reviewer who receives the proposed answer, relevant context, and the reason for review.",
+   "url": "https://ones.com/blog/how-to-set-up-human-review-for-ai-agent-outputs-a-workflow?primary_category=knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Give the agent the design constraints first, then the task, then the acceptance checks the reviewer will care about.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source recommends treating the prompt for an AI coding agent like an engineering specification, giving design constraints first, then the task, then the acceptance checks the reviewer will care about.",
+   "url": "https://nhimg.org/faq/how-should-engineering-teams-improve-ai-coding-agent-outputs-before-they-create",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agent escalates when confidence, policy, or business impact crosses a threshold",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "For monitoring and routing work, MetaCTO's model has the agent escalate to humans when confidence, policy, or business impact crosses a threshold.",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On high-signal cases: thumbs-downs, tool errors, and escalations",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Confident AI's failure review workflow selects high-signal cases for human review: thumbs-downs, tool errors, and escalations.",
+   "url": "https://www.confident-ai.com/blog/human-in-the-loop-ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tier 1 — Auto-approve: High-confidence, low-stakes outputs. Agent acts without human review. (Example: auto-tagging support tickets, formatting documents.)",
+   "quote_found": true,
+   "resolved_url": "https://www.mindstudio.ai/blog/piling-problem-ai-agent-workflows",
+   "source_index": 10,
+   "text": "In MindStudio's Tier 1 (auto-approve), high-confidence, low-stakes outputs such as auto-tagging support tickets or formatting documents are acted on by the agent without human review.",
+   "url": "https://mindstudio.ai/blog/piling-problem-ai-agent-workflows",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review a fixed percentage of production traces to catch drift and failure patterns that automated scorers miss | 1-5% of total traffic",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust describes random production sampling of a fixed 1-5% of total traffic to catch drift and failure patterns that automated scorers miss.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The approval record is stored, timestamped, and auditable — which matters significantly in regulated industries.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Approval records from Microsoft Approvals are stored, timestamped and auditable, which the guide says matters in regulated industries.",
+   "url": "https://www.tfsfventures.com/blog/microsoft-365-and-teams-as-the-human-interface-for-agent-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Requiring approval for everything.** This kills velocity. Teams start rubber-stamping to clear the queue, which defeats the purpose.",
+   "quote_found": true,
+   "resolved_url": "https://www.agentcenter.cloud/blogs/how-to-set-up-approval-workflows-for-agent-outputs",
+   "source_index": 3,
+   "text": "The AgentCenter guide warns against requiring approval for every agent output, because it slows velocity and leads reviewers to rubber-stamp items to clear the queue.",
+   "url": "https://agentcenter.cloud/blogs/how-to-set-up-approval-workflows-for-agent-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "you assign a named reviewer per output batch instead of leaving it to whoever has time on the build team.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "AgentCenter's deliverable review workflow has teams assign a named reviewer per output batch instead of leaving review to whoever on the build team has time.",
+   "url": "https://www.agentcenter.cloud/blogs/why-reviewing-your-own-agents-output-doesnt-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The agent handles standard cases and asks for help when the signal becomes weak or a rule no longer applies.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Van Data Team uses escalation on exception, where the agent handles standard cases and sends cases to a reviewer when the signal is weak or a rule no longer applies.",
+   "url": "https://vandatateam.com/blog/human-review-loops-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "keeps consequential AI agent outputs on hold until an authorized person records a decision.",
+   "quote_found": true,
+   "resolved_url": "https://ones.com/blog/how-to-set-up-human-review-for-ai-agent-outputs-a-workflow/",
+   "source_index": 6,
+   "text": "The ONES guide advises that consequential agent outputs be held until an authorized person records a decision.",
+   "url": "https://ones.com/blog/how-to-set-up-human-review-for-ai-agent-outputs-a-workflow?primary_category=knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "such as unit tests, error handling, migration notes, or a security-conscious implementation path.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source recommends that prompts state explicit completion criteria, such as unit tests, error handling, migration notes, or a security-conscious implementation path, as evidence of review readiness.",
+   "url": "https://nhimg.org/faq/how-should-engineering-teams-improve-ai-coding-agent-outputs-before-they-create",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human edits and approves external or sensitive output",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "For drafting and communication, MetaCTO's model requires human editing and approval of external or sensitive output.",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "auto-surfaced signals that route suspicious traces into review, non-judge signals like cost and latency",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Confident AI surfaces cases for review through auto-surfaced signals that route suspicious traces, non-judge signals like cost and latency, user feedback such as thumbs-downs and escalations, and random sampling.",
+   "url": "https://www.confident-ai.com/blog/human-in-the-loop-ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tier 2 — Spot-check: Medium-confidence or medium-stakes outputs. Random sampling for QA rather than reviewing every item.",
+   "quote_found": true,
+   "resolved_url": "https://www.mindstudio.ai/blog/piling-problem-ai-agent-workflows",
+   "source_index": 10,
+   "text": "In MindStudio's Tier 2 (spot-check), medium-confidence or medium-stakes outputs are randomly sampled for QA instead of every item being reviewed.",
+   "url": "https://mindstudio.ai/blog/piling-problem-ai-agent-workflows",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review traces tied to errors, timeouts, or user complaints first so teams can address the most visible problems quickly",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust describes failure-first prioritization, where traces tied to errors, timeouts, or user complaints are reviewed first to address the most visible problems quickly.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Action-requiring outputs map to Adaptive Cards delivered via the Teams Bot Framework or Power Automate.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Action-requiring agent outputs are delivered as Adaptive Cards through the Teams Bot Framework or Power Automate, letting humans approve payments, reclassify tickets or accept contract redlines inside Teams.",
+   "url": "https://www.tfsfventures.com/blog/microsoft-365-and-teams-as-the-human-interface-for-agent-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Apply review gates only where failures have real downstream cost.",
+   "quote_found": true,
+   "resolved_url": "https://www.agentcenter.cloud/blogs/how-to-set-up-approval-workflows-for-agent-outputs",
+   "source_index": 3,
+   "text": "The AgentCenter guide advises applying review gates only where failures have real downstream cost.",
+   "url": "https://agentcenter.cloud/blogs/how-to-set-up-approval-workflows-for-agent-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Rotate this across your team. One person, thirty minutes, a fresh sample.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The authors recommend a monthly 'cold read' in which one person who has not seen the agent's outputs reviews a fresh sample for about thirty minutes, rotated across the team.",
+   "url": "https://www.agentcenter.cloud/blogs/why-reviewing-your-own-agents-output-doesnt-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use this for high-volume workflows where the cost of checking everything is too high.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Van Data Team uses sample-based review for high-volume workflows where checking every output is too costly; reviewers inspect a slice of outputs and watch quality trends.",
+   "url": "https://vandatateam.com/blog/human-review-loops-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Name a primary reviewer for each output category and a backup or escalation contact.",
+   "quote_found": true,
+   "resolved_url": "https://ones.com/blog/how-to-set-up-human-review-for-ai-agent-outputs-a-workflow/",
+   "source_index": 6,
+   "text": "The ONES guide recommends naming a primary reviewer for each output category, plus a backup or escalation contact.",
+   "url": "https://ones.com/blog/how-to-set-up-human-review-for-ai-agent-outputs-a-workflow?primary_category=knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the agent tends to optimise for a superficially complete answer rather than a merge-ready one.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Without explicit completion criteria, the source says an AI coding agent tends to optimise for a superficially complete answer rather than a merge-ready one.",
+   "url": "https://nhimg.org/faq/how-should-engineering-teams-improve-ai-coding-agent-outputs-before-they-create",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human reviews before customer-facing action",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "For customer or account prep, MetaCTO's model has a human review agent output before any customer-facing action.",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a run that is too slow or too expensive is a failure even when the output reads fine",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Confident AI treats runs that are too slow or too expensive as failures worth human review even when the output reads fine.",
+   "url": "https://www.confident-ai.com/blog/human-in-the-loop-ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tier 3 — Full review: Low-confidence, high-stakes, or novel outputs. Every item gets human eyes before action.",
+   "quote_found": true,
+   "resolved_url": "https://www.mindstudio.ai/blog/piling-problem-ai-agent-workflows",
+   "source_index": 10,
+   "text": "In MindStudio's Tier 3 (full review), low-confidence, high-stakes, or novel outputs each get human review before action.",
+   "url": "https://mindstudio.ai/blog/piling-problem-ai-agent-workflows",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Score-based routing covers most quality-driven reviews, high-stakes sampling covers risk-sensitive actions, random sampling helps teams catch blind spots in automated scoring",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust recommends combining all four selection strategies, each serving a different purpose: quality-driven review, risk-sensitive actions, blind-spot detection, and urgent problems.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Informational outputs — daily summaries, status updates, trend alerts — belong in a dedicated Teams channel configured with controlled posting permissions",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Informational agent outputs such as daily summaries, status updates and trend alerts go to a dedicated Teams channel where only the agent service account can post, and recipients need not respond.",
+   "url": "https://www.tfsfventures.com/blog/microsoft-365-and-teams-as-the-human-interface-for-agent-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Set the task type to require review before the next step triggers. This tells AgentCenter to hold the task in \"pending review\" state instead of advancing automatically.",
+   "quote_found": true,
+   "resolved_url": "https://www.agentcenter.cloud/blogs/how-to-set-up-approval-workflows-for-agent-outputs",
+   "source_index": 3,
+   "text": "In AgentCenter, an agent's final API call can flag an output as requiring review, which holds the task in a pending review state instead of advancing automatically.",
+   "url": "https://agentcenter.cloud/blogs/how-to-set-up-approval-workflows-for-agent-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "builders caught formatting issues and obvious failures. End users caught everything substantive.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The team logged who surfaced each error in their agent monitoring dashboard and found builders caught formatting issues and obvious failures, while end users caught substantive errors.",
+   "url": "https://www.agentcenter.cloud/blogs/why-reviewing-your-own-agents-output-doesnt-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "set confidence thresholds that route weak cases to a reviewer",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Van Data Team routes weak cases to reviewers by setting confidence thresholds, and maps the agent's risky actions to decide where review applies.",
+   "url": "https://vandatateam.com/blog/human-review-loops-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The human-review process should stop the change, route the recommendation to an authorized reviewer, and record the final decision.",
+   "quote_found": true,
+   "resolved_url": "https://ones.com/blog/how-to-set-up-human-review-for-ai-agent-outputs-a-workflow/",
+   "source_index": 6,
+   "text": "In the ONES access-change example, the agent's recommendation is stopped and routed to an authorized reviewer, who records the final decision, rather than the change being applied automatically.",
+   "url": "https://ones.com/blog/how-to-set-up-human-review-for-ai-agent-outputs-a-workflow?primary_category=knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "no new dependencies without approval, no direct secrets handling, no changes outside the target scope, and no silent behaviour changes.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source suggests teams state plain-language non-negotiables for coding agents, including no new dependencies without approval, no direct secrets handling, no changes outside the target scope, and no silent behaviour changes.",
+   "url": "https://nhimg.org/faq/how-should-engineering-teams-improve-ai-coding-agent-outputs-before-they-create",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Refund above policy, legal-sensitive language, high-value account response",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In MetaCTO's customer support example, human approval is required for refunds above policy, legal-sensitive language, and high-value account responses; escalation is triggered by angry sentiment, missing source data, policy conflict, or account risk.",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "domain calls to SMEs, tool and retrieval failures to engineers, visible-quality issues to QA",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Confident AI uses automations that match incoming traffic and assign each case to a suitable reviewer: domain calls to SMEs, tool and retrieval failures to engineers, and visible-quality issues to QA.",
+   "url": "https://www.confident-ai.com/blog/human-in-the-loop-ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Prioritized queues prevent reviewers from being swamped with low-stakes outputs while high-stakes items wait.",
+   "quote_found": true,
+   "resolved_url": "https://www.mindstudio.ai/blog/piling-problem-ai-agent-workflows",
+   "source_index": 10,
+   "text": "MindStudio recommends prioritization logic so that, at high volume, the most important items reach reviewers first, preventing low-stakes outputs from swamping high-stakes ones.",
+   "url": "https://mindstudio.ai/blog/piling-problem-ai-agent-workflows",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A scalable workflow scores production traffic automatically and reserves human review for flagged traces, high-stakes actions, and a small random sample.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust advises that reviewing every production trace is impractical, so human review is reserved for flagged traces, high-stakes actions, and a small random sample while the rest is scored automatically.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Exception-flagging outputs deserve their own channel, visually distinct from routine communications.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Exception-flagging agent outputs are given their own channel that is visually distinct from routine communications.",
+   "url": "https://www.tfsfventures.com/blog/microsoft-365-and-teams-as-the-human-interface-for-agent-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Functional team**: Assign reviewers by domain. Legal output goes to legal, product copy goes to product.",
+   "quote_found": true,
+   "resolved_url": "https://www.agentcenter.cloud/blogs/how-to-set-up-approval-workflows-for-agent-outputs",
+   "source_index": 3,
+   "text": "The AgentCenter guide suggests assigning reviewers by domain in a functional team, such as legal output going to legal and product copy going to product.",
+   "url": "https://agentcenter.cloud/blogs/how-to-set-up-approval-workflows-for-agent-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We ran a competitive research agent for six weeks before anyone outside the engineering team looked at its outputs.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A competitive research agent ran six weeks with only engineering reviewing its outputs, which showed a 7% internal error rate that the team considered acceptable, until outside review revealed problems.",
+   "url": "https://www.agentcenter.cloud/blogs/why-reviewing-your-own-agents-output-doesnt-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A strong answer should include risk, confidence, reversibility, and operator load.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Van Data Team says a strong answer on where review belongs should consider risk, confidence, reversibility, and operator load.",
+   "url": "https://vandatateam.com/blog/human-review-loops-for-production-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The output should remain a draft or proposed action until the required person records approval.",
+   "quote_found": true,
+   "resolved_url": "https://ones.com/blog/how-to-set-up-human-review-for-ai-agent-outputs-a-workflow/",
+   "source_index": 6,
+   "text": "The ONES guide says the output should remain a draft or proposed action until the required person records approval.",
+   "url": "https://ones.com/blog/how-to-set-up-human-review-for-ai-agent-outputs-a-workflow?primary_category=knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "A team can standardise a short set of prompt inputs for architecture, style, dependencies, and testing expectations, then adapt them per task.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source says teams can standardise a short set of reusable, project-specific prompt inputs covering architecture, style, dependencies, and testing expectations, then adapt them per task.",
+   "url": "https://nhimg.org/faq/how-should-engineering-teams-improve-ai-coding-agent-outputs-before-they-create",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human approves findings used in decisions",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "For research and synthesis, MetaCTO's model requires human approval of findings that will be used in decisions.",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When automated scores exist to compare against human judgment",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "For metric alignment, Confident AI has humans review cases where automated scores already exist so they can compare against human judgment.",
+   "url": "https://www.confident-ai.com/blog/human-in-the-loop-ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If reviewers consistently approve a class of outputs, that class can move to auto-approve.",
+   "quote_found": true,
+   "resolved_url": "https://www.mindstudio.ai/blog/piling-problem-ai-agent-workflows",
+   "source_index": 10,
+   "text": "Reviewer decisions can feed back to change which outputs are routed to review: classes consistently approved can move to auto-approve, while consistently flagged patterns prompt retraining or re-prompting of the agent.",
+   "url": "https://mindstudio.ai/blog/piling-problem-ai-agent-workflows",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q22"
+}

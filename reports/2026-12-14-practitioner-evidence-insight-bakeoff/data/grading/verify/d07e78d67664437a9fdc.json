@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "4ac7403a5dc1009f",
+ "resolved_url": "https://ibl.ai/resources/agents/knowledge-management-agent",
+ "url": "https://ibl.ai/resources/agents/knowledge-management-agent",
+ "verdicts": {
+  "For Confluence, the ibl.ai agent detects stale or conflicting content, suggests updates based on newer authoritative sources, and automatically archives superseded documentation.": 1,
+  "The ibl.ai Knowledge Management Agent alerts knowledge owners when critical documents go stale, with no human trigger required.": 1,
+  "The ibl.ai Knowledge Management Agent schedules and executes crawl cycles on a configurable cadence, detecting new or modified content and re-indexing it automatically without a human trigger.": 1,
+  "The ibl.ai Knowledge Management Agent treats employee departures, project closures, and process changes as triggers for detecting knowledge gaps and flagging at-risk content.": 1,
+  "The ibl.ai agent alerts knowledge owners when critical documents go stale, with no human trigger required.": 1,
+  "The ibl.ai agent can also accept direct task assignments from managers or automated triggers.": 1,
+  "The ibl.ai agent can also be triggered by direct task assignments from managers or by automated triggers.": 1,
+  "The ibl.ai agent cross-references documentation against actual workflows to find outdated or conflicting information, and triggers remediation tasks automatically.": 1,
+  "The ibl.ai agent cross-references documentation against actual workflows to identify outdated or conflicting information and automatically triggers remediation tasks.": 1,
+  "The ibl.ai agent re-indexes content automatically when its scheduled crawl cycles detect new or modified content in connected repositories.": 1,
+  "The ibl.ai agent treats an employee leaving, a project closing, or a process changing as events that trigger detection of knowledge gaps and flagging of at-risk content.": 1,
+  "The ibl.ai agent's Confluence integration detects stale or conflicting content, suggests updates based on newer authoritative sources, and automatically archives superseded documentation.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "e3ef8cc01f0a30be",
+ "resolved_url": "https://codeyoink.com/news/stack-overflow-survey-learning-to-code",
+ "url": "https://codeyoink.com/news/stack-overflow-survey-learning-to-code",
+ "verdicts": {
+  "AI code generation tools ranked second among learning methods in Stack Overflow's 2026 Developer Survey, at 52.6%.": 1,
+  "AI code generation tools ranked second in the Stack Overflow 2026 Developer Survey as a way of learning to code, chosen by 52.6% of respondents.": 1,
+  "Fewer than a third of Stack Overflow 2026 survey respondents used an online course or certificate to learn to code.": 1,
+  "In Stack Overflow's 2026 Developer Survey, 58.9% of the 14,530 respondents who said how they learned to code in the past year used technical documentation, making it the most common method.": 1,
+  "In Stack Overflow's 2026 Developer Survey, technical documentation was the most common way respondents learned to code in the past year, used by 58.9% of 14,530 respondents.": 1,
+  "Online courses or certification were chosen by 29.3% of respondents in the Stack Overflow 2026 Developer Survey, school by 14.2%, and coding bootcamps by 6.3%.": 1,
+  "Online courses or certification were chosen by 29.3% of respondents in the Stack Overflow 2026 survey, school by 14.2% and coding bootcamps by 6.3%.": 1,
+  "Technical documentation is described as guides that the makers of a language or tool write about it.": 1,
+  "Technical documentation, described as guides that the makers of a language or tool write about it, was the most common way respondents learned to code in the past year in the Stack Overflow 2026 Developer Survey.": 1,
+  "The Register reported 30,903 responses from 169 countries for the Stack Overflow 2026 Developer Survey.": 1,
+  "The Stack Overflow 2026 Developer Survey allowed multiple answers and did not break results down by experience, so it does not show how beginners learned or how effective each method was.": 0,
+  "The Stack Overflow 2026 Developer Survey had 30,903 responses from 169 countries, according to The Register.": 1,
+  "The Stack Overflow 2026 learning-method question allowed multiple answers and was not split by experience, so it does not show how beginners learned or how effective each method was.": 1
+ },
+ "version": "insight-verify-v4"
+}

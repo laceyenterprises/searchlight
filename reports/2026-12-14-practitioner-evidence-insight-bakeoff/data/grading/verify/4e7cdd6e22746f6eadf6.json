@@ -1,0 +1,18 @@
+{
+ "capture": "captured",
+ "digest": "fe26613f862b0907",
+ "resolved_url": "https://arxiv.org/html/2610.08205",
+ "url": "https://arxiv.org/html/2610.08205",
+ "verdicts": {
+  "In KyGround with Claude Haiku 4.5, placing the full ~26,000-token corpus in the system prompt scored 99.3% in Greek and 97.3% in English.": 1,
+  "In KyGround, BGE-M3 vector retrieval of the eight nearest chunks scored 95.3% in Greek and 94.6% in English.": 1,
+  "In KyGround, letting the router rewrite the vector query produced no statistically detectable gain (p = .688).": 1,
+  "In KyGround, literal-search tools scored 71.6% in Greek and 79.1% in English, and closed book scored 12.2% and 10.1%.": 1,
+  "In KyGround, removing accents or using capitals reduced tool accuracy to 48.0%/52.0% while vector retrieval scored 94.6%/93.2%.": 1,
+  "In KyGround, the Greek tool-to-vector gap was 23.6 percentage points (95% CI 15.1–33.1, adjusted p < .001).": 1,
+  "In KyGround, the deployed prompt and several tool definitions had to be reconstructed, and agreement with the deployed interface could not be measured.": 1,
+  "In KyGround, the full prompt averaged 26,294 input tokens versus 1,612 for vector retrieval and 6,517 for tools.": 1,
+  "In KyGround, the tool agent found the gold record in 75.7% of cases versus 98.6% for vectors, and abstained on 19.3%.": 1
+ },
+ "version": "insight-verify-v4"
+}

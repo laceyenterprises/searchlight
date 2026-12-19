@@ -1,0 +1,14 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "36ef83318c2a8f7f",
+ "resolved_url": "https://www.linkinfotech.com/blog/stack-overflow-programming-language/",
+ "url": "https://www.linkinfotech.com/blog/stack-overflow-programming-language/",
+ "verdicts": {
+  "Documentation remains the top learning resource in the Stack Overflow survey, though its dominance is slipping slightly.": null,
+  "Experienced professionals rely more heavily on written documentation than newer developers, who favor video such as YouTube (70% of new learners).": null,
+  "In the Stack Overflow Developer Survey, 69% of developers spent time in the last year learning new coding techniques or a new programming language.": null,
+  "Technical documentation is the top resource developers use for learning to code, used by 68% of respondents in the Stack Overflow Developer Survey.": null,
+  "Usage of written learning resources such as technical documentation, online resources, and Stack Overflow is lower this year than last year in the Stack Overflow Developer Survey.": null
+ },
+ "version": "insight-verify-v4"
+}

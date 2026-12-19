@@ -1,0 +1,177 @@
+{
+ "arm_id": "grok-native.search",
+ "cell_sha": "83f9c442eb691987",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "demonstrates a clear understanding of the challenges, priorities, and constraints faced by organizations like mine.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Edelman-LinkedIn's 2026 survey, 56% of decision-makers said content demonstrating clear understanding of challenges, priorities and constraints of organizations like theirs does the most to increase trust in a company.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "14% chose content showing the strength of a company’s products or services relative to alternatives.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the 2026 survey, only 14% chose content showing product/service strength relative to alternatives, and 11% chose content demonstrating market leadership, as doing the most to increase trust.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "useful data, research, or evidence** led at **73%**, then practical guidance **61%**, then relevance to a decision already under way **57%**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the 2026 survey, 73% said useful data, research, or evidence made a piece worth passing on, ahead of practical guidance (61%) and relevance to a decision under way (57%).",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "providing original research, data, or perspectives that cannot be found elsewhere**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "57% of 2026 decision-makers said a most important role of thought leadership in the AI era is providing original research, data, or perspectives that cannot be found elsewhere.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "adding context, nuance, and human judgment that AI-generated answers may lack**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "51% of 2026 decision-makers said a most important role of thought leadership is adding context, nuance, and human judgment that AI-generated answers may lack.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**82%** said thought leadership is becoming somewhat or much more valuable as AI becomes a common way to get business answers.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "82% of 2026 decision-makers said thought leadership is becoming somewhat or much more valuable as AI becomes a common way to get business answers.",
+   "url": "https://customerthink.com/research-demonstrates-the-continuing-influence-of-thought-leadership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Customer or client with firsthand experience | 78% | 79%",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the 2026 survey, 78% said a customer or client with firsthand experience being involved in developing content increases credibility a lot or a great deal; 79% said so for supporting it after publication.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Independent B2B content creator with relevant expertise | 74% | 78%",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In the 2026 survey, 74% said an independent B2B content creator's involvement in developing content boosts credibility, and 78% said so for post-publication support.",
+   "url": "https://customerthink.com/research-demonstrates-the-continuing-influence-of-thought-leadership/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Independent expert, academic, or researcher | 72% | 75%",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the 2026 survey, 72% said an independent expert, academic, or researcher's involvement in development boosts credibility, and 75% said so for post-publication support.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**81%** of B2B decision-makers said amplification by a trusted outside voice increases their perception of the company as credible",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "81% of 2026 B2B decision-makers said amplification by a trusted outside voice increases their perception of the company as credible a lot or a great deal.",
+   "url": "https://customerthink.com/research-demonstrates-the-continuing-influence-of-thought-leadership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**66%** said it makes them a lot or a great deal more willing to consider the company as a vendor.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "66% of 2026 decision-makers said trusted outside amplification makes them a lot or a great deal more willing to consider the company as a vendor.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "these contributor questions were **hypothetical**: respondents were asked to “suppose” outside contributors were involved",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The 2026 contributor-credibility questions were hypothetical, asking respondents to suppose outside contributors were involved.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Offers provocative ideas that challenge my assumptions regarding a topic",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "In the 2025 Edelman-LinkedIn report, 86% of hidden decision-makers chose provocative ideas that challenge assumptions over content confirming existing beliefs.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2025-06/2025%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_FINAL.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**64%** of hidden buyers **trust thought leadership more than product sheets or brochures** when assessing capabilities.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "64% of hidden buyers trust thought leadership more than product sheets or brochures when assessing capabilities.",
+   "url": "https://www.edelman.com/insights/hidden-buyer-b2b",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "uncover challenges, needs, or opportunities they had not previously recognized",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The 2025 report found 91% of hidden decision-makers (vs 81% of target decision-makers) associated high quality with uncovering previously unrecognized challenges, needs, or opportunities.",
+   "url": "https://customerthink.com/thought-leadership-or-brand-which-matters-more-to-hidden-buyers/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "states **81%** of hidden buyers say high-quality thought leadership helps them understand previously unrecognized challenges or opportunities",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Edelman's own June 2025 article states 81% of hidden buyers say high-quality thought leadership helps them understand previously unrecognized challenges or opportunities, conflicting with 91% elsewhere.",
+   "url": "https://www.edelman.com/insights/hidden-buyer-b2b",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every 2026 figure is **self-reported**; most measure attitudes rather than transactions",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The 2026 survey covered 1,135 executives across seven countries and is entirely self-reported, not linked to deal outcomes or win rates.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It does **not** disclose which kinds of evidence buyers say make thought leadership credible.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Source Global Research's 2025 client survey of 3,868 senior consulting buyers is subscribers-only and its public extract does not disclose which evidence types make thought leadership credible.",
+   "url": "https://reports.sourceglobalresearch.com/report/download/9589/extract/Client+Perceptions+of+Thought+Leadership+2025",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q13",
+ "render": {
+  "chars_in": 6653,
+  "chars_out": 6653,
+  "citations_mapped": 22,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "03c87abfbc2579e0"
+}

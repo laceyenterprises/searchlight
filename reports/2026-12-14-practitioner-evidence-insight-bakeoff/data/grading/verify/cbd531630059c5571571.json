@@ -1,0 +1,27 @@
+{
+ "capture": "captured",
+ "digest": "024d6645b01f7394",
+ "resolved_url": "https://magicpost.in/blog/average-engagement-rate-on-linkedin",
+ "url": "https://magicpost.in/blog/average-engagement-rate-on-linkedin",
+ "verdicts": {
+  "LinkedIn accounts under 1k followers have a median engagement rate of 1.39% versus followers (p25 0.46%, p75 3.43%, p90 7.25%).": 1,
+  "LinkedIn accounts with 10k-50k followers have a median engagement rate of 0.27% versus followers (p75 0.66%, p90 1.39%).": 1,
+  "LinkedIn accounts with 1k-5k followers have a median engagement rate of 0.74% versus followers (p75 1.72%, p90 3.51%).": 1,
+  "LinkedIn accounts with 5k-10k followers have a median engagement rate of 0.44% versus followers (p75 0.99%, p90 2.01%).": 1,
+  "MagicPost reports that LinkedIn accounts with 10k-50k followers have a median engagement rate of 0.27% versus followers, with p75 of 0.66% and p90 of 1.39%.": 1,
+  "MagicPost reports that LinkedIn accounts with 1k-5k followers have a median engagement rate of 0.74% versus followers, with p75 of 1.72% and p90 of 3.51%.": 1,
+  "MagicPost reports that LinkedIn accounts with 50k-100k followers have a median engagement rate of 0.21% versus followers, and those with 100k+ followers have a median of 0.13%.": 1,
+  "MagicPost reports that LinkedIn accounts with 5k-10k followers have a median engagement rate of 0.44% versus followers, with p75 of 0.99% and p90 of 2.01%.": 1,
+  "MagicPost reports that LinkedIn accounts with under 1k followers have a median engagement rate of 1.39% versus followers, with p75 of 3.43% and p90 of 7.25%.": 1,
+  "MagicPost's median LinkedIn engagement rate for accounts under 1k followers is 1.39% versus followers (p25 0.46%, p75 3.43%, p90 7.25%), measured on 81,060 posts.": 1,
+  "MagicPost's median LinkedIn engagement rate for accounts with 100k+ followers is 0.13% versus followers (p75 0.32%, p90 0.67%), measured on 136,244 posts.": 1,
+  "MagicPost's median LinkedIn engagement rate for accounts with 10k-50k followers is 0.27% versus followers (p75 0.66%, p90 1.39%), measured on 329,126 posts.": 1,
+  "MagicPost's median LinkedIn engagement rate for accounts with 1k-5k followers is 0.74% versus followers (p75 1.72%, p90 3.51%), measured on 337,945 posts.": 1,
+  "MagicPost's median LinkedIn engagement rate for accounts with 50k-100k followers is 0.21% versus followers (p75 0.51%, p90 1.03%), measured on 75,353 posts.": 1,
+  "MagicPost's median LinkedIn engagement rate for accounts with 5k-10k followers is 0.44% versus followers (p75 0.99%, p90 2.01%), measured on 182,219 posts.": 1,
+  "MagicPost's median LinkedIn engagement rate for personal profiles is 0.39% versus followers, across 1,141,932 posts from the last 12 months.": 1,
+  "The median LinkedIn engagement rate versus impressions is 2.63%, measured on 501,301 posts with synced analytics.": 1,
+  "The overall median LinkedIn personal-profile post engagement rate is 0.39% of followers and 2.63% of impressions, based on 1,141,932 posts over the last 12 months.": 1
+ },
+ "version": "insight-verify-v4"
+}

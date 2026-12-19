@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "a8340431ce69815d",
+ "resolved_url": "https://www.gb-advisors.com/blog/knowledge-base-governance-why-it-decays-and-how-to-fix-it",
+ "url": "https://www.gb-advisors.com/blog/knowledge-base-governance-why-it-decays-and-how-to-fix-it",
+ "verdicts": {
+  "GB Advisors lists a product release, a policy change, and a support ticket flagged by an agent as \"this article is wrong\" as the review triggers that matter more than calendar reviews.": 1,
+  "GB Advisors notes that calendar-based reviews (quarterly, annually) catch only some knowledge-base decay.": 1,
+  "GB Advisors recommends a one-click \"flag this article\" action inside the ticket interface that routes flagged articles automatically to the category owner and notifies the flagging agent once fixed.": 1,
+  "GB Advisors recommends building review triggers into the release process so that a product update automatically opens a review task for related articles.": 1,
+  "GB Advisors says knowledge-base review cadence should be tied to real triggers such as a product release, a policy change, or an agent flagging an article as wrong, rather than a calendar alone.": 1,
+  "GB Advisors says that on Freshdesk Omni, Freddy AI can highlight when agents override its suggested answer, which often signals the underlying article is wrong.": 1
+ },
+ "version": "insight-verify-v4"
+}

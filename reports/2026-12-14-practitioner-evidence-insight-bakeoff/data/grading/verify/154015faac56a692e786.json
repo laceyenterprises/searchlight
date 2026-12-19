@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "03790927659df615",
+ "resolved_url": "https://affixed.ai/case-studies/ecommerce-customer-service-ai-automation",
+ "url": "https://affixed.ai/case-studies/ecommerce-customer-service-ai-automation",
+ "verdicts": {
+  "A D2C e-commerce brand with 50K monthly orders cut average first-response time from 4.2 hours to under 30 seconds after deploying a multi-agent customer service system, available 24/7.": 1,
+  "A D2C e-commerce brand with 50K monthly orders that deployed a multi-agent customer service system cut average first-response time from 4.2 hours to under 30 seconds, available 24/7.": 1,
+  "After the multi-agent deployment, escalated tickets at the D2C e-commerce brand resolved in an average of 45 minutes, versus 24 hours previously.": 1,
+  "For the D2C e-commerce brand's multi-agent system, tickets escalated to human specialists with full context assembled resolve in an average of 45 minutes versus 24 hours previously.": 1,
+  "The D2C e-commerce brand's multi-agent system resolved 78% of all support tickets without any human intervention, with the remaining 22% escalated to human specialists with full context.": 1,
+  "The D2C e-commerce brand's multi-agent system resolved 78% of all support tickets without any human intervention, with the remaining 22% escalated to human specialists.": 1,
+  "The multi-agent system resolves simple inquiries such as 'where is my order?' immediately by pulling real-time Shopify data.": 1,
+  "The multi-agent system resolves simple inquiries such as 'where is my order?' immediately by pulling real-time data from Shopify.": 1
+ },
+ "version": "insight-verify-v4"
+}

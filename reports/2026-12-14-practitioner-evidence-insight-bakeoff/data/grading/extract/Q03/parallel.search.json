@@ -1,0 +1,559 @@
+{
+ "arm_id": "parallel.search",
+ "cell_sha": "a17a344f99d8d185",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "The review rule is written into the station’s policy. The journalist reviews first, then a role-specific checker.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Orkonerei FM's written policy sets a layered review sequence in which the journalist reviews AI-assisted output first, followed by a role-specific checker.",
+   "url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "must have prior approval from a manager or director.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "CBC News requires that AI-generated content in its journalism have prior approval from a manager or director, and be used only with an overriding editorial reason.",
+   "url": "https://www.cbc.ca/news/ai-principles-practices-cbc-news-9.7205947",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every story that appears under our masthead — regardless of how it was produced — has been reviewed, edited and approved by a member of our editorial team before publication.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "New England Times states that every story under its masthead, however produced, is reviewed, edited and approved by a member of its editorial team before publication.",
+   "url": "https://www.netimes.com.au/ai-usage-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An editor runs eight checks before an AI-assisted story is published. If any check cannot be completed, the story does not run.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "3News (MG Digital) requires an editor to run eight checks on every AI-assisted story before publication, and if any check cannot be completed the story does not run.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In every case, AI-generated output is reviewed and edited by AP journalists before publication.",
+   "quote_found": true,
+   "resolved_url": "https://www.ap.org/the-definitive-source/announcements/ap-updates-newsroom-standards-for-artificial-intelligence/",
+   "source_index": 5,
+   "text": "AP states that AI-generated output is reviewed and edited by AP journalists before publication, assigning review of AI-assisted material to its journalists.",
+   "url": "https://www.ap.org/the-definitive-source/announcements/ap-updates-newsroom-standards-for-artificial-intelligence?sfmc_id=39382304",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Any output from generative AI gets the same treatment as a tip from an unknown source. Every claim, fact or figure must be independently confirmed by the newsroom",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Globe and Mail requires that any generative AI output be treated like a tip from an unknown source, with every claim, fact or figure independently confirmed by the newsroom before it contributes to published work.",
+   "url": "https://www.theglobeandmail.com/canada/article-the-globe-and-mails-guidelines-on-ai-and-the-newsroom",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: pdf_unreadable",
+   "quote": "All journalistic content generated or influenced by AI should undergo rigorous fact checking, in line with PBS and NPR Editorial Standards.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Nebraska Public Media's AI policy requires that all journalistic content generated or influenced by AI undergo rigorous fact checking in line with PBS and NPR Editorial Standards.",
+   "url": "https://nebraskapublicmedia.org/documents/373/Nebraska_Public_Media_AI_Policy_-_Public_v3_260715.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "All AI-generated or AI-assisted material must be reviewed, verified, and approved by OPB journalists and editors before publication.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "OPB requires that all AI-generated or AI-assisted material be reviewed, verified and approved by OPB journalists and editors before publication.",
+   "url": "https://www.opb.org/ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Nothing reaches a reader unreviewed. A named person reviews and publishes, under Stuff’s published AI policy and an AI Council,",
+   "quote_found": true,
+   "resolved_url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "source_index": 9,
+   "text": "Stuff states that a named person reviews and publishes every AI-assisted draft, under its published AI policy and an AI Council, so journalists make the final publishing decision.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The model for AI use must always be: Human > Machine > Human.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "FMM's AI guide sets a Human > Machine > Human model: a human decides on AI use and a human must validate the result.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A layered sequence in which the journalist reviews first, then a role-specific checker, editor for on-air content and social media manager for platforms.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The casebook describes role-specific checkers in a layered review: an editor checks on-air content and a social media manager checks platform content.",
+   "url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Final editorial judgment, fact-checking, and accountability rest with our employees.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "CBC News places final editorial judgment, fact-checking, and accountability for AI-assisted content with its employees rather than the AI tool.",
+   "url": "https://www.cbc.ca/news/ai-principles-practices-cbc-news-9.7205947",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "All information will be verified by the journalist and the editorial team prior to publication, and the use of AI will be disclosed.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "New England Times assigns verification of AI-derived information from large data sets and documents to the journalist and the editorial team before publication, and discloses the AI use.",
+   "url": "https://www.netimes.com.au/ai-usage-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Read the source in full.** The statement, filing, data or recording itself, not an AI summary of it.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "3News's editor checks include verifying the full primary source rather than an AI summary, and checking every quote word for word against the recording or document.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Editorial judgment, verification and accountability remain the responsibility of AP journalists.",
+   "quote_found": true,
+   "resolved_url": "https://www.ap.org/the-definitive-source/announcements/ap-updates-newsroom-standards-for-artificial-intelligence/",
+   "source_index": 5,
+   "text": "AP says editorial judgment, verification and accountability remain the responsibility of AP journalists rather than AI tools.",
+   "url": "https://www.ap.org/the-definitive-source/announcements/ap-updates-newsroom-standards-for-artificial-intelligence?sfmc_id=39382304",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "use only vetted and approved AI tools, and only with a senior editor’s approval whenever we are working with confidential information.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Globe and Mail requires a senior editor's approval when AI tools are used with confidential information, and only vetted and approved AI tools may be used.",
+   "url": "https://www.theglobeandmail.com/canada/article-the-globe-and-mails-guidelines-on-ai-and-the-newsroom",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: pdf_unreadable",
+   "quote": "Publishing AI language translation of health, science, emergency, legal, or safety-related content without qualified human translator review.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Nebraska Public Media requires human review by a qualified human translator before publishing AI translations of health, science, emergency, legal, or safety-related content, unless the CCO or COO approves otherwise in writing.",
+   "url": "https://nebraskapublicmedia.org/documents/373/Nebraska_Public_Media_AI_Policy_-_Public_v3_260715.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "OPB does not publish information generated by AI without human fact-checking.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "OPB does not publish AI-generated information without human fact-checking, and keeps journalists fully responsible for the accuracy of published content, including AI-supported material.",
+   "url": "https://www.opb.org/ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they sent 414 drafts to its publishing system, with journalists deciding what to publish.",
+   "quote_found": true,
+   "resolved_url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "source_index": 9,
+   "text": "Stuff's workflows send drafts to its publishing system (CMS) and journalists decide what to publish.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "No publication or dissemination of content created by or with AI may take place without review, verification and editorial validation.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "FMM prohibits publishing or disseminating AI-created or AI-assisted content unless it has been reviewed, verified and editorially validated.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A journalist verifies every number before publication, including wind speeds, rainfall amounts, the departments affected. The tool drafts; it does not publish.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the weather-bulletin drafting workflow, a journalist verifies every number (wind speeds, rainfall amounts, departments affected) before publication, so the figures get subject-specific human checking.",
+   "url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For legally sensitive stories, journalists must disclose AI use to legal counsel.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "For legally sensitive stories, CBC News journalists must disclose AI use to legal counsel, which assigns a form of specialist (legal) review.",
+   "url": "https://www.cbc.ca/news/ai-principles-practices-cbc-news-9.7205947",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Both versions are reviewed by our journalists and editors before publication.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "For both localised versions of a story (e.g. New England Times and North Coast Times), New England Times has its journalists and editors review the AI-produced versions before publication.",
+   "url": "https://www.netimes.com.au/ai-usage-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every name, title, age, number, date and place, against the source.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "3News editors check hard facts (names, titles, ages, numbers, dates, places) against the source as part of AI-assisted story review.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Assisting with early-stage research and document summarization.",
+   "quote_found": true,
+   "resolved_url": "https://www.ap.org/the-definitive-source/announcements/ap-updates-newsroom-standards-for-artificial-intelligence/",
+   "source_index": 5,
+   "text": "AP's updated standards permit AI for assistive tasks such as early-stage research and document summarization, with journalists remaining responsible for the output.",
+   "url": "https://www.ap.org/the-definitive-source/announcements/ap-updates-newsroom-standards-for-artificial-intelligence?sfmc_id=39382304",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Any AI process requires human oversight and guidance to ensure our standards are followed and we can stand behind the result.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Globe and Mail requires human oversight and guidance of any AI process so that newsroom standards are followed and it can stand behind the result, keeping accountability with the newsroom.",
+   "url": "https://www.theglobeandmail.com/canada/article-the-globe-and-mails-guidelines-on-ai-and-the-newsroom",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: pdf_unreadable",
+   "quote": "Research any new AI tool before extensive use in production to inform required conversations with the executive producer, then the Chief Content Officer or Chief Innovation Strategist.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Nebraska Public Media directs staff to research any new AI tool before extensive production use, to inform required conversations with the executive producer, then the Chief Content Officer or Chief Innovation Strategist.",
+   "url": "https://nebraskapublicmedia.org/documents/373/Nebraska_Public_Media_AI_Policy_-_Public_v3_260715.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Journalists remain responsible for every story we publish, every product we develop and every way audiences engage with our journalism.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "OPB assigns accountability for AI-assisted work to its journalists, who remain responsible for every story published, rather than to the AI tools.",
+   "url": "https://www.opb.org/ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviewers can inspect each stage.",
+   "quote_found": true,
+   "resolved_url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "source_index": 9,
+   "text": "Stuff's pipeline lets reviewers inspect each stage, including an audit tracing 18 claims to paragraphs in a police release.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the reliability of which must be first be established by the journalist.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "At FMM, journalists must first establish the reliability of documentary sources that AI helps process, and AI cannot replace source verification and cross-checking with sources in the field.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sensitive functions such as fact-checking centralised in one trained agent under two editors, with lower-risk uses left open to staff.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Lake Region Bulletin centralised fact-checking in one trained agent run by two editors, with human review of the drafted fact-check before publication; lower-risk uses are left open to staff.",
+   "url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CBC News will not use AI tools at the first stage of composition for content intended to be presented to the audience.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "CBC News prohibits using AI tools at the first stage of composition for audience-facing content, so drafts are not AI-generated first drafts.",
+   "url": "https://www.cbc.ca/news/ai-principles-practices-cbc-news-9.7205947",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "final inclusion of any quotes is always a human journalist or editor’s decision.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "New England Times leaves the final decision on including quotes suggested by AI transcription tools to a human journalist or editor.",
+   "url": "https://www.netimes.com.au/ai-usage-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Check the legal risks.** Defamation, contempt of court and identifying people the law protects.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "3News's editor review includes a legal-risk check covering defamation, contempt of court and identifying legally protected people, plus a fairness check on how accused people are described.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI does not replace reporting, sourcing, editorial judgment or verification.",
+   "quote_found": true,
+   "resolved_url": "https://www.ap.org/the-definitive-source/announcements/ap-updates-newsroom-standards-for-artificial-intelligence/",
+   "source_index": 5,
+   "text": "AP's standards state that AI does not replace reporting, sourcing, editorial judgment or verification.",
+   "url": "https://www.ap.org/the-definitive-source/announcements/ap-updates-newsroom-standards-for-artificial-intelligence?sfmc_id=39382304",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: pdf_unreadable",
+   "quote": "AI use requires heightened review, and disclosures must be more prominent, when AI has materially influenced reporting on health, science, politics, or emergencies.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Nebraska Public Media requires heightened review and more prominent disclosure when AI has materially influenced reporting on health, science, politics, or emergencies.",
+   "url": "https://nebraskapublicmedia.org/documents/373/Nebraska_Public_Media_AI_Policy_-_Public_v3_260715.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI may help with tasks like research, transcription or data analysis, but it does not make editorial decisions.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "OPB states that AI does not make editorial decisions; it may only help with tasks such as research, transcription or data analysis.",
+   "url": "https://www.opb.org/ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the system refers an Employment Court decision for editorial assessment because it lacks criteria for that source type.",
+   "quote_found": true,
+   "resolved_url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "source_index": 9,
+   "text": "Stuff's pipeline refers an Employment Court decision to editorial assessment when it lacks criteria for that source type, so unfamiliar source types are handed to human editorial judgment.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Any use of AI beyond the principles set out in this guide requires prior validation by the editorial",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "FMM requires that the editorial manager and technical contacts give prior validation for any AI use beyond the principles in the guide.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "where journalists submit drafts, an editor reviews for accuracy and balance, revisions follow, and approval precedes publication.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Radio Domus routes drafts through Slack: journalists submit, an editor reviews for accuracy and balance, revisions follow, and approval precedes publication.",
+   "url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI is a tool; it is not the creator.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "CBC News states that AI is a tool and not the creator, keeping human staff as the responsible overseers.",
+   "url": "https://www.cbc.ca/news/ai-principles-practices-cbc-news-9.7205947",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we treat AI generated content as an unverified source and factcheck what it generates prior to publishing.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "New England Times treats AI-generated content as an unverified source that its journalists fact-check before publishing, and it publishes a disclosure note on stories where AI generated content.",
+   "url": "https://www.netimes.com.au/ai-usage-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A writer who used AI on any part of their piece tells their editor. The editor then runs the same checks.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "At 3News, a writer who used AI on any part of a piece must tell their editor, who then runs the same checks.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They establish disclosure standards for instances in which generative AI plays a material role in published content.",
+   "quote_found": true,
+   "resolved_url": "https://www.ap.org/the-definitive-source/announcements/ap-updates-newsroom-standards-for-artificial-intelligence/",
+   "source_index": 5,
+   "text": "AP's updated standards establish disclosure requirements for cases where generative AI plays a material role in published content.",
+   "url": "https://www.ap.org/the-definitive-source/announcements/ap-updates-newsroom-standards-for-artificial-intelligence?sfmc_id=39382304",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: pdf_unreadable",
+   "quote": "DO NOT use AI for the following purposes unless approved in writing by the CCO or COO",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Nebraska Public Media places certain AI uses (e.g., generating quotes in editorial content, automated publication, autonomous decisions, real-person voice/imagery) under written approval of the CCO or COO.",
+   "url": "https://nebraskapublicmedia.org/documents/373/Nebraska_Public_Media_AI_Policy_-_Public_v3_260715.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When OPB uses AI in its reporting process, we review outputs for missing context and misleading framing.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "When OPB uses AI in reporting, it reviews outputs for missing context and misleading framing, relying on original reporting, diverse sourcing and editorial judgment.",
+   "url": "https://www.opb.org/ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The system screens for details the newsroom excludes from copy, including the identities of sexual violence complainants, anyone under 18 in a criminal case",
+   "quote_found": true,
+   "resolved_url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "source_index": 9,
+   "text": "Stuff's system screens drafts for details the newsroom excludes from copy, such as identities of sexual violence complainants and anyone under 18 in a criminal case, most of which are legally required in New Zealand.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Any experimentation intended to be generalised requires validation by the AI steering committee, which will consult the DAJ (Legal Affairs Department), the DPO (Data Protection Officer), and the CISO",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "At FMM, experimentation intended to be generalised requires validation by an AI steering committee, which consults the legal affairs department, the DPO and the CISO for legal and IT risk assessment.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every output travels with the requester’s brief to the art director, who must approve it before anything is used.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The art-image chatbot routes every output with the requester's brief to the art director, who must approve it before use.",
+   "url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "No changes are made to stories in this process, it is only to identify potential issues for human editor review.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "New England Times uses AI internally for legal, plagiarism and fact-check screening, which makes no changes to stories and only flags potential issues for human editor review.",
+   "url": "https://www.netimes.com.au/ai-usage-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tick the AI-assisted box and publish under your own account. The CMS then records which editor approved the story.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "3News records accountability for review in its CMS: the editor ticks the AI-assisted box and publishes under their own account, so the CMS logs which editor approved the story.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: pdf_unreadable",
+   "quote": "Validate, verify, and ensure the accuracy and appropriateness of AI’s contributions to content",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Nebraska Public Media tells staff to validate and verify the accuracy and appropriateness of AI contributions, and to treat AI outputs as only loosely accurate or biased.",
+   "url": "https://nebraskapublicmedia.org/documents/373/Nebraska_Public_Media_AI_Policy_-_Public_v3_260715.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Separate agents write the story and headline, then factual and editorial checks complete the process.",
+   "quote_found": true,
+   "resolved_url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "source_index": 9,
+   "text": "Stuff's nine-stage workflow includes separate agents for story and headline writing, followed by factual and editorial checks.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in consultation with the editorial committees (SDJs) and submitted for review to the CHIPIP (Committee for Honesty, Independence and Pluralism of Information and Programs).",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "FMM's guide was developed with editorial, digital, technical and legal departments, in consultation with editorial committees (SDJs), and reviewed by the CHIPIP.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Internal-facing outputs are checked lightly and audience-facing ones strictly.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Review rigor is scaled to audience exposure: internal-facing outputs are checked lightly and audience-facing outputs strictly.",
+   "url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Our journalists and editors are responsible for everything we publish. AI is a tool, not a journalist.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "New England Times states that its journalists and editors are responsible for everything it publishes, and it describes AI as a tool rather than a journalist. The policy does not name specialist subject-matter reviewers.",
+   "url": "https://www.netimes.com.au/ai-usage-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An error that AI introduced is our error. The editor who approved the story owns it, and we correct it the same way as any other.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "3News assigns ownership of AI-introduced errors to the approving editor, and AI-caused errors are corrected in the story with a note saying AI caused the error.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: pdf_unreadable",
+   "quote": "Conduct initial research on new topics (treat all research reports as unverified sources).",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Nebraska Public Media requires that staff treat AI-generated initial research reports as unverified sources.",
+   "url": "https://nebraskapublicmedia.org/documents/373/Nebraska_Public_Media_AI_Policy_-_Public_v3_260715.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The team identified a shortage of journalists who could write and calibrate prompts as one of its biggest constraints",
+   "quote_found": true,
+   "resolved_url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "source_index": 9,
+   "text": "Stuff found that prompt writing is an editorial skill and that a shortage of journalists able to write and calibrate prompts is a major constraint, so it was bringing more newsroom staff into training.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The use of AI for certain tasks must be known to everyone on the team, particularly the editorial manager.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "FMM requires that AI use for particular tasks be known to everyone on the team, particularly the editorial manager.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q03"
+}

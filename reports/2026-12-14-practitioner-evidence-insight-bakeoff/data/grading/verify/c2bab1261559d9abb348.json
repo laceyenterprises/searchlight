@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "6704ad06f3e4c657",
+ "resolved_url": "https://www.aicontent.marketing/ai-content-acceptance-criteria-how-to-decide-what-is-ready-to-publish",
+ "url": "https://www.aicontent.marketing/ai-content-acceptance-criteria-how-to-decide-what-is-ready-to-publish",
+ "verdicts": {
+  "The AI content acceptance criteria framework from AI Content Marketing uses seven criteria for most AI-assisted editorial assets, each specific enough for consistent reviewer application but adaptable by content type.": 0,
+  "The brand and point-of-view criterion proposes a test: if the draft could appear on any competitor's blog without modification, it needs more editorial identity.": 1,
+  "The evidence criterion is not merely having sources; it is that the reader can see why the advice should be trusted, which may draw on SME interviews, customer data, or internal data.": 1,
+  "The intent-fit criterion requires an article to satisfy the reader's real job-to-be-done rather than merely cover the keyword.": 1,
+  "The intent-fit criterion requires the article to answer the dominant intent early before adding nuance, and to avoid padding that exists only to reach a word count.": 1,
+  "The originality criterion states that an article that could be recreated from the top five search results with light rewriting is not ready to publish.": 1
+ },
+ "version": "insight-verify-v4"
+}

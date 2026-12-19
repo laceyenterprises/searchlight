@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "b494f5c2d4835eb6",
+ "resolved_url": "https://linkloot.io/blog/agentx-ai-agent-evaluation-framework",
+ "url": "https://linkloot.io/blog/agentx-ai-agent-evaluation-framework",
+ "verdicts": {
+  "AgentX describes custom test suites, traceability, AI-assisted root-cause analysis, multi-LLM simulation, and quality gates for agent changes.": 1,
+  "AgentX says its framework lets teams build test suites around real use cases rather than only synthetic examples.": 1,
+  "AgentX's framework emphasizes traceability so teams can see which step of an agent workflow failed.": 1,
+  "AgentX's multi-LLM simulation is intended to compare performance, cost, and latency across model providers.": 1,
+  "LinkLoot advises asking whether AgentX can import a team's actual traces, redact sensitive data, and export results.": 1,
+  "LinkLoot advises testing the same agent across at least two model providers and including failure cases, not only happy-path demos.": 1,
+  "LinkLoot recommends running every agent change through the same suite and blocking deployment when accuracy, latency, tool-call success, or cost crosses a threshold.": 1,
+  "LinkLoot recommends teams build an eval suite by collecting 50 to 200 real tasks and labeling the expected outcomes.": 1
+ },
+ "version": "insight-verify-v4"
+}

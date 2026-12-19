@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "5145738c37082f90",
+ "resolved_url": "https://buffer.com/resources/social-media-engagement-guide/",
+ "url": "https://buffer.com/resources/social-media-engagement-guide/",
+ "verdicts": {
+  "Buffer hypothesizes LinkedIn may follow Instagram's pattern, where video drives reach but carousels drive engagement; LinkedIn's engagement data has not yet reflected the platform's emphasis on video.": 1,
+  "Buffer theorizes LinkedIn may follow Instagram's path, where video drives reach but carousels drive engagement; LinkedIn is prioritizing video but engagement data has not yet reflected this.": 1,
+  "Buffer's median engagement rates by platform are LinkedIn ~6.2%, Facebook ~5.6%, Instagram ~5.5%, TikTok ~4.6%, Pinterest ~4.0%, Threads ~3.6%, and X ~2.5%.": 1,
+  "Buffer's median engagement rates by platform: LinkedIn ~6.2%, Facebook ~5.6%, Instagram ~5.5%, TikTok ~4.6%, Pinterest ~4.0%, Threads ~3.6%, X ~2.5%.": 1,
+  "Engagement rate definitions differ by platform (LinkedIn includes clicks; TikTok measures against reach), so rates are not directly comparable across platforms.": 1,
+  "On LinkedIn, carousels (document/PDF posts) earned a median engagement rate of 21.77% in Buffer's data, roughly three times that of video and images.": 1,
+  "On LinkedIn, carousels (document/PDF posts) earned a median engagement rate of 21.77%, roughly three times that of video and images, according to Buffer's data.": 1,
+  "On LinkedIn, even a below-average carousel performs about as well as a typical video or image post in Buffer's data.": 1,
+  "On LinkedIn, even a below-average carousel performs about as well as a typical video or image post.": 1,
+  "On Threads there is enough variation within each format that a strong text post can outperform a mediocre video, so format matters less than conversation quality.": 1,
+  "On Threads, variation within each format is large enough that a strong text post can outperform a mediocre video, so format matters less than conversation quality.": 1,
+  "On Threads, video had the highest median engagement rate at 5.55%, followed by images at 4.55% and text posts at 2.79%.": 1,
+  "On Threads, video led by median engagement rate (5.55%), followed by images (4.55%) and text posts (2.79%).": 1
+ },
+ "version": "insight-verify-v4"
+}

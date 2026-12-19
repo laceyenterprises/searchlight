@@ -1,0 +1,385 @@
+{
+ "arm_id": "firecrawl.search",
+ "cell_sha": "41313972b1049849",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Use the **Only use specified sources** setting to have the agent prioritize the sources you designate.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The source describes no tags that mark source or confidence level of knowledge entries; it only describes an 'Only use specified sources' setting that makes the agent prioritize designated knowledge sources.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "**Citations:** Every AI answer cites its sources.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Guru attaches citations to every AI answer, giving a source indicator for knowledge supplied to AI agents.",
+   "url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Source, observation time, last successful collection, last activity, confidence, gaps",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Vectra AI agent inventory template includes an 'Evidence and freshness' record area capturing source, observation time, last successful collection, last activity, confidence, and gaps, which lets teams judge whether a record is trustworthy and current.",
+   "url": "https://www.vectra.ai/topics/ai-agent-inventory",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It shows its sources, its confidence, and the provenance of the knowledge it relied on.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The article describes a citation-based system in which the AI shows its sources, its confidence, and the provenance of the knowledge it relied on, so its reasoning is not opaque.",
+   "url": "https://writer.com/blog/ai-agents-enterprise-intelligence-internal-knowledge/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Knowledge sources are the information your AI agent uses to create AI-generated answers to questions from your customers.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source describes no tags used by teams to show source or confidence level of knowledge-base entries; it covers connecting knowledge sources (help centers, external sources) to Zendesk AI agents.",
+   "url": "https://support.zendesk.com/hc/en-us/articles/8357749301658-Connecting-knowledge-sources-to-power-generative-replies-in-AI-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Public website | External | Searches the query input on Bing, only returns results from provided websites |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Copilot Studio's knowledge source summary labels each source type as either Internal or External in its Source column, which indicates where the knowledge originates (e.g., Public website is External; SharePoint, Dataverse, Documents are Internal).",
+   "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Guru’s Knowledge Agents answer questions from company knowledge that experts have verified",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Guru's Knowledge Agents answer from company knowledge that experts have verified, which signals verification status of entries supplied to AI agents.",
+   "url": "https://www.freshworks.com/knowledge-base/ai/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An invoice with no PO number, or a confidence score below 0.8, is sent to the AP lead with the reason stated; none is auto-approved; checked on 20 such cases",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The querynow acceptance-criteria guidance says an escalation criterion should send an invoice with a confidence score below 0.8 to the AP lead with the reason stated, and none should be auto-approved.",
+   "url": "https://www.querynow.com/ai-agents/evaluation/acceptance-criteria-for-ai-agents",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This setting prioritizes your sources rather than blocking general AI knowledge.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Agent Builder's 'Only use specified sources' setting prioritizes the designated sources rather than blocking general AI knowledge, so it is not a confidence or provenance tag.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Automated verification (80–90%), citations",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Guru uses automated verification (80–90%) together with citations as its content trust mechanism.",
+   "url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Judge whether a record is trustworthy and current",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Vectra AI agent inventory guidance says the 'Evidence and freshness' fields support judging whether an inventory record is trustworthy and current.",
+   "url": "https://www.vectra.ai/topics/ai-agent-inventory",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Users can then submit a response highlighting where the context was useful, neutral, or negative",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Users can tag the context an AI used as useful, neutral, or negative, creating a feedback loop that curators and the LLM use to improve the knowledge base.",
+   "url": "https://writer.com/blog/ai-agents-enterprise-intelligence-internal-knowledge/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You can connect Zendesk help centers associated with your account or brands, and external sources brought into Zendesk through a web crawler or knowledge connector.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Zendesk AI agents can connect Zendesk help centers and external sources brought in through a web crawler or knowledge connector.",
+   "url": "https://support.zendesk.com/hc/en-us/articles/8357749301658-Connecting-knowledge-sources-to-power-generative-replies-in-AI-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| SharePoint | Internal | Connects to a SharePoint URL, uses GraphSearch to return results | Generative orchestration: 25 URLs<br>Classic orchestration: Four URLs per generative answers topic node | A",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Copilot Studio tags knowledge sources by authentication requirement; SharePoint, Dataverse, and enterprise connector data use the agent user's Microsoft Entra ID authentication, while public websites and uploaded documents list none.",
+   "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use only content your team has reviewed, because that content is what the AI agent’s answers are grounded in.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Freshworks guide advises using only reviewed content as the grounding source for an AI agent's answers, implying a reviewed/verified status marker for entries.",
+   "url": "https://www.freshworks.com/knowledge-base/ai/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Confidence and escalation: what the agent does when it is unsure, who it sends the item to, and the rule that low-confidence items are never auto-approved.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The querynow guidance says a confidence-and-escalation criterion should define what the agent does when unsure, who receives the item, and that low-confidence items are never auto-approved.",
+   "url": "https://www.querynow.com/ai-agents/evaluation/acceptance-criteria-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the agent can't find relevant information in the knowledge sources you provide, it responds with a fallback message that states it can't find the information.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "When Agent Builder's agent cannot find relevant information in the provided knowledge sources, it returns a fallback message saying so, which is a behavior rather than a source or confidence label.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Version history, citations on AI answers",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Document360 provides citations on AI answers and version history as governance signals.",
+   "url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Its scope should include approved agents and unresolved discoveries, with a clear distinction between those states.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Vectra AI agent inventory guidance distinguishes approved agents from unresolved discoveries, requiring a clear distinction between those states in the inventory.",
+   "url": "https://www.vectra.ai/topics/ai-agent-inventory",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "others would vote, edit, and tag these Q&A couplets. If you found a question with a good score and an accepted answer",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In the Stack Overflow-style crowd approach, users voted, edited, and tagged Q&A pairs, and a good score plus an accepted answer signaled reliable information.",
+   "url": "https://writer.com/blog/ai-agents-enterprise-intelligence-internal-knowledge/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Help center searches use content current when the search runs. External sources use information from the last sync, which usually occurs every 24 hours.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "External knowledge sources use content from their last sync (usually every 24 hours), whereas help center searches use current content, which is a freshness distinction rather than a tag-based confidence level.",
+   "url": "https://support.zendesk.com/hc/en-us/articles/8357749301658-Connecting-knowledge-sources-to-power-generative-replies-in-AI-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agent user authentication for knowledge sources means that when a specific user asks a question to the agent, the agent only surfaces content that the specific user can access.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "With user authentication on knowledge sources, the agent surfaces only content that the specific asking user can access.",
+   "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Treat AI-generated content as a draft. A person should review it before it becomes part of the source the AI agent answers from.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Freshworks guide recommends that AI-generated content be treated as a draft and reviewed by a person before it becomes source content for the AI agent.",
+   "url": "https://www.freshworks.com/knowledge-base/ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every policy answer cites the policy section it came from and the section contains the claim, on 100 policy questions",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The querynow guidance gives a grounding criterion in which every policy answer cites the policy section it came from, a source-citation approach rather than a named tag.",
+   "url": "https://www.querynow.com/ai-agents/evaluation/acceptance-criteria-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Access to the agent is restricted if a user doesn't have extract rights access permissions to any sensitivity label on the files.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Sensitivity labels (such as Microsoft Purview labels) on uploaded files affect whether the files can be used as knowledge, a form of labeling related to access and protection rather than confidence.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Cited, versioned answers; auto-flags content gaps",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "KMS Lighthouse delivers cited, versioned answers inside the agent desktop and auto-flags content gaps.",
+   "url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Approval state, risk rationale, exceptions, review deadline",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Vectra AI agent inventory guidance includes a 'Governance' record area with approval state, risk rationale, exceptions, and review deadline.",
+   "url": "https://www.vectra.ai/topics/ai-agent-inventory",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Confidence thresholds, where the agent proceeds only when its certainty exceeds a defined level and escalates to a human otherwise.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "One pattern for handling conflicting knowledge is confidence thresholds, where the agent proceeds only when its certainty exceeds a defined level and otherwise escalates to a human.",
+   "url": "https://writer.com/blog/ai-agents-enterprise-intelligence-internal-knowledge/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the customer is unauthenticated, the AI agent can use only public articles to",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Access to restricted help center articles depends on customer authentication, which is a permission-based distinction rather than a confidence tag.",
+   "url": "https://support.zendesk.com/hc/en-us/articles/8357749301658-Connecting-knowledge-sources-to-power-generative-replies-in-AI-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use information from the web and Web Search\n- Official sources",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Copilot Studio includes a knowledge source setting for restricting to official sources, which relates to source trust, though the supplied text gives no detail on tags or confidence levels.",
+   "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An AI knowledge base answers only from content your business owns and has verified.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Freshworks guide says an AI knowledge base answers only from content the business owns and has verified.",
+   "url": "https://www.freshworks.com/knowledge-base/ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agent Builder supports public websites, SharePoint and OneDrive content, Teams chats and meetings, Fabric, Outlook email, embedded files, and Microsoft 365 Copilot connectors.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Agent Builder supports a defined set of knowledge source types, which categorize where knowledge comes from.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Smart Evaluator for continuous QA on AI answers",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "eGain uses Smart Evaluator for continuous quality assurance of AI answers.",
+   "url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Arbitration requires metadata that most enterprise content does not carry.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The article notes that multi-source arbitration requires metadata that most enterprise content does not carry, and that confidence thresholds depend on the agent's calibration.",
+   "url": "https://writer.com/blog/ai-agents-enterprise-intelligence-internal-knowledge/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In the seach rules when using “labels” as parameter there are amongst others the options to choose “Equals\" and “Contains”.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Zendesk help center articles can be filtered in search rules by labels using 'Equals' or 'Contains' options, indicating labels are a mechanism for scoping knowledge content, though no source/confidence labels are described.",
+   "url": "https://support.zendesk.com/hc/en-us/articles/8357749301658-Connecting-knowledge-sources-to-power-generative-replies-in-AI-agents",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Eddy AI, answers reader questions from the documentation and cites the source",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Eddy AI in Document360 cites the source documentation when answering reader questions.",
+   "url": "https://www.freshworks.com/knowledge-base/ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agent Builder doesn't support blocking general AI knowledge from your agent's responses. For stricter control over knowledge sources, use Copilot Studio.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Agent Builder does not support blocking general AI knowledge, and stricter control over knowledge sources requires Copilot Studio.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Owners, approvals, review dates, expiry, version control, audit trail",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "livepro governs content with owners, approvals, review dates, expiry, version control and an audit trail before it reaches AI agents.",
+   "url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The version history provides auditability.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Version history is described as providing auditability in a continuously improving knowledge base.",
+   "url": "https://writer.com/blog/ai-agents-enterprise-intelligence-internal-knowledge/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Keep the total reasonable because too many sources can reduce answer accuracy and increase latency.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Keeping the number of knowledge sources reasonable is recommended because too many can reduce answer accuracy and increase latency.",
+   "url": "https://support.zendesk.com/hc/en-us/articles/8357749301658-Connecting-knowledge-sources-to-power-generative-replies-in-AI-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Contradiction and duplicate detection",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Bloomfire's Synapse AI generates cited answers, and it uses contradiction and duplicate detection for governance.",
+   "url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Permissions, review, lifecycle management, duplicate detection",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Shelf offers permissions, review, lifecycle management and duplicate detection to keep content clean for AI.",
+   "url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q17"
+}

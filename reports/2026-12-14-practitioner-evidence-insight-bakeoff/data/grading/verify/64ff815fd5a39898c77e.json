@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "378167da3ea0ebe3",
+ "resolved_url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all/",
+ "url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all/",
+ "verdicts": {
+  "After one AI-assisted CNET story was cited for factual errors, the CNET Money editorial team conducted a full audit of the AI-assisted stories.": 1,
+  "CNET Money published 77 short stories using its internally designed AI engine, about 1% of the total content published on the site during the same period.": 1,
+  "CNET Money published 77 short stories using its internally designed AI engine, about 1% of the total content published on the site in the same period.": 1,
+  "CNET corrected the affected AI-assisted stories and added editors' notes explaining the changes.": 1,
+  "CNET corrected the affected stories and added an editors' note explaining what was changed. The source gives no exact share of the 77 stories that needed corrections.": 1,
+  "CNET's audit identified additional AI-assisted stories requiring correction, with a small number needing substantial correction.": 1,
+  "CNET's audit identified additional AI-assisted stories requiring correction, with a small number needing substantial correction; the source gives no exact count or percentage.": 1,
+  "Other CNET AI-assisted stories had minor issues such as incomplete company names, transposed numbers or language senior editors viewed as vague.": 1
+ },
+ "version": "insight-verify-v4"
+}

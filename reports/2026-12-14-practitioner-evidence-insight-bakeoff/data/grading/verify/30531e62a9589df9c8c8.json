@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "5011d11dd115c2ab",
+ "resolved_url": "https://edtek.ai/kb/ai-book-publishing-tools-2026/",
+ "url": "https://edtek.ai/kb/ai-book-publishing-tools-2026/",
+ "verdicts": {
+  "AI is not doing developmental editing (argument, structure, voice, pacing) well in 2026, and tools claiming to replace developmental editors have not met their claims.": 1,
+  "AI is not performing developmental editing (shaping argument, structure, voice, pacing) well in 2026; tools claiming to replace developmental editors have not met their claims.": 1,
+  "AI-assisted copy editing against house style guides dramatically reduces copy editor time per manuscript while maintaining or improving quality.": 1,
+  "AI-assisted copy editing against house style guides is reported to dramatically reduce copy editor time per manuscript while maintaining or improving quality.": 1,
+  "Across most publishers, AI assistance in production workflows (copy editing, metadata generation, index creation, translation, formatting) produces an aggregate effect of hours saved per title, consistency improvements, and faster time-to-market.": 1,
+  "Contract drafting and review with AI yields significant time savings for rights and legal teams.": 1,
+  "Marketing teams see volume capacity increase from AI without necessarily reducing headcount.": 1,
+  "Metadata and classification generation (BISAC codes, keywords, descriptions, subject tags) is now largely automated with editorial review, with equivalent quality and significant time savings.": 1,
+  "Production AI is described as the most mature AI application in publishing and the one with the clearest ROI.": 1,
+  "Production workflows (not drafting) are described as the most mature AI application in publishing and the one producing the clearest ROI.": 1,
+  "Publishers adopting AI thoughtfully tend to produce more titles at higher quality with similar staff, rather than shrinking operations.": 1,
+  "The edtek.ai survey says AI assistance across copy editing, metadata generation, index creation, translation and formatting has produced substantial aggregate gains in hours saved per title and faster time-to-market at most publishers.": 1
+ },
+ "version": "insight-verify-v4"
+}

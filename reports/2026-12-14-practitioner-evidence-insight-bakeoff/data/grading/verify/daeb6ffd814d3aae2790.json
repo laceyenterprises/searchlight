@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "8b3c6bbf29a5a25b",
+ "resolved_url": "https://knowledge.hubspot.com/reports/understand-hubspots-traffic-sources-in-the-traffic-analytics-tool",
+ "url": "https://knowledge.hubspot.com/reports/understand-hubspots-traffic-sources-in-the-traffic-analytics-tool",
+ "verdicts": {
+  "HubSpot classifies Organic social traffic as visits from social media websites or apps, for example when a visitor shares content and their followers visit it.": 1,
+  "HubSpot classifies Paid search traffic as visits from paid search campaigns such as Google AdWords.": 1,
+  "HubSpot classifies Referral traffic as visits from external sites that link to the website, and excludes visits from the user's own added site domains.": 1,
+  "HubSpot classifies traffic with no referring domain or tracking URL as Direct traffic.": 1,
+  "HubSpot counts Email marketing traffic as visits from HubSpot marketing emails or email links whose utm_campaign or source parameter contains \"email\".": 1,
+  "HubSpot's web traffic analysis tool categorizes Organic Search traffic as coming from non-paid results in known search engines such as Google, Bing, and Yahoo.": 1
+ },
+ "version": "insight-verify-v4"
+}

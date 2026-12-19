@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "f8b3b0d9ecbf9c94",
+ "resolved_url": "https://www.growtempo.com/blog/how-to-go-viral-on-linkedin",
+ "url": "https://www.growtempo.com/blog/how-to-go-viral-on-linkedin",
+ "verdicts": {
+  "Comments, more than reactions, separate top-decile posts from the rest: 72 vs 5 comments at the median, versus 235 vs 80 reactions.": 1,
+  "Engagement is highly skewed on LinkedIn: median post scored 0.40 per 1,000 followers, the 90th percentile 5.95, and the top-decile median 10.26 (about 25x the median).": 1,
+  "Growtempo's LinkedIn dataset of document posts is thin, covering only 60 posts from 13 authors, and carousels were novel during the collection period, so format findings are cautioned.": 1,
+  "Growtempo's cohort consisted of 12,988 English LinkedIn posts from 65 creators with at least 1,000 followers, scored as (reactions + 4 x comments) per 1,000 followers.": 1,
+  "In the Growtempo LinkedIn data, native video was among the features that travel with breakout (top-decile) posts.": 1,
+  "Metricool's 2026 measurement found video underperforming carousels and images, reversing its own 2025 finding.": 1
+ },
+ "version": "insight-verify-v4"
+}

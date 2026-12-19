@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "e3a057c6d2acdad4",
+ "resolved_url": "https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/automatisation-et-optimisation-des-processus/dans-le",
+ "url": "https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/automatisation-et-optimisation-des-processus/dans-le",
+ "verdicts": {
+  "After 12 months of daily use of AI automation, L'épicentre's editorial productivity increased by 40%.": 1,
+  "At L'épicentre, 80% of social media publications are now automated.": 1,
+  "L'épicentre now processes a press release in 6 to 30 minutes versus about one hour previously.": 1,
+  "L'épicentre reduced the processing time of a press release by a factor of 3, from an average of one hour to twenty minutes.": 1,
+  "L'épicentre reports more content produced and better responsiveness to news, with time freed for journalist-written added-value articles.": 1,
+  "L'épicentre's digital audience grew 30% in monthly page views, and social media interactions rose 25% in 2024.": 1,
+  "L'épicentre's newsroom receives 50 to 100 press releases daily; the automation checks editorial fit and generates a draft article that journalists only need to review and validate.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,235 @@
+{
+ "arm_id": "tavily.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 2,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 4.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   },
+   {
+    "request": {
+     "path": "/extract"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.032
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:18:52.063879Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2084,
+   "chars_kept": 2095,
+   "clip": false,
+   "page_chars_delivered": 2194,
+   "page_chars_kept": 2178,
+   "page_clip": true,
+   "page_sha256_kept": "4653f3f5f1390079b32498b6b2fe261faacb8436c179f26967654d295cb1f8a2",
+   "post_step": "fetched",
+   "published": "2025-08-20",
+   "sha256": null,
+   "sha256_kept": "739fc3c97b7104c96f7b31cc144430c813d7d46582b07ef9b4c7843642072a1d",
+   "title": "Instagram posting frequency for beauty businesses",
+   "url": "https://professionalbeauty.co.uk/instagram-posting-frequency"
+  },
+  {
+   "chars_delivered": 2009,
+   "chars_kept": 2024,
+   "clip": false,
+   "page_chars_delivered": 2259,
+   "page_chars_kept": 2231,
+   "page_clip": true,
+   "page_sha256_kept": "500c758835b73aea4d8123ae655d689dcf40a5800e6092d61f787d8a721f8f2b",
+   "post_step": "fetched",
+   "published": "2026-05-26",
+   "sha256": null,
+   "sha256_kept": "43f84cf91dbb4e0ac31368c77ce84fc3bfb92939fbbbf456ab0197c35f001931",
+   "title": "Social Media Posting Frequency vs Engagement",
+   "url": "https://www.socialinsider.io/blog/social-media-posting-frequency"
+  },
+  {
+   "chars_delivered": 2240,
+   "chars_kept": 2230,
+   "clip": true,
+   "page_chars_delivered": 2100,
+   "page_chars_kept": 2068,
+   "page_clip": true,
+   "page_sha256_kept": "77c470dc1d6ae0af7e07d71e8caf5fbfb37cbac96261c20c60156b96a935868d",
+   "post_step": "fetched",
+   "published": "2025-05-16",
+   "sha256": null,
+   "sha256_kept": "59fb2b1bb5c9e360ae5dad4ca46e6d018e7ddf1810f7428dce3bb8306cadb9b7",
+   "title": "What Predicts Engagement on LinkedIn? Engagement-Boosting Strategies for Professionals - Daniel Usera, Natalie Durham, 2025",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710"
+  },
+  {
+   "chars_delivered": 2184,
+   "chars_kept": 2201,
+   "clip": false,
+   "page_chars_delivered": 2091,
+   "page_chars_kept": 2083,
+   "page_clip": true,
+   "page_sha256_kept": "db806c17a68be38462cf7a3e9cb8b6c118895983e15d3799e4aec334984b8b17",
+   "post_step": "fetched",
+   "published": "2026-01-13",
+   "sha256": null,
+   "sha256_kept": "52cff8e3b11d42a3b51bc4208887570d298536e828dbf2a20d61f305571ba024",
+   "title": "How Often to Post on Social Media in 2026 — Data-Backed Guide",
+   "url": "https://buffer.com/resources/social-media-frequency-guide"
+  },
+  {
+   "chars_delivered": 1986,
+   "chars_kept": 1994,
+   "clip": false,
+   "page_chars_delivered": 1894,
+   "page_chars_kept": 1884,
+   "page_clip": true,
+   "page_sha256_kept": "8ddeef9a3701dac2f4556aa36573e55aeb8c97cde1928d8919c67fe7afbb0f61",
+   "post_step": "fetched",
+   "published": "2025-04-18",
+   "sha256": null,
+   "sha256_kept": "6df3e0a1ff412e748cd09952faa67fc2cc010ce2d755ca6f2fa8591b879fd252",
+   "title": "How often should a business post on social media? [2025 data]",
+   "url": "https://blog.hootsuite.com/how-often-to-post-on-social-media"
+  },
+  {
+   "chars_delivered": 2129,
+   "chars_kept": 2143,
+   "clip": false,
+   "page_chars_delivered": 2046,
+   "page_chars_kept": 2037,
+   "page_clip": true,
+   "page_sha256_kept": "44bfca728a425205fc1d6415d227c58af65eb47a005667a7d33bac6abfc885fc",
+   "post_step": "fetched",
+   "published": "2026-02-24",
+   "sha256": null,
+   "sha256_kept": "14e2f841b580d2523850feaaaa5d2a36b0ba28b395b44b43f874722f565bd5a4",
+   "title": "Social Media Posting Cadence: Why When You Post Matters as Much as What You Post",
+   "url": "https://www.gk3capital.com/insights/social-media-posting-cadence-when-to-post"
+  },
+  {
+   "chars_delivered": 143,
+   "chars_kept": 143,
+   "clip": false,
+   "page_chars_delivered": 1992,
+   "page_chars_kept": 1981,
+   "page_clip": true,
+   "page_sha256_kept": "f80a567cd3e6ca04651ef7409fe135b94625dc757f83ecd8dd5fedfe5ef0b012",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": "1963f66336e979119c99b29abb7ced50771f2fec0d1b47a0da832d0ec2fb81ec",
+   "sha256_kept": "1963f66336e979119c99b29abb7ced50771f2fec0d1b47a0da832d0ec2fb81ec",
+   "title": "How Often Should Businesses Post on Social Media? - BAW Creative",
+   "url": "https://www.bawcreative.co.uk/post/how-often-should-businesses-post-on-social-media"
+  },
+  {
+   "chars_delivered": 2375,
+   "chars_kept": 2393,
+   "clip": false,
+   "page_chars_delivered": 2114,
+   "page_chars_kept": 2113,
+   "page_clip": true,
+   "page_sha256_kept": "170c1efaf95e286ba4e3218cedc8f64b01b3f2bbbd344dd5d63f1aec5a0eedb5",
+   "post_step": "fetched",
+   "published": "2025-10-09",
+   "sha256": null,
+   "sha256_kept": "df710197eb28e81cb9a06245b51b6d3047db6e033c4a1b03b214efc24bb35091",
+   "title": "Multiple engagement by an individual on a social media post is rare: Insight from an analysis of 3.5 million Instagram user accounts and 29 user interviews - ScienceDirect",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X"
+  },
+  {
+   "chars_delivered": 157,
+   "chars_kept": 180,
+   "clip": false,
+   "page_chars_delivered": 2236,
+   "page_chars_kept": 2220,
+   "page_clip": true,
+   "page_sha256_kept": "45389a63bd59195c143b66ec62dd07f1fa54147a2eab68a3717b8eb8c465d666",
+   "post_step": "fetched",
+   "published": "2026-11-02",
+   "sha256": null,
+   "sha256_kept": "1eb8b0198b58a623dc29141754ade046d437d9861106885f2699dab0aaf73cda",
+   "title": "How Often Should Your Business Post on Social Media?",
+   "url": "https://linkcreativeco.com/how-often-should-your-business-post-on-social-media"
+  },
+  {
+   "chars_delivered": 1517,
+   "chars_kept": 1539,
+   "clip": false,
+   "page_chars_delivered": 2100,
+   "page_chars_kept": 2100,
+   "page_clip": false,
+   "page_sha256_kept": "e3e556055e1301628cf5ae335315f50a84feb27ce25d75bc40cabe1256081503",
+   "post_step": "fetched",
+   "published": "2026-03-20",
+   "sha256": null,
+   "sha256_kept": "84e591b46d4dadf829dfa74223cdead5c9d323f91f5a704cb7c81e77bb7fc3de",
+   "title": "Hermanah Pierre on Facebook: \"Who on here posts every hour? How is it working for you?\"",
+   "url": "https://www.facebook.com/groups/3868728716717515/posts/4377611125829269"
+  }
+ ],
+ "latency_ms": 4703.9,
+ "notices": null,
+ "profile_sha256": "710734f27f7dd41f21807dad61ec39058ca7063d713f233de82ff9f4fa0aa217",
+ "question_id": "Q11",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What do published analyses of professional social networks show about the relationship between posting frequency and engagement per post?",
+   "search_depth": "advanced",
+   "start_date": "2024-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search-Q11-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "d52876d226e44bfbab90532a7dbd889d",
+ "response": {
+  "chars": 20654,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:18:47.359885Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

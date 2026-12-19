@@ -1,0 +1,24 @@
+{
+ "facets": [
+  "Which conversion metrics (sign-ups, API key creation, first API call) do developer relations teams attribute to technical articles?",
+  "How do developer relations teams track engagement beyond pageviews, such as scroll depth, code copy, or tutorial completion?",
+  "What attribution methods, like UTM links or surveys, do developer relations teams use to tie technical articles to developer activation?",
+  "What frameworks or case studies describe developer relations content measurement and the limits of article metrics?"
+ ],
+ "keyword_queries": [
+  "developer relations metrics technical article conversion",
+  "DevRel measuring blog post tutorial action",
+  "developer relations content attribution API activation metrics"
+ ],
+ "model": {
+  "harness": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "reported_models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "objective": "Identify the metrics developer relations (DevRel) teams use to measure whether readers act on a technical article, such as tutorials, blog posts, or documentation. Best sources are DevRel practitioner write-ups, company engineering or developer blogs, conference talks, DevRel community resources (e.g., Developer Relations Foundation, DevRel Collective, SlashData, Orbit model), and credible case studies. Pages should name specific metrics (e.g., click-through to docs or sign-up, code snippet copy rate, API key creation, time to first API call, GitHub stars/clones, tutorial completion, UTM-attributed conversions, scroll depth, activation rate), explain how they are tracked and attributed, and discuss limitations or examples of results.",
+ "question_id": "Q10",
+ "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+ "writer_version": "writer-v3"
+}

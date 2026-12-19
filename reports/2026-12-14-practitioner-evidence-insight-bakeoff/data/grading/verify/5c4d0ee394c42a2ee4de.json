@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "b70575feab111ab4",
+ "resolved_url": "https://gtmbrigade.com/blog/linkedin-engagement-rate-benchmarks-2026/",
+ "url": "https://gtmbrigade.com/blog/linkedin-engagement-rate-benchmarks-2026/",
+ "verdicts": {
+  "For LinkedIn creators with 1,000-10,000 followers (4,812 creators), the median engagement rate is 0.74%, with p25 of 0.31%, p75 of 1.79% and p90 of 3.77%.": 1,
+  "For LinkedIn creators with 1,000-10,000 followers, the median engagement rate is 0.74%, with p25 of 0.31%, p75 of 1.79% and p90 of 3.77% (4,812 creators).": 1,
+  "For LinkedIn creators with 10,000-100,000 followers (1,809 creators), the median engagement rate is 0.24%, with p25 of 0.10%, p75 of 0.51% and p90 of 0.96%.": 1,
+  "For LinkedIn creators with 10,000-100,000 followers, the median engagement rate is 0.24%, with p25 of 0.10%, p75 of 0.51% and p90 of 0.96% (1,809 creators).": 1,
+  "For LinkedIn creators with 100,000 or more followers (97 creators), the median engagement rate is 0.20%, with p25 of 0.12%, p75 of 0.42% and p90 of 0.65%.": 1,
+  "For LinkedIn creators with 100,000 or more followers, the median engagement rate is 0.20%, with p25 of 0.12%, p75 of 0.42% and p90 of 0.65% (97 creators).": 1,
+  "For LinkedIn creators with under 1,000 followers (476 creators), the median engagement rate is 2.14%, with p25 of 0.79%, p75 of 5.43% and p90 of 10.96%.": 1,
+  "For LinkedIn creators with under 1,000 followers, the median engagement rate is 2.14%, with p25 of 0.79%, p75 of 5.43% and p90 of 10.96% (476 creators).": 1,
+  "GTM Brigade reports median 60-day engagement rates per creator of 2.14% (<1,000 followers), 0.74% (1,000–10,000), 0.24% (10,000–100,000) and 0.20% (100,000+).": 1,
+  "GTM Brigade reports medians by follower cohort rather than a single average, with LinkedIn engagement rates falling as account size grows: 2.14%, 0.74%, 0.24% and 0.20%.": 1,
+  "GTM Brigade's rate is total engagement over 60 days divided by followers, computed per creator, from 192,038 posts.": 1,
+  "In the 197,044-post LinkedIn dataset, engagement is highly concentrated: the top 1% of posts capture 35.9% of all engagement (Gini 0.823), so the study favors medians over averages.": 0,
+  "The GTM Brigade 2026 benchmark reports median LinkedIn engagement rates by follower cohort of 2.14% (under 1,000), 0.74% (1,000-10,000), 0.24% (10,000-100,000) and 0.20% (above 100,000), so engagement falls as account size grows.": 1,
+  "The GTM Brigade analysis of 197,044 LinkedIn posts found engagement highly concentrated: the top 1% of posts capture 35.9% of all engagement (Gini 0.823), so means are skewed by viral outliers.": 0
+ },
+ "version": "insight-verify-v4"
+}

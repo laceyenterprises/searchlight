@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "3f04d5e6f470c725",
+ "resolved_url": "https://antigravitylab.net/en/articles/agents/antigravity-agent-confidence-score-graduated-approval",
+ "url": "https://antigravitylab.net/en/articles/agents/antigravity-agent-confidence-score-graduated-approval",
+ "verdicts": {
+  "In the article's example thresholds, outputs scoring 0.85 or higher are auto-approved and forwarded to the next step without human involvement.": 1,
+  "In the article's example thresholds, outputs scoring below 0.55 are discarded and rerun with a different prompt.": 1,
+  "In the article's example thresholds, outputs scoring from 0.55 up to 0.85 are sent to a human review queue.": 1,
+  "The Antigravity Lab article describes a graduated approval pattern in which each agent output gets a 0-1 confidence score and is routed into one of three tiers: auto-approve, human-review, or auto-reject.": 1,
+  "The article's author argues against using token-level logprobs as the escalation signal, because they measure how likely the text is to be generated rather than whether it is correct.": 1,
+  "The article's author says graduated approval aims to concentrate human attention on outputs where judgment might split, and that the savings depend on score distribution and task mix.": 1
+ },
+ "version": "insight-verify-v4"
+}

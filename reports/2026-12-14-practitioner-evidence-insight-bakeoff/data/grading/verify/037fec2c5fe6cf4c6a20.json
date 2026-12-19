@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "40de9ef6144af36e",
+ "resolved_url": "https://terriblesoftware.org/2025/12/29/a-year-of-writing-for-myself-that-230000-people-read/",
+ "url": "https://terriblesoftware.org/2025/12/29/a-year-of-writing-for-myself-that-230000-people-read/",
+ "verdicts": {
+  "\"The Hidden Cost of AI Coding\" went viral in April, hit #1 on Hacker News, and caused a traffic spike for the blog.": 1,
+  "The Terrible Software blog had more than 230,000 unique visitors in its first year.": 1,
+  "The post \"Stop Avoiding Politics\" received over 40,000 views.": 1,
+  "The post \"The 7 Most Influential Papers in Computer Science History\" received over 32,000 views.": 1,
+  "The post \"The Management Skill Nobody Talks About\" received over 35,000 views.": 1,
+  "The post \"What Actually Makes You Senior\" received over 40,000 views and went viral on both Hacker News and Reddit.": 1,
+  "The post \"Your Strengths Are Your Weaknesses\" received over 22,000 views.": 1
+ },
+ "version": "insight-verify-v4"
+}

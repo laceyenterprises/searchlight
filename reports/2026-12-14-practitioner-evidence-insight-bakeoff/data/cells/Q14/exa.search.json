@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "search": {
+       "neural": 0.007
+      },
+      "total": 0.007
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.007
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:33:00.202756Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 7704,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-12-09",
+   "sha256": null,
+   "sha256_kept": "4ea48d16e9ad552897e6c01edbc85665dabd93c8884bb42fbca57e155619ec2b",
+   "title": "LinkedIn Engagement Benchmarks 2026: Median Data From 100,000 Posts",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/"
+  },
+  {
+   "chars_delivered": 6718,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-11",
+   "sha256": null,
+   "sha256_kept": "800d1dc44f2815311d6a2d49ff23f35267709fcb62c93f1ff34fc8d0ad3960d5",
+   "title": "LinkedIn Engagement Is Up 12.6% Year-over-Year — Here's What That Means for Creators | SociaVault Blog | SociaVault",
+   "url": "https://sociavault.com/blog/linkedin-engagement-rate-fastest-growing-platform-2026"
+  },
+  {
+   "chars_delivered": 7752,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-24",
+   "sha256": null,
+   "sha256_kept": "377e04cbe6130290263b77b4a5357f09500d2e548fc23b4dca5377ba2bf1792f",
+   "title": "What actually works on LinkedIn? Numbers behind real reach, June 2026 | Haamu.io",
+   "url": "https://www.haamu.io/insights/what-works-on-linkedin-june-2026"
+  },
+  {
+   "chars_delivered": 6251,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-10",
+   "sha256": null,
+   "sha256_kept": "91bc0779cf78720dd7e717790652fb8e7854416170f14f4c5fcec25f0ef83442",
+   "title": "LinkedIn engagement benchmarks by company size and deal type · SocialNexis",
+   "url": "https://socialnexis.com/guides/linkedin-engagement-b2b-segment-benchmarks"
+  },
+  {
+   "chars_delivered": 9961,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-05",
+   "sha256": null,
+   "sha256_kept": "4ee6671c74728eae328860c5f350c878c662b77db8b2c0630d0a745da2277a6c",
+   "title": "Average Engagement Rate on LinkedIn: 0.39% (2026 Data)",
+   "url": "https://magicpost.in/blog/average-engagement-rate-on-linkedin"
+  },
+  {
+   "chars_delivered": 6889,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-28",
+   "sha256": null,
+   "sha256_kept": "fab911f081ea65f92c6cd39378b4beca07e0d2a0a524146dfb82e62f328891aa",
+   "title": "Does Follower Count Still Matter on LinkedIn in 2026?",
+   "url": "https://cccrafts.ai/blog/does-follower-count-still-matter-linkedin-2026"
+  },
+  {
+   "chars_delivered": 6256,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-01-08",
+   "sha256": null,
+   "sha256_kept": "b218d5386ba9e5ee12efc67e9cfdd47d85280ad2d0ad2c8a3df85b2f141c8674",
+   "title": "What is a Good Engagement Rate on LinkedIn? A Data-Driven Analysis - Favikon",
+   "url": "https://www.favikon.com/blog/what-is-a-good-engagement-rate-on-linkedin-a-data-driven-analysis"
+  },
+  {
+   "chars_delivered": 7858,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-07",
+   "sha256": null,
+   "sha256_kept": "f2fc650fa8e5803980d2b1a37b478f65aa4c7ee6d62fcad8d1aec917512af2b4",
+   "title": "B2B LinkedIn benchmark report Q1 2026 | Oktopost",
+   "url": "https://www.oktopost.com/linkedin-benchmark-report/"
+  },
+  {
+   "chars_delivered": 6253,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-05",
+   "sha256": null,
+   "sha256_kept": "2d11a10e840f03b0ad8aa32faeab2f5f39cc11fb760743c808d343a715324dba",
+   "title": "LinkedIn benchmarks by industry: April 2026 data — Oktopost",
+   "url": "https://www.oktopost.com/blog/linkedin-benchmarks-by-industry-april-2026/"
+  },
+  {
+   "chars_delivered": 6353,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-16",
+   "sha256": null,
+   "sha256_kept": "dbe7dbc92620e2d391d323ae88bea71641aec6ca23901a69af575ce21c9504f9",
+   "title": "LinkedIn Organic Benchmarks 2026",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin"
+  }
+ ],
+ "latency_ms": 1406.3,
+ "notices": null,
+ "profile_sha256": "80bc527984bc4ad61c5d872777fcdc4232061bec05f3ea4eb22bef1892a5ed1e",
+ "question_id": "Q14",
+ "request": {
+  "body": {
+   "contents": {
+    "highlights": {
+     "dynamic": true
+    },
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "query": "What engagement rates do published benchmarks for organic posts on professional social networks report by account size?",
+   "startPublishedDate": "2024-12-14T00:00:00.000Z",
+   "type": "auto"
+  },
+  "headers": {
+   "Exa-Beta": "dynamic-highlights-2026-08-28",
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "e8549e66b48f4f9db4415a39b3787237",
+ "response": {
+  "chars": 78415,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:32:58.796432Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

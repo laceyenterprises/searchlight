@@ -1,0 +1,25 @@
+{
+ "capture": "captured",
+ "digest": "63c129be69b2ceb1",
+ "resolved_url": "https://ryanjpeterson.com/insights/engineering-blog-signal",
+ "url": "https://ryanjpeterson.com/insights/engineering-blog-signal",
+ "verdicts": {
+  "A healthy engineering blog at a target above 100 engineers is expected to show many authors; Stripe's blog rotates across roughly 30 distinct authors per year.": 1,
+  "After Heroku's cadence dropped, its blog shifted from named technical authorship to anonymous corporate updates.": 1,
+  "Engineering blogs that were quarterly or more frequent for years and then slow or stop in the trailing 6 to 12 months show a pattern recurring across targets in a deal process.": 1,
+  "The RJP article advises weighting the trailing 24 months of blog cadence in a pre-LOI read, because the slowdown is more informative as an inflection than as a steady state.": 1,
+  "The RJP article attributes engineering blog slowdowns around acquisitions to leaders' lost writing time, not to deliberate concealment. It reports nothing about readership.": 1,
+  "The RJP article gives one to three operational pieces per year as a believable publishing rate for a 200-engineer organization, and reads that rate as a sign of internal review discipline.": 1,
+  "The RJP article says blogs that were quarterly or more frequent for years and then slowed or stopped in the trailing 6 to 12 months show a pattern that recurs across targets in a deal process.": 1,
+  "The RJP article says the Heroku blog's cadence fell from monthly in 2013-2015 to fewer than four posts per year by 2018, with named technical authorship giving way to anonymous corporate updates; it presents this as a cadence change, not a readership outcome.": 1,
+  "The source attributes engineering blog slowdowns to leaders' diverted attention during deals, with writers noticing the loss of writing time, rather than to reader response.": 0,
+  "The source attributes slowing blog cadence to engineering leaders' attention being absorbed by deal demands, not to deliberate concealment. It offers no readership figures.": 1,
+  "The source describes Heroku's engineering blog cadence falling from monthly posts in 2013-2015 to fewer than four posts per year by 2018, after the December 2010 Salesforce close; it reports blog output, not readership.": 1,
+  "The source describes the Heroku blog's cadence falling from monthly posts in 2013-2015 to fewer than four posts per year by 2018, with a shift from named technical authorship to anonymous corporate updates. It reports no readership data.": 1,
+  "The source recommends weighting 24 months of cadence in a pre-LOI read, since the slowdown is more informative as an inflection than as a steady state.": 1,
+  "The source says engineering blogs that publish quarterly or more often for years and then visibly slow or stop in the trailing 6 to 12 months show a pattern recurring across targets in a deal process. This is a diagnostic signal, not a readership finding.": 1,
+  "The source says healthy engineering blogs at targets above 100 engineers show many authors, citing Stripe at roughly 30 distinct authors per year and Netflix Tech Blog at 40-plus.": 1,
+  "The source says that when a 40-engineer SaaS founder who wrote 18 of 20 trailing posts leaves after close, the blog goes quiet. It gives no readership impact.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search.deep",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "total": 0.012
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.012
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:43:31.717046Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6840,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-16",
+   "sha256": null,
+   "sha256_kept": "9a395066fbe72247d5025bd9729ef6728b7c8f3d1697ad8336d4d73cd2c207a0",
+   "title": "GROOM: Gated Refresh of Organizational Memory — BeConfident Labs",
+   "url": "https://labs.beconfident.app/papers/groom"
+  },
+  {
+   "chars_delivered": 6256,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-18",
+   "sha256": null,
+   "sha256_kept": "3a9078b0e0b5ff51aee1fae510e7f01e50cd6ab332782105653d7045b3bbaf82",
+   "title": "GROOM: Gated Refresh of Organizational Memory — BeConfident Labs",
+   "url": "https://labs.beconfident.app/papers/introducing-groom"
+  },
+  {
+   "chars_delivered": 7714,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-01-16",
+   "sha256": null,
+   "sha256_kept": "7e9712fc6fad978ad740932643078760e0f894e8e5fdabe8038027d56dbe3469",
+   "title": "Supporting metadata for extracted memories · mem0ai/mem0 · Discussion #3917 · GitHub",
+   "url": "https://github.com/mem0ai/mem0/discussions/3917"
+  },
+  {
+   "chars_delivered": 9377,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-22",
+   "sha256": null,
+   "sha256_kept": "644b8b9e8bbce88b2b93019f9f7b3a1c358371c7f49cd71393690a45669b9f44",
+   "title": "Bedrock Knowledge Base on S3 Vectors for a 480-file team knowledge repo: what it cost, what it found, what it did not | AWS Builder Center",
+   "url": "https://builder.aws.com/content/3MH9xiK6RZiVAzI4W6bWX7by0W6/bedrock-knowledge-base-on-s3-vectors-for-a-480-file-team-knowledge-repo-what-it-cost-what-it-found-what-it-did-not"
+  },
+  {
+   "chars_delivered": 11035,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-06",
+   "sha256": null,
+   "sha256_kept": "d01a94d48b2721b92e3f292b710ac1a3a1be56bc7d070c94293e87c1bd64f8ee",
+   "title": "Scaling agent context with knowledge graphs on Snowflake | Capital One Software",
+   "url": "https://www.capitalone.com/software/blog/scaling-agent-context-snowflake-knowledge-graphs/"
+  },
+  {
+   "chars_delivered": 7365,
+   "chars_kept": 5959,
+   "clip": true,
+   "published": "2026-11-19",
+   "sha256": null,
+   "sha256_kept": "1ab04869244f3ae2e6e5089c79a95a7139409b4806d3e7c0bf3f4506c8f2b139",
+   "title": "The accuracy promise | Agent Memory | SurrealDB Docs",
+   "url": "https://surrealdb.com/docs/agent-memory/welcome/accuracy-promise"
+  },
+  {
+   "chars_delivered": 7944,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-19",
+   "sha256": null,
+   "sha256_kept": "79edc4d6e2a96d1247bc83e27e4144ef56a86cb3d44b7b46280e194d17bd5980",
+   "title": "Glossary | Agent Memory | SurrealDB Docs",
+   "url": "https://surrealdb.com/docs/agent-memory/reference/glossary"
+  },
+  {
+   "chars_delivered": 12444,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-31",
+   "sha256": null,
+   "sha256_kept": "8be50f0ba237893748ddcf09c460c85a12774813fe82bfd6e4a5c0b93781fee1",
+   "title": "A Format for Describing Trust Signals in Agent Knowledge - OKF v0.2",
+   "url": "https://zenn.dev/suwash/articles/okf-v02-trust-signals_20260726?locale=en"
+  },
+  {
+   "chars_delivered": 7678,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-25",
+   "sha256": null,
+   "sha256_kept": "608671b64c00b4e347fafe807572192f2c8637784964c18ed9c9cda74e56f001",
+   "title": "Building Self-Correcting Memory in OpenWiki",
+   "url": "https://www.langchain.com/blog/self-correcting-memory-openwiki"
+  },
+  {
+   "chars_delivered": 8597,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-08-05",
+   "sha256": null,
+   "sha256_kept": "f0b43ae9733d0326081a78b2cf8dd4d896bec888f344f4873975a3a97e09ecaa",
+   "title": "Why Your Coding Agent Keeps Hallucinating (And How OKF Fixes It) — WPS",
+   "url": "https://www.worldprogramming.org/posts/why-your-coding-agent-keeps-hallucinating-and-how-okf-fixes-it-wi5b67"
+  }
+ ],
+ "latency_ms": 7578.7,
+ "notices": null,
+ "profile_sha256": "18b3a08c0d3ea8b8458af3dfaf52d4ddf05df3830027d11280525958d79f414d",
+ "question_id": "Q17",
+ "request": {
+  "body": {
+   "additionalQueries": [
+    "AI agent knowledge base provenance confidence tags",
+    "RAG metadata source confidence level labels",
+    "agent memory entries source trust score metadata"
+   ],
+   "contents": {
+    "highlights": true,
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "objective": "Identify what metadata tags, labels, or fields teams have used to indicate the source or confidence level of knowledge-base entries (documents, chunks, memories) supplied to AI agents, such as in RAG pipelines, agent memory stores, and enterprise knowledge bases. Prioritize primary sources and credible reporting: engineering blogs, official documentation (vector databases, agent frameworks, knowledge management tools), technical write-ups, and open-source repositories. Pages should contain concrete tag or field names (e.g., source, provenance, confidence score, verified, trust level, last_reviewed), example schemas or prompts, and how agents use these tags to weigh or cite information.",
+   "query": "What tags have teams used to show the source or confidence level of knowledge-base entries supplied to AI agents?",
+   "startPublishedDate": "2025-12-14T00:00:00.000Z",
+   "type": "deep"
+  },
+  "headers": {
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "017289eb94394f46947b348c58bce2ad",
+ "response": {
+  "chars": 93840,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:43:24.138279Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

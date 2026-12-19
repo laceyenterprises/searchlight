@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "fa04efb9d1aaca41",
+ "resolved_url": "https://www.vocion.ai/blog/deploy-ai-agents-production-human-approval",
+ "url": "https://www.vocion.ai/blog/deploy-ai-agents-production-human-approval",
+ "verdicts": {
+  "Vocion documents five approval insertion points: an approve step, an ask step, a requiresApproval skill, a per-action confidence rule, and a mission-autonomy policy.": 1,
+  "Vocion identifies queue latency, reviewer fatigue, threshold creep, and quietly unread queues as failure modes.": 1,
+  "Vocion's example auto-approves a CRM update above 0.95 confidence but sets 0.99 for email sending and leaves email auto-approval disabled.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "8fa5259a3b4beac3",
+ "resolved_url": "https://arxiv.org/html/2410.08411v1",
+ "url": "https://arxiv.org/html/2410.08411v1",
+ "verdicts": {
+  "A prior survey of 205 CS students and developers found that straightforward tasks favored written tutorials and documentation, while complex tasks favored combined visual and auditory resources.": 1,
+  "A study comparing video and text tutorials found learners relied on text tutorials for quick information retrieval, though they preferred video for new content when both were available.": 1,
+  "API documentation, a written resource, ranked low for learning new technologies with an average rank of 4.03 (4.47 for learning skills), and was seen as a specialized reference tool.": 1,
+  "In a survey of software developers and CS students, written tutorials had an average rank of 3.60 for learning new software development skills, 3.34 for learning new technologies, and 4.14 for issue resolution.": 0,
+  "Only 8% of respondents ranked written tutorials first when learning a new technology, while 58% ranked video tutorials first, and 31% ranked written tutorials second.": 0,
+  "Written tutorials showed a fairly uniform rank distribution for learning skills, with the highest concentration (21%) at fourth rank, indicating moderate preference.": 1
+ },
+ "version": "insight-verify-v4"
+}

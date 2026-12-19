@@ -1,0 +1,13 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "51541a491103be71",
+ "resolved_url": "https://www.youtube.com/watch",
+ "url": "https://www.youtube.com/watch?v=M79aiiXwskg",
+ "verdicts": {
+  "An audit of CNET's AI-written financial advice articles found that 41 of the 77 pieces required significant corrections (about 53%).": null,
+  "CNET ended its AI writing practice after the audit and called it a failed \"test\".": null,
+  "CNET published 77 AI-written financial advice articles between November and January, and an audit found the majority contained factual errors, serious omissions and plagiarized content.": null,
+  "The CNET articles were outlined by human staff and checked by editors before publication, but the editorial team failed to catch and correct the errors.": null
+ },
+ "version": "insight-verify-v4"
+}

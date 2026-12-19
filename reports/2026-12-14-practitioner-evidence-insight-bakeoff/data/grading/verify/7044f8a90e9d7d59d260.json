@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "429b3d9e63b331a8",
+ "resolved_url": "https://www.rappler.com/about/policy-generative-artificial-intelligence/",
+ "url": "https://www.rappler.com/about/policy-generative-artificial-intelligence/",
+ "verdicts": {
+  "Rappler makes it an absolute prohibition for AI to approve or autonomously publish content, requiring human review before publication.": 1,
+  "Rappler requires all facts and citations to be cross-referenced against reputable, human-verified sources.": 1,
+  "Rappler requires line-by-line native-speaking-editor review for static translated reports.": 1
+ },
+ "version": "insight-verify-v4"
+}

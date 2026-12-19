@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "b072be5b8f002fc3",
+ "resolved_url": "https://arxiv.org/html/2606.29914v1",
+ "url": "https://arxiv.org/html/2606.29914v1",
+ "verdicts": {
+  "On Claude Sonnet (n=300), RAG scored 44.7% versus 14.0% for full context, so retrieval beat full context by about 31 percentage points.": 1,
+  "On GPT-4o-mini, verbatim RAG with MiniLM embeddings (47.2%) scored 2.6pp below full-context prompting (49.8%), a difference that was not statistically significant (p=0.34).": 1,
+  "On GPT-4o-mini, verbatim RAG with cloud embeddings reached 53.4%, significantly outperforming MiniLM-based RAG (p=0.004) and numerically exceeding full context, though not significantly (p=0.18).": 1,
+  "On Gemini 2.5 Flash (n=100), full context (70%) beat RAG (56%) by 14 percentage points, the opposite direction from Sonnet.": 1,
+  "Sonnet's weak full-context result was largely due to explicit refusals: 63% (188/300) of its full-context errors said the information wasn't in the conversation, even though the answer was in the 115K-token context.": 1,
+  "The same RAG-versus-full-context comparison gave three different conclusions depending on the answer model: indistinguishable on GPT-4o-mini, full context ahead on Gemini Flash, and retrieval ahead on Sonnet.": 1
+ },
+ "version": "insight-verify-v4"
+}

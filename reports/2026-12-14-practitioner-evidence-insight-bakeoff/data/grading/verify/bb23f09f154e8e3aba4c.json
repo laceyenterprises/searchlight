@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "2727f567bc209e28",
+ "resolved_url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+ "url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+ "verdicts": {
+  "A holdout group design randomly splits an eligible audience so one group gets the AI agent's actions and the other (the holdout) gets business-as-usual messaging, human-run outreach, or nothing; the outcome gap is the incremental lift.": 1,
+  "An arXiv study of agentic personalisation used randomised controlled trial data over 11 months, assigning users to the agentic system or to a holdout control group receiving the platform's standard messaging.": 1,
+  "For agents that buy media or shift spend, geography-based treatment and control groups are often preferred over user-level randomization because people see ads across devices; for individual-messaging agents (CRM, outreach, support), user-level randomization is usually cleanest.": 1,
+  "In the 8.8-million-user study, autonomous agents sustained about a 57% lift in notification clicks during the passive period, and lift dampened by about 15% for overall engagement when humans stepped back.": 1,
+  "In the 8.8-million-user study, the same control group was kept across a human-managed phase and a later autonomous phase.": 1,
+  "In the arXiv study, autonomous agents sustained roughly 57% lift in notification clicks in the passive period, with lift dampening by about 15% for overall engagement and 26% for days with intent and conversion events per user when humans stepped back.": 1,
+  "The arXiv study kept a persistent holdout across both an active human-management phase and a later passive autonomous phase, allowing comparison of agent performance with and without human oversight.": 1,
+  "The arXiv trial covered roughly 8.8 million users, split 90-10 between the agentic system and business-as-usual (holdout was the smaller share).": 1,
+  "The influencers-time page describes a randomized holdout in which the treatment arm gets the agent's actions and the holdout gets business-as-usual messaging, human outreach, or nothing; the outcome gap is the incremental lift.": 1,
+  "The influencers-time page distinguishes A/B tests (two active treatments) from holdouts (agent versus no treatment or the existing baseline).": 1,
+  "The influencers-time page recommends geo-based holdouts for media-buying agents, citing Google's Meridian guidance on matching regions.": 1,
+  "The influencers-time page reports a study of about 8.8 million users split 90/10 between an agentic system and business-as-usual messaging, covering 11 months of data.": 1,
+  "The influencers-time page says agents can target people who would have acted anyway, and last-touch attribution credits the agent, producing flattering dashboards.": 1,
+  "The influencers-time page warns that if the party being measured controls the holdout, it is not a real test.": 1
+ },
+ "version": "insight-verify-v4"
+}

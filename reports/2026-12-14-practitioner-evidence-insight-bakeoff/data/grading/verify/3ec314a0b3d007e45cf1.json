@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "cd7fbc3c54c4ea0f",
+ "resolved_url": "https://www.bland.ai/blog/benefits-of-ai-in-customer-support",
+ "url": "https://www.bland.ai/blog/benefits-of-ai-in-customer-support",
+ "verdicts": {
+  "An Enterprise AI Report (2024), quoted by Bland AI, says AI-powered customer service can reduce operational costs by up to 40% while maintaining 24/7 availability.": 1,
+  "At 50% automation, operational costs drop approximately 35% based on real deployments.": 1,
+  "Bland AI claims that quick acknowledgment reduces duplicate tickets, phone calls and social media escalations, lowering total contact volume.": 1,
+  "Bland AI reports that teams using voice AI see average phone wait times drop to under 40 seconds while providing 24/7 support.": 1,
+  "Bland AI states that AI response time is under 30 seconds, while human response time ranges from 2 to 18 minutes depending on queue length (across 1,000 daily questions).": 1,
+  "Bland AI states that at 70% automation, blended first-response time falls to 3–4 minutes, versus 7–8 minutes at 30% automation (across 1,000 daily questions).": 1,
+  "Conversational AI platforms reduce response times from hours to seconds by automating repetitive questions.": 1,
+  "Customers who receive immediate acknowledgment from AI submit fewer duplicate tickets and rarely escalate, reducing total contact volume.": 1,
+  "Filtering routine tickets with AI keeps queues manageable, improving human response times.": 1,
+  "Pylon's 2025 research reportedly found AI can handle 80% of routine customer inquiries without human involvement.": 1,
+  "Teams using voice AI report average wait times dropping to under 40 seconds, with 24/7 support.": 1,
+  "The Bland AI blog states AI response times sit under 30 seconds, while human support teams average 2 to 18 minutes depending on queue depth.": 1
+ },
+ "version": "insight-verify-v4"
+}

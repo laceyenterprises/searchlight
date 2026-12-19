@@ -1,0 +1,277 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "cell_sha": "7174824fb5a71ae0",
+ "claims": [
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the posts had an average of 121 reactions with a median of 10.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The LinkedIn study found that posts averaged 121 reactions but a median of only 10, indicating a highly skewed distribution of engagement per post.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Lu et al. (2023) discussed the impact of posting frequency on follower\"s impressions (which is the potential views of followers multiplied by the number of posts)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Lu et al. (2023) examined the impact of posting frequency on followers' impressions, defined as the potential views of followers multiplied by the number of posts.",
+   "url": "https://www.researchgate.net/publication/382070313_The_Influence_of_Posting_Frequency_Content_Quality_and_Interaction_with_Customers_on_Social_Media_on_Customer_Loyalty_in_a_Start-up_Business",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "moving from 1 post to 2–5 posts per week is the real turning point**, where LinkedIn starts distributing your content more widely and rewarding you with stronger performance per post",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Buffer's LinkedIn data shows that moving from 1 post to 2–5 posts per week is the key turning point, where LinkedIn starts distributing content more widely and rewarding it with stronger performance per post.",
+   "url": "https://buffer.com/resources/social-media-frequency-guide/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The model shows that posting 1-2 times per week gains channels an average of around 8 additional followers compared to weeks in which they don’t post at all.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In the posting-frequency analysis, the fixed effects regression found that channels posting 1-2 times per week gained about 8 additional followers compared with weeks in which they did not post.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/posting-frequency-eda/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "According to LinkedIn, Images typically result in a 2x higher comment rate",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "According to LinkedIn, images typically result in a 2x higher comment rate on LinkedIn compared with posts without them.",
+   "url": "https://www.smartinsights.com/social-media-marketing/social-media-strategy/new-global-social-media-research/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Instagram Reels: 1–3 times per month",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Missouri Extension social media primer recommends posting to Instagram Reels 1–3 times per month for audience building and engagement fostering.",
+   "url": "https://extension.missouri.edu/publications/g6225",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Multiple engagement by an individual on a social media post is rare: Insight from an analysis of 3.5 million Instagram user accounts and 29 user interviews",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source's title states that multiple engagement by an individual on a social media post is rare, based on an analysis of 3.5 million Instagram user accounts and 29 user interviews.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn itself says companies that post weekly see a 2x life in content engagement.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "LinkedIn states that companies that post weekly see a 2x lift in content engagement.",
+   "url": "https://blog.hootsuite.com/how-often-to-post-on-social-media/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posting frequency is also shown to have a positive effect with a regression coefficient value of 0.30 (p>0.05), although the effect is not as significant as visual content.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Fatadona et al. (GCBME 2024) study on social media brand engagement reported a positive regression coefficient of 0.30 for posting frequency, though the effect was weaker than that of visual content and the reported p-value (p>0.05) indicates it was not statistically significant.",
+   "url": "https://www.atlantis-press.com/proceedings/gcbme-24/126015690",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "There were 6.7 comments per post on average, but more than half had 0.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "On the LinkedIn posts studied, comments averaged 6.7 per post, yet more than half of posts received none.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "it was suggested that firms that post multiple times a day enhance the impact on followers",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Lu et al. (2023) suggested that firms posting multiple times a day enhance their impact on followers.",
+   "url": "https://www.researchgate.net/publication/382070313_The_Influence_of_Posting_Frequency_Content_Quality_and_Interaction_with_Customers_on_Social_Media_on_Customer_Loyalty_in_a_Start-up_Business",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "11+ posts unlock the biggest gains of all — nearly triple the engagements per post compared to once a week.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "On LinkedIn, posting 11+ times per week yields the biggest gains, with nearly triple the engagements per post compared to posting once a week.",
+   "url": "https://buffer.com/resources/social-media-frequency-guide/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Channels posting 10+ times per week see the largest follower growth, adding an average of 32 additional followers compared to weeks with no posts.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The analysis reports that channels posting 10+ times per week see the largest follower growth, averaging 32 additional followers compared to weeks with no posts.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/posting-frequency-eda/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Video gets 5x more engagement on LinkedIn",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "According to LinkedIn, video gets 5x more engagement on LinkedIn.",
+   "url": "https://www.smartinsights.com/social-media-marketing/social-media-strategy/new-global-social-media-research/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TikTok: 1–3 times per month",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Missouri Extension social media primer recommends posting to TikTok 1–3 times per month for audience building and engagement fostering.",
+   "url": "https://extension.missouri.edu/publications/g6225",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Reposts were more frequent than comments, with a mean of 12.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Reposts were more frequent than comments on LinkedIn posts, averaging 12 per post.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "applied on Twitter, regular tweets are noted to increase shares and engagement.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "On Twitter, regular tweets are noted to increase shares and engagement.",
+   "url": "https://www.researchgate.net/publication/382070313_The_Influence_of_Posting_Frequency_Content_Quality_and_Interaction_with_Customers_on_Social_Media_on_Customer_Loyalty_in_a_Start-up_Business",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "6–10 posts per week push reach and engagement higher",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "On LinkedIn, posting 6–10 times per week pushes reach and engagement higher than the 2–5 posts per week level.",
+   "url": "https://buffer.com/resources/social-media-frequency-guide/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it’s only up to a certain point, around 50% of weeks. After a profile posts in at least 50% of eligible weeks the median engagement rates even seem to decline.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "For several platforms, the proportion of weeks with posts correlates positively with median engagement rate only up to about 50% of weeks; beyond that, median engagement rates appear to decline.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/posting-frequency-eda/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Live Video gets 24x more.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "According to LinkedIn, live video gets 24x more engagement on LinkedIn.",
+   "url": "https://www.smartinsights.com/social-media-marketing/social-media-strategy/new-global-social-media-research/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "YouTube: At least once per month",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Missouri Extension social media primer recommends posting to YouTube at least once per month for audience building and engagement fostering.",
+   "url": "https://extension.missouri.edu/publications/g6225",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "tags in LinkedIn posts substantially increased the expected number of reactions by 15%.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Tags in LinkedIn posts were associated with a 15% increase in expected reactions, but tags were used infrequently (mean and median below 1 per post).",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Our analysis of more than 100,000 Buffer users found that regular posting means 5x more engagement.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Buffer's analysis of more than 100,000 users found that regular posting is associated with 5x more engagement.",
+   "url": "https://buffer.com/resources/social-media-frequency-guide/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there is a penalty for not posting, and a strong positive correlation between the number of posts sent in a given week and the number of followers gained.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The analysis found a strong positive correlation between the number of posts sent in a week and followers gained, with a penalty for not posting.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/posting-frequency-eda/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "| Followers | 1.00 | .000 | 6.56 | 0.000",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Follower count was a statistically significant predictor of comments on LinkedIn posts, with an incidence rate ratio of about 1.00 (a very small effect per follower).",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While the optimal frequency varies by platform and audience, the data clearly shows that more active channels outperform less active ones.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The analysis concludes that more active channels outperform less active ones, while noting that the optimal frequency varies by platform and audience.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/posting-frequency-eda/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "a post that receives more impressions gets more likes, which leads to higher follower counts and therefore more impressions.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Prior research cited in the study suggests a cyclical relationship in which more impressions lead to more likes, more followers, and therefore more impressions.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "where tenure_days >= 84 -- started posting at least 12 weeks ago\n        and total_posts >= 20",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The engagement analysis excluded Pinterest, TikTok and YouTube and only included profiles with at least 12 weeks of tenure and 20 posts.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/posting-frequency-eda/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "| Age of post | 0.994 | .000 | −20.34 | 0.000",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Post age was a significant negative predictor of reposts (IRR 0.994), while hashtags and tags were not significant predictors of reposts.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Each post was on LinkedIn for different durations, allowing some posts more time to attract engagement than others.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The study's excerpt does not report a direct test of posting frequency against per-post engagement; it notes that posts were on LinkedIn for different durations, giving some more time to attract engagement.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q11"
+}

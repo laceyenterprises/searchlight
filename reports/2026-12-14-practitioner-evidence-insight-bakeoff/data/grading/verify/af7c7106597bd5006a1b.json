@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "7448c59937cc380b",
+ "resolved_url": "https://arxiv.org/html/2608.00824v1",
+ "url": "https://arxiv.org/html/2608.00824v1",
+ "verdicts": {
+  "A private Markdown pipeline with heading splits, similarity merging and heading trail prefixes raised MRR@5 from 0.374 to 0.463 (+23.8%) across 1,600 queries.": 1,
+  "Fixed-threshold splitting in the production Markdown knowledge base produced 272 garbage chunks and 31% duplication, systematically polluting retrieval, which motivated structure-aware splitting.": 1,
+  "Four of five query categories improved with the pipeline, and only the adversarial distractor category degraded slightly.": 1,
+  "In Yang's study the individual contribution of the heading split was not measured, and the query set and annotations are not publicly released.": 1,
+  "In Yang's study, removing the heading path changed the first result for 86.9% of queries, and LLM judge agreement dropped from Cohen's κ 0.45 to 0.04.": 1,
+  "On the answerable subset (n=563), the pipeline raised MRR@5 from 0.828 to 0.925 (+11.7%).": 1,
+  "Removing the title-chain prefix changes the top-1 retrieval result in 86.9% of queries, so the prefix restructures retrieval rather than decorating it.": 1,
+  "The header-split stage splits on ##-level document structure rather than character counts.": 1,
+  "The reported gains come from the full pipeline, not from header splitting alone, and the pipeline needs no additional LLM calls because the title chain reuses the document's header hierarchy.": 1,
+  "The three-stage chunking pipeline (header-split, semantic merge, title-chain prefixing) raised MRR@5 from 0.374 to 0.463 (+23.8%) on the full 1600-query evaluation set.": 1
+ },
+ "version": "insight-verify-v4"
+}

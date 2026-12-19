@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "05d6fc3f3d86377c",
+ "resolved_url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics/",
+ "url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics",
+ "verdicts": {
+  "A copy_code_sample event, set up by adding a click event to copy buttons on code blocks, signals intent to test the code in a local environment.": 1,
+  "Documentation path depth and scroll depth can be tracked as events in Google Analytics, Plausible, or PostHog, and indicate exploration into workflow understanding.": 1,
+  "GitHub Insights Traffic clone counts and referrers, reviewed weekly, signal preparation for hands-on evaluation.": 1,
+  "Hackmamba lists code sample copy events, where a developer copies example snippets, as a signal of engagement with technical content.": 1,
+  "Hackmamba lists documentation depth of navigation, where a developer moves beyond the landing page, as a signal of developer engagement with technical content.": 1,
+  "Hackmamba lists starter repo clones, where a developer downloads or forks an example project, as an engagement signal.": 1
+ },
+ "version": "insight-verify-v4"
+}

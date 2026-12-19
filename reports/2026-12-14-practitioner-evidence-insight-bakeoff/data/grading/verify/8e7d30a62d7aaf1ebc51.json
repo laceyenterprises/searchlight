@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "7625df66af98e786",
+ "resolved_url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents/",
+ "url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents",
+ "verdicts": {
+  "In live agent use cases such as fraud detection or content moderation, delayed updates can let malicious activity through before the system catches up, which makes timely refreshes important.": 1,
+  "Incremental updates to standard GraphRAG exist, but adding new content can change community structure enough that much of the index is recomputed, and these approaches are lossy and still need periodic full re-indexing.": 1,
+  "Redis Data Integration uses change data capture to sync data from relational databases, warehouses, and document stores into Redis in near real time, in place of periodic rebuilds that leave batch-indexed graphs stale.": 1,
+  "Redis recommends change data capture and incremental, near-real-time updates, rather than periodic rebuilds, as the fix for keeping knowledge graph entities fresh as source data changes.": 1,
+  "Semantic similarity does not prioritize time, so a deprecated API reference's embedding can score as highly as a current one, which is why freshness problems fail silently.": 1,
+  "Stale graph failures in knowledge graph RAG deployments do not appear in error logs, so agents reason over outdated facts without any signal that a refresh is needed.": 1,
+  "Staleness windows in knowledge graph RAG scale with the indexing architecture; a nightly batch can leave the graph hours behind, and the window widens as document volume and churn grow.": 1
+ },
+ "version": "insight-verify-v4"
+}

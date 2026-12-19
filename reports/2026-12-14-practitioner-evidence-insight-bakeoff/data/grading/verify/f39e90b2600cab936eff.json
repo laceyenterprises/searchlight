@@ -1,0 +1,13 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "fd047b5e05bd7c46",
+ "resolved_url": "https://ligosocial.com/research/state-of-linkedin-2026",
+ "url": "https://ligosocial.com/research/state-of-linkedin-2026#formats",
+ "verdicts": {
+  "LigoSocial estimated a link preview card was associated with −15% engagement versus text, while a URL in the body was −4% with an interval including zero.": null,
+  "LigoSocial found documents earned 8.4 reposts per 100 reactions, versus 1.5 for text.": null,
+  "LigoSocial found longer documents (16+ pages) were 26% above the author's average post and videos over five minutes were 27% above it.": null,
+  "LigoSocial's data on 134,522 public posts show images beat text by 36%, documents by 22% and video by 17% within the same author, while link previews trailed text by 15% and polls by 50%.": null
+ },
+ "version": "insight-verify-v4"
+}

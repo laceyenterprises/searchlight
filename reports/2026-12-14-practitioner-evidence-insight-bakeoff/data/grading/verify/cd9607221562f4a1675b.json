@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "8f11c4d9cf787035",
+ "resolved_url": "https://www.supportlogic.com/platform/supportlogic-ambient-ai-agents/knowledge-agent/",
+ "url": "https://www.supportlogic.com/platform/supportlogic-ambient-ai-agents/knowledge-agent/",
+ "verdicts": {
+  "Precision RAG analyzes only the information needed to produce an answer, with guardrails for relevance and correctness.": 1,
+  "SupportLogic Knowledge Agent returns a precise answer together with the items it is based on, rather than only a list of links.": 1,
+  "SupportLogic Knowledge Agent returns an answer together with the items it is based on, which lets users see the sources behind the answer.": 1,
+  "SupportLogic Knowledge Agent uses guardrails in its Precision RAG approach that check whether a question is in scope and whether the connected sources can answer it, as a way to control hallucinations.": 1,
+  "SupportLogic Knowledge Agent uses guardrails that check whether a question is in scope and whether the connected sources can actually answer it, as a way to control hallucination.": 1,
+  "SupportLogic Knowledge Agent's guardrails detect whether a query is within the knowledge domain and whether retrieved results contain information relevant to answering it.": 1,
+  "SupportLogic Precision RAG focuses retrieval on a very specific set of items so the LLM uses only relevant information.": 1,
+  "SupportLogic claims Precision RAG outperforms industry benchmarks, leading by 9 to 11 points on technical and domain-specific data.": 1,
+  "SupportLogic contrasts Knowledge Agent with CRM knowledge search and common RAG, which it says have little or no hallucination control.": 1,
+  "SupportLogic contrasts its approach with CRM knowledge search and common RAG, which it says have little or no hallucination control.": 1,
+  "SupportLogic reports that Precision RAG outperforms industry benchmarks, leading by 9 to 11 points on technical and domain-specific data.": 1,
+  "SupportLogic's Knowledge Agent can index any textual source, including CRMs, knowledge bases, Confluence, Jira, Notion, Slack and Microsoft Teams.": 1,
+  "SupportLogic's Precision RAG guardrails detect whether a query is within the knowledge domain and whether retrieved results contain information relevant to answering it, and restrict retrieval to a very specific set of items so the LLM uses only relevant information.": 1
+ },
+ "version": "insight-verify-v4"
+}

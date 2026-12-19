@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "6d76334a264409a8",
+ "resolved_url": "https://skedcast.com/resources/blog/how-often-to-post-on-social-media",
+ "url": "https://skedcast.com/resources/blog/how-often-to-post-on-social-media",
+ "verdicts": {
+  "Buffer's 2026 frequency guide recommends 2 to 5 LinkedIn posts a week, based on Buffer's own analysis of posting frequency.": 1,
+  "Buffer's LinkedIn study (2 million+ posts, 94,000+ accounts) found posting more often raised impressions per post, by about 1,182 at 2-5 posts a week, 5,001 at 6-10, and 17,000 at 11+, versus once a week.": 1,
+  "Buffer's LinkedIn study groups accounts only up to 11 or more posts a week and says nothing about several posts a day, so higher cadences should be checked against one's own per-post engagement.": 1,
+  "Buffer's analysis of more than 100,000 users found regular posting went with five times more engagement, but this is a correlation across accounts and does not prove a schedule causes the difference.": 1,
+  "Buffer's data shows posting more raises results per post but with clearly diminishing returns, because each extra step adds less gain while the work grows.": 1,
+  "Buffer's models found that the relative gains from posting more held for accounts of every size.": 1
+ },
+ "version": "insight-verify-v4"
+}

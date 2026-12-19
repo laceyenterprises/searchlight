@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "7f49fb02d0c8d85b",
+ "resolved_url": "https://www.darinor.com/blog/open-knowledge-format-okf",
+ "url": "https://www.darinor.com/blog/open-knowledge-format-okf",
+ "verdicts": {
+  "OKF records signals rather than credibility scores; consumers derive trust tiers from `verified` (unverified, machine-confirmed, human-reviewed).": 1,
+  "OKF trust tiers are advisory rather than access control, but allow consumers to filter on frontmatter, e.g. surfacing only human-reviewed metrics in an executive dashboard.": 1,
+  "OKF v0.2 adds a `sources` frontmatter field listing the materials a concept derives from, each with objective credibility signals (author, usage_count, last_modified).": 1,
+  "OKF v0.2 includes an `Attested Computation` element recording the computation, its executor, and a deterministic attester, to show a number was produced the sanctioned way.": 1,
+  "OKF v0.2 uses the `generated` and `verified` fields to show who wrote a concept (possibly an agent) versus who confirmed it (possibly a human), indicating how much to trust it.": 1,
+  "OKF v0.2 uses the `stale_after` field, an absolute date, to mark freshness, making staleness a plain date comparison.": 1,
+  "OKF v0.2 uses the `status` field (draft → stable → deprecated) to show whether an entry is the current version; absence means stable.": 1
+ },
+ "version": "insight-verify-v4"
+}

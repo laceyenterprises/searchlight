@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "25c9bc7020b43ef3",
+ "resolved_url": "https://ones.com/blog/how-can-engineering-teams-identify-which-source-documents-need-review-when-a-rag-knowledge-base-gives-outdated-answers-in-2026/",
+ "url": "https://ones.com/blog/how-can-engineering-teams-identify-which-source-documents-need-review-when-a-rag-knowledge-base-gives-outdated-answers-in-2026/",
+ "verdicts": {
+  "ONES.com documents an engineering-page review trigger when a related behavior, interface, or operating procedure changes, and favors event-based review over calendar reminders for fast-changing guidance.": 1,
+  "ONES.com lists warning signs starting a review, including answers citing an old page revision, retired endpoint, or superseded limit, and retrieved passages lacking revision identifier, owner, or effective date.": 1,
+  "ONES.com says an index refresh is triggered when the maintained page's revision/update time mismatches the retrieved passage's revision or timestamp, or when index build/refresh status is incomplete.": 0
+ },
+ "version": "insight-verify-v4"
+}

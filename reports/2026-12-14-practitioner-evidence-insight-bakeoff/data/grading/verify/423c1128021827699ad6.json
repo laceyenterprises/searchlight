@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "a2773d2bdbe03b02",
+ "resolved_url": "https://www.oktopost.com/linkedin-benchmark-report/",
+ "url": "https://www.oktopost.com/linkedin-benchmark-report-q1-2026/",
+ "verdicts": {
+  "Oktopost found B2B pages from companies with 11–50 employees out-engaged those with 10,000+ employees in all three months of Q1 2026.": 1,
+  "Oktopost's Q1 2026 median LinkedIn engagement rate for B2B company pages was 5.10%, with the top quarter above 8.61% and top tenth above 21.63%.": 1
+ },
+ "version": "insight-verify-v4"
+}

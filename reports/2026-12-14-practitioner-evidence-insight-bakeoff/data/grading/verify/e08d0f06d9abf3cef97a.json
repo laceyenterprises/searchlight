@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "c89f2dea7974b1a0",
+ "resolved_url": "https://windowsforum.com/news/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+ "url": "https://windowsforum.com/threads/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+ "verdicts": {
+  "About 20% of the audited AI assistant responses included major factual or temporal errors.": 1,
+  "In a coordinated audit by 22 public broadcasters, about 45% of AI assistant replies to news queries contained at least one significant issue.": 1,
+  "Roughly 31–33% of the audited AI assistant responses had serious sourcing failures.": 1,
+  "The audit covered roughly 3,000 responses from ChatGPT, Microsoft Copilot, Google Gemini and Perplexity, in 14 languages across 18 countries.": 1,
+  "The audit evaluated AI assistant answers, not AI-assisted articles, so it does not give a share of articles requiring corrections.": 0,
+  "The earlier BBC test found more than half of AI-generated answers checked had significant issues, and nearly one-fifth of responses citing BBC content introduced new factual errors.": 1,
+  "When minor issues are included, roughly 80% of audited AI assistant responses had some detectable problem.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,421 @@
+{
+ "arm_id": "exa.search.deep",
+ "cell_sha": "7cf08d782906ebfc",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "CNET issued corrections on 41 of the 77 stories the outlet published that were written using an AI tool.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "CNET issued corrections on 41 of the 77 AI-written stories it published, which is more than half (about 53%).",
+   "url": "https://www.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "CNET said Wednesday it has issued corrections on a number of articles, including some that it described as “substantial,” after using an artificial intelligence-powered tool",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "CNET issued corrections on a number of articles, some described as \"substantial\", after using an AI-powered tool to help write dozens of stories.",
+   "url": "https://www.cnn.com/2023/01/25/tech/cnet-ai-tool-news-stories",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "After one of the AI-assisted stories was cited, rightly, for factual errors, the CNET Money editorial team did a full audit",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "After one AI-assisted CNET story was cited for factual errors, the CNET Money editorial team conducted a full audit of its AI-assisted stories.",
+   "url": "https://futurism.com/cnet-editor-in-chief-addresses-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An internal audit forced corrections on 41 of 77 articles, some \"substantial\" per the editor-in-chief",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "CNET's internal audit of its AI-assisted articles forced corrections on 41 of 77 articles (about 53%).",
+   "url": "https://www.writenexa.com/blog/6-sites-that-lost-traffic-to-bad-ai-content-and-what-broke/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CNET issued corrections on 41 of the 77 AI-written articles. That's a correction rate of 53% - more than half of the AI-generated output required fixes after the fact.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "CNET issued corrections on 41 of the 77 AI-written articles it audited, a correction rate of about 53%.",
+   "url": "https://vibegraveyard.ai/story/cnet-ai-articles-corrections/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Of the more than 70 stories published over the course of several months, CNET eventually issued corrections on more than half.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "CNET issued corrections on more than half of the more than 70 AI-generated stories it published over several months.",
+   "url": "https://www.theverge.com/2023/6/6/23750761/cnet-ai-generated-stories-policy-update",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The Verge reported that more than half of the AI-generated stories contained factual errors",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Verge reported that more than half of CNET's AI-generated stories contained factual errors.",
+   "url": "https://www.wired.com/story/cnet-published-ai-generated-stories-then-its-staff-pushed-back/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Allerdings sollen 41 dieser 77 Artikel fehlerhaft gewesen sein, sodass CNET diese nachträglich korrigiert habe, berichtet \"The Verge\".",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "CNET reportedly had to correct 41 of the 77 AI-generated articles it published in its test phase, which is more than half (about 53%).",
+   "url": "https://www.heise.de/news/Artikel-von-KI-Ueber-die-Haelfte-der-automatisierten-Texte-erforderte-Korrekturen-7471151.html",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CNET Money, which has drawn much attention for using AI to create short finance stories (77 altogether, 1% of its total content)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "CNET Money's AI-assisted test produced 77 short finance stories, about 1% of CNET's total content.",
+   "url": "https://www.mediapost.com/publications/article/381963/ai-copy-stands-corrected-cnet-finds-errors-in-tes.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CNET Money, which has drawn much attention for using AI to create short finance stories (77 altogether, 1% of its total content)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "CNET Money's AI-assisted test produced 77 short finance stories, about 1% of its total content.",
+   "url": "https://www.mediapost.com/publications/article/381963/ai-copy-stands-corrected-cnet-finds-errors-in-tes.html?hashid=biAl-V2dRKaZq9yevwqsmg",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an internal review of stories uncovered numerous errors in the articles at the center of the controversy.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "CNET's internal review of its AI-written stories, described by editor-in-chief Connie Guglielmo, uncovered numerous errors in the articles.",
+   "url": "https://www.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "The outlet has since hit pause on using the AI tool to generate stories",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "CNET's editor-in-chief Connie Guglielmo said the outlet paused use of the AI tool to generate stories.",
+   "url": "https://www.cnn.com/2023/01/25/tech/cnet-ai-tool-news-stories",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We identified additional stories that required correction, with a small number requiring substantial correction and several stories with minor issues",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "CNET's audit found additional AI-assisted stories needing correction, with a small number requiring substantial correction and several having minor issues; no overall percentage or share was given.",
+   "url": "https://futurism.com/cnet-editor-in-chief-addresses-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "several notes admitted phrases were not entirely original",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Some of CNET's corrections were described as substantial by its editor-in-chief, and several correction notes admitted that phrases were not entirely original.",
+   "url": "https://www.writenexa.com/blog/6-sites-that-lost-traffic-to-bad-ai-content-and-what-broke/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Guglielmo characterized the corrections as a mix of \"substantial\" and \"minor,\" but declined to break down how many fell into each category.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "CNET's editor-in-chief Connie Guglielmo characterized the corrections as a mix of substantial and minor, but declined to break down how many fell into each category.",
+   "url": "https://vibegraveyard.ai/story/cnet-ai-articles-corrections/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Some contained factual errors, while others were updated to replace “phrases that were not entirely original,”",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Some of CNET's corrected AI-assisted stories contained factual errors, while others were updated to replace phrases that were not entirely original, suggesting possible plagiarism.",
+   "url": "https://www.theverge.com/2023/6/6/23750761/cnet-ai-generated-stories-policy-update",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "leading CNET to issue sometimes lengthy corrections on 41 out of its 77 bot-written articles.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "CNET issued corrections, sometimes lengthy, on 41 of its 77 AI-written (bot-written) articles, which is about 53%.",
+   "url": "https://www.wired.com/story/cnet-published-ai-generated-stories-then-its-staff-pushed-back/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Andere Medien berichten, dass über die Hälfte der von der KI erstellten Texte überarbeitet werden musste.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Other media outlets reported that more than half of the AI-written CNET texts had to be revised.",
+   "url": "https://www.heise.de/news/Artikel-von-KI-Ueber-die-Haelfte-der-automatisierten-Texte-erforderte-Korrekturen-7471151.html",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Some stories required “correction, with a small number requiring substantial correction and several stories with minor issues",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "After a full audit, CNET found that some of its AI-assisted stories required correction, with a small number needing substantial correction. No exact share of corrected stories was given.",
+   "url": "https://www.mediapost.com/publications/article/381963/ai-copy-stands-corrected-cnet-finds-errors-in-tes.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Some stories required “correction, with a small number requiring substantial correction and several stories with minor issues",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "CNET's audit of its AI-assisted stories found that some required correction, a small number needed substantial correction, and several had minor issues, but no exact share of corrected stories was given.",
+   "url": "https://www.mediapost.com/publications/article/381963/ai-copy-stands-corrected-cnet-finds-errors-in-tes.html?hashid=biAl-V2dRKaZq9yevwqsmg",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "“We’ve replaced phrases that were not entirely original,” indicating that some of their language may have been plagiarized.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A handful of CNET's corrected AI-written articles carried a note indicating some language may have been plagiarized.",
+   "url": "https://www.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "Futurism reported earlier this month that CNET was quietly using AI to write articles and later f ound errors in one of those posts.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Futurism reported that CNET was quietly using AI to write articles and found errors in one of those posts.",
+   "url": "https://www.cnn.com/2023/01/25/tech/cnet-ai-tool-news-stories",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "minor issues such as incomplete company names, transposed numbers or language that our senior editors viewed as vague",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The minor issues CNET found in its AI-assisted stories included incomplete company names, transposed numbers, or language senior editors viewed as vague.",
+   "url": "https://futurism.com/cnet-editor-in-chief-addresses-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Anawalt flagged 18 errors in roughly 700 words, including conflating low testosterone with hypogonadism",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A Men's Journal AI-generated health article on low testosterone was found by a medical expert to contain 18 errors in roughly 700 words.",
+   "url": "https://www.writenexa.com/blog/6-sites-that-lost-traffic-to-bad-ai-content-and-what-broke/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a follow-up identified factual errors in a compound interest article, prompting a full audit.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "CNET's audit was prompted after Futurism identified factual errors in an AI-written compound interest article.",
+   "url": "https://vibegraveyard.ai/story/cnet-ai-articles-corrections/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CNET has also gone back and updated the dozens of previously published stories generated using AI systems that triggered backlash in January.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "CNET went back and updated dozens of previously published AI-generated stories that had triggered backlash in January 2023.",
+   "url": "https://www.theverge.com/2023/6/6/23750761/cnet-ai-generated-stories-policy-update",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The tool that editors used also appeared to have plagiarized work from competing news outlets",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The AI tool CNET editors used also appeared to have plagiarized work from competing news outlets.",
+   "url": "https://www.wired.com/story/cnet-published-ai-generated-stories-then-its-staff-pushed-back/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Insgesamt seien in dieser Testphase 77 solcher Artikel, überwiegend als Ratgeber konzipiert, erschienen.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "CNET published 77 AI-generated articles, mostly advice pieces, during its test phase, which was roughly one percent of all articles published in the same period.",
+   "url": "https://www.heise.de/news/Artikel-von-KI-Ueber-die-Haelfte-der-automatisierten-Texte-erforderte-Korrekturen-7471151.html",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Someone cited a factual error (“rightly,” Guglielmo admits) and the team performed a full audit.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "CNET's audit was prompted by someone citing a factual error in one of its AI-assisted stories, which CNET Editor in Chief Connie Guglielmo acknowledged was rightly cited.",
+   "url": "https://www.mediapost.com/publications/article/381963/ai-copy-stands-corrected-cnet-finds-errors-in-tes.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "incomplete company names, transposed numbers or language that our senior editors viewed as vague",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "CNET's minor issues included incomplete company names, transposed numbers, and language senior editors viewed as vague.",
+   "url": "https://www.mediapost.com/publications/article/381963/ai-copy-stands-corrected-cnet-finds-errors-in-tes.html?hashid=biAl-V2dRKaZq9yevwqsmg",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Articles with corrections include ones titled “ What Is Compound Interest?,” “ How Much Should You Keep in a CD?,”",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Corrected CNET AI-written articles included basic personal finance explainers such as one on compound interest.",
+   "url": "https://www.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we’ve corrected these stories, with an editors’ note explaining what was changed",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "CNET corrected the affected stories and added editors' notes explaining the changes.",
+   "url": "https://futurism.com/cnet-editor-in-chief-addresses-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CNET had published 77 AI-generated articles over roughly two months without making a clear, prominent disclosure to readers.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "CNET published 77 AI-generated financial explainer articles over roughly two months under the byline \"CNET Money Staff.\"",
+   "url": "https://vibegraveyard.ai/story/cnet-ai-articles-corrections/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An earlier version of this article was assisted by an AI engine. This version has been substantially updated by a staff writer.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "CNET added an editor's note to updated stories stating that an earlier version was AI-assisted and the current version was substantially updated by a staff writer.",
+   "url": "https://www.theverge.com/2023/6/6/23750761/cnet-ai-generated-stories-policy-update",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "readers had to hover their cursor over it to learn that the articles had been written “using automation technology.”",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "CNET's AI-authored explainers began publishing in November under the byline 'CNET Money Staff', with disclosure visible only by hovering over the byline.",
+   "url": "https://www.wired.com/story/cnet-published-ai-generated-stories-then-its-staff-pushed-back/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Einige dieser Artikel hätten zudem Sätze enthalten, die von anderen Verfassern stammen sollen.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Some of CNET's AI-generated articles contained sentences taken from other authors, which were replaced, indicating plagiarism.",
+   "url": "https://www.heise.de/news/Artikel-von-KI-Ueber-die-Haelfte-der-automatisierten-Texte-erforderte-Korrekturen-7471151.html",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "minor issues such as incomplete company names, transposed numbers or language that our senior editors viewed as vague",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Minor issues CNET found in its AI-assisted stories included incomplete company names, transposed numbers, and language that senior editors viewed as vague.",
+   "url": "https://www.mediapost.com/publications/article/381963/ai-copy-stands-corrected-cnet-finds-errors-in-tes.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Someone cited a factual error (“rightly,” Guglielmo admits) and the team performed a full audit.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "CNET launched the full audit after someone cited a factual error in one of its AI-assisted stories.",
+   "url": "https://www.mediapost.com/publications/article/381963/ai-copy-stands-corrected-cnet-finds-errors-in-tes.html?hashid=biAl-V2dRKaZq9yevwqsmg",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the outlet noted numerous errors in a CNET article about compound interest, which eventually resulted in a lengthy correction.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Futurism's reporting on errors in CNET's compound interest article led to a lengthy correction and a review disclaimer on all AI-written stories.",
+   "url": "https://www.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In a handful of stories, our plagiarism checker tool either wasn’t properly used by the editor or it failed to catch sentences",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "CNET's editor-in-chief acknowledged plagiarism-check failures in a handful of AI-assisted stories.",
+   "url": "https://futurism.com/cnet-editor-in-chief-addresses-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the article contained mathematical mistakes and conceptual misunderstandings about how compound interest works.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The errors in the compound interest article included mathematical mistakes and conceptual misunderstandings.",
+   "url": "https://vibegraveyard.ai/story/cnet-ai-articles-corrections/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Guglielmo wrote that CNET has humans edit and fact-check AI-authored stories",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "CNET's then-editor-in-chief Connie Guglielmo said CNET has humans edit and fact-check AI-authored stories.",
+   "url": "https://www.wired.com/story/cnet-published-ai-generated-stories-then-its-staff-pushed-back/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Dort stand, dass man mit einem Sparguthaben von 10.000 US-Dollar und 3 Prozent Zinsen am Ende des ersten Jahres 10.300 US-Dollar bekommt.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A CNET AI article wrongly stated that a $10,000 savings balance at 3 percent interest yields $10,300 after the first year, when the interest earned is $300, an error that a human reviewer should have caught.",
+   "url": "https://www.heise.de/news/Artikel-von-KI-Ueber-die-Haelfte-der-automatisierten-Texte-erforderte-Korrekturen-7471151.html",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In a handful of stories, our plagiarism checker tool either wasn't properly used by the editor or it failed to catch sentences or partial sentences",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In a handful of CNET's AI-assisted stories, the plagiarism checker was either not properly used by the editor or failed to catch sentences resembling the original language.",
+   "url": "https://www.mediapost.com/publications/article/381963/ai-copy-stands-corrected-cnet-finds-errors-in-tes.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In a handful of stories, our plagiarism checker tool either wasn't properly used by the editor or it failed to catch sentences",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In a handful of CNET stories, the plagiarism checker was not properly used or failed to catch sentences closely resembling original language.",
+   "url": "https://www.mediapost.com/publications/article/381963/ai-copy-stands-corrected-cnet-finds-errors-in-tes.html?hashid=biAl-V2dRKaZq9yevwqsmg",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Redakteure hätten die Richtung der Artikel vorgegeben und diese vor Veröffentlichung geprüft.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "CNET's editor-in-chief Connie Guglielmo said the articles were written by an in-house AI rather than ChatGPT, with editors setting direction and reviewing before publication.",
+   "url": "https://www.heise.de/news/Artikel-von-KI-Ueber-die-Haelfte-der-automatisierten-Texte-erforderte-Korrekturen-7471151.html",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q04"
+}

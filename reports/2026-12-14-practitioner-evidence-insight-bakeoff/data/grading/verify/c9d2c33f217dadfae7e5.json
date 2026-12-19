@@ -1,0 +1,17 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "d7f0b8ae4eac95a2",
+ "resolved_url": "https://www.youtube.com/watch",
+ "url": "https://www.youtube.com/watch?v=TDq594AokOE",
+ "verdicts": {
+  "GitHub's Octoverse 2025 says 80% of new developers on GitHub use Copilot in their first week.": null,
+  "Google Cloud's DORA 2025 report reported 90% of respondents using AI at work, drawing on nearly 5,000 technology professionals.": null,
+  "In Stack Overflow's 2025 survey, only 31% of developers said they currently use AI agents.": null,
+  "JetBrains' 2025 survey found 68% of developers expect employers to require AI tool proficiency in the near future.": null,
+  "JetBrains' 2025 survey found 85% of developers regularly use AI tools for coding and 62% rely on at least one AI coding assistant, agent, or code editor.": null,
+  "JetBrains' State of Developer Ecosystem 2025 surveyed 24,534 developers across 194 countries from April to June 2025.": null,
+  "Stack Overflow's 2025 developer survey found 84% of respondents use or plan to use AI tools in their development process, up from 76% in 2024 (adoption, not learning formats).": null,
+  "The source does not report which written formats (e.g., docs, tutorials, blogs) developers use to learn new tools; it only covers adoption, trust, and skills. The closest relevant fact: Stack Overflow's 2025 developer survey had over 49,000 respondents from 177 countries.": null
+ },
+ "version": "insight-verify-v4"
+}

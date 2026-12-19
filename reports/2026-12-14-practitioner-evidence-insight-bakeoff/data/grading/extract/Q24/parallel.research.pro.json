@@ -1,0 +1,289 @@
+{
+ "arm_id": "parallel.research.pro",
+ "cell_sha": "453ffd75d00694fb",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "randomized **14.8 million visitors** across 100 live websites from May through September 2026",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Javo's sales-agent study randomized 14.8 million visitors across 100 live websites from May through September 2026.",
+   "url": "https://arxiv.org/html/2610.25461v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**10.0% higher net revenue per randomized visitor** on 85 transactional sites, with a 95% confidence interval of **5.1%\\u201314.9%**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Against an unchanged-site no-agent holdout on 85 transactional sites, Javo reported 10.0% higher net revenue per randomized visitor, with a 95% CI of 5.1%–14.9%.",
+   "url": "https://arxiv.org/html/2610.25461v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The arms included the unchanged site, Javo, a frontier-model agent and, on 20 staffed sites, human chat.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The Javo study arms included the unchanged site, Javo, a frontier-model agent, and human chat on 20 staffed sites.",
+   "url": "https://arxiv.org/html/2610.25461v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**21.6% higher conversion among engaged visitors** and **16.9% higher revenue per assigned visitor** than that agent",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Javo reported 21.6% higher conversion among engaged visitors and 16.9% higher revenue per assigned visitor than a GPT-5.2-based agent sharing the same launcher, tools and guardrails.",
+   "url": "https://arxiv.org/html/2610.25461v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The preprint is by the product company's founder, with no independent statistical review or study registration claimed.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The Javo preprint is authored by the product company's founder and claims no independent statistical review or study registration.",
+   "url": "https://arxiv.org/html/2610.25461v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "its text gives a **10%** human-comparison non-inferiority margin while its results table gives **7%**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The Javo preprint has internal inconsistencies: a 10% non-inferiority margin in the text versus 7% in the results table.",
+   "url": "https://arxiv.org/html/2610.25461v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**$0.06 versus $3.40 per engaged conversation**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Javo's human comparison used each site's existing associates during staffed hours, with a vendor estimate of $0.06 versus $3.40 per engaged conversation.",
+   "url": "https://arxiv.org/html/2610.25461v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "used a concurrent customer-level split against the incumbent four-email post-purchase flow",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Flaviar randomly assigned customers to an AI decision agent or its existing four-email post-purchase membership flow.",
+   "url": "https://www.treatmachine.com/treat-machine-blog/how-flaviar-increased-membership-revenue-per-customer-by-34-with-causal-ai-decisioning",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**34% higher membership revenue per enrolled customer**, net of discounts, and **23% more memberships per enrolled customer**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Treat Machine reports the Flaviar agent produced 34% higher membership revenue per enrolled customer, net of discounts, and 23% more memberships per enrolled customer.",
+   "url": "https://www.treatmachine.com/treat-machine-blog/how-flaviar-increased-membership-revenue-per-customer-by-34-with-causal-ai-decisioning",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The sample size, confidence intervals and test duration are not publicly specified in the case.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The Flaviar case does not publicly specify sample size, confidence intervals or test duration.",
+   "url": "https://www.treatmachine.com/treat-machine-blog/how-flaviar-increased-membership-revenue-per-customer-by-34-with-causal-ai-decisioning",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**302 workers** supervising AI-eligible chats and **345 workers** handling every chat themselves",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Alibaba's Taobao study compared 302 workers supervising AI-eligible chats with 345 all-human workers using difference-in-differences against a 14-day pre-period and a 17-day test period.",
+   "url": "https://arxiv.org/pdf/2605.14830",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Across **680,676 test-period chats**, average duration fell **3.2%**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In the Taobao study, average chat duration fell 3.2% across 680,676 test-period chats, with no significant change in overall ratings or retrial rates.",
+   "url": "https://arxiv.org/pdf/2605.14830",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "duration fell **16.8%** and ratings fell **0.412 points**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "For AI-eligible Taobao chats, duration fell 16.8% while customer ratings fell 0.412 points.",
+   "url": "https://arxiv.org/pdf/2605.14830",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Emotion-triggered escalations took **40.8% longer**, had a **6-percentage-point** higher retrial rate and **0.928-point** lower rating.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The Alibaba team compared 11,069 AI-eligible chats with one-to-one matched control-worker chats using 12 characteristics; emotion-triggered escalations took 40.8% longer and had 0.928-point lower ratings.",
+   "url": "https://arxiv.org/pdf/2605.14830",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "randomized **44,614 consumers** who requested help to a generative-AI agent or an automatic notice that service was unavailable",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "A retailer's 2023 presales experiment randomized 44,614 consumers to a generative-AI agent or a notice that service was unavailable; sales rose 16.3% and conversion 21.7%.",
+   "url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI alone was not statistically distinguishable from human-only service on sales or conversion",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "In the retailer's supplementary experiments, AI alone was not statistically distinguishable from human-only service on sales or conversion.",
+   "url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the hybrid increased sales **25.0% versus no service** and **11.5% versus humans**",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The retailer's hybrid AI-with-human-escalation arm increased sales 25.0% versus no service and 11.5% versus humans, the latter only marginally significant.",
+   "url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "online A/B tests of **10 card-delivery variants** against its legacy solution, beginning at **1% of traffic**",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Nubank tested 10 card-delivery agent variants in online A/B tests against its legacy solution, starting at 1% of traffic.",
+   "url": "https://arxiv.org/html/2606.08867v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**37 percentage points** higher AI transactional net promoter score and **29 points** higher self-service rate",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Nubank reports 37 percentage points higher AI transactional NPS and 29 points higher self-service rate relative to the prior baseline.",
+   "url": "https://arxiv.org/html/2606.08867v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the card-delivery agent remained **10 points** below the human score",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "The Nubank card-delivery agent remained 10 points below the expert human support quality score.",
+   "url": "https://arxiv.org/html/2606.08867v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "increased self-service by **8.82 points** in a live A/B test, with no statistically significant satisfaction change",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "A later Nubank paper reports a screened open-weight model swap increased self-service by 8.82 points in a live A/B test with no statistically significant satisfaction change.",
+   "url": "https://filemanager-cdn.mziq.com/published/59a081d2-0d63-4bb5-b786-4c07ae26bc74/8b940785-aea6-4b1e-b498-104b2f4db2be",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**$500 versus $2,700 per month**, or **81% lower cost**",
+   "quote_found": false,
+   "resolved_url": "https://cluagents.com/case-studies/CLU-Case-Study-HelpDesk-AI-Agent.pdf",
+   "source_index": 7,
+   "text": "A CLU help-desk identity-verification agent was compared with an existing three-person human team, with vendor-reported costs of $500 versus $2,700 per month (81% lower).",
+   "url": "http://cluagents.com/case-studies/CLU-Case-Study-HelpDesk-AI-Agent.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**6,775 cases in 37 days**. It reports an **82.2%** agent approval rate versus **82.3%** for humans",
+   "quote_found": false,
+   "resolved_url": "https://cluagents.com/case-studies/CLU-Case-Study-HelpDesk-AI-Agent.pdf",
+   "source_index": 7,
+   "text": "The CLU agent processed 6,775 cases in 37 days, with an 82.2% approval rate versus 82.3% for humans.",
+   "url": "http://cluagents.com/case-studies/CLU-Case-Study-HelpDesk-AI-Agent.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**$0.17 versus $1.16 per interaction** against the existing call-center baseline",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "CLU's health-insurance case estimates $0.17 versus $1.16 per interaction against the existing call-center baseline, with $296,299 accumulated savings across 299,290 interactions; this is a modeled comparison.",
+   "url": "https://www.cluagents.com/case-studies/CLU-Case-Study-Health-Insurance-AI-Agent.pdf",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**12-week randomized control comparison** for a business-process outsourcer, yielding **4% net liquidation uplift**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Krew's collections case reports a 12-week randomized control comparison for a BPO yielding 4% net liquidation uplift.",
+   "url": "https://www.withkrew.com/insights/bpo-servicing-collections-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "combines estimated incremental net cash from that uplift with realized labor savings, divided by AI program spend",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Krew's 9× return combines estimated incremental net cash from the uplift with realized labor savings divided by AI program spend, and differs from the $37 collected per dollar figure.",
+   "url": "https://www.withkrew.com/insights/bpo-servicing-collections-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**2,611 production interviews** and overlapping reviewers. On the same interviews, one reviewer scored **0.79 standard deviations** lower",
+   "quote_found": false,
+   "resolved_url": "https://www.micro1.ai/research/are-ai-agents-getting-better",
+   "source_index": 9,
+   "text": "micro1 tracked its interviewing agent using 2,611 production interviews with overlapping reviewers; one reviewer scored 0.79 standard deviations lower than another on the same interviews.",
+   "url": "https://micro1.ai/research/are-ai-agents-getting-better",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "fell about **10% a month relative to technical-issue tickets**, but the company explicitly says the comparison cannot establish",
+   "quote_found": false,
+   "resolved_url": "https://www.micro1.ai/research/are-ai-agents-getting-better",
+   "source_index": 9,
+   "text": "micro1 saw interview-related support tickets fall about 10% a month relative to technical-issue tickets but says the comparison cannot establish causation.",
+   "url": "https://micro1.ai/research/are-ai-agents-getting-better",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**67,056 eligible applications** for real customer-service jobs in the Philippines were randomized to a human interviewer, an AI voice interviewer, or a choice of interviewer",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "In a hiring field experiment, 67,056 eligible applications were randomized to a human interviewer, an AI voice interviewer, or a choice of interviewer, with humans making final hiring decisions.",
+   "url": "https://arxiv.org/html/2607.28222",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "job-offer rates were **9.73% versus 8.70%**, and job-start rates were **6.71% versus 5.65%**",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "In the hiring experiment, AI versus human interviewer arms had job-offer rates of 9.73% versus 8.70% and job-start rates of 6.71% versus 5.65%.",
+   "url": "https://arxiv.org/html/2607.28222",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q24",
+ "render": {
+  "chars_in": 15814,
+  "chars_out": 15814,
+  "citations_mapped": 61,
+  "citations_unmapped": 0,
+  "renderer": "parallel-task"
+ },
+ "render_sha": "d5567a303cb9c0ae"
+}

@@ -1,0 +1,195 @@
+{
+ "arm_id": "perplexity.search.context",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 17
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/context"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": {
+      "cost": {
+       "currency": "USD",
+       "total_cost": 0.003
+      },
+      "fetched_urls": 3
+     }
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:15:23.894755Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 10206,
+   "chars_kept": 5999,
+   "clip": true,
+   "page_chars_delivered": 10955,
+   "page_chars_kept": 10462,
+   "page_clip": true,
+   "page_sha256_kept": "ebadcee25090d119ded6da76db36930ea9307ee9b2eaeb99af8ecb1f4d7058f8",
+   "post_step": "fetched",
+   "published": "2026-04-06",
+   "sha256": null,
+   "sha256_kept": "62ed5006a379ba583d31d79233d62426770626f6922f7cba1384cbcb12e05feb",
+   "title": "Measure the impact of your agents - Microsoft Copilot Studio",
+   "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-business-value-measure-impact"
+  },
+  {
+   "chars_delivered": 2841,
+   "chars_kept": 2828,
+   "clip": true,
+   "page_chars_delivered": 31677,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "8e32de68bbce7c1c23f758db835259c488898c5a710e839a8c657a0c473df5a2",
+   "post_step": "fetched",
+   "published": "2026-03-05",
+   "sha256": null,
+   "sha256_kept": "7c92012a798480cdd479b0d8e2cbec0389d26ab86fc800d3aeee79aa12374d7c",
+   "title": "Measuring AI Agent ROI: 12 Metrics That Actually Matter in 2026",
+   "url": "https://promethium.ai/guides/measuring-ai-agent-roi-12-metrics-2026/"
+  },
+  {
+   "chars_delivered": 1094,
+   "chars_kept": 1113,
+   "clip": false,
+   "page_chars_delivered": 8543,
+   "page_chars_kept": 8458,
+   "page_clip": true,
+   "page_sha256_kept": "93679fe0a8045c35271211a0b70286e19bf5ac153fdbcb232e6f40a31e41cb4f",
+   "post_step": "fetched",
+   "published": "2026-04-14",
+   "sha256": null,
+   "sha256_kept": "d5ebfcc43a5e05a0140f0b7714cf47272420c6c0c0b4b6698323bcb94aca2667",
+   "title": "How to Measure Agentic AI Business Impact | BPM",
+   "url": "https://www.bpm.com/insights/measure-agentic-ai-business-impact/"
+  },
+  {
+   "chars_delivered": 1658,
+   "chars_kept": 1649,
+   "clip": true,
+   "published": "2026-02-03",
+   "sha256": null,
+   "sha256_kept": "f2df14d10478a1c47dfd1db83bcaa2c900b3af5944c7538571802fad3981a1e2",
+   "title": "How to Measure AI Agent Performance: 12 Metrics, Start With Three",
+   "url": "https://aisuperthinkers.com/measure-ai-agent-performance/"
+  },
+  {
+   "chars_delivered": 1743,
+   "chars_kept": 1746,
+   "clip": false,
+   "published": "2026-10-22",
+   "sha256": null,
+   "sha256_kept": "6445b7283fd6a96d9306d4adc44bf24a0b1402bec7a70d3113a47b43d14a7a6c",
+   "title": "Monitor, measure, and report value",
+   "url": "https://learn.microsoft.com/en-us/agents/center-of-excellence/measure-report-value"
+  },
+  {
+   "chars_delivered": 588,
+   "chars_kept": 611,
+   "clip": false,
+   "published": "2026-08-05",
+   "sha256": null,
+   "sha256_kept": "c388da343e34cff023170cedad806722b75beffe8d3f604bcf230603d3fa4ada",
+   "title": "How to Measure the Business Impact of Agentic AI",
+   "url": "https://www.insentragroup.com/us/insights/not-geek-speak/generative-ai/how-to-measure-the-business-impact-of-agentic-ai/"
+  },
+  {
+   "chars_delivered": 1294,
+   "chars_kept": 1297,
+   "clip": false,
+   "published": "2026-03-10",
+   "sha256": null,
+   "sha256_kept": "1c5dc29e8c7c07354ac2b5ed76da6e8c8f6ac9784e30b6d79595e146dda58988",
+   "title": "Pillar 4: Value realization and outcomes",
+   "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/maturity-model-value"
+  },
+  {
+   "chars_delivered": 1107,
+   "chars_kept": 1114,
+   "clip": false,
+   "published": "2026-05-20",
+   "sha256": null,
+   "sha256_kept": "39f6d4008f9dbba7d05978e8e57589859ebace1ce21fd6ee9b05235a409b4f65",
+   "title": "Agentic AI maturity model - Business strategy",
+   "url": "https://learn.microsoft.com/en-us/agents/adoption-maturity-model/maturity-model-business-process"
+  },
+  {
+   "chars_delivered": 621,
+   "chars_kept": 644,
+   "clip": false,
+   "published": "2026-03-20",
+   "sha256": null,
+   "sha256_kept": "d70eb61a3f337c17d14c945435a2c63133e1ef605f2cefe2d746d0816e2bcded",
+   "title": "AI ROI Measurement: How to Prove the Value of AI Agents in 2026 - Keito Blog",
+   "url": "https://keito.ai/blog/ai-roi-measurement/"
+  },
+  {
+   "chars_delivered": 387,
+   "chars_kept": 410,
+   "clip": false,
+   "published": "2026-03-06",
+   "sha256": null,
+   "sha256_kept": "a9ad1fdb6ac00621a975abdbfc1c2173cc1fd772d5109d1d0436ea981ec578cf",
+   "title": "Are Your AI Agents Actually Delivering ROI?",
+   "url": "https://www.stetcocosmin.com/articles/ai-agents-roi-measurement-strategy.html"
+  }
+ ],
+ "latency_ms": 2783.4,
+ "notices": null,
+ "profile_sha256": "b0c34be72bbdfb722775f9b67f4f610c0d0c4c02e8a40387b49571b5f141aeee",
+ "question_id": "Q24",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "AI agents production impact control group",
+    "AI agent deployment A/B test holdout measurement",
+    "measuring AI agents business impact baseline comparison"
+   ],
+   "search_after_date_filter": "12/14/2025",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "1c0cfbf2746349358b96ca62a9355f62",
+ "response": {
+  "chars": 30697,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:15:21.111309Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "88edc325ff3c8c12",
+ "resolved_url": "https://www.assemblestudio.com/blog/the-state-of-web-dev-the-stack-overflow-developer-survey-sparknotes",
+ "url": "https://www.assemblestudio.com/blog/the-state-of-web-dev-the-stack-overflow-developer-survey-sparknotes",
+ "verdicts": {
+  "82% of developers learn to code using online resources, compared with 49% who learn in school.": 1,
+  "AI was used by 37% of developers as a learning resource, ranking 9th among online resources for learning to code.": 1,
+  "Assemble Studio's summary of the Stack Overflow 2024 survey reports technical documentation (83.9%) and Stack Overflow (80.3%) as the two most commonly used online resources for learning to code.": 1,
+  "In the Stack Overflow Developer Survey, technical documentation was the most commonly used online resource for learning to code, used by 83.9% of developers.": 1,
+  "Stack Overflow was the second most commonly used online learning resource in the survey, at 80.3% of developers.": 1,
+  "The Stack Overflow 2024 survey placed written tutorials and blogs among the top 6 online learning resources.": 1,
+  "Written tutorials and blogs, along with how-to videos and video-based e-courses, filled out the top 6 online learning resources behind technical documentation and Stack Overflow.": 1
+ },
+ "version": "insight-verify-v4"
+}

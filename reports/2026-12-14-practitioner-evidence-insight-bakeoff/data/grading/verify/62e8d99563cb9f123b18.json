@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "efa10608dee3ce3d",
+ "resolved_url": "https://dora.dev/insights/balancing-ai-tensions/",
+ "url": "https://dora.dev/insights/balancing-ai-tensions/",
+ "verdicts": {
+  "A Google engineer survey respondent said AI tools make them faster at writing code but produce lower quality code than they would write themselves.": 1,
+  "DORA reports that higher AI adoption is also associated with an increase in software delivery instability.": 1,
+  "DORA reports that higher AI adoption is associated with an increase in software delivery throughput (in software development, not specifically editorial publication).": 1,
+  "DORA's qualitative analysis found that time saved in initial code generation is frequently re-allocated to auditing and verification.": 1,
+  "Software engineers report that time saved in code or content generation is often re-allocated to verification and prompting overhead.": 1,
+  "The 2025 DORA State of AI-assisted Software Development report found 90% of technology professionals use AI at work and over 80% believe it has increased their productivity.": 1,
+  "The 2025 DORA analysis associates higher AI adoption with increases in both software delivery throughput and software delivery instability (this concerns software delivery, not editorial publication throughput).": 1,
+  "The 2025 DORA report associates higher AI adoption with increases in both software delivery throughput and software delivery instability (this concerns software delivery, not editorial publication throughput).": 1,
+  "The 2025 DORA report found 30% of developers report little to no trust in AI-generated code.": 1,
+  "The 2025 DORA report found 90% of technology professionals use AI at work and over 80% believe it has increased their productivity.": 1,
+  "The 2025 DORA report found that 30% of developers report little to no trust in AI-generated code.": 1,
+  "The DORA thematic analysis covered 1,110 open-ended survey responses from Google software engineers in Q3 2025.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "53f75461dfaf9aac",
+ "resolved_url": "https://arxiv.org/html/2512.04123v2",
+ "url": "https://arxiv.org/html/2512.04123v2",
+ "verdicts": {
+  "All case study teams that use LLM-as-a-judge pair it with human review.": 1,
+  "Case study teams (C01, C15) also randomly sample some percentage of high-confidence agent outputs for human review as ongoing validation.": 1,
+  "Case study teams using LLM-as-a-judge have the judge score confidence for each response, and route low-confidence cases to human experts.": 1,
+  "Human-in-the-loop is the most common evaluation approach in the survey, used by 74% of respondents, with domain experts, operators, or end-users validating outputs.": 1,
+  "In some production deployments, humans review every agent suggestion as final verifiers: agents suggest actions and experts approve execution (e.g., C10 SRE agent).": 1,
+  "In the survey, 39% of respondents combine model-based evaluation with human verification.": 1
+ },
+ "version": "insight-verify-v4"
+}

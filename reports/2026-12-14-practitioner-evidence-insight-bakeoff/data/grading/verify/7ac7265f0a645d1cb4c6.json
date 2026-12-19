@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "9559002484a78e5f",
+ "resolved_url": "https://tomoguides.com/knowledge/how_should_you_quality-check_ai_expert_briefings_before_publishing_or_acting.php",
+ "url": "https://tomoguides.com/knowledge/how_should_you_quality-check_ai_expert_briefings_before_publishing_or_acting.php",
+ "verdicts": {
+  "A general publication threshold often requires at least 90% of material factual claims to be verified, with 100% of critical claims verified.": 1,
+  "Claim-to-source matrices record the exact wording, proposed source, publication date, primary or secondary status, and a verification status such as verified, partially verified, unsupported, or not yet checked.": 1,
+  "Definitive verbs like \"proves,\" \"always,\" \"never,\" and \"will\" are reserved only for unusually strong evidence.": 1,
+  "Editorial teams require at least two independent sources for material factual claims, and multiple articles repeating a single press release count as only one source.": 1,
+  "For high-consequence decisions, at least one primary source (such as peer-reviewed papers, government datasets, or official documentation) is mandatory.": 1,
+  "Projections cannot be presented as observed outcomes.": 1,
+  "Reviewers must verify the numerator, denominator, unit, currency, base period, and forecast status of any numerical claim, because AI systems frequently alter baselines, units, and time periods.": 1,
+  "Writers must use precise attribution (e.g., \"in the cited trial\" or \"the authors reported\") to show where responsibility for a claim lies.": 1
+ },
+ "version": "insight-verify-v4"
+}

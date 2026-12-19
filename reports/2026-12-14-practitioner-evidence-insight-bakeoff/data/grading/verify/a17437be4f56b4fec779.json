@@ -1,0 +1,18 @@
+{
+ "capture": "captured",
+ "digest": "1d743888feeebddf",
+ "resolved_url": "https://www.icmje.org/icmje-recommendations.pdf",
+ "url": "https://www.icmje.org/icmje-recommendations.pdf",
+ "verdicts": {
+  "The ICMJE Recommendations say corrections are needed for errors of fact; this is a general policy and gives no share of AI-assisted articles needing corrections.": 1,
+  "The ICMJE Recommendations state that authors should not list AI and AI-assisted technologies as authors.": 1,
+  "The ICMJE Recommendations state that corrections are needed for errors of fact, but the supplied excerpt gives no share of AI-assisted articles requiring corrections.": 1,
+  "The ICMJE Recommendations state that corrections are needed for errors of fact.": 1,
+  "The ICMJE Recommendations state that humans are responsible for any submitted material that included the use of AI-assisted technologies.": 1,
+  "The ICMJE Recommendations state that humans are responsible for any submitted material that involved the use of AI-assisted technologies, and authors should carefully review and edit it.": 1,
+  "The ICMJE Recommendations state that retracted articles should remain in the public domain and be clearly labelled as retracted.": 1,
+  "The ICMJE Recommendations warn that AI can generate authoritative-sounding output that can be incorrect, incomplete, or biased.": 1,
+  "The ICMJE Recommendations warn that AI can generate authoritative-sounding output that may be incorrect, incomplete, or biased, and say authors should not list AI and AI-assisted technologies as authors.": 1
+ },
+ "version": "insight-verify-v4"
+}

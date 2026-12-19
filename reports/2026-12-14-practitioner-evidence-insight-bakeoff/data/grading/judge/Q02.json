@@ -1,0 +1,4231 @@
+{
+ "digest": "675c63d93f311ee0",
+ "text_digests": {
+  "Q02-k1": "490cdaf4f984f2ae",
+  "Q02-k10": "df4ccd183dec8f64",
+  "Q02-k100": "8029fbb223994ab2",
+  "Q02-k101": "7e4b6f0b8cce8b5d",
+  "Q02-k102": "4c53d6092982979a",
+  "Q02-k103": "3208c926c5b4290e",
+  "Q02-k104": "d2279f92b1829d22",
+  "Q02-k105": "72efc6542e818919",
+  "Q02-k106": "8a932ba1e1620f47",
+  "Q02-k107": "84d077c008d58fd2",
+  "Q02-k108": "523bb1bed873b164",
+  "Q02-k109": "701fefba6d4b726a",
+  "Q02-k11": "c9b2a16e9b62eb59",
+  "Q02-k110": "40c441cd87c1d980",
+  "Q02-k111": "361d5e36990a4f86",
+  "Q02-k112": "cf7ba58b06c1b767",
+  "Q02-k113": "5d0f279f9fff3b52",
+  "Q02-k114": "c1f1055466deaabc",
+  "Q02-k115": "7d977bc8a3015dbf",
+  "Q02-k116": "b8d3284484f99a60",
+  "Q02-k117": "a94ff9a7d6cfb4c3",
+  "Q02-k118": "afa3346ae475e5ba",
+  "Q02-k119": "5ce063fb82f292e4",
+  "Q02-k12": "ed933240b7051201",
+  "Q02-k120": "ee2108654cbfbeff",
+  "Q02-k123": "8024f4c201f9f3aa",
+  "Q02-k124": "898a0aea7dc49248",
+  "Q02-k125": "af435c7851abbbed",
+  "Q02-k126": "123a4574121ee94e",
+  "Q02-k127": "e797b739b2c5c7da",
+  "Q02-k128": "c98a741b26c04d27",
+  "Q02-k13": "fbf897ac10eb6901",
+  "Q02-k130": "b6a7e9ca4ec7a5ac",
+  "Q02-k132": "6e5a09954eb56eee",
+  "Q02-k133": "de0f3a3cea3f8477",
+  "Q02-k134": "d36fcf4e4923c23e",
+  "Q02-k136": "62c6226af580c126",
+  "Q02-k137": "475e34145da6b051",
+  "Q02-k138": "333bb7a9cbaaf592",
+  "Q02-k139": "e9aa52a4c9d2b3bb",
+  "Q02-k14": "0d7fe1bf449ad447",
+  "Q02-k140": "c26506944cafdb7b",
+  "Q02-k141": "d85f896925748acf",
+  "Q02-k142": "6cef296ac79cbfb2",
+  "Q02-k143": "c415812a900a345f",
+  "Q02-k144": "5adb544412c30cd1",
+  "Q02-k146": "63d2466844dbfdac",
+  "Q02-k148": "1a2d75d7f4e54c83",
+  "Q02-k149": "d78a7420d2baac6b",
+  "Q02-k15": "6afc5eadb33ad86c",
+  "Q02-k150": "a8e4aedf401941e1",
+  "Q02-k152": "8a7dc653a647857e",
+  "Q02-k153": "5144dc623a96ac80",
+  "Q02-k155": "89a5b18a471f1f57",
+  "Q02-k156": "31c5ecad5f0068bf",
+  "Q02-k157": "5aef6ea8fc2d7721",
+  "Q02-k16": "3e733befe5d67b15",
+  "Q02-k161": "1d95cb7cb3342682",
+  "Q02-k162": "2c2d60f05004874c",
+  "Q02-k163": "c5ab2906eb0f062a",
+  "Q02-k164": "3f2f03b2fc3a09f1",
+  "Q02-k165": "816a0bcd48a8a19b",
+  "Q02-k169": "77e72a4d617f9bf2",
+  "Q02-k17": "ce5cf7dd59444d73",
+  "Q02-k170": "5de55f4d03e5ccc4",
+  "Q02-k171": "e6956a5f64923c53",
+  "Q02-k172": "779a35b08092fea9",
+  "Q02-k173": "9941527299e048ad",
+  "Q02-k174": "2563d48fbae9d2c7",
+  "Q02-k175": "6f2cd61b22d4d0a6",
+  "Q02-k176": "c4f03b69a09b3165",
+  "Q02-k177": "d485a2b243531db2",
+  "Q02-k178": "1d28635e8d737f1b",
+  "Q02-k179": "f9be885b812d4710",
+  "Q02-k18": "b8d08167ee4d7d31",
+  "Q02-k180": "391835c4835df966",
+  "Q02-k181": "0be66abdde790da9",
+  "Q02-k182": "297ed4c30fd92349",
+  "Q02-k183": "9ef9ef28c4d99938",
+  "Q02-k184": "3946744bbd6217f9",
+  "Q02-k185": "ff1863c95ef282d8",
+  "Q02-k186": "1fa3865f3eac4c3c",
+  "Q02-k187": "85706241162a559a",
+  "Q02-k188": "0838a2202b9e700e",
+  "Q02-k190": "d3076922fdf8a314",
+  "Q02-k191": "799720cc01ebc61f",
+  "Q02-k192": "8bba220b4f06aa50",
+  "Q02-k193": "cc1182554dcf1718",
+  "Q02-k194": "f7568d831859ce9f",
+  "Q02-k195": "08167919cb200e60",
+  "Q02-k196": "ee4a676e3218487a",
+  "Q02-k197": "5ac3bea4d4d9fddc",
+  "Q02-k198": "03d66ce7c2a8bcf9",
+  "Q02-k199": "ba09dcabb90eccec",
+  "Q02-k20": "b0cb3b2ea40f3243",
+  "Q02-k200": "229d2c01778e8d5f",
+  "Q02-k201": "2c0ac8482b6041e6",
+  "Q02-k205": "c19697c5468ca9dc",
+  "Q02-k206": "4b998a8595c74adf",
+  "Q02-k207": "afa5e2cc6a90d434",
+  "Q02-k208": "25589a96963932c0",
+  "Q02-k209": "b9e021e73593c5b2",
+  "Q02-k21": "7ca7b0cda3269804",
+  "Q02-k212": "b4ddf93aca153a3e",
+  "Q02-k213": "e17eb317013c87fd",
+  "Q02-k214": "74c0313672035028",
+  "Q02-k215": "68f48485a5aafe9e",
+  "Q02-k216": "b2ffaa8bae7b828c",
+  "Q02-k217": "bd1d355d5fd4daef",
+  "Q02-k218": "325a41399be55c57",
+  "Q02-k22": "5fd6e7da81c66329",
+  "Q02-k220": "20849df173a8dd27",
+  "Q02-k221": "a775c4807caf6a8b",
+  "Q02-k222": "da85874dff52cd48",
+  "Q02-k223": "dc73a2d4ff35e591",
+  "Q02-k224": "2d8fbbe9f3c9df4f",
+  "Q02-k225": "c38f1526766aefdd",
+  "Q02-k226": "b0a4ce84ca3a92bd",
+  "Q02-k227": "aa103dc004d37cad",
+  "Q02-k228": "59315c772731b004",
+  "Q02-k229": "ca76c5f8b40c6d16",
+  "Q02-k23": "b66eeabf33004ea8",
+  "Q02-k230": "b139b869efc91bab",
+  "Q02-k231": "37a6631245154666",
+  "Q02-k232": "f867e53f360491e0",
+  "Q02-k233": "3a58904135e07790",
+  "Q02-k234": "a5611f60a99097b8",
+  "Q02-k235": "3348eea2f52cfb8b",
+  "Q02-k236": "f79f1f5556675707",
+  "Q02-k238": "2d9590e380fcaba3",
+  "Q02-k239": "53d847e38986adb4",
+  "Q02-k24": "67a17f854695d5ff",
+  "Q02-k240": "fc8f6805981f8d2a",
+  "Q02-k241": "b20cc2b74ce96d64",
+  "Q02-k242": "0a68125556ed79cb",
+  "Q02-k243": "d8b8ee2f3bcc35eb",
+  "Q02-k244": "13d358cf72715df5",
+  "Q02-k245": "e834de8c89d2fa8f",
+  "Q02-k246": "712b4de7352507a0",
+  "Q02-k247": "58fb73787f7d2968",
+  "Q02-k248": "e6cce2442e22c5c4",
+  "Q02-k249": "563855b28f1bb015",
+  "Q02-k25": "63db474d904628d7",
+  "Q02-k250": "f912b4e3812706c7",
+  "Q02-k251": "5b2637951f7ccba6",
+  "Q02-k252": "ffc7dd6e9ce4d362",
+  "Q02-k253": "c13013f2cda9869c",
+  "Q02-k254": "00467528fbfdbd7b",
+  "Q02-k255": "a15aa573171b3b64",
+  "Q02-k256": "303cbd66806eb972",
+  "Q02-k257": "75588abb25222a87",
+  "Q02-k258": "0e15ef99d9fabcce",
+  "Q02-k259": "c0d97bdd5418c1b9",
+  "Q02-k26": "1ac1b77dfd8e3d8c",
+  "Q02-k260": "80a0c826098cf524",
+  "Q02-k261": "5d4525ba40b0936a",
+  "Q02-k262": "f8699eaad0cee792",
+  "Q02-k263": "7beda03988122bb0",
+  "Q02-k264": "e4bbf116a68f5e51",
+  "Q02-k265": "bc7dcfeecb4a42b9",
+  "Q02-k266": "9d10083c37807b29",
+  "Q02-k267": "cef41c0d49a31c2f",
+  "Q02-k268": "94e76a0333c65acc",
+  "Q02-k269": "9a6bc08bc8190d9f",
+  "Q02-k27": "aadd38e0184d4a41",
+  "Q02-k270": "4d93124c01842473",
+  "Q02-k271": "b6fdb309a60c5c1e",
+  "Q02-k272": "78a1bf0e5149fb56",
+  "Q02-k273": "5e48fae9430d4fd7",
+  "Q02-k274": "a6fe9139dc5a3659",
+  "Q02-k275": "fcd0358326751890",
+  "Q02-k276": "a6942481b27461c0",
+  "Q02-k277": "0ef6bff64e5ba9a7",
+  "Q02-k278": "cd282bd760c2762d",
+  "Q02-k279": "1c538345fa872b0d",
+  "Q02-k28": "945365ab2dbed76d",
+  "Q02-k280": "db5be470afb4b88f",
+  "Q02-k281": "eedb9238929d246d",
+  "Q02-k282": "6eef908f524266b2",
+  "Q02-k284": "25482281a61706aa",
+  "Q02-k285": "c39e50d8219ef40f",
+  "Q02-k286": "90ef34d24b3f4fa8",
+  "Q02-k287": "8fa60582d9d0eff6",
+  "Q02-k288": "5631aaa0ac19c134",
+  "Q02-k289": "08a493ba250f65cf",
+  "Q02-k29": "1efd96c0384d343b",
+  "Q02-k290": "8de4674168a590c3",
+  "Q02-k292": "cc59245221dc48fa",
+  "Q02-k293": "08d5c8a56ecd9d2c",
+  "Q02-k294": "fe2ccd17dfe633b7",
+  "Q02-k295": "dca71a71b2149779",
+  "Q02-k296": "441791c6ae3c9127",
+  "Q02-k297": "a244f1cf843a4eb7",
+  "Q02-k298": "f2905f896de41fb0",
+  "Q02-k299": "f5c828de542ef93e",
+  "Q02-k3": "a8ce8788385f91a8",
+  "Q02-k300": "954bd7b6e2042e20",
+  "Q02-k301": "22ba67818a68446a",
+  "Q02-k302": "e2cf61f721067dd2",
+  "Q02-k303": "5dad43333cb64010",
+  "Q02-k304": "80f3af80db4713d3",
+  "Q02-k305": "39b72e15403e23ba",
+  "Q02-k306": "17b943c517a891d7",
+  "Q02-k308": "e0f50d4a2b80d37d",
+  "Q02-k309": "254cea7dfac1665c",
+  "Q02-k31": "6caeb2f84dae861b",
+  "Q02-k310": "5b83f5eea8970d3c",
+  "Q02-k311": "ed06f28bb4e26154",
+  "Q02-k312": "5698b4d0f8fc17a6",
+  "Q02-k313": "4b46011d2781e080",
+  "Q02-k314": "2d3258593a2f12d3",
+  "Q02-k315": "bf4a0f8e008431df",
+  "Q02-k318": "2b187255ec97fcfc",
+  "Q02-k319": "fb12dddb06620ee2",
+  "Q02-k32": "7a7c4334465ec35d",
+  "Q02-k320": "64f7a2b302271d34",
+  "Q02-k321": "b4cefb2f700a1be1",
+  "Q02-k322": "676bfafca22fdd49",
+  "Q02-k323": "382ba94fdbf0848f",
+  "Q02-k324": "e72e1b410b648266",
+  "Q02-k325": "bd36d65905acc8e2",
+  "Q02-k326": "f2a08e5c47ef7b1a",
+  "Q02-k327": "9026f5a49196c8fa",
+  "Q02-k33": "6f211a217a39fe0d",
+  "Q02-k330": "bd8668248d3ca254",
+  "Q02-k331": "dd450a20f24c3191",
+  "Q02-k332": "5fce090015a56a32",
+  "Q02-k333": "e6b8547f66c62547",
+  "Q02-k334": "255e2e835c8366e6",
+  "Q02-k335": "e26031f3bf8b9054",
+  "Q02-k336": "13febc282cb8ecfc",
+  "Q02-k337": "83a44d7e188312da",
+  "Q02-k338": "a1324717c72a08ad",
+  "Q02-k339": "451257035e1e39ff",
+  "Q02-k34": "c859d59bf12f914d",
+  "Q02-k340": "8ca927a497f7ed39",
+  "Q02-k341": "29dad871f62ce0d2",
+  "Q02-k342": "0c303b686e6e6fb2",
+  "Q02-k343": "b3f314cc9f98371e",
+  "Q02-k344": "0773dcdcbdc02db5",
+  "Q02-k35": "d606c7f571f41c91",
+  "Q02-k353": "020d0c5aae439dee",
+  "Q02-k354": "87f7916ea1474d65",
+  "Q02-k355": "051a8697e7fc57a6",
+  "Q02-k356": "e5beacf7ca50790c",
+  "Q02-k357": "f843066560b86c8a",
+  "Q02-k358": "88435bc6af803072",
+  "Q02-k359": "3e5d40f638f7c4bd",
+  "Q02-k36": "dafb905bef81aaeb",
+  "Q02-k360": "665d510b796db704",
+  "Q02-k361": "bb4c1914913ac88d",
+  "Q02-k362": "05db258354119356",
+  "Q02-k363": "8801c0a6bfeed085",
+  "Q02-k364": "2790d4a8511ab919",
+  "Q02-k365": "dcde33940bddeb3a",
+  "Q02-k366": "d713b1eb2602c75d",
+  "Q02-k367": "9ed1890be8e2f295",
+  "Q02-k368": "c918897759bfd124",
+  "Q02-k369": "058b428941b987d6",
+  "Q02-k37": "d7f4cf96c8a4e582",
+  "Q02-k370": "88e64578757cd899",
+  "Q02-k371": "d190a78636b2746a",
+  "Q02-k372": "2f9f3f35429fbb50",
+  "Q02-k373": "d6dff932ea75e288",
+  "Q02-k374": "d3603f750f472533",
+  "Q02-k375": "17fcc05a971366c2",
+  "Q02-k376": "879923423c8d887f",
+  "Q02-k377": "0e1b4e685edb3fbe",
+  "Q02-k378": "68efddd1dfd1707a",
+  "Q02-k379": "d15f203788f260ec",
+  "Q02-k38": "5256202edea7e714",
+  "Q02-k380": "e40e36a376958443",
+  "Q02-k381": "431cbda358d7e151",
+  "Q02-k382": "b1034ebcf7403e08",
+  "Q02-k383": "1668fd24f8ca1705",
+  "Q02-k384": "a8ac562ea89087f7",
+  "Q02-k385": "3c258b55efa5e8c7",
+  "Q02-k386": "217f5ce70efc5511",
+  "Q02-k387": "5b417d9f4efa0841",
+  "Q02-k388": "a72bc28c2747eb87",
+  "Q02-k389": "4f0f4605a8d007e9",
+  "Q02-k39": "538a5bca1eb56e9d",
+  "Q02-k390": "005a0e304a6baed8",
+  "Q02-k391": "6b1d991fc169c8b1",
+  "Q02-k392": "b9a43d04aa2ca4b6",
+  "Q02-k393": "5f0a5be67ce6e265",
+  "Q02-k394": "c835401ef912d200",
+  "Q02-k395": "71580bb9c8903dc2",
+  "Q02-k396": "5b5bbfe589cc0b35",
+  "Q02-k397": "4580358168c45440",
+  "Q02-k398": "65ea96afc0a1c0f9",
+  "Q02-k399": "9a8422c8beb74771",
+  "Q02-k4": "f3e72de1ca2e572b",
+  "Q02-k40": "307a580cf099e47e",
+  "Q02-k400": "8958f71432f64a7d",
+  "Q02-k401": "e9d073c5f01b21e1",
+  "Q02-k402": "5208422e0f4d0b11",
+  "Q02-k403": "e242e47251225827",
+  "Q02-k404": "0281b473542c758e",
+  "Q02-k405": "ffe47c536f976250",
+  "Q02-k406": "71ed2b7b93dd23ca",
+  "Q02-k407": "2c64b20559663499",
+  "Q02-k408": "3cf9e35f38edcb13",
+  "Q02-k409": "57ac23d8d63857dc",
+  "Q02-k410": "29c11268a7a1c459",
+  "Q02-k411": "576b050d92650272",
+  "Q02-k412": "5d5c7bc8f33cf949",
+  "Q02-k413": "7a5bdd4729446fba",
+  "Q02-k414": "224ec8d5454e2db7",
+  "Q02-k415": "7492da2cedf05f44",
+  "Q02-k416": "ade8550cf2eb30b3",
+  "Q02-k417": "a175e8cb04345bb0",
+  "Q02-k418": "3150223dea4dfbdb",
+  "Q02-k419": "b3c4f5d144aba3a7",
+  "Q02-k42": "2098ebb697d65830",
+  "Q02-k420": "ef63405180bc73eb",
+  "Q02-k421": "3acae925030a2db3",
+  "Q02-k422": "77767666c9473afc",
+  "Q02-k423": "b670e5e1b0ca388d",
+  "Q02-k424": "e521cd8ee04d9d00",
+  "Q02-k425": "4fb9c3ede85c7bfb",
+  "Q02-k426": "b9d0f8316d71d86c",
+  "Q02-k427": "307ad1a5506713d7",
+  "Q02-k428": "51cab63fd55e6723",
+  "Q02-k429": "b0d0777e14575c18",
+  "Q02-k43": "0cb5f0a8e5c6f305",
+  "Q02-k430": "4667570c80dc4c50",
+  "Q02-k431": "3796b3ae2740de0d",
+  "Q02-k432": "e8859ecd87c9d765",
+  "Q02-k433": "b0e35f79fe660427",
+  "Q02-k434": "3aecdded319abd6f",
+  "Q02-k435": "326a149b6a03a1cb",
+  "Q02-k436": "43ab492bfb3ac763",
+  "Q02-k437": "0a0b7fe2537d1b23",
+  "Q02-k438": "81f4ae98be3bb186",
+  "Q02-k439": "1a12e50f69439982",
+  "Q02-k44": "67663e731f2413ab",
+  "Q02-k440": "d033aab6a2abc87d",
+  "Q02-k441": "42757e75e185e704",
+  "Q02-k444": "d68941ec164a5b40",
+  "Q02-k445": "87f2d4ae768cd86c",
+  "Q02-k446": "8da21fa6a1d3f508",
+  "Q02-k448": "89a49183ee709ae5",
+  "Q02-k449": "1975dad1627624d1",
+  "Q02-k45": "04a098027822629c",
+  "Q02-k450": "81fced5f36c9e402",
+  "Q02-k451": "fe8ce1bccf5cf182",
+  "Q02-k452": "a0e944693f8715fe",
+  "Q02-k453": "f0f3ceb93fb8ae7f",
+  "Q02-k454": "7581507c93bf5867",
+  "Q02-k456": "d36634955878fc60",
+  "Q02-k457": "5d8d87c6269c26b1",
+  "Q02-k459": "87ee0e2c998e4c50",
+  "Q02-k46": "c286e37396b6d14a",
+  "Q02-k460": "07004f5f8c83200e",
+  "Q02-k461": "e38cc7c4b4b46cdd",
+  "Q02-k465": "376feecb0f1f4790",
+  "Q02-k466": "b51cec712ea4679c",
+  "Q02-k467": "9e078e59ec134853",
+  "Q02-k468": "bb72fd1ae348e849",
+  "Q02-k469": "41dae97fbebbb60d",
+  "Q02-k47": "2728e38726b12b83",
+  "Q02-k470": "a5e5a91da8e4a650",
+  "Q02-k471": "98c1e68a3c4e75b7",
+  "Q02-k472": "6b9066a123672910",
+  "Q02-k473": "e783e17db459571f",
+  "Q02-k474": "395de36784492a34",
+  "Q02-k475": "569ae5870d2a67b2",
+  "Q02-k476": "cbe5ddc4f23fe0f4",
+  "Q02-k477": "fb8acb6694b7163a",
+  "Q02-k478": "fddc0c0df6d67444",
+  "Q02-k479": "dee6086020713b8d",
+  "Q02-k48": "24c97f038f94c01c",
+  "Q02-k480": "0d5469b00e63406b",
+  "Q02-k481": "891339b1c71601f6",
+  "Q02-k482": "fac399a518e3e57c",
+  "Q02-k483": "43eb75aa855d1649",
+  "Q02-k484": "a1a9c93910c7f152",
+  "Q02-k485": "aa2c1449ce37e155",
+  "Q02-k486": "42487ccec1accbe3",
+  "Q02-k487": "fa821e9e0aeb6596",
+  "Q02-k49": "de5c021f436b5c78",
+  "Q02-k490": "6bf9cb38b477c090",
+  "Q02-k491": "980bdbd84d6c56eb",
+  "Q02-k492": "effdee4b6c785092",
+  "Q02-k493": "72c2707157397471",
+  "Q02-k494": "b9e37f49489d06da",
+  "Q02-k495": "703e0699b3c7abb3",
+  "Q02-k496": "b9dc430026d7b5bf",
+  "Q02-k497": "ab7cc7405017da45",
+  "Q02-k498": "c59f766ace93fdbf",
+  "Q02-k499": "f8d23df3b49444f3",
+  "Q02-k5": "422ce504027743d4",
+  "Q02-k50": "43297274fd829a07",
+  "Q02-k500": "30661259debdefc2",
+  "Q02-k501": "b32c08ad8a5c5549",
+  "Q02-k502": "dabddfdc648c44d9",
+  "Q02-k503": "4be46e418b093101",
+  "Q02-k504": "ce4705f81c2d1f1e",
+  "Q02-k505": "0e2d2353bd43d707",
+  "Q02-k506": "3d8a1a6e7fca9c10",
+  "Q02-k507": "0799ea062c694ee6",
+  "Q02-k510": "962f3569fd86b196",
+  "Q02-k511": "695dbe00bfcb7ca4",
+  "Q02-k512": "c80db7553ae9f1df",
+  "Q02-k513": "40aefab36b5d80ab",
+  "Q02-k514": "c79cbf72ba12c13b",
+  "Q02-k515": "8bc3e28bd2d67bad",
+  "Q02-k516": "20872dae2d844b13",
+  "Q02-k517": "65aee5a934c88b8a",
+  "Q02-k518": "a89ec83e3ab820f9",
+  "Q02-k519": "33b9b9d73338540c",
+  "Q02-k52": "5835e7bfcc9a1053",
+  "Q02-k520": "aa0458c1b9ce66fb",
+  "Q02-k521": "6b0f7ab8ff051674",
+  "Q02-k522": "99379dcc46774cab",
+  "Q02-k523": "1465213368026cd9",
+  "Q02-k524": "cb2b1b05ed0934c1",
+  "Q02-k525": "f1309863d7ab63ac",
+  "Q02-k526": "ea9740d18c869349",
+  "Q02-k527": "c7ac1cd74d3b5e0b",
+  "Q02-k528": "159c72899ca66048",
+  "Q02-k529": "72d9d2e06837a687",
+  "Q02-k53": "dc4ac5187e5a7359",
+  "Q02-k530": "df35366355ef6dd8",
+  "Q02-k532": "59d273b84609ef97",
+  "Q02-k533": "5cdc8f669b0f7221",
+  "Q02-k534": "76cad0488f62b0f0",
+  "Q02-k535": "69af01d2fc48b125",
+  "Q02-k536": "87d813a90d65b454",
+  "Q02-k54": "2d0f0aac31e379e5",
+  "Q02-k540": "604e26a622968a0b",
+  "Q02-k542": "754eadd0844c4921",
+  "Q02-k543": "5304f9c3f663b742",
+  "Q02-k544": "7d9b143bf9c262ee",
+  "Q02-k545": "d17a5e52bd28e6cd",
+  "Q02-k548": "f6e72b2fd56af803",
+  "Q02-k549": "1565130f83ba9d34",
+  "Q02-k55": "12d2a599ac1ce8e1",
+  "Q02-k551": "cdc4ee522b287125",
+  "Q02-k552": "41b0b62b7cb412d5",
+  "Q02-k553": "221d061f90b8c690",
+  "Q02-k554": "4afb21751152f44c",
+  "Q02-k555": "bf7b82a6af62da5e",
+  "Q02-k558": "d1972fa29a5bbea3",
+  "Q02-k56": "32a7c5b5d5fee096",
+  "Q02-k560": "9100ac80bc9c3130",
+  "Q02-k561": "1c920a3575413537",
+  "Q02-k562": "527827b81a597dff",
+  "Q02-k565": "3951bd929fee0d51",
+  "Q02-k566": "975387cb58731132",
+  "Q02-k567": "615640683d61b22b",
+  "Q02-k568": "5efcf3fe1f692a69",
+  "Q02-k57": "5e8885c6d885e8f2",
+  "Q02-k571": "ff2f34ffc38bf877",
+  "Q02-k572": "7ede5db6f3d78763",
+  "Q02-k573": "27086d64fe9216b1",
+  "Q02-k574": "eb94b7c5be7406e1",
+  "Q02-k575": "ab821a11ce186ed6",
+  "Q02-k578": "52f8e734fa3fe1a9",
+  "Q02-k579": "5a2bcd8af62046f9",
+  "Q02-k58": "93f9d3cb1fc9ffce",
+  "Q02-k580": "e4f778c15e65e694",
+  "Q02-k581": "c5c5ecf6a697da34",
+  "Q02-k584": "4e05dd658d6f1bd0",
+  "Q02-k585": "f64538edb34f1e20",
+  "Q02-k586": "ed4c40d146b2d163",
+  "Q02-k587": "0b63217f012513e2",
+  "Q02-k588": "0cadc5651033c803",
+  "Q02-k589": "79bbece8d3da4bcf",
+  "Q02-k59": "ea060f3c1013c881",
+  "Q02-k590": "06caa6e9296318e2",
+  "Q02-k591": "a32e9f3549d63ca1",
+  "Q02-k592": "f53b3fa63960237b",
+  "Q02-k593": "dbfdc9caaf4fd97b",
+  "Q02-k594": "1353035b5a5db0a8",
+  "Q02-k595": "6be9ba24588b5752",
+  "Q02-k596": "7f0a330b68aee6f2",
+  "Q02-k597": "937ebe43bc62b6e9",
+  "Q02-k598": "e3f9ed4823017cc4",
+  "Q02-k599": "086e8d17755dea4b",
+  "Q02-k6": "62130df0fd8324c0",
+  "Q02-k60": "44e7443e89031fd8",
+  "Q02-k600": "88f932ef7c866f10",
+  "Q02-k601": "6c05516c4954faba",
+  "Q02-k602": "69a88a48e827c4f5",
+  "Q02-k603": "4f7d54c2945b20db",
+  "Q02-k604": "e7cb6e80dfdeb6f8",
+  "Q02-k605": "afa752aa73a2c81e",
+  "Q02-k606": "151d5f75756b9e8f",
+  "Q02-k607": "fde61c931fc65647",
+  "Q02-k609": "e3fd1fc27b17a9d6",
+  "Q02-k61": "51887c9255b3c150",
+  "Q02-k610": "8bef2c61b2b446cb",
+  "Q02-k611": "1bedcfc3575222c6",
+  "Q02-k612": "c99679530ff740f6",
+  "Q02-k613": "8e30906440d600e4",
+  "Q02-k614": "8bca054b0175bc77",
+  "Q02-k615": "574ad51381da8114",
+  "Q02-k616": "a759b1dd25ef801f",
+  "Q02-k617": "741fe386ca1656f1",
+  "Q02-k618": "5d6078e7a1e3d5c7",
+  "Q02-k619": "b2db26aeecbd93b7",
+  "Q02-k620": "fe8cfac6f63c09d3",
+  "Q02-k621": "0d5954c66dc4ed77",
+  "Q02-k622": "a5b39503bc091bd7",
+  "Q02-k623": "8343d85a3fe1f86f",
+  "Q02-k624": "7fcb83496f257450",
+  "Q02-k625": "d01e57a61f816f15",
+  "Q02-k626": "8a57b21389cb0acb",
+  "Q02-k628": "7e675f11decc0f30",
+  "Q02-k629": "2169fd4ce1815982",
+  "Q02-k63": "0ee1cd7babc81be7",
+  "Q02-k631": "8d98c3099a8cef0e",
+  "Q02-k632": "c591284bb7b650a5",
+  "Q02-k633": "9f48940bc3794d51",
+  "Q02-k636": "1c7c08094324a63e",
+  "Q02-k637": "834a53f9c5388f68",
+  "Q02-k638": "444e99175867fefa",
+  "Q02-k639": "afeccbcb7734304f",
+  "Q02-k64": "fe84c03019fcd508",
+  "Q02-k640": "fe02f1a3e18684ac",
+  "Q02-k643": "ff35434b34b01fe1",
+  "Q02-k644": "06950fc51dfd3ce0",
+  "Q02-k645": "59f4b22592ca37ef",
+  "Q02-k646": "95e4c44dce98ad02",
+  "Q02-k647": "b67692d7b9a41c90",
+  "Q02-k65": "e2a9db7f11fb511e",
+  "Q02-k650": "d457fd6b2df29ae3",
+  "Q02-k651": "80d953e37a3e7447",
+  "Q02-k652": "fdc3d91b6c7fbcd9",
+  "Q02-k657": "1aaecf96fe9ba845",
+  "Q02-k658": "5acf7ec8a4d541e2",
+  "Q02-k659": "64a31aac78996e29",
+  "Q02-k66": "fbe231b8f76901f4",
+  "Q02-k660": "a034f36b64628a52",
+  "Q02-k664": "2972407ad8f0ec9d",
+  "Q02-k665": "598312c40946aeb9",
+  "Q02-k666": "2d16a8b284422a56",
+  "Q02-k667": "8b250e5a04f3d1e5",
+  "Q02-k668": "65003be92d33cec2",
+  "Q02-k67": "89dfa85eaa3c67ca",
+  "Q02-k672": "160ced4d0126f7ef",
+  "Q02-k673": "35b73e6dfa81d919",
+  "Q02-k674": "c47002c7868ab0bb",
+  "Q02-k675": "2761c676d99c3760",
+  "Q02-k679": "f98fea97e5670244",
+  "Q02-k68": "5be43f98043f19e9",
+  "Q02-k680": "5ca57ecbae0135bb",
+  "Q02-k681": "9ca4e55d2fa9dee6",
+  "Q02-k684": "44020ffeb4da82fb",
+  "Q02-k685": "25687b41a7569789",
+  "Q02-k686": "ffd9db7588690e6c",
+  "Q02-k687": "24a129b3f6364dfc",
+  "Q02-k688": "a0e3e0357afa45a7",
+  "Q02-k689": "094321aa2ce33d1c",
+  "Q02-k69": "1b19c7dbea1d1b9e",
+  "Q02-k690": "a49fb7d92e2e7e7d",
+  "Q02-k691": "bee230c03174bb0e",
+  "Q02-k692": "e40014141cf4580d",
+  "Q02-k693": "df83a68c21ed08c3",
+  "Q02-k694": "d586adb26c3a0515",
+  "Q02-k695": "2351cad4e46244af",
+  "Q02-k698": "2b4481548dfcdff5",
+  "Q02-k699": "b5d1ed5d767afb33",
+  "Q02-k7": "ecd4a6cca1f51d53",
+  "Q02-k70": "ec707eba758e92da",
+  "Q02-k700": "8a8435f04ab97a50",
+  "Q02-k701": "265a586e9d1352b1",
+  "Q02-k702": "b38e99044e12bca3",
+  "Q02-k703": "892ee4b31a46f405",
+  "Q02-k704": "9c1f09c28ed7d2d8",
+  "Q02-k705": "5f13c95ca705d343",
+  "Q02-k706": "006bfae3f085a7fe",
+  "Q02-k707": "62c2d1493c79caf6",
+  "Q02-k71": "89934be6c92885e5",
+  "Q02-k710": "41fb95c544d3b642",
+  "Q02-k711": "e16858582c5644a1",
+  "Q02-k712": "b67c2b5540b0842c",
+  "Q02-k713": "baf103c868d8b98f",
+  "Q02-k714": "e61eb26bca67c44d",
+  "Q02-k715": "4d3e335e20a8fcf5",
+  "Q02-k716": "30a1fdf5e775b687",
+  "Q02-k717": "e732fc2a1840496a",
+  "Q02-k718": "482b08af2c46094f",
+  "Q02-k719": "3d1752fdee4205a3",
+  "Q02-k72": "d4baca4e2e8c5812",
+  "Q02-k720": "9aa46cc8c9225781",
+  "Q02-k721": "a65b77066b34964e",
+  "Q02-k723": "aef886942229ccb0",
+  "Q02-k724": "d9d1acf4f948ead5",
+  "Q02-k725": "fa14747419014950",
+  "Q02-k726": "03ce9b2537d93d99",
+  "Q02-k727": "ece37c78b962aaba",
+  "Q02-k728": "88b311d6711b2053",
+  "Q02-k729": "fa1806451938de7d",
+  "Q02-k73": "b9a253c450e9d30f",
+  "Q02-k730": "c2a00ab075d46790",
+  "Q02-k731": "4ccc1568e9280084",
+  "Q02-k732": "b8a3aacb02a425c4",
+  "Q02-k733": "b5a6cb61491083f9",
+  "Q02-k734": "af4c7092863143f9",
+  "Q02-k735": "6438afdc297d5eaf",
+  "Q02-k736": "904f421b6993e878",
+  "Q02-k737": "5fdc452efbe61ca0",
+  "Q02-k738": "50448029d6dba0ae",
+  "Q02-k739": "49a658d61c7a21ec",
+  "Q02-k74": "20c2841a59643cb6",
+  "Q02-k740": "111cb034deef4d39",
+  "Q02-k741": "7b429d215043e408",
+  "Q02-k742": "f616e0f0ca52c0be",
+  "Q02-k743": "73cc3da69e771b91",
+  "Q02-k744": "fb0482cdf222c7b3",
+  "Q02-k745": "7714213a6be2e1b8",
+  "Q02-k746": "94308f146e50ef08",
+  "Q02-k747": "14548bfe81354c2b",
+  "Q02-k748": "93ecc0e708dbdaf9",
+  "Q02-k749": "fd94a97408e03bae",
+  "Q02-k75": "1fd11e7e95fa28a7",
+  "Q02-k750": "4c5fea759963de0c",
+  "Q02-k751": "454b5b4b1926690f",
+  "Q02-k752": "ce9b1ce457689aae",
+  "Q02-k753": "662813ae889f9194",
+  "Q02-k754": "04a8fbc76d4bd3a3",
+  "Q02-k755": "f5158c8177aec87f",
+  "Q02-k756": "ff3c04171c66bfd1",
+  "Q02-k757": "fb777371087d9ec2",
+  "Q02-k758": "48177a87f7572dd6",
+  "Q02-k759": "912ffdbf87498d0e",
+  "Q02-k76": "ac8ecc3bc9d0cbe0",
+  "Q02-k760": "051707396dea62ff",
+  "Q02-k761": "33f30b68b5e26948",
+  "Q02-k762": "6aac32225d08ccfb",
+  "Q02-k763": "af9b8652be6f77db",
+  "Q02-k764": "c0faf3b2a88d52ee",
+  "Q02-k765": "373b15e58312d424",
+  "Q02-k766": "d8346be99c0540a9",
+  "Q02-k767": "3a8d61265dc1281e",
+  "Q02-k768": "50f8447d6b6d7810",
+  "Q02-k769": "fc2fdba1c79d73ea",
+  "Q02-k77": "58b34946e4fee2ac",
+  "Q02-k770": "395f0a59f2c78394",
+  "Q02-k771": "169bf5f156085c5e",
+  "Q02-k772": "4c65a8e5cf4daa0b",
+  "Q02-k773": "2b2eaa5c1dd5538f",
+  "Q02-k774": "3d6f01a6b83bf4cd",
+  "Q02-k775": "187928abfbe5a8cd",
+  "Q02-k776": "900ac05f33068459",
+  "Q02-k777": "9fd19560a72c90e8",
+  "Q02-k778": "1e8d9d25fb304fe6",
+  "Q02-k779": "f692f97f68eabf32",
+  "Q02-k78": "d2635d8f724075b2",
+  "Q02-k780": "21b48e9f864a16f1",
+  "Q02-k781": "3064d22cfcd66bf6",
+  "Q02-k782": "861b9158629ef428",
+  "Q02-k783": "af90886a10a34c27",
+  "Q02-k784": "c9f6b831ebcef08a",
+  "Q02-k785": "491667f9c088dbff",
+  "Q02-k786": "cbaae88e74a312c5",
+  "Q02-k787": "50d45859e1957a10",
+  "Q02-k788": "67183fb491f81e64",
+  "Q02-k789": "61ed734a9f55d91d",
+  "Q02-k79": "8c404d80d112b4f0",
+  "Q02-k790": "eaaca0e0e3d33674",
+  "Q02-k791": "0d50898ff94f2823",
+  "Q02-k792": "348fd2adbddb5b94",
+  "Q02-k793": "6d641a6082a5aeb8",
+  "Q02-k794": "a674c138f244c800",
+  "Q02-k795": "1aac5f741466ee65",
+  "Q02-k796": "3c8d952f0f89a99f",
+  "Q02-k797": "6117502e8fe39e26",
+  "Q02-k798": "c711db67f97a8480",
+  "Q02-k799": "0d404ecf958a6c17",
+  "Q02-k8": "6e65e279545bb3c3",
+  "Q02-k80": "6006c18d0a952e8c",
+  "Q02-k800": "bd17186bcd65495d",
+  "Q02-k801": "a20aee1db2e4a851",
+  "Q02-k802": "b1b875439bc4b344",
+  "Q02-k803": "c7510b41af692277",
+  "Q02-k804": "102eb238b0187c4e",
+  "Q02-k805": "d7d81e257a0716d6",
+  "Q02-k806": "8efc4582c2fe220c",
+  "Q02-k807": "98194fbf15863c28",
+  "Q02-k808": "994195d4c0c6d6c4",
+  "Q02-k81": "bd6086f4b39dd474",
+  "Q02-k82": "54c8929c7986e456",
+  "Q02-k83": "dcfca7f9b9b62c12",
+  "Q02-k84": "55d1286210f7a224",
+  "Q02-k85": "3364bb0c310f43e1",
+  "Q02-k86": "3b8fa933d5ba0719",
+  "Q02-k87": "b07b74ee3cf41bbf",
+  "Q02-k88": "9a41e365ff7cf64b",
+  "Q02-k89": "7f00ef635e8706b2",
+  "Q02-k9": "a51338e7be07305a",
+  "Q02-k90": "4d3f1f30288c08b9",
+  "Q02-k91": "7ddade778237e905",
+  "Q02-k92": "d3c836bb7c6a52ba",
+  "Q02-k93": "31c0a482ba1d43f2",
+  "Q02-k94": "bd3edc0d6b98fc68",
+  "Q02-k95": "54753b17a4662937",
+  "Q02-k96": "825b4af4af6a918d",
+  "Q02-k97": "891860819a0b50d8",
+  "Q02-k98": "d39ad2fffaa6cb9f",
+  "Q02-k99": "a327407f9b15f942"
+ },
+ "values": {
+  "Q02-k1": {
+   "position": 314,
+   "reason": "The two-independent-source rule, with the press-release collapse rule, is a concrete, testable acceptance criterion an agent could enforce.",
+   "score": 2
+  },
+  "Q02-k10": {
+   "position": 637,
+   "reason": "A precise attribution-language requirement that is a modest, reusable writing rule.",
+   "score": 1
+  },
+  "Q02-k100": {
+   "position": 205,
+   "reason": "Disclosure placement differences between publishers are a minor detail outside brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k101": {
+   "position": 43,
+   "reason": "Blocking rephrasing as a fix, plus SME review and a recorded pass/revise/block outcome, is a specific decision-state design.",
+   "score": 2
+  },
+  "Q02-k102": {
+   "position": 282,
+   "reason": "Quote provenance metadata fields and labeled paraphrases with recorded original phrasing are specific, implementable criteria.",
+   "score": 2
+  },
+  "Q02-k103": {
+   "position": 113,
+   "reason": "Specific disclosure fields (tool and version, date, sections, author role), but from academic publishing rather than article briefs.",
+   "score": 1
+  },
+  "Q02-k104": {
+   "position": 71,
+   "reason": "Concrete two-independent-sources rule with recorded URLs and access dates is a specific verification design detail.",
+   "score": 2
+  },
+  "Q02-k105": {
+   "position": 488,
+   "reason": "Risk-tiered review, with two-person review for named high-risk topics, is a concrete design detail that affects staffing and pipeline architecture.",
+   "score": 2
+  },
+  "Q02-k106": {
+   "position": 92,
+   "reason": "Specific defined format (direct answer, three diagnostic steps, example, four FAQs) as an acceptance element is a concrete brief detail.",
+   "score": 2
+  },
+  "Q02-k107": {
+   "position": 613,
+   "reason": "A specific citation rule requiring regulatory claims to reference the actual instrument.",
+   "score": 2
+  },
+  "Q02-k108": {
+   "position": 531,
+   "reason": "Science's ban on AI-authored citable sources and AI images is a specific restriction, but from academic publishing.",
+   "score": 1
+  },
+  "Q02-k109": {
+   "position": 676,
+   "reason": "A defined claim-status taxonomy is a specific, implementable design detail for agent and human review.",
+   "score": 2
+  },
+  "Q02-k11": {
+   "position": 361,
+   "reason": "This is a journal disclosure requirement that is generic and not about editorial briefs.",
+   "score": 0
+  },
+  "Q02-k110": {
+   "position": 51,
+   "reason": "Specific gating rule requiring expert or senior-editor sign-off for high-impact AI pieces, a concrete workflow design detail.",
+   "score": 2
+  },
+  "Q02-k111": {
+   "position": 197,
+   "reason": "A specific comparison of publisher disclosure thresholds, though it concerns academic publishing.",
+   "score": 1
+  },
+  "Q02-k112": {
+   "position": 669,
+   "reason": "Specific per-section contribution annotation, with explicit examples of insufficient notes, is a new, actionable acceptance mechanism.",
+   "score": 2
+  },
+  "Q02-k113": {
+   "position": 267,
+   "reason": "Two-pass verification with an independent re-trace of every reference is a specific process design detail.",
+   "score": 2
+  },
+  "Q02-k114": {
+   "position": 678,
+   "reason": "Section-level AI disclosure rule from academic publishing, marginally transferable.",
+   "score": 1
+  },
+  "Q02-k115": {
+   "position": 86,
+   "reason": "AI-not-an-author consensus is well-known and tangential to brief criteria.",
+   "score": 0
+  },
+  "Q02-k116": {
+   "position": 180,
+   "reason": "Specific pre-brief fields plus a primary-source preference that are useful for brief design.",
+   "score": 2
+  },
+  "Q02-k117": {
+   "position": 44,
+   "reason": "The editorial contract's three acceptance criteria are concrete but fairly general.",
+   "score": 1
+  },
+  "Q02-k118": {
+   "position": 97,
+   "reason": "Schema validation requirement is a specific technical QA gate that agents can automate.",
+   "score": 2
+  },
+  "Q02-k119": {
+   "position": 18,
+   "reason": "AP's human review and disclosure requirement is widely known corroboration.",
+   "score": 1
+  },
+  "Q02-k12": {
+   "position": 413,
+   "reason": "Its specific brief fields (reader, question, post-reading action, decision-changing statements) are actionable.",
+   "score": 2
+  },
+  "Q02-k120": {
+   "position": 691,
+   "reason": "Narrow newsroom rule that is minor in scope.",
+   "score": 1
+  },
+  "Q02-k123": {
+   "position": 318,
+   "reason": "First-hand BBC practice of journalist approval and a 'How we used AI' label corroborates review gates.",
+   "score": 1
+  },
+  "Q02-k124": {
+   "position": 408,
+   "reason": "Reuters' verification and editor checks of AI alerts are a documented practice in use, but they corroborate standard human review.",
+   "score": 1
+  },
+  "Q02-k125": {
+   "position": 692,
+   "reason": "First-hand newsroom practice of dual verification by two roles, naming quotes as the most likely error, gives useful operational insight.",
+   "score": 2
+  },
+  "Q02-k126": {
+   "position": 65,
+   "reason": "Byline-sharing practice is about attribution, not brief acceptance criteria.",
+   "score": 0
+  },
+  "Q02-k127": {
+   "position": 290,
+   "reason": "First-hand newsroom pilot with AI byline limited to low-reporting-value topics is a notable practice case.",
+   "score": 2
+  },
+  "Q02-k128": {
+   "position": 673,
+   "reason": "Independent research finding that few policies operationalize their stated priorities, which is relevant context for designing criteria.",
+   "score": 2
+  },
+  "Q02-k13": {
+   "position": 310,
+   "reason": "Clear publisher prohibition on AI first drafts is a scoping constraint, not a brief criterion.",
+   "score": 1
+  },
+  "Q02-k130": {
+   "position": 209,
+   "reason": "Notes that AP's disclosure threshold leaves 'material' undefined, a useful gap but tangential to brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k132": {
+   "position": 451,
+   "reason": "A numeric accuracy threshold (8/10) is a specific rubric criterion, but it comes from a vendor example with no data behind it.",
+   "score": 2
+  },
+  "Q02-k133": {
+   "position": 690,
+   "reason": "Standard verification checklist items.",
+   "score": 1
+  },
+  "Q02-k134": {
+   "position": 110,
+   "reason": "Automated CMS publish-blocking on predefined criteria is a useful pattern for agent pipelines, though it is a recommendation without data.",
+   "score": 2
+  },
+  "Q02-k136": {
+   "position": 294,
+   "reason": "AP image prohibition and labeling rule is corroborating policy, not brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k137": {
+   "position": 98,
+   "reason": "Prohibition on unreviewed AI publishing is a common policy, corroborating.",
+   "score": 1
+  },
+  "Q02-k138": {
+   "position": 16,
+   "reason": "Tiered approval authority by extent of AI use is a specific governance detail from a real newsroom.",
+   "score": 2
+  },
+  "Q02-k139": {
+   "position": 638,
+   "reason": "Allowing AI data analysis only if it is checkable by non-AI means is a specific, novel constraint from a newsroom.",
+   "score": 2
+  },
+  "Q02-k14": {
+   "position": 128,
+   "reason": "A REQUIRED-item state table with documented exceptions and verification of observable completion is a distinctive, agent-applicable brief design.",
+   "score": 2
+  },
+  "Q02-k140": {
+   "position": 511,
+   "reason": "Specific newsroom disclosure triggers (significant use, unreviewed content, represented human voice) are a concrete first-hand policy detail.",
+   "score": 2
+  },
+  "Q02-k141": {
+   "position": 222,
+   "reason": "Red-zone bans are a concrete documented policy, but they cover use restrictions rather than brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k142": {
+   "position": 493,
+   "reason": "Visual approval and labeling rules are tangential to article acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k143": {
+   "position": 229,
+   "reason": "NN/G's documented topic-acceptance criteria (no existing coverage, field need, unique perspective) are a specific first-party practice.",
+   "score": 2
+  },
+  "Q02-k144": {
+   "position": 502,
+   "reason": "A first-hand newsroom practice of capping daily AI-content checking per person is a novel workload control that could shape review capacity design.",
+   "score": 2
+  },
+  "Q02-k146": {
+   "position": 430,
+   "reason": "The labeling exemption for human-reviewed text is a specific policy detail that affects disclosure design.",
+   "score": 2
+  },
+  "Q02-k148": {
+   "position": 170,
+   "reason": "A cited secondhand figure on CNET corrections that illustrates risk but says nothing about acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k149": {
+   "position": 406,
+   "reason": "This is a generic list of acceptance criteria categories.",
+   "score": 1
+  },
+  "Q02-k15": {
+   "position": 514,
+   "reason": "A generic list of typical acceptance criteria with no source practice or data behind it.",
+   "score": 0
+  },
+  "Q02-k150": {
+   "position": 604,
+   "reason": "A concrete brief structure whose 'Verification checks' and 'Done when' sections map directly to acceptance criteria.",
+   "score": 2
+  },
+  "Q02-k152": {
+   "position": 217,
+   "reason": "A precise 160-character summary cap is concrete but narrow formatting trivia for this question.",
+   "score": 1
+  },
+  "Q02-k153": {
+   "position": 596,
+   "reason": "A specific reviewability constraint (decision in under 2 minutes, no conflicting criteria), useful for designing criteria.",
+   "score": 2
+  },
+  "Q02-k155": {
+   "position": 510,
+   "reason": "NN/G's typical 2–3 revision rounds with reviewer consensus as the exit criterion is a concrete practitioner process figure useful for planning review loops.",
+   "score": 2
+  },
+  "Q02-k156": {
+   "position": 37,
+   "reason": "Barring the AI from ever certifying a claim as correct is a clear architectural rule for agent verification roles.",
+   "score": 2
+  },
+  "Q02-k157": {
+   "position": 584,
+   "reason": "A trivial authorship note.",
+   "score": 0
+  },
+  "Q02-k16": {
+   "position": 239,
+   "reason": "A concrete final checklist that includes designated-reviewer sign-off, moderately specific though overlapping with other findings.",
+   "score": 2
+  },
+  "Q02-k161": {
+   "position": 263,
+   "reason": "Specific rule returning drafts that materially depart from the brief to writing is a concrete gate.",
+   "score": 2
+  },
+  "Q02-k162": {
+   "position": 580,
+   "reason": "Specifies which checks are mechanical and which are reserved for a human, a useful division for automation design.",
+   "score": 2
+  },
+  "Q02-k163": {
+   "position": 697,
+   "reason": "A ±20% length tolerance and section coverage give a specific, measurable draft acceptance threshold.",
+   "score": 2
+  },
+  "Q02-k164": {
+   "position": 299,
+   "reason": "Brief fields listing required points, claims needing citations, prohibited angles, and legal boundaries corroborate other brief schemas.",
+   "score": 1
+  },
+  "Q02-k165": {
+   "position": 365,
+   "reason": "It gives concrete minimum human-edit thresholds (one example, three formulaic patterns rewritten), a specific but vendor-flavored criterion.",
+   "score": 2
+  },
+  "Q02-k169": {
+   "position": 437,
+   "reason": "Answering the question in the first 200–300 words is a specific, testable structural criterion in use.",
+   "score": 2
+  },
+  "Q02-k17": {
+   "position": 102,
+   "reason": "A specific claim-level verification rule (open the source, inspect the passage, match the precise wording) usable as an acceptance criterion.",
+   "score": 2
+  },
+  "Q02-k170": {
+   "position": 646,
+   "reason": "A generic requirement to match evidence and complete reviews, which only corroborates.",
+   "score": 1
+  },
+  "Q02-k171": {
+   "position": 265,
+   "reason": "Specific brief design element: separate unresolved-claims list where each must be resolved, removed, or block publication.",
+   "score": 2
+  },
+  "Q02-k172": {
+   "position": 101,
+   "reason": "Documents a specific brief structure plus a human angle-approval gate before drafting, as practiced by a team.",
+   "score": 2
+  },
+  "Q02-k173": {
+   "position": 545,
+   "reason": "Specific structural thresholds (thesis within 150 words, numbers per section, two internal links), though not backed by outcome data.",
+   "score": 2
+  },
+  "Q02-k174": {
+   "position": 414,
+   "reason": "The source-notebook-only constraint with a citation for every fact is a concrete prompt-level criterion usable by agents.",
+   "score": 2
+  },
+  "Q02-k175": {
+   "position": 660,
+   "reason": "Newsroom prohibition on wholesale AI writing plus reader disclosure is corroborating policy.",
+   "score": 1
+  },
+  "Q02-k176": {
+   "position": 20,
+   "reason": "A measured first-hand pilot (414 drafts over eight weeks, each with a named human reviewer and publisher) shows per-story human sign-off operating at volume, which could inform throughput architecture.",
+   "score": 3
+  },
+  "Q02-k177": {
+   "position": 319,
+   "reason": "First-hand newsroom case requiring human verification of every figure type in weather drafts is a specific workflow in use.",
+   "score": 2
+  },
+  "Q02-k178": {
+   "position": 166,
+   "reason": "A specific code-level control restricting citations to sources in the brief, directly applicable to production agents.",
+   "score": 3
+  },
+  "Q02-k179": {
+   "position": 106,
+   "reason": "A specific reviewer rule that accepts numeric corrections only with a page and excerpt and removes untraceable quotes.",
+   "score": 2
+  },
+  "Q02-k18": {
+   "position": 425,
+   "reason": "A specific declaration taxonomy for automation roles is useful for intake brief design.",
+   "score": 2
+  },
+  "Q02-k180": {
+   "position": 230,
+   "reason": "Human bilingual review before publishing is a concrete but narrow first-hand practice.",
+   "score": 1
+  },
+  "Q02-k181": {
+   "position": 124,
+   "reason": "A measured before/after result (six to zero fabricated attributions) from restricting citations to brief sources could directly shape agent sourcing architecture, though the sample is small.",
+   "score": 3
+  },
+  "Q02-k182": {
+   "position": 163,
+   "reason": "A measured result in which making the writer source its own figures cut reviewer load from 10 batches to about one, which could change pipeline architecture, though the sample is unclear.",
+   "score": 3
+  },
+  "Q02-k183": {
+   "position": 486,
+   "reason": "An ordered list of reader questions, each checked for a direct answer, is a concrete, testable criterion.",
+   "score": 2
+  },
+  "Q02-k184": {
+   "position": 244,
+   "reason": "Requiring a named source or illustrative framing for numbers, and cutting unsupported company claims, is a concrete, checkable rule.",
+   "score": 2
+  },
+  "Q02-k185": {
+   "position": 578,
+   "reason": "A first-hand practice confirming that every brief source was opened, a specific verification step.",
+   "score": 1
+  },
+  "Q02-k186": {
+   "position": 696,
+   "reason": "Requiring opened sources and limitations placed alongside evidence is a specific useful criterion, though from a minor source.",
+   "score": 1
+  },
+  "Q02-k187": {
+   "position": 559,
+   "reason": "Specific stop conditions that pause drafting, a useful gating design detail for AI agents.",
+   "score": 2
+  },
+  "Q02-k188": {
+   "position": 298,
+   "reason": "Specific blocking conditions (unsubstantiated performance claims, unrecorded quotes, recommendations without hands-on testing) are concrete gates.",
+   "score": 2
+  },
+  "Q02-k190": {
+   "position": 146,
+   "reason": "Detailed evidence-pack record fields, including expiry and permitted use type, give a concrete schema design.",
+   "score": 2
+  },
+  "Q02-k191": {
+   "position": 404,
+   "reason": "This is a minor formatting criterion not specific to AI-assisted work.",
+   "score": 1
+  },
+  "Q02-k192": {
+   "position": 487,
+   "reason": "An accountable approver who also propagates corrections to related assets and translations is a specific operational detail.",
+   "score": 2
+  },
+  "Q02-k193": {
+   "position": 309,
+   "reason": "Six concrete pre-drafting QA questions are a usable brief acceptance checklist, though from a content-marketing vendor.",
+   "score": 2
+  },
+  "Q02-k194": {
+   "position": 472,
+   "reason": "A concrete prohibited-claims list in a brief is a useful specific detail.",
+   "score": 2
+  },
+  "Q02-k195": {
+   "position": 131,
+   "reason": "A character-by-character check of numbers, citations, agencies and dates is a specific verification practice.",
+   "score": 2
+  },
+  "Q02-k196": {
+   "position": 245,
+   "reason": "Verified, provisional, and excluded labeling plus bars on fabricated experiences or outcomes is a specific brief design for AI drafting.",
+   "score": 2
+  },
+  "Q02-k197": {
+   "position": 685,
+   "reason": "Generic human review checklist.",
+   "score": 1
+  },
+  "Q02-k198": {
+   "position": 608,
+   "reason": "A concrete gating rule in which pending or flagged fact-checks block publication, a usable workflow state design.",
+   "score": 2
+  },
+  "Q02-k199": {
+   "position": 104,
+   "reason": "A specific enumerated list of prohibited fabrication categories usable as acceptance criteria.",
+   "score": 2
+  },
+  "Q02-k20": {
+   "position": 626,
+   "reason": "A generic statement that every material claim must be supported, which only corroborates.",
+   "score": 1
+  },
+  "Q02-k200": {
+   "position": 657,
+   "reason": "Photo licensing rule is narrow and tangential to AI article acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k201": {
+   "position": 497,
+   "reason": "A team byline with no invented authors is a specific but minor practice.",
+   "score": 1
+  },
+  "Q02-k205": {
+   "position": 160,
+   "reason": "A specific standard for review depth (full substantive review with accepted ownership), which helps define what human acceptance means.",
+   "score": 2
+  },
+  "Q02-k206": {
+   "position": 6,
+   "reason": "Human responsibility regardless of tools is a generic accountability statement.",
+   "score": 1
+  },
+  "Q02-k207": {
+   "position": 76,
+   "reason": "Disclosure threshold distinguishing generated content from routine assistance is a minor policy detail.",
+   "score": 1
+  },
+  "Q02-k208": {
+   "position": 663,
+   "reason": "CBC's audience-misled disclosure test, with its required explanation elements, is a specific, usable decision rule from a major newsroom.",
+   "score": 2
+  },
+  "Q02-k209": {
+   "position": 573,
+   "reason": "A specific rule on AI label placement, useful for disclosure design but outside brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k21": {
+   "position": 54,
+   "reason": "Citation-opening and removal of invented/circular citations is a useful but commonly stated check.",
+   "score": 1
+  },
+  "Q02-k212": {
+   "position": 231,
+   "reason": "A company-specific value and a 'can a human explain why it exists' bar is a useful concrete gating criterion from a vendor.",
+   "score": 2
+  },
+  "Q02-k213": {
+   "position": 117,
+   "reason": "A general risk statement about plagiarism and mimicry without specific criteria.",
+   "score": 1
+  },
+  "Q02-k214": {
+   "position": 380,
+   "reason": "It is a first-hand account of shifting to stage-targeted review with replay and traceability, which could inform review architecture.",
+   "score": 2
+  },
+  "Q02-k215": {
+   "position": 635,
+   "reason": "A detailed operational regime for automated text (pre-launch testing, accountable operator, sample checks, shutdown on errors) that directly informs production agent governance.",
+   "score": 2
+  },
+  "Q02-k216": {
+   "position": 233,
+   "reason": "A ban on AI approval or autonomous publishing is a firm architectural constraint for agent pipelines, documented by a newsroom.",
+   "score": 2
+  },
+  "Q02-k217": {
+   "position": 640,
+   "reason": "Human checking of translations and summaries corroborates other findings.",
+   "score": 1
+  },
+  "Q02-k218": {
+   "position": 603,
+   "reason": "A specific, in-use newsroom requirement for line-by-line native-editor review of translations.",
+   "score": 2
+  },
+  "Q02-k22": {
+   "position": 407,
+   "reason": "Requiring an observable acceptance test per brief field is a specific, implementable design detail.",
+   "score": 2
+  },
+  "Q02-k220": {
+   "position": 686,
+   "reason": "BBC oversight principle that is high-level and lacks specific criteria.",
+   "score": 1
+  },
+  "Q02-k221": {
+   "position": 417,
+   "reason": "It gives a detailed claims criterion with enumerated claim types, proximate citations, and a no-stretching rule.",
+   "score": 2
+  },
+  "Q02-k222": {
+   "position": 420,
+   "reason": "Treating AI output as unverified corroborates standard verification practice.",
+   "score": 1
+  },
+  "Q02-k223": {
+   "position": 595,
+   "reason": "A generic cross-referencing requirement.",
+   "score": 1
+  },
+  "Q02-k224": {
+   "position": 340,
+   "reason": "First-hand editor workflow checking every name, number and price and requiring verbatim quote matching is a concrete acceptance check.",
+   "score": 2
+  },
+  "Q02-k225": {
+   "position": 688,
+   "reason": "Specific quote provenance requirement (direct engagement, transcript, or published statement, not an AI summary) is an actionable criterion from a real newsroom.",
+   "score": 2
+  },
+  "Q02-k226": {
+   "position": 560,
+   "reason": "A newsroom rule that limits AI text to supported observations and keeps opinion reasoning human, a specific scope constraint.",
+   "score": 2
+  },
+  "Q02-k227": {
+   "position": 693,
+   "reason": "Specific pre-approval checks such as first-150-word answer quality and duplication risk, from a template.",
+   "score": 2
+  },
+  "Q02-k228": {
+   "position": 587,
+   "reason": "Timing guidance to define criteria before the batch is produced, modestly useful.",
+   "score": 1
+  },
+  "Q02-k229": {
+   "position": 441,
+   "reason": "The name-a-source-or-remove rule for specific claim types is a concrete, testable criterion.",
+   "score": 2
+  },
+  "Q02-k23": {
+   "position": 501,
+   "reason": "Assigning named responsibility, plus specialist review for high-consequence topics, is a useful but fairly standard checklist item.",
+   "score": 1
+  },
+  "Q02-k230": {
+   "position": 475,
+   "reason": "Intent fit over keyword coverage is a generic SEO principle.",
+   "score": 1
+  },
+  "Q02-k231": {
+   "position": 675,
+   "reason": "Specific acceptance criteria for opening, body, and conclusion, including no new unsupported claims at the end.",
+   "score": 2
+  },
+  "Q02-k232": {
+   "position": 72,
+   "reason": "Distinct-contribution field with a test overlaps k12 but adds a named brief field; corroborating.",
+   "score": 1
+  },
+  "Q02-k233": {
+   "position": 568,
+   "reason": "Useful brief structure: each section supports a decision, claims are tied to sources, and missing inputs are listed separately.",
+   "score": 2
+  },
+  "Q02-k234": {
+   "position": 639,
+   "reason": "An entailment requirement with a stop condition for adjacent-idea sources is a precise verification criterion for agent design.",
+   "score": 2
+  },
+  "Q02-k235": {
+   "position": 378,
+   "reason": "This is a generic recommendation to set criteria before generation.",
+   "score": 0
+  },
+  "Q02-k236": {
+   "position": 165,
+   "reason": "SEO formatting specs that are minor and generic.",
+   "score": 1
+  },
+  "Q02-k238": {
+   "position": 418,
+   "reason": "The evidence-quality criterion is generic and unattributed.",
+   "score": 1
+  },
+  "Q02-k239": {
+   "position": 516,
+   "reason": "A specific policy of labeling hypothetical examples and forbidding invented brands, quotes and metrics directly addresses a common AI failure mode.",
+   "score": 2
+  },
+  "Q02-k24": {
+   "position": 628,
+   "reason": "A scope boundary for AI use (language refinement only, not argument) is minor corroboration.",
+   "score": 1
+  },
+  "Q02-k240": {
+   "position": 246,
+   "reason": "An intent-fit criterion with an early answer and no padding is specific but fairly common SEO advice.",
+   "score": 1
+  },
+  "Q02-k241": {
+   "position": 350,
+   "reason": "Specifies a concrete, testable evidence acceptance criterion for briefs (checkability via approved sources, owners, dates, claim boundaries), though it comes from a template rather than a measured practice.",
+   "score": 2
+  },
+  "Q02-k242": {
+   "position": 665,
+   "reason": "Statement of purpose with no concrete criterion.",
+   "score": 0
+  },
+  "Q02-k243": {
+   "position": 364,
+   "reason": "This is a specific, automatable stop condition requiring verifiable elements to survive rewrites, directly applicable to agent pipelines.",
+   "score": 2
+  },
+  "Q02-k244": {
+   "position": 32,
+   "reason": "Observable criteria reused from the brief and baseline is sensible but generic vendor advice.",
+   "score": 1
+  },
+  "Q02-k245": {
+   "position": 569,
+   "reason": "A single minor checklist item.",
+   "score": 1
+  },
+  "Q02-k246": {
+   "position": 636,
+   "reason": "Specific brief constraints that forbid asking writers to manufacture experience, quotes, or data, useful as agent guardrails.",
+   "score": 2
+  },
+  "Q02-k247": {
+   "position": 694,
+   "reason": "Search intent fit criterion is fairly generic.",
+   "score": 1
+  },
+  "Q02-k248": {
+   "position": 368,
+   "reason": "This is a narrow page-type layout requirement with minor relevance.",
+   "score": 1
+  },
+  "Q02-k249": {
+   "position": 668,
+   "reason": "Clarifies the evidence criterion as reader-visible trustworthiness, a modest refinement.",
+   "score": 1
+  },
+  "Q02-k25": {
+   "position": 347,
+   "reason": "Rule that word count must not define completeness is a small but specific criterion-design detail.",
+   "score": 1
+  },
+  "Q02-k250": {
+   "position": 552,
+   "reason": "Specific brief field ('Offer limits') with a testable check against out-of-scope promises, a usable design detail.",
+   "score": 2
+  },
+  "Q02-k251": {
+   "position": 232,
+   "reason": "A per-claim evidence-map row with source, date, conclusion, and limitation is a specific, implementable artifact design.",
+   "score": 2
+  },
+  "Q02-k252": {
+   "position": 631,
+   "reason": "A precise claim-contract rule with a stop condition when added context would change the verdict, directly implementable in agents.",
+   "score": 2
+  },
+  "Q02-k253": {
+   "position": 64,
+   "reason": "Example audience/format/voice fields are typical brief contents with little new detail.",
+   "score": 1
+  },
+  "Q02-k254": {
+   "position": 452,
+   "reason": "Reviewing against written criteria rather than taste is a useful but generic recommendation.",
+   "score": 1
+  },
+  "Q02-k255": {
+   "position": 27,
+   "reason": "A brief item with an explicit acceptance test (can the reader act on it) is a specific, observable criterion, albeit from a template vendor.",
+   "score": 2
+  },
+  "Q02-k256": {
+   "position": 61,
+   "reason": "Original-value criterion is a common, fairly generic recommendation.",
+   "score": 1
+  },
+  "Q02-k257": {
+   "position": 641,
+   "reason": "A concrete banned-phrase list is a specific, lintable acceptance check.",
+   "score": 2
+  },
+  "Q02-k258": {
+   "position": 178,
+   "reason": "A concrete, testable originality criterion for publish readiness.",
+   "score": 2
+  },
+  "Q02-k259": {
+   "position": 508,
+   "reason": "Checking the suitability of expression and assets, including licensed media, is a minor generic criterion.",
+   "score": 1
+  },
+  "Q02-k26": {
+   "position": 590,
+   "reason": "A layered design with a baseline checklist plus use-case criteria, generic but structurally useful.",
+   "score": 1
+  },
+  "Q02-k260": {
+   "position": 329,
+   "reason": "Rule to mark invented examples as illustrative with inputs retained is a specific new design detail.",
+   "score": 2
+  },
+  "Q02-k261": {
+   "position": 90,
+   "reason": "An ambiguity-state field that halts drafting when two readings remain is a novel, specific agent-pipeline design detail.",
+   "score": 2
+  },
+  "Q02-k262": {
+   "position": 247,
+   "reason": "Embedding acceptance criteria directly in the prompt is a concrete agent-design pattern, though from a vendor template.",
+   "score": 2
+  },
+  "Q02-k263": {
+   "position": 446,
+   "reason": "This is a generic definition of an AI brief.",
+   "score": 0
+  },
+  "Q02-k264": {
+   "position": 388,
+   "reason": "Brand alignment is a common, generic acceptance criterion.",
+   "score": 1
+  },
+  "Q02-k265": {
+   "position": 126,
+   "reason": "A specific template page structure, which is minor for acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k266": {
+   "position": 462,
+   "reason": "The competitor-blog substitution test is a concrete, checkable criterion for editorial identity.",
+   "score": 2
+  },
+  "Q02-k267": {
+   "position": 377,
+   "reason": "It adds a maintenance dimension (owner, expert checks, update triggers) to brief acceptance, a specific design detail.",
+   "score": 2
+  },
+  "Q02-k268": {
+   "position": 13,
+   "reason": "Leaving missing information as an expert question rather than letting the model invent experience is a specific guardrail for agent prompting.",
+   "score": 2
+  },
+  "Q02-k269": {
+   "position": 254,
+   "reason": "Concrete, testable criterion requiring an openable primary-artifact URL with a stop condition, directly implementable for agents.",
+   "score": 2
+  },
+  "Q02-k27": {
+   "position": 250,
+   "reason": "Specific acceptance rule (remove claim or hold article if critical source unverifiable, log rejected claims and gaps) usable as a brief-level gate.",
+   "score": 2
+  },
+  "Q02-k270": {
+   "position": 85,
+   "reason": "Brief defining approved evidence and exclusions is a useful specific scoping detail.",
+   "score": 2
+  },
+  "Q02-k271": {
+   "position": 547,
+   "reason": "A concrete example criteria set (no unverified pricing, a required limitations section) for a specific content type.",
+   "score": 2
+  },
+  "Q02-k272": {
+   "position": 185,
+   "reason": "Minor SEO keyword placement spec.",
+   "score": 1
+  },
+  "Q02-k273": {
+   "position": 466,
+   "reason": "A claim-contract field with an explicit stop condition is a specific, novel design detail that an agent pipeline can implement.",
+   "score": 2
+  },
+  "Q02-k274": {
+   "position": 621,
+   "reason": "Conversion relevance as an acceptance criterion is a specific but marketing-oriented detail.",
+   "score": 1
+  },
+  "Q02-k275": {
+   "position": 83,
+   "reason": "Example brief acceptance criteria list including named reviewer approval directly answers the question, though fairly standard.",
+   "score": 2
+  },
+  "Q02-k276": {
+   "position": 172,
+   "reason": "A specific design principle that criteria should be binary yes/no, which is useful for agent-checkable acceptance tests.",
+   "score": 2
+  },
+  "Q02-k277": {
+   "position": 548,
+   "reason": "A measurable answer-first rule (40–60 word direct answer in the first screen) is a specific, testable criterion.",
+   "score": 2
+  },
+  "Q02-k278": {
+   "position": 339,
+   "reason": "Vendor brief field list largely overlaps k14 and k3, so it mostly corroborates.",
+   "score": 1
+  },
+  "Q02-k279": {
+   "position": 581,
+   "reason": "A news agency rule requiring journalist verification of every AI-derived version format, specific but mainly a human-review requirement.",
+   "score": 1
+  },
+  "Q02-k28": {
+   "position": 522,
+   "reason": "Treating generated citations and snippets as leads rather than verified sources is a specific, actionable rule for AI pipelines.",
+   "score": 2
+  },
+  "Q02-k280": {
+   "position": 179,
+   "reason": "A vendor template outline listing brief fields generically.",
+   "score": 1
+  },
+  "Q02-k281": {
+   "position": 198,
+   "reason": "A specific rule that AI review cannot satisfy human acceptance and must be labeled honestly, which is directly relevant to agent review design.",
+   "score": 3
+  },
+  "Q02-k282": {
+   "position": 352,
+   "reason": "This is a concrete documented editorial rule requiring editors to read primary sources rather than AI summaries, relevant to verification design.",
+   "score": 2
+  },
+  "Q02-k284": {
+   "position": 7,
+   "reason": "Opening each citation to confirm it supports the claim is a specific, checkable acceptance step relevant to AI citation hallucination.",
+   "score": 2
+  },
+  "Q02-k285": {
+   "position": 10,
+   "reason": "Requiring editor-chosen source material plus a named editor's fact-check and sign-off is a specific tiered workflow detail usable in pipeline design.",
+   "score": 2
+  },
+  "Q02-k286": {
+   "position": 469,
+   "reason": "A final-human-review requirement corroborates a common practice at a major agency.",
+   "score": 1
+  },
+  "Q02-k287": {
+   "position": 196,
+   "reason": "Generic vendor advice on owners and measurement plans.",
+   "score": 1
+  },
+  "Q02-k288": {
+   "position": 583,
+   "reason": "A specific review rule to reject assumptions presented as established fact.",
+   "score": 2
+  },
+  "Q02-k289": {
+   "position": 666,
+   "reason": "A list of editor check items from an SOP that corroborates common practice.",
+   "score": 1
+  },
+  "Q02-k29": {
+   "position": 135,
+   "reason": "A concrete originality test (does the piece offer more than the cited source alone), modestly specific.",
+   "score": 1
+  },
+  "Q02-k290": {
+   "position": 478,
+   "reason": "An enumerated list of fact types to check against the source is a specific newsroom acceptance check.",
+   "score": 2
+  },
+  "Q02-k292": {
+   "position": 649,
+   "reason": "A specific rule to trace statistics to the primary source rather than an intermediary, which is useful but common.",
+   "score": 1
+  },
+  "Q02-k293": {
+   "position": 183,
+   "reason": "A specific tiered-review detail requiring named editor signoff for Level 3 articles.",
+   "score": 2
+  },
+  "Q02-k294": {
+   "position": 189,
+   "reason": "A specific wire-service requirement that AI-assisted content start from a journalist-verified original.",
+   "score": 2
+  },
+  "Q02-k295": {
+   "position": 357,
+   "reason": "This is a concrete verification requirement to keep source URLs bound to claims, though similar provenance rules appear elsewhere.",
+   "score": 1
+  },
+  "Q02-k296": {
+   "position": 50,
+   "reason": "Names four concrete evidence-check dimensions (provenance, recency, context, implied meaning) usable as acceptance criteria, though from a template rather than practice data.",
+   "score": 2
+  },
+  "Q02-k297": {
+   "position": 17,
+   "reason": "Requiring independent, non-author reviewers and recording conflicts is a specific separation-of-duties control applicable to agent pipelines.",
+   "score": 2
+  },
+  "Q02-k298": {
+   "position": 29,
+   "reason": "Word-for-word quote checking against the recording or document is a specific, enforceable verification step.",
+   "score": 2
+  },
+  "Q02-k299": {
+   "position": 661,
+   "reason": "Requiring that every source be linkable is a simple, checkable criterion but minor.",
+   "score": 1
+  },
+  "Q02-k3": {
+   "position": 275,
+   "reason": "Mandatory primary source for high-consequence decisions is a specific, risk-tiered evidence rule.",
+   "score": 2
+  },
+  "Q02-k300": {
+   "position": 259,
+   "reason": "Prohibition on inventing facts, quotes, or people is a common baseline rule.",
+   "score": 1
+  },
+  "Q02-k301": {
+   "position": 321,
+   "reason": "Wire agency statement that AI is unfit for final fact verification could constrain agent design, but it is a policy position, not a measurement.",
+   "score": 2
+  },
+  "Q02-k302": {
+   "position": 330,
+   "reason": "Research ledger fields (source, date, reviewer, status) per claim are a concrete data structure for verification.",
+   "score": 2
+  },
+  "Q02-k303": {
+   "position": 249,
+   "reason": "A standard checklist plus use-case add-ons is a useful but modest structuring recommendation.",
+   "score": 1
+  },
+  "Q02-k304": {
+   "position": 541,
+   "reason": "Checking for prohibited material across prompts, drafts, visuals, metadata and schema is a specific scope detail for automated checks.",
+   "score": 2
+  },
+  "Q02-k305": {
+   "position": 137,
+   "reason": "A specific brief gate listing required elements (audience, question, genre, destination, evidence).",
+   "score": 2
+  },
+  "Q02-k306": {
+   "position": 594,
+   "reason": "A specific newsroom rule that a story says no more than its source, with no added motives or adjectives, which is testable.",
+   "score": 2
+  },
+  "Q02-k308": {
+   "position": 470,
+   "reason": "Checking derived figures and treating restatement surfaces (headline, meta, social) as error points is a specific, actionable verification design.",
+   "score": 2
+  },
+  "Q02-k309": {
+   "position": 144,
+   "reason": "Restricting AI to editor-chosen sources with no open-ended search is a concrete architectural constraint for agents.",
+   "score": 2
+  },
+  "Q02-k31": {
+   "position": 150,
+   "reason": "A first-hand, concrete list of the brief acceptance checks one studio actually uses, which speaks directly to the question.",
+   "score": 2
+  },
+  "Q02-k310": {
+   "position": 371,
+   "reason": "The 'commissioned information boundary' is a mildly specific scoping concept, but it is mostly generic disclosure policy.",
+   "score": 1
+  },
+  "Q02-k311": {
+   "position": 489,
+   "reason": "A visual AI prohibition is off-topic for article brief criteria.",
+   "score": 0
+  },
+  "Q02-k312": {
+   "position": 143,
+   "reason": "Specific publication handoff criteria (title, URL, metadata, rights, owner) usable as a final gate.",
+   "score": 2
+  },
+  "Q02-k313": {
+   "position": 680,
+   "reason": "Judging optional items on usefulness rather than template conformity is a small but specific review design choice.",
+   "score": 1
+  },
+  "Q02-k314": {
+   "position": 184,
+   "reason": "A detailed claim-log schema with disposition and corroboration that could directly shape agent pipeline data structures.",
+   "score": 3
+  },
+  "Q02-k315": {
+   "position": 256,
+   "reason": "Specific newsroom fairness check (case-stage description, stated response requests) is a concrete acceptance criterion in use.",
+   "score": 2
+  },
+  "Q02-k318": {
+   "position": 529,
+   "reason": "A content-type-specific rule (opinion limited to Level 1 editing-only AI) is a concrete policy detail.",
+   "score": 2
+  },
+  "Q02-k319": {
+   "position": 15,
+   "reason": "dpa's distribution policy on fully AI-generated content is a policy boundary rather than an acceptance criterion.",
+   "score": 1
+  },
+  "Q02-k32": {
+   "position": 195,
+   "reason": "A specific record-keeping detail logging which tasks used AI.",
+   "score": 1
+  },
+  "Q02-k320": {
+   "position": 611,
+   "reason": "A concrete fail-closed rule in which any check that cannot be completed stops the story, though the eight checks are not detailed here.",
+   "score": 2
+  },
+  "Q02-k321": {
+   "position": 303,
+   "reason": "Vendor review heuristics for generic phrasing and certainty are useful but fairly generic.",
+   "score": 1
+  },
+  "Q02-k322": {
+   "position": 81,
+   "reason": "Ship-gate rule that every customer quote traces to a named person is a specific checkable criterion.",
+   "score": 2
+  },
+  "Q02-k323": {
+   "position": 121,
+   "reason": "A named-editor sign-off required at every AI level 0-4 is a specific first-hand policy detail tied to an AI-level taxonomy.",
+   "score": 2
+  },
+  "Q02-k324": {
+   "position": 66,
+   "reason": "Generic statement that checks are completed before publishing, with no specifics.",
+   "score": 0
+  },
+  "Q02-k325": {
+   "position": 445,
+   "reason": "Banning AI-generated quotes and screenshots is a specific rule in use.",
+   "score": 2
+  },
+  "Q02-k326": {
+   "position": 383,
+   "reason": "This is an example disclosure label with minor value.",
+   "score": 1
+  },
+  "Q02-k327": {
+   "position": 158,
+   "reason": "A well-known general policy statement that mostly corroborates human verification.",
+   "score": 1
+  },
+  "Q02-k33": {
+   "position": 323,
+   "reason": "List of acceptance criteria dimensions directly answers the question but is fairly generic.",
+   "score": 1
+  },
+  "Q02-k330": {
+   "position": 45,
+   "reason": "This largely duplicates k2's human review requirement.",
+   "score": 0
+  },
+  "Q02-k331": {
+   "position": 127,
+   "reason": "An image policy for realistic news photos, tangential to briefs.",
+   "score": 1
+  },
+  "Q02-k332": {
+   "position": 1,
+   "reason": "Policy-level rules on review, disclosure and AI photos corroborate common newsroom practice but are not brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k333": {
+   "position": 586,
+   "reason": "A separate fact-check stage using a second AI model against current sources, a concrete pipeline design detail.",
+   "score": 2
+  },
+  "Q02-k334": {
+   "position": 659,
+   "reason": "Newsroom practice of tool-specific disclosure that may include prompts is a concrete documentation detail.",
+   "score": 2
+  },
+  "Q02-k335": {
+   "position": 612,
+   "reason": "Review of prompts and inputs for substantial content is a somewhat new detail alongside generic verification.",
+   "score": 1
+  },
+  "Q02-k336": {
+   "position": 410,
+   "reason": "A concrete intake form with named fields and committee clearance is a first-hand workflow detail.",
+   "score": 2
+  },
+  "Q02-k337": {
+   "position": 610,
+   "reason": "Specific task-type checks in use at a newsroom (transcripts against recordings, translation expert review, data-skilled checks of code).",
+   "score": 2
+  },
+  "Q02-k338": {
+   "position": 342,
+   "reason": "Newsroom prohibitions on wholesale AI writing and on sensitive data entry are corroborating policy constraints.",
+   "score": 1
+  },
+  "Q02-k339": {
+   "position": 171,
+   "reason": "Newsroom policy limiting AI use that corroborates human creation, with little detail on briefs.",
+   "score": 1
+  },
+  "Q02-k34": {
+   "position": 699,
+   "reason": "Rule that uncheckable procedural instructions should not be published is a modest but specific criterion.",
+   "score": 1
+  },
+  "Q02-k340": {
+   "position": 461,
+   "reason": "WBEZ's operational definition of significant AI use, which triggers disclosure, is a specific, adoptable threshold from a real newsroom.",
+   "score": 2
+  },
+  "Q02-k341": {
+   "position": 519,
+   "reason": "WBEZ's first-hand permitted and prohibited task boundaries are a concrete scoping practice from a newsroom in operation.",
+   "score": 2
+  },
+  "Q02-k342": {
+   "position": 667,
+   "reason": "Same-standards rule and bias-correction policy are generic newsroom principles.",
+   "score": 1
+  },
+  "Q02-k343": {
+   "position": 155,
+   "reason": "Specific newsroom approval and disclosure triggers, but these are policy rather than brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k344": {
+   "position": 521,
+   "reason": "A primary-source hierarchy and Sources heading convention corroborates common sourcing practice.",
+   "score": 1
+  },
+  "Q02-k35": {
+   "position": 53,
+   "reason": "Publisher disclosure requirement about tool name and version is a minor, peripheral acceptance item for article briefs.",
+   "score": 1
+  },
+  "Q02-k353": {
+   "position": 551,
+   "reason": "Concrete publisher requirement for dated articles and correction handling, a minor but specific acceptance detail.",
+   "score": 1
+  },
+  "Q02-k354": {
+   "position": 277,
+   "reason": "Notes absence of published thresholds, offering no usable criterion.",
+   "score": 0
+  },
+  "Q02-k355": {
+   "position": 349,
+   "reason": "Newsroom prohibition on AI-written bylined content is a policy constraint, minor for brief criteria.",
+   "score": 1
+  },
+  "Q02-k356": {
+   "position": 591,
+   "reason": "A detailed exception workflow (single official source, purely factual copy, second AI agent review, then editor approval), a specific first-hand design for agent pipelines.",
+   "score": 2
+  },
+  "Q02-k357": {
+   "position": 630,
+   "reason": "A specific in-use disclosure label and exemption for mechanical uses, a modest detail.",
+   "score": 1
+  },
+  "Q02-k358": {
+   "position": 617,
+   "reason": "A first-hand practice requiring each claim to be labeled confirmed, testing/code finding, or rumor, which is a specific and reusable design detail.",
+   "score": 2
+  },
+  "Q02-k359": {
+   "position": 243,
+   "reason": "Journal-level instructions to verify AI output are generic corroboration.",
+   "score": 1
+  },
+  "Q02-k36": {
+   "position": 55,
+   "reason": "Specific testable acceptance test for page role (belongs on site, which URL it complements, which action signals value) is a new brief design detail.",
+   "score": 2
+  },
+  "Q02-k360": {
+   "position": 56,
+   "reason": "Copyright disclosure guidance is legal context, not an editorial brief acceptance criterion.",
+   "score": 0
+  },
+  "Q02-k361": {
+   "position": 281,
+   "reason": "Journal disclosure requirement is corroborating and not article-brief specific.",
+   "score": 1
+  },
+  "Q02-k362": {
+   "position": 87,
+   "reason": "Requirement that AI text be substantially edited by a curator is a modest specific rule.",
+   "score": 1
+  },
+  "Q02-k363": {
+   "position": 507,
+   "reason": "Disclosing AI system version and date and using CONSORT-AI is research-reporting guidance with limited relevance to content briefs.",
+   "score": 1
+  },
+  "Q02-k364": {
+   "position": 177,
+   "reason": "A general signoff checklist from a vendor article that mostly corroborates.",
+   "score": 1
+  },
+  "Q02-k365": {
+   "position": 432,
+   "reason": "The proximate labeling requirement is a specific disclosure placement detail.",
+   "score": 1
+  },
+  "Q02-k366": {
+   "position": 553,
+   "reason": "Generic originality expectation with no AI-specific acceptance criterion.",
+   "score": 0
+  },
+  "Q02-k367": {
+   "position": 618,
+   "reason": "Journal review turnaround is trivia unrelated to acceptance criteria.",
+   "score": 0
+  },
+  "Q02-k368": {
+   "position": 308,
+   "reason": "Cross-publisher synthesis on accepted limited AI use is corroborating context for academic publishing rather than brief criteria.",
+   "score": 1
+  },
+  "Q02-k369": {
+   "position": 19,
+   "reason": "Requiring curators to read the source and verify every point of an AI summary is a concrete in-use practice, though from a curation domain.",
+   "score": 2
+  },
+  "Q02-k37": {
+   "position": 240,
+   "reason": "SEO-oriented publisher criteria are listed generically without definitions.",
+   "score": 1
+  },
+  "Q02-k370": {
+   "position": 434,
+   "reason": "It corroborates fact-checking and bias review.",
+   "score": 1
+  },
+  "Q02-k371": {
+   "position": 491,
+   "reason": "Independent reference verification corroborates other findings.",
+   "score": 1
+  },
+  "Q02-k372": {
+   "position": 442,
+   "reason": "Requiring existence, relevance, and validity checks for AI citations is a specific criterion relevant to agent output.",
+   "score": 2
+  },
+  "Q02-k373": {
+   "position": 220,
+   "reason": "A broad summary of common journal policies that is corroborating only.",
+   "score": 1
+  },
+  "Q02-k374": {
+   "position": 297,
+   "reason": "Generic disclosure recommendation from a vendor article.",
+   "score": 0
+  },
+  "Q02-k375": {
+   "position": 193,
+   "reason": "A general disclosure placement guideline.",
+   "score": 1
+  },
+  "Q02-k376": {
+   "position": 550,
+   "reason": "Generic disclosure expectation for book authors, not an acceptance criterion in an article brief.",
+   "score": 0
+  },
+  "Q02-k377": {
+   "position": 338,
+   "reason": "Elsevier's threshold for when disclosure is required is a specific boundary, but it concerns disclosure rather than briefs.",
+   "score": 1
+  },
+  "Q02-k378": {
+   "position": 74,
+   "reason": "First-hand documented process of independent human review before LLM structured review is a specific workflow ordering relevant to AI-assisted review design.",
+   "score": 2
+  },
+  "Q02-k379": {
+   "position": 458,
+   "reason": "A confidentiality rule for peer review is off-topic for article brief acceptance criteria.",
+   "score": 0
+  },
+  "Q02-k38": {
+   "position": 22,
+   "reason": "Keeping a log of rejected claims and unresolved gaps is a specific, useful audit artifact for agent workflows.",
+   "score": 2
+  },
+  "Q02-k380": {
+   "position": 504,
+   "reason": "A structured disclosure schema (purpose, workflow part, tool, verification, confidentiality) is a specific design detail, though aimed at journal submissions rather than article briefs.",
+   "score": 2
+  },
+  "Q02-k381": {
+   "position": 258,
+   "reason": "Generic advisory guidance to authors rather than a documented acceptance criterion.",
+   "score": 1
+  },
+  "Q02-k382": {
+   "position": 136,
+   "reason": "Citation-existence verification corroborates common practice.",
+   "score": 1
+  },
+  "Q02-k383": {
+   "position": 251,
+   "reason": "Source-allowlist rule from a curation database is a concrete criterion but tangential to article briefs.",
+   "score": 1
+  },
+  "Q02-k384": {
+   "position": 187,
+   "reason": "A generic caution about AI detectors.",
+   "score": 1
+  },
+  "Q02-k385": {
+   "position": 200,
+   "reason": "Specifies concrete artifacts (draft history, AI tool log, checklist) plus sign-off and disclosure controls, a usable acceptance design detail though from a trade article.",
+   "score": 2
+  },
+  "Q02-k386": {
+   "position": 579,
+   "reason": "A human approval gate before any externally visible automated action, which is relevant to agent architecture.",
+   "score": 2
+  },
+  "Q02-k387": {
+   "position": 602,
+   "reason": "This concerns publisher contract norms for authors and is not an acceptance criterion in a brief.",
+   "score": 0
+  },
+  "Q02-k388": {
+   "position": 223,
+   "reason": "This describes AI peer review structure in a journal, not editorial brief acceptance criteria for articles.",
+   "score": 1
+  },
+  "Q02-k389": {
+   "position": 348,
+   "reason": "General statement on disclosed language-refinement use is corroborating and repeats k9.",
+   "score": 1
+  },
+  "Q02-k39": {
+   "position": 512,
+   "reason": "A detailed claim-verification record schema with a keep/narrow/remove decision maps directly onto agent verification data structures.",
+   "score": 2
+  },
+  "Q02-k390": {
+   "position": 499,
+   "reason": "A named human owner per asset is a common accountability principle.",
+   "score": 1
+  },
+  "Q02-k391": {
+   "position": 186,
+   "reason": "A contractual control on AI text that is tangential to editorial briefs.",
+   "score": 1
+  },
+  "Q02-k392": {
+   "position": 293,
+   "reason": "Disclosure of prompts and parameters in methods is a journal-specific detail, tangential to briefs.",
+   "score": 1
+  },
+  "Q02-k393": {
+   "position": 403,
+   "reason": "This is a specific transparency rule that bans AI ghostwriting, but it largely corroborates other disclosure requirements.",
+   "score": 1
+  },
+  "Q02-k394": {
+   "position": 674,
+   "reason": "Tiered documentation by risk level is a useful design pattern for scaling acceptance requirements.",
+   "score": 2
+  },
+  "Q02-k395": {
+   "position": 89,
+   "reason": "Generic recommendation on disclosure label style.",
+   "score": 0
+  },
+  "Q02-k396": {
+   "position": 161,
+   "reason": "A generic statement that content gets human review.",
+   "score": 0
+  },
+  "Q02-k397": {
+   "position": 555,
+   "reason": "Non-binding author-side recommendations about publisher policy, not acceptance criteria in briefs.",
+   "score": 1
+  },
+  "Q02-k398": {
+   "position": 148,
+   "reason": "An academic copy-editing scope and authorship policy, tangential.",
+   "score": 1
+  },
+  "Q02-k399": {
+   "position": 564,
+   "reason": "An independent journal finding that AI review effectively checks adherence to reporting guidelines and the analysis plan, which supports automating structured compliance checks.",
+   "score": 2
+  },
+  "Q02-k4": {
+   "position": 328,
+   "reason": "Quantified threshold (90% of material claims, 100% of critical) is a specific, enforceable acceptance metric that could shape agent verification gates.",
+   "score": 3
+  },
+  "Q02-k40": {
+   "position": 546,
+   "reason": "Confirming which claims were independently checked is a reasonable but fairly generic sign-off item.",
+   "score": 1
+  },
+  "Q02-k400": {
+   "position": 496,
+   "reason": "Publisher disclosure mandates corroborate other findings and are academic in focus.",
+   "score": 1
+  },
+  "Q02-k401": {
+   "position": 305,
+   "reason": "Specific labeling rule for AI-generated media from a named institution, tangential to brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k402": {
+   "position": 216,
+   "reason": "A general advisory disclosure recommendation with low specificity.",
+   "score": 1
+  },
+  "Q02-k403": {
+   "position": 253,
+   "reason": "Journal validation-explanation requirement is corroborating but not a brief acceptance criterion for articles.",
+   "score": 1
+  },
+  "Q02-k404": {
+   "position": 386,
+   "reason": "Shifting the burden of proof to contributors for suspected AI content is a notable governance detail but tangential to briefs.",
+   "score": 1
+  },
+  "Q02-k405": {
+   "position": 454,
+   "reason": "Proportionate documentation is a disclosure principle that bears only tangentially on article acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k406": {
+   "position": 423,
+   "reason": "This generic statement about human review adds little.",
+   "score": 0
+  },
+  "Q02-k407": {
+   "position": 235,
+   "reason": "Images accepted at editorial discretion is vague and minor.",
+   "score": 1
+  },
+  "Q02-k408": {
+   "position": 645,
+   "reason": "Author-side AI detection norms that are tangential to article acceptance criteria.",
+   "score": 0
+  },
+  "Q02-k409": {
+   "position": 382,
+   "reason": "It distinguishes disclosure-exempt copyediting from generated content, a minor policy nuance.",
+   "score": 1
+  },
+  "Q02-k410": {
+   "position": 173,
+   "reason": "A first-hand account of moving to a structured six-step process after unstructured LLM use failed, which is relevant to agent design.",
+   "score": 2
+  },
+  "Q02-k411": {
+   "position": 634,
+   "reason": "A generic claim about AI idea generation in research with no specific source practice.",
+   "score": 0
+  },
+  "Q02-k412": {
+   "position": 384,
+   "reason": "This is a generic summary of disclosure triggers.",
+   "score": 1
+  },
+  "Q02-k413": {
+   "position": 436,
+   "reason": "It is an ethical guideline on voice mimicry and revision rather than a measurable criterion.",
+   "score": 1
+  },
+  "Q02-k414": {
+   "position": 375,
+   "reason": "This is a generic academic disclosure requirement not tied to briefs.",
+   "score": 0
+  },
+  "Q02-k415": {
+   "position": 25,
+   "reason": "Gating AI-assisted peer review to likely-accepted manuscripts is a peer-review detail with little relevance to content briefs.",
+   "score": 0
+  },
+  "Q02-k416": {
+   "position": 207,
+   "reason": "Independent review across four publishers on accountability corroborates the human-responsibility principle but is not a brief criterion.",
+   "score": 1
+  },
+  "Q02-k417": {
+   "position": 598,
+   "reason": "A generic disclosure note.",
+   "score": 0
+  },
+  "Q02-k418": {
+   "position": 399,
+   "reason": "This is a vague, generic statement about journals.",
+   "score": 0
+  },
+  "Q02-k419": {
+   "position": 439,
+   "reason": "This domain-specific image prohibition is of narrow relevance.",
+   "score": 1
+  },
+  "Q02-k42": {
+   "position": 138,
+   "reason": "Reader-context-based disclosure is a minor, common criterion.",
+   "score": 1
+  },
+  "Q02-k420": {
+   "position": 440,
+   "reason": "The contractual warranty consideration is minor for content team practice.",
+   "score": 1
+  },
+  "Q02-k421": {
+   "position": 284,
+   "reason": "Acknowledgment naming AI model version is minor journal disclosure detail.",
+   "score": 1
+  },
+  "Q02-k422": {
+   "position": 134,
+   "reason": "Only describes a page's topic, with no actual criteria.",
+   "score": 0
+  },
+  "Q02-k423": {
+   "position": 620,
+   "reason": "Requiring the full prompt, tool name, and version in disclosure is a specific detail that informs provenance logging.",
+   "score": 1
+  },
+  "Q02-k424": {
+   "position": 210,
+   "reason": "A specific disclosure rule for AI-generated diagrams in captions is a narrow but concrete detail.",
+   "score": 1
+  },
+  "Q02-k425": {
+   "position": 141,
+   "reason": "A legal copyright-disclosure risk, tangential to brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k426": {
+   "position": 270,
+   "reason": "Journal authorship-voice standard is corroborating but not a brief criterion.",
+   "score": 1
+  },
+  "Q02-k427": {
+   "position": 274,
+   "reason": "Thorough verification requirement corroborates others without new design detail.",
+   "score": 1
+  },
+  "Q02-k428": {
+   "position": 362,
+   "reason": "This is an academic image policy and is tangential to article brief acceptance criteria.",
+   "score": 0
+  },
+  "Q02-k429": {
+   "position": 174,
+   "reason": "An academic authorship policy that is only tangential to article briefs.",
+   "score": 1
+  },
+  "Q02-k43": {
+   "position": 570,
+   "reason": "A generic recommendation for qualified approval and review.",
+   "score": 1
+  },
+  "Q02-k430": {
+   "position": 468,
+   "reason": "Reviewer AI prohibitions concern peer review, not article briefs.",
+   "score": 0
+  },
+  "Q02-k431": {
+   "position": 191,
+   "reason": "A generic authorship responsibility policy.",
+   "score": 0
+  },
+  "Q02-k432": {
+   "position": 78,
+   "reason": "Journal disclosure and authorship rules are tangential to editorial brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k433": {
+   "position": 108,
+   "reason": "A journal multimedia policy, only loosely related to article brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k434": {
+   "position": 473,
+   "reason": "Requiring the tool name, version, and use case is a specific disclosure standard, but it comes from academic manuscripts.",
+   "score": 1
+  },
+  "Q02-k435": {
+   "position": 14,
+   "reason": "A pre-written academic acknowledgments statement has little relevance to content-team acceptance criteria.",
+   "score": 0
+  },
+  "Q02-k436": {
+   "position": 557,
+   "reason": "Journal authorship policy, common and only tangential to article acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k437": {
+   "position": 255,
+   "reason": "Disclosure placement rule for journals is minor relative to article brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k438": {
+   "position": 41,
+   "reason": "Reviewer manuscript-upload rules are peer-review confidentiality policy with little relevance here.",
+   "score": 0
+  },
+  "Q02-k439": {
+   "position": 459,
+   "reason": "Sole author responsibility is a generic accountability statement from academic publishing.",
+   "score": 0
+  },
+  "Q02-k44": {
+   "position": 175,
+   "reason": "A specific data-boundary criterion for sharing material with outside services, relevant to agent tool use.",
+   "score": 2
+  },
+  "Q02-k440": {
+   "position": 525,
+   "reason": "Elsevier's publisher AI policy is general corroboration rather than article-brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k441": {
+   "position": 262,
+   "reason": "Vendor feature description listing brief fields including observable acceptance criteria; useful but vendor-promotional.",
+   "score": 1
+  },
+  "Q02-k444": {
+   "position": 513,
+   "reason": "A brief field list plus a gate that withholds drafting when the brief is weak is a specific workflow design detail.",
+   "score": 2
+  },
+  "Q02-k445": {
+   "position": 311,
+   "reason": "Opinion that the brief is decisive and differs from a prompt is generic framing.",
+   "score": 0
+  },
+  "Q02-k446": {
+   "position": 288,
+   "reason": "Specific criterion that each statistic, quote, and third-party claim have an opening source link whose wording matches.",
+   "score": 2
+  },
+  "Q02-k448": {
+   "position": 601,
+   "reason": "Concrete detail of a stored rule set (approved facts, banned claims, prior reject reasons) that gates publish, which is useful for agent design.",
+   "score": 2
+  },
+  "Q02-k449": {
+   "position": 351,
+   "reason": "Gives a specific design detail linking brief-set evidence bars to rubric scores that map to publish/revise/escalate decisions, useful for agent gating, but it is a vendor description without data.",
+   "score": 2
+  },
+  "Q02-k45": {
+   "position": 627,
+   "reason": "A publisher responsibility attestation that is minor for brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k450": {
+   "position": 524,
+   "reason": "Defining hard-fail gate criteria separately from weighted scoring is a concrete acceptance architecture that could shape an evaluator design.",
+   "score": 3
+  },
+  "Q02-k451": {
+   "position": 36,
+   "reason": "Explicit weighted scoring criteria give a concrete rubric design, though it is a vendor scheme without outcome data.",
+   "score": 2
+  },
+  "Q02-k452": {
+   "position": 701,
+   "reason": "Describes a vendor product feature for turning brief criteria into checklists, which is largely self-promotional and provides no data or practitioner outcome.",
+   "score": 1
+  },
+  "Q02-k453": {
+   "position": 500,
+   "reason": "A concrete, testable sourcing acceptance rule (link the stating page, name population and period) that can be directly enforced by agents or editors.",
+   "score": 2
+  },
+  "Q02-k454": {
+   "position": 515,
+   "reason": "The 'Not This' exclusion list and 'But Actually' test are distinctive brief components, though they come from vendor-style advice.",
+   "score": 2
+  },
+  "Q02-k456": {
+   "position": 38,
+   "reason": "A quantified rubric with a publish threshold of 84/120 and a one-revision hold band is a specific gating design, though it lacks outcome measurement.",
+   "score": 2
+  },
+  "Q02-k457": {
+   "position": 700,
+   "reason": "A concrete, quantified acceptance threshold (attributable claims per 1,000 words, differentiated by content type) that could directly be encoded as a measurable gate for content agents, though it is a rubric rather than a measured outcome.",
+   "score": 2
+  },
+  "Q02-k459": {
+   "position": 21,
+   "reason": "Requiring a defined point of view, original insight and concrete examples gives specific quality criteria against generic AI output.",
+   "score": 2
+  },
+  "Q02-k46": {
+   "position": 194,
+   "reason": "A specific, testable audience acceptance criterion that forbids invented intent and requires data minimization.",
+   "score": 2
+  },
+  "Q02-k460": {
+   "position": 115,
+   "reason": "A product feature detail about not silently saving briefs and excluding private notes, marginal to acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k461": {
+   "position": 112,
+   "reason": "A publisher acceptance stance on formulaic content and human judgement, which is fairly generic.",
+   "score": 1
+  },
+  "Q02-k465": {
+   "position": 234,
+   "reason": "A measured detection rate gives some context, but it concerns submission screening rather than brief acceptance criteria and comes from a secondhand report.",
+   "score": 1
+  },
+  "Q02-k466": {
+   "position": 360,
+   "reason": "It sets clear permitted and prohibited AI uses that bound what an agent may produce, a useful policy constraint though not a brief criterion per se.",
+   "score": 1
+  },
+  "Q02-k467": {
+   "position": 390,
+   "reason": "This is a concrete named-editor end-to-end sign-off requirement, but it corroborates common practice.",
+   "score": 1
+  },
+  "Q02-k468": {
+   "position": 648,
+   "reason": "A concrete two-source rule that refuses AI summaries as a sole source, directly usable as a verification policy.",
+   "score": 2
+  },
+  "Q02-k469": {
+   "position": 151,
+   "reason": "This is a peer-review venue's criterion and is only loosely relevant to acceptance criteria in briefs for AI-assisted articles.",
+   "score": 1
+  },
+  "Q02-k47": {
+   "position": 449,
+   "reason": "Adding disclosure and advertiser review for sponsored pieces is a specific conditional criterion.",
+   "score": 1
+  },
+  "Q02-k470": {
+   "position": 672,
+   "reason": "Academic journal stance on prose quality is tangential to editorial team briefs.",
+   "score": 0
+  },
+  "Q02-k471": {
+   "position": 289,
+   "reason": "Defined seven-field brief schema including prohibited claims and named owners is a concrete, reusable design.",
+   "score": 2
+  },
+  "Q02-k472": {
+   "position": 556,
+   "reason": "A small survey result on editor attitudes to undisclosed AI op-eds, relevant to disclosure policy but not to brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k473": {
+   "position": 464,
+   "reason": "The Boston Globe's specific line between allowed and disallowed tools shapes how much AI can be used, but it is a policy rather than a brief criterion.",
+   "score": 1
+  },
+  "Q02-k474": {
+   "position": 326,
+   "reason": "Strict NYT freelance prohibition is a notable policy but outside brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k475": {
+   "position": 238,
+   "reason": "Specifies which AI uses are exempt from disclosure, a concrete but tangential policy detail.",
+   "score": 1
+  },
+  "Q02-k476": {
+   "position": 582,
+   "reason": "A measured audit (20 of 43 newsrooms publish a findable AI rule) that gives context on policy prevalence but says little about criteria.",
+   "score": 1
+  },
+  "Q02-k477": {
+   "position": 111,
+   "reason": "A measured count (17 of 20 newsroom AI rules address human review) gives a sample-based prevalence figure, but it corroborates a common practice.",
+   "score": 2
+  },
+  "Q02-k478": {
+   "position": 401,
+   "reason": "A measured count across 20 rules showing disclosure prevalence corroborates a common criterion, though the sample is small.",
+   "score": 2
+  },
+  "Q02-k479": {
+   "position": 585,
+   "reason": "A specific staffing rule (at least three journalists per story), corroborating human oversight.",
+   "score": 1
+  },
+  "Q02-k48": {
+   "position": 176,
+   "reason": "A worked example of prohibited-claim boundaries in a brief that offers concrete exclusions.",
+   "score": 2
+  },
+  "Q02-k480": {
+   "position": 609,
+   "reason": "Universal human sign-off at a named publisher corroborates a common practice.",
+   "score": 1
+  },
+  "Q02-k481": {
+   "position": 301,
+   "reason": "Independent research across 38 guidelines showing a gap in who verifies, against what sources, and with how much time could shape how verification roles are designed into briefs.",
+   "score": 3
+  },
+  "Q02-k482": {
+   "position": 88,
+   "reason": "Principles that AI is never a source and humans own publish are common corroborating rules.",
+   "score": 1
+  },
+  "Q02-k483": {
+   "position": 46,
+   "reason": "A first-hand prototype rule that every fact carries its source link or gets marked UNVERIFIED is a simple, implementable agent-pipeline mechanism.",
+   "score": 2
+  },
+  "Q02-k484": {
+   "position": 188,
+   "reason": "A specific verification-state taxonomy with a second audit pass on the exact copy, directly usable in agent design.",
+   "score": 3
+  },
+  "Q02-k485": {
+   "position": 47,
+   "reason": "Concrete output specs (character limits, per-topic caps, verified-only window) from a real AI digest pipeline are a specific design detail.",
+   "score": 2
+  },
+  "Q02-k486": {
+   "position": 419,
+   "reason": "It is a first-hand case that keeps humans responsible, but the detail is limited.",
+   "score": 1
+  },
+  "Q02-k487": {
+   "position": 684,
+   "reason": "Clear AI role boundaries in a brief, including that suggested references stay unverified until a person checks them, are directly usable for agent design.",
+   "score": 2
+  },
+  "Q02-k49": {
+   "position": 99,
+   "reason": "Explicit prohibition on fabricated tests, quotes, and anecdotes with a traceable record for firsthand work is a specific anti-fabrication criterion.",
+   "score": 2
+  },
+  "Q02-k490": {
+   "position": 565,
+   "reason": "A specific design where brief rows double as the pre-publish check and a failed row sends the draft back with a note rather than an unrecorded fix.",
+   "score": 2
+  },
+  "Q02-k491": {
+   "position": 63,
+   "reason": "Specific traceability requirement (brief id, claim ids, source URLs) with explicit reject rules is directly implementable in an agent pipeline.",
+   "score": 2
+  },
+  "Q02-k492": {
+   "position": 120,
+   "reason": "A human sign-off with recorded approval corroborates common practice.",
+   "score": 1
+  },
+  "Q02-k493": {
+   "position": 307,
+   "reason": "Specific rollback time target and drill cadence is a concrete operational detail, though it is not a brief criterion and comes from a vendor.",
+   "score": 2
+  },
+  "Q02-k494": {
+   "position": 670,
+   "reason": "Concrete brief template fields, including a direct answer in two or three sentences, a differentiator, and an SME owner with a review date.",
+   "score": 2
+  },
+  "Q02-k495": {
+   "position": 600,
+   "reason": "A specific sourcing criterion naming acceptable support types, but from a vendor blog and fairly standard.",
+   "score": 1
+  },
+  "Q02-k496": {
+   "position": 358,
+   "reason": "This is a specific original-element requirement, but it largely corroborates other 'what it adds' criteria.",
+   "score": 1
+  },
+  "Q02-k497": {
+   "position": 355,
+   "reason": "This is a concrete brief requirement (five real buyer questions mapped to sections) that could be adopted as an acceptance check.",
+   "score": 2
+  },
+  "Q02-k498": {
+   "position": 103,
+   "reason": "A minor checklist rule against word-count padding.",
+   "score": 1
+  },
+  "Q02-k499": {
+   "position": 655,
+   "reason": "Specific operational threshold (three or more failed checklist items triggers a template rewrite) that is a usable design detail.",
+   "score": 2
+  },
+  "Q02-k5": {
+   "position": 260,
+   "reason": "Quantitative quality targets (<1 material correction per 1,000 words, 95% claims evidenced, 100% high-risk review) are specific thresholds that could shape gate design, though they are targets, not measured results.",
+   "score": 3
+  },
+  "Q02-k50": {
+   "position": 335,
+   "reason": "Author visibility as a pre-publication criterion is minor and generic.",
+   "score": 1
+  },
+  "Q02-k500": {
+   "position": 331,
+   "reason": "Defined test method with comparison set, duration and metrics is useful, but no results are reported.",
+   "score": 2
+  },
+  "Q02-k501": {
+   "position": 457,
+   "reason": "Clicking every link and finding the claim on the page is a specific, operational verification criterion.",
+   "score": 2
+  },
+  "Q02-k502": {
+   "position": 133,
+   "reason": "A specific product-claim check against docs with product-owner sign-off.",
+   "score": 2
+  },
+  "Q02-k503": {
+   "position": 60,
+   "reason": "Concrete accessibility acceptance criteria tied to specific WCAG 2.2 success criteria is a specific, checkable design detail.",
+   "score": 2
+  },
+  "Q02-k504": {
+   "position": 31,
+   "reason": "Evidence bars tiered by page type, with a mandatory credentialed SME for YMYL topics, is a specific risk-tiering design detail.",
+   "score": 2
+  },
+  "Q02-k505": {
+   "position": 58,
+   "reason": "Specific criterion for comparison pages requiring current competitor pages plus PMM and legal review for numeric/superiority claims.",
+   "score": 2
+  },
+  "Q02-k506": {
+   "position": 572,
+   "reason": "Concrete, mechanically testable pass/fail rules with thresholds (25 words, four-word link text) that suit automated agent checks.",
+   "score": 2
+  },
+  "Q02-k507": {
+   "position": 214,
+   "reason": "Dual independent scoring with recorded disagreement decisions is a concrete reviewer-calibration practice.",
+   "score": 2
+  },
+  "Q02-k510": {
+   "position": 528,
+   "reason": "Generic submission assessment criteria with nothing specific to AI.",
+   "score": 0
+  },
+  "Q02-k511": {
+   "position": 431,
+   "reason": "It is a first-hand account that structural validity was insufficient, which led to style rules, edited examples, and exact-copy review.",
+   "score": 3
+  },
+  "Q02-k512": {
+   "position": 57,
+   "reason": "Names measurement fields but the comparison is admittedly fictional, so no real result; modest design value.",
+   "score": 1
+  },
+  "Q02-k513": {
+   "position": 109,
+   "reason": "Enumerates seven concrete editor-check fields in a sample brief, including entity parity and SME sign-off.",
+   "score": 2
+  },
+  "Q02-k514": {
+   "position": 82,
+   "reason": "Entity-parity check across title, body, FAQs, and source is a specific, automatable design detail.",
+   "score": 2
+  },
+  "Q02-k515": {
+   "position": 130,
+   "reason": "Enumerates nine concrete brief fields, including evidence pack and definition of done.",
+   "score": 2
+  },
+  "Q02-k516": {
+   "position": 39,
+   "reason": "Describing a brief as an operating layer is generic framing.",
+   "score": 0
+  },
+  "Q02-k517": {
+   "position": 393,
+   "reason": "It gives a precise evidence record schema with an enumerated status set, directly implementable in agent workflows.",
+   "score": 2
+  },
+  "Q02-k518": {
+   "position": 622,
+   "reason": "A concrete verification step (open the source, locate the passage) and a remediation rule for unverifiable claims.",
+   "score": 2
+  },
+  "Q02-k519": {
+   "position": 396,
+   "reason": "It is a specific outline scoring rubric (0–2 on four dimensions) usable as a pre-draft gate.",
+   "score": 2
+  },
+  "Q02-k52": {
+   "position": 433,
+   "reason": "This generic checklist item lacks specifics.",
+   "score": 0
+  },
+  "Q02-k520": {
+   "position": 632,
+   "reason": "A concrete rubric threshold in which zero on two or more criteria forces a rewrite, an implementable gate.",
+   "score": 2
+  },
+  "Q02-k521": {
+   "position": 428,
+   "reason": "A brief log schema including model and prompt version is a concrete traceability design detail for agent pipelines.",
+   "score": 2
+  },
+  "Q02-k522": {
+   "position": 354,
+   "reason": "Specifies brief structure with sub-questions and assigned answer formats, a specific design detail but vendor-sourced and SEO-oriented.",
+   "score": 2
+  },
+  "Q02-k523": {
+   "position": 70,
+   "reason": "Specific testable criterion that each heading's opening answers its implied question standalone.",
+   "score": 2
+  },
+  "Q02-k524": {
+   "position": 105,
+   "reason": "Concrete acceptance checks (sub-question coverage, attribution, extractable tables, schema match) that go beyond typical criteria.",
+   "score": 2
+  },
+  "Q02-k525": {
+   "position": 505,
+   "reason": "A conditional recommendation about year-stamps is minor and tangential to acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k526": {
+   "position": 490,
+   "reason": "Sourced claims, tested links, and editor approval is a basic, generic completion standard.",
+   "score": 1
+  },
+  "Q02-k527": {
+   "position": 227,
+   "reason": "A supplied-material-only rule that converts unsupported sections into follow-up questions is a strong, specific design pattern for AI agents.",
+   "score": 2
+  },
+  "Q02-k528": {
+   "position": 599,
+   "reason": "A specific categorization keeping quotes, paraphrases, confirmed facts, feedback and unresolved points distinct, useful for structuring agent output.",
+   "score": 2
+  },
+  "Q02-k529": {
+   "position": 181,
+   "reason": "Specific rules on competent validation and not mixing real with fictional examples.",
+   "score": 2
+  },
+  "Q02-k53": {
+   "position": 624,
+   "reason": "A data-input restriction that is relevant to agent pipelines but standard and not an article acceptance criterion.",
+   "score": 1
+  },
+  "Q02-k530": {
+   "position": 577,
+   "reason": "A highly specific acceptance record for statistics (link, table, period, unit, territory), directly implementable.",
+   "score": 2
+  },
+  "Q02-k532": {
+   "position": 272,
+   "reason": "Specific design detail of defining voice via examples and prohibited patterns rather than adjectives.",
+   "score": 2
+  },
+  "Q02-k533": {
+   "position": 201,
+   "reason": "A hypothetical vendor example of brief context rather than a documented practice in use, so it adds little.",
+   "score": 1
+  },
+  "Q02-k534": {
+   "position": 567,
+   "reason": "Example-specific exclusions from a vendor article, of minor value.",
+   "score": 1
+  },
+  "Q02-k535": {
+   "position": 91,
+   "reason": "Definition of done requiring product-owner behavior verification, editor example checks, and link checks is a specific multi-role criterion.",
+   "score": 2
+  },
+  "Q02-k536": {
+   "position": 385,
+   "reason": "It specifies that briefs should state link purposes and where expert judgment belongs, a modest design detail.",
+   "score": 1
+  },
+  "Q02-k54": {
+   "position": 650,
+   "reason": "Concrete acceptance criteria (evidence, hypothetical labels, named accountable human), but it is only a proposal, not a practice shown in use.",
+   "score": 1
+  },
+  "Q02-k540": {
+   "position": 26,
+   "reason": "CBC's ban on AI first drafts is a distinctive policy constraint that could change where agents are allowed in the pipeline.",
+   "score": 2
+  },
+  "Q02-k542": {
+   "position": 381,
+   "reason": "This is a generic human-responsibility principle.",
+   "score": 0
+  },
+  "Q02-k543": {
+   "position": 532,
+   "reason": "This BBC accountability requirement largely repeats k7-style governance.",
+   "score": 1
+  },
+  "Q02-k544": {
+   "position": 341,
+   "reason": "Specific labeling triggers from a named newsroom are a detail on disclosure, not on briefs.",
+   "score": 1
+  },
+  "Q02-k545": {
+   "position": 5,
+   "reason": "BBC's requirement that AI use follow existing editorial guidelines is high-level policy corroboration.",
+   "score": 1
+  },
+  "Q02-k548": {
+   "position": 506,
+   "reason": "The BBC's escalation path for AI proposals is governance, not brief acceptance criteria, so it is only corroborating.",
+   "score": 1
+  },
+  "Q02-k549": {
+   "position": 460,
+   "reason": "Disclosure to legal counsel on sensitive stories is a specific newsroom practice, but only tangential to brief criteria.",
+   "score": 1
+  },
+  "Q02-k55": {
+   "position": 405,
+   "reason": "A specific claim-log schema (statement, source, date, reviewer, outcome) is directly implementable for agent pipelines.",
+   "score": 2
+  },
+  "Q02-k551": {
+   "position": 28,
+   "reason": "Consistency with the house style book is generic policy corroboration.",
+   "score": 1
+  },
+  "Q02-k552": {
+   "position": 221,
+   "reason": "A general transparency requirement that corroborates other disclosure findings.",
+   "score": 1
+  },
+  "Q02-k553": {
+   "position": 68,
+   "reason": "Image/video AI rules are tangential to article brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k554": {
+   "position": 429,
+   "reason": "This general pro-AI stance is not an acceptance criterion.",
+   "score": 0
+  },
+  "Q02-k555": {
+   "position": 219,
+   "reason": "Default prohibition with manager approval is a documented newsroom gating policy, relevant to use policy more than acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k558": {
+   "position": 353,
+   "reason": "This is a governance referral route for non-editorial issues, not an acceptance criterion in briefs.",
+   "score": 0
+  },
+  "Q02-k56": {
+   "position": 119,
+   "reason": "A narrow translation-disclosure requirement from academic publishing.",
+   "score": 1
+  },
+  "Q02-k560": {
+   "position": 304,
+   "reason": "Named newsroom requirement of proportionate human supervision is corroborating but not brief-specific.",
+   "score": 1
+  },
+  "Q02-k561": {
+   "position": 455,
+   "reason": "A synthetic-media prohibition is a policy rule, not a brief acceptance criterion for articles.",
+   "score": 1
+  },
+  "Q02-k562": {
+   "position": 554,
+   "reason": "A first-hand newsroom rule requiring word-for-word quote verification against the source recording, a specific, testable acceptance criterion.",
+   "score": 2
+  },
+  "Q02-k565": {
+   "position": 426,
+   "reason": "The BBC restriction on generative AI for factual content is a notable policy boundary, but it is a usage rule rather than a brief criterion.",
+   "score": 1
+  },
+  "Q02-k566": {
+   "position": 142,
+   "reason": "A designated accountable editor for AI use is governance, corroborating common practice.",
+   "score": 1
+  },
+  "Q02-k567": {
+   "position": 467,
+   "reason": "Tool procurement authorization is unrelated to article acceptance criteria.",
+   "score": 0
+  },
+  "Q02-k568": {
+   "position": 317,
+   "reason": "Specific newsroom prohibition on voice and likeness recreation, peripheral to article brief criteria.",
+   "score": 1
+  },
+  "Q02-k57": {
+   "position": 495,
+   "reason": "Treating intent as a dated hypothesis, with excluded intents and a post-publication recheck, is a novel, specific acceptance test.",
+   "score": 2
+  },
+  "Q02-k571": {
+   "position": 481,
+   "reason": "A synthetic-content prohibition is not a brief acceptance criterion.",
+   "score": 0
+  },
+  "Q02-k572": {
+   "position": 312,
+   "reason": "BBC requirement to consider hallucination risk is corroborating and fairly generic.",
+   "score": 1
+  },
+  "Q02-k573": {
+   "position": 359,
+   "reason": "This is a disclosure rule for broadcast contexts and is marginal to brief acceptance criteria for articles.",
+   "score": 0
+  },
+  "Q02-k574": {
+   "position": 34,
+   "reason": "Applying the same verification to AI content is generic corroboration.",
+   "score": 1
+  },
+  "Q02-k575": {
+   "position": 269,
+   "reason": "Newsroom pre-publication legal and fairness check list (defamation, contempt, protected identities) is a specific criterion in use.",
+   "score": 2
+  },
+  "Q02-k578": {
+   "position": 35,
+   "reason": "Requiring a reporter to verify AI-detected trend events is a specific but narrow policy detail.",
+   "score": 1
+  },
+  "Q02-k579": {
+   "position": 204,
+   "reason": "Bias consideration applies to tool selection, not to article acceptance criteria, so it is only tangentially relevant.",
+   "score": 1
+  },
+  "Q02-k58": {
+   "position": 156,
+   "reason": "Generic content structure advice for evergreen articles.",
+   "score": 0
+  },
+  "Q02-k580": {
+   "position": 224,
+   "reason": "Image labeling robustness is a niche detail unrelated to article brief criteria.",
+   "score": 1
+  },
+  "Q02-k581": {
+   "position": 215,
+   "reason": "Requiring headline, summary, and social posts to match the story is a specific, checkable newsroom criterion.",
+   "score": 2
+  },
+  "Q02-k584": {
+   "position": 402,
+   "reason": "A specific disclosure formula from a news agency is a concrete design detail for disclosure criteria.",
+   "score": 2
+  },
+  "Q02-k585": {
+   "position": 643,
+   "reason": "The Human > Machine > Human model corroborates human-in-the-loop practice.",
+   "score": 1
+  },
+  "Q02-k586": {
+   "position": 226,
+   "reason": "A blanket prohibition offers no acceptance criteria detail.",
+   "score": 1
+  },
+  "Q02-k587": {
+   "position": 283,
+   "reason": "Generic requirement to verify AI outputs.",
+   "score": 1
+  },
+  "Q02-k588": {
+   "position": 236,
+   "reason": "Approved-account requirements are a security policy, not an article acceptance criterion.",
+   "score": 1
+  },
+  "Q02-k589": {
+   "position": 75,
+   "reason": "Human accountability and internal flagging is common policy language, corroborating.",
+   "score": 1
+  },
+  "Q02-k59": {
+   "position": 208,
+   "reason": "An example-specific definition of outcome, with minor generalizable value.",
+   "score": 1
+  },
+  "Q02-k590": {
+   "position": 387,
+   "reason": "This is a generic 'treat AI output as unverified' rule.",
+   "score": 1
+  },
+  "Q02-k591": {
+   "position": 397,
+   "reason": "This is an image labelling rule irrelevant to brief acceptance criteria.",
+   "score": 0
+  },
+  "Q02-k592": {
+   "position": 477,
+   "reason": "A public labeling rule corroborates other disclosure findings.",
+   "score": 1
+  },
+  "Q02-k593": {
+   "position": 192,
+   "reason": "Corroborates verification and disclosure of AI-found data.",
+   "score": 1
+  },
+  "Q02-k594": {
+   "position": 575,
+   "reason": "A generic human-review requirement.",
+   "score": 0
+  },
+  "Q02-k595": {
+   "position": 424,
+   "reason": "It corroborates the common disclosure requirement.",
+   "score": 1
+  },
+  "Q02-k596": {
+   "position": 80,
+   "reason": "Scope of CBC's AI restriction is policy trivia relative to brief acceptance criteria.",
+   "score": 0
+  },
+  "Q02-k597": {
+   "position": 279,
+   "reason": "Blanket prohibition on AI writing is policy context, not a brief acceptance criterion.",
+   "score": 1
+  },
+  "Q02-k598": {
+   "position": 276,
+   "reason": "Disclosure exemption for post-production tools is tangential trivia for brief acceptance criteria.",
+   "score": 0
+  },
+  "Q02-k599": {
+   "position": 592,
+   "reason": "A generic human review rule for localized versions.",
+   "score": 1
+  },
+  "Q02-k6": {
+   "position": 644,
+   "reason": "A specific claim-to-source matrix schema with verification status values that can be adopted directly as a data structure.",
+   "score": 2
+  },
+  "Q02-k60": {
+   "position": 257,
+   "reason": "Specific rule on labeling planned features and barring instructions dependent on unshipped features is a concrete, novel acceptance criterion.",
+   "score": 2
+  },
+  "Q02-k600": {
+   "position": 118,
+   "reason": "An image manipulation rule tangential to article brief acceptance.",
+   "score": 1
+  },
+  "Q02-k601": {
+   "position": 539,
+   "reason": "Editors' right to request original unedited drafts is a concrete verification mechanism used in practice.",
+   "score": 2
+  },
+  "Q02-k602": {
+   "position": 67,
+   "reason": "General principle on human judgement is policy-level and not a brief acceptance criterion.",
+   "score": 1
+  },
+  "Q02-k603": {
+   "position": 687,
+   "reason": "Human decision on AI-suggested quotes is a narrow but concrete newsroom rule.",
+   "score": 1
+  },
+  "Q02-k604": {
+   "position": 533,
+   "reason": "Labeling substantial AI assistance corroborates common disclosure practice.",
+   "score": 1
+  },
+  "Q02-k605": {
+   "position": 576,
+   "reason": "A platform security and copyright policy, not article acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k606": {
+   "position": 123,
+   "reason": "A data-handling restriction on inputs rather than an article acceptance criterion.",
+   "score": 1
+  },
+  "Q02-k607": {
+   "position": 479,
+   "reason": "A disclosure threshold that distinguishes generation from editing is a specific but minor policy detail.",
+   "score": 1
+  },
+  "Q02-k609": {
+   "position": 409,
+   "reason": "Its privacy check on prompts, such as anonymous source identities, is a specific, useful design consideration.",
+   "score": 2
+  },
+  "Q02-k61": {
+   "position": 264,
+   "reason": "Generic transparency criterion about source and reasoning visibility.",
+   "score": 1
+  },
+  "Q02-k610": {
+   "position": 273,
+   "reason": "Internal AI-use transparency requirement is minor for acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k611": {
+   "position": 343,
+   "reason": "Disclosure and verification of AI voice translation is peripheral to article briefs.",
+   "score": 1
+  },
+  "Q02-k612": {
+   "position": 23,
+   "reason": "A ban on fabricated quotes and sources is a generic prohibition.",
+   "score": 1
+  },
+  "Q02-k613": {
+   "position": 534,
+   "reason": "Routing AI content through the usual sign-off is generic.",
+   "score": 0
+  },
+  "Q02-k614": {
+   "position": 49,
+   "reason": "Mandatory editorial approval of every story is common corroborating policy.",
+   "score": 1
+  },
+  "Q02-k615": {
+   "position": 398,
+   "reason": "This is a concrete brief requirement to state what the piece adds, but it corroborates similar findings.",
+   "score": 1
+  },
+  "Q02-k616": {
+   "position": 520,
+   "reason": "A single bot draft rising from 58 to 86 after human editing is a measurement, but n=1 on a vendor scorecard with unclear criteria limits its weight.",
+   "score": 2
+  },
+  "Q02-k617": {
+   "position": 509,
+   "reason": "A vendor brief field list including banned claims and citation requirements largely corroborates other templates.",
+   "score": 1
+  },
+  "Q02-k618": {
+   "position": 62,
+   "reason": "Quantified brief elements (three verified sources, 40–60-word direct answers per H2) give specific testable criteria, though vendor examples.",
+   "score": 2
+  },
+  "Q02-k619": {
+   "position": 558,
+   "reason": "Concrete brief approval fields from a vendor example, specific but SEO-tool oriented.",
+   "score": 1
+  },
+  "Q02-k620": {
+   "position": 11,
+   "reason": "Concrete draft acceptance fields (inline citations, word count, forbidden claims, plagiarism scan) are useful, but this is a vendor example.",
+   "score": 2
+  },
+  "Q02-k621": {
+   "position": 140,
+   "reason": "A concrete sample assignment spec with word tolerance and structure, but fairly routine.",
+   "score": 1
+  },
+  "Q02-k622": {
+   "position": 356,
+   "reason": "It names specific sign-off fields including a 'must not say' list plus a cancel rule when no added value is identified, which is a useful gating detail.",
+   "score": 2
+  },
+  "Q02-k623": {
+   "position": 291,
+   "reason": "Specific format checklist (40–70-word answer, answer-first H2s, tables for >2 comparisons) is a concrete but SEO-oriented vendor criterion.",
+   "score": 1
+  },
+  "Q02-k624": {
+   "position": 607,
+   "reason": "A concrete set of testable acceptance checks (task completion, answer-first, nearby evidence, original contribution) from a documented template.",
+   "score": 2
+  },
+  "Q02-k625": {
+   "position": 287,
+   "reason": "Specific agentic workflow: every claim sourced, separate AI run checks against live sources, failed claims fixed or removed and rechecked.",
+   "score": 2
+  },
+  "Q02-k626": {
+   "position": 139,
+   "reason": "An illustrative brief with concrete acceptance tests (actionable choice, metric-selection rule, stated denominators, no invented results).",
+   "score": 2
+  },
+  "Q02-k628": {
+   "position": 392,
+   "reason": "These are concrete technical publish checks, but they are SEO hygiene rather than editorial acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k629": {
+   "position": 327,
+   "reason": "Sample task with countable requirements (at least three failure modes, one example, frontmatter) shows concrete testable criteria.",
+   "score": 2
+  },
+  "Q02-k63": {
+   "position": 589,
+   "reason": "Requires the article to add original value and carry a named human byline, a specific publisher acceptance criterion.",
+   "score": 1
+  },
+  "Q02-k631": {
+   "position": 322,
+   "reason": "Concrete evidence requirements for comparison content (same inputs, dated screenshots, conflict disclosure) are a specific acceptance standard.",
+   "score": 2
+  },
+  "Q02-k632": {
+   "position": 30,
+   "reason": "A detailed brief composition with a human approve/revise/skip gate before an agent writes is a specific first-hand agent workflow design.",
+   "score": 2
+  },
+  "Q02-k633": {
+   "position": 316,
+   "reason": "Concrete draft checks with placeholders for unconfirmed material are a usable acceptance mechanism.",
+   "score": 2
+  },
+  "Q02-k636": {
+   "position": 373,
+   "reason": "It lists brief fields with concrete non-negotiables, a moderately specific but common design.",
+   "score": 1
+  },
+  "Q02-k637": {
+   "position": 664,
+   "reason": "Routing sensitive pieces to legal, product, or compliance owners is a specific escalation design detail, though from a vendor.",
+   "score": 2
+  },
+  "Q02-k638": {
+   "position": 703,
+   "reason": "A documented organizational policy requiring a mandatory four-stage review regardless of AI contribution is a specific practice-in-use detail, though it lacks outcome data or stage specifics.",
+   "score": 2
+  },
+  "Q02-k639": {
+   "position": 671,
+   "reason": "Multi-source fact-checking by a dedicated checker is a specific bar, but from a vendor with no data.",
+   "score": 1
+  },
+  "Q02-k64": {
+   "position": 438,
+   "reason": "This list of intake brief fields, including a named owning editor, is a specific design detail.",
+   "score": 2
+  },
+  "Q02-k640": {
+   "position": 526,
+   "reason": "Holding authors responsible for AI-assisted content is a generic accountability statement.",
+   "score": 0
+  },
+  "Q02-k643": {
+   "position": 593,
+   "reason": "A brief requirement to separate facts from assumptions and mark unverified claims, which is specific and useful.",
+   "score": 2
+  },
+  "Q02-k644": {
+   "position": 633,
+   "reason": "A list of permitted support uses that is minor for acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k645": {
+   "position": 167,
+   "reason": "A specific practice of reverse fact-checking proprietary metrics against internal ledgers.",
+   "score": 2
+  },
+  "Q02-k646": {
+   "position": 149,
+   "reason": "A regulatory definition of human review that could shape what counts as qualifying review in AI pipelines, though it is not a brief criterion itself.",
+   "score": 2
+  },
+  "Q02-k647": {
+   "position": 566,
+   "reason": "A vendor playbook list of criteria, partially specific (schema, no fabricated links) but promotional.",
+   "score": 1
+  },
+  "Q02-k65": {
+   "position": 52,
+   "reason": "Concrete design detail that self-confirmation is not verification plus a defined evidence-ledger schema directly informs agent pipeline architecture.",
+   "score": 2
+  },
+  "Q02-k650": {
+   "position": 48,
+   "reason": "Linking major claims to source material is a generic checklist item.",
+   "score": 1
+  },
+  "Q02-k651": {
+   "position": 370,
+   "reason": "This is a generic disclosure request with little bearing on brief acceptance criteria.",
+   "score": 0
+  },
+  "Q02-k652": {
+   "position": 416,
+   "reason": "This tone and brand-voice review step is a common, generic check.",
+   "score": 1
+  },
+  "Q02-k657": {
+   "position": 492,
+   "reason": "Requiring briefs to name information gaps and investigable reporting questions is a specific brief detail.",
+   "score": 2
+  },
+  "Q02-k658": {
+   "position": 527,
+   "reason": "Asking authors to rigorously fact-check AI results is generic.",
+   "score": 0
+  },
+  "Q02-k659": {
+   "position": 623,
+   "reason": "Manual verification of AI-suggested references corroborates a common practice, applied to a journal.",
+   "score": 1
+  },
+  "Q02-k66": {
+   "position": 662,
+   "reason": "Generic requirement to verify against an inspectable source, already common to other findings.",
+   "score": 1
+  },
+  "Q02-k660": {
+   "position": 285,
+   "reason": "Requirement to integrate first-hand human elements is a specific stage criterion, though vendor-sourced.",
+   "score": 1
+  },
+  "Q02-k664": {
+   "position": 147,
+   "reason": "Prioritizing primary sources is a generic rule.",
+   "score": 1
+  },
+  "Q02-k665": {
+   "position": 447,
+   "reason": "This generic editorial approval statement corroborates others.",
+   "score": 1
+  },
+  "Q02-k666": {
+   "position": 24,
+   "reason": "A patient-data privacy rule for AI tools is tangential to article acceptance criteria.",
+   "score": 0
+  },
+  "Q02-k667": {
+   "position": 69,
+   "reason": "Argument for testable criteria over vibes is a generic recommendation without data.",
+   "score": 1
+  },
+  "Q02-k668": {
+   "position": 651,
+   "reason": "Specific sign-off gate with a named role, but it is a single vendor's process with no outcome data.",
+   "score": 1
+  },
+  "Q02-k67": {
+   "position": 484,
+   "reason": "An attribution requirement for statistics is a specific but common criterion.",
+   "score": 1
+  },
+  "Q02-k672": {
+   "position": 218,
+   "reason": "Requiring alternative explanations and affected voices in briefs is a specific, new brief-content detail.",
+   "score": 2
+  },
+  "Q02-k673": {
+   "position": 411,
+   "reason": "This is a narrow but specific human-review rule for AI headline ideas, and it is mostly corroborating.",
+   "score": 1
+  },
+  "Q02-k674": {
+   "position": 73,
+   "reason": "Scientific image-alteration prohibition is off-topic for article brief criteria.",
+   "score": 0
+  },
+  "Q02-k675": {
+   "position": 682,
+   "reason": "Licensed-professional sign-off for critical content, even when partially AI-drafted, is a specific risk-tier rule but vendor-sourced.",
+   "score": 1
+  },
+  "Q02-k679": {
+   "position": 395,
+   "reason": "Flagging dates and numbers for verification is a minor, common checklist item.",
+   "score": 1
+  },
+  "Q02-k68": {
+   "position": 376,
+   "reason": "This specifies a disclosure placement format for academic manuscripts, which is trivia for this question.",
+   "score": 0
+  },
+  "Q02-k680": {
+   "position": 412,
+   "reason": "The rule that detectors are not stand-alone evidence is a specific constraint that matters for automated QA design.",
+   "score": 2
+  },
+  "Q02-k681": {
+   "position": 95,
+   "reason": "Original media requirement showing direct engagement is a specific but narrower content criterion.",
+   "score": 1
+  },
+  "Q02-k684": {
+   "position": 658,
+   "reason": "Specific brief rule that keeps search questions from driving the editorial angle, though from a single checklist.",
+   "score": 2
+  },
+  "Q02-k685": {
+   "position": 159,
+   "reason": "This is a journal editorial decision policy that only corroborates human final authority.",
+   "score": 1
+  },
+  "Q02-k686": {
+   "position": 456,
+   "reason": "Stating the angle and audience is a basic, generic brief requirement.",
+   "score": 1
+  },
+  "Q02-k687": {
+   "position": 619,
+   "reason": "A policy ban on AI drafting rather than an acceptance criterion, though it is a notable contrasting practice.",
+   "score": 1
+  },
+  "Q02-k688": {
+   "position": 683,
+   "reason": "Journal disclosure fields that are tangential to editorial content teams.",
+   "score": 1
+  },
+  "Q02-k689": {
+   "position": 225,
+   "reason": "Examples of qualifying human review are minor and lack context.",
+   "score": 1
+  },
+  "Q02-k69": {
+   "position": 164,
+   "reason": "A concrete workflow gate requiring an evidence packet before editing begins, useful for agent handoff design.",
+   "score": 2
+  },
+  "Q02-k690": {
+   "position": 337,
+   "reason": "Requirement to mark unverified claims in the brief is corroborating and minor.",
+   "score": 1
+  },
+  "Q02-k691": {
+   "position": 296,
+   "reason": "Regulatory definition of editorial control is useful context for accountability but not a brief criterion.",
+   "score": 1
+  },
+  "Q02-k692": {
+   "position": 614,
+   "reason": "A useful clarification that spell-checking does not count as human review, defining the threshold for editorial control.",
+   "score": 1
+  },
+  "Q02-k693": {
+   "position": 530,
+   "reason": "A regulatory definition of editorial responsibility is minor background.",
+   "score": 1
+  },
+  "Q02-k694": {
+   "position": 518,
+   "reason": "Requiring that human editorial responsibility be clear is generic.",
+   "score": 0
+  },
+  "Q02-k695": {
+   "position": 463,
+   "reason": "A labeling requirement with example wording is a specific but minor disclosure detail.",
+   "score": 1
+  },
+  "Q02-k698": {
+   "position": 647,
+   "reason": "A specific but narrow brief-usability criterion.",
+   "score": 1
+  },
+  "Q02-k699": {
+   "position": 157,
+   "reason": "A specific requirement that narratives be human-provided and verified with consent, a useful criterion for testimonial content.",
+   "score": 2
+  },
+  "Q02-k7": {
+   "position": 9,
+   "reason": "Checking numerator, denominator, unit, currency, base period and forecast status is a specific numeric verification schema that targets known AI failure modes.",
+   "score": 2
+  },
+  "Q02-k70": {
+   "position": 278,
+   "reason": "Planning-document AI-use declaration field is a minor brief design detail.",
+   "score": 1
+  },
+  "Q02-k700": {
+   "position": 517,
+   "reason": "Saying acceptance criteria are one of eight brief fields is trivial positional information.",
+   "score": 0
+  },
+  "Q02-k701": {
+   "position": 597,
+   "reason": "A quantified handoff gate (thesis, five or more sources, rubric score of at least 4/5) between agent stages, a concrete contract design.",
+   "score": 2
+  },
+  "Q02-k702": {
+   "position": 100,
+   "reason": "Gives a concrete rubric design (4-6 dimensions, anchors at 1/3/5, quarterly retuning), but it is a recommendation rather than a measured practice.",
+   "score": 2
+  },
+  "Q02-k703": {
+   "position": 42,
+   "reason": "This restates Learning News's human-judgment threshold already covered in k22.",
+   "score": 1
+  },
+  "Q02-k704": {
+   "position": 363,
+   "reason": "It shows a major newsroom default prohibition on AI-written reader-facing text, which is relevant context but a policy rather than a brief criterion.",
+   "score": 1
+  },
+  "Q02-k705": {
+   "position": 369,
+   "reason": "This is a newsroom publication policy on labelling AI material, not a brief acceptance criterion.",
+   "score": 1
+  },
+  "Q02-k706": {
+   "position": 300,
+   "reason": "Concrete disclosure enforcement consequence from a named publisher, but it concerns disclosure policy rather than brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k707": {
+   "position": 543,
+   "reason": "Concrete machine-checkable acceptance criteria (length range, banned-word scan, entity coverage 6/6, rubric version) are directly implementable for production agents.",
+   "score": 3
+  },
+  "Q02-k71": {
+   "position": 379,
+   "reason": "This corroborates human accountability across policies but is a general principle.",
+   "score": 1
+  },
+  "Q02-k710": {
+   "position": 523,
+   "reason": "A graded disclosure ladder by type of AI use is a specific, implementable design detail.",
+   "score": 2
+  },
+  "Q02-k711": {
+   "position": 498,
+   "reason": "A human approval gate is a generic step, though it is part of a 15-check framework.",
+   "score": 1
+  },
+  "Q02-k712": {
+   "position": 391,
+   "reason": "This is a specific AI-failure check for dropped qualifications that is useful for verification checklists.",
+   "score": 2
+  },
+  "Q02-k713": {
+   "position": 367,
+   "reason": "It defines a structured evidence record schema including contradictions and verification status, a useful data model for agents.",
+   "score": 2
+  },
+  "Q02-k714": {
+   "position": 162,
+   "reason": "Specific claim categories that trigger double verification, a concrete risk-tiering design detail.",
+   "score": 2
+  },
+  "Q02-k715": {
+   "position": 629,
+   "reason": "Quantified brief thresholds (three verifiable numbers per H2, one named case study, two primary citations) are directly machine-checkable acceptance criteria.",
+   "score": 3
+  },
+  "Q02-k716": {
+   "position": 642,
+   "reason": "A rollout recommendation (two-week single-channel pilot, risk-tiered mandate) is a generic vendor suggestion without results.",
+   "score": 1
+  },
+  "Q02-k717": {
+   "position": 422,
+   "reason": "This documented incident shows that guidelines failed when they were not communicated, which is a real-world lesson for brief distribution.",
+   "score": 3
+  },
+  "Q02-k718": {
+   "position": 292,
+   "reason": "Reported gap between stated standards and practice is a cautionary case but not an acceptance criterion.",
+   "score": 1
+  },
+  "Q02-k719": {
+   "position": 482,
+   "reason": "The point that a brief needs acceptance criteria is an opinion that adds little.",
+   "score": 1
+  },
+  "Q02-k72": {
+   "position": 302,
+   "reason": "Specific brief fields (audience, purpose, channel, approved sources, voice, prohibited claims, required reviewer) directly answer the question as a design detail.",
+   "score": 2
+  },
+  "Q02-k720": {
+   "position": 562,
+   "reason": "Frames acceptance criteria as QA rules with regression checks when the model or prompt changes, a distinct and architecturally relevant idea.",
+   "score": 2
+  },
+  "Q02-k721": {
+   "position": 79,
+   "reason": "Placing acceptance criteria in step one with the brief attached to the ticket is a useful workflow placement detail.",
+   "score": 1
+  },
+  "Q02-k723": {
+   "position": 389,
+   "reason": "This is a quantitative handoff threshold (≥95% fact-check pass rate) that could directly set an agent gate, though it is a vendor-stated target rather than a measured result.",
+   "score": 2
+  },
+  "Q02-k724": {
+   "position": 84,
+   "reason": "Generic statement that voice, fact-checking, and approval are non-negotiable.",
+   "score": 0
+  },
+  "Q02-k725": {
+   "position": 168,
+   "reason": "A basic criterion that citations must support the claim, which only corroborates.",
+   "score": 1
+  },
+  "Q02-k726": {
+   "position": 266,
+   "reason": "Concrete example of replacing vague brief instructions with specific evidence requirements.",
+   "score": 2
+  },
+  "Q02-k727": {
+   "position": 306,
+   "reason": "Documented publish-ready criteria plus universal human review corroborates the practice without specific criteria.",
+   "score": 1
+  },
+  "Q02-k728": {
+   "position": 320,
+   "reason": "Gate pass condition with visible unresolved gaps is a specific acceptance criterion for research stages.",
+   "score": 2
+  },
+  "Q02-k729": {
+   "position": 182,
+   "reason": "A specific criterion requiring preservation of qualifiers and limitations, which is useful for checking AI summarization.",
+   "score": 2
+  },
+  "Q02-k73": {
+   "position": 656,
+   "reason": "Requiring ClaimReview markup for contentious claims is a specific, unusual acceptance criterion.",
+   "score": 2
+  },
+  "Q02-k730": {
+   "position": 280,
+   "reason": "Example brief specifying ICP, two proof points, required terminology, and banned claims is a concrete brief structure.",
+   "score": 2
+  },
+  "Q02-k731": {
+   "position": 427,
+   "reason": "The sourcing criterion is specific but largely corroborates others.",
+   "score": 1
+  },
+  "Q02-k732": {
+   "position": 480,
+   "reason": "Requiring product claims to match approved documentation, with a named role, is a specific acceptance check.",
+   "score": 2
+  },
+  "Q02-k733": {
+   "position": 345,
+   "reason": "Recommendation to document quality standards in writing is generic.",
+   "score": 0
+  },
+  "Q02-k734": {
+   "position": 59,
+   "reason": "Generic requirement to remove AI inaccuracies adds little.",
+   "score": 0
+  },
+  "Q02-k735": {
+   "position": 453,
+   "reason": "A concrete brief example that replaces a vague instruction with specific original-value deliverables is a new design detail.",
+   "score": 2
+  },
+  "Q02-k736": {
+   "position": 476,
+   "reason": "Named target metrics such as publish-ready pass rate and information-gain thresholds are specific, though vendor-sourced and without results.",
+   "score": 2
+  },
+  "Q02-k737": {
+   "position": 145,
+   "reason": "A specific staged outline gate pass condition, minor in scope.",
+   "score": 1
+  },
+  "Q02-k738": {
+   "position": 702,
+   "reason": "Terminology consistency is a generic, commonly known editorial criterion with no specific measurement or workflow detail.",
+   "score": 1
+  },
+  "Q02-k739": {
+   "position": 444,
+   "reason": "The checklist items are specific but mostly corroborate other verification practices.",
+   "score": 1
+  },
+  "Q02-k74": {
+   "position": 295,
+   "reason": "Generic warning about fabricated references.",
+   "score": 0
+  },
+  "Q02-k740": {
+   "position": 681,
+   "reason": "Extra scrutiny for regulated statement types is generic advice.",
+   "score": 1
+  },
+  "Q02-k741": {
+   "position": 40,
+   "reason": "Defining the reader, decision, evidence and approach is a generic recommendation that overlaps k1.",
+   "score": 1
+  },
+  "Q02-k742": {
+   "position": 336,
+   "reason": "Vendor definition of 'good' content is generic.",
+   "score": 0
+  },
+  "Q02-k743": {
+   "position": 122,
+   "reason": "A generic requirement for original contribution without specifics.",
+   "score": 1
+  },
+  "Q02-k744": {
+   "position": 94,
+   "reason": "Requiring briefs to distinguish tested observations from documentation-based claims is a specific, useful design detail.",
+   "score": 2
+  },
+  "Q02-k745": {
+   "position": 152,
+   "reason": "A generic maturity-model observation with no specific criteria.",
+   "score": 0
+  },
+  "Q02-k746": {
+   "position": 313,
+   "reason": "Detailed brief fields including knowledge level, scope exclusions, needed evidence and next action are a specific design detail.",
+   "score": 2
+  },
+  "Q02-k747": {
+   "position": 33,
+   "reason": "Traceability of generation and evidence is a reasonable but generic criterion.",
+   "score": 1
+  },
+  "Q02-k748": {
+   "position": 212,
+   "reason": "A hard gate that all QA checks must be green before publishing is a clear pipeline design detail, though unattributed.",
+   "score": 2
+  },
+  "Q02-k749": {
+   "position": 465,
+   "reason": "Making fact-checking a required step is a generic point.",
+   "score": 1
+  },
+  "Q02-k75": {
+   "position": 96,
+   "reason": "Claims tracing to named verifiable sources corroborates common traceability rules.",
+   "score": 1
+  },
+  "Q02-k750": {
+   "position": 544,
+   "reason": "A vendor benchmark statement about structured briefs that offers no data.",
+   "score": 0
+  },
+  "Q02-k751": {
+   "position": 689,
+   "reason": "A generic role list from vendor content.",
+   "score": 1
+  },
+  "Q02-k752": {
+   "position": 286,
+   "reason": "Generic description of briefs feeding structured prompts with knowledge sources.",
+   "score": 1
+  },
+  "Q02-k753": {
+   "position": 2,
+   "reason": "Quote accuracy and attribution is a standard, generic checklist item.",
+   "score": 1
+  },
+  "Q02-k754": {
+   "position": 448,
+   "reason": "Editor approval of the angle and evidence requirements is a minor workflow gate.",
+   "score": 1
+  },
+  "Q02-k755": {
+   "position": 261,
+   "reason": "Generic statement that mature operations track quality metrics without data.",
+   "score": 1
+  },
+  "Q02-k756": {
+   "position": 213,
+   "reason": "A pre-approval duplicate-content check is a specific, actionable criterion for AI content pipelines.",
+   "score": 2
+  },
+  "Q02-k757": {
+   "position": 415,
+   "reason": "The appropriate-certainty criterion is a useful but fairly generic quality rule.",
+   "score": 1
+  },
+  "Q02-k758": {
+   "position": 211,
+   "reason": "Same-standards and no-reduced-rigor statements are generic principles.",
+   "score": 1
+  },
+  "Q02-k759": {
+   "position": 563,
+   "reason": "A list of expertise signals that is fairly generic E-E-A-T guidance.",
+   "score": 1
+  },
+  "Q02-k76": {
+   "position": 154,
+   "reason": "A specific sentence-level standard requiring inspectable sources, visible uncertainty and human responsibility, which could shape verification design.",
+   "score": 2
+  },
+  "Q02-k760": {
+   "position": 474,
+   "reason": "A division of labor between experts and editors is a general workflow recommendation.",
+   "score": 1
+  },
+  "Q02-k761": {
+   "position": 114,
+   "reason": "A generic description of accuracy checking against trusted sources.",
+   "score": 1
+  },
+  "Q02-k762": {
+   "position": 203,
+   "reason": "Answering reader questions and explaining limitations are generic acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k763": {
+   "position": 190,
+   "reason": "A specific guard against frequency-based ranking bias in AI briefs, though it is minor.",
+   "score": 1
+  },
+  "Q02-k764": {
+   "position": 271,
+   "reason": "Generic claim about governed prompt templates without specifics or data.",
+   "score": 1
+  },
+  "Q02-k765": {
+   "position": 0,
+   "reason": "Defining the reader decision in a brief is a useful but generic recommendation without practitioner evidence.",
+   "score": 1
+  },
+  "Q02-k766": {
+   "position": 471,
+   "reason": "An intended-use fit criterion is generic.",
+   "score": 1
+  },
+  "Q02-k767": {
+   "position": 652,
+   "reason": "First-hand practice: the site tracks error rate, edit distance, and engagement for AI-assisted and traditional work, and pauses AI in investigative formats until parity, which could shape gating decisions.",
+   "score": 3
+  },
+  "Q02-k768": {
+   "position": 315,
+   "reason": "Prompt libraries are a generic recommendation.",
+   "score": 0
+  },
+  "Q02-k769": {
+   "position": 695,
+   "reason": "Brief-approval gate with an explicit pass condition is a concrete workflow design detail.",
+   "score": 2
+  },
+  "Q02-k77": {
+   "position": 549,
+   "reason": "A mandatory human editor review with named accountability is a common, generic requirement.",
+   "score": 1
+  },
+  "Q02-k770": {
+   "position": 483,
+   "reason": "A worked source-verification KPI, with an explicit rule that unsupported claims cannot remain despite a high percentage, is a specific design detail.",
+   "score": 2
+  },
+  "Q02-k771": {
+   "position": 625,
+   "reason": "Source support as an acceptance criterion corroborates other findings.",
+   "score": 1
+  },
+  "Q02-k772": {
+   "position": 485,
+   "reason": "Listing the fields of a strategic brief is generic.",
+   "score": 1
+  },
+  "Q02-k773": {
+   "position": 654,
+   "reason": "Restates a generic claim-checking requirement from a vendor scorecard.",
+   "score": 1
+  },
+  "Q02-k774": {
+   "position": 241,
+   "reason": "Brief fields from a vendor workflow are fairly standard, though 'forbidden claims' is a useful element.",
+   "score": 1
+  },
+  "Q02-k775": {
+   "position": 333,
+   "reason": "Source-class labeling of verified claims is a specific design detail for evidence tracking.",
+   "score": 2
+  },
+  "Q02-k776": {
+   "position": 538,
+   "reason": "Restricting AI use to readability and language is a specific scope limit, though academic.",
+   "score": 1
+  },
+  "Q02-k777": {
+   "position": 372,
+   "reason": "This is a generic statement that briefs and review criteria precede generation.",
+   "score": 0
+  },
+  "Q02-k778": {
+   "position": 153,
+   "reason": "A journal disclosure requirement that offers a specific disclosure field set, but it is not a brief acceptance criterion.",
+   "score": 1
+  },
+  "Q02-k779": {
+   "position": 344,
+   "reason": "Claim that major newsrooms add bias and attribution checks is generic and unattributed.",
+   "score": 1
+  },
+  "Q02-k78": {
+   "position": 606,
+   "reason": "A journal disclosure requirement that is tangential to editorial brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k780": {
+   "position": 561,
+   "reason": "A useful definition-of-done structure for the brief (claims needing links, approver, product tests, specialist review), though it comes from a vendor workflow.",
+   "score": 2
+  },
+  "Q02-k781": {
+   "position": 366,
+   "reason": "This is a staged gating rule requiring provenance and numeric validation before editorial sign-off for high-stakes stories, relevant to pipeline architecture.",
+   "score": 2
+  },
+  "Q02-k782": {
+   "position": 228,
+   "reason": "Disclosure placement formatting is a narrow procedural detail.",
+   "score": 1
+  },
+  "Q02-k783": {
+   "position": 571,
+   "reason": "A specific SME assessment form in an example workflow, moderately useful.",
+   "score": 1
+  },
+  "Q02-k784": {
+   "position": 325,
+   "reason": "Disclosure placement rule for academic articles is minor for content team briefs.",
+   "score": 1
+  },
+  "Q02-k785": {
+   "position": 535,
+   "reason": "A generic statement of principle from media leaders.",
+   "score": 0
+  },
+  "Q02-k786": {
+   "position": 374,
+   "reason": "This is a generic academic disclosure requirement.",
+   "score": 0
+  },
+  "Q02-k787": {
+   "position": 116,
+   "reason": "A minor practical tip on writing concrete tone guidance.",
+   "score": 1
+  },
+  "Q02-k788": {
+   "position": 125,
+   "reason": "Generic advice to write an AI policy with allowed and prohibited tasks.",
+   "score": 0
+  },
+  "Q02-k789": {
+   "position": 12,
+   "reason": "Naming the tool and version and describing personal verification is a specific provenance and disclosure requirement, though aimed at academic authors.",
+   "score": 1
+  },
+  "Q02-k79": {
+   "position": 324,
+   "reason": "Claim-to-source mapping in a minimum evidence packet is a specific, implementable design detail.",
+   "score": 2
+  },
+  "Q02-k790": {
+   "position": 346,
+   "reason": "Assessing output against the brief is a generic review step.",
+   "score": 1
+  },
+  "Q02-k791": {
+   "position": 588,
+   "reason": "A generic warning.",
+   "score": 0
+  },
+  "Q02-k792": {
+   "position": 653,
+   "reason": "Publication-disclosure detail from academic publishing, with only peripheral relevance to editorial article briefs.",
+   "score": 1
+  },
+  "Q02-k793": {
+   "position": 199,
+   "reason": "Generic brief field recommendations.",
+   "score": 0
+  },
+  "Q02-k794": {
+   "position": 574,
+   "reason": "A plain-language brief template from a vendor, generic.",
+   "score": 1
+  },
+  "Q02-k795": {
+   "position": 679,
+   "reason": "Lists prohibited uses that are commonly stated elsewhere.",
+   "score": 1
+  },
+  "Q02-k796": {
+   "position": 536,
+   "reason": "Generic human-oversight language from an academic policy.",
+   "score": 0
+  },
+  "Q02-k797": {
+   "position": 400,
+   "reason": "Generic vendor claim about clear briefs without data or specific criteria.",
+   "score": 0
+  },
+  "Q02-k798": {
+   "position": 542,
+   "reason": "Wiley's disclosure of purpose and verification method, excluding grammar tools, corroborates other disclosure ladders.",
+   "score": 1
+  },
+  "Q02-k799": {
+   "position": 169,
+   "reason": "Reports a 30-40% increase in verification time, but without a clear sample or source, so it is only moderately useful.",
+   "score": 1
+  },
+  "Q02-k8": {
+   "position": 206,
+   "reason": "A terse, unattributed rule with little context, though it is a valid content constraint.",
+   "score": 1
+  },
+  "Q02-k80": {
+   "position": 450,
+   "reason": "A specific no-uncited-AI-facts rule with human verification is a concrete acceptance gate, though it is a common principle.",
+   "score": 1
+  },
+  "Q02-k800": {
+   "position": 537,
+   "reason": "A code-disclosure requirement is tangential to article briefs.",
+   "score": 1
+  },
+  "Q02-k801": {
+   "position": 443,
+   "reason": "A role-separated review workflow with defined responsibilities is a specific design detail.",
+   "score": 2
+  },
+  "Q02-k802": {
+   "position": 334,
+   "reason": "Division of labor between AI and editors in breaking news is a useful but somewhat generic role split.",
+   "score": 1
+  },
+  "Q02-k803": {
+   "position": 615,
+   "reason": "An authorship rule for academic publishing that is not relevant to article acceptance criteria.",
+   "score": 0
+  },
+  "Q02-k804": {
+   "position": 435,
+   "reason": "This concrete SME review example shows recency and specificity failures, though it comes from a vendor.",
+   "score": 2
+  },
+  "Q02-k805": {
+   "position": 616,
+   "reason": "Bias review criteria (fair description of communities, qualified claims) are a specific but modest detail.",
+   "score": 1
+  },
+  "Q02-k806": {
+   "position": 107,
+   "reason": "Journal disclosure policy for research articles, tangential to briefs for AI-assisted articles.",
+   "score": 1
+  },
+  "Q02-k807": {
+   "position": 129,
+   "reason": "A generic disclosure requirement about human responsibility.",
+   "score": 1
+  },
+  "Q02-k808": {
+   "position": 494,
+   "reason": "This is a vague, unattributed claim about association frameworks.",
+   "score": 0
+  },
+  "Q02-k81": {
+   "position": 677,
+   "reason": "Academic disclosure placement rule with little bearing on editorial article briefs.",
+   "score": 0
+  },
+  "Q02-k82": {
+   "position": 605,
+   "reason": "A specific scoping rule that bars the AI from inventing sources or marking claims verified, which directly informs agent role design.",
+   "score": 2
+  },
+  "Q02-k83": {
+   "position": 540,
+   "reason": "Article schema fields are a technical SEO detail, not an editorial acceptance insight.",
+   "score": 1
+  },
+  "Q02-k84": {
+   "position": 268,
+   "reason": "Journal enforcement consequences are tangential to article brief acceptance criteria.",
+   "score": 1
+  },
+  "Q02-k85": {
+   "position": 3,
+   "reason": "Atomizing claims into typed verification targets with a four-state status taxonomy is a specific, implementable design detail for an agent pipeline.",
+   "score": 2
+  },
+  "Q02-k86": {
+   "position": 252,
+   "reason": "Generic human-review-before-publishing checklist from a vendor workflow.",
+   "score": 1
+  },
+  "Q02-k87": {
+   "position": 4,
+   "reason": "Treating AI output as a draft and checking any newly introduced claim against named external sources is a concrete practice in use, though widely shared.",
+   "score": 2
+  },
+  "Q02-k88": {
+   "position": 421,
+   "reason": "It corroborates accountability and bias-review requirements.",
+   "score": 1
+  },
+  "Q02-k89": {
+   "position": 237,
+   "reason": "Requiring known uncertainties, unconfirmed facts, and media license notes in the packet is a specific handoff design detail.",
+   "score": 2
+  },
+  "Q02-k9": {
+   "position": 332,
+   "reason": "Restricting definitive verbs is a specific, automatable style criterion.",
+   "score": 2
+  },
+  "Q02-k90": {
+   "position": 503,
+   "reason": "Logging key prompts and significant outputs for every AI-involved piece is a specific audit-trail requirement relevant to agent pipeline design.",
+   "score": 2
+  },
+  "Q02-k91": {
+   "position": 394,
+   "reason": "Requiring that sources support exact wording, with weak sources triggering escalation rather than rewording, is a specific and valuable gating rule.",
+   "score": 2
+  },
+  "Q02-k92": {
+   "position": 132,
+   "reason": "An inline reference ID mapping each assertion to a CMS or fact-log source record is a concrete, automatable design detail.",
+   "score": 2
+  },
+  "Q02-k93": {
+   "position": 698,
+   "reason": "Academic disclosure requiring model version is minor for editorial teams but transferable.",
+   "score": 1
+  },
+  "Q02-k94": {
+   "position": 248,
+   "reason": "A commissioning card with reader, job-to-be-done, contribution, evidence, non-claims, and an owner who can hold publication is a detailed, implementable brief schema.",
+   "score": 2
+  },
+  "Q02-k95": {
+   "position": 202,
+   "reason": "A specific, automatable acceptance check (open each cited page, confirm support, record access date) directly relevant to agent pipelines.",
+   "score": 2
+  },
+  "Q02-k96": {
+   "position": 77,
+   "reason": "Quotation sourcing rules and no paraphrase-as-quote are specific and relevant to AI hallucination risk.",
+   "score": 2
+  },
+  "Q02-k97": {
+   "position": 8,
+   "reason": "Journal-level citation and bias-review requirements are corroborating and only loosely tied to article briefs.",
+   "score": 1
+  },
+  "Q02-k98": {
+   "position": 242,
+   "reason": "Explicitly excluding AI answers, snippets, and autogenerated bibliographies as sources, with validator page-opening, is a key agent-pipeline criterion.",
+   "score": 2
+  },
+  "Q02-k99": {
+   "position": 93,
+   "reason": "Removing hallucinated content is a generic, widely stated requirement.",
+   "score": 1
+  }
+ }
+}

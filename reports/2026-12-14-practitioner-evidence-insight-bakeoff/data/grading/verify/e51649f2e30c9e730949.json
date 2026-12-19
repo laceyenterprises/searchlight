@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "5abf09a66472e067",
+ "resolved_url": "https://agenticaifirst.com/case-studies/customer-support-transformation/",
+ "url": "https://agenticaifirst.com/case-studies/customer-support-transformation/",
+ "verdicts": {
+  "Before AI agents, the SaaS client's support queue had an average 45-minute wait before any human touched a ticket, because all tickets shared a single arrival-ordered queue.": 1,
+  "Before deployment, a password reset that took about 90 seconds to complete waited 45 minutes in queue, plus about 4 minutes of agent overhead.": 1,
+  "Before deployment, agents spent 2–3 minutes categorizing and prioritizing each ticket, even for a password reset that took about 90 seconds to complete.": 1,
+  "Before deployment, human agents could resolve common tickets in 3–8 minutes, yet customers waited 45 minutes for those resolutions.": 1,
+  "Before deployment, the SaaS client's customers waited an average of 45 minutes in a single shared queue for resolutions that agents could complete in 3–8 minutes.": 1,
+  "Before deployment, tickets submitted after 6 p.m. waited until the next morning, and international customers experienced a permanent 12-hour baseline delay.": 1,
+  "In the first week after deploying AI agents in the SaaS client's Zendesk support queue, average first response time dropped from 45 minutes to 31 seconds.": 1,
+  "The AI Tier-1 agent resolves the 78% of tickets with deterministic procedures end-to-end without human involvement, such as password resets, billing inquiries and permission changes.": 1,
+  "The AI Tier-1 agent resolves the 78% of tickets with deterministic procedures end-to-end without human involvement.": 1,
+  "The AI system acknowledges every incoming ticket within 30 seconds of submission with a categorized response and begins resolution immediately for known categories.": 1,
+  "The case study's AI agent system acknowledges every incoming ticket within 30 seconds of submission, with a categorized, intelligent response rather than a generic auto-reply.": 1,
+  "The client's pre-deployment CSAT was 30%, versus an industry average of 75%.": 1
+ },
+ "version": "insight-verify-v4"
+}

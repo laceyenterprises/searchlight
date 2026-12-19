@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "432288d1e492d1d3",
+ "resolved_url": "https://github.com/GSA/guides_4_AIagents/blob/master/guide_KG_DataProvenanceEvidenceTracking.md",
+ "url": "https://github.com/GSA/guides_4_AIagents/blob/master/guide_KG_DataProvenanceEvidenceTracking.md",
+ "verdicts": {
+  "The GSA guide includes a freshness tag, meaning time since last validation, as a quality indicator for knowledge entries.": 1,
+  "The GSA guide includes freshness, the time since last validation, as a quality metadata field.": 1,
+  "The GSA guide on knowledge graph data provenance lists \"quality metadata\" that includes a confidence score as a way to show how reliable an entry is.": 1,
+  "The GSA guide on knowledge-graph data provenance lists a confidence score as a quality metadata field attached to knowledge items (EKI).": 1,
+  "The GSA guide proposes quality flags such as auto-extracted, human-verified, and disputed to mark the status or origin of knowledge entries.": 1,
+  "The GSA guide recommends agent metadata recording which human or AI agent created, verified, or modified an entry (PROV agents), which shows the source of the entry.": 1,
+  "The GSA guide suggests quality flags such as auto-extracted, human-verified, and disputed to indicate how an entry was produced or validated.": 1,
+  "The GSA guide uses agent metadata (PROV agents) to record which human or AI agent created, verified, or modified an EKI, indicating its source.": 1
+ },
+ "version": "insight-verify-v4"
+}

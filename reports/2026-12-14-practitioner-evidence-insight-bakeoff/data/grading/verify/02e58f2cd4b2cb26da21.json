@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "f5801fa7b8cc0625",
+ "resolved_url": "https://www.seoinc.com/seo-blog/much-traffic-comes-organic-search/",
+ "url": "https://www.seoinc.com/seo-blog/much-traffic-comes-organic-search/",
+ "verdicts": {
+  "Conductor measured AI referrals at 1.08% across 1,215 enterprise customer domains using U.S. traffic from May–September 2025, with ChatGPT supplying 87.4% of AI referrals.": 1,
+  "Conductor's 2024 benchmark found a 33% average organic share across seven industries, using global desktop data from June 2023–May 2024.": 1,
+  "SE Ranking's AI referral share rose from a 0.02% historical reference in 2024 and 0.24% in 2025 to 0.32% in January–April 2026.": 1,
+  "SE Ranking's study of 101,574 websites (January–April 2026) found organic search accounted for 42.75% of website traffic versus 0.32% from AI platforms.": 1,
+  "Sensor Tower's Q1 2026 report found organic search at 17.1% and Direct at 63.8% of traffic, across desktop and mobile in 56 markets.": 1,
+  "The widely quoted 53.3% organic share is from BrightEdge's May 2019 research and excluded Direct traffic, so it is not comparable to all-session shares.": 1,
+  "Within SE Ranking's sample, organic search sent about 134 times as many visits as ChatGPT, Gemini, Perplexity, Copilot and Claude combined.": 1
+ },
+ "version": "insight-verify-v4"
+}

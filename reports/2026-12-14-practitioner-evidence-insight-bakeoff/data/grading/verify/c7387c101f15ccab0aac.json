@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "9728ad71bf8b0939",
+ "resolved_url": "https://siela.in/blog-how-often-to-post-on-linkedin",
+ "url": "https://siela.in/blog-how-often-to-post-on-linkedin",
+ "verdicts": {
+  "Buffer's analysis of more than 2 million posts from over 94,000 accounts calls 2 to 5 posts a week the sweet spot for LinkedIn posting.": 1,
+  "Buffer's article reports impressions per post rising with frequency, but this conflicts with the write-up's reach finding, and the article's impressions gains could not be found in the write-up.": 1,
+  "Buffer's fixed-effects model finds reach per post goes down as an account posts more, with possible reasons such as LinkedIn showing each post to a smaller, more targeted group.": 1,
+  "Buffer's write-up found reach per post fell as accounts posted more: about 42 fewer for 2 to 5 posts, 184 fewer for 6 to 10, and 650 fewer for 11 or more, versus one-post weeks.": 1,
+  "In the Buffer data scientist's write-up, engagement rate rose with weekly posting frequency: +0.23 points for 2 to 5 posts, +0.76 for 6 to 10, and +1.40 for 11 or more, versus one-post weeks.": 1,
+  "Raw averages of reach per post rise with frequency (694 in one-post weeks, 2,616 at 11 or more), but this is confounded because bigger accounts tend to post more, so the write-up compares each account with itself.": 1
+ },
+ "version": "insight-verify-v4"
+}

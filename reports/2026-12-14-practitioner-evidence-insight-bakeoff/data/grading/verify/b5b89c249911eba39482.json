@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "93481e756d7cabdd",
+ "resolved_url": "https://infuse.com/insight/mastering-organic-b2b-lead-generation/",
+ "url": "https://infuse.com/insight/mastering-organic-b2b-lead-generation/",
+ "verdicts": {
+  "Infuse defines marketing-qualified leads as prospects who have engaged with marketing efforts, for example by downloading whitepapers or using lead magnets, and who are then passed to sales for nurturing.": 1,
+  "Infuse describes marketing-qualified leads as prospects who have shown interest through behaviors such as repeat visits to specific pages, whitepaper downloads, or lead magnet use, which marketing then passes to sales.": 1,
+  "Infuse describes thought leadership content as an effective way to fuel lead nurturing campaigns and to supply sales teams with enablement materials that build trust and move leads toward conversion.": 1,
+  "Infuse lists data accuracy and generating enough qualified leads among the top B2B lead generation challenges.": 1,
+  "Infuse lists data accuracy and generating enough qualified leads among the top challenges in B2B lead generation.": 1,
+  "Infuse recommends addressing web pages with a bounce rate above 60% first when optimizing content for organic lead generation.": 1,
+  "Infuse recommends fixing web pages with a bounce rate above 60% first when optimizing content for organic search.": 1,
+  "Infuse says each lead action is weighted by its influence on lead score, letting teams track qualified leads in real time and prioritize those with higher buyer intent.": 1,
+  "Infuse says that applying its organic strategies should start generating qualified leads within a couple of months, but the revenue impact takes longer because B2B sales cycles can run 4-6 months or more.": 1,
+  "Infuse states that applying its organic B2B lead generation strategies should start producing qualified leads within a couple of months, though revenue impact takes longer because B2B sales cycles can last 4-6 months or more.": 1,
+  "Infuse states that thought-leadership content is an effective way to fuel lead nurturing campaigns and give sales teams enablement materials to build trust and move leads toward conversion; it reports no figures for qualified leads from organic thought-leadership posts.": 1,
+  "Infuse's guidance on organic B2B lead generation recommends lead qualification and scoring so sales teams can focus on nurturing and converting the leads most likely to convert; it reports no figures on qualified leads from thought-leadership posts.": 1
+ },
+ "version": "insight-verify-v4"
+}

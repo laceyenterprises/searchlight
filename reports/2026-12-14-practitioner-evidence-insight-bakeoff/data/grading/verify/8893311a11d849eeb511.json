@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "0e921f3f229b5954",
+ "resolved_url": "https://www.tmls.nyc/research/scaling-laws-rag",
+ "url": "https://www.tmls.nyc/research/scaling-laws-rag",
+ "verdicts": {
+  "Even with correct documents present, the RGB benchmark found information-integration accuracy ceilinged near sixty percent and models declined unanswerable questions only about forty-five percent of the time.": 1,
+  "In-Context RALM found that prepending retrieved passages to an off-the-shelf model without fine-tuning improves perplexity enough to match a model two to three times larger.": 1,
+  "Lost in the Middle found that burying the relevant passage among twenty or thirty other documents drops accuracy by more than twenty points and can push it below closed-book performance (56.1 percent for GPT-3.5-Turbo).": 1,
+  "More Documents, Same Length found that, with total context length held fixed, adding distractor documents cut accuracy by up to twenty percent.": 1,
+  "The Power of Noise found that random documents can raise accuracy by up to thirty-five percent while semantically related distractors hurt accuracy.": 1,
+  "The original RAG work reached 44.5 exact match on Natural Questions and 45.2 on WebQuestions, versus 34.5 for a closed-book 11B-parameter T5 and prior bests of 40.4 and 41.5 from REALM and DPR.": 1
+ },
+ "version": "insight-verify-v4"
+}

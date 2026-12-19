@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "db7f33c442115d63",
+ "resolved_url": "https://dl.acm.org/doi/full/10.1145/3777577.3777603",
+ "url": "https://dl.acm.org/doi/full/10.1145/3777577.3777603",
+ "verdicts": {
+  "Adding heading tree retrieval (hybrid retrieval with the RAPTOR tree, markdown heading tree and reranking) after Markdown chunking raised Context Relevance sharply from 0.6875 to 0.9571 and Answer Correctness to 0.5012.": null,
+  "In the MHTA-RAG ablation, replacing RAPTOR's fixed 1,000-token chunking with Markdown heading splitting raised Context Recall from 0.8867 to 0.8963.": null,
+  "Markdown heading chunking lowered Faithfulness from 0.9065 to 0.8884 relative to the baseline.": null,
+  "Markdown heading chunking raised Answer Correctness from 0.4371 to 0.4698 over the fixed-size chunking baseline.": null,
+  "Markdown heading chunking raised Context Relevance only slightly, from 0.6750 to 0.6875, versus the fixed-size baseline.": null,
+  "The baseline was RAPTOR using recursive character text splitting with a chunk size of 1,000 tokens, while the Markdown Chunking variant used Markdown heading text splitting.": null
+ },
+ "version": "insight-verify-v4"
+}

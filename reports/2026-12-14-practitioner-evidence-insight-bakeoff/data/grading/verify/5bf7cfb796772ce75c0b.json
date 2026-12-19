@@ -1,0 +1,18 @@
+{
+ "capture": "captured",
+ "digest": "e393bc45c6a94ac6",
+ "resolved_url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+ "url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+ "verdicts": {
+  "Datadog LLM Observability lets teams manually add traces to annotation queues from Trace Explorer, selecting individual traces or bulk selecting multiple traces.": 1,
+  "Datadog LLM Observability lets teams use Automation Rules to route traces into annotation queues automatically based on filters and sampling criteria, instead of selecting traces manually.": 1,
+  "Datadog annotation queue automation rules support a sampling rate of up to 5% of matching traces (for example, 2%).": 1,
+  "Datadog annotation queues support a sampling rate of up to 5% of matching traces, for example 2%.": 1,
+  "Datadog recommends sampling diverse production traces from Trace Explorer, including both good and bad examples, for human review.": 1,
+  "Datadog teams can filter traces for human review using facets such as evaluation results, error status, application, and time range.": 1,
+  "Datadog's Automation Rules route traces into annotation queues automatically based on filters and sampling criteria, enabling continuous, hands-off queue population.": 1,
+  "Datadog's automated queue population enables continuous, hands-off population of annotation queues without manual trace selection.": 1,
+  "Teams can manually select individual or bulk traces for annotation queues in Datadog's Trace Explorer after filtering by facets such as evaluation results, error status, application, and time range.": 1
+ },
+ "version": "insight-verify-v4"
+}

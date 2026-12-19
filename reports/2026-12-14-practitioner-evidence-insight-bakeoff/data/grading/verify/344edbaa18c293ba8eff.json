@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "9433c21d6707a032",
+ "resolved_url": "https://supportyourapp.com/case-studies/ai-customer-service-cocoatech/",
+ "url": "https://supportyourapp.com/case-studies/ai-customer-service-cocoatech/",
+ "verdicts": {
+  "CoSupport AI handled 81% of Cocoatech's chat volume.": 1,
+  "Cocoatech's average resolution time fell from more than 8 hours to 5 minutes within two months of launch, per SupportYourApp.": 1
+ },
+ "version": "insight-verify-v4"
+}

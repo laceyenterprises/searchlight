@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "3abbaeaf8e587a9e",
+ "resolved_url": "https://www.querynow.com/ai-agents/examples/measuring-ai-agent-roi",
+ "url": "https://www.querynow.com/ai-agents/examples/measuring-ai-agent-roi",
+ "verdicts": {
+  "Acentra Health's impact was measured as a before/after change in time per appeal letter, from about six minutes to about three.": 1,
+  "Agentforce at Wiley was compared against the old chatbot, with over 40% better case resolution reported, while the 213% ROI was attributed to the wider Service Cloud implementation.": 1,
+  "Markerstudy Group's 56,000 hours a year figure was derived from a per-call time saving multiplied by call volume.": 1,
+  "QueryNow recommends measuring a baseline for at least a month before launch, then remeasuring on the same definitions against a control group or comparable period without the agent where possible.": 1,
+  "QueryNow recommends measuring a pre-launch baseline for at least a month, covering volume, handling time, waiting time, error and rework rate, and loaded cost of staff hours.": 1,
+  "QueryNow recommends measuring the same metrics after launch on the same definitions as the pre-launch baseline, using a control group or a comparable period without the agent where possible.": 1,
+  "QueryNow says revenue and risk effects need a comparison group because many things move revenue at once.": 1,
+  "QueryNow says revenue and risk effects of AI agents, such as faster quotes or lead response changing conversion, need a comparison group because many factors move revenue at once.": 1,
+  "QueryNow states there is no accepted standard ROI calculator for multi-agent workloads and that none of the clouds computes an agent's return.": 0,
+  "QueryNow's accounts-payable worked example is explicitly not from a real company: invoice handling time falls from 6 to 1.5 minutes and rework goes from 2% to 3% in the first quarter, then 1.5%.": 1,
+  "Wiley's Agentforce pilot reports over 40% better case resolution than the old chatbot, while the 213% ROI is attributed to the wider Service Cloud program without separating the agent share.": 1
+ },
+ "version": "insight-verify-v4"
+}

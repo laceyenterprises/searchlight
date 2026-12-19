@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "fd52743d5779a348",
+ "resolved_url": "https://www.edelman.com/insights/b2b-advertisers-thought-leadership",
+ "url": "https://www.edelman.com/insights/b2b-advertisers-thought-leadership",
+ "verdicts": {
+  "60% of B2B decision-makers say a strong piece of thought leadership made them realize they were missing a business opportunity or vulnerable to a threat, indicating that credible content delivers new insight.": null,
+  "73% of B2B decision-makers say thought leadership is a more trustworthy way to assess a company's capabilities than marketing materials or product sheets.": null,
+  "Buyers are 46% less likely to trust thought leadership that is overly focused on products, so product-centric content undermines credibility.": null,
+  "Edelman reports that high-impact thought leadership helps buyers understand their challenges more clearly.": null,
+  "Edelman reports that high-impact thought leadership offers concrete, actionable guidance.": null,
+  "Edelman's research finds the highest-performing B2B thought leadership is backed by robust data and third-party insights, which is one trait buyers associate with credible content.": null
+ },
+ "version": "insight-verify-v4"
+}

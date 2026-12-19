@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "b3464d93d112b0f8",
+ "resolved_url": "https://www.jvt.me/site-in-review/2023/",
+ "url": "https://www.jvt.me/site-in-review/2023",
+ "verdicts": {
+  "Direct entry was the second-largest channel for Jamie Tanna's blog in 2023, with 44,009 visits.": 1,
+  "Jamie Tanna's blog received 325,135 visits from search engines in 2023, the largest single traffic source.": 1,
+  "Referring websites were the smallest listed channel for Jamie Tanna's blog in 2023, at 5,588 visits.": 1,
+  "Search engines accounted for roughly 84% of Jamie Tanna's blog's 389,052 visits in 2023 (325,135 of 389,052).": 1,
+  "Social networks sent 11,696 visits to Jamie Tanna's blog in 2023, far fewer than search engines.": 1,
+  "Traffic spikes on Jamie Tanna's blog came from community aggregators and sharing: Hacker News discussion of the salary history page, plus reddit and Go newsletters for an oapi-codegen post.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "a7eafa113e3cab7c",
+ "resolved_url": "https://arxiv.org/html/2607.01810v1",
+ "url": "https://arxiv.org/html/2607.01810v1",
+ "verdicts": {
+  "Adoption was dated by the first commit of a .cursorrules or CLAUDE.md configuration file, a visible signal, among 1,888 identified adopter projects.": 1,
+  "Because adoption is staggered, the study used several modern estimators, including an imputation approach that predicts counterfactual post-adoption paths from comparison projects and treated projects' pre-adoption months.": 1,
+  "Control projects for the AI coding agent adopters were matched on pre-adoption age, popularity, language, and recent activity, and difference-in-differences compared adopters' before/after change with the controls' change.": 1,
+  "Nearly two-thirds of treated projects adopted at or near their first commit and were excluded from the main analysis because they lack a pre-adoption period for DiD.": 1,
+  "The study compared 603 adopting projects with at least six months of pre-adoption history against 1,784 never-adopter controls selected by the matching stage.": 1,
+  "The study used matched non-adopting projects as the comparison group to identify the effect of agent adoption on newcomer inflow, finding no significant decline.": 1
+ },
+ "version": "insight-verify-v4"
+}

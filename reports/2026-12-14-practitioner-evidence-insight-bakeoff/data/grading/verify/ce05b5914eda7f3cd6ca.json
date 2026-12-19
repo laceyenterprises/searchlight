@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "556941997f0d8b72",
+ "resolved_url": "https://www.arthur.ai/column/regression-test-datasets-ai-agents-production-failures",
+ "url": "https://www.arthur.ai/column/regression-test-datasets-ai-agents-production-failures",
+ "verdicts": {
+  "Arthur describes a loop in which a production failure becomes a trace, then a test case, then part of a golden dataset, which serves as a release gate in CI/CD.": 1,
+  "Arthur recommends running the gate on every prompt change, model swap, retrieval tweak, or tool update so the same failure cannot silently ship twice.": 1,
+  "Before a trace becomes a permanent test case it is sanitized: PII and credentials are stripped, live IDs and URLs are replaced with placeholders, and external state is captured for mocking; overly sensitive cases are rewritten as synthetic equivalents.": 1,
+  "Captured traces for agents should include the full trajectory: conversation history, system prompt version, tool calls with inputs/outputs/latency, RAG retrieval results, intermediate reasoning, final response, and application metadata.": 1,
+  "Each incident is tagged with one primary failure mode so incidents can be clustered, prioritized, and the dataset kept balanced rather than dominated by happy paths.": 1,
+  "The golden dataset is a curated, versioned set of high-signal cases that starts small and grows with every meaningful incident.": 1
+ },
+ "version": "insight-verify-v4"
+}

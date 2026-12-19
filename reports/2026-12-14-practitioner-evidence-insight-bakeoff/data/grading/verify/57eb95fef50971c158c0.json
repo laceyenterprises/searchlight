@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "d2eda2238e1654ef",
+ "resolved_url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/answer-synthesis-in-foundry-iq-quality-metrics-across-10000-queries/4465968",
+ "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/answer-synthesis-in-foundry-iq-quality-metrics-across-10000-queries/4465968",
+ "verdicts": {
+  "Evaluation used over 10,000 queries across Customer, Support and MIML datasets, with retrieval via the agentic retrieval API version 2025-08-01-preview.": 1,
+  "Reported citation quality for MIML, Support and Customer datasets was 81.6, 88.7 and 94.9 respectively.": 1,
+  "The Foundry IQ / Azure AI Search answer synthesis team measures groundedness and citation quality using \"nuggets of information\", atomic factual claims, inspired by the TREC 2024 RAG Track evaluations report.": 1,
+  "The citations quality metric specifically measures whether the citation-delimited sections of the answer are supported by the documents cited.": 1,
+  "The nugget-based evaluation uses two LLM calls: one extracts nuggets from the answer or from citation-delimited sections, and a second judges whether those nuggets are supported by the provided or cited content.": 1,
+  "The team uses LLMs as judges to label data and compute metrics, and aggregates nugget scores into a 0 to 100 scale where higher means better quality.": 1
+ },
+ "version": "insight-verify-v4"
+}

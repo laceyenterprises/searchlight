@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "ac8868c5d6bae956",
+ "resolved_url": "https://www.bpm.com/insights/measure-agentic-ai-business-impact/",
+ "url": "https://www.bpm.com/insights/measure-agentic-ai-business-impact/",
+ "verdicts": {
+  "BPM advises that a before-and-after comparison should control for seasonal variation or business changes before attributing differences to the AI system.": 1,
+  "BPM describes a control group model for phased rollouts of AI agents, in which one department runs with AI agents while another continues working manually, and the difference between them is the impact.": 1,
+  "BPM describes a control group model for phased rollouts of AI agents, where one department uses AI agents while another continues working manually, and the difference between them is the impact.": 1,
+  "BPM recommends a before-and-after comparison as the simplest structure for measuring AI agent impact, using the same metrics across equivalent time periods.": 1,
+  "BPM recommends a before-and-after comparison as the simplest structure, measuring the same metrics across equivalent time periods and controlling for seasonal variation or business changes.": 1,
+  "BPM recommends a control group model for more rigorous evidence, especially in phased rollouts, compared with the simpler before-and-after approach.": 1,
+  "BPM recommends a control group model for more rigorous evidence, especially in phased rollouts.": 1,
+  "BPM says a baseline of three to six months of historical data from core systems (CRM, ERP, ITSM, HRIS) should be pulled before deployment to serve as the pre-deployment comparison group.": 1,
+  "BPM states that the baseline for comparison should be built from three to six months of historical data from core systems such as CRM, ERP, ITSM, or HRIS.": 1,
+  "BPM states that without a credible pre-deployment baseline, post-deployment numbers are guesses.": 1,
+  "BPM warns of attribution confusion: other changes, such as new sales hires or a campaign, mean not all revenue lift can be credited to AI.": 1
+ },
+ "version": "insight-verify-v4"
+}

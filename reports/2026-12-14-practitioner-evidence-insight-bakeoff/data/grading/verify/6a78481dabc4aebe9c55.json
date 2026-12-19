@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "92f2362b722de185",
+ "resolved_url": "https://graphify.com/blog/extracted-inferred-ambiguous-graphifys-edge-tags-explained",
+ "url": "https://graphify.com/blog/extracted-inferred-ambiguous-graphifys-edge-tags-explained",
+ "verdicts": {
+  "Graphify gives every relationship a `confidence` tag and a `confidence_score`.": 1,
+  "Graphify tags edges EXTRACTED, INFERRED, or AMBIGUOUS, with extracted edges scoring 1.0 in its rubric.": 1,
+  "Graphify's `AMBIGUOUS` tag keeps an unresolved relationship visible for review, such as a dynamic call with several possible targets.": 1,
+  "Graphify's `EXTRACTED` tag means the relationship came directly from the source and scores 1.0.": 1,
+  "Graphify's `INFERRED` tag covers model judgments and cross-file symbol resolution, scored on a 0–1 scale.": 1,
+  "In a two-file Graphify 0.6.0 demo, four of five edges were extracted and one cross-file call was inferred at 0.8.": 1
+ },
+ "version": "insight-verify-v4"
+}

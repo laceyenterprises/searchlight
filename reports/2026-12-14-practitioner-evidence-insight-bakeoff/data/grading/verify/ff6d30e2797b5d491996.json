@@ -1,0 +1,10 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "724e9443a1f37909",
+ "resolved_url": "https://pypi.org/project/ai-wiki/0.1.2/",
+ "url": "https://pypi.org/project/ai-wiki/0.1.2/",
+ "verdicts": {
+  "AI Wiki v0.1.2 fact-level _v metadata uses verification levels unverified (0.0), sourced (0.3), disputed (0.2), verified (0.8), corroborated (0.8), and human_verified (1.0).": null
+ },
+ "version": "insight-verify-v4"
+}

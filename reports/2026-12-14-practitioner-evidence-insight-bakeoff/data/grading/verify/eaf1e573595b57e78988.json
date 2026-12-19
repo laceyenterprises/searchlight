@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "ffd3c9a5fbc27866",
+ "resolved_url": "https://www.mindstudio.ai/blog/piling-problem-ai-agent-workflows",
+ "url": "https://mindstudio.ai/blog/piling-problem-ai-agent-workflows",
+ "verdicts": {
+  "In MindStudio's Tier 1 (auto-approve), high-confidence, low-stakes outputs such as auto-tagging support tickets or formatting documents are acted on by the agent without human review.": 1,
+  "In MindStudio's Tier 2 (spot-check), medium-confidence or medium-stakes outputs are randomly sampled for QA instead of every item being reviewed.": 1,
+  "In MindStudio's Tier 3 (full review), low-confidence, high-stakes, or novel outputs each get human review before action.": 1,
+  "MindStudio describes a tiered review approach that matches review intensity to output risk, rather than reviewing every agent output equally.": 1,
+  "MindStudio recommends prioritization logic so that, at high volume, the most important items reach reviewers first, preventing low-stakes outputs from swamping high-stakes ones.": 1,
+  "Reviewer decisions can feed back to change which outputs are routed to review: classes consistently approved can move to auto-approve, while consistently flagged patterns prompt retraining or re-prompting of the agent.": 1
+ },
+ "version": "insight-verify-v4"
+}

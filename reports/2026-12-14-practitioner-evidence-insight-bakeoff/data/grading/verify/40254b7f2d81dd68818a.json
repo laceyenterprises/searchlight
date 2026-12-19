@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "a31c0c3d0a459da0",
+ "resolved_url": "https://arxiv.org/html/2406.15187",
+ "url": "https://arxiv.org/html/2406.15187",
+ "verdicts": {
+  "In UDA, long-context LLMs failed to match RAG performance on financial Q&A tasks that involve more numerical reasoning.": 1,
+  "In the UDA benchmark, RAG and long-context LLMs performed comparably on free-form or knowledge-based tasks (paper-based and wiki-based Q&A).": 1,
+  "On FinHybrid, GPT-4-Turbo scored 43.4 with RAG (OpenAI retrieval @5) versus 37.4 with long context; on TatHybrid it scored 46.3 versus 36.9.": 1,
+  "On knowledge-based datasets, Qwen-1.5-7B scored similarly under RAG and long context (e.g., FetaTab 58.1 vs 58.7), and GPT-4-Turbo likewise (FetaTab 61.8 vs 63.3).": 1,
+  "Qwen-1.5-7B scored 21.0 on FinHybrid with RAG but only 3.0 with long context, a large gap in favor of RAG.": 1,
+  "The UDA authors suggest RAG is likely to surpass long-context more with smaller LLMs because of their limited capacity to handle large volumes of data.": 1,
+  "The authors attribute long-context weakness on numerical tasks to excess verbose content hindering the LLM from pinpointing facts and doing numerical reasoning.": 1
+ },
+ "version": "insight-verify-v4"
+}

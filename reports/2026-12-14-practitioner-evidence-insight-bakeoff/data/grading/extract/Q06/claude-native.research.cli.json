@@ -1,0 +1,213 @@
+{
+ "arm_id": "claude-native.research.cli",
+ "cell_sha": "ab67395b124516e8",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "155,886 pageviews over the following three years, which were mostly a pause.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Sahan's blog recorded 463,362 lifetime pageviews as of 1 August 2026, including 155,886 pageviews over the following three years that were mostly a pause in posting.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the author published 2 posts in 2023, none in 2024 and 7 in 2025.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Sahan published 2 posts in 2023, none in 2024 and 7 in 2025 after a family and job change.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The top five posts account for about 46% of all pageviews",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Sahan claims existing evergreen posts kept bringing in search readers during the pause, with the top five posts accounting for about 46% of all pageviews.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "141 posts in 2025, falling from about 15 per month in the first half to about 8 per month in the second.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Sean Goedecke published 141 posts in 2025, falling from about 15 per month in the first half to about 8 per month in the second.",
+   "url": "https://www.seangoedecke.com/2025-wrapup/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Monthly views peaked around 1.3 million in August, during the slower period, and were about 700 thousand in December.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Sean Goedecke's monthly views peaked around 1.3 million in August, during the slower posting period, and were about 700 thousand in December.",
+   "url": "https://www.seangoedecke.com/2025-wrapup/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "33 posts reached the front page of Hacker News or similar aggregators.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Sean Goedecke had 33 posts reach the front page of Hacker News or similar aggregators and just over 2,500 email subscribers after adding Buttondown subscriptions in May 2025.",
+   "url": "https://www.seangoedecke.com/2025-wrapup/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Went from 4 posts in 2024 to 177 articles plus 24 short \"byte-sized\" pieces in 2025.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ibrahim Diallo went from 4 posts in 2024 to 177 articles plus 24 short pieces in 2025.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "9,158,823 views in 2025, bots and humans combined.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ibrahim Diallo's blog had 9,158,823 views in 2025, bots and humans combined.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Daily RSS pings rose from 889 (about 149 unique IPs) to 4,711 (about 563 unique IPs).",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ibrahim Diallo's daily RSS pings rose from 889 to 4,711 and unique IPs from about 149 to about 563.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "increased steadily with my publishing schedule\" until September, then flattened.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ibrahim Diallo says search impressions increased steadily with his publishing schedule until September, then flattened, and Google traffic fell sharply, which he links to AI Overviews and a spam problem.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "He credits traffic spikes to individual posts going viral, not to cadence.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ibrahim Diallo credits traffic spikes to individual posts going viral rather than cadence.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "8 posts in 2022, 16 in 2023, 27 in 2024 and 72 in 2025.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Mattias's blog output grew from 8 posts in 2022 to 16 in 2023, 27 in 2024 and 72 in 2025.",
+   "url": "https://mattias.engineer/blog/2025/year-in-review/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Over 10,000 unique visitors in each of September and October 2025.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "mattias.engineer had over 10,000 unique visitors in each of September and October 2025 and passed 100,000 total unique visitors on December 2, 2025.",
+   "url": "https://mattias.engineer/blog/2025/year-in-review/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2024 traffic, so the effect of the cadence change can't be measured.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Mattias did not disclose 2024 traffic, so the effect of the cadence change can't be measured, and he doesn't expect to keep up the 2025 pace.",
+   "url": "https://mattias.engineer/blog/2025/year-in-review/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "16 posts, up from 9. Average daily visits rose from 70 to 93 (+33%).",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "inblog's May 2025 sprint of 16 posts, up from 9, raised average daily visits from 70 to 93 (+33%).",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Daily visits still rose from 92 to 119 (+29%), and monthly visits from 2,854 to 3,328.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "During inblog's four-month publishing pause (Nov 2025 to Feb 2026), daily visits still rose from 92 to 119 while organic visits fell from 846 to 727.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "38 posts, 29 of them programmatic-SEO comparison pages. Daily visits rose from 119 to 177 (+49%).",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "After inblog's batch restart of 38 posts (29 programmatic-SEO comparison pages) in Mar-Apr 2026, daily visits rose from 119 to 177 (+49%).",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sites publishing 9 or more posts a month saw a 20.1% increase in monthly organic traffic, 3.6× the growth of sites publishing 1–4 a month.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Stratabeat reported that B2B SaaS sites publishing 9 or more posts a month saw a 20.1% increase in monthly organic traffic, 3.6 times the growth of sites publishing 1-4 a month.",
+   "url": "https://stratabeat.com/blogging-frequency/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "frequency alone wasn't enough; top performers also used original research and internal linking.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Stratabeat says frequency alone wasn't enough; top performers also used original research and internal linking.",
+   "url": "https://stratabeat.com/blogging-frequency/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The blog drew fewer than 1,000 visitors a month in its first two years (2015–17).",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "The Pragmatic Engineer blog drew fewer than 1,000 visitors a month in its first two years (2015-17).",
+   "url": "https://newsletter.pragmaticengineer.com/p/one-million",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It moved to weekly paid issues in 2021 and added a Thursday \"Pulse\" column in 2022.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "The Pragmatic Engineer moved to weekly paid issues in 2021 and passed 1 million subscribers in 2025, though cadence was one of several changes.",
+   "url": "https://newsletter.pragmaticengineer.com/p/one-million",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fullstory reported a 730% year-over-year readership increase after moving from 5 articles to one every other week (26 in 2020)",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Fullstory reported a 730% year-over-year readership increase after moving from 5 articles to one every other week (26 in 2020), but this predates the date window.",
+   "url": "https://www.fullstory.com/blog/how-to-persuade-a-software-engineering-team-to-write-26-blog-articles-in-12/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q06",
+ "render": {
+  "chars_in": 6656,
+  "chars_out": 6656,
+  "citations_mapped": 16,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "829c325c32820192"
+}

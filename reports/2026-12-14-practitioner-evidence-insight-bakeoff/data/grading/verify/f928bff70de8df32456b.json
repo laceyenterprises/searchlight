@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "c6b5f7f098c8dd0b",
+ "resolved_url": "https://support.higherlogic.com/hc/en-us/articles/27532313542420-AI-Suggested-Tags",
+ "url": "https://support.higherlogic.com/hc/en-us/articles/27532313542420-AI-Suggested-Tags",
+ "verdicts": {
+  "Higher Logic's AI Rating confidence level is derived from the Suggestion Count, i.e., how many times the AI suggested the tag during a scan; for example counts of 8, 4, and 1 would likely map to Highest, High, and Medium.": 1,
+  "Higher Logic's AI Suggested Tags feature includes an AI Rating column that expresses how confident the system is that a suggested tag is relevant, with values Highest, High, or Medium.": 1,
+  "Higher Logic's AI Suggested Tags list includes a User-Created Tag Exists column, indicating whether a user-created tag already exists, which signals the tag is likely relevant and may be a good candidate for a Formal tag.": 1,
+  "Higher Logic's AI Suggested Tags list shows a Status column indicating whether a suggested tag has been accepted or rejected by admins.": 1,
+  "Higher Logic's Suggestion Count column records the number of times the AI suggested a tag during the scan and is hidden by default.": 1
+ },
+ "version": "insight-verify-v4"
+}

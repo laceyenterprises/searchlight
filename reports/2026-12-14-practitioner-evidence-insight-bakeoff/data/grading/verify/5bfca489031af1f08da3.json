@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "ddf13197d6a816df",
+ "resolved_url": "https://daily.dev/blog/best-engineering-blogs-to-follow/",
+ "url": "https://daily.dev/blog/best-engineering-blogs-to-follow/",
+ "verdicts": {
+  "A review of 800+ company engineering blogs found only about 157 (20%) met a high-signal bar, which concerns quality rather than readership changes after cadence shifts.": 1,
+  "A review of more than 800 company engineering blogs found only about 157 (roughly 20%) met a high-signal bar.": 1,
+  "A review of more than 800 company engineering blogs found only about 157 of them, roughly 20%, met a high-signal standard.": 1,
+  "As of mid-2026, Julia Evans' blog jvns.ca remained a high-signal blog while many technical writers shifted to newsletters or social platforms.": 1,
+  "Company blog quality can change quickly or dry up when key writers move on, so readers are advised to follow individual authors.": 1,
+  "Draft.dev gave Meta Engineering a perfect 5.0 score in 2026 for technical quality, consistency, longevity, depth, and practical usefulness.": 1,
+  "Many individual technical writers have shifted to newsletters or social platforms, while Julia Evans' jvns.ca remains a high-signal blog as of mid-2026; no readership data is given.": 1,
+  "Meta Engineering's posts are very deep and best suited to staff-plus engineers and infrastructure teams, as some posts can feel opaque without background knowledge.": 1,
+  "One review of 800+ company engineering blogs found only about 157 (20%) met a high-signal bar.": 1,
+  "The Netflix Tech Blog is described as one of the strongest engineering blogs in 2026, covering recommendation ML, video encoding pipelines, observability, and large-scale data engineering in useful depth.": 1,
+  "The Uber Engineering blog is rated high for both depth and readability in 2026, particularly useful for live migrations and production risk.": 1,
+  "The article notes that company blog quality can change quickly or dry up when key writers move, but gives no readership figures.": 1,
+  "The daily.dev article says the GitHub Blog has kept a steady publishing cadence in 2026, but it reports no readership effects from any cadence change.": 1,
+  "The source does not report readership changes after cadence changes; it only says the GitHub Blog has kept a steady publishing cadence in 2026.": 1
+ },
+ "version": "insight-verify-v4"
+}

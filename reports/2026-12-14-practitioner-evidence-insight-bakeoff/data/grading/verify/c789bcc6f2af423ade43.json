@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "12d4cecb1c1e957a",
+ "resolved_url": "https://llmrefs.com/blog/unique-visitors-to-a-website",
+ "url": "https://llmrefs.com/blog/unique-visitors-to-a-website",
+ "verdicts": {
+  "Analytics platforms count identifiers rather than people, so unique visitor figures are estimates of audience size and not literal headcounts.": 1,
+  "The LLMrefs article gives only a hypothetical blog-reader scenario, not real team data: one person reading three articles across two days counts as one unique visitor, two visits, and several page views.": 1,
+  "The LLMrefs article on unique visitors does not report any readership data for long-form posts on engineering blogs; it only defines the unique visitors metric as a measure of reach.": 0,
+  "Unique visitor counts can differ between tools such as Similarweb and Siteimprove because each applies its own identity rules and time-window logic.": 1,
+  "Unique visitor counts depend on the reporting window, so monthly and weekly reports of the same audience answer different questions.": 1
+ },
+ "version": "insight-verify-v4"
+}

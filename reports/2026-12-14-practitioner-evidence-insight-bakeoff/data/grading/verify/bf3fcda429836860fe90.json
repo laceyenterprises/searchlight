@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "e1c8ee29df1ac8a2",
+ "resolved_url": "https://www.callmissed.com/blog/ai-voice-agent-roi-practical-measurement-guide",
+ "url": "https://www.callmissed.com/en/blog/ai-voice-agent-roi-practical-measurement-guide",
+ "verdicts": {
+  "Ramp claimed 6x as much code per person as a year earlier, a self-reported output-volume figure.": 0,
+  "Ramp claimed 74% of its merged pull requests were attributable to its Inspect coding agent, an attribution-share measure with no control group.": 0
+ },
+ "version": "insight-verify-v4"
+}

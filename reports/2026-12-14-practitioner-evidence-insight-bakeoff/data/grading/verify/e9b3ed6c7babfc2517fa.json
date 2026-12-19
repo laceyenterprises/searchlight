@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "1c6caf08ec6b2cdc",
+ "resolved_url": "https://www.narrareach.com/blog/substack-open-rate-falling-audience-growing",
+ "url": "https://www.narrareach.com/blog/substack-open-rate-falling-audience-growing",
+ "verdicts": {
+  "In the Narrareach example, a later Substack issue had an open rate 10 percentage points lower but 150 more openers, so absolute recorded readership grew by 25%.": 1,
+  "Narrareach advises that if a Substack's flagship open rate is stable while announcements underperform, reader trust may not be lost; broad lower-intent sends may be the cause.": 1,
+  "Narrareach notes that Substack changed how app inbox delivery and app views affect open and delivery rates in February 2026, so a measurement change may overlap with a decline.": 1,
+  "Narrareach recommends comparing subscriber cohorts, including those who joined after the latest editorial or cadence change, across several sends.": 1,
+  "Narrareach says a growing publication may send many overlapping message types, and the combined cadence can change opening behavior even if each message is reasonable alone.": 1,
+  "The Narrareach article says a Substack open rate can fall while the audience grows because the recipient count increases faster than the number of people who open.": 1,
+  "The Narrareach blog post advises comparing the same type of issue at the same age, because a recently sent post has had less time to accumulate app and email views.": 1,
+  "The Narrareach blog post gives an example in which an open rate 10 percentage points lower coincided with 150 more openers, a 25% rise in absolute recorded readership, rather than a collapse.": 1,
+  "The Narrareach blog post notes that new subscribers who open less often can dilute the open rate without being fake or worthless.": 1,
+  "The Narrareach blog post says Substack changed its delivery- and open-rate calculations in February 2026 to reflect app inbox receipt and app views more completely, so publishers may see increases on new and historical posts.": 1,
+  "The Narrareach blog post says that with 1,500 recipients and 450 openers the open rate is 30% and absolute opens fall by 150, which indicates a real loss of attention rather than dilution.": 1,
+  "The Narrareach blog post states that a Substack open rate can fall while the audience grows because the recipient count is increasing faster than the number of people who open.": 1
+ },
+ "version": "insight-verify-v4"
+}

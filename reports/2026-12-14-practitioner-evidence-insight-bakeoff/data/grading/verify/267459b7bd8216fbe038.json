@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "9414b9ced10da336",
+ "resolved_url": "https://tecyfy.com/interview-questions-and-answers/forward-deployed-engineer/ai-deployment/how-do-you-measure-and-report-the-business-impact-of-an-ai-deployment",
+ "url": "https://tecyfy.com/interview-questions-and-answers/forward-deployed-engineer/ai-deployment/how-do-you-measure-and-report-the-business-impact-of-an-ai-deployment",
+ "verdicts": {
+  "A concurrent comparison group of teams or cases without the tool separates the AI tool's effect from seasonal swings or other changes.": 1,
+  "The baseline for the primary metric should be measured over weeks rather than days to capture normal variation, which supports the before-and-after comparison.": 0,
+  "The source recommends using a concurrent comparison group of some teams or a share of cases without the AI tool, running at the same time as the deployment, to estimate its business impact.": 1,
+  "When a concurrent comparison group is impossible, the fallback is a before-and-after comparison against the pre-launch baseline, noting other things that changed.": 1
+ },
+ "version": "insight-verify-v4"
+}

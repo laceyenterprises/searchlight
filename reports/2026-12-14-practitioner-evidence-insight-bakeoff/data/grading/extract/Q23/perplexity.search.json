@@ -1,0 +1,385 @@
+{
+ "arm_id": "perplexity.search",
+ "cell_sha": "88752a5429e21072",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "**80%+ faster** mean time to resolution (MTTR)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A global connectivity SaaS provider (connected vehicles, IoT, POS) that deployed a Squid AI technical support agent in its ticketing environment reported an 80%+ faster mean time to resolution (MTTR).",
+   "url": "https://getsquid.ai/blog/agentic-ai-support-issue-diagnosis-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Over 9 months, the virtual agent went from resolving none of the queue to 55% of tickets",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "KeyDelta's AI virtual agent, deployed for a PE-backed managed services operation, went from resolving 0% to 55% of support tickets autonomously over 9 months.",
+   "url": "https://keydelta.com/case-studies/ai-virtual-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "~10% reduction in call handling time",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Singapore Airlines' travel chatbot (Jarvis) deployment was measured at roughly a 10% reduction in call handling time.",
+   "url": "https://www.contextwindows.ai/case-study/air-india-virtual-customer-support-agent",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|First-response time|4.3 hours|47 seconds|",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In a SaaS company's AI agent support deployment, first-response time dropped from 4.3 hours before deployment to 47 seconds after 90 days.",
+   "url": "https://www.braincuber.com/blog/case-study-ai-agent-deployment-saas-company",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Manual process:** 1 business day\n- **Hybrid AI assistance:** 5 hours\n- **Fully autonomous agent:** 7 minutes",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In EV.energy's deployment of Ability AI agents, a fully autonomous agent cut response time to 7 minutes, compared with 1 business day under the manual process.",
+   "url": "https://www.ability.ai/blog/ai-support-agents-csat-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The solution reduces Average Handle Time by 50 to 60% across key servicing processes",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Sutherland's agentic AI solution for a leading fintech reduced Average Handle Time by 50 to 60% across key servicing processes.",
+   "url": "https://www.sutherlandglobal.com/insights/case-study/agentic-ai-reduces-aht-fintech-cx-transformation",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "#### 4.2 → 2.1 min\nAverage handle time per ticket, cut in half",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The DreamzTech case study reports that average handle time per ticket was cut from 4.2 minutes to 2.1 minutes after deploying its AI customer support agent.",
+   "url": "https://www.dreamztech.com/ai-customer-support-agent-case-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Response time fell to 44.6 seconds, down 0.5% year over year.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Comm100's cross-industry data shows average response time in live chat fell to 44.6 seconds, down 0.5% year over year.",
+   "url": "https://www.comm100.com/blog/ai-reduce-customer-service-agent-workload/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average first-response time dropped from **4.2 hours to under 30 seconds**— 24 hours a day, 7 days a week.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A D2C e-commerce brand with 50K monthly orders that deployed a multi-agent customer service system cut average first-response time from 4.2 hours to under 30 seconds, available 24/7.",
+   "url": "https://affixed.ai/case-studies/ecommerce-customer-service-ai-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average resolution times plummeted from 11 minutes down to under 2 minutes, achieving an 82% speedup while reducing repeat inquiries by 25%.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Klarna's AI assistant reduced average customer resolution time from 11 minutes to under 2 minutes, an 82% speedup.",
+   "url": "https://aiagentskit.com/blog/ai-agents-customer-support-ticketing/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**50% reduction** in escalations to senior engineering teams",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The same deployment reduced escalations to senior engineering teams by 50%.",
+   "url": "https://getsquid.ai/blog/agentic-ai-support-issue-diagnosis-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with 91% CSAT on AI-resolved tickets against an 89% human baseline",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "KeyDelta's AI virtual agent achieved 91% CSAT on AI-resolved tickets, compared with an 89% human baseline.",
+   "url": "https://keydelta.com/case-studies/ai-virtual-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Double-digit increase in resolution speed",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "eDreams ODIGEO's voice customer support agent produced a double-digit increase in resolution speed.",
+   "url": "https://www.contextwindows.ai/case-study/air-india-virtual-customer-support-agent",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average resolution time: **47 seconds**.\nPrevious: **4.3 hours**.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The case study reports average resolution time of 47 seconds after the AI agent deployment, versus 4.3 hours previously.",
+   "url": "https://www.braincuber.com/blog/case-study-ai-agent-deployment-saas-company",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Hybrid AI assistance:** 5 hours",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In EV.energy's deployment, hybrid AI assistance reduced response time to 5 hours from 1 business day under the manual process.",
+   "url": "https://www.ability.ai/blog/ai-support-agents-csat-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "by eliminating repetitive navigation, manual data entry, and inefficient knowledge retrieval.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Sutherland fintech deployment achieved its handle time reduction by eliminating repetitive navigation, manual data entry, and inefficient knowledge retrieval.",
+   "url": "https://www.sutherlandglobal.com/insights/case-study/agentic-ai-reduces-aht-fintech-cx-transformation",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "How a Fortune 500 SaaS Deflected 75% of Support Tickets — and Saved $2.1M in Year One",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The DreamzTech case study reports that a Fortune 500 SaaS company deflected 75% of its support tickets with an AI customer support agent.",
+   "url": "https://www.dreamztech.com/ai-customer-support-agent-case-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "wait time dropped to 22.8 seconds, down 3.4%.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Comm100's cross-industry data shows average customer wait time fell to 22.8 seconds, down 3.4% year over year.",
+   "url": "https://www.comm100.com/blog/ai-reduce-customer-service-agent-workload/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "average 45 minutes vs. the previous 24 hours for escalations",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "After the multi-agent deployment, escalated tickets at the D2C e-commerce brand resolved in an average of 45 minutes, versus 24 hours previously.",
+   "url": "https://affixed.ai/case-studies/ecommerce-customer-service-ai-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "achieving an 82% speedup while reducing repeat inquiries by 25%.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Klarna's AI assistant reduced repeat inquiries by 25% alongside the faster resolution times.",
+   "url": "https://aiagentskit.com/blog/ai-agents-customer-support-ticketing/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Higher** first-contact resolution rates",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The deployment also produced higher first-contact resolution rates.",
+   "url": "https://getsquid.ai/blog/agentic-ai-support-issue-diagnosis-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Customers get answers in minutes, not hours.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "KeyDelta states that customers deployed with its AI virtual agent get answers in minutes rather than hours, though no measured resolution-time figures are given.",
+   "url": "https://keydelta.com/case-studies/ai-virtual-agent",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Double-digit reduction in call escalations",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "eDreams ODIGEO also measured a double-digit reduction in call escalations after deploying its voice support AI.",
+   "url": "https://www.contextwindows.ai/case-study/air-india-virtual-customer-support-agent",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**73.4%** of tickets resolved autonomously — first-response time went from 4.3 hours to 47 seconds",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "After the AI agent deployment, 73.4% of support tickets were resolved autonomously, with first-response time falling from 4.3 hours to 47 seconds.",
+   "url": "https://www.braincuber.com/blog/case-study-ai-agent-deployment-saas-company",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Manual process:** 35%\n- **With AI agents:** 55%",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "EV.energy's first contact resolution rate rose from 35% under the manual process to 55% with AI agents.",
+   "url": "https://www.ability.ai/blog/ai-support-agents-csat-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Secure Single Sign-On and automated session management are expected to save 20 to 45 minutes per agent per day",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Secure Single Sign-On and automated session management in the Sutherland fintech solution are expected to save 20 to 45 minutes per agent per day.",
+   "url": "https://www.sutherlandglobal.com/insights/case-study/agentic-ai-reduces-aht-fintech-cx-transformation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Production pilot in 12–16 weeks.\nFull rollout in 3–6 months.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The DreamzTech AI support agent deployment reached a production pilot in 12–16 weeks, with full rollout in 3–6 months.",
+   "url": "https://www.dreamztech.com/ai-customer-support-agent-case-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The cross-industry average is 75.3% handling and 44.8% resolution.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The cross-industry average AI chatbot handling rate is 75.3% and the average resolution rate is 44.8%.",
+   "url": "https://www.comm100.com/blog/ai-reduce-customer-service-agent-workload/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**78% of all support tickets are resolved without any human intervention.** The remaining 22% are escalated to human specialists",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The D2C e-commerce brand's multi-agent system resolved 78% of all support tickets without any human intervention, with the remaining 22% escalated to human specialists with full context.",
+   "url": "https://affixed.ai/case-studies/ecommerce-customer-service-ai-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Within 30 days of release, the AI assistant handled 2.3 million customer conversations, representing two-thirds of Klarna’s entire global support volume.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Within 30 days of release, Klarna's AI assistant handled 2.3 million customer conversations, about two-thirds of its global support volume.",
+   "url": "https://aiagentskit.com/blog/ai-agents-customer-support-ticketing/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Improved** customer satisfaction (NPS)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Squid AI agent was reported to improve customer satisfaction (NPS) at the connectivity platform provider.",
+   "url": "https://getsquid.ai/blog/agentic-ai-support-issue-diagnosis-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Customer service response time cut to under 5 seconds",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Citadele Banka's virtual banking assistant cut customer service response time to under 5 seconds.",
+   "url": "https://www.contextwindows.ai/case-study/air-india-virtual-customer-support-agent",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Tickets resolved autonomously|0%|73.4%|",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Within 90 days, the share of tickets resolved autonomously rose from 0% to 73.4% in the SaaS company's support queue.",
+   "url": "https://www.braincuber.com/blog/case-study-ai-agent-deployment-saas-company",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Constant system toggling increased Average Handle Time across key contact drivers.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Before the Sutherland agentic AI deployment, constant system toggling increased Average Handle Time across key contact drivers at the fintech.",
+   "url": "https://www.sutherlandglobal.com/insights/case-study/agentic-ai-reduces-aht-fintech-cx-transformation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fewer conversations sitting in queue means customers connect with agents sooner.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Fewer conversations sitting in queue means customers connect with agents sooner.",
+   "url": "https://www.comm100.com/blog/ai-reduce-customer-service-agent-workload/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For simple inquiries like “where is my order?”, it resolves the ticket immediately by pulling real-time data from Shopify.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The multi-agent system resolves simple inquiries such as 'where is my order?' immediately by pulling real-time data from Shopify.",
+   "url": "https://affixed.ai/case-studies/ecommerce-customer-service-ai-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Klarna introduced an AI assistant powered by OpenAI models across 23 global markets.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Klarna deployed an OpenAI-powered AI assistant across 23 global markets.",
+   "url": "https://aiagentskit.com/blog/ai-agents-customer-support-ticketing/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "faster onboarding of new support engineers, more consistent investigation quality, reduced time spent per investigation by frontline engineers",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Teams reported reduced time spent per investigation by frontline engineers, plus faster onboarding of new support engineers and more consistent investigation quality.",
+   "url": "https://getsquid.ai/blog/agentic-ai-support-issue-diagnosis-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Document processing time cut from 3-5 min to 5-15 sec",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Citadele Banka cut document processing time from 3-5 minutes to 5-15 seconds.",
+   "url": "https://www.contextwindows.ai/case-study/air-india-virtual-customer-support-agent",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It connects to logs, databases, product manuals, and operational procedures, then correlates signals across systems to identify likely root causes",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Squid AI agent runs inside the provider's existing ticketing environment and correlates logs, databases, manuals and procedures to identify likely root causes, which was aimed at long investigation cycles.",
+   "url": "https://getsquid.ai/blog/agentic-ai-support-issue-diagnosis-case-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Back-office tasks cut from a week to an hour",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Whakarongorau Aotearoa cut back-office tasks from a week to an hour.",
+   "url": "https://www.contextwindows.ai/case-study/air-india-virtual-customer-support-agent",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "6-month deployment time for AI service agent- 97% resolution rate",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Air India's AI virtual support agent achieved a 97% resolution rate and was deployed in 6 months.",
+   "url": "https://www.contextwindows.ai/case-study/air-india-virtual-customer-support-agent",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q23"
+}

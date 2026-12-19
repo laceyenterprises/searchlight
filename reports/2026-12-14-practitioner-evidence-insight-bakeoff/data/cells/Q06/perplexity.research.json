@@ -1,0 +1,115 @@
+{
+ "arm_id": "perplexity.research",
+ "async_run_handle": "resp_8ab8b172-8c5c-446c-a847-db5aac8529c7",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v1/agent"
+    },
+    "response": {
+     "model": "openai/gpt-6.1-terra",
+     "status": "completed",
+     "usage": {
+      "cost": {
+       "cache_creation_cost": 0.23291,
+       "cache_read_cost": 0.05771,
+       "currency": "USD",
+       "input_cost": 4e-05,
+       "output_cost": 0.02261,
+       "tool_calls_cost": 0.0605,
+       "tool_calls_cost_details": {
+        "fetch_url": 0.0025,
+        "sandbox": 0.03,
+        "search_web": 0.028
+       },
+       "total_cost": 0.37377
+      },
+      "input_tokens": 1340612,
+      "input_tokens_details": {
+       "cache_creation_input_tokens": 186331,
+       "cache_read_input_tokens": 1154239,
+       "cached_tokens": 1154239
+      },
+      "output_tokens": 4523,
+      "output_tokens_details": {
+       "reasoning_tokens": 1103
+      },
+      "tool_calls_details": {
+       "fetch_url": {
+        "cost_usd": 0.0025,
+        "invocation": 5
+       },
+       "sandbox": {
+        "cost_usd": 0.03,
+        "duration_ms": 113622,
+        "invocation": 0
+       },
+       "search_web": {
+        "cost_usd": 0.028,
+        "invocation": 28
+       }
+      },
+      "total_tokens": 1345135
+     },
+     "web_search_calls": []
+    }
+   }
+  ],
+  "usd": 0.37377
+ },
+ "date": "2026-12-14",
+ "ended_at": "2026-12-14T07:55:19.735353Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [],
+ "latency_ms": 124809.0,
+ "notices": null,
+ "profile_sha256": "25667a04f6d8ee73cd367403c328ac6c843e5914ed0d257bfb30f3e4e1d39fb0",
+ "question_id": "Q06",
+ "request": {
+  "body": {
+   "background": true,
+   "effort": "high",
+   "input": "Research question: What have engineering blog teams reported about readership after changing their publishing cadence?\n\nSearch the web as needed and read primary sources such as engineering posts, documentation, talks, papers, filings, and code. Use credible independent reporting where it adds evidence. Run further searches to investigate material gaps or conflicting evidence. Look for specific facts that answer the question, including mechanisms, components, design decisions, measured results, and reported problems or failure modes. Report every distinct supported finding with enough context to verify it against its cited page. Identify who or what it concerns, what happened or how it works, when it applies, and any relevant numbers with their units. Cite the URL of the page that supports each finding. Say when a detail is not publicly disclosed.",
+   "tools": [
+    {
+     "filters": {
+      "search_after_date_filter": "12/14/2024"
+     },
+     "type": "web_search"
+    },
+    {
+     "type": "fetch_url"
+    }
+   ]
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/v1/agent"
+ },
+ "reservation_id": "694c75ce73a042b2a08fe22f22a8e9cc",
+ "response": {
+  "chars": 564112,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:53:14.925692Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "submission_accepted": true,
+ "vendor_stop": {
+  "status": "completed"
+ },
+ "version": "insight-run-v6",
+ "warnings": []
+}

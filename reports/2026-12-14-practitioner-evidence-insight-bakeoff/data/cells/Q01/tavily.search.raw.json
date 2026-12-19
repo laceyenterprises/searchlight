@@ -1,0 +1,174 @@
+{
+ "arm_id": "tavily.search.raw",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.016
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T05:18:07.390099Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 12366,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-04",
+   "sha256": null,
+   "sha256_kept": "85b1761dd8bc7e7418e6fb51e18408600ab963da16597d8da81ef742ff8763bd",
+   "title": "Before/After: 4-Week Publishing Velocity With and Without AI Drafts",
+   "url": "https://draftandedit.com/blog/publishing-velocity-with-ai"
+  },
+  {
+   "chars_delivered": 51398,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-26",
+   "sha256": null,
+   "sha256_kept": "470cedb2cad10b4486e2d1aa7e3d0a0ee3153dbc671812f01868eebbf6b937d0",
+   "title": "AI Writing Tools in Editorial Workflows (2026)",
+   "url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow"
+  },
+  {
+   "chars_delivered": 15497,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-17",
+   "sha256": null,
+   "sha256_kept": "8563e1e928e0c3fc71f505e36aadc10864f5c3b5611cac945bf1a0adebbdd969",
+   "title": "AI adoption benchmark 2026: how does your marketing team compare? | AI Refine",
+   "url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare"
+  },
+  {
+   "chars_delivered": 12223,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-04-25",
+   "sha256": null,
+   "sha256_kept": "14154a41a38910fc37ce961bcf32709ba34aeb83120e0d1ce6e4a531de5d7d44",
+   "title": "Content Operations Statistics 2026: Evidence and Capacity",
+   "url": "https://www.digitalapplied.com/blog/content-operations-statistics-2026-team-workflow"
+  },
+  {
+   "chars_delivered": 23960,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-19",
+   "sha256": null,
+   "sha256_kept": "45bb931785baff668e42c40e4b806d4e065d335d0b78a0d57fbf48c4ea59f61b",
+   "title": "What actually happened when our blog went AI-first: A manager's account",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process"
+  },
+  {
+   "chars_delivered": 47090,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-01-28",
+   "sha256": null,
+   "sha256_kept": "0552f1b144f85278bd971993ec5d1bae154aa022ba12dfdb08e2b271a8c4692e",
+   "title": "How to Build an AI-Assisted Editorial Workflow: A Complete Guide for Modern Marketing Teams | Hashmeta",
+   "url": "https://hashmeta.com/blog/how-to-build-an-ai-assisted-editorial-workflow-a-complete-guide-for-modern-marketing-teams"
+  },
+  {
+   "chars_delivered": 8395,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-05",
+   "sha256": null,
+   "sha256_kept": "19967fc26ef857bce940bfaf36915b7c217b5dad94ec4d27fcd1eb577fb92146",
+   "title": "How AI Is Reshaping Digital Editorial Teams",
+   "url": "https://www.carat.com/en-gb/thoughts-and-views/how-ai-is-reshaping-digital-editorial-teams"
+  },
+  {
+   "chars_delivered": 11741,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-18",
+   "sha256": null,
+   "sha256_kept": "9f3f4352d783ec649218f6085572ff639115667072bf8d95b864489e421cd7bd",
+   "title": "Future’s AI lab needs to count the editing — Tomorrow's Publisher",
+   "url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work"
+  },
+  {
+   "chars_delivered": 28716,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-24",
+   "sha256": null,
+   "sha256_kept": "45a824b062ca1f218138ab51f8efc3b2afbed3a13d13051a6def831599819aa8",
+   "title": "Inside an AI Newsroom: From News Discovery to Verification, Drafting and Publishing",
+   "url": "https://www.newsbolts.com/post/inside-an-ai-newsroom-from-news-discovery-to-verification-drafting-and-publishing"
+  },
+  {
+   "chars_delivered": 12019,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-05-03",
+   "sha256": null,
+   "sha256_kept": "b5f65585378abe879fa282bca102b1e2c7d468a357f209c40436c682294cffce",
+   "title": "AI as Co-Creator: Editorial Workflow Templates",
+   "url": "https://digitalvision.cloud/ai-as-co-creator-turn-intuit-s-ai-vs-human-playbook-into-con"
+  }
+ ],
+ "latency_ms": 2902.1,
+ "notices": null,
+ "profile_sha256": "a676f6ea1b4df4ac6b8e3976dc0b750ae005f85fa5f04505077272673b18cca8",
+ "question_id": "Q01",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": "markdown",
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What changes in publication throughput have editorial teams measured after adopting AI-assisted drafting?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.raw-Q01-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "d14f59cc5bf94c6a9f8f0240b2e4bf4c",
+ "response": {
+  "chars": 232523,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T05:18:04.487991Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

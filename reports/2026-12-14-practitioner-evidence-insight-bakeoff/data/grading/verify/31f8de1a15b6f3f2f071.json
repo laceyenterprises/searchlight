@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "a782d61e825a7a7e",
+ "resolved_url": "https://docs.langchain.com/langsmith/annotation-queues.md",
+ "url": "https://docs.langchain.com/langsmith/annotation-queues.md",
+ "verdicts": {
+  "LangSmith annotation queues support queue-centric review of runs and threads with statuses such as Needs Review, Needs Others' Review, and Completed.": 1
+ },
+ "version": "insight-verify-v4"
+}

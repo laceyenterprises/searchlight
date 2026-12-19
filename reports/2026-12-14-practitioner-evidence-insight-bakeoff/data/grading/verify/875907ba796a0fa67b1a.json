@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "750af043987feff1",
+ "resolved_url": "https://arxiv.org/html/2606.08867",
+ "url": "https://arxiv.org/html/2606.08867",
+ "verdicts": {
+  "Human-agent tNPS is measured separately from AI-agent tNPS, so the human expert group serves as a distinct comparison group.": 1,
+  "Nubank optimized LLM judges with DSPy/GEPA on a 40/30/30 split, raising held-out accuracy for example evaluators from 77.78% to 82.00% and 68.88% to 88.89%.": 1,
+  "Nubank reported online A/B results across five deployed support agents against prior versions, with a separate gap to expert human support; for debt management, NPS rose 40 pp but remained 23.6 pp below expert humans.": 1,
+  "Nubank used minimized, pseudonymized real support conversations labeled independently by three operations analysts, with majority vote as ground truth and rationales informing judge optimization.": 1,
+  "Nubank's AI agent tNPS was benchmarked against expert human agents, with the card-delivery agent ending 10 p.p. below the human tNPS.": 1,
+  "Nubank's best card-delivery variants reduced offline failures about 20–25 percentage points and gained 37 points in transactional NPS.": 1,
+  "Nubank's card-delivery AI agent was compared against previous agent variants in large-scale A/B tests, yielding a 37 p.p. gain in AI tNPS and a 29 p.p. gain in self-service rate.": 1,
+  "Offline eval failure-rate changes and online tNPS changes were both measured relative to the V0 baseline across variants V0–V10, and they correlated positively.": 1,
+  "Online card-delivery variants were compared against the company's legacy customer support solution across many real customer interactions.": 1,
+  "Within the card-delivery experiments, the baseline variant V0, limited to a knowledge-base retrieval tool and a human-transfer tool, served as the reference for measuring later variants.": 1
+ },
+ "version": "insight-verify-v4"
+}

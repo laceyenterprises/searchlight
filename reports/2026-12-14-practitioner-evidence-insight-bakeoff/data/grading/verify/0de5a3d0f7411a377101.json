@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "3e4bed95d6ad5a68",
+ "resolved_url": "https://dev.to/novaelvaris/acceptance-criteria-for-ai-tasks-a-simple-template-that-cuts-rework-3995",
+ "url": "https://dev.to/novaelvaris/acceptance-criteria-for-ai-tasks-a-simple-template-that-cuts-rework-3995",
+ "verdicts": {
+  "The DEV Community sample AI task requires a concrete debugging checklist, at least three failure modes, one code or prompt example, no generic hype, and publish-ready Markdown with frontmatter.": 1,
+  "The DEV Community template has five sections: Must include, Must avoid, Output format, Verification checks and Done when.": 1,
+  "The DEV template says a reviewer should be able to approve or reject in under 2 minutes and warns against conflicting criteria.": 1,
+  "The DEV template's article-drafting example sets a word limit under 700 words and asks for at least 3 examples and 3 failure modes.": 0
+ },
+ "version": "insight-verify-v4"
+}

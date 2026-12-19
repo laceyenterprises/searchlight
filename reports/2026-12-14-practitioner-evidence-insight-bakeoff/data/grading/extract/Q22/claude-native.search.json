@@ -1,0 +1,240 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "5e5c403c77047c0c",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Score-based routing. An LLM judge or deterministic check sends traces below a quality threshold to review. The article says this typically covers 5–15% of traces",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Braintrust describes score-based routing, where an LLM judge or deterministic check sends traces below a quality threshold to human review, typically covering 5–15% of traces.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Traces involving financial transactions, data changes, user-facing escalations or compliance-sensitive actions all go to review, whatever their scores.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Braintrust recommends sending high-stakes traces (financial transactions, data changes, user-facing escalations, compliance-sensitive actions) to review regardless of their scores.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A fixed 1–5% of traffic is reviewed to catch drift and failures the scorers miss.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Braintrust recommends reviewing a fixed 1–5% random sample of production traffic to catch drift and failures the scorers miss.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Traces tied to errors, timeouts or user complaints are reviewed first.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Braintrust recommends prioritizing traces tied to errors, timeouts or user complaints for review first.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Automated scorers can overlook failures in intermediate steps, and random sampling checks for those blind spots.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Braintrust's rationale for layering random sampling on top of scorers is that automated scorers can overlook failures in intermediate steps.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Flagged traces go into a review queue with reviewer assignment and email notifications.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Braintrust's implementation, the scorers that flag traces run continuously on production traffic and flagged traces go into a review queue with reviewer assignment and email notifications.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "low-confidence judge outputs near the decision boundary;",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "AgentPatterns recommends a 1–5% human review slice biased toward scorer-failed runs, low-confidence judge outputs near the decision boundary, drift signals, and one representative trace per failure-mode cluster.",
+   "url": "https://agentpatterns.ai/verification/human-review-golden-dataset-curation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Humans then rate a subsample weighted toward inputs where the LLM's rating is least predictable.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "AgentPatterns describes a two-stage variant in which the LLM judge scores every trace and humans rate a subsample weighted toward inputs where the LLM's rating is least predictable.",
+   "url": "https://agentpatterns.ai/verification/human-review-golden-dataset-curation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pure random sampling wastes reviewer time on near-duplicates, so cluster first or the queue balloons.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "AgentPatterns warns that pure random sampling wastes reviewer time on near-duplicates, so traces should be clustered first.",
+   "url": "https://agentpatterns.ai/verification/human-review-golden-dataset-curation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviewer agreement below kappa 0.6 makes labels noisier than the judge they calibrate.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "AgentPatterns says reviewer agreement below kappa 0.6 makes labels noisier than the judge they calibrate and the rubric should be rewritten.",
+   "url": "https://agentpatterns.ai/verification/human-review-golden-dataset-curation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The page suggests calibrating the judge on a slice of about 200 expert-labeled examples until agreement reaches 85–90%.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "AgentPatterns suggests calibrating the judge on about 200 expert-labeled examples until agreement reaches 85–90%.",
+   "url": "https://agentpatterns.ai/verification/human-review-golden-dataset-curation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "risk-based, for expensive or irreversible actions;",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Cataluma advises against uniform sampling and lists random baseline, risk-based, feedback-triggered, novelty, and disagreement sampling as strategies for choosing runs for human review.",
+   "url": "https://cataluma.com/blog/agent-evaluate-workflows-traces-feedback",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "it was escalated to a human, negative sentiment is above 0.8, retries reach 3 or more, or policy-compliance confidence is below 0.6.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Cataluma's sample code queues a run for review if it was escalated to a human, negative sentiment exceeds 0.8, retries reach 3 or more, or policy-compliance confidence is below 0.6.",
+   "url": "https://cataluma.com/blog/agent-evaluate-workflows-traces-feedback",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "suggests starting with \"a few hundred examples\" on one workflow.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Cataluma suggests starting with a few hundred examples on one workflow.",
+   "url": "https://cataluma.com/blog/agent-evaluate-workflows-traces-feedback",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Feedback can mistake frustration for failure, such as a user disliking a correct refusal, so it should route runs but not label them.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Cataluma cautions that user feedback can mistake frustration for failure, so it should route runs to review but not label them.",
+   "url": "https://cataluma.com/blog/agent-evaluate-workflows-traces-feedback",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "most likely to contain recoverable failures",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Label Studio recommends starting review with traces where the final output was correct but token use or time was higher than expected, as these likely contain recoverable failures.",
+   "url": "https://labelstud.io/learning-center/how-to-evaluate-agent-planning/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agents that write to production systems, drive decisions or work in regulated domains get full trace review.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Label Studio says agents that write to production systems, drive decisions or work in regulated domains get full trace review.",
+   "url": "https://labelstud.io/learning-center/how-to-evaluate-agent-planning/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Latency-sensitive agents skip synchronous human review and rely on automated runtime checks instead.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Label Studio recommends that latency-sensitive agents skip synchronous human review and rely on automated runtime checks.",
+   "url": "https://labelstud.io/learning-center/how-to-evaluate-agent-planning/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the FAQ recommends a weekly sample of 5–10% of traces, scored against the rubric.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Label Studio's FAQ recommends a weekly sample of 5–10% of traces for high-volume agents, scored against the rubric.",
+   "url": "https://labelstud.io/learning-center/how-to-evaluate-agent-planning/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Answers predicted correct are automated, and uncertain ones go to human review.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "arXiv 2611.33394 studies supervised models that predict whether an LLM answer is correct, automating answers predicted correct and sending uncertain ones to human review.",
+   "url": "https://arxiv.org/abs/2611.33394",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Prompted (self-reported) confidence can look well calibrated but lacks the resolution needed for thresholding.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "arXiv 2611.33394 found that prompted (self-reported) confidence can look well calibrated but lacks the resolution needed for thresholding.",
+   "url": "https://arxiv.org/abs/2611.33394",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The setup was a single 2B-parameter backbone, with about 98% of graded answers from SQuAD and the rest from TruthfulQA.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The arXiv 2611.33394 study used a single 2B-parameter backbone with about 98% of graded answers from SQuAD, so it is a benchmark setting rather than a production deployment.",
+   "url": "https://arxiv.org/abs/2611.33394",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Transfer to unseen datasets was modest.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "arXiv 2611.33394 reported modest transfer of its confidence-gating approach to unseen datasets.",
+   "url": "https://arxiv.org/abs/2611.33394",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human review found verification labels the least reliable, with agreement of κ = 0.29.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "arXiv 2610.30491 found human review rated verification labels least reliable, with agreement of κ = 0.29.",
+   "url": "https://arxiv.org/abs/2610.30491",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The study covered eight models and up to 1,000 traces per model.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "The arXiv 2610.30491 study covered eight models and up to 1,000 traces per model.",
+   "url": "https://arxiv.org/abs/2610.30491",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q22",
+ "render": {
+  "chars_in": 6615,
+  "chars_out": 6615,
+  "citations_mapped": 12,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "3947ef8f586faf30"
+}

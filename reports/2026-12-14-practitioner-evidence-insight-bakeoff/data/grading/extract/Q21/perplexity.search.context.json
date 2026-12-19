@@ -1,0 +1,547 @@
+{
+ "arm_id": "perplexity.search.context",
+ "cell_sha": "273968842e9d155e",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "turn representative failures and known-good examples into an evaluation or golden dataset.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Databricks documents a workflow where teams turn representative production failures and known-good examples into evaluation or golden datasets, after reviewing failing traces.",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/agent-observability-and-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "turn the traces your agent already emits into a curated, versioned dataset you can evaluate against.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Microsoft Foundry's data generation feature turns traces a deployed agent already emits into a curated, versioned dataset that can be used for evaluation.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "User reports incorrect behavior\n2. Find the production trace\n3. Extract the state at the failure point\n4. Create a test case from that exact state\n5. Fix and validate",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "LangChain describes a workflow in which a user-reported bug is traced to its production trace, the state at the failure point is extracted, and a test case is created from that exact state before the fix is validated.",
+   "url": "https://www.langchain.com/blog/agent-observability-powers-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`agent-observability-eval-bootstrap`: Bootstraps potential evaluators from production traces.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Datadog's agent-observability-eval-bootstrap skill bootstraps potential evaluators from production traces.",
+   "url": "https://www.datadoghq.com/blog/debug-and-evaluate-your-ai-app-from-your-coding-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ServiceNow, for example, builds golden datasets from successful agent runs to catch regressions before they reach users.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "ServiceNow builds golden datasets from successful agent runs to catch regressions before they reach users.",
+   "url": "https://www.langchain.com/resources/llm-monitoring-observability",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**Production traces**, capturing real inputs, outputs, and execution context",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The MLflow agent harness described by Databricks builds evaluation datasets from production traces, which capture real inputs, outputs, and execution context.",
+   "url": "https://community.databricks.com/t5/technical-blog/from-traces-to-evaluation-an-autonomous-mlflow-agent-harness-for/ba-p/143422",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Convert production traces and conversations into representative test cases with human-reviewed expected outputs and annotations.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Microsoft Foundry's Human-in-the-loop for evaluation converts production traces and conversations into representative test cases with human-reviewed expected outputs and annotations.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-human-feedback-into-a-reusable-quality-bar-for-ai-agents/4574554",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "record every run as a trace, pull a sample of those traces, and score them without re-running the agent.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "MLflow recommends evaluating an AI agent by recording every run as a trace, sampling production traces, and scoring them without re-running the agent.",
+   "url": "https://mlflow.org/articles/evaluate-ai-agent-production-traces/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The `ArizeAxSmartDatasetRefreshOperator` automates this, pulling diverse production examples into your golden dataset so it stays representative of real traffic.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Arize ArizeAxSmartDatasetRefreshOperator automates pulling diverse production examples into a golden evaluation dataset so it stays representative of real traffic.",
+   "url": "https://arize.com/blog/from-production-traces-to-better-ai-agents-automating-the-llmops-feedback-loop/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The dataset for those evals should come from production: real traces, real queries, real failures.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LangChain describes the offline dataset for evals as coming from production: real traces, real queries, and real failures.",
+   "url": "https://www.langchain.com/blog/traces-start-agent-improvement-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Record feedback on the trace so it stays connected to the execution being reviewed",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the MLflow quality loop on Databricks, feedback is recorded on the trace itself so it stays tied to the execution being reviewed before a dataset is curated.",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/agent-observability-and-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Set `max_samples` to use intelligent sampling to select a representative subset, omit it to process matching traces without sampling, or provide specific trace IDs.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Setting max_samples in Foundry enables intelligent sampling to pick a representative subset of traces; omitting it processes all matching traces, and specific trace IDs can be supplied instead.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Production traces become test cases, and your evaluation suite grows continuously from real-world examples, not just engineered scenarios.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "LangChain says production traces become test cases, so the evaluation suite grows continuously from real-world examples rather than only engineered scenarios.",
+   "url": "https://www.langchain.com/blog/agent-observability-powers-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This skill bootstraps new evaluators, either in our Python SDK or as a JSON struct you can import into an external evaluation framework.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Datadog's eval-bootstrap skill outputs new evaluators either in its Python SDK or as a JSON struct importable into an external evaluation framework.",
+   "url": "https://www.datadoghq.com/blog/debug-and-evaluate-your-ai-app-from-your-coding-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LangSmith lets teams add production traces to datasets.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "LangSmith lets teams add production traces to datasets, which supports turning production cases into evaluation suites.",
+   "url": "https://www.langchain.com/resources/llm-monitoring-observability",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Evaluation datasets represent how users actually interact with the agent.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Databricks MLflow approach says evaluation datasets represent how users actually interact with the agent.",
+   "url": "https://community.databricks.com/t5/technical-blog/from-traces-to-evaluation-an-autonomous-mlflow-agent-harness-for/ba-p/143422",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use trace filters to identify representative scenarios, including successful interactions, recurring failures, and edge cases.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In Microsoft Foundry, teams start from traces or conversations of an agent that is already running and use trace filters to identify representative scenarios, including successful interactions, recurring failures, and edge cases.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-human-feedback-into-a-reusable-quality-bar-for-ai-agents/4574554",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Then turn each failure into a test case, so the next version has to pass it.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "MLflow recommends turning each production failure into a test case so that the next agent version must pass it.",
+   "url": "https://mlflow.org/articles/evaluate-ai-agent-production-traces/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Failed traces and edge cases get promoted into evaluation datasets.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In Arize's LLMOps feedback loop, failed production traces and edge cases are promoted into evaluation datasets.",
+   "url": "https://arize.com/blog/from-production-traces-to-better-ai-agents-automating-the-llmops-feedback-loop/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every offline dataset is built from traces.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In LangChain's improvement loop, every offline evaluation dataset is built from production traces.",
+   "url": "https://www.langchain.com/blog/traces-start-agent-improvement-loop",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review the failing traces with developers, domain experts, or users.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Failing traces are reviewed by developers, domain experts, or users as the step that precedes dataset curation.",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/agent-observability-and-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Selects a diverse, representative sample** by using MinHash so the result covers the range of your agent's scenarios rather than overindexing on frequent, near-identical prompts.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Foundry's intelligent sampling filters out low-intent traces such as single-character messages and uses MinHash to select a diverse sample rather than over-representing near-identical prompts.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "production isn't just where you catch missed bugs. It's where you discover what to test for offline.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "LangChain says production is where teams discover what to test for offline, not only where they catch missed bugs.",
+   "url": "https://www.langchain.com/blog/agent-observability-powers-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Assigns a binary thumbs-up or thumbs-down directly on traces, filling gaps where direct user feedback is missing.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Datadog's agent-observability-session-classify skill assigns binary thumbs-up or thumbs-down labels directly on production traces, filling gaps where user feedback is missing.",
+   "url": "https://www.datadoghq.com/blog/debug-and-evaluate-your-ai-app-from-your-coding-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LangSmith Engine extends that path by clustering production failures, proposing fixes, and generating evals to prevent recurrence.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "LangSmith Engine extends trace-to-dataset by clustering production failures, proposing fixes, and generating evals to prevent recurrence.",
+   "url": "https://www.langchain.com/resources/llm-monitoring-observability",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**Curated examples**, targeting known edge cases or critical workflows",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Alongside production traces, the Databricks MLflow approach adds curated examples that target known edge cases or critical workflows.",
+   "url": "https://community.databricks.com/t5/technical-blog/from-traces-to-evaluation-an-autonomous-mlflow-agent-harness-for/ba-p/143422",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Select annotated traces or conversations and add them to a new or existing evaluation dataset.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Microsoft Foundry lets teams select annotated traces or conversations and add them to a new or existing evaluation dataset.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-human-feedback-into-a-reusable-quality-bar-for-ai-agents/4574554",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use trace-based judges for the path the agent took (which tools it called, with what arguments)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "MLflow suggests trace-based judges to evaluate the path an agent took, including which tools it called and with what arguments.",
+   "url": "https://mlflow.org/articles/evaluate-ai-agent-production-traces/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When evaluations surface regressions, a retriever returning irrelevant context, a planner choosing the wrong tool, a response contradicting source material, those failures become test cases.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In Arize's workflow, failures surfaced by evaluations, such as irrelevant retrieval, wrong tool choice by a planner, or responses contradicting source material, become test cases.",
+   "url": "https://arize.com/blog/from-production-traces-to-better-ai-agents-automating-the-llmops-feedback-loop/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Enriched traces get converted into reproducible test cases.\nA recurring failure mode becomes an evaluator.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LangChain converts enriched traces into reproducible offline test cases, with recurring failure modes becoming evaluators.",
+   "url": "https://www.langchain.com/blog/traces-start-agent-improvement-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Build evaluation and golden datasets from representative production failures.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Databricks lists building evaluation and golden datasets from representative production failures as a use of agent traces.",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/agent-observability-and-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In the portal, open the **Data Generation** tab. Select **Create dataset** > **From traces**.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the Foundry portal, a team can create an evaluation dataset from traces via Data Generation > Create dataset > From traces, choosing the agent, date range, and sampling.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "when a user reports a bug, you can see in the trace: the exact conversation history and context, what the agent decided at each step, and where specifically it went wrong.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Production traces become the evaluation dataset automatically, and a trace of a reported bug shows the conversation history, the agent's decisions at each step, and where it went wrong.",
+   "url": "https://www.langchain.com/blog/agent-observability-powers-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Runs an initial error analysis on production traces, with the ability to output results to a Datadog Notebook.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Datadog's agent-observability-trace-rca skill runs an initial error analysis on production traces and can output results to a Datadog Notebook.",
+   "url": "https://www.datadoghq.com/blog/debug-and-evaluate-your-ai-app-from-your-coding-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Add that trace to a dataset, anonymize sensitive content if needed, then write the expected behavior.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "When a user reports bad behavior, the recommended workflow is to find the trace, add it to a dataset, anonymize sensitive content if needed, and write the expected behavior.",
+   "url": "https://www.langchain.com/resources/llm-monitoring-observability",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**Synthetic cases**, designed to probe unobserved or adversarial scenarios",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Databricks MLflow approach also includes synthetic cases designed to probe unobserved or adversarial scenarios.",
+   "url": "https://community.databricks.com/t5/technical-blog/from-traces-to-evaluation-an-autonomous-mlflow-agent-harness-for/ba-p/143422",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "During dataset generation, Foundry preserves annotations and expected outputs, summarize conversations, and generate scoring criteria for an individual test case.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "During dataset generation, Microsoft Foundry preserves annotations and expected outputs, summarizes conversations, and generates scoring criteria for each individual test case.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-human-feedback-into-a-reusable-quality-bar-for-ai-agents/4574554",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "session-level judges for whole conversations.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "MLflow suggests session-level judges for evaluating whole conversations of an agent.",
+   "url": "https://mlflow.org/articles/evaluate-ai-agent-production-traces/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A set of real inputs that exposed a problem becomes a dataset.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LangChain turns sets of real inputs that exposed a problem into datasets.",
+   "url": "https://www.langchain.com/blog/traces-start-agent-improvement-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "With traces, you can inspect every step, diagnose the problem, collect feedback in context, and turn representative failures into evaluation and golden datasets.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Traces capture each intermediate step (model calls, tool calls, retrieval) with inputs, outputs, latency, token usage and cost, which gives the evidence needed to diagnose failures and build datasets.",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/agent-observability-and-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "To curate specific agent interactions, select traces from the traces table and add them to a new or existing dataset.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Foundry users can manually curate specific agent interactions by selecting traces in the Traces view and adding them to a new or existing dataset.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Single step tests often come from real production cases that error. In order to recreate these, you need the exact state of the agent before that step.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Single-step tests often come from real production cases that error; recreating them requires the exact agent state before that step, which only detailed run captures provide.",
+   "url": "https://www.langchain.com/blog/agent-observability-powers-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Turn production traces into evaluation datasets directly in your coding agent",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Datadog's Agent Observability skills let a coding agent turn production traces into evaluation datasets, using production LLM traces, evaluation results and experiment metrics.",
+   "url": "https://www.datadoghq.com/blog/debug-and-evaluate-your-ai-app-from-your-coding-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tracing allows you to capture the messages, retrieved context, tool calls, files, and environment state at the point of failure.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Tracing captures messages, retrieved context, tool calls, files, and environment state at the point of failure, providing the material for a regression test.",
+   "url": "https://www.langchain.com/resources/llm-monitoring-observability",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Generate test-case-specific scoring criteria from human feedback and evaluate agent responses against them.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Microsoft Foundry generates test-case-specific scoring criteria from human feedback and evaluates agent responses against them.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-human-feedback-into-a-reusable-quality-bar-for-ai-agents/4574554",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Creating ground truth for offline** **datasets**: Reviewers label the correct final output for a trace.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In LangChain's loop, reviewers label the correct final output for a trace to create ground truth for offline datasets.",
+   "url": "https://www.langchain.com/blog/traces-start-agent-improvement-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Define a scorer (an LLM judge or code-based check) that catches the issue automatically.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "After curating a dataset, the loop continues by writing a scorer (an LLM judge or code-based check) that automatically catches the issue.",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/agent-observability-and-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By default, the service redacts private content from traces.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the SDK, a trace-based evaluation job is defined with a time window or trace IDs, agent name, sampling, redaction, and an output configuration, and the service redacts private content from traces by default.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "single-step tests for known failure modes discovered in production, and multi-turn tests for stateful interactions.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Most production agent teams combine test types, using single-step tests specifically for known failure modes discovered in production.",
+   "url": "https://www.langchain.com/blog/agent-observability-powers-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The Task Cruncher team’s problem traces back to customers asking multi-project queries the agent wasn’t built to handle.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Datadog's Task Cruncher team found its problem stemmed from customers asking multi-project queries the agent wasn't built to handle, an issue surfaced through the trace-to-eval workflow.",
+   "url": "https://www.datadoghq.com/blog/debug-and-evaluate-your-ai-app-from-your-coding-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "After the fix, run offline evals against the dataset before shipping.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "After a fix, teams run offline evals against the dataset before shipping.",
+   "url": "https://www.langchain.com/resources/llm-monitoring-observability",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When you enable test-case rubric generation, choose a model deployment.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Test-case rubric generation in Microsoft Foundry requires choosing a model deployment when enabled.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-human-feedback-into-a-reusable-quality-bar-for-ai-agents/4574554",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every agent run in production generates a trace: inputs, outputs, trajectory, tool calls, token usage, latency.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LangChain's production observation step records each agent run as a trace capturing inputs, outputs, trajectory, tool calls, token usage, and latency.",
+   "url": "https://www.langchain.com/blog/traces-start-agent-improvement-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Re-run evaluation against your dataset to confirm the fix — and that you didn't break anything else.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Fixes are validated by re-running evaluation against the dataset to confirm the fix and check for regressions, then the scorers are run on live production traffic.",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/agent-observability-and-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Traces and whole conversations|`rubric_dimensions`, `rubric_metadata`|Criteria for one row. Use them with the task-level rubric evaluator.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Foundry's generation job can optionally create per-row task-level rubrics (preview) for traces and whole conversations, usable with the task-level rubric evaluator.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Online evaluations run on traces you're already capturing. You can run checks on every trace or sample strategically:",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Online evaluations run on traces already captured for debugging, and must be reference-free; they can check every trace or sample strategically, including LLM-as-judge quality scoring.",
+   "url": "https://www.langchain.com/blog/agent-observability-powers-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Install the skills by copying any of the skill directories from `datadog-labs/agent-skills` into your agent’s skills directory.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The Datadog skills are installed by copying skill directories from the datadog-labs/agent-skills repository into the coding agent's skills directory.",
+   "url": "https://www.datadoghq.com/blog/debug-and-evaluate-your-ai-app-from-your-coding-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A live failure then becomes a dataset example once the expected behavior is known.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "A live production failure becomes a dataset example once the expected behavior is known.",
+   "url": "https://www.langchain.com/resources/llm-monitoring-observability",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reuse trusted datasets and task-level rubric evaluators to identify regressions and measure agent improvements.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Microsoft Foundry teams reuse trusted datasets and task-level rubric evaluators to identify regressions and measure agent improvements.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-human-feedback-into-a-reusable-quality-bar-for-ai-agents/4574554",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Online evaluators run automatically on production traces, scoring outputs against configurable quality criteria.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LangChain runs online evaluators automatically on production traces to score outputs against configurable quality criteria.",
+   "url": "https://www.langchain.com/blog/traces-start-agent-improvement-loop",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q21"
+}

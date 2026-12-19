@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "b50402d60e33679a",
+ "resolved_url": "https://achan2013.medium.com/ai-agent-anti-patterns-part-3-knowledge-document-processing-0caf472856ff",
+ "url": "https://achan2013.medium.com/ai-agent-anti-patterns-part-3-knowledge-document-processing-0caf472856ff",
+ "verdicts": {
+  "Counting, document-structure and metadata-filtering queries fail with RAG because it cannot access the full corpus or preserve structural information.": 1,
+  "RAG retrieves by similarity rather than accuracy, relevance, authority or correctness, so contradictory, outdated or duplicated content makes the agent's job harder.": 1,
+  "RAG retrieves only the top matching chunks at runtime, so questions needing more than the top 5-10 chunks cannot be answered accurately.": 1,
+  "The article argues that teams wrongly assume a retrieved RAG result is true, treating the vector store, CMS, Box, SharePoint or PDF repository as a curated, verified source of truth, which is a reason cited pages may not support correct answers.": 1,
+  "The article says RAG amplifies disorganization rather than correcting it.": 1,
+  "The article states that knowledge sources are often wrong before the agent ever sees them, so citing a retrieved page does not guarantee the answer is accurate.": 1
+ },
+ "version": "insight-verify-v4"
+}

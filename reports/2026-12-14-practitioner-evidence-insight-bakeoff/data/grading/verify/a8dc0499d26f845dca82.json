@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "57e2ec2921232d5b",
+ "resolved_url": "https://gamblitude.ai/resources/igaming-glossary/holdout-group/",
+ "url": "https://gamblitude.ai/resources/igaming-glossary/holdout-group/",
+ "verdicts": {
+  "A holdout group is a randomly-selected subset of customers explicitly excluded from an ML-driven intervention, serving as a control to measure the intervention's actual impact.": 1,
+  "Campaign-specific holdouts are set up per individual campaign to measure that campaign's impact.": 1,
+  "Holdouts are typically 5-10% of the eligible population, randomly assigned and excluded from the intervention, while the treatment group receives it.": 1,
+  "Model-specific holdouts, which are excluded from specific ML-driven recommendations, are used to measure the impact of an ML model.": 1,
+  "The holdout group may receive no treatment or, sometimes, a baseline alternative as the comparison condition.": 1,
+  "Universal holdouts are small persistent groups that never receive any CRM intervention, used to measure aggregate CRM impact.": 1
+ },
+ "version": "insight-verify-v4"
+}

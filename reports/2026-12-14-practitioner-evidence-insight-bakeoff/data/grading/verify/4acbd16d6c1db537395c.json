@@ -1,0 +1,26 @@
+{
+ "capture": "captured",
+ "digest": "652a7bc92fa03fc1",
+ "resolved_url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+ "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+ "verdicts": {
+  "Each evaluation case is bound to controlled tool doubles and a resettable test database or ledger snapshot, so runs execute fresh tool calls in a sandbox isolated from live payment APIs and customer databases.": 1,
+  "Evaluation cases are bound to controlled tool doubles and a resettable test database or ledger snapshot, so runs are isolated from live payment APIs and customer databases.": 1,
+  "For an order refund agent, flagged production traces exposed failure patterns including unsafe retries after a tool timeout, premature completion claims on asynchronous work, and prompt injection inside untrusted tool data.": 1,
+  "Foundry blocks release when evaluation records are missing or evaluator jobs fail.": 0,
+  "Foundry sends training and validation data to the Agent Optimizer while a held-out regression suite (refund-loop-release) is used for CI/CD gating and kept out of the optimizer's reach; all requests from one incident stay in one split.": 1,
+  "Foundry trace dataset generation can pin an agent_version to sample behavior from one known release and redacts private content by default.": 1,
+  "Foundry's custom refund-state evaluator checks tool-call sequences and ledger state, flagging repeated_submission, unverified_claim and claim_state_mismatch.": 0,
+  "Human reviewers inspect each sampled trace and add the verified business outcome to ground_truth, while preserving the original captured response as the historical record.": 1,
+  "In Foundry's refund-agent example, reviewers add reviewed outcome fields to ground_truth and keep the original response as the historical record, and cases run against tool doubles and a resettable ledger snapshot.": 1,
+  "In the order refund agent example, flagged production traces exposed failure patterns: unsafe write retries after a tool timeout, premature completion claims on asynchronous work, and prompt injection inside untrusted tool data.": 1,
+  "Microsoft Foundry trace dataset generation samples production traces from Application Insights into a versioned dataset registered in the project, which serves as the basis for evaluation datasets.": 1,
+  "Microsoft Foundry trace dataset generation samples production traces from Application Insights into a versioned dataset registered in the project.": 1,
+  "Microsoft Foundry's begin_create_generation_job samples traces from Application Insights into a versioned dataset, with max_samples triggering MinHash sampling to drop repetitive messages and redact_private_content=True by default.": 1,
+  "Reviewers inspect each sampled trace and add the verified business outcome to ground_truth, while preserving the original captured response as the historical record.": 1,
+  "The Foundry example is synthetic with no benchmark numbers, and the Agent Optimizer is in preview.": 0,
+  "Trace sampling can pin a single agent_version to sample behavior from one known release, and redacts private content by default.": 1,
+  "When max_samples is set, Foundry uses MinHash sampling to filter out repetitive messages and select diverse conversations from production traces.": 1
+ },
+ "version": "insight-verify-v4"
+}

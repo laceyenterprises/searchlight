@@ -1,0 +1,24 @@
+{
+ "capture": "captured",
+ "digest": "0f92cafe583eb8a7",
+ "resolved_url": "https://hackmamba.io/devrel/devrel-metrics/",
+ "url": "https://hackmamba.io/devrel/devrel-metrics/",
+ "verdicts": {
+  "Activation is defined as the first meaningful action showing a developer is getting value, such as a first API call, first successful query, or first live deployment, and should be agreed with the product team beforehand.": 1,
+  "At the Evaluate stage, Hackmamba's framework tracks tutorial engagement, demo completions, and evaluation-to-signup conversion rate.": 1,
+  "Developer activation rate is measured as activated accounts divided by new signups in the same cohort, using product analytics.": 1,
+  "For a tutorial intended to generate product trials, a DevRel team can track how many readers start a trial through the tutorial's call to action.": 1,
+  "Hackmamba defines time to first value as the median time from signup to activation.": 1,
+  "Hackmamba defines tutorial-to-activation conversion as activated accounts with a tracked tutorial touchpoint divided by unique tutorial readers times 100, and lists it as a leading KPI.": 1,
+  "Hackmamba defines tutorial-to-activation conversion as activated accounts with a tracked tutorial touchpoint divided by unique tutorial readers times 100.": 1,
+  "Hackmamba defines tutorial-to-activation conversion as the percentage of unique tutorial readers who activate, calculated as activated accounts with a tracked tutorial touchpoint divided by unique tutorial readers times 100.": 1,
+  "Hackmamba recommends tagging tutorial, talk, and newsletter links with UTM parameters, reading the tag at signup in product analytics (PostHog or GA4), and storing it on the CRM record.": 1,
+  "Hackmamba reported 10% fewer developer support requests within six months for Flutterwave after a documentation overhaul.": 1,
+  "Hackmamba reported 50% faster integration for Celo after a three-week documentation overhaul.": 1,
+  "Hackmamba reports client results of 10% fewer developer support requests for Flutterwave within six months and 50% faster integration for Celo after a documentation overhaul.": 1,
+  "Hackmamba uses first touch for DevRel-sourced pipeline and any tracked touch before close for DevRel-influenced pipeline.": 1,
+  "Hackmamba's DevRel Handbook Engagement Ratio is actions divided by audience; 500 video viewers and 50 clicks to a code sample gives 0.1.": 0,
+  "UTM parameters added to links shared in tutorials, workshops, and campaigns can be used to track referred traffic and conversions where attribution data is available.": 1
+ },
+ "version": "insight-verify-v4"
+}

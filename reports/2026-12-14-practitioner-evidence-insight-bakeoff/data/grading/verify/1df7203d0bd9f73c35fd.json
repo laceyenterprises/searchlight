@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "f081b503146c4a31",
+ "resolved_url": "https://www.inma.org/blogs/main/post.cfm/new-inma-report-identifies-8-trends-defining-newsroom-innovation-in-the-ai-era",
+ "url": "https://www.inma.org/blogs/main/post.cfm/new-inma-report-identifies-8-trends-defining-newsroom-innovation-in-the-ai-era",
+ "verdicts": {
+  "INMA reports Reuters journalists building their own AI tools cut a three-to-five-minute task to 35 seconds across 400 stories a day.": 1,
+  "INMA reports The Times and The Sunday Times cut daily story volume from over 200 to about 170 while pageviews still rose.": 0
+ },
+ "version": "insight-verify-v4"
+}

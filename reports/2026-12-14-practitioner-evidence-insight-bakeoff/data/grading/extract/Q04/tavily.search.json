@@ -1,0 +1,408 @@
+{
+ "arm_id": "tavily.search",
+ "cell_sha": "07cd5a6fa5bbc779",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "The reviewed methods do not establish a universal percentage improvement from human editing, because they do not measure a defined editing intervention.",
+   "quote_found": true,
+   "resolved_url": "https://thestacc.com/blog/ai-vs-human-ranking-study/",
+   "source_index": 1,
+   "text": "The theStacc review states that the studies it examined do not establish a universal percentage improvement from human editing, so the source gives no share of AI-assisted articles needing factual corrections.",
+   "url": "https://thestacc.com/blog/ai-vs-human-ranking-study",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Formal editorial action depends on the publication stage, materiality, and applicable journal policies.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The guide states that formal correction depends on the publication stage, materiality, and applicable journal policies, not on AI involvement alone, and gives no share of AI-assisted articles needing factual corrections.",
+   "url": "https://manuelgarcia.info/guides/research/guide/ai-error-research-record-correction",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "authors may use AI and AI-assisted tools to assist with the creation of scholarly work, as long as they disclose the use.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The AAA's Current Issues in Auditing guide for authors permits authors to use AI and AI-assisted tools in creating scholarly work provided the use is disclosed and accompanied by human oversight and control.",
+   "url": "https://aaahq.org/Research/Journals/Current-Issues-in-Auditing/Guide-for-Authors",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Detection tools produce high rates of false positives and false negatives, and the more sophisticated the use of AI, the less detectable it becomes",
+   "quote_found": true,
+   "resolved_url": "https://www.nature.com/articles/s41432-026-01227-x",
+   "source_index": 4,
+   "text": "The source does not report the share of AI-assisted articles needing factual corrections in public editorial audits; it reports that detection tools have high false positive and false negative rates.",
+   "url": "https://www.nature.com/articles/s41432-026-01227-x",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "a review of 13 major academic publishers reveals that none requires authors to submit an AI detection report or specifies an acceptable AI detection threshold",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "A review of 13 major academic publishers, shared by Chuah Kee Man, found that none requires authors to submit an AI detection report or specifies an acceptable AI detection threshold in its general publisher-level policy.",
+   "url": "https://www.facebook.com/keemanxp/posts/what-is-the-acceptable-percentage-of-ai-generated-text-in-a-research-manuscript/10163587731432039",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "In a cross-sectional audit of 162 scientific, technical, and medical publishers, only about one-third had publicly available policies on authors’ use of AI chatbots as of late 2023.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A cross-sectional audit of 162 scientific, technical, and medical publishers found only about one-third had publicly available policies on authors' use of AI chatbots as of late 2023.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13483690",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human signoff should confirm that the necessary fact-checks, rights management, tone review, and disclosure requirements have been satisfied before the asset goes live.",
+   "quote_found": true,
+   "resolved_url": "https://www.3dissue.com/content-provenance-for-publishers-using-ai-in-editorial-production/",
+   "source_index": 7,
+   "text": "The 3D Issue article says every published asset needs a named human owner whose signoff confirms fact-checks, rights management, tone review, and disclosure requirements are satisfied before publication.",
+   "url": "https://www.3dissue.com/content-provenance-for-publishers-using-ai-in-editorial-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Leading academic journals around the world adopt varying positions regarding the use of AI, but they consistently emphasize two core principles: author accountability and disclosure.",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170296/",
+   "source_index": 8,
+   "text": "The reviewed editorial-policy article states that journals consistently emphasize author accountability and disclosure regarding AI use; it provides no figure for the share of AI-assisted articles needing factual corrections.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170296",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-generated references and citations can be incorrect, hallucinated, or fabricated.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Elsevier's policy says authors can use AI tools to help organize literature and suggest sources, but must verify the accuracy of AI output because AI-generated references and citations can be incorrect, hallucinated, or fabricated.",
+   "url": "https://www.elsevier.com/about/policies-and-standards/publishing-ethics-books/generative-ai-policies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "factual correctness, human review, and disclosure alone cannot establish responsible AI-assisted scientific writing",
+   "quote_found": true,
+   "resolved_url": "https://link.springer.com/article/10.1007/s43681-026-01330-w",
+   "source_index": 10,
+   "text": "The article argues that factual correctness, human review, and disclosure alone cannot establish responsible AI-assisted scientific writing, because none shows whether an author responsibly endorsed a claim.",
+   "url": "https://link.springer.com/article/10.1007/s43681-026-01330-w",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They classify finished pages or collect opinions, rather than assigning comparable drafts to editorial treatments and tracking the resulting change in rankings.",
+   "quote_found": true,
+   "resolved_url": "https://thestacc.com/blog/ai-vs-human-ranking-study/",
+   "source_index": 1,
+   "text": "The reviewed studies classify finished pages or collect opinions rather than assigning comparable drafts to editorial treatments and tracking ranking changes.",
+   "url": "https://thestacc.com/blog/ai-vs-human-ranking-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It may, particularly when the citation appears in published work.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The guide says that an incorrect AI-generated citation in published work may require a correction, depending on whether the source exists and how the problem affects the article's reliability, without giving any percentage.",
+   "url": "https://manuelgarcia.info/guides/research/guide/ai-error-research-record-correction",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI can generate authoritative-sounding output that can be incorrect, incomplete, biased, or infringe on existing copyrights.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The AAA guide warns that AI output can be incorrect, incomplete, biased, or infringe copyrights, so authors must review and validate AI output they rely on.",
+   "url": "https://aaahq.org/Research/Journals/Current-Issues-in-Auditing/Guide-for-Authors",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "found that 53% of peer reviewers have used AI tools in their work",
+   "quote_found": true,
+   "resolved_url": "https://www.nature.com/articles/s41432-026-01227-x",
+   "source_index": 4,
+   "text": "A Frontiers global survey of over 1600 academics across 111 countries found 53% of peer reviewers have used AI tools in their work.",
+   "url": "https://www.nature.com/articles/s41432-026-01227-x",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "The emphasis is on transparency, disclosure, human accountability and research integrity.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The publisher policies reviewed by Chuah Kee Man emphasize transparency, disclosure, human accountability and research integrity rather than detection thresholds.",
+   "url": "https://www.facebook.com/keemanxp/posts/what-is-the-acceptable-percentage-of-ai-generated-text-in-a-research-manuscript/10163587731432039",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Among publishers with policies, disclosure and human accountability were common themes, and AI authorship was not permitted; however, policies varied in their treatment of proofreading, image generati",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Among publishers with AI policies in the audit, disclosure and human accountability were common themes and AI authorship was not permitted, but policies varied in their treatment of proofreading, image generation, and reporting specificity.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13483690",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hold an internal, tamper-proof archive for each publication. This should store:",
+   "quote_found": true,
+   "resolved_url": "https://www.3dissue.com/content-provenance-for-publishers-using-ai-in-editorial-production/",
+   "source_index": 7,
+   "text": "The 3D Issue article recommends that publishers keep an internal audit trail of original files and versions, editorial and AI tool logs, and approval and review records for each publication.",
+   "url": "https://www.3dissue.com/content-provenance-for-publishers-using-ai-in-editorial-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "authors must report the name and version of the tool used, the prompt entered, and the nature of the AI-generated content",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170296/",
+   "source_index": 8,
+   "text": "JAMA requires authors to disclose the AI tool's name and version, the prompt entered, and the nature of the AI-generated content.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170296",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there is a risk that the technology will generate incorrect, incomplete or biased conclusions about the manuscript.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Elsevier's policy states that editors should not use generative AI to evaluate manuscripts, because the technology risks generating incorrect, incomplete or biased conclusions.",
+   "url": "https://www.elsevier.com/about/policies-and-standards/publishing-ethics-books/generative-ai-policies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Neither requirement, however, establishes that the resulting claims were adequately verified.",
+   "quote_found": true,
+   "resolved_url": "https://link.springer.com/article/10.1007/s43681-026-01330-w",
+   "source_index": 10,
+   "text": "The article states that neither human review nor disclosure establishes that claims in AI-assisted scientific writing were adequately verified.",
+   "url": "https://link.springer.com/article/10.1007/s43681-026-01330-w",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Verify factual claims, remove invented experience, clarify ambiguous instructions and check whether the page addresses the intended question.",
+   "quote_found": true,
+   "resolved_url": "https://thestacc.com/blog/ai-vs-human-ranking-study/",
+   "source_index": 1,
+   "text": "The theStacc review recommends verifying factual claims in AI-assisted content as an editorial responsibility, even though no ranking improvement from this has been measured.",
+   "url": "https://thestacc.com/blog/ai-vs-human-ranking-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI involvement alone does not establish which editorial outcome is necessary.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The guide says AI involvement alone does not establish which editorial outcome (correction, investigation, expression of concern, retraction) is necessary.",
+   "url": "https://manuelgarcia.info/guides/research/guide/ai-error-research-record-correction",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Authors are accountable for all information contained in an article regardless of how it is produced",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The AAA guide holds authors accountable for all information in an article regardless of how it was produced.",
+   "url": "https://aaahq.org/Research/Journals/Current-Issues-in-Auditing/Guide-for-Authors",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "between 6.5% and 16.9% of reviews contained text substantially modified by large language models (LLMs)",
+   "quote_found": true,
+   "resolved_url": "https://www.nature.com/articles/s41432-026-01227-x",
+   "source_index": 4,
+   "text": "Computational analysis of peer review reports submitted to major AI conferences estimated 6.5% to 16.9% of reviews contained text substantially modified by large language models.",
+   "url": "https://www.nature.com/articles/s41432-026-01227-x",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "many major journals and editorial organizations reject AI authorship, ask authors to disclose relevant AI use, and place responsibility for accuracy, originality, and integrity on human authors",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Comparative work on editorial policies indicates that many major journals and editorial organizations reject AI authorship, ask authors to disclose relevant AI use, and place responsibility for accuracy and integrity on human authors.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13483690",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI model and version used\n- Brief description of the prompt or task\n- Timestamp and identity of the approving editor",
+   "quote_found": true,
+   "resolved_url": "https://www.3dissue.com/content-provenance-for-publishers-using-ai-in-editorial-production/",
+   "source_index": 7,
+   "text": "The 3D Issue article recommends logging every AI interaction with the model and version, a brief description of the prompt or task, and the timestamp and identity of the approving editor.",
+   "url": "https://www.3dissue.com/content-provenance-for-publishers-using-ai-in-editorial-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they must clearly disclose this in the cover letter and the acknowledgments section.",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170296/",
+   "source_index": 8,
+   "text": "Science journals require disclosure of AI use in the cover letter and acknowledgments, and the methods section must include the exact prompt and AI tool version.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170296",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Generative AI or AI-assisted technologies should not be used by reviewers to assist in the review of the material/manuscript",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Elsevier's policy states that reviewers should not use generative AI to assist in reviewing manuscripts, because of the risk of incorrect, incomplete or biased conclusions.",
+   "url": "https://www.elsevier.com/about/policies-and-standards/publishing-ethics-books/generative-ai-policies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an honest error need not constitute misconduct while still creating an obligation to correct the scholarly record",
+   "quote_found": true,
+   "resolved_url": "https://link.springer.com/article/10.1007/s43681-026-01330-w",
+   "source_index": 10,
+   "text": "The article holds that an honest error in AI-assisted authorship need not be misconduct but still creates an obligation to correct the scholarly record.",
+   "url": "https://link.springer.com/article/10.1007/s43681-026-01330-w",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It is not an original theStacc ranking experiment, a replication of the providers' raw datasets or independent verification of the actual authorship of their sampled pages.",
+   "quote_found": true,
+   "resolved_url": "https://thestacc.com/blog/ai-vs-human-ranking-study/",
+   "source_index": 1,
+   "text": "The theStacc review is an AI-assisted editorial review of public research, not an original ranking experiment or replication of raw datasets, so it provides no original measurement of correction rates.",
+   "url": "https://thestacc.com/blog/ai-vs-human-ranking-study",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Scientific materiality includes changes to effect estimates, uncertainty, methods, and substantive conclusions, not merely whether a p-value crosses a threshold.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The guide states that errors can require correction even when corrected results remain statistically significant, because scientific materiality covers estimates, uncertainty, methods and conclusions.",
+   "url": "https://manuelgarcia.info/guides/research/guide/ai-error-research-record-correction",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there is a risk that the technology will generate incorrect, incomplete, or biased conclusions.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The AAA guide states that peer review's critical thinking and assessment are outside the scope of generative AI, which risks incorrect, incomplete, or biased conclusions.",
+   "url": "https://aaahq.org/Research/Journals/Current-Issues-in-Auditing/Guide-for-Authors",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Among those who use artificial intelligence in peer review, 59% do so to help write the report itself",
+   "quote_found": true,
+   "resolved_url": "https://www.nature.com/articles/s41432-026-01227-x",
+   "source_index": 4,
+   "text": "Among peer reviewers who use AI, 59% use it to help write the report itself.",
+   "url": "https://www.nature.com/articles/s41432-026-01227-x",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "AI-detection tools have accuracy limitations and may introduce bias, making them unsuitable as the sole",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The cited comparative work cautions that AI-detection tools have accuracy limitations and may introduce bias, making them unsuitable as the sole basis for editorial decisions.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13483690",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Editors may decline to proceed with review if AI has been used inappropriately",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170296/",
+   "source_index": 8,
+   "text": "Science journal editors may decline to proceed with review if AI has been used inappropriately.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170296",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The use of generative AI or AI-assisted tools in the production of artwork such as for book or commissioned content covers or graphical abstracts is not permitted.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Elsevier's book policy does not permit generative AI or AI-assisted tools in producing artwork such as book or commissioned content covers or graphical abstracts.",
+   "url": "https://www.elsevier.com/about/policies-and-standards/publishing-ethics-books/generative-ai-policies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "authors must adjust the required level of diligence to the relevant context rather than follow a uniform standard.",
+   "quote_found": true,
+   "resolved_url": "https://link.springer.com/article/10.1007/s43681-026-01330-w",
+   "source_index": 10,
+   "text": "The article says authors must adjust the required level of diligence for AI-assisted scientific documents to the context rather than apply a uniform standard.",
+   "url": "https://link.springer.com/article/10.1007/s43681-026-01330-w",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If one method produces drafts that require unresolved factual corrections, a lower drafting time does not represent the cost of a finished article.",
+   "quote_found": true,
+   "resolved_url": "https://thestacc.com/blog/ai-vs-human-ranking-study/",
+   "source_index": 1,
+   "text": "The theStacc review says drafts requiring unresolved factual corrections mean that lower drafting time does not reflect the cost of a finished article.",
+   "url": "https://thestacc.com/blog/ai-vs-human-ranking-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "authors are responsible for ensuring the accuracy, integrity, and originality of AI-generated materials, which cannot be cited as primary sources",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170296/",
+   "source_index": 8,
+   "text": "NEJM holds authors responsible for the accuracy, integrity, and originality of AI-generated materials, which cannot be cited as primary sources.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170296",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "authors could be asked to provide pre-AI-adjusted versions of images and/or the composite raw images used to create the final submitted versions",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Elsevier may ask authors for pre-AI-adjusted versions of images or the composite raw images used to create the final versions, for editorial assessment.",
+   "url": "https://www.elsevier.com/about/policies-and-standards/publishing-ethics-books/generative-ai-policies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they are fully accountable for any inaccuracies or ethical breaches associated with AI-generated content.",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170296/",
+   "source_index": 8,
+   "text": "The article says authors must ensure AI-produced material is accurate and are fully accountable for inaccuracies or ethical breaches in it.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170296",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "researchers do not blindly accept the AI-generated content. Instead, they critically review, edit, and ensure that the final work adheres to scientific validity",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170296/",
+   "source_index": 8,
+   "text": "Human authors are expected to critically review and revise AI-generated content rather than accept it blindly, to maintain research reliability.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170296",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q04"
+}

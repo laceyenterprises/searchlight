@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search.fast",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "fast",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.004
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.6,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T05:17:56.964691Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 5525,
+   "chars_kept": 5347,
+   "clip": true,
+   "page_chars_delivered": 8052,
+   "page_chars_kept": 5939,
+   "page_clip": true,
+   "page_sha256_kept": "c0e9c0371577267047585602db71d1772f199b081d2aeec894e7429c7357e7f3",
+   "post_step": "fetched",
+   "published": "2026-12-09",
+   "sha256": null,
+   "sha256_kept": "f1ed40c4efb4e809c11ae168a6de2209c7c7aba0c78569de54c28fbc3a02447d",
+   "title": " How Stuff uses AI to draft and help fact-check news - WAN-IFRA",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news"
+  },
+  {
+   "chars_delivered": 5374,
+   "chars_kept": 4697,
+   "clip": true,
+   "page_chars_delivered": 7784,
+   "page_chars_kept": 5186,
+   "page_clip": true,
+   "page_sha256_kept": "f926dfab27b036f2f91929766859d9524ed83ae0e9443b104ae02919ce969183",
+   "post_step": "fetched",
+   "published": "2026-10-16",
+   "sha256": null,
+   "sha256_kept": "eb398e409b19b49f42dd2259f70de5e0dc8659b0ee16b1106aa61ee2ec3a6b26",
+   "title": " How Nikkei uses AI-assisted drafts to expand corporate coverage - WAN-IFRA",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage"
+  },
+  {
+   "chars_delivered": 4953,
+   "chars_kept": 4643,
+   "clip": true,
+   "page_chars_delivered": 11414,
+   "page_chars_kept": 6784,
+   "page_clip": true,
+   "page_sha256_kept": "44f0a00b994e976301b8f02137733a95fb5ee7396007d3028f8cdb93d0286c4c",
+   "post_step": "fetched",
+   "published": "2026-06-01",
+   "sha256": null,
+   "sha256_kept": "0a3d547065a205b97ec39d348510735590b21ef50eec15f0d33b5c16e6c4bbe0",
+   "title": "How the Haitian Times built a custom GPT editor that cut story production time nearly 67% — Newspack",
+   "url": "https://newspack.com/haitian-times-built-custom-gpt-editor"
+  },
+  {
+   "chars_delivered": 6819,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "c43d394293154ad122ad25cb45eb961804a78d0d74f497e10521c752beff8064",
+   "title": "PR article output more than doubled, lead time cut by 60% | Seirai Technologies",
+   "url": "https://seirai-tech.co.jp/en/cases/pr-content-production"
+  },
+  {
+   "chars_delivered": 4760,
+   "chars_kept": 4354,
+   "clip": true,
+   "published": "2026-11-06",
+   "sha256": null,
+   "sha256_kept": "9829ae60ee34cfb9580f4ff17344adbec58874a644fd5c222bb0bdc4a2f88019",
+   "title": "What actually worked when 28 local newsrooms experimented with AI - American Journalism Project",
+   "url": "https://theajp.org/28-local-newsrooms-experimented-with-ai"
+  },
+  {
+   "chars_delivered": 5766,
+   "chars_kept": 5662,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "91b92453945816b5895416101bb6ceb8c3a60d08c82ff4f03a571eca65e5ea31",
+   "title": "INMA: Media companies share AI-powered newsroom initiatives",
+   "url": "https://www.inma.org/blogs/Generative-AI-Initiative/post.cfm/media-companies-share-ai-powered-newsroom-initiatives"
+  },
+  {
+   "chars_delivered": 6486,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "5163f63a7d392fe9decf9b332902e50509bcb0c3391489e743116383f5ea9a13",
+   "title": "The state of AI in the newsroom | Framing the impact of AI beyond workflow automation in 2025",
+   "url": "https://digiday.com/sponsored/the-state-of-ai-in-the-newsroom"
+  },
+  {
+   "chars_delivered": 5854,
+   "chars_kept": 5801,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "ec4d16eb68fd1a17dfbf4064945cdda556ac2e5b8a378d5fd365edce0a22b4fc",
+   "title": "How AI helped local newsrooms save time and drive results in fundraising - BlueLena",
+   "url": "https://bluelena.io/2025/06/03/how-ai-helped-local-newsrooms-save-time-and-drive-results-in-year-end-fundraising"
+  },
+  {
+   "chars_delivered": 3775,
+   "chars_kept": 3709,
+   "clip": true,
+   "published": "2026-08-11",
+   "sha256": null,
+   "sha256_kept": "d857cf552f7035f08e025844410115ca47438e0558b9ef645a654bd4cd850e89",
+   "title": "INMA: Legit’s Briefly News introduced an AI tool that wins the newsroom ove...",
+   "url": "https://web.inma.org/blogs/newsroom-initiative/post.cfm/legit-s-briefly-news-introduced-an-ai-tool-that-wins-the-newsroom-over"
+  },
+  {
+   "chars_delivered": 383,
+   "chars_kept": 406,
+   "clip": false,
+   "published": "2026-02-25",
+   "sha256": null,
+   "sha256_kept": "77e472d29a9c4cc8b10e7b3d4484c04a3eaba765f13e1726ba955d804b117e5e",
+   "title": "In This Cleveland Newsroom, AI Is Writing (But Not Reporting) the News - Columbia Journalism Review",
+   "url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php"
+  }
+ ],
+ "latency_ms": 1500.1,
+ "notices": null,
+ "profile_sha256": "7ce93e8b5ea9ffeb4b4ea3b014f78b28e6d42aabd9361eed6578d14d6fbdd70c",
+ "question_id": "Q01",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2025-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "fast",
+   "objective": "Find measured changes in publication throughput (articles published per editor or per period, drafting time, turnaround time) at newsrooms and editorial teams after adopting AI-assisted drafting tools. Prioritize primary sources such as publisher case studies, newsroom or industry reports (Reuters Institute, WAN-IFRA, Poynter, Nieman Lab), academic studies, and credible reporting on named organizations. Pages should include specific metrics (percent change in output, articles per week, time saved per article), the sample or organization, the time period, the AI tools used, and any caveats such as quality, editing overhead, or error rates.",
+   "search_queries": [
+    "editorial team AI-assisted drafting publication throughput",
+    "newsroom AI drafting articles published per week",
+    "AI-assisted writing editorial output productivity study"
+   ],
+   "session_id": "sl-parallel.search.fast-Q01-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "fc4fc0a6f5f24d7d80978d0ec8a474db",
+ "response": {
+  "chars": 54260,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T05:17:55.464560Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

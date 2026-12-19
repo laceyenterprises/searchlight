@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "6b12a93d32f616e6",
+ "resolved_url": "https://ecosire.com/blog/openclaw-agent-testing-monitoring",
+ "url": "https://ecosire.com/blog/openclaw-agent-testing-monitoring",
+ "verdicts": {
+  "ECOSIRE advises that human reviewers should follow a structured process using a standardized rubric rather than general impressions.": 1,
+  "ECOSIRE recommends raising the human review sampling rate to 10-20% for high-value or high-risk agents.": 1,
+  "ECOSIRE recommends that human reviewers of sampled agent outputs use a standardized rubric rather than general impressions.": 1,
+  "ECOSIRE states that for most agents, sampling 2-5% of production outputs for human review provides statistically significant quality monitoring.": 1,
+  "ECOSIRE states that for most production agents, sampling 2-5% of outputs for human review provides statistically significant quality monitoring.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,13 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "8c360913b7eab800",
+ "resolved_url": "https://www.socialmediatoday.com/news/report-shows-document-posts-on-linkedin-see-more-engagement/816551/",
+ "url": "https://www.socialmediatoday.com/news/report-shows-document-posts-on-linkedin-see-more-engagement/816551/",
+ "verdicts": {
+  "Social Media Today noted caveats: documents were a smaller share of the sample and focusing on likes alone may mislead.": null,
+  "Social Media Today reported multi-image posts got the most likes, followed by image and then video.": null,
+  "Social Media Today reported that Socialinsider's data (1.3M posts from 16,645 business pages) showed native document posts had the highest engagement of all LinkedIn content types, beating image and video.": null,
+  "Social Media Today, citing Socialinsider's 2026 report on 1.3 million posts from 16,645 business pages, reported native document/PDF carousels had the highest engagement, with a caveat that few document posts could skew the data.": null
+ },
+ "version": "insight-verify-v4"
+}

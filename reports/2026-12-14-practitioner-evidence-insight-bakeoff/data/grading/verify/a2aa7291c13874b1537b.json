@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "8fa220a9afc9b0c4",
+ "resolved_url": "https://www.alphaxiv.org/abs/2608.10224",
+ "url": "https://www.alphaxiv.org/abs/2608.10224",
+ "verdicts": {
+  "In LinkedIn's test, cancellation self-service rose from 61.9% to 66.6%.": 0
+ },
+ "version": "insight-verify-v4"
+}

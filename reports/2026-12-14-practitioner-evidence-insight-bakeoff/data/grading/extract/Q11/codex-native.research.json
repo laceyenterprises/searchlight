@@ -1,0 +1,213 @@
+{
+ "arm_id": "codex-native.research",
+ "cell_sha": "78ce3815748138bd",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "rose by **0.23 percentage points** at 2–5 posts, **0.76 points** at 6–10, and **1.40 points** at 11+",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Buffer's regression found that, compared with a one-post week for the same account, estimated engagement rate per post rose by 0.23 percentage points at 2–5 posts, 0.76 at 6–10, and 1.40 at 11+.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with 94,485 accounts in the regression",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Buffer's regression covered 94,485 LinkedIn accounts connected to Buffer over the preceding year (August 2025 analysis).",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The published SQL counts only posts that had already received **more than five engagements**",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Buffer's published SQL counts only posts that had already received more than five engagements, so a one-post week may contain additional lower-engagement posts.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "engagement per post was **1.03×** at 2 posts, **1.10×** at 3, **1.07×** at 4–5, and **1.17×** at 6+",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Trevor Fox's analysis of 7,913 posts from 63 profiles found engagement per post of 1.03× at 2 posts, 1.10× at 3, 1.07× at 4–5, and 1.17× at 6+ relative to one-post weeks.",
+   "url": "https://trevorfox.com/2026/06/the-best-day-to-post-on-linkedin-is-different-for-everyone/#posting-frequency-more-is-better-and-its-not-close",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reactions, comments, and reposts per post stayed at **1.00×** the account’s typical post",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "traxy's analysis of 5,694 posts from 204 mostly B2B accounts found per-post reactions, comments, and reposts stayed at 1.00× the account's typical post across frequency groups.",
+   "url": "https://traxy.ai/blog/linkedin-posting-frequency-post-length-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Total engagement went from **0.72×** the account’s typical active week at 1 post to **0.99×** at 2",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "traxy found total weekly engagement rose from 0.72× the account's typical active week at 1 post to 1.31× at 8+ posts.",
+   "url": "https://traxy.ai/blog/linkedin-posting-frequency-post-length-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**0.58 engagements per 100 followers**, versus **0.20–0.27** at 3+ posts per week",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In traxy's data, accounts posting less than weekly had 0.58 engagements per 100 followers versus 0.20–0.27 for those posting 3+ times per week.",
+   "url": "https://traxy.ai/blog/linkedin-posting-frequency-post-length-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "**per post** fell **9%** at 2 posts, **16%** at 3–4, and **23%** at 5–7",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "LigoSocial found per-post engagement fell 9% at 2 posts, 16% at 3–4, and 23% at 5–7 posts per week relative to the same author's one-post weeks.",
+   "url": "https://ligosocial.com/research/how-often-to-post-on-linkedin",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "134,522 public posts from 1,499 personal profiles",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "LigoSocial's analysis covered 134,522 public posts from 1,499 personal profiles, with the weekly comparison covering 958 authors.",
+   "url": "https://ligosocial.com/research/state-of-linkedin-2026",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "**total weekly engagement** was still several times that of a single-post week",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "LigoSocial found that at 5–7 posts per week, total weekly engagement was still several times that of a single-post week.",
+   "url": "https://ligosocial.com/research/how-often-to-post-on-linkedin",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "earned **0.93×** the engagement of posts in quieter weeks. **48 of 131** authors did better in busier weeks",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "NBK Social found posts in busier-than-usual weeks earned 0.93× the engagement of posts in quieter weeks, and only 48 of 131 authors did better in busier weeks.",
+   "url": "https://www.nbksocial.com/research/what-works-on-linkedin/#cadence-and-the-gap-between-posts",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "peaked at **379 engagements per post** among those posting 6–7 times per week, versus **258** at 4–5 and **283** at 8+",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "NBK Social's median of author-level engagement medians peaked at 379 per post among authors posting 6–7 times per week, versus 258 at 4–5 and 283 at 8+.",
+   "url": "https://www.nbksocial.com/research/what-works-on-linkedin/#cadence-and-the-gap-between-posts",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engagement per post trended downward as frequency increased.",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Rocksalt's analysis of 6,700 posts from 31 influencers found engagement per post trended downward as frequency increased, with 1–2 posts per week highlighted and a weak fit.",
+   "url": "https://www.linkedin.com/posts/arjunmoorthy_posting-more-often-on-linkedin-actually-hurts-activity-7437626609097994240-GvKh",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The linked technical write-up says **reach per post tends to fall** as frequency rises",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Buffer's public article reports additional impressions per post of 1,182, 5,001, and 16,946 across higher-frequency groups, while its technical write-up says reach per post tends to fall as frequency rises.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "median likes per post were **29, 21, 18, 15, 13, and 8**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "MagicPost found median likes per post for creators with 1,000–10,000 followers fell from 29 (less than twice monthly) to 8 (more than daily), while median likes per week rose from 11 to 114.",
+   "url": "https://magicpost.in/blog/how-often-should-you-post-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "MagicPost compared 26,428 tracked creators over a 12-month window refreshed in June 2026.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "MagicPost's comparison covered 26,428 tracked creators over a 12-month window refreshed in June 2026.",
+   "url": "https://magicpost.in/blog/how-often-should-you-post-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "highest median engagement rate at **4–5 posts per week (2.60%)**, falling to **2.33%** at 8+",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "AuthoredUp's benchmark of 12,418 personal profiles reported its highest median engagement rate at 4–5 posts per week (2.60%), falling to 2.33% at 8+.",
+   "url": "https://authoredup.com/blog/linkedin-post-best-practices",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engagement rate rose in four bands and fell **7%** among pages with 100,000–1 million followers.",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "Metricool's year-over-year analysis found company pages' posts per week fell while interactions rose in all five follower bands, with engagement rate falling 7% among pages with 100,000–1 million followers.",
+   "url": "https://metricool.com/wp-content/uploads/Linkedin-Study-2026-EN.pdf#page=15",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "**10% fewer interactions** when a post followed the same author’s previous post within 24 hours",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "LigoSocial found posts made within 24 hours of the author's previous post drew 10% fewer interactions than those after a 2–4 day gap, while the first post after a break of 30+ days drew 26% more.",
+   "url": "https://ligosocial.com/research/best-day-to-post-on-linkedin",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posts less than 12 hours apart drew **0.82×** the same author’s engagement",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "NBK found posts less than 12 hours apart drew 0.82× the same author's engagement on posts at least 20 hours apart.",
+   "url": "https://www.nbksocial.com/research/what-works-on-linkedin/#cadence-and-the-gap-between-posts",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posts less than 24 hours apart earned **0.98×** the account’s usual engagement, versus **1.02×** for gaps of 3–6 days",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In traxy's B2B sample, posts less than 24 hours apart earned 0.98× the account's usual engagement versus 1.02× for gaps of 3–6 days.",
+   "url": "https://traxy.ai/blog/linkedin-posting-frequency-post-length-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn also says it is reducing distribution of repetitive, low-substance posts and engagement bait.",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "LinkedIn says it is reducing distribution of repetitive, low-substance posts and engagement bait, but gives no numerical cadence threshold.",
+   "url": "https://www.linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q11",
+ "render": {
+  "chars_in": 7261,
+  "chars_out": 7261,
+  "citations_mapped": 21,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "3483598f0282acb1"
+}

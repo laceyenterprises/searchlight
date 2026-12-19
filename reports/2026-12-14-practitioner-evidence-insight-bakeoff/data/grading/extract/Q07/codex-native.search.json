@@ -1,0 +1,312 @@
+{
+ "arm_id": "codex-native.search",
+ "cell_sha": "a60bacdf0471a756",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Documentation sites 66%, blogs 32%, newsletters 15%.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Carbon Ads 2026 reader survey, 66% of respondents said documentation sites were a primary place to learn about new tools, frameworks, or best practices.",
+   "url": "https://www.carbonads.net/audience",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Documentation sites 66%, blogs 32%, newsletters 15%.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Carbon Ads 2026 reader survey, blogs were selected by 32% and newsletters by 15% as primary places to learn about new tools.",
+   "url": "https://www.carbonads.net/audience",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "YouTube drew 55%, communities such as Reddit and Discord 33%, and conferences 14%.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The Carbon Ads survey reported YouTube at 55%, communities such as Reddit and Discord at 33%, and conferences at 14% for learning about new tools.",
+   "url": "https://www.carbonads.net/audience",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The question allowed multiple answers and had 448 respondents.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The Carbon Ads survey question allowed multiple answers and had 448 respondents.",
+   "url": "https://www.carbonads.net/audience",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The survey ran April 2–July 6, 2026, through Carbon placements and received 473 complete responses across 105 countries.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The Carbon Ads survey was self-selected and unweighted, with 473 complete responses across 105 countries, run April 2–July 6, 2026.",
+   "url": "https://www.carbonads.net/audience",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Documentation and APIs 58%, Stack Overflow 43%, Python.org 41%, blogs 38%, books 22%.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "In the Python Developers Survey 2024, 58% of respondents learned about new tools through documentation and APIs, 43% via Stack Overflow, 41% via Python.org, 38% via blogs, and 22% via books.",
+   "url": "https://lp.jetbrains.com/python-developers-survey-2024/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The same report gives the prior-year figures as 55%, 42%, 44%, 41%, and 28%, respectively.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "The prior-year Python survey figures were 55% documentation and APIs, 42% Stack Overflow, 44% Python.org, 41% blogs, and 28% books.",
+   "url": "https://lp.jetbrains.com/python-developers-survey-2024/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "YouTube rose from 45% to 51%, and AI tools from 19% to 27%.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "In the Python survey, YouTube rose from 45% to 51% and AI tools from 19% to 27% as sources for learning about tools.",
+   "url": "https://lp.jetbrains.com/python-developers-survey-2024/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "collected responses in October–November 2024 and retained more than 25,000 after filtering.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The Python Developers Survey 2024 was collected by the PSF and JetBrains PyCharm in October–November 2024 and retained more than 25,000 responses after filtering.",
+   "url": "https://pyfound.blogspot.com/2025/08/the-2024-python-developer-survey.html",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "blogs tied with developer communities and social media at **23% each** across industries.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In Docker's survey, blogs tied with developer communities and social media at 23% each across industries for discovering new tools.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Among IT respondents, **blogs led at 54%**, up from third place in the prior survey, followed by developer communities 52%",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Among IT respondents in Docker's survey, blogs led tool discovery at 54%, followed by developer communities 52%, social media 50%, online search 48%, and friends or colleagues 46%.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Docker surveyed more than 4,500 developers, engineers, and tech leaders online in fall 2024.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Docker surveyed more than 4,500 developers, engineers, and tech leaders online in fall 2024.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "technical documentation at **82%**, written tutorials at **66%**, and blogs at **63%**.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "For learning to code through online resources, Docker reported technical documentation at 82%, written tutorials at 66%, and blogs at 63%.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reading documentation led at 29%, ahead of videos and side projects at 28% each.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In Docker's separate question about preferred ways to learn, reading documentation led at 29%, ahead of videos and side projects at 28% each.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Docker also reported that 25% across industries learned from books.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Docker reported that 25% across industries learned from books.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "69% frequently used official SDK docs, 74% frequently read platform source code, and 50% frequently used open-source plugin code.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In JetBrains' IntelliJ Platform SDK survey, 69% frequently used official SDK docs, 74% frequently read platform source code, and 50% frequently used open-source plugin code.",
+   "url": "https://blog.jetbrains.com/platform/2026/03/the-experience-gap-how-developers-priorities-shift-as-they-grow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In-depth technical documentation was preferred by 87%, platform code and API docs by 73%, open-source plugin code by 58%, and video tutorials by 23%.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In the JetBrains survey, 87% preferred in-depth technical documentation, 73% platform code and API docs, 58% open-source plugin code, and 23% video tutorials.",
+   "url": "https://blog.jetbrains.com/platform/2026/03/the-experience-gap-how-developers-priorities-shift-as-they-grow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "24% versus 6% used Stack Overflow frequently, 36% versus 10% prioritized introductory guides",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In the JetBrains survey, developers with under one year of experience versus four or more years used Stack Overflow frequently 24% versus 6%, and prioritized introductory guides 36% versus 10%.",
+   "url": "https://blog.jetbrains.com/platform/2026/03/the-experience-gap-how-developers-priorities-shift-as-they-grow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "16% versus 54% read platform source code very often.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In the JetBrains survey, 16% of newer developers versus 54% of experienced ones read platform source code very often.",
+   "url": "https://blog.jetbrains.com/platform/2026/03/the-experience-gap-how-developers-priorities-shift-as-they-grow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "technical depth on complex topics (55% versus 31%) and better API comments (41% versus 17%)",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Experienced JetBrains respondents more often prioritized technical depth on complex topics (55% versus 31%) and better API comments (41% versus 17%).",
+   "url": "https://blog.jetbrains.com/platform/2026/03/the-experience-gap-how-developers-priorities-shift-as-they-grow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "More documentation and tutorials was the top improvement priority for 64%.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In the JetBrains survey, more documentation and tutorials was the top improvement priority for 64%.",
+   "url": "https://blog.jetbrains.com/platform/2026/03/the-experience-gap-how-developers-priorities-shift-as-they-grow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "technical depth on complex topics (45%), non-trivial code examples (37%), and introductory guides (18%)",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "JetBrains reported demand for technical depth on complex topics (45%), non-trivial code examples (37%), and introductory guides (18%).",
+   "url": "https://blog.jetbrains.com/platform/2026/03/the-experience-gap-how-developers-priorities-shift-as-they-grow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "SDK documentation earned a 4 or 5 out of 5 from 46% overall, 27% of newcomers, and 62% of experienced respondents.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "SDK documentation earned a 4 or 5 out of 5 from 46% overall, 27% of newcomers, and 62% of experienced respondents in the JetBrains survey.",
+   "url": "https://blog.jetbrains.com/platform/2026/03/the-experience-gap-how-developers-priorities-shift-as-they-grow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "technical documentation at **83.9%** and Stack Overflow at **80.3%** among online resources used to learn to code.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "The 2024 Stack Overflow survey write-up put technical documentation at 83.9% and Stack Overflow at 80.3% among online resources used to learn to code.",
+   "url": "https://stackoverflow.blog/2025/01/01/developers-want-more-more-more-the-2024-results-from-stack-overflow-s-annual-developer-survey/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Of documentation users, 90% used docs from API and SDK packages.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Of documentation users in the 2024 Stack Overflow survey, 90% used docs from API and SDK packages.",
+   "url": "https://stackoverflow.blog/2025/01/01/developers-want-more-more-more-the-2024-results-from-stack-overflow-s-annual-developer-survey/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "nearly **68%** of the 33,454 respondents to the past-year learning question used technical documentation, the top resource.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "In the 2025 Stack Overflow survey, nearly 68% of the 33,454 respondents to the past-year learning question used technical documentation, the top resource.",
+   "url": "https://survey.stackoverflow.co/2025/developers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**58.9%** used documentation produced for or by the tool or system, **33.8%** used Stack Overflow or Stack Exchange, **27.6%** selected blogs or podcasts, and **26.5%** selected books or physical medi",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "In the Stack Overflow 2026 survey, among 14,530 respondents, 58.9% used tool documentation, 33.8% Stack Overflow/Stack Exchange, 27.6% blogs or podcasts, and 26.5% books or physical media.",
+   "url": "https://survey.stackoverflow.co/2026/community/data",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the same categories drew **42.5%, 11.1%, 29.5%, and 7.7%**, respectively, among 20,565 respondents.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "For learning AI programming in Stack Overflow 2026, documentation, Stack Overflow, blogs/podcasts, and books drew 42.5%, 11.1%, 29.5%, and 7.7% among 20,565 respondents.",
+   "url": "https://survey.stackoverflow.co/2026/community/data",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "23.1% chose online communities or forums, 17.6% documentation, 13.5% newsletters or blogs, and 6.6% Stack Overflow or Stack Exchange.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "In Stack Overflow 2026's question on what influenced the next skill to learn, 23.1% chose online communities or forums, 17.6% documentation, 13.5% newsletters or blogs, and 6.6% Stack Overflow.",
+   "url": "https://survey.stackoverflow.co/2026/community/data",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Among experienced developers, 30% turned to technical documentation first and 29% turned to AI first.",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "In Stack Overflow's February 2026 pulse survey, among experienced developers 30% turned to technical documentation first and 29% to AI first.",
+   "url": "https://stackoverflow.blog/2026/03/16/domain-expertise-still-wanted-the-latest-trends-in-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI was the first step for 36% of early-career and 39% of mid-career developers.",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "In the pulse survey, AI was the first step for 36% of early-career and 39% of mid-career developers.",
+   "url": "https://stackoverflow.blog/2026/03/16/domain-expertise-still-wanted-the-latest-trends-in-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "58% used both AI and technical documentation, 50% used both AI and Stack Overflow, and 1% used AI alone.",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "The pulse survey found 58% used both AI and technical documentation, 50% used both AI and Stack Overflow, and 1% used AI alone.",
+   "url": "https://stackoverflow.blog/2026/03/16/domain-expertise-still-wanted-the-latest-trends-in-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "designed with OpenAI and reported March 16, drew almost 900 respondents.",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "The Stack Overflow pulse survey, designed with OpenAI, drew almost 900 respondents.",
+   "url": "https://stackoverflow.blog/2026/03/16/domain-expertise-still-wanted-the-latest-trends-in-ai/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q07",
+ "render": {
+  "chars_in": 6619,
+  "chars_out": 6619,
+  "citations_mapped": 18,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "e167bb230ad47d56"
+}
